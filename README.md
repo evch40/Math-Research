@@ -79,6 +79,12 @@ For any nondense family of directions whose closure has positive measure, the sh
 
 [Paper (PDF)](rank-moments/RankMoments.pdf) · [LaTeX](rank-moments/RankMoments.tex) · [Lean: signed spectrum](rank-moments/Lean/SignedKernel.lean)
 
+## [One-sided rank rigidity and exact coincidence arcs](finite-partners/)
+
+If a pure state and any distinct finite-rank state agree on an open interval of quadrature directions, they agree on **exactly one proper closed arc**. No energy or moment assumption is needed. More generally the required tail bound depends only on the smaller sign count of the difference. Outside the arc, the first detectable order can vary with direction.
+
+[Paper (PDF)](finite-partners/FinitePartners.pdf) · [LaTeX](finite-partners/FinitePartners.tex) · [Lean: spectral orders and endpoint coupling](finite-partners/SpectralKnots.lean)
+
 ## [Finite and infinite ranks on prescribed quadrature arcs](infinite-partners/)
 
 A pure state can have **exactly the same quadrature laws as an infinite-rank state** on any prescribed proper closed arc of positive length, but nowhere else. Their supports can be orthogonal. More generally, for any smaller finite rank $q$ and any larger rank, such a pair exists with combined tail probability of order $R^{1-2q}$ uniformly over all directions.

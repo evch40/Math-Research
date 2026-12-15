@@ -1,0 +1,802 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One-sided rank rigidity and exact coincidence arcs in homodyne tomography},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T_\pi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Op}{\operatorname{Op}^{\rm W}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\bk}{\mathsf B}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\G}{\mathsf G}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\id}{\mathrm I}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\adj}{\sharp}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\oT}{\mathcal O}
+\title[One-sided rank rigidity and coincidence arcs]{One-sided rank rigidity and exact coincidence arcs\\ in homodyne tomography}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+A pure state and any distinct state of finite rank that have
+identical quadrature laws on an interval agree on exactly one
+proper closed arc. No moment or energy condition is needed.
+We prove the corresponding result with rank $q$ in place of
+purity under a tail condition of order $2q-2$, independent of
+the larger finite rank. Outside the arc, the first nonzero
+small-frequency term has an odd integer order with an explicit
+upper bound. This order need not be constant on the complementary
+arc, and the bound is attained for every $q$ when the larger
+rank is $q+2$. The proof uses a signed frame at spatial infinity,
+a bound on a triangular integral operator that rules out Jordan
+blocks, and higher-order expansions at spectral directions
+absent from the leading profile.
+\end{abstract}
+\maketitle
+
+\section{Equality on an interval}
+
+Use the quadratures
+$X_\theta=Q\cos\theta+P\sin\theta$ on $L^2(\R;\C)$, where
+$Q=x$ and $P=-\ii\,d/dx$. Directions are taken on
+$\T=\R/\pi\mathbb Z$, with a change of representative by
+$\pi$ reflecting the real outcome. For self-adjoint trace-class
+$K$ write
+\[
+ \nu_{K,\theta}(B)=\tr(K\,1_B(X_\theta)),\qquad
+ Z(K)=\{\theta:\nu_{K,\theta}=0\}.
+\]
+A state is a positive operator of trace one. We study the full
+coincidence set $Z(\sigma-\rho)$ for two fixed states.
+
+\begin{theorem}\label{pure}
+Suppose a pure state and a distinct state of finite rank have
+equal quadrature laws on a nonempty open interval of directions.
+Then the full coincidence set is a single proper closed arc.
+\end{theorem}
+
+In particular a second interval, or even a single additional angle
+of agreement, forces agreement on one of the connecting arcs.
+There is no regularity assumption on the pure state. The other
+rank can be arbitrarily large but is finite. This result does not
+assert that agreement at an infinite set with empty interior is
+equivalent to agreement on an interval.
+
+Here is the one-sided estimate behind Theorem~\ref{pure}. Put
+\[
+ T_\theta(R)=\nu_{|K|,\theta}(\{|s|>R\}),\quad |K|=(K^2)^{1/2},
+ \qquad \chi_\theta(u)=\tr(K e^{-\ii uX_\theta}).
+\]
+These tails concern the absolute value of the \emph{operator},
+not the variation of the signed law.
+
+\begin{theorem}[One-sided rigidity]\label{main}
+Suppose $K\ne0$ is self-adjoint of finite rank $n$ with
+$q$ the smaller number of eigenvalues of either sign, counted
+with multiplicity. Suppose $\theta_0\in\operatorname{int} Z(K)$
+and
+\begin{equation}\label{tail}
+                 \liminf_{R\to\infty} R^{2q-2} T_{\theta_0}(R)=0.
+\end{equation}
+Then $q\ge1$, $n\ge2q+1$ and $Z(K)$ is one proper closed arc.
+At every $\theta\notin Z(K)$ there is a nonzero real number
+$c_\theta$ and an odd integer $k_\theta$ such that
+\begin{equation}\label{order}
+ \chi_\theta(u)=c_\theta |u|^{k_\theta}+o(|u|^{k_\theta}),
+ \qquad
+       2q-1\le k_\theta\le 2q-1+n(n-1-2q) .
+\end{equation}
+For every $q\ge1$ there is an example with $n=2q+2$
+attaining both bounds at different directions.
+\end{theorem}
+
+The trace is zero, so $q\ge1$. For $K=\sigma-\rho$ with
+$\rho$ pure, $q=1$ and \eqref{tail} holds automatically. More
+generally let $\rho$ have rank $r$ and let $\sigma$ have any
+finite rank. If the common law at an interior direction has
+finite absolute moment of order $2r-2$, then \eqref{tail} holds:
+$q\le r$ and $|K|\le C(\rho+\sigma)$ on the finite-dimensional
+sum of their ranges. For nonzero $K$ the theorem therefore applies.
+
+\subsection*{Context}
+For unrestricted states density of the directions is necessary
+and sufficient for informational completeness \cite{KS}.
+At rank $r$ against arbitrary competitors, a finite moment of
+order $2r-1$ in one observed direction gives uniqueness on sets
+whose closure has positive measure \cite{RM}. A different question
+arises below this threshold: given agreement on an interval,
+how can a pair disagree elsewhere? The cubic normal form
+\cite{CA} answers this at ranks one and two. The power gap
+\cite{PG} classifies differences under a tail condition of order
+$n-3$, where $n$ is the \emph{total} rank of the difference.
+That condition becomes more restrictive as the competing rank
+increases. Here the power is $2q-2$ regardless of $n$. Constructions
+with orthogonal supports and arbitrary competing rank, including
+infinite rank, are given in \cite{IP}. They show that large
+positive index is a genuine issue, not just an artifact of the
+statement. We use the signed interpolation argument of that
+paper for the first term, but some directions may be visible
+only in higher terms.
+
+The proof has four steps. The spectrum of a limiting matrix will
+give an interval on the slope line. First we construct its frame
+without assuming that the jet Gram matrix stays invertible at
+infinity. Second we show its spectrum is real and semisimple.
+Third we expand the rescaled characteristic function at all
+orders. Finally, positivity on the additional spectral spaces
+rules out any unmeasured hole inside the interval of disagreement.
+
+
+\section{The jet frame at infinity}
+
+Rotate $\theta_0$ to zero, which translates the other directions
+on $\T$. After negating $K$ if necessary, use its spectral
+representation
+\[
+ K(x,y)=F(y)^*J F(x),\qquad J=\diag(I_{n-q},-I_q).
+\]
+The column $F$ consists of independent eigenfunctions weighted by
+the square roots of the absolute eigenvalues. Thus
+$T_0(R)=\int_{|x|>R}\|F(x)\|^2\,dx$. Write
+\[
+ K_h(u)=K(u+h/2,u-h/2),\qquad
+ \widehat K_h(\xi)=\int e^{-\ii u\xi}K_h(u)\,du.
+\]
+These sections are continuous in $h$ in $L^1$ by translation.
+The Weyl identity
+\begin{equation}\label{weyl}
+ \widehat K_h(\xi)=\tr(K e^{-\ii(\xi Q-hP)})
+\end{equation}
+follows by applying the operator inside the trace after $K$ to
+the spectral expansion, or directly from
+$e^{-\ii(\xi Q-hP)}f(y)=e^{-\ii \xi(y+h/2)} f(y+h)$.
+Thus $K_0=0$ and $\widehat K_h$ is supported on
+$[-C|h|,C|h|]$ for some $C>0$.
+
+\begin{lemma}\label{jets}
+The entries of $F$ have entire representatives, and with
+$U_j=P^j F$ the products
+\begin{equation}\label{jetdegree}
+         U_i^*J U_j\quad\text{are polynomials of degree at most }
+                           i+j-2q
+\end{equation}
+on the real line, where a negative bound means zero. For $i+j=2q$
+they have the same constant value $c>0$.
+\end{lemma}
+\begin{proof}
+We recall the argument of \cite[Section 2]{PG}, keeping track of
+the smaller sign count. Fourier inversion gives entire sections
+bounded by $C'|h|\|K_h\|_1 e^{C|h||\im u|}$. The image under
+$K$ of each translated Gaussian $e^{-(x-b)^2}$ is therefore
+entire by the integral $\int K_h(z-h/2)e^{-(z-h-b)^2}\,dh$.
+Their span is dense before applying $K$, hence their images span
+the finite-dimensional range. Use these entire representatives;
+a conjugated factor on the line is extended by reflection.
+
+Choose $R\to\infty$ witnessing \eqref{tail} and set $h=\delta/R$
+for a small fixed $\delta>0$. Outside $|u|\le2R$ the $L^1$ norm
+of $K_h$ is at most $T_0(R)$ by Cauchy--Schwarz. Inside, inversion
+bounds it by $4C'\delta\|K_h\|_1$, which we absorb.
+Consequently along this sequence
+\[
+       \|\partial_u^j K_h\|_\infty
+          \le C_j|h|^{j+1}\|K_h\|_1=o(|h|^{2q-1+j}).
+\]
+Expansion of the entire section in $h$ at each fixed $u$ gives
+\begin{equation}\label{expand}
+           K_h(u)=\sum_{\ell\ge2q} h^\ell k_\ell(u),
+       \qquad \deg k_\ell\le\ell-2q
+\end{equation}
+by taking $j=\ell-2q+1$. Differentiating in the original two
+variables proves \eqref{jetdegree}. If the first nonzero order
+is $m$, the signed Gram matrix of $U_0,\ldots,U_m$ at a point
+where $k_m\ne0$ has zero entries below total order $m$ and
+anti-diagonal $(-\ii)^m m!\,k_m$. It is invertible. If $m>2q$
+the first $q+1$ vectors would be totally isotropic, impossible.
+Thus $m=2q$, $n\ge2q+1$, and the anti-diagonal is a real constant
+$c$. Deform all entries at higher total orders to zero, preserving
+nonsingularity. The remaining matrix is $c$ times reversal, which
+would have $q+1$ negative directions for $c<0$. Hence $c>0$.
+\end{proof}
+
+For large $|x|$ set $t=1/x$ and
+\[
+                     v_j(x)=x^{q-j}U_j(x),\quad j\ge0.
+\]
+Then $v_i^* Jv_j$ is polynomial in $t$ by \eqref{jetdegree}.
+The following frame includes all $n$ dimensions; it is important
+not to discard vectors whose normalized coordinates vanish at
+$t=0$. Analytic functions of $t$ below are holomorphic near
+zero. A star on such a function on the real line extends by
+reflection.
+
+\begin{lemma}[Regular frame]\label{frame}
+There are analytic columns $r_j(t)$, an analytic matrix $M(t)$
+and a matrix $Y(x)$ on the two tails such that
+\begin{align}
+ v_j(x)&=Y(x)r_j(t),\qquad Y^*JY=J,\notag\\
+ Y'&=\ii x YM(t),\qquad M(t)^*J=JM(t)\quad(t\text{ real}),\label{system}\\
+ r_{j+1}&=M r_j+\ii t^3 r_j'+\ii(q-j)t^2r_j .\label{recur}
+\end{align}
+Moreover the matrix $R(t)=[r_0(t),\ldots,r_{n-1}(t)]$
+has nonzero determinant as a germ, with
+\begin{equation}\label{det}
+             \ord_0\det R\le \tfrac12 n(n-1-2q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $W=[v_0,\ldots,v_{n-1}]$ and $G=W^*JW$. Its determinant
+is not identically zero: independent analytic functions have a
+nonzero Wronskian, as follows by choosing a basis with distinct
+orders of vanishing at a point and taking the leading Vandermonde
+term. Thus $G(t)$ is invertible for all sufficiently small real
+$t\ne0$. Its leading $(2q+1)$-square principal block remains
+invertible at zero, with signature $(q+1,q)$.
+
+Factor $G=R^*JR$ analytically. Here are details in the possibly
+singular case. On the first block, use a constant basis giving
+nonzero successive pivots at zero, then analytic elimination,
+absorbing the absolute values of the real pivots by square roots.
+The Schur complement is positive definite on the punctured real
+interval. Choose a diagonal pivot of least vanishing order.
+It has even order, and divides every entry in its row as an
+analytic germ, by the two-by-two positive minor inequalities.
+Eliminate and continue on the smaller positive complement. Each
+pivot $t^{2b}u(t)$, $u(0)>0$, has the analytic factor
+$t^b\sqrt{u(t)}$ on both tails. Undoing the basis changes gives
+the factorization, with the fixed order of signs of $J$.
+The entries $G_{ij}$ have degree at most $i+j-2q$ (or vanish),
+so $\deg\det G\le n(n-1-2q)$. This proves \eqref{det}.
+
+Set $Y=WR^{-1}$, so $Y^*JY=J$. Each $r_j=Y^{-1}v_j$ is
+meromorphic in $t$: pair with the first $n$ columns and invert
+their meromorphic Gram matrix. In fact every $r_j$ is analytic.
+Its signed norm and its pairings with $r_0,\ldots,r_{2q}$ are
+bounded. These latter vectors span a nondegenerate space at
+$t=0$ containing the full negative index. Orthogonal projection
+for $J$ onto this space at nearby $t$ is given by the inverse
+of a boundedly invertible Gram matrix. The projected vector is
+bounded and the orthogonal remainder has bounded signed norm in
+a uniformly positive space. This excludes a pole.
+
+Define $M=(\ii x)^{-1}Y^{-1}Y'$. Differentiation gives the
+symmetry in \eqref{system} and the recursion \eqref{recur},
+which also shows that $M$ is meromorphic by using the first $n$
+columns. To rule out poles, let $\oT$ be the ring of convergent
+power series at zero. The $\oT$-module generated by all $r_j$
+lies in $\oT^n$, contains $t^b\oT^n$ for some $b$ by the
+adjugate of $R$, and is invariant under
+$\mathcal D=M+\ii t^3\,d/dt$ by \eqref{recur} and the product
+rule. If $M$ has a pole of order $a>0$, its leading coefficient
+$M_{-a}$ annihilates all $r_j(0)$ by \eqref{recur}. It is
+$J$-self-adjoint and therefore acts on the positive complement
+of the first $2q+1$ vectors. Being nonzero, it has a nonzero
+eigenvalue with eigenvector $w$. But $\mathcal D^k(t^bw)$ then
+has leading term $t^{b-ka}M_{-a}^kw$ for all $k$, contradicting
+analyticity for large $k$.
+\end{proof}
+
+
+\section{Excluding nonreal eigenvalues and Jordan blocks}
+
+Write $M(t)=M_0+t M_1+O(t^2)$. The mere existence of the signed
+frame does not imply a real semisimple spectrum. We use both
+tails in \eqref{tail} to obtain precisely this property.
+
+\begin{lemma}\label{small}
+There are sequences $X\to+\infty$ and $X\to-\infty$ on which
+\[
+                   \int_X^{X+1}\|Y(x)\|^2\,dx=o(|X|).
+\]
+\end{lemma}
+\begin{proof}
+We first show that for large $|x|$
+\begin{equation}\label{obs}
+ \|Y(x)\|^2\le C|x|^{2q}\int_0^1\|F(x+s/x)\|^2\,ds.
+\end{equation}
+By \eqref{system},
+$Y(x)^{-1}Y(x+s/x)\to e^{\ii sM_0}$ uniformly on this unit
+interval, by convergence of the coefficients. If \eqref{obs}
+fails, take a sequence with $Y(x)/\|Y(x)\|\to B$ of norm one
+along which the right side divided by $\|Y(x)\|^2$ tends to
+zero. Since $(x+s/x)^q F(x+s/x)=Y(x+s/x)r_0(1/(x+s/x))$,
+we get $B e^{\ii s M_0}r_0(0)=0$. Thus $B$ annihilates every
+$r_j(0)=M_0^j r_0(0)$, in particular the nondegenerate first
+$2q+1$ directions. This is impossible for an invertible limit.
+Otherwise $\|Y(x)\|\to\infty$ after a subsequence and $BJB^*=0$
+since $YJY^*=J$. Then $\ran(JB^*)$ is totally isotropic but
+lies in the positive $J$-orthogonal complement of the annihilated
+space, again impossible.
+
+For radii $R$ witnessing \eqref{tail}, integrate \eqref{obs} on
+$2R\le |x|\le 4R$. The maps $x\mapsto x+s/x$ have derivative
+bounded away from zero there. The result is at most
+$C R^{2q} T_0(R)=o(R^2)$. Select a unit interval on each side
+by averaging.
+\end{proof}
+
+\begin{proposition}\label{semisimple}
+$M_0$ is diagonalizable with real eigenvalues.
+\end{proposition}
+\begin{proof}
+On each chosen unit interval use
+$u=(x^2-X^2)/(2X)$ and restrict to $0\le u\le1/2$. This is
+valid for both signs of $X$, with comparable lengths. Writing
+$Y$ also in the new variable, its equation becomes
+\[
+ \frac{dY}{du}=Y B_X(u),\qquad
+ B_X(u)=\ii A_X+O(1/|X|),\qquad A_X=XM_0+M_1 .
+\]
+On row-valued $L^2([0,1/2])$, the solution operator for
+$y'=yB_X+f$, $y(0)=0$, is
+\[
+           V_X f(u)=\int_0^u f(v)Y(v)^{-1}Y(u)\,dv .
+\]
+As $\|Y^{-1}\|=\|Y\|$, Lemma~\ref{small} gives
+$\|V_X\|=o(|X|)$ by Cauchy--Schwarz. The same holds for the
+solution operator with constant coefficient $\ii A_X$:
+write $y=V_X(f+y(\ii A_X-B_X))$ and absorb the perturbation.
+
+Every eigenvalue $\alpha+\ii\gamma$ of $A_X$ thus satisfies
+$|\gamma|=O(\log |X|)$. Indeed the spectrum is conjugate symmetric
+by $J$-self-adjointness. For $\gamma<0$ take $f(v)$ equal to
+a unit left eigenrow times $e^{\ii\alpha v}$ on $[0,1/8]$,
+zero elsewhere. On $[3/8,1/2]$ the output norm is at least
+$e^{|\gamma|/4}/8$. In particular $M_0$ has real spectrum.
+
+Fix an eigenvalue $\lambda$ of $M_0$. Denote the cluster of
+eigenvalues of $M_0+tM_1$ near $\lambda$ by $\mu_j(t)$,
+$1\le j\le m$, counted with multiplicities. The corresponding
+projection $E(t)$ and symmetric polynomials in the cluster
+are analytic at zero. Indeed the resolvent integrated around
+a small circle gives the analytic projection, and traces of
+powers on that projection give power sums. No analyticity of
+individual branches is assumed. The real analytic function
+\[
+                b(t)=\sum_{j=1}^m (\mu_j(t)-\lambda)^2
+\]
+on the real axis vanishes at zero and is bounded below by
+$-C t^2\log^2|t|$ along the two sequences $t=1/X$.
+Thus $b'(0)=0$. Using the bound on imaginary parts again gives
+$\mu_j(t)-\lambda=O(|t|\cdot|\log|t||)$ there. Each elementary
+symmetric function of degree $k$ in these differences must
+therefore vanish to order at least $k$ by analyticity. Dividing
+the cluster polynomial by $t^m$ in the variable
+$(\mu-\lambda)/t$ gives a monic polynomial with bounded
+coefficients. In particular the eigenvalues of $A_X-X\lambda I$
+on this cluster are bounded.
+
+Modulating the constant-coefficient equation by the phase
+$e^{-\ii X\lambda u}$ leaves the operator norm unchanged.
+For any fixed row $w$, the solution with constant forcing
+$w E(1/X)$ and coefficient $\ii(A_X-X\lambda I)$ therefore
+has $L^2$ norm $o(|X|)$. Each coordinate of this solution
+satisfies a monic scalar equation of order $m+1$ with bounded
+constant coefficients: its derivative obeys the characteristic
+equation of the restricted coefficient. For these scalar equations,
+initial derivatives through order $m$ are bounded by a uniform
+constant times the $L^2$ norm. Otherwise normalize the initial
+jet to norm one and pass to convergent subsequences of coefficients
+and jets. The limiting solution would vanish in $L^2$ but have
+nonzero initial jet. For $m\ge2$ use the second derivative at zero:
+\[
+                w E(1/X)(A_X-X\lambda I)=o(|X|).
+\]
+Division by $X$ gives $E(0)(M_0-\lambda I)=0$, since $w$ was
+arbitrary. This conclusion is automatic for $m=1$. Thus there
+are no nontrivial Jordan blocks.
+\end{proof}
+
+
+\section{Spectral directions and the scaled kernel}
+
+Write $\Lambda=\spec M_0$, $E_\lambda$ for its spectral
+projections and $a=\min\Lambda$, $b=\max\Lambda$. These
+projections are mutually $J$-orthogonal and $J$-self-adjoint.
+
+\begin{lemma}[Full cone and analyticity]\label{cone}
+For $h>0$,
+\[
+           \widehat K_h(\xi)=0\quad\text{if }\xi\notin(ha,hb).
+\]
+Furthermore the rescaled sections
+\begin{equation}\label{rescaled}
+                 D(X,h)=h^{-2q}K_h(X/h)
+\end{equation}
+extend to an analytic function of $h$ near zero with values
+in $L^1(\R,dX)$.
+\end{lemma}
+\begin{proof}
+For $u$ large let $T(s)$ evolve on $[-1/2,1/2]$ by
+\[
+ T'=\ii h(u+hs)\,T M\big(1/(u+hs)\big),\qquad T(-1/2)=I .
+\]
+For real positive large $u$, this is
+$Y(u-h/2)^{-1}Y(u+hs)$ by \eqref{system}. Thus with
+$t_\pm=1/(u\pm h/2)$,
+\begin{equation}\label{transfer}
+ K_h(u)=(u^2-h^2/4)^{-q}
+         r_0(t_-)^*J\,T(1/2)r_0(t_+).
+\end{equation}
+By analytic continuation the formula holds on the exterior of
+a disk for complex $u$, with the starred factor interpreted by
+reflection. For fixed $h>0$ the generator is
+$\ii h u M_0+O_h(1)$. A constant diagonalization and the
+squared norm inequality give
+\[
+ |K_h(u)|\le C_h |u|^{-2q}
+      \exp\big(h\max_{\lambda\in\Lambda}(-\lambda\im u)\big)
+\]
+there. The kernel is entire, so for $\xi>hb$ shift the Fourier
+integral to the line $\im u=-R$. Vertical sides vanish at
+infinity, and the bound on the shifted line is
+$C_h R^{1-2q}e^{-R(\xi-hb)}$ after integration. Shift up when
+$\xi<ha$; continuity gives both endpoints.
+
+For \eqref{rescaled}, first note that $D$ is jointly entire in
+$X,h$. Indeed, \eqref{expand} gives terms
+$h^{\ell-2q}k_\ell(X/h)$ that are polynomials in both variables.
+The coefficients of $k_\ell$ are bounded by $C_L L^{-\ell}$
+for every $L>0$, by Cauchy's estimates on $|u|=1, |h|=L$.
+This gives local uniform convergence on every polydisk.
+When $|X|\ge1$ is real and $h$ small complex, insert $u=X/h$
+in \eqref{transfer}. The generator is now
+\[
+        \ii (X+h^2s) M\big(h/(X+h^2s)\big)=\ii XM_0+O(|h|).
+\]
+Its propagator is bounded uniformly by diagonalization, since
+$X$ and the spectrum are real. In \eqref{rescaled} the prefactor
+becomes $(X^2-h^4/4)^{-q}$. Hence $|D(X,h)|\le C|X|^{-2q}$
+on this region. The assertions follow from Cauchy's formula
+and this integrable majorant.
+\end{proof}
+
+We next keep track of the first power at which each spectral
+direction can appear. The construction is formal in $t$; only
+finitely many coefficients at a time are used.
+
+\begin{lemma}[Block coordinates]\label{block}
+There is a formal change $Y\mapsto YS(t)$ with $S(0)=I$,
+$S^*JS=J$, for which the transformed matrix in \eqref{system}
+preserves every eigenspace of $M_0$ to all orders. Write
+$\tilde r_j=S^{-1}r_j$. For every $\lambda\in\Lambda$ let
+\[
+       d_\lambda=\ord_0 E_\lambda\tilde r_0,\qquad
+       E_\lambda\tilde r_0(t)=t^{d_\lambda}
+                        (z_\lambda+O(t)),\qquad
+       b_\lambda=z_\lambda^*Jz_\lambda .
+\]
+Then every $d_\lambda$ is finite,
+\begin{equation}\label{ordbound}
+       \sum_{\lambda\in\Lambda}d_\lambda\rank E_\lambda
+                              \le n(n-1-2q)/2 ,
+\end{equation}
+and $b_\lambda\ne0$. Exactly $q$ values of $b_\lambda$ are
+negative, all at $d_\lambda=0$.
+\end{lemma}
+\begin{proof}
+The transformed matrix is
+$S^{-1} M S+\ii t^3 S^{-1} S'$. Suppose all orders below $k$
+are already block diagonal for $k\ge1$. Let $B$ be the
+coefficient of degree $k$ at this stage. Compose the current
+change on the right with $\exp(t^k A)$, taking
+\[
+ E_\lambda A E_\mu=-\frac{E_\lambda B E_\mu}{\lambda-\mu}
+          \quad(\lambda\ne\mu),\qquad E_\lambda A E_\lambda=0 .
+\]
+The matrix $B$ is $J$-self-adjoint, so $A$ is $J$-skew-adjoint.
+The new coefficient $B+[M_0,A]$ has no off-block entries. The
+derivative term of the new change first enters at degree $k+2$.
+This proves the formal assertion by induction. Every required
+finite order can be achieved by an analytic change of frame
+using only a finite product.
+
+The recursion \eqref{recur} holds in the transformed coordinates.
+Consequently $E_\lambda\tilde r_j$ vanishes to at least the
+order of $E_\lambda\tilde r_0$ for every $j$. Use a fixed
+eigenbasis and factor the common powers from the rows of
+$S^{-1}R$. Its determinant has the same order as that of $R$,
+so \eqref{det} proves finiteness and \eqref{ordbound}.
+
+Finally
+\[
+       \mathcal V=\spn\{r_j(0):j\ge0\}
+          =\bigoplus_{d_\lambda=0}\C z_\lambda .
+\]
+This follows from $r_j(0)=M_0^j r_0(0)$ and polynomial
+interpolation on $\Lambda$. The first $2q+1$ columns already
+span a nondegenerate space of full negative index. Its complement
+is positive, so $\mathcal V$ is nondegenerate of negative index
+$q$, and the displayed mutually orthogonal lines have nonzero
+signed norms. Each space with $d_\lambda>0$ is contained in
+the positive complement of $\mathcal V$.
+\end{proof}
+
+Write $D(X,h)=\sum_{\ell\ge0}h^\ell D_\ell(X)$ near $h=0$.
+This series converges in $L^1$ by Lemma~\ref{cone}.
+
+\begin{lemma}[First appearance]\label{appear}
+For $X\ne0$ the coefficients have the form
+\begin{equation}\label{series}
+ D_\ell(X)=
+ \sum_{2d_\lambda\le\ell} e^{\ii\lambda X}
+                    \sum_{j=0}^\ell B_{\lambda\ell j} X^{-2q-j}.
+\end{equation}
+When $\ell=2d_\lambda$ the contribution of that $\lambda$ is
+exactly $e^{\ii\lambda X}b_\lambda X^{-2q-\ell}$.
+\end{lemma}
+\begin{proof}
+Use a block change from Lemma~\ref{block} through degree $\ell$
+in \eqref{transfer}. For fixed $X\ne0$ and $h\to0$, this suffices
+to split the expression into the separate blocks through degree
+$\ell$, since $t=h/(X+h^2s)$. After taking out the scalar
+oscillation $e^{\ii\lambda X(s+1/2)}$ on a block, the remaining
+generator has zero constant term. Its terms come from
+$\ii\lambda h^2s$ and multiples of
+\[
+                    h^k(X+h^2s)^{1-k},\qquad k\ge1.
+\]
+At order $l$ in $h$ they are polynomials in $1/X$ of degree
+at most $l$. This property is preserved by multiplication and
+integration over $s$, so it holds for the propagator coefficients
+after removing the oscillation. The two endpoint columns have the
+same property and start with $h^{d_\lambda}X^{-d_\lambda}z_\lambda$,
+with the left one starred. Finally
+$(X^2-h^4/4)^{-q}=X^{-2q}(1-h^4/(4X^2))^{-q}$. Multiplying
+these expansions proves the claim.
+\end{proof}
+
+
+\section{No holes in the interval of disagreement}
+
+Write $\Gamma=\{\lambda:d_\lambda=0\}$,
+$a_0=\min\Gamma$ and $b_0=\max\Gamma$. The $2q+1$ independent
+initial columns in Lemma~\ref{block} give $a_0<b_0$.
+We first settle the interval $(a_0,b_0)$ and then handle the two
+regions between this interval and the ends of the full spectrum.
+
+\begin{lemma}\label{first}
+The continuous function $(-1)^q\widehat D_0$ is strictly positive
+on $(a_0,b_0)$ and vanishes elsewhere.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{appear}, for $X\ne0$,
+\[
+  D_0(X)=c X^{-2q}\int e^{\ii Xr}\,d\mu(r),\qquad
+        \mu=c^{-1}\sum_{\lambda\in\Gamma}b_\lambda\delta_\lambda .
+\]
+The moment of order $j$ equals
+$c^{-1} r_0(0)^* J M_0^j r_0(0)=c^{-1}r_0(0)^*Jr_j(0)$.
+It is zero for $0\le j<2q$ and one for $j=2q$. The measure
+has exactly $q$ negative atoms, say at $\beta_1,\ldots,\beta_q$.
+
+We give the signed interpolation argument of \cite[Section 4]{IP}.
+From $f(r)=e^{\ii Xr}$ subtract the polynomial of degree $<2q$
+interpolating both $f$ and $f'$ at the $\beta_j$. The polynomial
+integrates to zero against $\mu$. At each positive atom $r$ the
+remainder is
+\[
+  (\ii X)^{2q}\prod_{j=1}^q(r-\beta_j)^2
+   \int_{\Delta_{2q}} e^{\ii X\sum t_j s_j}\,dt,\qquad
+    (s_0,\ldots,s_{2q})=(\beta_1,\beta_1,\ldots,\beta_q,\beta_q,r).
+\]
+Here the simplex has $t_j\ge0$, $\sum t_j=1$ and volume $1/(2q)!$
+in coordinates $t_1,\ldots,t_{2q}$. This is the divided-difference
+remainder: for distinct nodes integrate the derivative on the
+simplex along lines transferring mass from the first to the last
+node to obtain the divided-difference recursion, then coalesce
+the paired nodes.
+
+Thus $(-1)^q\widehat D_0$ is a strictly positive combination of
+the pushforwards of simplex volume by $t\mapsto\sum t_js_j$.
+Each such measure has density bounded below by a positive number
+locally in the interior of the convex hull of its nodes: project
+a small ball about an interior preimage. These hulls together
+cover $[a_0,b_0]$, with overlapping interiors if $q\ge2$.
+For $q=1$ the only possible missed interior point is $\beta_1$;
+the projection onto the segment from $\beta_1$ to $r$ then has
+a linear density with positive one-sided limit at $\beta_1$.
+Since $\widehat D_0$ is continuous, this proves the assertion
+also at that point and at the two outer endpoints.
+\end{proof}
+
+\begin{lemma}\label{hidden}
+If $b_0\le w<b$, put $d=\min_{\lambda>w} d_\lambda$. Then
+$d>0$, $\widehat D_\ell(w)=0$ for $\ell<2d$, and
+\begin{equation}\label{exterior}
+ \widehat D_{2d}(w)=
+ \frac{2\pi(-1)^{q+d}}{(2q+2d-1)!}
+       \sum_{\substack{\lambda>w\\d_\lambda=d}}
+                      b_\lambda(\lambda-w)^{2q+2d-1}\ne0 .
+\end{equation}
+For $a<w\le a_0$ use $\lambda<w$ and $w-\lambda$ instead.
+\end{lemma}
+\begin{proof}
+Multiply \eqref{series} by $X^m$ with $m=2q+\ell$.
+The right side is then a sum of exponentials times polynomials
+of degree at most $\ell$, with equality of the two sides also
+at zero by continuity. Taking Fourier transforms gives
+$\ii^m\partial_w^m\widehat D_\ell$ supported at the displayed
+nodes, a combination of Dirac masses and their derivatives of
+orders at most $\ell$. Hence $\widehat D_\ell$ is polynomial
+on each complementary interval and vanishes on the two unbounded
+ones, since it tends to zero at infinity.
+
+Integrate from the right for $w\ge b_0$. Only nodes strictly
+larger than $w$ matter: a derivative of order $j\le\ell$ of a
+point mass gives a truncated power of degree $m-j-1\ge1$,
+which vanishes at the knot. Thus orders below $2d$ give zero.
+At $\ell=2d$ every contributing node appears for the first time.
+The second assertion of Lemma~\ref{appear} gives exactly
+$2\pi b_\lambda\delta_\lambda$ on the transformed right side.
+Since $m=2q+2d$ is even, integrating gives \eqref{exterior}.
+All the displayed weights are positive by Lemma~\ref{block},
+and at least one occurs. The left endpoint argument integrates
+from the left, with the same sign since $m$ is even.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{pure} and~\ref{main}, except sharpness]
+For $h>0$ and any real slope $w$,
+\[
+ \widehat K_h(hw)=h^{2q-1}\widehat D(w,h)
+             =h^{2q-1}\sum_{\ell\ge0} h^\ell\widehat D_\ell(w)
+\]
+for small $h$, with convergence by Lemma~\ref{cone}. Thus exactly
+the slopes $a<w<b$ give nonzero values for all sufficiently
+small positive $h$, by Lemmas~\ref{first} and~\ref{hidden}.
+The other slopes give identically zero for all $h>0$ by
+Lemma~\ref{cone}. For $0<\theta<\pi$ use $w=-\cot\theta$
+in \eqref{weyl}; this gives $\chi_\theta(-h/\sin\theta)$.
+Self-adjointness gives conjugate symmetry for the other half
+of the real frequency line. The first nonzero coefficient is
+real, and its order is $2q-1$ or $2q-1+2d$, as asserted in
+\eqref{order} by \eqref{ordbound}. The complement of the open
+slope interval on the projective circle is one proper closed
+arc including direction zero. This proves the claims.
+\end{proof}
+
+
+\section{A delayed spectral direction}
+
+We modify the frame of \cite[Section 2]{IP}. There the
+auxiliary coupling is of degree $q+1$. Here a constant coupling
+delays its effect to order $q+1$ in the frame at infinity.
+
+\begin{proposition}
+For every $q\ge1$ there is an operator of inertia $(q+2,q)$
+satisfying the hypotheses of Theorem~\ref{main} for which
+$k_\theta=2q-1$ and $k_\theta=4q+1$ each occur on an open
+interval of directions.
+\end{proposition}
+\begin{proof}
+Use an orthonormal basis $e_0,\ldots,e_{2q},e_*$ and let $J$
+reverse the chain and fix $e_*$. This is a constant unitary
+change from the signature convention above. Fix $\alpha=3$ and
+a nonzero real $\eps$. Start the matrix
+$U=(F_0,\ldots,F_{2q},N)$ at $I$ when $x=0$ and solve
+\[
+ F_j'=\ii\big(F_{j+1}+x^2F_{j-1}
+             +\eps 1_{\{j=2q\}}N\big),\qquad
+ N'=\ii(\alpha x N+\eps F_0),
+\]
+taking the two out-of-range chain columns to be zero. The
+solutions are entire. The coefficient matrix after removing
+$\ii$ is $J$-self-adjoint, so $U^*JU=J$ on the line.
+For $x\ne0$ set
+\[
+  Y=U\,\diag(x^q,x^{q-1},\ldots,x^{-q},1),\qquad F=F_0 .
+\]
+One still has $Y^*JY=J$. This is a frame \eqref{system} with
+$r_0=e_0$ and
+\[
+ M(t)=M_0-\ii t^2 D_*+\eps t^{q+1}B,\qquad
+  M_0=A\oplus[\alpha],\quad
+ D_*=\diag(q,q-1,\ldots,-q,0).
+\]
+Here $A$ is path adjacency on the chain. The only nonzero
+columns of $B$ are $Be_{2q}=e_*$ and $Be_*=e_0$.
+The eigenvalues of $A$ are
+$2\cos(j\pi/(2q+2))$, $1\le j\le 2q+1$, by the sine recurrence.
+
+We record a bound on both tails. The roots of $M(t)$ remain
+real and simple for small real $t$ by $J$-self-adjointness and
+simplicity at zero. Let $\Pi(t)$ sum the spectral projections
+onto the lines of negative $J$-norm. These projections are
+analytic near zero, for example by integrating the resolvent
+on small circles around the limiting eigenvalues. The matrices
+$H(t)=(I-2\Pi(t))J$ are uniformly positive definite there by
+the $J$-orthogonal splitting. Since $M H=H M^*$,
+\[
+ \frac{d}{dx}\big(Y H(1/x) Y^*\big)
+                =Y\Big(\frac{d}{dx}H(1/x)\Big)Y^* .
+\]
+The middle derivative is $O(|x|^{-2})$. Taking traces and
+integrating the resulting differential inequality bounds $Y$
+at both ends. Therefore $F(x)=O(|x|^{-q})$.
+
+The scalar entries of $F$ are independent: any linear functional
+annihilating $F$ for all $x$ annihilates the successive chain
+columns by the equations and then $N$ since $\eps\ne0$.
+Thus $K(x,y)=F(y)^*JF(x)$ has the asserted inertia by congruence,
+is trace class and satisfies $T_0(R)=O(R^{1-2q})$ by equivalence
+of bases in its finite-dimensional range. Also $K_0=0$.
+The contour proof in Lemma~\ref{cone} uses only this entire
+kernel and its displayed frame with semisimple real limiting
+matrix. It gives an open interval of invisible directions about
+zero, so \eqref{expand} and the scaled expansion apply.
+
+Finally every chain eigenvector has nonzero initial entry by
+the tridiagonal recurrence. Thus all chain eigenvalues occur at
+order zero. Until degree $q+1$ the auxiliary line is uncoupled.
+At degree $q+1$, the coefficient in the auxiliary coordinate
+of $S^{-1}e_0$ in Lemma~\ref{block} is
+\[
+             \eps\,e_{2q}^*(\alpha I-A)^{-1}e_0 .
+\]
+Indeed earlier changes act only on the chain, and the new
+off-block entries are divided by $\alpha-\lambda$ for the
+respective chain eigenvalues. This number is nonzero by the
+Neumann series, which includes the path from $0$ to $2q$.
+So $d_\alpha=q+1$. Inside the chain spectral interval the order
+is $2q-1$; strictly between that interval and $\alpha$ it is
+$2q-1+2(q+1)=4q+1$. This attains the bound \eqref{order} since
+$n=2q+2$.
+\end{proof}
+
+Dividing the positive and negative parts of this example by
+their common trace gives a pair of states. The same construction
+can be rotated to put any selected interior direction at zero.
+We leave open the classification for a pure state against a
+general infinite-rank state.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{CA}
+E. Choudhary,
+\emph{Cubic equations and exact coincidence arcs in quantum homodyne tomography},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/6349f36e64e263c2421141d10220915d2c707d88/cubic-arcs/CubicArcs.pdf}{Manuscript}.
+\bibitem{RM}
+E. Choudhary,
+\emph{Sharp moment thresholds for quadrature tomography at bounded rank},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/0fd9f2b3941cd5516e5551c46d8d9c6c89523602/rank-moments/RankMoments.pdf}{Manuscript}.
+\bibitem{PG}
+E. Choudhary,
+\emph{A power gap for invisible finite-rank quantum operators},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/982266be446aae9c087d3abd8c027ff3c66e2163/power-gap/PowerGap.pdf}{Manuscript}.
+\bibitem{IP}
+E. Choudhary,
+\emph{Finite and infinite ranks on prescribed quadrature arcs},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/7bdb431f9481b5e5b5e15ee665a01262af69987c/infinite-partners/InfinitePartner.pdf}{Manuscript}.
+\bibitem{KS}
+J. Kiukas and J. Schultz,
+\emph{Informationally complete sets of Gaussian measurements},
+J. Phys. A \textbf{46} (2013), 485303.
+\href{https://doi.org/10.1088/1751-8113/46/48/485303}{doi:10.1088/1751-8113/46/48/485303}.
+\end{thebibliography}
+\end{document}

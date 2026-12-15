@@ -9,9 +9,9 @@ This is the local-search step of the [polynomial approximation for exact-budget 
 
 Fix a connected undirected network with a ground vertex $z$, and choose a multiset of $k\ge1$ contacts. A contact at $v\ne z$ is an additional unit-conductance edge $vz$. Repeated contacts are allowed. The cost is the weighted sum of resistances to ground over nonground clients, with arbitrary nonnegative weights, not all zero. In applications we use the vertices of an unweighted graph and unit weights.
 
-**Theorem.** On a connected simple unweighted graph with unit weights at all nonground vertices, let $1\le k\le n^2$. Suppose no exchange of one contact lowers the current cost $F$ by more than $F/(10^{12}k)$. Then $F$ is at most $10^{12} F_*$, where $F_*$ is the optimal multiset cost, and such a contact list can be found in polynomial bit time.
+**Theorem.** On a connected simple unweighted graph with unit weights at all nonground vertices, let $1\le k\le n^2$. Suppose no exchange of one contact lowers the current cost $F$ by more than $F/(10^{6}k)$. Then $F$ is at most $10^4 F_*$, where $F_*$ is the optimal multiset cost, and such a contact list can be found in polynomial bit time.
 
-The proof uses positive conductances and nonnegative client weights. The large constant is chosen for ease of verification, not for practical performance. We argue by contradiction assuming $F_*<10^{-12}F$. An important issue is that some contacts can be almost indispensable; their removal costs cannot simply be summed. Instead we track how much each comparison contact relies on each current contact. If the guarantee were to fail, these dependencies would have to be diffuse. The same assumption would force clients to depend on individual comparison contacts, leading to incompatible estimates on the current flows.
+The proof uses positive conductances and nonnegative client weights. The large constant is chosen for ease of verification, not for practical performance. We argue by contradiction assuming $F_*<10^{-4}F$. An important issue is that some contacts can be almost indispensable; their removal costs cannot simply be summed. Instead we track how much each comparison contact relies on each current contact. If the guarantee were to fail, these dependencies would have to be diffuse. The same assumption would force clients to depend on individual comparison contacts, leading to incompatible estimates on the current flows.
 
 ## 1. Electrical notation
 
@@ -94,7 +94,7 @@ This is part of the energy of the reduced potential with $X,z$ at zero and value
 
 ## 3. Exchange inequalities
 
-Suppose $F_*<10^{-12} F$. Write $\varepsilon=10^{-12}F/k$ for the allowed absolute improvement per exchange. Rescale all client weights on each instance so that $\max_y m_y=1$, which is possible by (4). All costs, squared norms and $\varepsilon$ scale together. In particular $A\le k$ and $F\ge1$, since each gain is at most the current cost.
+Suppose $F_*<10^{-4} F$. Write $\varepsilon=10^{-6}F/k$ for the allowed absolute improvement per exchange. Rescale all client weights on each instance so that $\max_y m_y=1$, which is possible by (4). All costs, squared norms and $\varepsilon$ scale together. In particular $A\le k$ and $F\ge1$, since each gain is at most the current cost.
 
 For a row $x$ put $e_x=\|U_x\|^2+\varepsilon$. Exchanging $x$ for $y$ first gains $m_y$, then incurs a loss
 
@@ -129,57 +129,72 @@ $$
 d s_y^2+2\pi_y b_y s_y\le l_y^2\le\pi_y b_y.
 $$
 
-Thus $0\le s_y<1/2$ and $d s_y^2\le\pi_y b_y(1-2s_y)$, also when $l_y=0$. Terms with $b_y=0$ have $s_y=0$ and are omitted. Since $\sum_y\pi_y(1-b_y)\le d$,
+The same bound holds if $l_y=0$, as then $s_y=0$. Put $v=\sqrt d$, $u=\sqrt t$ and $h_y=\sqrt{\pi_y b_y}$. Here $v>0$, $u^2+v^2=1$, $\sum_y h_y^2=t$, and $a'_y=\sqrt{v^2+h_y^2}\le1$. Solving the quadratic inequality at its nonnegative root gives
 
 $$
-1\ge\sum_y\frac{(1-b_y)s_y^2}{b_y(1-2s_y)}
- \ge\sum_y\left(2s_y-b_y+\frac{b_y^2(1-b_y)}4\right).              \tag{7}
+ v s_y \le \frac{v h_y}{a'_y+h_y}
+ = h_y-\frac{2h_y^2}{a'_y+h_y+v}.
 $$
 
-For the last inequality, after subtracting $2s-b$ in a summand the numerator over $b(1-2s)$ is
-$(1+3b)s^2-2b(1+b)s+b^2$, which has minimum $b^3(1-b)/(1+3b)$.
+This includes $h_y=0$. Summing, using $h_y\le u$ and $\sum_y h_y\le\sqrt B$ by Cauchy–Schwarz, gives
+
+$$
+ v(1-\varepsilon/e-\sqrt{q/e})\le\sqrt B-\frac{2t}{1+u+v}.
+$$
+
+Since $2/(1+u+v)-1/(1+v)=2v/(1+u+v)^2\ge v/3$ and $t/(1+v)=1-v$, this yields the row estimate
+
+$$
+ \frac{vt}{3}\le\sqrt B-1+v(\varepsilon/e+\sqrt{q/e}). \tag{7}
+$$
+
+The [Lean formalization](Lean/README.md) verifies this estimate from the two row inequalities and their explicit side conditions.
 
 ## 4. Counting the rows
 
-Write $B_x=\sum_y b_{xy}$ for the row sum used in (7), and $Q_x=q_x+\varepsilon$. Then (3) and (4) imply
+Write $B_x=\sum_y b_{xy}$ for the sum on row $x$ and $E_{\rm tot}=\sum_x e_x$. From (4), $E_{\rm tot}<1.020101F$. Partition rows into $J$ with $d\ge1/4$, $H$ with $d<1/4$ and $B>1.25$, and $L_0$ comprising the others. Set $T=\sum_{x\in J} t_x$ and $E_J=\sum_{x\in J}e_x$. We have $|J|\le E_J+T$ since $e\ge d$. In $L_0$, every row with $B\le1$ has $t>3/4$, so (7) implies
+$e/4\le\varepsilon+\sqrt{eq}\le\varepsilon+e/8+2q$.
+Now $1-B\le1-t=d\le e$, and thus
 
 $$
-\sum_x Q_x\le 2\cdot10^{-12} F,\qquad
-\sum_x e_x\le(1+10^{-6})^2F+10^{-12}F<1.00001F.
+ \sum_{x\in L_0}(1-B_x)_+
+ \le \sum_{x\in L_0:B_x\le1} e_x
+ \le 8k\varepsilon+16F_*<0.001608 F.
 $$
 
-Call a row good if $B_x\le1.001$ and $Q_x/e_x\le10^{-7}$, and denote these rows by $J$. Every good row satisfies
+On $J$, $v\ge1/2$ and $e\ge v^2$. Using $\sqrt B-1\le(B-1)/2$, estimate (7) gives
+$t/6\le (B-1)/2+2\varepsilon+\sqrt q$. Sum and use $\sum_x B_x\le k$ to obtain
 
 $$
-t_x<0.09,\qquad e_x>0.91.                                         \tag{8}
+ T/6+|H|/8\le 0.000806F+0.01\sqrt{|J|F}
+ \le 0.000806 F+0.01\sqrt{(1.020101 F+T)F}.
 $$
 
-Indeed its sum of $s_y$ is at least $1-10^{-7}-\sqrt{10^{-7}}>0.99968$. By (7) this gives $\sum_y b_y^2(1-b_y)<0.0066$. The function $b^2(1-b)$ is larger than $0.0066$ throughout $[0.09,0.99]$, by its endpoint values and unimodality. If $b_{y_0}>0.99$ the other $b_y$ sum to at most $0.011$, and $1-\pi_{y_0}\le d/(1-0.011)\le e/0.989$. Thus
+It follows that $T<0.068 F$: the inequality fails at equality and the right side has smaller slope thereafter. Substitution gives
 
 $$
-\sum_{y\ne y_0}s_y\le
-\frac{\sum_{y\ne y_0}l_y}{\sqrt e}
-\le\sqrt{0.011/0.989},
+ T+|H|\le 0.09F-T/3.                                           \tag{8}
 $$
 
-using $m_y\le1$ and $l_y^2\le\pi_y b_y$. Together with $s_{y_0}<1/2$ this contradicts the lower bound on the sum. Hence all $b_y<0.09$, giving (8) by $t_x\le\max_y b_{xy}$ and (5). In particular $|J|\le 1.1F$.
-
-Rows with $Q_x/e_x>10^{-7}$ have total $e_x$ at most $2\cdot10^{-5}F$. For any row the deficit $(1-B_x)_+$ is at most $1-t_x\le e_x$. On good rows the stronger bound
-$(1-B_x)_+\le 2\varepsilon/e_x+2\sqrt{q_x/e_x}$
-follows from (7). By Cauchy–Schwarz and (8), the total deficit on good rows is at most
+In every $L_0$ row some $b_{y_0}\ge t>3/4$, so the other entries sum to less than $1/2$. Consequently
 
 $$
-\frac{2k\varepsilon}{0.91}+2\sqrt{|J|F_*/0.91}
-<3\cdot10^{-6}F .
+ t-\pi_{y_0}b_{y_0}\le(1-\pi_{y_0})/2\le d,
 $$
 
-Every row with positive deficit is covered by these estimates. Since $\sum_x B_x\le k$, the total excess is at most the total deficit. Consequently fewer than $0.023F$ rows have $B_x>1.001$.
-
-Among the bad rows with $B_x\le1.001$, at most $0.0002F$ have $e_x\ge0.1$, by the bound on their total $e_x$. In every other such row, $t>0.9$ and some $b_{y_0}>0.9$. The remaining $b_y$ sum to at most $0.101$, so $1-\pi_{y_0}\le d/0.899<0.112$. Thus $m_{y_0}\le e$ by (6), and the selected columns $y_0$ are distinct since every column of $b$ has sum at most one. These selected columns contribute at most $2\cdot10^{-5} F$ to $A$. All other columns have $m_y\le1$, and there are at most $|J|+(0.023+0.0002)F$ of them, because the numbers of rows and columns agree. We obtain
+where the second inequality follows from $t\le\pi_{y_0}+(1-\pi_{y_0})/2$. Thus
+$d+2\pi_{y_0}b_{y_0}\ge2-3d>1.25$.
+By (3) and (5) we have $e\ge(d+2\pi_{y_0}b_{y_0})m_{y_0}$, whence $m_{y_0}\le0.8 e$. The selected columns are distinct by the column sum bound. Every other $m_y\le1$, and there are $k$ columns and $k$ rows. Thus (8) implies
 
 $$
-F-F_*\le A\le |J|+0.024F\le1.124 F,\qquad
-\sum_{x\in J} e_x\ge0.91|J|>0.88 F.                               \tag{9}
+ A\le |J|+|H|+0.8(E_{\rm tot}-E_J)
+ \le 0.2 E_J+0.8 E_{\rm tot}+0.09 F-T/3 .
+$$
+
+In particular, $A\le1.110101F$, and since $A\ge F-F_*$,
+
+$$
+ E_J>0.469F+5T/3.                                               \tag{9}
 $$
 
 ## 5. Near equality forces disjoint client support
@@ -208,30 +223,26 @@ $L_i\ge(1-\rho_i)(1-\rho_i-M_i)$, since $0<\rho_i+M_i\le1$. Consequently $1-\rho
 
 $$
 \sum_i w_i F_i(2L_i+\rho_i)
-=2(A-F)+3\sum_i w_i R_i^0<0.249 F
+=2(A-F)+3\sum_i w_i R_i^0<0.221 F.
 $$
 
-by (3) and (9).
-
-By (1), applying $L$ on the column index does not increase the removed norm. On the retained matrix the columns have disjoint supports, so the resulting squared norm on rows $x\in J$ is at most
+By (1), applying the matrix of entries $l_{xy}$ to the column index does not increase the removed norm. On the retained matrix the columns have disjoint supports, so the resulting squared norm on rows $x\in J$ is at most
 
 $$
-\sum_{x\in J}\sum_y l_{xy}^2 m_y
-\le\sum_{x\in J}t_x<0.09\cdot1.1F=0.099 F.
+ \sum_{x\in J}\sum_y l_{xy}^2 m_y\le\sum_{x\in J} t_x=T.
 $$
 
-Using (3) and the triangle inequality for these weighted arrays gives
+Using (3) and the triangle inequality for these weighted arrays,
 
 $$
-\sum_{x\in J} e_x
-\le\left(\sqrt{0.249}+\sqrt{0.099}+10^{-6}\right)^2 F+k\varepsilon
-<0.67 F,
+ E_J \le (\sqrt{0.221 F}+\sqrt T+0.01\sqrt F)^2+10^{-6}F
+ \le 0.39 F+5T/2.
 $$
 
-contradicting (9). This proves the theorem's approximation bound.
+Indeed $2\sqrt{0.221FT}\le (2/3)\cdot0.221 F+(3/2)T$, and the terms involving $0.01$ and $10^{-6}$ contribute at most $0.016F$ since $T<0.068 F$. This contradicts (9), as $(5/2-5/3)\cdot0.068<0.079$, proving the theorem.
 
 ## 6. Algorithm and bit complexity
 
-Start with any list of $k$ contacts and execute any exchange decreasing the cost by more than $F/(10^{12}k)$. Test all $k(n-1)$ exchanges by exact rational grounded inversion. In an unweighted graph with unit client weights the initial cost is at most $n^2$ by path distance, and the final cost is at least $1/(n+k)$ by the one-vertex test in the augmented network. Thus polynomially many iterations suffice when $k\le n^2$. Each augmented integer Laplacian has entries of polynomial bit length and so do its inverse entries, by determinant bounds.
+Start with any list of $k$ contacts and execute any exchange decreasing the cost by more than $F/(10^{6}k)$. Test all $k(n-1)$ exchanges by exact rational grounded inversion. In an unweighted graph with unit client weights the initial cost is at most $n^2$ by path distance, and the final cost is at least $1/(n+k)$ by the one-vertex test in the augmented network. Thus polynomially many iterations suffice when $k\le n^2$. Each augmented integer Laplacian has entries of polynomial bit length and so do its inverse entries, by determinant bounds.
 
 ChatGPT 6.3 Astra was used in the development of this research.

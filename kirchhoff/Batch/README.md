@@ -37,6 +37,10 @@ For sharpness, two cliques carry opposite regular simplices of signals. Pairs wi
 
 [Achterberg and Kooij, §6](https://jgaa.info/index.php/jgaa/article/download/3192/3021/3613#page=13) ask for a graph on which greedy falls below $1-1/e$. [Balic, §7, question 2](https://arxiv.org/pdf/2612.14559v1#page=13) also asks whether the gain ratio has a positive lower bound when every missing edge is eligible. This paper concerns that unrestricted gain objective, not the ratio of final Kirchhoff indices or a restriction to a prescribed set of candidates.
 
+## Lean verification
+
+The [adjacent-pair theorem](../Lean/Adjacent/) is verified from the finite Green equations. The [batch and matching modules](../Lean/Batch/) verify the trace savings, the explicit matching matrix calculation and its limiting ratios under the stated reduction and realization hypotheses. Constructing the response matrix, deriving the geometric data and realizing the terminal design by ordinary graphs are paper arguments.
+
 ## Reproducibility
 
 Run `python3 verify.py` with Python 3.8 or later and assertions enabled. The script uses rational arithmetic and only the standard library. It tests the adjacent-pair inequality and every insertion batch on all connected labeled graphs of orders three through five. On four terminal designs it recomputes grounded inverses, checks every candidate and proxy at each greedy prefix, and independently verifies the matching gain. These finite checks complement the proof; they do not simulate the asymptotic realization.

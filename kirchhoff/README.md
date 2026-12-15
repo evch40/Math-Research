@@ -9,7 +9,7 @@ Georgia Institute of Technology
 
 [Part III: greedy gain below the submodular threshold (PDF)](Kirchhoff-III.pdf) · [LaTeX](Kirchhoff-III.tex) · [Lean: six-terminal calculation](Lean/Gain/README.md)
 
-[Part IV: sharp batch comparison (PDF)](Kirchhoff-IV.pdf) · [LaTeX](Kirchhoff-IV.tex) · [Exact checks](Batch/README.md)
+[Part IV: sharp batch comparison (PDF)](Kirchhoff-IV.pdf) · [LaTeX](Kirchhoff-IV.tex) · [Exact checks](Batch/README.md) · [Lean: adjacent pairs](Lean/Adjacent/) · [Lean: batch and matching](Lean/Batch/)
 
 ## Abstract
 

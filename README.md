@@ -17,6 +17,8 @@ The fraction of the optimal **gain** is different: with all missing edges availa
 
 For the design problem, a [fixed-parameter approximation algorithm](kirchhoff/fpt.md) returns **exactly** $k$ new simple links within a constant factor of the optimum in $2^{O(k^2)} n^{O(1)}$ time, with no additive cost.
 
+A second algorithm runs in **polynomial time for unrestricted budgets** and gives a purely multiplicative constant approximation with exactly $k$ new simple links. Its worst-case constant is very large. The proof combines [single-contact local search](kirchhoff/contacts.md) with [a conversion to distinct links](kirchhoff/polynomial.md).
+
 ## [Finite spectrogram inversion in every dimension](spectrogram/)
 
 One fixed window and nested grids of intensity measurements recover every complex square-integrable signal up to global phase in the limit. This addresses the convergence criterion in [Phasebook, Question 8.9](https://doi.org/10.1007/s43670-025-00117-0). The reconstruction costs $O_d(K\log K)$ arithmetic operations for $K$ measurements; the sample count is quadratic in the number of output cells.

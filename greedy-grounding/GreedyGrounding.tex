@@ -28,7 +28,10 @@ in the weighted setting. A pinned weighted tree with two further observations
 disproves the ordinary forward-greedy interpretation of a multiplicative
 error guarantee in the literature. For unpinned, unweighted networks the
 sharp orders are $n$ in general, $\sqrt n$ on trees or subcubic graphs,
-and $\sqrt{n/\log n}$ on subcubic trees. We also prove direct factors
+and $\sqrt{n/\log n}$ on subcubic trees. Fixing a pin preserves
+these orders for $k\ge3$, but at $k=2$ it replaces each by its square
+root. We prove the underlying conditional variance inequality without
+unit-weight assumptions. We also prove direct factors
 $14$ and $21$ for two-site exchange optima without and with a pin,
 respectively. For the shifted objective of Mackin and Patterson the
 uniform greedy bound and the nontrivial swap bounds admit strict
@@ -100,8 +103,9 @@ and contact conductances, including the ideal-contact limit.
 
 The first theorem is proved in Sections~\ref{sec:linear}--\ref{sec:examples},
 the second in Section~\ref{sec:sharp}, and the third in Section~\ref{sec:pair}.
-Section~\ref{sec:mp} applies these results to two tightness questions for
-noise-corrupted leaders.
+Section~\ref{sec:pinned} determines the sharp orders on unweighted
+graphs with one pin. Section~\ref{sec:mp} addresses two tightness
+questions for noise-corrupted leaders.
 
 \subsection*{Models and prior bounds}
 For an ideal nonempty ground set $A$, write $L_{-A}$ for the principal
@@ -497,6 +501,215 @@ If $F>E$, \eqref{eq:g} now yields
  \ge \frac43(F-E).
 \]
 Therefore $F\le7E$ in all cases. This proves Theorem~\ref{thm:pair}.
+
+\section{The effect of a permanent pin}\label{sec:pinned}
+The unweighted pinned problem differs from the unpinned one at a
+single budget. Here and below the budget counts \emph{additional} sites.
+
+\begin{theorem}\label{thm:pin}
+Consider simple unweighted graphs with one fixed pin and $k\ge2$ fixed.
+For $k\ge3$ the sharp orders in Theorem~\ref{thm:sharp} are unchanged.
+For $k=2$ they are
+\begin{itemize}
+\item $\Theta(\sqrt n)$ on all graphs;
+\item $\Theta(n^{1/4})$ on trees, and separately on subcubic graphs;
+\item $\Theta((n/\log n)^{1/4})$ on subcubic trees.
+\end{itemize}
+These conclusions hold for ideal observations and in the worst case
+over finite contact strengths. Each lower bound holds for all
+sufficiently large $n$ and every tie break.
+\end{theorem}
+
+\subsection*{A square-root inequality}
+Write $F_0=F(\varnothing)$ for the cost with just the pin. The following
+estimate applies to positive edge conductances, ideal or finite-strength
+sites, and any nonnegative client weights.
+\begin{lemma}\label{lem:sqrt}
+With one permanent pin and two further choices,
+\[
+ F_g-\Fopt\le \sqrt{2\Fopt(F_0-\Fopt)}.
+\]
+\end{lemma}
+\begin{proof}
+As in Section~\ref{sec:pair}, identify sites with their terminals.
+Use $P$ for the inverse with just the pin grounded. Take vectors $v_i$
+at all vertices of the expanded graph with $\langle v_i,v_j\rangle=P_{ij}$.
+Such vectors exist by positive semidefiniteness. Grounding a terminal
+projects the vectors orthogonally off its direction by \eqref{eq:rank}.
+Grounding several projects off their span, and every resulting Gram
+matrix is entrywise nonnegative. Write $e_a=v_a/\|v_a\|$ for a unit
+terminal direction.
+
+Let $\{a,b\}$ be optimal and $u$ the first greedy choice. If $u$ belongs
+to this pair we are done. Otherwise set
+\[
+ \rho=\langle e_a,e_b\rangle,\quad
+ c_a=\langle e_a,e_u\rangle,\quad c_b=\langle e_b,e_u\rangle,\quad
+ p_a=1-c_a^2,\quad p_b=1-c_b^2.
+\]
+The three directions are independent since the free inverse is
+positive definite. In particular $p_a,p_b>0$. Projecting off $u$
+or $b$ gives respectively
+\begin{equation}\label{eq:pin-corr}
+ \rho\ge c_a c_b,\qquad c_a\ge\rho c_b .
+\end{equation}
+Decompose each client vector as
+\[
+ v_i=A_i e_a+B_i e_b+w_i,\qquad w_i\perp e_a,e_b .
+\]
+Both coefficients are nonnegative: for instance
+$(1-\rho^2)A_i=\langle v_i,e_a-\rho e_b\rangle\ge0$ by grounding $b$.
+Write $\|\cdot\|_w$ for the weighted Euclidean norm over clients, and
+put $X=\|A\|_w^2$, $Y=\|B\|_w^2$. Then
+\[
+ X+Y\le F_0-\Fopt,\qquad \sum_i w(i)\|w_i\|^2=\Fopt,
+\]
+where $w(i)$ denotes the client weight.
+
+For $s_i=\langle v_i,e_u\rangle$ and $h_i=\langle w_i,e_u\rangle$,
+the maximum principle gives
+\[
+ 0\le s_i\le\|v_u\|,\qquad
+ 0\le h_i\le \|w_i\|^2/\|v_u\|.
+\]
+Indeed $s_i\|v_u\|=P_{iu}\le P_{uu}$, and $h_i\|v_u\|$
+is the $iu$ entry after grounding $a,b$, at most the new $ii$ entry.
+Thus $s_i^2-(s_i-h_i)^2\le2\|w_i\|^2$.
+The greedy singleton gain $\|s\|_w^2$ is at most
+$\|c_a A+c_b B\|_w^2+2\Fopt$. Relabel so that $X\le Y$.
+The gain at $b$ cannot be larger, so
+\begin{align*}
+ 2\Fopt
+ &\ge\|\rho A+B\|_w^2-\|c_a A+c_b B\|_w^2\\
+ &\ge (\rho^2-c_a^2)X+(1-c_b^2)Y
+ \ge (1+\rho^2-c_a^2-c_b^2)X\ge p_a p_b X ,
+\end{align*}
+using \eqref{eq:pin-corr} and its squared first inequality.
+
+Let $Q$ project off the span of $e_b,e_u$. Then
+$\|Qe_a\|^2\le p_a$ and
+\[
+ \langle Qw_i,Qe_a\rangle=-h_i(c_a-\rho c_b)/p_b\le0 .
+\]
+Consequently $\|Qv_i\|^2\le\|w_i\|^2+p_a A_i^2$. Completing
+$u$ with either $b$ or $a$ proves
+\[
+ (F_g-\Fopt)^2\le\min(p_aX,p_bY)^2
+ \le p_a p_b XY\le2\Fopt Y\le2\Fopt(F_0-\Fopt).
+\]
+\end{proof}
+
+\subsection*{Upper bounds in Theorem~\ref{thm:pin}}
+All lower bounds for $\Fopt$ in Section~\ref{sec:sharp} apply with
+$k+1$ ideal grounds and so remain valid in the present model.
+Here $F_0\le nD$ regardless of the strengths. In general the degree
+bound gives $\Fopt=\Omega_k(1)$, and \eqref{eq:D} gives
+$D=O_k(\sqrt{\Fopt})$, including bounded $D$. Therefore
+\[
+ \frac{F_0}{\Fopt}=O_k(n/\sqrt{\Fopt}).
+\]
+Use this bound directly for $k\ge3$, and take its square root by
+Lemma~\ref{lem:sqrt} for $k=2$. The stronger sparse bounds for
+$\Fopt$ give the stated refinements.
+
+\subsection*{Dense examples}
+Take a central clique of $a$ vertices including $c$, with a pin $z$
+joined only to $c$. Add $k$ disjoint cliques of $m$ vertices each,
+joining $c$ by one edge to each of $s$ distinct vertices of each
+outer clique. Put $d=1/s$. From any outer vertex to $c$ the resistance
+is between $d$ and $d+2/m$. The lower bound follows by contracting
+the clique. For the upper bound split a unit flow equally among
+the $s$ spokes; the energy of the averaged intraclique flows is
+at most $2/m$. Hence
+\[
+ F(\{c\})\le kmd+2k+2 .
+\]
+For a first choice in any outer clique, contract all cliques.
+The resistance from the center to the two grounds is then $d/(1+d)$,
+while each other outer clique sees this in series with $d$.
+The lower bound on the cost exceeds $kmd$ by
+\begin{equation}\label{eq:dense-gap}
+ \frac{d}{1+d}\big((k-2)m+a-md\big).
+\end{equation}
+For $k=2$ use $m=\Floor{n/2-100\sqrt n}$,
+$a=n-1-2m$ and $s=\Floor{\sqrt m}$. Expression \eqref{eq:dense-gap}
+tends to $200\sqrt2-1$. For $k\ge3$ take $s=2$,
+$m=\Floor{(n-2)/k}$ and $a=n-1-km$. Then
+\eqref{eq:dense-gap} tends to infinity. In both cases greedy first
+selects in the central clique for large $n$ and so leaves one
+outer clique unselected, giving $F_g\ge md$. Taking one site
+in each outer clique costs at most
+\[
+ 2k+2+a(d+2/m)=O_k(1)
+\]
+by the resistance triangle inequality. These give both unrestricted
+lower bounds.
+
+\subsection*{Sparse examples}
+Choose rooms as in Section~\ref{sec:sharp}. In the tree and subcubic
+graph cases let $L$ be a sufficiently large constant bounding their
+resistance diameters. For subcubic trees take $L=4\log_2 n$, which
+bounds all the binary rooms used below. Assume $L\ge1$. Write
+\[
+ R=\Floor{\sqrt{nL}},\qquad
+ d=\begin{cases}
+ \Floor{\sqrt{RL}},&k=2,\\
+ \Floor{R/4},&k\ge3 .
+ \end{cases}
+\]
+Use a central path of $k$ vertices. At one end append a path of
+length $R$ to the pin $z$. From each central vertex run a separate
+arm of length $d$ to an outer room of $m$ vertices. At the other
+end of the central path, attach by one edge a central room of $a$
+vertices. More precisely set
+\[
+ a_0=\begin{cases}
+ \Ceil{100n d/R},&k=2,\\
+ \Ceil{\log_2 n},&k\ge3 ,
+ \end{cases}
+ \qquad
+ m=\Floor{(n-R-a_0)/k}-d,\qquad a=n-R-k(m+d).
+\]
+The count is exact since the central path and the arm interiors
+together have $kd$ vertices. We have $m\sim n/k$ and
+$a_0\le a<a_0+k$. In the degree-restricted cases every vertex
+has degree at most three.
+
+Selecting the central vertex nearest the pin as the first site costs
+at most
+\[
+ kmd+kn+nL+kd^2+R^2 .
+\]
+Indeed an outer client costs at most $d+k+L$, a central-room client
+at most $k+L$, path clients off the pin path at most $k+d$, and
+the pin path costs at most $R^2$. For a choice in an outer arm
+at distance $x\ge d/2$ along that arm, or in its room (put $x=d$),
+contract the central path, all rooms, and the link attaching the central
+room. Retain the length-$R$ path to the pin. The $m$ clients of the
+chosen room then cost $m(d-x)$, and those of each other outer room
+cost $m(d+Rx/(R+x))$. The central room contributes $aRx/(R+x)$.
+Discarding all other nonnegative terms gives a lower bound exceeding
+$kmd$ by
+\[
+ \frac{x}{R+x}\big(((k-2)m+a)R-mx\big).
+\]
+When $k\ge3$, this is $\Omega_k(nR)$, dominating the excess
+$O_k(nL)$ in the central choice. When $k=2$, $d=o(R)$ and this is
+at least $99nd^2/(4R)\sim(99/4)nL$, whereas
+$kn+nL+kd^2+R^2\le (4+o(1))nL$.
+Thus the first greedy site lies outside every outer room and its
+distal half-arm.
+
+One room and its distal half-arm are still unselected at termination,
+so $F_g\ge md/2$. Instead ground the $k$ outer ports. Each room
+client there costs at most $L$, each central-room client at most
+$d+k+L$, and the paths contribute $O_k(d^2+R^2)$. Since $ad=O_k(nL)$,
+the total is $O_k(nL)$. The resulting ratios have order at least
+$d/L$, as claimed. In all the dense and sparse examples the strict
+first-step comparisons and upper bounds on the attainable costs persist
+for equal finite strengths $n^3$ by \eqref{eq:noise}; the lower bounds
+on final greedy costs still hold by monotonicity. This finishes the
+proof of Theorem~\ref{thm:pin}.
 
 \section{Two shifted guarantees for finite-strength leaders}\label{sec:mp}
 Here we take the precise conventions of Mackin and Patterson

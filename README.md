@@ -41,11 +41,13 @@ A six-coordinate encoder with 27 constant blocks and 19 cyclic blocks proves $\T
 
 [Paper (PDF)](nine-antihole/NineteenCycles.pdf) · [LaTeX](nine-antihole/NineteenCycles.tex) · [Certificate](nine-antihole/words.txt) · [Verifier](nine-antihole/verify.py) · [Lean: encoder and recurrence](nine-antihole/Lean/)
 
-## [Finite-energy Pauli partners for every finite family of quadratures](finite-energy-pauli/)
+## [Schwartz Pauli partners for every finite family of quadratures](finite-energy-pauli/)
 
-For any finite choice of position–momentum quadratures, two orthogonal pure states of finite oscillator energy have identical probability laws in every chosen direction. The proof addresses the finite-energy question in [Fang and Hou, §5.4](https://arxiv.org/pdf/2612.01046#page=12) and obtains every fixed oscillator Sobolev order $1\le s<3/2$. It does not establish the Schwartz case.
+For any finite set of homodyne angles there are orthogonal pure states, related by reflection, with identical probability laws in every chosen direction. Their wave functions and all derivatives decay faster than every inverse power. This strengthens the finite-energy result below and addresses both regularity questions in [Fang and Hou, §5.4](https://arxiv.org/pdf/2612.01046#page=12).
 
-[Paper (PDF)](finite-energy-pauli/FiniteEnergy.pdf) · [LaTeX](finite-energy-pauli/FiniteEnergy.tex)
+[Schwartz paper (PDF)](finite-energy-pauli/Schwartz.pdf) · [LaTeX](finite-energy-pauli/Schwartz.tex) · [Lean: Laurent correction](finite-energy-pauli/LaurentCorrection.lean) · [Lean: packet pairing](finite-energy-pauli/PacketRouting.lean)
+
+[Earlier finite-energy proof (PDF)](finite-energy-pauli/FiniteEnergy.pdf) · [LaTeX](finite-energy-pauli/FiniteEnergy.tex)
 
 ## [Four translates of one window for uniform Gabor phase retrieval](four-translates/)
 

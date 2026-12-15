@@ -73,6 +73,12 @@ For any nondense family of directions whose closure has positive measure, the sh
 
 [Paper (PDF)](rank-moments/RankMoments.pdf) · [LaTeX](rank-moments/RankMoments.tex) · [Lean: signed spectrum](rank-moments/Lean/SignedKernel.lean)
 
+## [Finite and infinite ranks on prescribed quadrature arcs](infinite-partners/)
+
+A pure state can have **exactly the same quadrature laws as an infinite-rank state** on any prescribed proper closed arc of positive length, but nowhere else. Their supports can be orthogonal. More generally, for any smaller finite rank $q$ and any larger rank, such a pair exists with combined tail probability of order $R^{1-2q}$ uniformly over all directions.
+
+[Paper (PDF)](infinite-partners/InfinitePartner.pdf) · [LaTeX](infinite-partners/InfinitePartner.tex) · [Lean: propagation and frame energy](infinite-partners/FrameEnergy.lean)
+
 ## [A power gap for invisible finite-rank operators](power-gap/)
 
 For a rank-$n$ self-adjoint operator invisible throughout an angular interval, either the range has a collective probability tail at least of order $R^{-(n-3)}$ on every interior direction, or **each nonzero vector** has a strictly positive, finite tail coefficient at power $R^{-(n-2)}$ in every direction. In the second case a real polynomial reconstructs the operator and determines the exact coincidence arc. Both powers occur for every $n\ge4$.

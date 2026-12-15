@@ -1,0 +1,577 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite and infinite ranks on prescribed quadrature arcs},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T_\pi}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\bk}{\mathsf B}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\eps}{\varepsilon}
+\title[Finite and infinite ranks on quadrature arcs]{Finite and infinite ranks on prescribed\\quadrature arcs}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+For each positive integer $q$ we construct a state of rank $q$
+and a state of infinite rank whose quadrature laws coincide on
+exactly a prescribed proper closed arc of positive length. The
+supports of the two states are orthogonal. The infinite rank may
+be replaced by any finite rank larger than $q$. The sum of the
+two probabilities outside $[-R,R]$ is comparable to $R^{1-2q}$,
+uniformly in the quadrature. A tridiagonal system with a finite
+negative index produces the states. Its signed spectral measure
+has $2q$ vanishing moments; a Hermite interpolation formula gives
+the first nonzero angular profile and excludes all additional
+coincidences.
+\end{abstract}
+\maketitle
+
+\section{The unrestricted partner}
+
+On $L^2(\R;\C)$ let $Q$ be multiplication by $x$ and $P=-\ii\,d/dx$.
+For a self-adjoint trace-class operator $K$, put
+\[
+ X_\theta=Q\cos\theta+P\sin\theta,\qquad
+ \nu_{K,\theta}(D)=\tr\big(K\,1_D(X_\theta)\big)
+\]
+for Borel sets $D$. We consider angles in $\T=\R/\pi\mathbb Z$:
+changing a lift by $\pi$ reflects the law. A state is a positive
+trace-class operator of trace one. Its support is the closure of
+its range.
+
+\begin{theorem}\label{main}
+Let $1\le q<p\le\infty$ with $q$ finite, and let $I$ be a proper
+closed arc of positive length in $\T$. There are states $\rho,\sigma$
+of ranks $q,p$, respectively, with orthogonal supports, such that
+\begin{equation}\label{arc}
+          \nu_{\rho,\theta}=\nu_{\sigma,\theta}
+                       \quad\Longleftrightarrow\quad\theta\in I.
+\end{equation}
+For some $c,C,R_0>0$, all $\theta\in\T$ and all $R\ge R_0$,
+\begin{equation}\label{weak}
+ c R^{1-2q}\le \nu_{\rho+\sigma,\theta}(\{|x|>R\})
+                               \le C R^{1-2q}.
+\end{equation}
+In particular both laws have finite absolute moments of every
+order $0\le s<2q-1$ in every direction. The common law on the
+arc has infinite absolute moment of order $2q-1$.
+\end{theorem}
+
+For instance a pure state can agree with a state of infinite
+rank throughout a prescribed interval of quadratures, yet disagree
+at every angle outside its closure. Even a measurement that
+distinguishes the two states perfectly is available: project onto
+the support of the pure state. The assertion at infinite rank is
+about the difference operator itself. Adding the same positive
+operator to both sides of a finite-rank example cannot give this
+conclusion.
+
+Density of the directions is necessary and sufficient for
+unrestricted tomography \cite{KS}. For a state of rank at most
+$q$, a finite absolute moment of order $2q-1$ in one observed
+direction suffices for uniqueness against arbitrary states when
+the closure of the directions has positive measure \cite[Theorem 1]{RM}.
+The counterexamples in \cite[Theorem 2]{RM} attain all smaller
+orders with ranks $q,q+1$. The cubic classification \cite{CA}
+gives exact coincidence arcs for the first such ranks, $1,2$.
+Here neither the next rank nor any finite upper bound on the
+competing rank is required, even with a uniform tail estimate
+at the critical power.
+
+The proof begins with a chain of $2q+1$ coordinates with a
+reversal form. Coupling further coordinates at the two ends adds
+positive directions but no new negative ones. The main estimate
+keeps the resulting frame bounded after a power rescaling, also
+when the extra coordinates have accumulating frequencies. A
+second rescaling identifies the first nonzero term of the
+measured characteristic functions.
+
+\section{The frame}
+
+Write $m=p-q-1$ if $p$ is finite, and $m=\infty$ otherwise.
+Use the Hilbert space
+\[
+ \sH=\C^{2q+1}\oplus\ell^2(\mathcal L)
+\]
+where $\mathcal L$ has $m$ elements and can be empty. Denote the
+basis vectors of the chain by $e_0,\ldots,e_{2q}$ and the other
+basis vectors by $a_l$, $l\in\mathcal L$. Let
+\[
+ Je_j=e_{2q-j},\qquad Ja_l=a_l,\qquad
+ De_j=(q-j)e_j,\qquad Da_l=0 .
+\]
+Thus $J$ has positive and negative dimensions $p$ and $q$.
+Off the chain set $e_{-1}=e_{2q+1}=0$. Take distinct real numbers
+$\alpha_l\in[3,4]$ and real $b_l\ne0$ with $\sum b_l^2$ sufficiently
+small. Define a bounded operator $M$ by
+\begin{align}
+ M e_j &=e_{j-1}+e_{j+1}+1_{j=2q}\sum_l b_l a_l ,
+          & M a_l &=\alpha_l a_l+b_l e_0 .              \label{M}
+\end{align}
+In particular $M^*J=JM$ and $D^*J=-JD$.
+
+\begin{lemma}\label{split}
+There is a direct sum into two closed $M$-invariant,
+$J$-orthogonal subspaces $\sH_-$ and $\sH_+$. The form $J$ is
+uniformly negative on $\sH_-$ and uniformly positive on $\sH_+$.
+The first space is spanned by $q$ eigenvectors at distinct isolated
+real eigenvalues, disjoint from the spectrum on the second space.
+Moreover $e_0$ is cyclic for $M$.
+\end{lemma}
+\begin{proof}
+At zero coupling the restriction to the chain is the adjacency
+matrix of a path. For $k=1,\ldots,2q+1$ its eigenvalue and
+eigenvector entries are
+\[
+ 2\cos\frac{k\pi}{2q+2},\qquad
+            \sin\frac{(j+1)k\pi}{2q+2}\quad(0\le j\le2q).
+\]
+The reversal acts by $(-1)^{k+1}$. Draw disjoint small circles
+around the $q$ even-index eigenvalues, separated also from
+$[3,4]$. For small coupling the resolvent on these circles is
+norm-close to its original value by a Neumann series. Their
+Riesz projections, obtained by integrating $(z-M)^{-1}/(2\pi\ii)$
+counterclockwise, are close to the original rank-one projections,
+hence have rank one. They are $J$-self-adjoint by reflection of
+the contours and $M^*J=JM$. Their sum $\Pi$ thus has uniformly
+negative range and uniformly positive kernel by norm closeness
+to the original negative projection. This gives the claimed
+splitting. In the equivalent Hilbert norm defined by
+\[
+                        J(\id-2\Pi)
+\]
+the operator $M$ is self-adjoint, so in particular its spectrum
+is real.
+
+The closed cyclic span of $e_0$ contains the whole chain by
+\eqref{M}, then $\sum b_l a_l$ and all $\sum b_l\alpha_l^k a_l$,
+$k\ge0$. A vector perpendicular to these last vectors yields a
+finite measure on $[3,4]$ with all moments zero, since the weights
+are products of two square-summable sequences. By polynomial
+density and the distinct locations, every weight is zero.
+This proves cyclicity.
+\end{proof}
+
+Let $U(x)$ be the operator with columns $F_j(x)$ and $N_l(x)$
+specified by $U(0)=\id$ and
+\begin{align}
+ F_j'&=\ii\left(F_{j+1}+x^2 F_{j-1}
+                  +1_{j=2q}x^{q+1}\sum_l b_l N_l\right),
+                 \qquad F_{-1}=F_{2q+1}=0,              \label{frame}\\
+ N_l'&=\ii\left(\alpha_l x N_l+b_l x^{q+1}F_0\right).   \notag
+\end{align}
+The system is an equation $U'=U L(x)$ with a bounded-operator
+polynomial $L$. The integral equation solved by iteration on
+bounded disks gives an entire solution, invertible everywhere
+by the inverse equation. Directly $L(x)^*J+JL(x)=0$ for real
+$x$. Therefore $U(x)^*JU(x)=J$ there, by uniqueness for the
+differentiated equation.
+
+\begin{lemma}\label{bounded}
+Write $F=F_0$. For $|x|\ge1$,
+\[
+    \|F_j(x)\|\le C |x|^{j-q},\qquad
+    \|F^{(k)}(x)\|\le C_k |x|^{k-q}\quad (0\le k\le q).
+\]
+The vectors $F(x)$, $x\in\R$, span a dense subspace of $\sH$.
+\end{lemma}
+\begin{proof}
+For a nonzero scalar $z$ let $S_z e_j=z^{q-j}e_j$ and
+$S_z a_l=a_l$. For real $x\ne0$, $Y(x)=U(x)S_x$ satisfies
+\begin{equation}\label{scaled}
+ Y^*JY=J,\qquad Y'=YB,\qquad B=\ii xM+x^{-1}D .
+\end{equation}
+The rescaling exactly balances both chain terms and the coupling.
+
+For large $|x|$ take the projection $\Pi(x)$ of $B/(\ii x)$
+given by the same contours as in Lemma~\ref{split}. This operator
+inside the contours is $M-\ii x^{-2}D$ before projection;
+its resolvent depends analytically on $x^{-2}$ near zero.
+Thus $\Pi(x)=\Pi+O(|x|^{-2})$, $\Pi'(x)=O(|x|^{-3})$ and
+$[\Pi(x),B]=0$. It is again $J$-self-adjoint, since $-\ii D$
+is. Put
+\[
+                  H(x)=(\id-2\Pi(x))J .
+\]
+This is a uniformly positive bounded operator: its limit is
+$J[J(\id-2\Pi)]J$. As $BJ+JB^*=0$, the energy satisfies
+\[
+         (Y H Y^*)'=-2Y\Pi'(x)JY^*.
+\]
+Consequently each quadratic form of $Y H Y^*$ has absolute
+derivative bounded by $C|x|^{-3}$ times itself. Integration from
+a fixed point on either tail bounds $\|Y\|$, proving the first
+estimate. For the second, differentiation of \eqref{frame}
+expresses $F^{(k)}$, $k\le q$, as a combination of $F_j$,
+$j\le k$, with polynomial coefficients of degrees at most
+$k-j$, by induction.
+
+If a vector is perpendicular to $F(x)$ for all real $x$, then
+\eqref{frame} successively gives perpendicularity to all $F_j$.
+The scalar projections of $N_l$ onto this vector are then
+$c_l e^{\ii\alpha_l x^2/2}$ with $(c_l)\in\ell^2$. The last
+chain equation gives $\sum b_l c_l e^{\ii\alpha_l x^2/2}=0$.
+This is the Fourier transform, on a half-line, of a finite
+compactly supported measure. Analyticity and polynomial density
+give $c_l=0$ for all $l$. Evaluation at zero proves the claim.
+\end{proof}
+
+\section{The operator and its angular gap}
+
+Set
+\begin{equation}\label{kernel}
+ K(x,y)=F(y)^*J F(x) .
+\end{equation}
+Thus $K=V^*JV$ where $V f=\int_{\R}\overline{F(y)}f(y)\,dy$
+uses conjugation in the given basis and $J$ is real symmetric.
+Lemma~\ref{bounded} makes $V$ Hilbert--Schmidt with dense range,
+so $K$ is self-adjoint and trace class. Its sign counts are exactly
+$(p,q)$: the form pulls back from $J$, and any finite list of
+strictly positive or strictly negative orthonormal directions for
+$J$ can be approximated in the range of $V$ with the strict sign
+preserved on its span. Also $K(x,x)=0$ by $U^*JU=J$, so
+$\tr K=0$ by the Hilbert--Schmidt factorization.
+
+Write $K_h(u)=K(u+h/2,u-h/2)$ and
+$\widehat K_h(\xi)=\int e^{-\ii \xi u}K_h(u)\,du$.
+These sections are in $L^1$ and continuous there in $h$.
+The Weyl formula $e^{-\ii(\xi Q-hP)}v(y)=e^{-\ii\xi(y+h/2)}v(y+h)$
+and the factorization give
+\begin{equation}\label{weyl}
+      \mathcal A(\xi,h):=\tr(K e^{-\ii(\xi Q-hP)})
+                            =\widehat K_h(\xi).
+\end{equation}
+Let $a=\min\operatorname{spec} M$, $b=\max\operatorname{spec} M$, where
+$\operatorname{spec} M$ denotes the spectrum.
+
+\begin{lemma}\label{band}
+For $h>0$, $\widehat K_h$ vanishes outside $(ha,hb)$, including
+at the endpoints.
+\end{lemma}
+\begin{proof}
+Extend the section analytically in $u=z$, using the reflected
+left factor $F(\bar z-h/2)^*$. For $|z|\ge1$ propagate the row
+\[
+     F(\bar z-h/2)^* J U(z+s) S_z,\qquad -h/2\le s\le h/2 .
+\]
+At the left endpoint the row is $z^{-q}e_{2q}^*$, because
+$U(\bar w)^*J U(w)=J$ by analytic continuation. Its coefficient
+matrix is
+\[
+    S_z^{-1}L(z+s)S_z=\ii zM+O_h(1)
+\]
+in operator norm by \eqref{frame}. In the equivalent Hilbert
+norm of Lemma~\ref{split}, the propagator of the leading term over
+a length $t\ge0$ has norm at most
+$\exp(t\max_{\lambda\in[a,b]}(-\lambda\im z))$.
+Variation of constants and Gr\"onwall, using the dual norm for
+rows, give
+\[
+ |K_h(z)|\le C_h |z|^{-2q}
+          \exp\big(h\max_{\lambda\in[a,b]}(-\lambda\im z)\big).
+\]
+Here taking the first column costs the second factor $|z|^{-q}$.
+For $\xi>hb$ shift the Fourier integral down by $\ii R$.
+The vertical sides tend to zero for fixed $R$ and the horizontal
+line has integral bounded by $C_h R^{1-2q}e^{-R(\xi-hb)}$
+for $R\ge1$. Send $R$ to infinity. Moving up gives vanishing for
+$\xi<ha$, and continuity gives the two endpoints.
+\end{proof}
+
+\section{The first nonzero profile}
+
+We use the following signed form of the quadrature remainder
+formula. The continuity needed below will come from Fourier
+inversion, not from a hypothesis of finitely many knots.
+
+\begin{lemma}\label{peano}
+Let $\mu$ be a nonzero finite real signed measure with compact
+support, whose negative part is concentrated on at most $q$
+points, and suppose that
+\[
+ \int r^k\,d\mu(r)=0\quad(0\le k<2q),\qquad
+                         \int r^{2q}\,d\mu(r)=1 .
+\]
+Then the continuous extension at zero of
+\[
+                 G(X)=X^{-2q}\int e^{\ii Xr}\,d\mu(r)
+\]
+belongs to $L^1(\R)$ and
+\[
+                 \widehat G(w)=2\pi(-1)^q\bk(w),
+\]
+where $\bk$ is continuous, strictly positive in the interior of
+the convex hull of $\supp\mu$, and zero elsewhere.
+\end{lemma}
+\begin{proof}
+The moment conditions and $2q\ge2$ give the first assertion.
+If $t_1,\ldots,t_k$ support the negative part with $k<q$,
+integrating $\prod_{j=1}^k(r-t_j)^2$ gives a contradiction to
+the moment conditions and mutual singularity of the two parts.
+Thus $k=q$. Write
+\[
+       \omega(r)=\prod_{j=1}^q(r-t_j)^2,\qquad
+       \mathbf t=(t_1,t_1,\ldots,t_q,t_q).
+\]
+For $f(r)=e^{\ii Xr}$ subtract its Hermite interpolant of degree
+less than $2q$ at these doubled nodes. The interpolant has zero
+integral. The remainder vanishes at the negative nodes and equals
+$\omega(r)[\mathbf t,r]f$ at the remaining points, using divided
+differences. To see the latter identity, interpolate also at $r$:
+the two interpolants differ by a multiple of $\omega$, and the
+leading coefficient of the new one is the indicated divided
+difference.
+
+For a list $(s_0,\ldots,s_d)$ the divided difference is
+\[
+ [s_0,\ldots,s_d]f
+    =\int_{\substack{u_j\ge0\\\sum_{j=0}^d u_j=1}}
+        f^{(d)}\!\left(\sum_{j=0}^d u_j s_j\right)\,du_1\cdots du_d .
+\]
+Indeed for distinct nodes, integrate first in $u_d$ with
+$u_0=1-\sum_{j=1}^d u_j$ to obtain the divided difference
+recursion. Coalescing nodes gives the formula for repetitions:
+the coefficients in the Newton interpolant have limits by the
+integral, and the limiting interpolation conditions include the
+first derivative at each doubled node by taking difference quotients.
+
+It follows that $(-1)^qG$ is the positive-exponent Fourier
+transform of a positive measure. It is obtained by mixing the
+simplex measures in this display for $(\mathbf t,r)$, pushed
+forward by $u\mapsto\sum u_j s_j$, against
+$\omega(r)\,d\mu_+(r)$, with $\mu_+$ the positive part.
+Fourier inversion gives its continuous density $\bk$.
+The measure lies in the claimed convex hull. For any interior
+point $w$ of that hull, except possibly $w=t_1$ when $q=1$,
+there is a positive-measure set of choices
+of $r$ for which $w$ lies strictly between the extreme nodes of
+$(\mathbf t,r)$. In fact if $w$ is between two of the $t_j$ this
+holds for every $r$; if not, take $r$ on the required side of
+$w$ in the positive support. When there is only one negative node and $w=t_1$, a separate
+check is needed:
+the simplex at $(t_1,t_1,r)$ has density tending to
+$1/|r-t_1|$ at $t_1$ from the side of $r$.
+Taking $r$ bounded away from $t_1$ on either side therefore
+gives positivity at $t_1$ by continuity.
+In the strict interior case choose one such $r$ in the support
+of the mixing measure. A small ball inside the simplex mapping
+across $w$ contributes a density bounded below near $w$, uniformly
+for $r$ in a sufficiently small neighborhood. This proves strict
+positivity. Continuity gives zero at the endpoints.
+\end{proof}
+
+Let $E_M$ be the spectral resolution of $M$ in the equivalent
+Hilbert structure of Lemma~\ref{split}. The measure
+\[
+                      \mu(D)=e_0^*J E_M(D)e_0
+\]
+is real and has negative part supported on at most $q$ points.
+Indeed it is a difference of the positive spectral measures of
+the two components of $e_0$ in the definite subspaces, and those
+measures have disjoint supports. Cyclicity implies that the
+support of $\mu$ is the entire spectrum. Moreover
+\[
+ \int r^k\,d\mu(r)=e_{2q}^* M^k e_0
+      =\begin{cases}0&0\le k<2q,\\1&k=2q,\end{cases}
+\]
+since the first path from $e_0$ to $e_{2q}$ takes exactly
+$2q$ chain steps. We use $G,\bk$ from Lemma~\ref{peano} for this
+measure.
+
+\begin{proposition}\label{profile}
+Uniformly in $w\in\R$,
+\begin{equation}\label{limit}
+        h^{1-2q}\widehat K_h(hw)\ \longrightarrow\
+                  2\pi(-1)^q\bk(w)\qquad(h\downarrow0).
+\end{equation}
+In particular $Z(K)=\{\theta:\nu_{K,\theta}=0\}$ is precisely
+the closed arc complementary to
+$\{\theta\in(0,\pi):-\cot\theta\in(a,b)\}$.
+\end{proposition}
+\begin{proof}
+Put $g_h(X)=h^{-2q}K_h(X/h)$. For fixed $X\ne0$ the scaled
+propagation in Lemma~\ref{band} with $z=X/h$ takes place over
+length $h$. After changing to a unit interval its coefficient
+is $\ii XM+O_X(h)$ by \eqref{frame}. Thus
+\[
+      g_h(X)\longrightarrow X^{-2q}e_{2q}^* e^{\ii XM} e_0
+                         =G(X).
+\]
+The convergence holds in $L^1(dX)$. For $|X|\ge1$ and $0<h\le1$
+the two real arguments have modulus at least $|X|/(2h)$, so
+Lemma~\ref{bounded} gives $|g_h(X)|\le C|X|^{-2q}$.
+For $|X|\le1$ use the scaling $S_{1/h}$ rather than $S_{X/h}$:
+the coefficient
+$h S_{1/h}^{-1} L(X/h+hs) S_{1/h}$ on $|s|\le1/2$ is uniformly
+bounded. The initial row contributes $h^q$ and reading the first
+column contributes another $h^q$, giving $|g_h(X)|\le C$.
+
+Now $\widehat g_h(w)=h^{1-2q}\widehat K_h(hw)$, proving
+\eqref{limit}. For $\sin\theta\ne0$ the ray
+$\xi=-h\cot\theta$ in \eqref{weyl} gives the characteristic
+function of the signed law at frequency $-h/\sin\theta$.
+Lemma~\ref{band} and conjugate symmetry give vanishing throughout
+each ray outside the open cone. Equation~\eqref{limit} excludes all
+other angles. The position law vanishes by the kernel diagonal.
+\end{proof}
+
+\section{A uniform critical tail}
+
+Write $s=2q-1$. We prove
+\begin{equation}\label{uniform}
+            T_\theta(R):=\nu_{|K|,\theta}(\{|x|>R\})
+                         \asymp R^{-s}
+\end{equation}
+uniformly in $\theta$. The absolute value denotes the operator
+$|K|=(K^2)^{1/2}$, not the variation of its signed law.
+
+\subsection*{Upper bound}
+We have $|K|\le C V^*V$. Indeed $K\le V^*V$ and
+$|K|=K+2K_-$ with $K_-$ the negative part. Its $q$ eigenvectors
+lie in the range of $V^*$ by $K=V^*JV$, so its quadratic form
+is bounded by a fixed multiple of $\|Vf\|^2$.
+The law of $V^*V$ is the sum of the laws of the scalar components
+of $F$, by expanding $V^*$ in the given basis.
+
+Let $\eta_R(x)=\eta(x/R)$ with $\eta$ smooth, compactly supported
+and one on $[-1,1]$. By Lemma~\ref{bounded},
+\[
+  \|(1-\eta_R)F\|_2^2\le C R^{1-2q},\qquad
+  \|X_\theta^q(\eta_R F)\|_2^2\le C R\qquad(R\ge1)
+\]
+in vector-valued $L^2$. Indeed commuting positions and derivatives
+in $X_\theta^q$ gives terms $x^j\partial_x^k$ with $j+k\le q$
+and uniformly bounded coefficients. Each term applied to
+$\eta_R F$ is bounded pointwise uniformly in $R$ and supported
+on an interval of length $O(R)$. The spectral tail projection
+of $\eta_R F$ has squared norm at most $R^{-2q}$ times the
+second bound. This proves the upper estimate in \eqref{uniform}.
+
+\subsection*{Lower bound}
+Let $K^\theta$ denote the kernel of the operator after rotation
+to the position representation at angle $\theta$.
+Using $e^{-\ii\theta(P^2+Q^2)/2}$ for that rotation, set
+\[
+       \mathcal A_\theta(\xi,h)
+       =\mathcal A(\xi\cos\theta+h\sin\theta,\
+                                h\cos\theta-\xi\sin\theta).
+\]
+This is the Weyl transform of $K^\theta$. Equivalently the
+section $K^\theta_h$ defined as in \eqref{weyl} has Fourier
+transform $\mathcal A_\theta(\cdot,h)$. In any spectral
+expansion, the signed sum defining this section converges in
+$L^1$ for every $h$ by Cauchy--Schwarz. If $d_\theta$ is the
+density of the law of $|K|$ in this direction then
+\begin{equation}\label{point}
+    |K^\theta_h(u)|\le
+    \sqrt{d_\theta(u+h/2)d_\theta(u-h/2)}
+\end{equation}
+almost everywhere for each $h$.
+
+By \eqref{limit} and conjugate symmetry,
+\[
+ h^{-s}\mathcal A_\theta(hw,h)\longrightarrow
+ L_\theta(w)=2\pi(-1)^q |v|^s\,
+      \bk\!\left(\frac{w\cos\theta+\sin\theta}{v}\right),
+ \quad v=\cos\theta-w\sin\theta ,
+\]
+with value zero when $v=0$. Convergence is uniform over angles
+for $w$ in compact sets by \eqref{limit}; when $v=0$ use
+$\mathcal A(\xi,0)=0$. The limit is continuous in $(\theta,w)$.
+For each $\theta$ it vanishes on a nonempty open interval and
+is nonzero on another: the rotated slope map is a bijection on
+the projective line. Hence $L_\theta$ is not a polynomial.
+
+For each angle choose finitely many real points $w_j$ and
+coefficients $\gamma_j$ such that
+\[
+ \sum_j\gamma_j w_j^k=0\quad(0\le k<2q),\qquad
+                     \sum_j\gamma_j L_\theta(w_j)\ne0 .
+\]
+For instance interpolate at $2q$ points and test at one more.
+By compactness and continuity finitely many such tests suffice,
+with some uniform $c_0>0$ such that at least one test gives
+\[
+         \left|\sum_j\gamma_j\mathcal A_\theta(hw_j,h)\right|
+                  \ge c_0 h^s
+\]
+at every angle for all sufficiently small $h>0$.
+Take $h=\delta/R$ for a fixed small $\delta>0$. On $|u|\le2R$,
+Taylor cancellation gives
+$|\sum_j\gamma_j e^{-\ii h w_j u}|\le C h^{2q}|u|^{2q}$.
+By \eqref{point} and the upper estimate,
+\[
+ \int_{|u|\le2R}|u|^{2q}|K^\theta_h(u)|\,du\le C R.
+\]
+Indeed bound the geometric mean by the arithmetic mean and
+integrate the resulting shifted densities, using
+$\int_{|u|\le3R}|u|^{2q}d_\theta(u)\,du=O(R)$ by the
+tail integral formula. On $|u|>2R$ the $L^1$ norm of the
+section is at most $T_\theta(R)$, again by \eqref{point}.
+Consequently
+\[
+       c_0 h^s\le C h^{2q} R+C T_\theta(R).
+\]
+Choose $\delta$ small to absorb the first term. This proves
+\eqref{uniform}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For the operator constructed above, normalize its negative and
+positive parts by their common nonzero trace to obtain $\rho$
+and $\sigma$. Their supports are orthogonal, their difference
+in the order $\sigma-\rho$ is proportional to $K$, and their sum
+is proportional to $|K|$. The claims follow for the arc in
+Proposition~\ref{profile}. The moment assertions follow by
+integrating the tails and using equality on the arc.
+
+For any prescribed $I$, first rotate one interior point to zero.
+Under the coordinate $-\cot\theta$ its complement is a bounded
+open interval. A dilation and a quadratic phase take $(a,b)$
+to that interval: for $d>0$, $c\in\R$, the unitary
+$f(x)\mapsto\sqrt d\,e^{\ii c x^2/2}f(dx)$ changes slopes
+$w$ to $c+d^2w$ by \eqref{weyl}. Undo the rotation.
+Each of these unitaries transforms $X_\theta$ to a nonzero
+real linear combination of $Q,P$ with coefficient length bounded
+above and below away from zero uniformly in $\theta$. Thus
+\eqref{uniform} is preserved up to constants.
+\end{proof}
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{CA}
+E. Choudhary,
+\emph{Cubic equations and exact coincidence arcs in quantum homodyne tomography},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/6349f36e64e263c2421141d10220915d2c707d88/cubic-arcs/CubicArcs.pdf}{Manuscript}.
+\bibitem{RM}
+E. Choudhary,
+\emph{Sharp moment thresholds for quadrature tomography at bounded rank},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/0fd9f2b3941cd5516e5551c46d8d9c6c89523602/rank-moments/RankMoments.pdf}{Manuscript}.
+\bibitem{KS}
+J. Kiukas and J. Schultz,
+\emph{Informationally complete sets of Gaussian measurements},
+J. Phys. A \textbf{46} (2013), 485303.
+\href{https://doi.org/10.1088/1751-8113/46/48/485303}{doi:10.1088/1751-8113/46/48/485303}.
+\end{thebibliography}
+\end{document}

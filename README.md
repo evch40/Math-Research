@@ -21,6 +21,10 @@ One fixed window and nested grids of intensity measurements recover every comple
 
 [Paper (PDF)](spectrogram/FiniteSpectrogram.pdf) · [LaTeX](spectrogram/FiniteSpectrogram.tex) · [Implementation](spectrogram/spectrogram.py) · [Checks](spectrogram/verify.py)
 
+## [Asymptotic capacity of multichannel conflict-avoiding codes](multichannel-codes/)
+
+For deterministic channel access without feedback, we prove the upper coefficient in [Wong et al., Conjecture 1](https://arxiv.org/pdf/2602.22081v2#page=40) for every fixed number of channels $2\le M\le w$. A matching construction proves the conjectured limit superior for $M\le w\le2M$. The general lower bound is not established in this note.
+
 ## Acknowledgment
 
 ChatGPT 6.3 Astra was used in the development of this research.

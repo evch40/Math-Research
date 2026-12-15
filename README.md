@@ -55,6 +55,12 @@ For any finite set of homodyne angles there are orthogonal pure states, related 
 
 [Earlier finite-energy proof (PDF)](finite-energy-pauli/FiniteEnergy.pdf) · [LaTeX](finite-energy-pauli/FiniteEnergy.tex)
 
+## [One bit per setting in pure-state tomography](sparse-times/)
+
+One binary observation on a fresh copy at each of a sequence of distinct times tending to zero suffices for almost-sure recovery of every pure state on the line, up to phase. A single moving threshold works, even as it tends to positive infinity. The design is nonadaptive and uses infinitely many copies. The theorem gives no sample complexity bound.
+
+[Paper (PDF)](sparse-times/SparseTimes.pdf) · [LaTeX](sparse-times/SparseTimes.tex) · [Lean: geometric estimates](sparse-times/Lean/EscapingMass.lean)
+
 ## [Phase retrieval from one half-line at a positive-measure set of times](positive-times/)
 
 The position density on one spatial half-line at a positive-measure set of times determines arbitrary square-integrable initial data up to constant phase for a one-dimensional stationary Schrödinger equation with a bounded real potential plus a finite signed measure. In the free case, any positive-measure set of quadrature angles determines a pure state, even from one side of the outcome axis.

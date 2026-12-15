@@ -1,0 +1,577 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One bit per setting in pure-state tomography},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T_\pi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dpak}{\dim_{\mathrm P}}
+\newcommand{\dbox}{\overline{\dim}_{\mathrm B}}
+\newcommand{\dhaus}{\dim_{\mathrm H}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_2}
+\newcommand{\hs}{H^{1/2}}
+\newcommand{\hneg}{H^{-1/2}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cct}{C_c^\infty}
+\newcommand{\W}{\mathcal W}
+\newcommand{\meas}{\mathcal M}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\Um}{U_{b,\mu}}
+\newcommand{\ball}{\mathcal B}
+\newcommand{\pot}{\mathcal V}
+\newcommand{\ev}{\mathsf E}
+\newcommand{\score}{\mathsf S}
+\title[One bit per setting]{One bit per setting in pure-state tomography\\ at a sequence of times tending to zero}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+There is a strictly decreasing sequence of positive times tending
+to zero at which one binary observation on a fresh copy per time
+suffices for strongly consistent estimation of every pure state
+on the line. One may use a single moving threshold tending to
+positive infinity, or a shrinking interval escaping in the same
+direction. The design is nonadaptive and works for every known
+stationary potential that is the sum of a bounded real function
+and a finite signed measure. In particular, one bit per homodyne
+angle suffices with only one accumulation angle. We bound the
+contribution of weakly escaping mass to alternating threshold
+tests by combining compactness of localized free propagation
+with a phase-space ordering argument. A finite-cover construction
+then gives robustness to prescribed, possibly unreported,
+perturbations of the settings. The result is asymptotic; it
+does not give a sample complexity bound.
+\end{abstract}
+\maketitle
+
+\section{The experiment}
+
+Let $\mathcal H=L^2(\R;\C)$ with phase distance
+$d(f,g)=\min_{|\lambda|=1}\norm{f-\lambda g}$. Let $b$ be a
+real bounded measurable function and $\mu$ a real finite signed
+Borel measure on $\R$. Write $\Um(t)=e^{-\ii tH_{b,\mu}}$, where
+$H_{b,\mu}$ has form
+\[
+ \tfrac12\norm{h'}^2+\int b|h|^2\,dx+\int |h|^2\,d\mu,
+ \qquad h\in H^1(\R).
+\]
+The estimate $\|h\|_\infty^2\le 2\norm h\norm{h'}$ makes this
+a closed semibounded form and the last integral uses the continuous
+representative. For a unit vector $f$, a binary experiment at $(t,D)$
+gives the indicator that a position measurement on $\Um(t)f$
+falls in $D$. The success probability is
+\[
+ p_{t,D}(f;b,\mu)=\norm{\mathbf1_D\Um(t)f}^2 .
+\]
+We use the same notation for arbitrary $f$, omitting the potential
+when understood. Different experiments use independent copies.
+
+\begin{theorem}\label{main}
+There are rational times $t_n\downarrow0$, strictly decreasing
+and positive, and rational endpoints $a_n\to+\infty$,
+$c_n>a_n$ with $c_n-a_n\to0$ and $\alpha_n\in\{a_n,c_n\}$, such that either of the designs
+\begin{equation}\label{design}
+ D_n=(\alpha_n,\infty)\quad\text{for all }n,\qquad\text{or}\qquad
+ D_n=(a_n,c_n)\quad\text{for all }n
+\end{equation}
+has the following properties.
+\begin{enumerate}
+\item For every allowed potential there are estimators $\widehat
+ f_N$ taking unit-vector values, based on the first $N$ binary
+ outcomes, such that
+ \[
+   d(\widehat f_N,f)\longrightarrow0\quad\text{almost surely}
+   \qquad\text{for every unit vector }f.
+ \]
+\item For arbitrary $f,g\in\mathcal H$, equality of the numbers
+ $p_{t_n,D_n}(f)$ and $p_{t_n,D_n}(g)$ on any tail implies $d(f,g)=0$.
+\end{enumerate}
+There are positive tolerances $\delta_n$ such that both conclusions
+remain true if the times and finite endpoints are changed by less
+than $\delta_n$ at index $n$. The tolerance intervals for the times can
+be taken disjoint. The estimators need not know the
+changes. In part~2 the changes may even differ between the two
+sequences of observations. The potential is common to the two
+states and known to the estimator; the design does not depend
+on it.
+\end{theorem}
+
+The perturbations here are deterministic. Each measurement in
+part~1 supplies a single random bit, not a probability given to
+arbitrary precision. The theorem uses infinitely many copies,
+and gives neither a practicable acquisition rate nor uniform
+recovery under fixed error in the probabilities. Indeed, for any
+fixed $f$ these probabilities tend to zero by strong continuity
+and the escape of the detectors. The finite construction below can
+require very many nearly equal, but distinct, times.
+
+\begin{corollary}\label{hom}
+In the free case, one binary event per quadrature angle suffices
+for almost sure recovery of all pure states, in the sense of
+Theorem~\ref{main}. The angles can be strictly decreasing to zero
+and rational multiples of $\pi$. The event may be exceedance of
+a threshold tending to $+\infty$.
+\end{corollary}
+\begin{proof}
+For position $Q$, momentum $P=-\ii\partial_x$ and $U(t)=e^{-\ii tP^2/2}$,
+$U(t)^*QU(t)=Q+tP$. For $|\theta|<\pi/2$, the law of
+$X_\theta=Q\cos\theta+P\sin\theta$ is therefore the position law
+at $t=\tan\theta$ dilated by $\cos\theta$. Choose such times inside
+the disjoint tolerance intervals of Theorem~\ref{main}, with
+$\theta/\pi$ rational, and dilate the detector endpoints accordingly.
+\end{proof}
+
+Statistical consistency for homodyne tomography, including density
+matrix estimation, is studied for instance in \cite{AGG}. Here we
+require purity but restrict both the angles and the data retained
+at each angle. For exact quadrature laws, Fang and Hou \cite{FH}
+show that no finite set of angles determines every pure state.
+Jaming's accumulation-point theorem \cite[Theorem~5.1]{Jaming}
+imposes compact support. The results of Pineau, Ramos and Taylor
+\cite{PRT,PRTS} include uniqueness from a time interval on the
+whole line, and an all-time exterior half-line theorem, under
+different hypotheses. Our input for continuous observations is
+the following result from \cite[Theorem~1]{PT}:
+\begin{quote}
+For the stationary potentials above, equality of two position
+densities almost everywhere on $E\times J$, where $E$ has
+positive Lebesgue measure and $J$ is a half-line, implies equality
+of the initial vectors up to a constant phase.
+\end{quote}
+In particular, any open time interval and any right half-line
+suffice. We use this only to obtain one separating bounded
+interval somewhere in each such space-time region for each
+inequivalent pair. The passage to a single countable design
+requires uniformity over all such pairs. Although the weak unit
+ball is compact, a single detector probability is in general
+not weakly continuous. Sections~\ref{weak} and~\ref{finite}
+explain how a group of nearby shots overcomes this obstruction.
+
+\section{Uniformity in the potential}\label{potentials}
+
+Let $\pot_M$ be the set $\|b\|_\infty,\|\mu\|_{\rm TV}\le M$ with
+the product weak-star topology from $L^1(\R)$ and $C_0(\R)$,
+respectively. Let $\ball$ be the closed unit ball of $\mathcal H$
+with its weak topology. Both $\pot_M$ and $\ball$ are compact metrizable
+spaces.
+
+\begin{lemma}\label{potlem}
+If $(b_j,\mu_j)\to(b,\mu)$ in $\pot_M$ and $s_j\to s$, then
+$U_{b_j,\mu_j}(s_j)$ and their adjoints converge strongly to
+$\Um(s)$ and its adjoint. Uniformly on $\pot_M$, for $|s|$
+sufficiently small,
+\begin{equation}\label{op}
+ \|\Um(s)-U(s)\|_{\mathcal H\to\mathcal H}
+       \le C_M |s|^{1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $H_j=H_{b_j,\mu_j}$. For fixed $h$ the vectors
+$w_j=(H_j-\ii)^{-1}h$ have norm at most $\norm h$ and are
+bounded in $H^1$ by the real part of the form equation and the
+supremum estimate above. On subsequences we have weak $H^1$
+and locally uniform convergence, the latter by the common
+$1/2$-H\"older bound. Testing against compactly supported smooth
+functions and using weak-star convergence gives the limit
+$w=(H_{b,\mu}-\ii)^{-1}h$. The imaginary part gives convergence of
+the squared norms, hence strong $L^2$ convergence. This proves
+the assertion for the resolvent at $\ii$ and similarly at $-\ii$.
+By uniform approximation it holds for the $C_0(\R)$ functional
+calculus: the two resolvent functions generate a dense self-adjoint
+algebra. For a fixed $H^1$ vector the spectral tails are uniformly
+small by its bounded form energy after a common lower shift.
+On a compact spectral interval $e^{-\ii s_j\lambda}$ converges
+uniformly to $e^{-\ii s\lambda}$. Cutting off continuously and
+then using density proves the strong assertions.
+
+For \eqref{op} we recall the short-time estimates in the proof
+of \cite[Lemma~3]{PT}. On a time interval of length $T\le1$,
+\[
+ \|U(\cdot)h\|_{L^2_tL^\infty_x}\le CT^{1/4}\norm h,\qquad
+ \left\|\int U(-t)F(t)\,dt\right\|_2
+             \le CT^{1/4}\|F\|_{L^2_t\meas_x},
+\]
+where $\meas$ has the total variation norm. The free kernel
+bound $(2\pi|t|)^{-1/2}$ gives the first estimate by $TT^*$ and
+Young's inequality. It holds first for smooth data with values
+in $C_0$ and then by completion; testing against the continuous
+representatives gives the second. In the Duhamel formula for
+$w(t)=\Um(t)h$ with $h\in H^1$, the retarded term from $w\mu$
+has $L^2_tL^\infty_x$ norm at most $CM T^{1/2}\|w\|_{L^2_tL^\infty_x}$
+by the same kernel bound. The $bw$ term costs at most
+$CMT^{5/4}\norm h$ by Minkowski and unitarity. Absorption yields
+$\|w\|_{L^2_tL^\infty_x}\le C_M T^{1/4}\norm h$ for small $T$.
+At the endpoint the two terms therefore cost at most
+$C_M T^{1/2}\norm h$ and $MT\norm h$ in $L^2_x$, respectively.
+Use density and adjoints to conclude.
+\end{proof}
+
+\section{Escaping mass at distinct times}\label{weak}
+
+We first work with the free evolution. Put
+$P_s(D;h)=\norm{\mathbf1_D U(s)h}^2$.
+
+\begin{lemma}\label{bounded}
+Let $r_j\rightharpoonup0$, $\limsup_j\norm{r_j}^2\le1$. For
+$1\le i\le L$ let $s_{ij}\to s_i$ with the limits pairwise
+distinct. For every bounded interval $D$,
+\[
+ \limsup_{j\to\infty}\sum_{i=1}^L P_{s_{ij}}(D;r_j)\le1 .
+\]
+\end{lemma}
+\begin{proof}
+Write $T_{ij}=\mathbf1_D U(s_{ij})$ and
+$w_{ij}=T_{ij}r_j$. These vectors converge weakly to zero by
+strong continuity of the adjoints. For $i\ne k$ the operators
+\[
+ T_{ij}T_{kj}^*=\mathbf1_D U(s_{ij}-s_{kj})\mathbf1_D
+\]
+converge in Hilbert--Schmidt norm to a compact operator, by
+continuity of the free kernel away from zero time on bounded
+spatial rectangles. Thus the cross terms below tend to zero.
+Put $S_j=\sum_i\norm{w_{ij}}^2$. Since $T_{ij}T_{ij}^*=\mathbf1_D$,
+the squared norm gives
+\[
+ 0\le\left\|r_j-\sum_i T_{ij}^*w_{ij}\right\|_2^2
+       =\norm{r_j}^2-2S_j+S_j+o(1).
+\]
+This proves the bound.
+\end{proof}
+
+The same statement is false for a half-line: a sequence translating
+to the right can have almost full mass there at every time. It is
+the \emph{alternating} sum that is small compared with the number
+of terms.
+
+\begin{lemma}\label{alternating}
+Under the hypotheses of Lemma~\ref{bounded}, suppose
+$s_1<\cdots<s_L$ and $a_{ij}$ are uniformly bounded real numbers.
+Then
+\[
+ \limsup_{j\to\infty}
+ \left|\sum_{i=1}^L(-1)^{i+1}P_{s_{ij}}\big((a_{ij},\infty);r_j\big)
+ \right|\le 2 .
+\]
+\end{lemma}
+\begin{proof}
+Take a unit Gaussian $\gamma$. The phase-space measure
+\[
+ d\nu_h(q,p)=\frac1{2\pi}
+  \left|\int h(x)e^{-\ii px}\overline{\gamma(x-q)}\,dx\right|^2dq\,dp
+\]
+has mass $\norm h^2$ by Plancherel. Free propagation of
+$e^{\ii px}\gamma(x-q)$ gives, up to a constant phase,
+$e^{\ii px}(U(s)\gamma)(x-q-sp)$. Thus another application of
+Plancherel gives
+\begin{equation}\label{husimi}
+ \nu_h\{q+sp>a\}=\int |U(s)h(x)|^2
+       \left(\int_{-\infty}^{x-a}|U(s)\gamma(y)|^2\,dy\right)dx .
+\end{equation}
+For $s$ in a fixed compact interval, the inner factor differs
+from $\mathbf1_{x>a}$ by at most $\eta(R)\to0$ if $|x-a|>R$,
+by compactness of the Gaussian orbit in $L^2$ on that interval.
+For fixed $R$, one bounded interval contains all the transition
+regions $|x-a_{ij}|\le R$. By Lemma~\ref{bounded}, replacing all
+threshold probabilities in the sum by \eqref{husimi} costs at
+most $1+L\eta(R)$ in the limit superior, and hence at most one.
+
+Outside a fixed compact rectangle in phase space, for all large
+$j$ the sequence
+$\mathbf1_{\{q+s_{ij}p>a_{ij}\}}$, ordered by $i$, is monotone.
+Indeed, when $|p|$ is large the gaps of the ordered $s_{ij}$
+dominate the bounded threshold changes. For bounded $p$ and
+large $|q|$ all indicators agree. Thus the alternating sum has
+absolute value at most one outside that rectangle. On the rectangle
+the measures $\nu_{r_j}$ have mass tending to zero, by weak
+convergence and dominated convergence. Integrating gives the
+remaining bound of one.
+\end{proof}
+
+\section{Finite separating experiments}\label{finite}
+
+A group consists of $2N$ distinct ordered times in an open
+interval $I$, and a common bounded interval $(a,c)$ with $a<c$.
+At odd positions in the ordering use threshold $a$, and at even
+positions threshold $c$. For the bounded detector use $(a,c)$
+at every position. The two expected scores are respectively
+\begin{align}
+ \score_{\rm ray}(f)
+   &=\frac1N\sum_{i=1}^{2N}(-1)^{i+1}
+          p_{t_i,(\alpha_i,\infty)}(f),
+       &\alpha_{2i-1}=a,\quad\alpha_{2i}=c,\label{ray}\\
+ \score_{\rm box}(f)
+   &=\frac1{2N}\sum_{i=1}^{2N}
+          p_{t_i,(a,c)}(f).\label{box}
+\end{align}
+Only one design is used in an experiment. The ordering within a
+group is chronological regardless of the order in which the copies
+are measured.
+
+\begin{lemma}\label{sep}
+Let $K\subset\pot_M\times\ball^2$ be compact, with $d(f,g)>0$
+at every $(b,\mu,f,g)\in K$. Given an open time interval $I$,
+$A>0$ and $\ell>0$, there are finitely many groups in $I$ with
+rational $a,c$ satisfying $A<a<c<a+\ell$, and $\eta>0$,
+such that the following holds. At each point of $K$, some
+group has both expected scores differing between $f$ and $g$
+by at least $\eta$ in absolute value. This persists within
+fixed open boxes about all times and finite endpoints, even
+for different perturbations for $f$ and $g$.
+\end{lemma}
+\begin{proof}
+Fix a point of $K$. By \cite[Theorem~1]{PT}, at some $t_0\in I$
+the two position laws differ on $(A,\infty)$. Since arbitrarily
+short rational intervals there determine a finite measure, after
+possibly interchanging $f,g$ we have
+\[
+ p_{t_0,(a,c)}(f)-p_{t_0,(a,c)}(g)=d_0>0
+\]
+for suitable rational endpoints as above. Choose $N$ with
+$4/N<d_0/8$. Choose $2N$ distinct increasing times $t_i$ arbitrarily
+close to $t_0$. Put $h=\Um(t_0)f$ and $k=\Um(t_0)g$. For these
+limit vectors, replacing the propagation in \eqref{ray} and
+\eqref{box} by free propagation of $h,k$ at $s_i=t_i-t_0$ gives
+score gaps exceeding $3d_0/4$, by strong continuity at zero.
+Indeed, at zero the paired half-line difference is exactly the
+interval mass. Take the time neighborhood small enough that
+\eqref{op} incurs an error less than $d_0/8$ in either two-state
+score difference, uniformly for all potentials in $\pot_M$
+and all vectors in $\ball$, even on slightly enlarged time boxes.
+This follows from
+$|\norm{Pv}^2-\norm{Pw}^2|\le2\norm{v-w}$ on the unit ball for
+any orthogonal projection $P$.
+
+Now let points $(b_j,\mu_j,f_j,g_j)$ of $K$ tend to the fixed
+point and all actual settings tend to the chosen ones, separately
+for the two states. By Lemma~\ref{potlem},
+$h_j=U_{b_j,\mu_j}(t_0)f_j\rightharpoonup h$, and likewise
+$k_j\rightharpoonup k$. The weakly null remainders $h_j-h,k_j-k$
+have squared norms of limit superior at most one. For the free
+scores the terms from the fixed vectors converge, and all mixed
+terms tend to zero: the corresponding projection operators
+converge strongly by time continuity and convergence of the
+endpoints. The remainder terms for the two states together cost
+at most $4/N$ in limit superior for \eqref{ray}, by
+Lemma~\ref{alternating}. For \eqref{box} they cost at most
+$1/N$ by Lemma~\ref{bounded}, enclosing all actual intervals
+in a single bounded interval. Returning to the true propagators
+costs less than $d_0/8$ as above. The limiting lower gap is
+therefore at least $d_0/2$.
+
+Metrizability now gives a neighborhood of the point and open
+setting boxes on which both gaps exceed $d_0/4$. A finite
+subcover of $K$ gives the result, taking the least of these
+positive margins.
+\end{proof}
+
+\section{One bit at each time}\label{estimate}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose a sequence $(u_i)_{i\ge1}$ dense in the unit sphere of
+$\mathcal H$. For each $m\ge1$ form the compact set
+\[
+ K_m=\left\{(b,\mu,f,g)\in\pot_m\times\ball^2:
+  \max_{1\le i\le m}\left|\,|\ip f{u_i}|^2-|\ip g{u_i}|^2\,\right|
+                   \ge\frac1m\right\}.
+\]
+These sets increase and exhaust all inequivalent pairs in the
+unit ball with all allowed potentials: equality of all the tested
+squared inner products gives $ff^*=gg^*$ by continuity and
+polarization. For block $m$ apply Lemma~\ref{sep} with
+\[
+ I_m=(2^{-m-1},2^{-m}),\qquad A=m,\qquad \ell=2^{-m}.
+\]
+Write $J_m$ for the number of groups and $\eta_m>0$ for the
+margin. In fact these sets $K_m$ are nonempty, by taking
+$f=u_1,g=0$.
+
+Make $R_m$ copies of each group, placing all times at
+\emph{distinct} rational points of the corresponding open boxes
+in $I_m$. They may be anywhere in the boxes subject to the order
+within each group. Choose the number of copies large enough that
+\[
+  \frac{64J_m}{R_m\eta_m^2}\le 2^{-m}.
+\]
+Order each entire block by decreasing time and concatenate the
+blocks. Choose the positive tolerances so that each actual time
+stays in its box, with disjoint time intervals inside $I_m$,
+and each actual endpoint stays in its box with the two endpoints
+still ordered. Also require that the perturbed
+left endpoints exceed $m$ and the widths remain below $2\ell$;
+the boxes can always be shrunk accordingly. This constructs the
+design \eqref{design}, recording the group and position of each
+time. Replacing rational times by points in any prescribed dense
+set is equally possible.
+
+For each group $j$ let $Y_{mj}$ be the mean over its $R_m$
+copies of the chosen score \eqref{ray} or \eqref{box}, with
+observed bits in place of probabilities. Each observed group score for one repetition lies in $[-1,1]$. For either design, if
+$(b,\mu,f,g)\in K_m$, there is a $j$ for which
+\begin{equation}\label{expect}
+ \left|\ev_{f}Y_{mj}-\ev_{g}Y_{mj}\right|\ge\eta_m .
+\end{equation}
+The expectations use the respective actual settings. Indeed the
+sign of the gap on a chosen group is the same throughout the
+setting boxes by the proof of Lemma~\ref{sep}; averaging does not
+diminish it. For vectors in the ball, these expectations simply
+denote the corresponding linear combinations of the $p$'s.
+Part~2 follows: scale both vectors by a common positive factor
+to put them in the ball. Any inequivalent pair must be
+distinguished in every sufficiently late block.
+
+For a true unit vector $f$, independent copies, Chebyshev's
+inequality and a union bound give
+\[
+ \prob_f\!\left\{\max_{j\le J_m}
+   |Y_{mj}-\ev_fY_{mj}|\ge\eta_m/8\right\}
+     \le \frac{64J_m}{R_m\eta_m^2}\le2^{-m}.
+\]
+With probability one, the complementary event holds in every
+sufficiently late block. After each block, try a countable dense
+list of unit vectors together with a countable dense list of
+possible settings for that block within the tolerances. Use the
+first pair for which every expected score, evaluated with the
+known potential, is within $\eta_m/4$ of the corresponding $Y_{mj}$.
+Use an arbitrary fixed unit vector if there is no such pair.
+This is a measurable rule, not an effectiveness assertion.
+A fit exists on the good event by norm continuity, strong time
+continuity and continuity in the endpoints.
+
+Write $g_m$ for the selected vector. On the good event,
+\eqref{expect} rules out membership of $(b,\mu,f,g_m)$ in
+$K_m$. For all sufficiently large $m$ the potential belongs to
+$\pot_m$. It follows almost surely that $|\ip{g_m}{u_i}|^2$
+tends to $|\ip f{u_i}|^2$ for every $i$. Approximating $f$ by the
+dense list and using unit norms gives $|\ip{g_m}f|\to1$, hence
+$d(g_m,f)\to0$. Hold the last estimate until the next block is
+complete, using any unit vector before block one. This proves
+part~1.
+\end{proof}
+
+\section{Which time sets work?}
+
+Call a time set \emph{determining} if the full position densities
+there, restricted to any one fixed spatial half-line, determine
+each vector up to phase for every allowed common potential.
+
+\begin{corollary}\label{generic}
+In the space of strictly decreasing positive sequences tending to
+zero, with the uniform metric, a residual set of sequences is
+determining on every tail. In the space of nonempty compact
+subsets of a nondegenerate compact interval, with the Hausdorff
+metric, a residual set of compacta is determining on every
+nonempty relatively open subset.
+\end{corollary}
+\begin{proof}
+It suffices to consider right half-lines, since reflection
+conjugates the potential to another member of the same class.
+A finite list of time boxes for $K_m$ in any open interval,
+as in Lemma~\ref{sep} with $A=m$, distinguishes all pairs there
+using intervals in $(m,\infty)$. Here one first chooses distinct
+times and shrinks the boxes to be disjoint. Say a set hits a list
+if it intersects every box.
+
+For each $m$ and each starting index require that the indicated
+tail hit some such list. This is open. It is dense: keep an
+arbitrarily long finite prefix ending at a small value, insert
+the witnesses in decreasing order below that value and complete
+the tail. The sequence space is a $G_\delta$ subset of $c_0$,
+so Baire's theorem applies. The requirements for arbitrarily
+large $m$ handle every fixed pair and right half-line.
+
+In the compact-set case take a countable base of relative open
+intervals. For each two of them with $\overline V\subset W$
+and each $m$, require either avoidance of $\overline V$ or
+hitting a list for $K_m$ in $W$. The condition is open and dense:
+if the compactum meets $\overline V$, add finitely many witnesses
+inside the ambient interval in $W$ arbitrarily close to a point
+of intersection. The compact hyperspace is complete. Given any
+nonempty relatively open part of a compactum in the resulting
+intersection, choose $V,W$ so that the compactum meets $V$ and
+its intersection with $W$ lies in that part. Apply the requirements
+for all large $m$ as before.
+\end{proof}
+
+\begin{corollary}
+There is a determining compact perfect time set of packing
+dimension zero. Conversely, in the free case every convergent
+sequence of distinct times has an infinite subsequence that
+fails to determine all pure states even from full position
+densities on the whole line.
+\end{corollary}
+\begin{proof}
+Adjoin to the times in Theorem~\ref{main} their limit $0$ and,
+at each $t_n$, a translated and scaled copy of
+$\{\sum_{j\ge1}d_j2^{-j^2}:d_j\in\{0,1\}\}$ with left endpoint
+$t_n$ and diameter less than $2^{-n}$. This is compact and perfect;
+each copy has upper box dimension zero by the digit count, so the
+union has packing dimension zero by countable stability. Every
+right half-line contains the bounded detectors of a tail, and
+reflection deals with left half-lines.
+
+In the other direction map the sequence and its limit to
+quadrature directions by $\arctan$. By \cite[Corollary~8]{PD}
+this infinite compact set contains an infinite coincidence set
+for two orthogonal reflection partners. All but at most one
+of those angles come from the sequence itself. The dilation
+identity in Corollary~\ref{hom} gives the assertion.
+\end{proof}
+
+Thus having just one accumulation point is neither a sufficient
+condition for determining pure states nor an obstruction to
+determining them. Even packing dimension does not order the two
+phenomena: \cite[Theorem~1]{PD} gives compact perfect
+nondetermining sets of packing dimension one.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{AGG}
+L.\,M. Artiles, R.\,D. Gill and M. Gu\c{t}\u{a},
+\emph{An invitation to quantum tomography},
+J. R. Stat. Soc. Ser. B \textbf{67} (2005), 109--134.
+\href{https://doi.org/10.1111/j.1467-9868.2005.00491.x}{doi:10.1111/j.1467-9868.2005.00491.x}.
+\bibitem{PT}
+E. Choudhary,
+\emph{Phase retrieval on a half-line at a positive-measure set
+of times}, preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/1669ecda87c5386166aaaf2fdbd652a9a3e84c91/positive-times/PositiveTimes.pdf}{Manuscript}.
+\bibitem{PD}
+E. Choudhary,
+\emph{Exact coincidence sets of quadrature laws with prescribed
+packing dimension}, preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/78a9dbb42cd755b76d60a3fc75d14f5818d31dfe/perfect-directions/PerfectDirections.pdf}{Manuscript}.
+\bibitem{FH}
+X. Fang and S. Hou,
+\emph{The Pauli problem for finitely many quadratures},
+preprint (2026), \href{https://arxiv.org/abs/2612.01046}{arXiv:2612.01046}.
+\bibitem{Jaming}
+P. Jaming,
+\emph{Uniqueness results in an extension of Pauli's phase retrieval problem},
+Appl. Comput. Harmon. Anal. \textbf{37} (2014), 413--441.
+\href{https://doi.org/10.1016/j.acha.2014.01.003}{doi:10.1016/j.acha.2014.01.003}.
+\bibitem{PRT}
+B. Pineau, J.\,P.\,G. Ramos and M.\,A. Taylor,
+\emph{Phase retrieval for Schr\"odinger evolutions}, preprint
+(2026), \href{https://arxiv.org/abs/2609.30511}{arXiv:2609.30511}.
+\bibitem{PRTS}
+B. Pineau, J.\,P.\,G. Ramos and M.\,A. Taylor,
+\emph{Phase retrieval for stationary Schr\"odinger evolutions},
+preprint (2026),
+\href{https://hexagonmath.org/pdf/2610.00146v2}{Hexagon:2610.00146v2}.
+\end{thebibliography}
+\end{document}

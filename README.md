@@ -19,6 +19,8 @@ For the design problem, a [fixed-parameter approximation algorithm](kirchhoff/fp
 
 A second algorithm runs in **polynomial time for unrestricted budgets** and gives a purely multiplicative constant approximation with exactly $k$ new simple links. Its worst-case constant is very large. The proof combines [single-contact local search](kirchhoff/contacts.md) with [a conversion to distinct links](kirchhoff/polynomial.md).
 
+For the distinct problem of minimizing the **largest** pairwise resistance, [a packing and hub algorithm](kirchhoff/diameter.md) gives a factor of 16 in polynomial time with exactly $k$ new links.
+
 ## [Finite spectrogram inversion in every dimension](spectrogram/)
 
 One fixed window and nested grids of intensity measurements recover every complex square-integrable signal up to global phase in the limit. This addresses the convergence criterion in [Phasebook, Question 8.9](https://doi.org/10.1007/s43670-025-00117-0). The reconstruction costs $O_d(K\log K)$ arithmetic operations for $K$ measurements; the sample count is quadratic in the number of output cells.

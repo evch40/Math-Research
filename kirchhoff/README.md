@@ -44,6 +44,10 @@ Suppose an initial batch of $p$ distinct missing links minimizes the immediate i
 
 [Polynomial-time approximation](polynomial.md). We address the unrestricted version of §7, question 5 by a different argument: [grounded contacts and single exchanges](contacts.md) give a uniform approximation, then the root and simple-link conversion preserve a constant factor. No extra links or additive term are used. The explicit bound $48\cdot10^{12}+576$ is theoretical, not an estimate of typical performance.
 
+## Resistance diameter
+
+[An exact-budget 16-approximation](diameter.md). For the maximum pairwise resistance, rather than the sum, a terminal trace estimate bounds the size of a separated set. Shortcuts through common hubs or a compressed spanning tree give a polynomial-time guarantee for all budgets.
+
 These are written proofs with internal mathematical cross-checks, not Lean formalizations. Degree restrictions are on the input graph. All asymptotic statements take the number of added edges to be fixed.
 
 ChatGPT 6.3 Astra was used in the development of this research.

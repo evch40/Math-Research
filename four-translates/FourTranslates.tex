@@ -1,0 +1,513 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rank}{\operatorname{rank}}
+\title[Four translates for Gabor phase retrieval]{Four translates of one window for\\ uniform Gabor phase retrieval}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Four consecutive translates of one full-length complex window,
+with all Fourier intensities at each translate, determine every complex
+signal of cyclic length $n\ge4$ up to a global phase. The statement
+holds for generic windows and for a specific family of quadratic
+windows. In the lifted problem the complex linear kernel contains no
+nonzero matrix of rank at most two. The proof separates the two
+ordinary diagonals in each cyclic lag by a one-parameter degeneration.
+With $2s\le n$ consecutive translates, the same idea excludes every
+nonzero complex kernel matrix of rank at most $s$ even after deleting
+one arbitrary frequency in each of any $s$ distinct translates. This
+gives $4n-2$ measurements for phase retrieval and $4qn-2q$ for
+recovery of arbitrary matrices of rank at most $q$ when $4q\le n$.
+\end{abstract}
+\maketitle
+
+\section{Problem and statement}
+Use the representatives $0,\ldots,n-1$ of $\Z/n\Z$, with cyclic
+subscripts throughout. For one known mask $w\in\C^n$, measure
+\[
+ \mathcal I_w(f)_{r,m}=
+ \left|\sum_{j=0}^{n-1}w_{j-r}f_j\exp(-2\pi\ii m j/n)\right|^2,
+ \qquad r\in\{-1,0,1,2\},\quad 0\le m<n .
+\]
+In the convention using inner products the window is $\bar w$.
+The four shift indices are distinct for $n\ge4$, and the $4n$ sampled
+time-frequency indices form a proper subset of the full grid for
+$n\ge5$. The linear lift $L_w$ on complex matrices sends $X$ to
+\[
+ (L_wX)_{r,m}=
+ \sum_{j,k=0}^{n-1}w_{j-r}\overline{w_{k-r}}\,
+ X_{jk}\exp(-2\pi\ii m(j-k)/n).
+\]
+Thus $\mathcal I_w(f)=L_w(ff^*)$.
+
+\begin{theorem}\label{thm:four}
+For each $n\ge4$ there is a proper real algebraic exceptional set of
+windows outside which $\ker L_w$ contains no nonzero complex matrix
+of rank at most two. This kernel conclusion also holds for
+\[
+ w_j=(Rz)^{e_j},\qquad e_j=j(n-2-j),
+ \qquad R>1,\quad z\in\T=\{z\in\C:|z|=1\},
+\]
+for each fixed $R$ and all but finitely many $z$. For algebraic $R$,
+every transcendental $z\in\T$ works. In particular one may take
+$R=1+n^{-2}$ and $z=\exp(\ii)$.
+In all these cases $\mathcal I_w$ determines every $f\in\C^n$
+up to multiplication by a scalar in $\T$.
+\end{theorem}
+
+Indeed, two signals producing the same data have a difference
+$ff^*-gg^*$ of rank at most two in the kernel. Equality of the outer
+products gives the phase conclusion, including at zero. The explicit
+choice has no zero entries, and its largest modulus divided by its
+smallest is at most $\exp(1/4)$ since
+$e_j=(j+1)(n-1-j)-(n-1)$. This is a bound on the mask's dynamic range,
+not on the conditioning of the inverse.
+
+
+\paragraph{Position relative to prior work.}
+Salanevich \cite[Remark II.5]{sal19} asks for an injectivity condition
+for a single finite Gabor window sampled on a proper subset of its
+$n^2$ grid. Bojarovska and Flinth \cite{bf} treat arbitrary signals
+with the complete grid and sparse signals with subcollections.
+The later construction of Salanevich \cite{sal23} uses multiple
+windows and $O(n\log n)$ measurements. Bendory, Cheng and Edidin
+\cite{bce} obtain a sub-$4n$ periodic STFT bound for a \emph{generic
+signal}. Our quantifiers differ: one can fix one window and recover
+\emph{every} signal, with no condition on its zeros. Full spark and
+quantitative ambiguity bounds for a complete orbit \cite{li} do
+not by themselves imply injectivity of a specified subcollection.
+Here the four masks are cyclic translates of a single mask, not four
+independent illuminations.
+
+Conca, Edidin, Hering and Vinzant \cite{cehv} show that $4n-4$
+generic measurement vectors suffice without this orbit constraint.
+The lower bound $4n-O(\log n)$ for pure-state measurements
+\cite[Theorem 6]{hmw} also applies to all-signal phase retrieval:
+an injective family spans, and normalization by its frame operator
+gives an informationally complete measurement on pure states.
+Thus the leading constant is optimal, without asserting exact
+minimality. Below we allow two erasures in distinct shifts and
+extend the argument to the recovery of general low-rank matrices.
+
+\section{Two algebraic observations}
+
+\begin{lemma}\label{lem:outer}
+The largest ordinary signed diagonal $d=j-k$ supporting a nonzero
+entry of a nonzero matrix $H$ has at most $\rank H$ nonzero entries.
+\end{lemma}
+\begin{proof}
+Order the nonzero entries on this diagonal by increasing row index.
+Their column indices increase in the same order. The corresponding
+square submatrix is upper triangular with nonzero diagonal:
+an entry strictly below its diagonal has row minus column greater
+than $d$. Its size cannot exceed $\rank H$.
+\end{proof}
+
+\begin{lemma}\label{lem:poly}
+Let $A(t)$ be a system of linear forms in the entries of an
+$n$-by-$n$ matrix with coefficients polynomial in finitely many
+parameters $t$. If at one parameter the common kernel contains no
+nonzero matrix of rank at most $s<n$, the same holds off the zero
+set of a nonzero polynomial in the parameters. This polynomial can
+be taken over the field of coefficients of the system.
+\end{lemma}
+\begin{proof}
+Adjoin the $(s+1)$-minors to the linear forms. At the good parameter
+the resulting homogeneous polynomials vanish together over $\C$
+only at the origin. By the Nullstellensatz a power of each matrix
+variable belongs to their ideal, hence every monomial of sufficiently
+large fixed degree $D$ belongs to the ideal. Taking homogeneous
+components, the degree-$D$ monomial multiples of the generators
+span the space of forms of degree $D$; here each multiplier is chosen
+to give total degree $D$. A full-size nonzero minor of this
+coefficient matrix continues to certify spanning wherever it does
+not vanish. There the common zero set is again just the origin.
+\end{proof}
+
+\section{Separating the wraparound terms}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+For the stated family put $u_j=(Rz)^{e_j}$ and $v_j=(R/z)^{e_j}$,
+so $v_j=\overline{u_j}$ on the unit circle. Inverting the discrete
+Fourier transform in $m$, the kernel equations become
+\begin{equation}\label{eq:lag}
+ \sum_{j=0}^{n-1}u_{j-r}v_{k-r}X_{jk}=0,\qquad
+ k=j-\ell\bmod n,\quad 0\le\ell<n.
+\end{equation}
+Write $H_{jk}=u_jv_k X_{jk}$, an invertible row and column scaling
+which preserves rank. For fixed $\ell$ put
+\[
+ \chi_j=\mathbf1_{\{j<\ell\}},\quad
+ a_j=R^{2(j+k-n+1)},\quad t=z^{-2n}.
+\]
+Here $k$ is always reduced to its standard representative.
+The cyclic difference $e_{j-1}-e_j=2j-n+1$ holds even at $j=0$,
+and $j-k=\ell-n\chi_j$. Therefore
+\[
+ \frac{u_{j-1}v_{k-1}}{u_jv_k}
+   =a_j z^{2\ell}t^{\chi_j}.
+\]
+The rows of \eqref{eq:lag} acting on $(H_{jk})_j$, after division by
+nonzero row factors, are the following polynomials in $t$:
+\begin{equation}\label{eq:rows}
+ \begin{aligned}
+ B_{0,j}&=1,& B_{1,j}&=a_j t^{\chi_j},\\
+ B_{2,j}&=a_j a_{j-1}t^{\chi_j+\chi_{j-1}},&
+ B_{-1,j}&=a_{j+1}^{-1} t^{1-\chi_{j+1}}.
+ \end{aligned}
+\end{equation}
+The last row comes from inverting the one-step ratio at $j+1$ and
+multiplying by $z^{2\ell}t$. Adjacent indices in both $a$ and $\chi$
+are cyclic at fixed $\ell$.
+
+We now evaluate the polynomial system at $t=0$. This is an algebraic
+specialization, not a physical choice of $z$. In rows $1,2$ only
+indices $j\ge\ell$ survive, so these rows involve only the ordinary
+diagonal $j-k=\ell$. Row $1$ is everywhere nonzero there. For
+$\ell>0$ the ratios $B_{2,j}/B_{1,j}$ along that diagonal are zero
+at $j=\ell$ and equal to $a_{j-1}$ for $j>\ell$. The latter strictly
+increase since then $j-1,k-1$ run together without wrapping. For
+$\ell=0$ the ratios run cyclically through all $n$ distinct numbers
+$a_j=R^{2(2j-n+1)}$. Thus the two rows have no nonzero kernel vector
+supported on at most two of these indices.
+
+If a nonzero matrix of rank at most two in this specialized kernel
+has an occupied nonnegative diagonal, the largest one contradicts
+Lemma~\ref{lem:outer} and the preceding two-row test. Hence all
+nonnegative diagonals vanish. For each $\ell>0$, rows $0,-1$ now
+involve just $0\le j<\ell$, the ordinary diagonal $j-k=\ell-n$.
+Row $0$ is constant one. The other row has values $a_{j+1}^{-1}$
+for $j<\ell-1$, strictly decreasing with $j$, and zero at $j=\ell-1$.
+Again every pair of columns is independent and no column vanishes.
+Applying Lemma~\ref{lem:outer} to the largest remaining diagonal gives
+a contradiction.
+
+Lemma~\ref{lem:poly} applied to \eqref{eq:rows} shows that only
+finitely many $t$ can fail, all algebraic if $R$ is algebraic. This gives
+the asserted conclusion for $z$ on the unit circle; $\exp(\ii)$ is
+transcendental by the Hermite--Lindemann theorem. Finally, apply
+Lemma~\ref{lem:poly} directly to the lag equations for arbitrary
+windows, with parameters the real and imaginary parts of their entries.
+The explicit family supplies a good point, and taking the squared modulus
+of the certifying polynomial on real parameters yields the required
+proper real algebraic set.
+\end{proof}
+
+\section{Arbitrary rank and missing frequencies}\label{sec:erase}
+We next replace the four scans by $2s$ scans and allow some of their
+frequency samples to be missing. Let
+\[
+ 1\le s,\qquad 2s\le n,\qquad I_s=\{1-s,\ldots,s\}.
+\]
+Use $L_w$ as before with $r\in I_s$. Choose at most $s$ distinct
+shifts in $I_s$ and delete one arbitrary frequency at each chosen
+shift. Write $L_{w,E}$ for the remaining measurements, with $E$ the
+set of deleted pairs.
+
+\begin{theorem}\label{thm:rank}
+For fixed $n,s$ as above, a generic complex window $w$ satisfies
+\[
+ \ker L_{w,E}\ \cap\ \{X\in\C^{n\times n}:\rank X\le s\}=\{0\}
+\]
+simultaneously for all these erasure patterns. One explicit window
+working for every such $s$ in dimension $n$ is
+\begin{equation}\label{eq:explicit}
+ w_j=R^{(n^2+1)e_j+j}\exp(\ii e_j),
+ \qquad R=1+n^{-4}.
+\end{equation}
+In fact any positive noninteger rational $R$ and any transcendental
+unit phase in place of $\exp(\ii)$ work.
+\end{theorem}
+
+For $s=2$, this gives phase retrieval from $4n-2$ measurements,
+with the deleted frequencies and their two distinct shifts arbitrary.
+For $s=2q$, it provides a single-window design with $4qn-2q$
+measurements that distinguishes any two matrices of rank at most $q$.
+In particular it distinguishes any two quantum states of rank at most
+$q$, without asserting uniqueness against unrestricted higher-rank
+states. The surviving measurement vectors span, since otherwise their
+common orthogonal complement yields a rank-one kernel matrix. For a
+quantum measurement one can normalize the vectors by the inverse
+square root of their frame operator. The resulting congruence is
+invertible and rank-preserving.
+
+\subsection{Limiting equations}
+Take $w_j=b_jz^{e_j}$ with $b_j>0$ and $z\in\T$. We will treat
+$t=z^{-1}$ as a polynomial parameter. Make the invertible
+rank-preserving change of variables
+\begin{equation}\label{eq:scal}
+ H_{jk}=z^{j-k+e_j-e_k}X_{jk}
+\end{equation}
+using the \emph{ordinary} difference $j-k$. For fixed $r$, let
+$D_{r,\ell}$ be the inverse Fourier transform of the complete
+measurement vector in $m$:
+\[
+ D_{r,\ell}=\sum_{j=0}^{n-1}
+ b_{j-r}b_{k-r}\,
+ z^{e_{j-r}-e_{k-r}-e_j+e_k-(j-k)}H_{jk},
+ \qquad k=j-\ell\bmod n .
+\]
+Write $\omega=\exp(2\pi\ii/n)$. An unerased scan requires
+$D_{r,\ell}=0$ at every lag. If the observation at $\nu_r$ has been
+deleted, a vector in the kernel has Fourier data supported only at
+$\nu_r$ in this scan. The exact constraint becomes
+\begin{equation}\label{eq:loss}
+ D_{r,\ell}=\omega^{\nu_r\ell}D_{r,0}\qquad(1\le\ell<n).
+\end{equation}
+At lag zero, $D_{r,0}=\sum_j b_{j-r}^2 H_{jj}$ is independent of $z$.
+
+Fix $1\le\ell<n$ and put $\chi_j=\mathbf1_{\{j<\ell\}}$ as before.
+For $0\le h<s$, divide the equations at shifts $h+1$ and $-h$,
+respectively, by
+\[
+ z^{(2h+1)\ell}\qquad\text{and}\qquad z^{(2h+1)(n-\ell)}.
+\]
+In each case every entry is now polynomial in $t$; the right side
+of \eqref{eq:loss}, if present, vanishes at $t=0$. Indeed, by summing
+the cyclic one-step differences of the exponents, the powers of $t$
+in the normalized left sides are
+\begin{align*}
+ r=h+1:\quad&
+ n\left(\chi_j+2\sum_{a=1}^h\chi_{j-a}\right),\\
+ r=-h:\quad&
+ n\left(1-\chi_j+2\sum_{a=1}^h(1-\chi_{j+a})\right).
+\end{align*}
+The first is zero precisely when $j\ge\ell+h$, the second precisely
+when $j+h<\ell$. Thus at $t=0$ each nonzero lag gives two separate
+systems on the ordinary diagonals:
+\begin{align}
+ P^\ell_{h,v}
+  &=\mathbf1_{\{v\ge h\}} b_{\ell+v-h-1} b_{v-h-1},
+  &0&\le v<n-\ell,
+  \label{eq:pos}\\
+ N^\ell_{h,v}
+  &=\mathbf1_{\{v\ge h\}} b_{\ell-1-v+h} b_{n-1-v+h},
+  &0&\le v<\ell .
+  \label{eq:neg}
+\end{align}
+Here $P^\ell$ acts on $H_{\ell+v,v}$ and $N^\ell$ acts on
+$H_{\ell-1-v,n-1-v}$. At lag zero, only the unerased scans impose
+equations; there are at least $s$ such scans with coefficients
+\begin{equation}\label{eq:null}
+  C_{r,j}=b_{j-r}^2 .
+\end{equation}
+
+\subsection{The minors of the limiting systems}
+
+\begin{lemma}\label{lem:stair}
+Put $M=n^2+1$, and set $b_j=R^{M e_j+j}$ for a noninteger positive
+rational $R$. Fix $1\le d\le s$ and $d$ distinct columns of either
+matrix in \eqref{eq:pos}--\eqref{eq:neg}. Their determinant in rows
+$0,\ldots,d-1$ is nonzero. Every square minor of \eqref{eq:null} is
+also nonzero.
+\end{lemma}
+\begin{proof}
+Regard $R$ first as an indeterminate. We show that each determinant
+is a Laurent polynomial over $\Z$ with leading coefficient $\pm1$.
+After clearing negative powers and changing sign if necessary, the
+rational root theorem gives the claim.
+
+\emph{The two staircase systems.}
+Ignore the additive correction $j$ in the exponent $Me_j+j$ at first.
+Every surviving entry has ordinary subscripts except possibly
+$v-h-1=-1$, where the quadratic expression is still correct since
+$e_{-1}=e_{n-1}$. In both systems, the sum of the two quadratics in
+that entry is a row term plus a column term plus $4hv$. Extracting
+the corresponding row and column factors gives the array
+$\mathbf1_{\{v\ge h\}}R^{4Mhv}$. If the selected columns are
+$v_0<\cdots<v_{d-1}$, the identity permutation survives since
+$v_h\ge h$. It uniquely maximizes $\sum_h h v_{\pi(h)}$ by strict
+rearrangement. Restoring the corrections using the standard residues
+adds between $0$ and $2d(n-1)<M$ to the degree of any surviving
+term. The unique highest term is unchanged.
+
+\emph{The circulant system.}
+Take any square subarray, with distinct rows reduced modulo $n$
+and sorted as $0\le r_1<\cdots<r_d<n$, and a fixed set of $d$
+distinct columns. For an assignment of columns $j_i$ to the rows,
+let $y_i=j_i+n\mathbf1_{\{j_i<r_i\}}$. Its determinant term has
+degree $2M\sum_i F(y_i-r_i)$, where
+\[
+ F(x)=x(n-2-x)+x/M.
+\]
+The representative in $\{0,\ldots,n-1\}$ uniquely maximizes $F$
+among all lifts of its residue: it lies strictly within $n/2$ of
+the vertex $(n-2+1/M)/2$.
+
+In a maximizing assignment the lifts $y_i$ must increase strictly.
+Indeed, exchanging an inverted pair $i<k$ increases the sum of
+scores by $2(r_k-r_i)(y_i-y_k)>0$, even before reducing to optimal
+representatives again. Also $y_d-y_1<n$. Equality is impossible
+because the residues are distinct. If $y_d-y_1>n$, give rows $1,d$
+the new lifts $y_d-n,y_1+n$, respectively. Before reduction, the
+increase is
+\[
+ 2\big(n-(r_d-r_1)\big)(y_d-y_1-n)>0.
+\]
+Thus the columns lifted by $n$ must be an initial segment of the
+ordered column set: otherwise some unlifted column is smaller than
+a lifted one and the spread exceeds $n$. The number of lifts now
+determines the increasing assignment uniquely. Two different such
+counts change $\sum_i(y_i-r_i)$ by a nonzero multiple of $n$ of
+absolute value at most $dn\le n^2<M$. The corresponding scores
+cannot tie: their integer quadratic parts differ by an integer,
+while the difference between the linear corrections is nonintegral.
+This proves uniqueness of the leading determinant term.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+Use the amplitudes of Lemma~\ref{lem:stair}. Every set of at most
+$s$ columns of each limiting system is independent. If $H\ne0$ has
+rank at most $s$, its largest occupied signed diagonal has at most
+$s$ nonzero entries by Lemma~\ref{lem:outer}. But the corresponding
+system forces them all to vanish. Thus $t=0$ is a good specialization
+for every allowed $E$.
+
+The polynomials of the normalized system have algebraic coefficients,
+so Lemma~\ref{lem:poly} excludes only finitely many algebraic values
+of $t$ for each $E$. Taking $z=\exp(\ii)$ proves the explicit assertion.
+For the stated $R=1+n^{-4}$ the mask's dynamic range is less than two:
+its logarithm is at most
+\[
+ n^{-4}\left((n^2+1)n^2/4+n-1\right)
+ \le 7/16 < \log 2 \qquad(n\ge2).
+\]
+Applying Lemma~\ref{lem:poly} to the original real parameters and
+taking the finite union over patterns proves genericity.
+\end{proof}
+
+\section{Measurement count and stability}
+
+The low-rank conclusion distinguishes arbitrary complex matrices of
+rank at most $q$, not just positive matrices. The complex-linear
+measurement lower bound for this problem is $4qn-4q^2$ when
+$2q\le n$ \cite{xu}. In our range $4q\le n$, using $4qn-2q$
+measurements therefore costs an additive $4q^2-2q$ over that bound.
+This comparison is for the complex low-rank problem and is not a
+lower bound for arbitrary pure-state measurements.
+
+\paragraph{Fixed dimensions.}
+Every kernel conclusion above gives a positive lower bound on the
+measurement norm over matrices of Frobenius norm one and rank at
+most $s$, by compactness. This yields a Lipschitz inverse on
+rank-$q$ matrices for $2q\le s$. It also yields a bi-Lipschitz
+\emph{magnitude} map for $s\ge2$ with respect to
+\[
+ d(f,g)=\min_{|\lambda|=1}\|f-\lambda g\|_2 .
+\]
+Indeed, if $A$ is the linear analysis operator and $c>0$ the
+rank-two lower bound, then
+\begin{align*}
+ \tfrac c2(\|f\|_2+\|g\|_2)d(f,g)
+ &\le c\|ff^*-gg^*\|_F\\
+ &\le \big\|\,|Af|^2-|Ag|^2\,\big\|_2\\
+ &\le\|A\|(\|f\|_2+\|g\|_2)\big\|\,|Af|-|Ag|\,\big\|_2.
+\end{align*}
+The first inequality follows on squaring, since with
+$S=\|f\|_2^2+\|g\|_2^2$ and $p=|\langle f,g\rangle|$ we have
+$2\|ff^*-gg^*\|_F^2\ge (S-2p)(S+2p)$ and
+$S-2p=d(f,g)^2$. The upper Lipschitz bound follows from the reverse
+triangle inequality.
+
+\paragraph{Dimension dependence.}
+A constant number of coded Fourier scans cannot have bounded
+distortion as $n$ grows. This distinction matters when comparing
+injectivity with stable algorithmic recovery under random masks
+\cite{huang,cai}. The obstruction below does not require the masks
+to be translates.
+
+\begin{proposition}\label{prop:pack}
+Consider $m$ arbitrary masks, each followed by Fourier magnitudes
+at any chosen frequencies. If the resulting map has lower and upper
+Lipschitz constants $0<a\le b$ on the phase quotient, then
+\[
+ n\le 2m\big(1+\sqrt2\, b/a\big)^{m-1}.
+\]
+In particular bounded distortion requires $\Omega(\log n)$ masks;
+for fixed $m\ge2$, the distortion is at least of order
+$n^{1/(m-1)}$ as $n$ grows.
+\end{proposition}
+
+\begin{proof}
+For the $j$th coordinate vector, the magnitudes within each scan are
+constant. Identify these data with $u_j\in\mathbb R^m$ by recording
+each constant times the square root of its multiplicity; this
+preserves Euclidean distances. Put $d_j=\|u_j\|_2$, so $a\le d_j\le b$.
+For $j\ne k$, the phase distance between coordinate vectors rescaled
+by $1/d_j$ and $1/d_k$ is at least $\sqrt2/b$. Hence the unit vectors
+$u_j/d_j$ are pairwise separated by at least $\sqrt2\,a/b$.
+Open balls of radius $\rho=a/(\sqrt2 b)$ about them are disjoint
+and lie in the annulus with radii $1\pm\rho$. Comparing volumes gives
+\[
+ n\rho^m\le (1+\rho)^m-(1-\rho)^m
+ \le 2m\rho(1+\rho)^{m-1},
+\]
+as required.
+\end{proof}
+
+\paragraph{Formal verification.}
+The accompanying Lean file \texttt{SignedDiagonals.lean} proves the
+outer-diagonal rank bound, the general kernel test conditional on
+the independence of the prescribed small column sets, and the
+two-row kernel test of Section~3, including both wrap cases and the
+main-diagonal corner. For the last test, the geometric weights are
+represented by an arbitrary injective nonvanishing function on the
+integers. The Fourier reduction, circulant and staircase minor
+proofs, passage from the specialization to physical windows and
+stability estimates are mathematical arguments in this paper.
+
+\paragraph{Acknowledgment.}
+ChatGPT 6.3 Astra was used in the development of this research.
+\begin{thebibliography}{10}
+\bibitem{sal19}
+P. Salanevich, \emph{Stability of phase retrieval problem},
+SampTA 2019.
+\href{https://sampta2019.sciencesconf.org/267449/Salinevich.pdf}{Conference paper}.
+\bibitem{bf}
+I. Bojarovska and A. Flinth, \emph{Phase retrieval from Gabor measurements}.
+\href{https://arxiv.org/abs/1503.05800}{arXiv:1503.05800}.
+\bibitem{sal23}
+P. Salanevich, \emph{Injectivity of multi-window Gabor phase retrieval}.
+\href{https://arxiv.org/abs/2307.00834}{arXiv:2307.00834}.
+\bibitem{bce}
+T. Bendory, C.-Y. Cheng and D. Edidin,
+\emph{Near-optimal bounds for signal recovery from blind phaseless periodic
+short-time Fourier transform}.
+\href{https://arxiv.org/abs/2112.02836}{arXiv:2112.02836}.
+\bibitem{li}
+D. Li, \emph{Explicit full-spark Gabor windows with quantitative phase retrieval}.
+\href{https://arxiv.org/abs/2609.09614}{arXiv:2609.09614}.
+\bibitem{cehv}
+A. Conca, D. Edidin, M. Hering and C. Vinzant,
+\emph{An algebraic characterization of injectivity in phase retrieval}.
+\href{https://arxiv.org/abs/1312.0158}{arXiv:1312.0158}.
+\bibitem{hmw}
+T. Heinosaari, L. Mazzarella and M. M. Wolf,
+\emph{Quantum tomography under prior information}.
+\href{https://arxiv.org/abs/1109.5478}{arXiv:1109.5478}.
+\bibitem{xu}
+Z. Xu, \emph{The minimal measurement number for low-rank matrix recovery}.
+\href{https://doi.org/10.1016/j.acha.2017.01.005}{doi:10.1016/j.acha.2017.01.005}.
+\bibitem{huang}
+G. Huang and S. Li, \emph{PhaseLift for coded diffraction patterns:
+optimal sampling rate}.
+\href{https://arxiv.org/abs/2608.02450}{arXiv:2608.02450}.
+\bibitem{cai}
+J.-F. Cai, Z. Jin, T. Wu and R. Xia, \emph{Stable recovery and benign
+overparameterized landscapes for phase retrieval from coded diffraction patterns}.
+\href{https://arxiv.org/abs/2609.30825}{arXiv:2609.30825}.
+\end{thebibliography}
+\end{document}
+
+

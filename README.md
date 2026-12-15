@@ -59,7 +59,7 @@ The position density on one spatial half-line at a positive-measure set of times
 
 Two orthogonal pure states can agree on the full measurement distribution at every angle of a perfect set of packing dimension one and disagree at all remaining angles. Every nonempty compact perfect family of directions contains such an exact coincidence set of the same packing dimension. The constructed sets have Hausdorff dimension zero. The proof uses the finite repair estimate of [Fang and Hou](https://arxiv.org/abs/2612.01046) and also applies to position densities under free Schrödinger evolution.
 
-[Paper (PDF)](perfect-directions/PerfectDirections.pdf) · [LaTeX](perfect-directions/PerfectDirections.tex)
+[Paper (PDF)](perfect-directions/PerfectDirections.pdf) · [LaTeX](perfect-directions/PerfectDirections.tex) · [Lean: signed projection theorem](perfect-directions/Lean/)
 
 ## [Four translates of one window for uniform Gabor phase retrieval](four-translates/)
 

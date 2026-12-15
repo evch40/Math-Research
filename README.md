@@ -49,6 +49,12 @@ For any finite set of homodyne angles there are orthogonal pure states, related 
 
 [Earlier finite-energy proof (PDF)](finite-energy-pauli/FiniteEnergy.pdf) · [LaTeX](finite-energy-pauli/FiniteEnergy.tex)
 
+## [Phase retrieval from one half-line at a positive-measure set of times](positive-times/)
+
+The position density on one spatial half-line at a positive-measure set of times determines arbitrary square-integrable initial data up to constant phase for a one-dimensional stationary Schrödinger equation with a bounded real potential plus a finite signed measure. In the free case, any positive-measure set of quadrature angles determines a pure state, even from one side of the outcome axis.
+
+[Paper (PDF)](positive-times/PositiveTimes.pdf) · [LaTeX](positive-times/PositiveTimes.tex)
+
 ## [Perfect sets of indistinguishable quadrature directions](perfect-directions/)
 
 Two orthogonal pure states can agree on the full measurement distribution at every angle of a perfect set of packing dimension one and disagree at all remaining angles. Every nonempty compact perfect family of directions contains such an exact coincidence set of the same packing dimension. The constructed sets have Hausdorff dimension zero. The proof uses the finite repair estimate of [Fang and Hou](https://arxiv.org/abs/2612.01046) and also applies to position densities under free Schrödinger evolution.

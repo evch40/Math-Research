@@ -1,0 +1,526 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Phase retrieval on a half-line at a positive-measure set of times},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T_\pi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dpak}{\dim_{\mathrm P}}
+\newcommand{\dbox}{\overline{\dim}_{\mathrm B}}
+\newcommand{\dhaus}{\dim_{\mathrm H}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_2}
+\newcommand{\hs}{H^{1/2}}
+\newcommand{\hneg}{H^{-1/2}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cct}{C_c^\infty}
+\newcommand{\W}{\mathcal W}
+\newcommand{\meas}{\mathcal M}
+\title[Phase retrieval on a half-line]{Phase retrieval on a half-line\\ at a positive-measure set of times}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+For the one-dimensional Schr\"odinger equation with a stationary
+real potential given by the sum of a bounded function and a finite
+signed measure, the position density on either spatial half-line
+at a set of times of positive Lebesgue measure determines arbitrary
+square-integrable data up to constant phase. Neither an interval
+of observation times nor a free exterior region is required. In
+particular, any set of homodyne angles of positive measure determines
+a pure state, even when the densities are observed on just one
+side of the outcome axis. We pass from current equality to a
+bilinear Wronskian by a critical half-derivative commutator estimate.
+Boundary uniqueness in complex time and a spatial continuation
+argument for the heat evolution then give one global phase.
+\end{abstract}
+\maketitle
+
+\section{Statement and context}
+
+Let $b\in L^\infty(\R;\R)$ and let $\mu$ be a real signed Borel
+measure with finite total variation on $\R$. Throughout, $H$ is
+the self-adjoint operator associated with the form on $H^1(\R)$
+\begin{equation}\label{form}
+ \mathfrak h[w]=\tfrac12\norm{w'}^2+
+       \int b|w|^2\,dx+\int |w|^2\,d\mu .
+\end{equation}
+The last integral uses the continuous representative. The estimate
+$\|w\|_\infty^2\le2\norm w\norm{w'}$ gives infinitesimal form
+boundedness. In particular the form is closed and semibounded,
+and its norm after a suitable shift is equivalent to the $H^1$
+norm. The class includes real $L^1+L^\infty$ potentials and
+point interactions of delta type.
+
+\begin{theorem}\label{main}
+Let $J$ be either open half-line, $E\subset\R$ measurable with
+positive Lebesgue measure, and $f,g\in L^2(\R;\C)$. If
+\[
+ |e^{-\ii tH}f(x)|^2=|e^{-\ii tH}g(x)|^2
+                   \quad\text{for almost every }(t,x)\in E\times J,
+\]
+then $g=\zeta f$ for a complex constant $\zeta$ with $|\zeta|=1$.
+\end{theorem}
+
+The measurements are the densities themselves on $J$, without
+renormalization by the mass in $J$. The potential is the same for
+both evolutions, and the half-line may intersect its support.
+
+For the free equation, Jaming's fractional Fourier theorem
+\cite[Theorem~5.1]{Jaming} gives uniqueness for the full angular
+family, and a much stronger sampling conclusion for compactly
+supported data. Pineau, Ramos and Taylor \cite[Theorem~A]{PRT}
+prove an interval theorem for general $L^2$ data on the full
+spatial line, allowing a class of \emph{time-dependent} potentials.
+Their stationary paper \cite[Theorems~A--C]{PRTS} treats,
+respectively, interval observations under an $H^1$ hypothesis,
+all-time observations for Faddeev-class potentials, and an
+all-time exterior half-line result for smooth compactly supported
+potentials. Our theorem restricts the time dependence of the
+Hamiltonian, but needs only a positive-measure set of times
+on a half-line, for a class that includes singular potentials.
+In particular it applies to a time set of empty interior.
+
+Our starting point is the current and Wronskian reduction of
+\cite[Lemma~2.3]{PRT}. The use of a Wronskian of two forward
+solutions to exploit the sum, rather than the difference, of
+their energies is also central to \cite{PRTS}. Here the
+differentiation of a bounded primitive is localized to the
+observation side and to almost every time in $E$. We give a
+commutator proof of the Wronskian reduction requiring only local
+$\hs$ regularity at such a time. Holomorphic boundary uniqueness
+is then applied to the spatially tested Wronskian. The last
+step works across atoms of the potential: a factorial estimate
+propagates vanishing of heat data by iterating a one-dimensional
+integral equation.
+
+\begin{corollary}\label{quad}
+Let $Q$ be position, $P=-\ii\partial_x$ momentum, and
+$X_\theta=Q\cos\theta+P\sin\theta$ on the line. Suppose that for
+angles $\theta$ in a measurable subset of $[0,\pi)$ of positive
+measure, two pure states have equal quadrature laws restricted
+to a fixed half-line of outcomes. Then they coincide as pure
+states.
+\end{corollary}
+
+\begin{proof}
+With $H_0=P^2/2$ we have
+$e^{\ii tH_0} Q e^{-\ii tH_0}=Q+tP$, first on Schwartz functions
+and then as self-adjoint operators. Hence the quadrature law at
+$\theta$ is the position law at $t=\tan\theta$ dilated by
+$\cos\theta$, when this is nonzero. Restrict to a positive-measure
+subset where $\cos\theta$ has fixed sign and is bounded away
+from zero. The time set has positive measure and the rescaled
+half-lines contain a common half-line. Theorem~\ref{main} applies.
+\end{proof}
+
+Thus the coincidence directions of two distinct pure states have
+Lebesgue measure zero. This differs both from finite sampling,
+where Fang and Hou \cite{FH} establish nonuniqueness, and from
+the perfect sets of packing dimension one constructed in
+\cite{PD}. No stability conclusion is asserted.
+
+\section{The local half derivative}
+
+Write $U(t)=e^{-\ii tH_0}$. We give the estimates needed for
+\eqref{form}, including the measure term. Use the unitary Fourier
+transform with kernel $e^{-\ii x\xi}/\sqrt{2\pi}$ and the usual
+inhomogeneous Sobolev norms.
+
+\begin{lemma}\label{smoothing}
+For $\chi\in\cct(\R)$ and each interval $I$ of length at most
+one,
+\begin{equation}\label{smooth}
+ \|\chi e^{-\ii tH}f\|_{L^2(I;\hs)}\le C_{\chi,b,\mu}\norm f,
+\end{equation}
+uniformly in the location of $I$.
+\end{lemma}
+\begin{proof}
+For the free evolution, split the frequencies into $|\xi|\le1$,
+$\xi>1$ and $\xi<-1$. The low piece is bounded by the elementary
+$H^1$ estimate. For the positive high piece, Plancherel in time
+with spectral variable $\xi^2/2$ gives, on the whole time axis,
+\[
+ \int_1^\infty |\widehat f(\xi)|^2
+             \|\chi(x)e^{\ii x\xi}\|_{\hs}^2\,\frac{d\xi}{\xi}
+\]
+for the squared norm. This is at most $C_\chi\norm f^2$, since
+the squared Sobolev norm is $O_\chi(1+|\xi|)$. Negative frequencies
+are identical after reflection. These calculations can first be
+made on bounded frequency ranges and extended by completion.
+
+For $I$ of length $T\le1$ we also have
+\begin{equation}\label{freeinf}
+ \|U(t)f\|_{L^2(I;L^\infty)}\le C T^{1/4}\norm f .
+\end{equation}
+Indeed the free kernel has modulus $(2\pi |t|)^{-1/2}$ for $t\ne0$.
+For smooth compactly supported $F$, the squared $L^2$ norm of
+$\int_I U(-s)F(s)\,ds$ is at most
+\[
+ C\int_{I^2}|t-s|^{-1/2}\|F(t)\|_1\|F(s)\|_1\,dt\,ds
+ \le C T^{1/2}\|F\|_{L^2(I;L^1)}^2
+\]
+by Young's inequality. Duality gives \eqref{freeinf}, first for
+smooth data and then by completion. For $H^1$ test data the
+supremum also bounds pointwise evaluations. Consequently for a
+time-dependent finite measure $F$ with total variation norm in
+$L^2(I)$, the weak integral satisfies
+\begin{equation}\label{dual}
+ \left\|\int_I U(-s)F(s)\,ds\right\|_2
+    \le C T^{1/4}\|F\|_{L^2(I;\meas)} .
+\end{equation}
+Here and below only strongly measurable measure-valued forcings
+are needed; $\meas$ carries the total variation norm.
+
+It suffices initially to take $f\in H^1$. The form domain is
+invariant under the group and $w(t)=e^{-\ii tH}f$ is continuous
+into $H^1$. On $I=[t_0,t_0+T]$ the form equation gives
+\begin{equation}\label{duhamel}
+ w(t)=U(t-t_0)w(t_0)-\ii\int_{t_0}^t U(t-s)
+               \big(bw(s)+w(s)\mu\big)\,ds .
+\end{equation}
+For example, test the weak equation against free backward
+solutions with smooth terminal data and integrate in $s$;
+the identity holds in $H^{-1}$, and \eqref{dual} identifies the
+measure integral as an $L^2$ vector. The measure term obeys
+\[
+ \left\|\int_{t_0}^t U(t-s)F(s)\,ds\right\|_{L^2(I;L^\infty)}
+       \le C T^{1/2}\|F\|_{L^2(I;\meas)}
+\]
+directly from the free kernel and Young's inequality. This
+kernel representation agrees distributionally with the weak
+integral by testing in $x$ and using local integrability of
+$|t-s|^{-1/2}$. For $bw$ use Minkowski and \eqref{freeinf}, at
+cost $CT^{1/4}\|bw\|_{L^1(I;L^2)}$. Since
+$\|w(s)\mu\|_{\meas}\le\|\mu\|_{\meas}\|w(s)\|_\infty$, taking
+$T$ sufficiently small absorbs the measure term and yields
+\begin{equation}\label{winf}
+ \|w\|_{L^2(I;L^\infty)}
+      \le C T^{1/4}(1+T\|b\|_\infty)\norm f .
+\end{equation}
+
+For the retarded measure integral in \eqref{duhamel}, split each
+dyadic subinterval $D$ of $I$ into its left and right halves
+$D_-,D_+$. The rectangles $D_-\times D_+$ partition $s<t$ up to
+null sets. At generation $k$, the sum of the terms
+\[
+ \mathbf1_{D_+}(t)\chi U(t)\int_{D_-}U(-s)F(s)\,ds
+\]
+has $L^2(I;\hs)$ norm at most
+$C_\chi(T2^{-k})^{1/4}\|F\|_{L^2(I;\meas)}$.
+Indeed, apply the free smoothing estimate and \eqref{dual} on each
+pair of halves, then sum in squares using disjointness.
+The geometric sum converges and represents the retarded integral,
+as is also seen by pairing with smooth tests in \eqref{duhamel}.
+For $bw$ use just Minkowski and free smoothing. This proves
+\eqref{smooth} on short intervals by \eqref{winf}; a bounded
+number of intervals suffices for length one, by unitarity.
+Finally approximate $L^2$ data by $H^1$ data.
+\end{proof}
+
+\section{Current and Wronskian on the observed side}
+
+Let $u(t)=e^{-\ii tH}f$ and $v(t)=e^{-\ii tH}g$. Products $p q'$
+of locally $\hs$ functions with a distributional derivative are
+understood by bilinear duality against smooth compactly supported
+tests: $\langle p q',\phi\rangle=\langle q',\phi p\rangle$,
+using cutoffs on a slightly larger open set. This pairing is
+continuous in the two local $\hs$ norms and agrees with the
+ordinary product for smooth functions. In particular complex
+conjugation and the real product rule pass to this setting by
+approximation.
+
+\begin{lemma}\label{currents}
+Under the hypotheses of Theorem~\ref{main}, for almost every
+$t\in E$,
+\[
+ \overline{u(t)}\,u'(t)=\overline{v(t)}\,v'(t)
+                         \quad\text{in }\mathcal D'(J),
+\]
+where the prime denotes the spatial derivative.
+\end{lemma}
+\begin{proof}
+For a real $\phi\in\cct(J)$ take a real primitive $A$ of $\phi$
+which vanishes off $J$. For $J=(a,\infty)$ take the integral
+from $-\infty$ to $x$; for a left half-line integrate from
+$+\infty$. In particular $A$ is smooth and bounded, though not
+necessarily compactly supported. For $w=u$ or $v$,
+\begin{equation}\label{mass}
+ \frac{d}{dt}\int_\R A(x)|w(t,x)|^2\,dx
+           =\operatorname{Im}\langle \overline w\,w',\phi\rangle .
+\end{equation}
+For operator-domain data, differentiate in $L^2$ and evaluate the
+form against $Aw\in H^1$. Both potential terms are real and the
+kinetic term gives the right side. Approximate general data in
+$L^2$. The masses converge uniformly and the right sides converge
+in $L^1$ on bounded intervals by Lemma~\ref{smoothing} and
+$\hs,\hneg$ duality. Thus the masses are locally absolutely
+continuous and \eqref{mass} holds almost everywhere.
+
+Their difference vanishes almost everywhere on $E$, hence so
+does its derivative: use points of differentiability that are
+density points of the zero set. This proves equality of the
+imaginary parts there. The real parts agree since
+$2\operatorname{Re}(\overline w\,w')=(|w|^2)'$.
+Apply this to a countable dense family of tests and a countable
+exhaustion by compact subintervals, using continuity of the
+distributional pairings at every time where both functions are
+locally $\hs$. This gives one exceptional null set.
+\end{proof}
+
+The following local argument does not divide by either wave
+function. In contrast with the regularized quotient argument
+in \cite[Lemma~2.3]{PRT}, it does not require a separate
+$L^\infty_{\loc}$ assumption.
+
+\begin{lemma}\label{comm}
+Let $p,q\in\hs_{\loc}(J)$ with $|p|=|q|$ almost everywhere and
+$\overline p\,p'=\overline q\,q'$ in distributions on $J$. Then
+\[
+                   \W(p,q):=p q'-q p'=0
+                          \quad\text{in }\mathcal D'(J).
+\]
+\end{lemma}
+
+\begin{proof}
+Multiply both functions by the same real smooth cutoff supported
+in $J$ and equal to one near a given test. This preserves both
+identities, by the product rule and equality of densities, so we
+work with global $\hs$ functions. Fix a nonnegative real smooth
+mollifier $\rho$ supported in $(-1,1)$ of integral one. Write
+$\rho_\eps(y)=\eps^{-1}\rho(y/\eps)$ and
+$p_\eps=\rho_\eps*p$. For each $p\in\hs$ we claim
+\begin{equation}\label{commutator}
+ \big\|(\overline p\,p')*\rho_\eps-
+               \overline{p_\eps}\,p_\eps'\big\|_1=o(1).
+\end{equation}
+Take $\chi\in\cct(\R)$ equal to one on a neighborhood of
+$[-1,1]$, and put
+\[
+ h_x(y)=\chi(y)\big(p(x-\eps y)-p_\eps(x)\big),\qquad
+ \psi(\xi)=\int\rho(y)e^{-\ii y\xi}\,dy.
+\]
+The expression inside the norm in \eqref{commutator}, evaluated
+at $x$, equals
+$-\eps^{-1}\langle h_x',\rho\overline{h_x}\rangle$.
+This follows by substitution for smooth functions and by
+$\hs$ continuity for fixed $x,\eps$ in general. Its modulus is
+at most $C\eps^{-1}\|h_x\|_{\hs}^2$. Hilbert-space Plancherel
+in $x$ gives
+\begin{equation}\label{hx}
+ \int\|h_x\|_{\hs}^2\,dx
+  =\int|\widehat p(\xi)|^2
+      \big\|\chi(y)(e^{-\ii\eps \xi y}-\psi(\eps\xi))\big\|_{\hs_y}^2\,d\xi
+  =o(\eps).
+\end{equation}
+Indeed, with $s=\eps\xi$, the squared norm is $O(s^2)$ for
+$|s|\le1$ by the $H^1$ bound, and $O(|s|)$ for $|s|\ge1$ by
+translation in Fourier space. Divide by $\eps$ and apply
+dominated convergence with weight $|\xi|\,|\widehat p(\xi)|^2$.
+This proves \eqref{commutator}.
+
+We also have
+\begin{equation}\label{est}
+ \|(|p|^2)*\rho_\eps-|p_\eps|^2\|_1=o(\eps),
+ \qquad \norm{p_\eps'}=o(\eps^{-1/2}).
+\end{equation}
+For the first, expand the nonnegative variance as
+$\int \rho(y)|p(x-\eps y)-p_\eps(x)|^2dy$ and use \eqref{hx}.
+For the second use Plancherel, since
+$\eps\,|\xi|^2|\psi(\eps\xi)|^2$ is bounded by $C|\xi|$ and
+tends to zero.
+
+By \eqref{commutator} the $L^1$ norm of
+$\overline{p_\eps}p_\eps'-\overline{q_\eps}q_\eps'$ tends to
+zero, and by \eqref{est} that of $|p_\eps|^2-|q_\eps|^2$ is
+$o(\eps)$. For complex scalars we have the identity
+\[
+ |ad-bc|^2=|\overline a c-\overline b d|^2
+                      -(|a|^2-|b|^2)(|c|^2-|d|^2).
+\]
+Substitution of $(p_\eps,q_\eps,p_\eps',q_\eps')$ and
+Cauchy--Schwarz show that
+\[
+ \|\W(p_\eps,q_\eps)\|_1
+ \le o(1)+o(\eps)^{1/2}
+       \big(\norm{p_\eps'}+\norm{q_\eps'}\big)=o(1).
+\]
+Mollification converges in $\hs$, so the limit is the asserted
+distribution.
+\end{proof}
+
+In particular $\W(u(t),v(t))$ vanishes on $J$ for almost every
+$t\in E$. Its bilinearity without complex conjugation is what
+allows continuation to complex times.
+
+\section{From a measurable set of times to the heat flow}
+
+Adding a real constant to $b$ has no effect on the observations,
+so assume that $H\ge1$. For $\operatorname{Im}z<0$ set
+$u(z)=e^{-\ii zH}f$, $v(z)=e^{-\ii zH}g$. These are holomorphic
+into $H^1$ by spectral calculus and the form norm equivalence.
+They are uniformly bounded in that norm a positive distance
+below the real axis.
+
+\begin{lemma}\label{boundary}
+Let $A$ be holomorphic in the lower half-plane, bounded on
+$\{\operatorname{Im}z\le-y\}$ for each $y>0$, and satisfy
+\[
+ \sup_{0<y<1}\sup_{n\in\mathbb Z}
+              \int_n^{n+1}|A(t-\ii y)|\,dt<\infty.
+\]
+If $A(t-\ii y)$ tends in $L^1_{\loc}$ as $y\downarrow0$ to a
+function vanishing on a positive-measure set, then $A=0$.
+\end{lemma}
+\begin{proof}
+Suppose $A(z_0)\ne0$ with $z_0=x_0-\ii a$, $a>0$. For
+$0<y<\min(1,a/2)$, the subharmonic mean inequality gives
+\[
+ \log\big(|A(z_0)|^2+y^2\big)
+ \le \int_\R \frac{a-y}{\pi((a-y)^2+(t-x_0)^2)}
+              \log\big(|A(t-\ii y)|^2+y^2\big)\,dt .
+\]
+To see this, map the disk to the half-plane below $-\ii y$
+taking zero to $z_0$, apply the mean inequality on circles
+and let their radii tend to one. For this fixed $y$ the logarithm
+is bounded on the shifted half-plane and continuous up to every
+finite boundary point. The positive part of the integral is
+uniformly bounded since $\log^+(r^2+y^2)\le2r$ for $r\ge0$,
+and the kernel is $O_{z_0}((1+t^2)^{-1})$. On a bounded
+positive-measure part of the zero set, choose a sequence $y\to0$
+along which the convergence holds almost everywhere. The negative
+part diverges by Fatou's lemma, a contradiction.
+\end{proof}
+
+For each $\phi\in\cct(J)$ apply Lemma~\ref{boundary} to
+\[
+             A(z)=\langle\W(u(z),v(z)),\phi\rangle .
+\]
+The integral bound follows by local duality and Cauchy--Schwarz
+from \eqref{smooth} applied to the damped data
+$e^{-yH}f,e^{-yH}g$, whose norms do not increase. The same bound
+on differences and strong convergence of the damped data give
+the $L^1_{\loc}$ limit. This limit vanishes almost everywhere on
+$E$ by Lemmas~\ref{currents} and \ref{comm}. Consequently
+\begin{equation}\label{heat}
+       \W(e^{-sH}f,e^{-sH}g)=0\quad\text{on }J
+                                  \quad\text{for every }s>0.
+\end{equation}
+The same reasoning for linear tests, with just the $L^2$ bound,
+shows that if one of the observed waves vanishes almost everywhere
+on $E\times J$, its heat evolution vanishes on $J$ for every $s>0$.
+
+\section{Continuation for the damped data}
+
+We include the spatial argument because the potential may be a
+measure, and a free exterior interval need not exist.
+
+\begin{lemma}\label{volterra}
+Suppose $h\in L^2(\R)$ and $e^{-sH}h$ vanishes on a fixed
+nonempty open spatial interval for all $s$ in a nonempty open
+subinterval of $(0,\infty)$. Then $h=0$.
+\end{lemma}
+\begin{proof}
+Fix such a time $s_0$ and set $w_j=H^j e^{-s_0 H}h$ for $j\ge0$.
+The heat evolution is analytic into $H^1$ for $s>0$, so all
+$w_j$ vanish on the spatial interval. Moreover
+\begin{equation}\label{analytic}
+  \|w_j\|_\infty\le C\|w_j\|_{H^1}
+             \le C_0 C_1^j(j+1)!\,\norm h .
+\end{equation}
+Indeed $\|w_j\|_{H^1}$ is bounded by a constant times
+$\|H^{j+1/2} e^{-s_0 H}h\|_2$, and
+$\lambda^{j+1/2}e^{-s_0\lambda}\le (j+1)!s_0^{-j-1}$
+for $\lambda\ge1$.
+By \eqref{form},
+\[
+        w_j''=2w_j(b\,dx+d\mu)-2 w_{j+1}\,dx
+\]
+as distributions. With $x_0$ in the spatial interval, both
+initial traces are zero there. For $x\ge x_0$ integrate twice
+to get
+\[
+ w_j(x)=2\int_{(x_0,x)}(x-y)
+  \big(w_j(y)(b(y)\,dy+d\mu(y))-w_{j+1}(y)\,dy\big).
+\]
+This is valid for the continuous representatives: the right side
+has the specified second derivative and agrees with $w_j$ near
+$x_0$. A possible atom at the upper endpoint has zero kernel.
+
+Fix $x>x_0$, set $D=x-x_0$, and let $M$ be the mass of
+$\nu=2((1+|b|)\,dx+|d\mu|)$ on $[x_0,x]$. At one iteration the
+absolute value of the integrand is bounded using
+$\max(|w_j|,|w_{j+1}|)$ and $d\nu$. After $m$ iterations the
+domain is a strictly ordered simplex of $m$ points between $x_0$
+and $x$. Its $\nu^{\otimes m}$-mass is at most $M^m/m!$, since
+the orderings are disjoint even with atoms. The $m$ successive
+length factors have sum at most $D$, so their product is at most
+$(D/m)^m$. Thus
+\[
+ |w_0(x)|\le \frac{M^m}{m!}\left(\frac{D}{m}\right)^m
+        \max_{0\le j\le m}\|w_j\|_\infty
+ \le C_0(m+1)\left(\frac{MD\max(1,C_1)}m\right)^m\norm h .
+\]
+The right side tends to zero. The same argument to the left
+gives $w_0=0$. Spectral calculus makes $e^{-s_0H}$ injective.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If the observed density is zero almost everywhere, the linear
+test argument after \eqref{heat} and Lemma~\ref{volterra} give
+$f=g=0$. Otherwise $f\ne0$. By Lemma~\ref{volterra} and continuity
+there is a nonempty open rectangle in $(0,\infty)\times J$ on
+which $p(s,x)=(e^{-sH}f)(x)$ does not vanish. Write
+$q(s,x)=(e^{-sH}g)(x)$. The $H^1$ representatives are locally
+absolutely continuous in space. For each $s$ in the rectangle,
+\eqref{heat} gives $(q/p)'=0$ there, so $q=c(s)p$.
+Evaluation at a fixed interior point is continuous on $H^1$,
+so $c(s)$ is differentiable. Substituting in the two heat
+equations on the rectangle gives $c'(s)p=0$, since all spatial
+terms, including the measure term, commute with this scalar.
+Thus $c$ is constant. Apply Lemma~\ref{volterra} to $g-cf$.
+Finally the nonzero observed density and its equality for the two
+states force $|c|=1$.
+\end{proof}
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{PD}
+E. Choudhary,
+\emph{Exact coincidence sets of quadrature laws with prescribed
+packing dimension}, preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/78a9dbb42cd755b76d60a3fc75d14f5818d31dfe/perfect-directions/PerfectDirections.pdf}{Manuscript}.
+\bibitem{FH}
+X. Fang and S. Hou,
+\emph{The Pauli problem for finitely many quadratures},
+preprint (2026), \href{https://arxiv.org/abs/2612.01046}{arXiv:2612.01046}.
+\bibitem{Jaming}
+P. Jaming,
+\emph{Uniqueness results in an extension of Pauli's phase retrieval problem},
+Appl. Comput. Harmon. Anal. \textbf{37} (2014), 413--441.
+\href{https://doi.org/10.1016/j.acha.2014.01.003}{doi:10.1016/j.acha.2014.01.003}.
+\bibitem{PRT}
+B. Pineau, J.\,P.\,G. Ramos and M.\,A. Taylor,
+\emph{Phase retrieval for Schr\"odinger evolutions}, preprint
+(2026), \href{https://arxiv.org/abs/2609.30511}{arXiv:2609.30511}.
+\bibitem{PRTS}
+B. Pineau, J.\,P.\,G. Ramos and M.\,A. Taylor,
+\emph{Phase retrieval for stationary Schr\"odinger evolutions},
+preprint (2026),
+\href{https://hexagonmath.org/pdf/2610.00146v2}{Hexagon:2610.00146v2}.
+\end{thebibliography}
+\end{document}

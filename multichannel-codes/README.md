@@ -3,9 +3,15 @@
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
+[Full paper (PDF)](MultichannelCapacity.pdf) · [LaTeX](MultichannelCapacity.tex) · [Lean: resource accounting](Lean/)
+
 ## Abstract
 
 For fixed numbers of channels and transmissions $2\le M\le w$, we prove the upper bound predicted by Conjecture 1 of Wong, Xu, Lo, Shum and Zhang, with an additive error bounded independently of period. We attain that coefficient throughout $M\le w\le 2M$. A near-perfect hypergraph matching separates the choice of within-channel arithmetic progressions from the alignment of their starting points across channels. The construction addresses the unrestricted code model in Definition 1 of the cited paper. This is a partial result for the general conjecture.
+
+The [full paper](MultichannelCapacity.pdf) also proves a necessary and sufficient within-channel packing criterion, using a simultaneous dilation for the necessity direction. Additional constructions use multiplicative characters, prime powers and path decompositions. Together with [published computations of finite logarithms](https://arxiv.org/pdf/1006.5812#page=20), these include every weight through 195, and the two-channel case through 390. The proof below presents the basic range; the extensions and their assumptions are in the paper.
+
+The [Lean 4.36.0 proof](Lean/ResourceAccounting.lean) verifies the finite weighted counting and stability bounds from local difference and resource-pool hypotheses. It does not formalize the Kneser argument that gives those inputs or the asymptotic constructions. The three exported checks use only the standard axioms listed [here](Lean/).
 
 ## Relation to previous work
 

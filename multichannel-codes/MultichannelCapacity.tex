@@ -1,0 +1,839 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Asymptotic bounds for multichannel conflict-avoiding codes},
+ pdfauthor={Evyavan Choudhary},pdfsubject={Coding theory and additive combinatorics}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{H}
+\newcommand{\QQ}{Q}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\off}{\operatorname{off}}
+\newcommand{\gG}{G}
+\newcommand{\cm}{c_{M,w}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\sgn}[1]{\langle #1\rangle}
+\newcommand{\diff}[2]{\Delta_{#1}(#2)}
+\newcommand{\C}{\mathcal C}
+\newcommand{\K}{K(M,L,w)}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\mr}{\mathrm{m}}
+\newcommand{\pr}{\mathrm{p}}
+\allowdisplaybreaks[1]
+\title[Multichannel conflict-avoiding codes]{Asymptotic bounds for multichannel\\ conflict-avoiding codes}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\keywords{Conflict-avoiding codes, multiple access, difference packing, hypergraph matching, multiplicative characters}
+\subjclass[2020]{94B25, 05B40, 05D15, 11B13}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Let $K(M,L,w)$ denote the largest number of weight-$w$ transmission
+patterns on $M$ channels of period $L$ that have at most one collision
+under any relative shift. For fixed $2\le M\le w$ we obtain the upper
+bound in Conjecture~1 of Wong, Xu, Lo, Shum and Zhang, up to an additive
+constant independent of $L$. We prove that equality in the limiting
+coefficient is equivalent to a packing problem involving only the
+differences within each channel. A near-perfect hypergraph matching
+supplies the remaining offsets. We attain the coefficient for all
+$M\le w\le 2M$ and for further families obtained from multiplicative
+characters, prime powers and weighted paths. Using published computations
+of finite logarithms, the results include all weights through $195$,
+and all two-channel weights through $390$.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}\label{sec:intro}
+
+An asynchronous multiple-access scheme assigns each user a periodic list
+of transmissions, each specified by a channel and a time slot. If any
+two users have at most one collision under every relative shift, then
+a user with $w$ transmissions has a collision-free transmission whenever
+at most $w-1$ other users are active. The resulting extremal question is
+how many users the system can support at a given period.
+
+Let $\Z_L=\Z/L\Z$. A word $A$ is a list of sets
+$A_i\subseteq\Z_L$, $1\le i\le M$, with $\sum_i\abs{A_i}=w$.
+Write
+\[
+ D_A(i,j)=
+ \begin{cases}
+ A_i-A_j,&i\ne j,\\
+ (A_i-A_i)\setminus\{0\},&i=j .
+ \end{cases}
+\]
+Following Wong et al.~\cite[Definition~1]{Wong}, a multichannel
+conflict-avoiding code is a collection of words such that, at each
+fixed position $(i,j)$, the sets $D_A(i,j)$ are pairwise disjoint
+over the words. Indeed, a repeated difference gives two collisions
+under a common shift, and conversely. Let $\K$ be the largest size of
+such a code.
+
+Throughout the paper the integers $2\le M\le w$ are fixed. Set
+\begin{equation}\label{eq:param}
+ T=w-1,\qquad S=w-M,\qquad D=2w-M=2S+M,\qquad
+ \cm=\frac{M}{2T}+\frac{M(M-1)}{DT}.
+\end{equation}
+Conjecture~1 of \cite{Wong} asks whether
+\begin{equation}\label{eq:conj}
+ \limsup_{L\to\infty}\frac{\K}{L}=\cm.
+\end{equation}
+For $M<w$, Theorem~4 of \cite{Wong} gives the upper bound
+$\cm L-M/(2T)$ when all prime divisors of $L$ are at least
+$2w-1$. Its proof counts differences by the number of occupied rows.
+We retain this count, but charge all failures of the required sumset
+estimates to a bounded set of within-row differences. The lower bounds
+in \cite[Theorems~13--14]{Wong} use arithmetic conditions on the
+period or on an auxiliary code. Here we allow a vanishing fraction of
+templates to be lost in choosing offsets.
+
+\begin{theorem}\label{thm:upper}
+For every $L$,
+\begin{equation}\label{eq:upper}
+ \K\le \cm L-\frac{M}{2T}
+       +M\sum_{a=2}^{2w}\varphi(a),
+\end{equation}
+where $\varphi$ is Euler's totient. In particular the left side of
+\eqref{eq:conj} is at most $\cm$.
+\end{theorem}
+
+A \emph{logarithm of length $n$} is a bijection
+$f_n:\{1,\ldots,n\}\to\Z_n$ such that
+$f_n(ab)=f_n(a)+f_n(b)$ whenever $ab\le n$.
+This terminology follows Blackburn and McKee~\cite{BM}. A logarithm
+exists when $n+1$ is prime, by taking discrete logarithms modulo
+$n+1$. It also exists when $2n+1$ is prime: in that case take discrete
+logarithms in $\F_{2n+1}^{\times}/\{\pm 1\}$.
+
+\begin{theorem}\label{thm:lower}
+Equality \eqref{eq:conj} holds under any of the following hypotheses.
+\begin{enumerate}
+\item[\rm (i)] $M\le w\le 2M$.
+\item[\rm (ii)] There is a logarithm of length $T$. If $S>0$,
+there is also a logarithm of length $S/r$ for some positive common
+divisor $r$ of $M$ and $S$. In this case $\K/L\to\cm$ as $L\to\infty$
+through all integers coprime to $T!$.
+\item[\rm (iii)] $M=2$, $S>0$, and at least one of
+$T,S,\lceil S/2\rceil$ admits a logarithm.
+\item[\rm (iv)] $S=Mk>0$ and either $\gcd(T,k!)=1$, or
+$2k+1=q^a$ for an odd prime $q$ and
+$T=q^b R$ with $q\nmid R$ and $\gcd(R,k!)=1$.
+In particular, the two-channel case holds whenever $T$ is an odd
+prime power.
+\item[\rm (v)] $M\ge3$, $S=r(M-2)$ with $r$ a positive divisor
+of $M$, and at least one of $M-2,T$ admits a logarithm.
+\end{enumerate}
+All these conclusions, and the upper bound, remain valid with the
+additional requirement of at most one transmission per time slot in
+each word.
+\end{theorem}
+
+\begin{corollary}\label{cor:range}
+Equation \eqref{eq:conj} holds for every $2\le M\le w\le195$ and for
+$M=2$, $2\le w\le390$.
+\end{corollary}
+
+\begin{proof}
+Blackburn and McKee~\cite[\S9.3]{BM} report the existence of
+logarithms at all lengths through $194$. For $w\le195$ use
+Theorem~\ref{thm:lower}(ii) with $r=1$ when $S>0$.
+For $M=2$ and $3\le w\le390$, one has
+$\lceil(w-2)/2\rceil\le194$, so (iii) applies.
+The case $w=M=2$ is covered by (i).
+\end{proof}
+
+The numerical corollary uses the published logarithm computations;
+the constructions themselves do not depend on a search. The main
+structural statement below, Theorem~\ref{thm:equiv}, gives a necessary
+and sufficient packing condition for \eqref{eq:conj}. It isolates the
+part of the general conjecture left open by the sufficient conditions
+above.
+
+\section{Bounding the cost of a word}\label{sec:upper}
+
+Write $e(A)$ for the number of nonempty rows of $A$, and put
+\[
+ d(A)=\sum_i\abs{D_A(i,i)},\qquad
+ o(A)=\sum_{i\ne j}\abs{D_A(i,j)} .
+\]
+The second sum is over ordered positions.
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Remove each word with a nonzero diagonal difference of additive order
+at most $2w$. Assign it to one such difference in one row.
+Disjointness makes these assignments injective. Each row has at most
+$\sum_{a=2}^{2w}\varphi(a)$ possible differences of this kind.
+
+If $B,C$ are two nonempty rows of a remaining word, including the
+possibility of the same row twice, then
+\begin{equation}\label{eq:sumset}
+ \abs{B-C}\ge \abs B+\abs C-1 .
+\end{equation}
+Otherwise the stabilizer $H$ of $B-C$ has order at most
+$\abs{B-C}\le2w-2$. No two distinct elements of $B$, or of $C$,
+can be in the same coset of $H$. Kneser's theorem~\cite{Kneser}
+therefore gives
+\[
+ \abs{B-C}\ge \abs{B+H}+\abs{C+H}-\abs H
+       =(\abs B+\abs C-1)\abs H ,
+\]
+a contradiction.
+
+For $e=e(A)$, summing \eqref{eq:sumset} and deleting the zero from
+every nonempty diagonal entry gives
+\[
+ d(A)\ge2(w-e),\qquad o(A)\ge(e-1)(2w-e).
+\]
+Weight each diagonal difference by $1/2$ and each off-diagonal
+difference by $1/D$. The cost of a word is at least
+\begin{equation}\label{eq:cost}
+ \frac{d(A)}2+\frac{o(A)}D
+ \ge w-e+\frac{(e-1)(2w-e)}D
+ =T+\frac{(e-1)(M-e)}D\ge T .
+\end{equation}
+The total available weight is at most
+$M(L-1)/2+M(M-1)L/D$. Dividing by $T$ and restoring the removed
+words proves \eqref{eq:upper}.
+\end{proof}
+
+\begin{corollary}\label{cor:stability}
+If a sequence of codes has $\cm L-o(L)$ words, then, after deletion
+of $o(L)$ words, every remaining word occupies either one row or all
+$M$ rows, and every pair of its nonempty rows satisfies equality
+in \eqref{eq:sumset}. Each fixed array position still has only
+$o(L)$ unused residues, with zero excluded on the diagonal.
+\end{corollary}
+
+\begin{proof}
+After the bounded deletion above, the slack in the total weight is
+$o(L)$, as is the sum of the costs above $T$. An intermediate value
+of $e$ or a strict inequality in \eqref{eq:sumset} contributes at
+least $1/D$ to the latter sum. Each unused residue contributes at least
+$1/D$ to the slack. The further deletions cost only $O_{M,w}(1)$
+residues per word.
+\end{proof}
+
+\section{The diagonal packing criterion}\label{sec:criterion}
+
+For $d\in\Z_L$ with $\ord(d)>2w$, put
+\[
+ I_k(d)=\{0,d,\ldots,kd\},\qquad
+ \diff{k}{d}=\{\pm d,\ldots,\pm kd\},
+ \qquad \diff{0}{d}=\varnothing .
+\]
+Here $\ord$ denotes additive order. A \emph{pure word} puts $I_T(d)$
+in a single row. A \emph{mixed template} consists of $d$ and a
+profile $(k_1,\ldots,k_M)$ of nonnegative integers with sum $S$.
+Its row $i$ is to be $x_i+I_{k_i}(d)$ for an offset $x_i$ to be
+chosen later. Its diagonal sets $\diff{k_i}{d}$ are independent of
+the offsets.
+
+A \emph{diagonal packing} is a collection of pure words and mixed
+templates with the indicated order restriction on steps and with
+the diagonal sets disjoint in each row. Distinct copies of a template
+are indexed separately. Write $P_i$ for the number of pure words
+in row $i$, $N$ for the number of mixed templates, and
+$B_i=\sum_{\rm mixed}k_i$.
+
+\begin{theorem}\label{thm:equiv}
+Along any given sequence of periods $L\to\infty$,
+$\K/L\to\cm$ if and only if there are diagonal packings satisfying
+\begin{align}
+ 2TP_i+2B_i &= L+o(L) &&(1\le i\le M),\label{eq:diag}\\
+ N+B_i+B_j &= L+o(L) &&(1\le i<j\le M).\label{eq:off}
+\end{align}
+In particular \eqref{eq:conj} is equivalent to the existence of such
+packings along some sequence of periods.
+\end{theorem}
+
+Since $\sum_i B_i=SN$, summing \eqref{eq:off} over all pairs gives
+$N=ML/D+o(L)$. For $M\ge3$, comparison of pairs with a common
+row also shows that all $B_i$ agree up to $o(L)$. For every $M\ge2$
+the following symmetric counts suffice:
+\begin{equation}\label{eq:target}
+ N=\frac{ML}{D}+o(L),\qquad B_i=\frac{SL}{D}+o(L),\qquad
+ P_i=\frac{ML}{2TD}+o(L).
+\end{equation}
+For $M=2$ the two $B_i$ need not be asymptotically equal in the
+criterion itself.
+
+\subsection{Necessity: recovering progressions}
+We first record why common-step progressions arise even at composite
+periods.
+
+\begin{lemma}\label{lem:rectify}
+Suppose a word satisfies equality in \eqref{eq:sumset} for every
+pair of nonempty rows and has no nonzero diagonal difference of
+order at most $8^w$. Its nonempty rows are translates of
+progressions with a common step of order greater than $2w$, provided
+$L>2w$.
+\end{lemma}
+
+\begin{proof}
+Translate each nonempty row to contain $0$, and list all its elements
+over all rows as $a_1,\ldots,a_w$, with representatives in $[0,L)$.
+Among the $8^w+1$ points
+\[
+ (h a_1/L,\ldots,h a_w/L)\pmod1,\qquad 0\le h\le8^w,
+\]
+two lie in the same one of the $8^w$ half-open cubes of side $1/8$.
+Their index difference gives $1\le m\le8^w$ such that all $ma_i$
+have representatives in $(-L/8,L/8)$. Multiplication by $m$ is
+injective on each row: any collision would give a nonzero
+within-row difference killed by $m$.
+
+Regard the resulting rows as integer sets. Their pairwise differences
+lie in $(-L/4,L/4)$ and hence have distinct residues whenever the
+integer differences are distinct. For a pair $B,C$ the integer
+difference set has at least $\abs B+\abs C-1$ elements, and at most
+that many by the hypothesis before multiplication. Consequently
+multiplication by $m$ is injective on each original difference set.
+
+For completeness, if $X,Y$ are ordered finite integer sets, any
+monotone unit-step path from the lower left to the upper right
+of their index rectangle gives $\abs X+\abs Y-1$ strictly increasing
+sums. With equality in the sumset bound all such paths give the
+same list. Comparing the two paths around an arbitrary elementary
+square shows that any gap in $X$ equals any gap in $Y$ when both
+have at least two elements. Apply this first to each integer row and
+its negative and then across the rows. The nonsingleton rows are
+progressions with one common positive gap. This gap lifts to the
+same difference in the original group, because all adjacent
+differences lie in the respective within-row difference sets and
+cross-row equality of the gaps also lifts: two corresponding
+diagonal pairs in a cross-row difference array have equal images,
+so their original differences agree by injectivity on that array.
+The lifted step has order greater than $8^w$. If every row is a
+singleton, use any step of order greater than $2w$.
+\end{proof}
+
+Apply Corollary~\ref{cor:stability} and discard the additional words
+excluded in Lemma~\ref{lem:rectify}. There are only $O_{M,w}(1)$ such
+words, by the same charge to small-order differences as in
+Section~\ref{sec:upper}. The remaining words are pure words up to
+translation or realizations of mixed templates. A mixed template
+uses $k_i+k_j+1$ residues at $(i,j)$ for $i<j$. Counting the used
+residues in the diagonal and off-diagonal positions therefore gives
+\eqref{eq:diag} and \eqref{eq:off}.
+
+\subsection{Sufficiency: choosing offsets}
+
+\begin{lemma}[Completion]\label{lem:completion}
+A diagonal packing satisfying \eqref{eq:off} admits offsets for all
+but $o(L)$ of its mixed templates such that the resulting words and
+all its pure words form a code.
+\end{lemma}
+
+\begin{proof}
+Form a hypergraph with one vertex for each mixed template and
+one for each triple $(i,j,r)$ with $1\le i<j\le M$ and $r\in\Z_L$.
+For each template and choice $x_1=0,x_2,\ldots,x_M$, make an edge
+consisting of the template vertex and the vertices
+\[
+ (i,j,x_i-x_j+td),\qquad -k_j\le t\le k_i,\qquad i<j .
+\]
+The reverse position uses the negatives of exactly these residues.
+Every edge has size $1+(M-1)S+\binom M2$. Different choices of
+offsets give different edges. In fact a translate of a nonempty
+proper interval in the cyclic subgroup generated by $d$ has a
+unique first element whose predecessor under addition by $d$ is
+absent. Thus the resources at $(1,j)$ recover $x_j$.
+
+Each template vertex has degree $L^{M-1}$. The degree of a vertex
+at $(i,j)$ is
+\[
+ L^{M-2}\sum_{\rm mixed}(k_i+k_j+1)
+   =L^{M-2}(N+B_i+B_j)=(1+o(1))L^{M-1}.
+\]
+We bound the number of edges through any two distinct vertices.
+Two template vertices have codegree zero. A template and a triple
+have codegree at most $(S+1)L^{M-2}$. For triples on distinct
+channel pairs, the two difference equations on offsets correspond to
+a forest of two edges. For each choice of the two multipliers, assign
+one free offset per connected component except the one containing
+row $1$, then propagate along the edges. There are $L^{M-3}$ choices
+when this case occurs, so the codegree is $O_{M,w}(NL^{M-3})$.
+
+Finally, two distinct residues $r,r'$ on the same pair require
+$r-r'=td$ for some $0<\abs t\le S$. This is impossible if $S=0$.
+Otherwise, for any fixed $t$ there are at most $\gcd(t,L)\le\abs t$
+possible steps. Each step occurs in at most $M$ templates, since
+every template uses $d$ on some diagonal and no row can do so twice.
+For each of these templates one of the residue conditions alone
+leaves at most $(S+1)L^{M-2}$ choices. The maximum codegree is thus
+$O_{M,w}(L^{M-2})$ in every case.
+
+Pippenger's matching theorem, in the form of
+Alon and Yuster~\cite[Theorem~1.1]{AY}, gives a matching missing
+only $o(L)$ vertices: uniformity is fixed, all degrees are
+$(1+o(1))L^{M-1}$, the maximum codegree is of lower order, and
+there are $O_{M,w}(L)$ vertices. Read off the offsets from the
+matched edges. No selected templates share an off-diagonal
+difference, and all diagonal constraints were met in advance.
+\end{proof}
+
+For a packing satisfying both equations, summing
+\eqref{eq:diag} and using $N=ML/D+o(L)$ gives
+\[
+ N+\sum_i P_i
+   =\frac{ML}{2T}+\frac{T-S}{T}N+o(L)
+   =\cm L+o(L).
+\]
+Lemma~\ref{lem:completion} and Theorem~\ref{thm:upper} prove
+sufficiency in Theorem~\ref{thm:equiv}.
+
+The requirement of at most one transmission per time slot changes
+the maximum by at most $\binom M2$. Indeed, every offending word
+uses zero in at least one off-diagonal position, and no unordered
+pair witnesses this in two words. Deleting those words proves the
+last assertion of Theorem~\ref{thm:lower} once the constructions
+below have been established.
+
+\section{Columns and small excess}\label{sec:column}
+
+We use a version of the single-channel construction of Shum and
+Wong~\cite{SW}. Choose primes $p\to\infty$ with
+$p\equiv -1\pmod{8T!}$ by Dirichlet's theorem, and require $p>2w$.
+Let $Q$ be the nonzero squares modulo $p$ and $n=(p-1)/2$.
+By quadratic reciprocity every integer $1,\ldots,T$ is a square
+modulo $p$, while $-1$ is not. For an odd prime $\ell\le T$ this
+follows from $p\equiv-1\pmod\ell$ and $p\equiv3\pmod4$; for $2$
+it follows from $p\equiv7\pmod8$.
+
+For $L=Tp$, use $\Z_L=\Z_T\times\F_p$. Each sign pair
+$\{d,-d\}$ with nonzero second coordinate has a unique
+representative whose second coordinate is in $Q$. For each $z\in Q$
+form a column
+\begin{equation}\label{eq:column}
+ d_{j,z}=(j\bmod T,jz),\qquad 1\le j\le T .
+\end{equation}
+The first coordinate determines $j$ and the second then determines
+$z$. Thus the columns partition the sign pairs just described. Every
+listed step has order at least $p$. A pure word of step $(1,z)$
+uses exactly the column in its row.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}\textup{(i)}]
+For $S=0$ put a pure word in every row of every column, and add $L$
+mixed templates with all $k_i=0$ and an arbitrary step of order
+at least $p$. These counts give \eqref{eq:target}.
+
+Suppose $1\le S\le M$ and put $b=\lfloor M/S\rfloor$, $u=2M/D$.
+If $M<2S$, then $u<1$; otherwise $b\ge2>u$. In particular $u\le b$.
+In each column choose $t$ disjoint groups of $S$ channels, with
+$0\le t\le b$. Arrange that the mean of $t$ is $u+O(1/n)$ and each
+row occurs in $nSu/M+O(1)$ chosen groups. For example, use $t=b$
+with proportion $u/b$ and $t=0$ otherwise. Distribute the former
+columns equally over the permutations of a fixed disjoint family
+and round the finitely many frequencies.
+
+For each group and each of the $T$ steps of its column, place a
+mixed template of that step with $k_i=1$ on the group and zero
+elsewhere. In every row outside these groups use one pure word from
+the column. Each row uses the sign pairs of the column either
+individually or all at once, so all diagonal conditions hold. The
+counts are
+\[
+ N=Tnu+O(1),\qquad B_i=TnSu/M+O(1),\qquad
+ P_i=n(1-Su/M)+O(1).
+\]
+These satisfy \eqref{eq:target}. Apply Theorem~\ref{thm:equiv}.
+\end{proof}
+
+\begin{example}
+For $M=5$, $w=8$ one has $S=3$, $T=7$ and $D=11$. In a
+proportion $10/11$ of columns choose one triple of channels, rotating
+the triple uniformly. Seven mixed templates use the seven sign
+pairs individually on each of those three channels. The other
+channels use whole columns. This gives the limiting coefficient
+$95/154$ without a divisibility condition between $M$ and $w$.
+\end{example}
+
+\section{Multiplicative coordinates}\label{sec:characters}
+
+Write $\TT=\mathbb R/\mathbb Z$, and for $d>2$ let
+$H_d=(\Z_d)^\times/\{\pm1\}$. Denote a unit's sign class by $[x]$.
+A circle character is a homomorphism to the additive group $\TT$.
+The next lemma lets us prescribe the approximate effects of finitely
+many multipliers and still count the available steps.
+
+\begin{lemma}\label{lem:char}
+Fix a finite collection $\mathcal P$ of rational primes containing
+$2$, a positive integer $m$, and points $a_\ell\in\TT^m$ for
+$\ell\in\mathcal P$. As $d\to\infty$ through integers coprime to
+every prime in $\mathcal P$, there are homomorphisms
+$\chi_d:H_d\to\TT^m$ such that
+\begin{enumerate}
+\item[\rm (a)] $\chi_d([\ell])\to a_\ell$ for all $\ell\in\mathcal P$;
+\item[\rm (b)] the images of uniform measures on $H_d$ converge
+weakly to Haar probability measure on $\TT^m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose the $m$ coordinates independently as uniform elements of the
+finite character group of $H_d$. For integers $e_\ell$ not all
+zero, $\prod_{\ell\in\mathcal P}\ell^{e_\ell}$ is a positive rational
+number other than $1$. Writing it as $A/B$ in lowest terms, its
+class in $H_d$ is nontrivial for $d>\max(\abs{A-B},A+B)$.
+Character orthogonality and independence thus make every fixed
+nonconstant Fourier coefficient of the joint evaluation distribution
+eventually zero. Approximation by trigonometric polynomials implies
+convergence of that distribution to Haar measure on
+$(\TT^m)^{\mathcal P}$. In particular, the probability of meeting any
+fixed positive tolerance in (a) is bounded below away from zero.
+
+For a fixed $0\ne v\in\Z^m$, condition on all characters except
+coordinate $j$ with $v_j\ne0$. If $h_d$ is the order of $[2]$ in
+$H_d$, the remaining character evaluated at $[2]$ is uniform on
+the subgroup of order $h_d$ in $\TT$, by character orthogonality.
+Since $d$ cannot divide $2^k\pm1$ for fixed $k$ and unbounded $d$,
+one has $h_d\to\infty$. Hence
+\[
+ \Pr(v\cdot\chi_d\equiv0)
+ \le\Pr(v\cdot\chi_d([2])=0)
+ \le \frac{\abs{v_j}}{h_d}\longrightarrow0.
+\]
+For each integer $h\ge1$ we can therefore meet tolerance $1/h$
+in (a) while avoiding all relations $v\cdot\chi_d\equiv0$ with
+$0<\|v\|_\infty\le h$, for all sufficiently large $d$. Let $h$
+increase sufficiently slowly with $d$. For the resulting deterministic
+choices, every fixed nonconstant Fourier coefficient in (b) eventually
+vanishes. This gives (b) by the same approximation argument.
+\end{proof}
+
+We use the following two consequences. For a logarithm $f_a$,
+prescribe the values $f_a(\ell)/a$ on primes $\ell\le a$ in one
+coordinate $\alpha$. Then
+\begin{equation}\label{eq:almost}
+ \alpha([j])=f_a(j)/a+o(1)\quad(1\le j\le a)
+\end{equation}
+in the circle. In particular a set of $(1/a+o(1))|H_d|$ steps
+can be packed by their signed first $a$ multiples: take all classes
+with $\alpha$ in $(0,1/a)$, trimmed at both ends by a margin tending
+to zero but larger than the errors in \eqref{eq:almost}. The
+different multipliers land in disjoint intervals of length $1/a$,
+and each multiplier permutes $H_d$. The count follows from
+Lemma~\ref{lem:char}(b), since fixed interval boundaries have measure
+zero. For the moving margins, bound from inside by any fixed smaller
+interval and let that interval increase to $(0,1/a)$.
+
+An additional coordinate $\theta$ with all prime targets zero
+separates constructions in different arcs of the circle: after the
+same trimming, multiplication by any of the finitely many prescribed
+products keeps a class in its assigned arc. Independent counts for
+the arcs and the logarithm intervals follow from joint equidistribution.
+When $d=p$ is a prime as in Section~\ref{sec:column}, we identify
+$H_p$ with $Q$ by its unique square representatives.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}\textup{(ii)}]
+First suppose $S>0$ and put $a=S/r$. Partition the $M$ rows into
+$M/r$ groups of size $r$. Take $L\to\infty$ with $\gcd(L,T!)=1$.
+Here $T\ge2$. For each divisor $d$ of $L$ greater than
+$\max(2w,L^{1/3})$, the sign pairs of additive order $d$ are indexed
+by $H_d$: a representative is $(L/d)x$ for a unit $x\bmod d$.
+Each multiplier $1\le j\le T$ preserves this order. The smaller
+orders together account for at most
+$\sum_{d\le\max(2w,L^{1/3})}\varphi(d)=o(L)$ residues.
+
+Apply Lemma~\ref{lem:char} on each retained order class with the
+primes at most $T$ and three coordinates $(\theta,\alpha,\beta)$.
+Use zero targets for $\theta$, the logarithm of $T$ for $\alpha$,
+and that of $a$ for $\beta$, taking any unused targets zero. In
+the arc $(0,M/D)$ of $\theta$, use the $\alpha$ interval $(0,1/T)$
+to place a pure word in every row for each selected step. In the
+arc $(M/D,1)$ use the $\beta$ interval $(0,1/a)$ to put one mixed
+template per group for each selected step, with $k_i=a$ on its
+group and zero elsewhere. Trim all four intervals as above. The
+two arcs keep the constructions disjoint, and the logarithms ensure
+disjointness within each arc in each row.
+
+All relative errors tend to zero uniformly over the retained classes
+as their least order tends to infinity. The total number of retained
+sign pairs is $L/2+o(L)$, so
+\[
+ P_i=\frac{L}{2}\frac{M}{D}\frac1T+o(L),\qquad
+ N=\frac{M}{r}\frac{L}{2}\frac{2S}{D}\frac1a+o(L),\qquad
+ B_i=\frac{L}{2}\frac{2S}{D}+o(L).
+\]
+These are \eqref{eq:target}.
+
+For $S=0$ and $T\ge2$ use just the logarithm of $T$ over all
+retained order classes for the pure words and add $L$ mixed templates
+with all entries zero. For $S=0$, $T=1$, take every sign pair of
+order greater than $2w$ as a pure step in each row, and use the same
+mixed templates. The omitted bounded orders affect only $O(1)$
+residues. This also gives \eqref{eq:target}.
+\end{proof}
+
+\section{Two channels and the last member of a column}\label{sec:two}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}\textup{(iii)}]
+Here $S=T-1$, $D=2T$, and $S>0$. Use the columns of
+Section~\ref{sec:column}. Call the sign pairs represented by
+$(0,z)$, $z\in Q$, the \emph{zero layer}. Each column contains
+exactly one of them, at its last member; these last members run
+bijectively over the zero layer. Truncating a column by deleting
+its last member makes the remaining $T-1$ sign pairs exactly the
+diagonal of an unbalanced mixed template: in that row put all $S$
+units of excess, with the other row a singleton. The step remains
+$(1,z)$ for the column indexed by $z$.
+
+A logarithm of length $a$ provides $n/a+o(n)$ pairwise disjoint
+sets of the first $a$ signed multiples in the zero layer by
+\eqref{eq:almost}. We use them in three ways.
+
+\smallskip
+\noindent\emph{A logarithm of length $T$.}
+Truncate every column in both rows, using one unbalanced mixed
+template per row per column. Use $n/T+o(n)$ pure words in the
+zero layer of each row.
+
+\smallskip
+\noindent\emph{A logarithm of length $S$.}
+In the zero layer of each row choose $n/T+o(n)$ disjoint sets
+of the first $S$ signed multiples, each for one unbalanced mixed
+template. In that row truncate precisely the columns whose last
+member was used and take an additional unbalanced mixed template
+on each truncated column. Keep all remaining columns pure.
+The number of unbalanced templates assigned to the row is
+$(S+1)n/T+o(n)=n+o(n)$ and the number of pure words is $n/T+o(n)$.
+
+\smallskip
+\noindent\emph{A logarithm of length $a=\lceil S/2\rceil$.}
+Since $2a\le T$, we can choose $2n/T+o(n)$ disjoint sets of
+the first $a$ signed multiples in the zero layer. Use one mixed
+template for each, with profile $(a,S-a)$, reversing the rows
+for half the templates, up to rounding. Each row uses
+$Sn/T+o(n)$ zero-layer sign pairs. Truncate exactly the columns
+whose last members it uses and place an unbalanced mixed template
+on each such truncated column. Keep all the other columns pure.
+This gives
+\[
+ N=\frac{2n}T+\frac{2Sn}T+o(n)=2n+o(n),\quad
+ B_i=\frac{Sn}T+\frac{S^2n}T+o(n)=Sn+o(n),\quad
+ P_i=\frac nT+o(n).
+\]
+
+In all three cases the counts agree with \eqref{eq:target}.
+The truncation in the second and third constructions is related to
+the shortening operation in Lo et al.~\cite[Theorem~16]{Lo}.
+Here the split profile in the third case allows a logarithm of
+only half the excess, rounded up.
+\end{proof}
+
+\section{Lifting through a prime power}\label{sec:lift}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}\textup{(iv)}]
+Let $U=2k+1$, so $D=MU$. Use the primes and notation of
+Section~\ref{sec:column}, but now take $L=UTp$ and use the
+representation $\Z_{UT}\times\F_p$. If needed, discard the finitely
+many primes dividing $UT$. Put one pure word of step $(U,z)$,
+$z\in Q$, in every row. Its first $T$ multiples, taken over all $z$,
+use exactly the sign pairs with nonzero second coordinate and
+first coordinate divisible by $U$. In fact the first coordinate
+determines $1\le j\le T$ and multiplication by $j$ permutes $Q$.
+
+All mixed profiles below are $(k,\ldots,k)$. First suppose
+$\gcd(T,k!)=1$. Use steps
+\[
+ \big(\epsilon(1+lU),z\big),\qquad
+ \epsilon\in\{1,-1\},\quad 0\le l<T,\quad z\in Q .
+\]
+For a resource of multiplier $1\le j\le k$, the first coordinate
+modulo $U$ determines $\epsilon j$ uniquely, since $U=2k+1$.
+It is nonzero modulo $U$. As $j$ is coprime to $T$, the first
+coordinate modulo $UT$ then determines $l$. The second coordinate
+determines $z$.
+
+Now suppose $U=q^a$ and $T=q^bR$ as in (iv). Use first coordinates
+in $\Z_{q^{a+b}}\times\Z_R$. For $1\le j\le k$, write
+$j=q^v u$ with $q\nmid u$ and define
+\begin{equation}\label{eq:eta}
+ \eta(j)=u^{1-q^b}\pmod{q^{a+b}}.
+\end{equation}
+This function is multiplicative on products in range and takes
+values among units. There is a map
+$\delta:Q\to(\Z_{q^{a+b}})^\times$ such that
+\begin{equation}\label{eq:twist}
+ \delta(jz)=\eta(j)\delta(z)\qquad(1\le j\le k)
+\end{equation}
+simultaneously for all but $o(n)$ values of $z$. To see this,
+choose a generator $g$ of the unit group, which is cyclic of order
+$m=\varphi(q^{a+b})$ for odd $q$. Apply Lemma~\ref{lem:char}
+to $H_p\simeq Q$ with one coordinate $\chi$ and prime targets
+$\log_g\eta(\ell)/m$ for $\ell\le k$, adding the prime $2$ with
+zero target when $k=1$. With $\chi(z)$ represented in $[0,1)$,
+take $\delta(z)=g^{\lfloor m\chi(z)\rfloor}$. For each of the
+finitely many $j$, the character shift differs from
+$\log_g\eta(j)/m$ by $o(1)$. The equations therefore hold whenever
+$\chi(z)$ avoids the endpoints $i/m$ by more than the maximum
+error; equidistribution excludes only $o(n)$ choices of $z$.
+
+For each good $z$ use all the steps
+\begin{equation}\label{eq:steps}
+ \big(\epsilon(1+ql)\delta(z),t,z\big),\qquad
+ \epsilon\in\{1,-1\},\quad 0\le l<q^b,\quad t\in\Z_R .
+\end{equation}
+Normalize a resource $(x,s,y)$ to $(x/\delta(y),s,y)$, a bijective
+change of labels. The resource of multiplier $j=q^v u$ becomes
+\begin{equation}\label{eq:normalized}
+ \big(q^v(\epsilon u)^{q^b}(1+ql),jt,jz\big)
+\end{equation}
+by \eqref{eq:eta} and \eqref{eq:twist}. Its first coordinate is
+not divisible by $q^a$, since $j<q^a$.
+
+Suppose two triples in \eqref{eq:normalized} agree. Their first
+coordinates have the same valuation $v$. After division by $q^v$
+the modulus is $q^{a+b-v}$. Put $A=\epsilon u$ and use primes
+for the parameters of the second triple. Reduction modulo $q$
+gives $A\equiv A'\pmod q$ because raising to $q^b$ preserves
+residues. For distinct units $A,A'$ congruent modulo $q$ the
+binomial theorem gives
+\begin{equation}\label{eq:lte}
+ v_q\big(A^{q^b}-(A')^{q^b}\big)=v_q(A-A')+b .
+\end{equation}
+Indeed, if the difference has valuation $s\ge1$, raising both
+units to the $q$th power produces one term of valuation $s+1$,
+and all higher terms have valuation at least $s+2$ since $q$
+is odd. Iterate $b$ times.
+
+In particular $A^{q^b}\equiv(A')^{q^b}\pmod{q^{b+1}}$ whether
+or not the units are equal. As $a+b-v\ge b+1$, the first
+coordinate in \eqref{eq:normalized} forces
+$l=l'\pmod{q^b}$, so $l=l'$. Cancelling the common unit
+$1+ql$ gives $A^{q^b}\equiv(A')^{q^b}\pmod{q^{a+b-v}}$.
+By \eqref{eq:lte}, $A\equiv A'\pmod{q^{a-v}}$ and thus
+$\epsilon j\equiv\epsilon' j'\pmod{q^a}$. Since
+$1\le j,j'\le(q^a-1)/2$, the signs and multipliers agree.
+Finally $jt$ determines $t$ since $\gcd(j,R)=1$, and $jz$
+determines $z$.
+
+In either construction all steps have order at least $p$, there
+are $n$ pure words per row and $2Tn+o(n)$ mixed templates, and
+$B_i=kN$. This gives \eqref{eq:target} since $L=UTp$ and
+$D=MU$. For $M=2$ and odd prime power $T$, we have
+$k=(T-1)/2$ and $U=T$, so the second construction applies.
+\end{proof}
+
+\section{A path decomposition for unequal row lengths}\label{sec:path}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}\textup{(v)}]
+Write $F=M-2$ and recall that $S=rF$, $r\mid M$. In particular
+$T-1=(r+1)F$. Use $L=Tp$ with the columns of
+Section~\ref{sec:column}. Split the rows into groups of size $r$.
+In each group label the rows by the edges $1,\ldots,r$ of the path
+on vertices $0,\ldots,r$, with edge $i$ joining $i-1$ to $i$.
+Give edge $i$ the respective weights
+\[
+ (r-i+1)F\quad\text{at }i-1,\qquad iF\quad\text{at }i .
+\]
+The weights at each vertex sum to $S$, including the two endpoints.
+For a given $z\in Q$, place one mixed template per vertex $v$
+with step $((-1)^v,z)$ and with the incident weights as its profile,
+zero on all other rows. In a given row the two relevant templates
+have opposite signs in the first coordinate. Their two initial
+segments have total length $T-1$, so they partition the nonzero
+first coordinates $1,\ldots,T-1$.
+
+To combine paths with pure words, use a coordinate $\theta$ of
+Lemma~\ref{lem:char} with zero targets at all primes up to $T$.
+Select an arc of length $\lambda$ for the path construction, and
+use pure words of step $(1,z)$ in every row outside it. As in
+Section~\ref{sec:characters}, trim inputs near the endpoints so
+multipliers preserve the assigned arcs. In a fixed row of the path
+sector, any fixed nonzero first coordinate selects one prescribed
+sign and multiplier. Multiplication by this multiplier permutes
+$Q$, so no two path templates use the same sign pair in that row.
+Only the zero layer of the path sector still needs to be filled.
+
+\smallskip
+\noindent\emph{A logarithm of length $F$.}
+Fill this layer with mixed templates of profile $F$ on each group
+of $r$ rows and zero elsewhere. Use steps $(0,z)$ selected by a
+second character for the logarithm of $F$, with the trimmed interval
+of Section~\ref{sec:characters}. There are $\lambda n/F+o(n)$ such
+templates per group. Set $\lambda=2S/D$. Each row uses
+$\lambda Tn+o(n)$ sign pairs in mixed templates and has
+$(1-\lambda)n+o(n)$ pure words.
+
+\smallskip
+\noindent\emph{A logarithm of length $T$.}
+Instead fill the zero layer of the path sector with pure words,
+using the same rule with the logarithm of $T$. This gives
+$\lambda n/T+o(n)$ extra pure words per row. Take
+\[
+ \lambda=\frac{2TS}{D(T-1)}\le1 ,
+\]
+where the inequality follows from $M(T-1)\ge2S$.
+Each row now uses $\lambda(T-1)n+o(n)$ sign pairs in mixed
+templates and has $(1-\lambda+\lambda/T)n+o(n)$ pure words.
+
+In both cases $B_i=SL/D+o(L)$ and $P_i=ML/(2TD)+o(L)$.
+Summing $B_i$ gives $SN$, hence $N=ML/D+o(L)$. Apply
+Theorem~\ref{thm:equiv}.
+\end{proof}
+
+\section{Scope of the result}
+
+The upper bound holds for arbitrary periods. The constructions in
+Sections~\ref{sec:column}, \ref{sec:two}, \ref{sec:lift}
+and~\ref{sec:path} use selected sequences of periods, as is sufficient
+for the limsup in \eqref{eq:conj}. The construction in
+Section~\ref{sec:characters} gives a limit along a larger class of
+periods under its logarithm hypotheses.
+
+For parameters outside the sufficient conditions of
+Theorem~\ref{thm:lower}, the outstanding issue is the existence of
+the diagonal packings in Theorem~\ref{thm:equiv}. In particular,
+a failure of one logarithm construction would not by itself give
+a counterexample. A diagonal packing may mix different profiles
+and may exploit nonunit steps at composite periods.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{AY}
+N.~Alon and R.~Yuster,
+\href{https://web.math.princeton.edu/~nalon/PDFS/ayhyper2.pdf}{On a hypergraph matching problem},
+\emph{Graphs Combin.} \textbf{21} (2005), 377--384.
+
+\bibitem{BM}
+S.~R. Blackburn and J.~F. McKee,
+\href{https://arxiv.org/abs/1006.5812}{Constructing $k$-radius sequences},
+\emph{Math. Comp.} \textbf{81} (2012), 2439--2459.
+
+\bibitem{Kneser}
+M.~Kneser,
+\href{https://doi.org/10.1007/BF01174162}{Absch\"atzungen der asymptotischen Dichte von Summenmengen},
+\emph{Math. Z.} \textbf{58} (1953), 459--484.
+
+\bibitem{Lo}
+Y.-H.~Lo, T.-L.~Wong, K.~Xu and Y.~Zhang,
+\href{https://arxiv.org/abs/2407.11554}{Optimal constant-weight and mixed-weight conflict-avoiding codes},
+\emph{IEEE Trans. Inform. Theory} \textbf{71} (2025), 2257--2270.
+
+\bibitem{SW}
+K.~W. Shum and W.~S. Wong,
+\href{https://doi.org/10.1007/s10623-009-9345-4}{A tight asymptotic bound on the size of constant-weight conflict-avoiding codes},
+\emph{Des. Codes Cryptogr.} \textbf{57} (2010), 1--14.
+
+\bibitem{Wong}
+T.-L.~Wong, K.~Xu, Y.-H.~Lo, K.~W. Shum and Y.~Zhang,
+Multichannel conflict-avoiding codes for expanded scenarios,
+\href{https://arxiv.org/abs/2602.22081v2}{arXiv:2602.22081v2} (2026).
+\end{thebibliography}
+\end{document}
+

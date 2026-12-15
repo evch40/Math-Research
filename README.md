@@ -29,7 +29,9 @@ One fixed window and nested grids of intensity measurements recover every comple
 
 ## [Asymptotic capacity of multichannel conflict-avoiding codes](multichannel-codes/)
 
-For deterministic channel access without feedback, we prove the upper coefficient in [Wong et al., Conjecture 1](https://arxiv.org/pdf/2602.22081v2#page=40) for every fixed number of channels $2\le M\le w$. A matching construction proves the conjectured limit superior for $M\le w\le2M$. The general lower bound is not established in this note.
+For deterministic channel access without feedback, we prove the upper coefficient in [Wong et al., Conjecture 1](https://arxiv.org/pdf/2602.22081v2#page=40) for every fixed number of channels $2\le M\le w$. Matching constructions cover $M\le w\le2M$ and further families, including every weight through 195 and two-channel weights through 390 using published logarithm computations. The general lower bound remains open.
+
+[Paper (PDF)](multichannel-codes/MultichannelCapacity.pdf) · [LaTeX](multichannel-codes/MultichannelCapacity.tex) · [Lean: finite accounting step](multichannel-codes/Lean/)
 
 ## [All-terminal reliability of networks with five redundant links](corank-five-reliability/)
 

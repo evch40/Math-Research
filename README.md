@@ -41,6 +41,12 @@ A six-coordinate encoder with 27 constant blocks and 19 cyclic blocks proves $\T
 
 [Paper (PDF)](nine-antihole/NineteenCycles.pdf) · [LaTeX](nine-antihole/NineteenCycles.tex) · [Certificate](nine-antihole/words.txt) · [Verifier](nine-antihole/verify.py) · [Lean: encoder and recurrence](nine-antihole/Lean/)
 
+## [Seventeen words in a product of four odd antiholes](odd-products/)
+
+For four complements of odd cycles of lengths at least seven, a seventeenth zero-error message is possible exactly when the sorted lengths are at most $(7,7,7,13)$ or $(7,7,9,9)$ coordinatewise. The proof extends [Tomar's equal-length result](https://hexagonmath.org/pdf/2612.00226v5#page=50) using three computer-assisted exclusions. The first maximal tuple goes beyond [Zhu's distinguished-word construction](https://arxiv.org/pdf/2402.10025v3#page=6). Lean verifies the examples and the reduction, not the exhaustive searches.
+
+[Paper (PDF)](odd-products/MixedAntiholes.pdf) · [LaTeX](odd-products/MixedAntiholes.tex) · [Exact checks](odd-products/#verification) · [Lean](odd-products/MixedAntiholes.lean)
+
 ## [Four unitary settings for stable phase retrieval](four-settings/)
 
 Four unitary measurement settings suffice to recover every pure state up to phase with a uniform Lipschitz bound on non-atomic separable complex $L^2$ spaces. This answers the four-setting question of [Liehr, Omer, Pineau and Taylor](https://arxiv.org/pdf/2612.01251#page=3). The theorem concerns arbitrary unitary designs and complete modulus functions. It does not settle three settings.

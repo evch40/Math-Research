@@ -1,0 +1,615 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Seventeen words in a product of four odd antiholes},
+ pdfauthor={Evyavan Choudhary},pdfsubject={Zero-error coding and graph products}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\B}{\overline C}
+\newcommand{\ind}{\mathop{\alpha}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\QQ}{\mathbf q}
+\newcommand{\code}{\mathcal C}
+\newcommand{\proj}{\mathcal P}
+\newcommand{\dom}{\mathcal D}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\sep}{\sim}
+\allowdisplaybreaks[1]
+\title[Four odd antiholes]{Seventeen words in a product\\ of four odd antiholes}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\keywords{Zero-error codes, strong product, independence number, odd cycles}
+\subjclass[2020]{05C69, 05C76, 94B65, 05C85}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We determine the independence number of the strong product of four
+complements of odd cycles of lengths at least seven. In nondecreasing order,
+the lengths admit seventeen words precisely when they are bounded
+coordinatewise by $(7,7,7,13)$ or $(7,7,9,9)$. In all other cases the
+independence number is sixteen. In particular, the first of these two
+maximal products admits a code beyond the range of the distinguished-point
+construction. The proof is computer-assisted. We classify the two
+nine-letter columns of every seventeen-word code of lengths $(7,7,9,9)$
+and use the resulting twenty-six projections to exclude two infinite
+families. A matching condition between consecutive layers gives the last
+exclusion. We also classify the full codes of lengths $(7,7,9,9)$ and
+obtain a restriction on equality in the five-coordinate window bound for
+the complement of the nine-cycle.
+\end{abstract}
+\maketitle
+
+\section{The mixed problem}
+In the zero-error model with confusability graph $\B_q$, two distinct
+input letters can be told apart with certainty exactly when they are
+consecutive on a $q$-cycle. When the alphabet size can change from one
+use of the channel to the next, write
+\[
+ A(q_1,\dots,q_d)=
+ \ind\bigl(\B_{q_1}\boxtimes\cdots\boxtimes\B_{q_d}\bigr).
+\]
+Equivalently this is the maximum size of a set of words in
+$\prod_i\Z/q_i\Z$ in which every two distinct words \emph{separate}:
+in at least one coordinate their difference is $\pm1$. A pair not
+separated in a specified projection is \emph{near} in that projection.
+Equal projected words are near; throughout, projections carry their
+multiplicities. We call a pair of consecutive letters a \emph{contact}.
+The number of pairs separated in several columns counts a pair only
+once, regardless of the number of contacts.
+
+The binary cube always gives $2^d$ words. We ask when there is even
+one more. Tomar \cite[Theorem~9.2]{Tomar} answered the question for four
+equal odd lengths at least seven: $A(7,7,7,7)=17$ and all larger equal
+odd lengths give $16$. The following is the mixed classification.
+
+\begin{theorem}\label{thm:main}
+Suppose $7\le q_1\le q_2\le q_3\le q_4$ are odd. In the coordinatewise order,
+\[
+ A(\QQ)=
+ \begin{cases}
+ 17 &\text{if }\QQ\le(7,7,7,13)\ \text{or }\QQ\le(7,7,9,9),\\
+ 16 &\text{otherwise.}
+ \end{cases}
+\]
+\end{theorem}
+
+For the upper bound of seventeen we use the equal-length $7$ case
+of \cite[Theorem~9.2]{Tomar}. Our tests for the threshold at seventeen
+do not need that result. We supply code for each finite enumeration
+and describe the reductions below. The distinction between this
+finite product and asymptotic Shannon capacity is essential: the
+theorem does not determine the capacity of an odd antihole.
+
+\subsection{Folding and the boundary cases}
+A homomorphism of cycles, applied to a single coordinate, preserves
+all old contacts and thus carries codes to codes of the same size.
+In particular, the map from $C_{q+2}$ to $C_q$ given in cyclic order by
+\[
+ 0,1,\dots,q-1,0,1
+\]
+is such a homomorphism. Hence $A$ is nonincreasing in each odd length.
+This proves the upper bound of seventeen from $A(7,7,7,7)=17$.
+For the rest it is enough to give seventeen-word codes at the two
+displayed maxima and rule them out at
+\begin{equation}\label{eq:three}
+ (7,9,9,9),\qquad (7,7,9,11),\qquad (7,7,7,15).
+\end{equation}
+Indeed, outside the two lower ideals, either $q_2\ge9$, or $q_2=7$
+and $q_3\ge9$ with $q_4\ge11$, or the first three lengths are seven
+and $q_4\ge15$.
+
+\subsection{A code without a distinguished point}
+Call a word an \emph{apex} if each of its letters occurs only once in its
+column. In a code with an apex, translate that word to the origin.
+Every other word has all entries nonzero and at least one entry equal
+to $1$ or $q_i-1$. Contacts between such words are ordinary differences
+of one. Thus a seventeen-word code with an apex is equivalent to a
+skeleton in Zhu's box $B((q_1-1)/2,\dots,(q_4-1)/2)$
+\cite[Section~2]{Zhu}: the sixteen nonzero words lie on its boundary
+and are pairwise separated. They use each coordinatewise parity
+pattern once, since a contact changes parity. Conversely, appending
+zero to a skeleton gives an apex code.
+
+In the range of Theorem~\ref{thm:main}, Zhu's list
+\cite[Section~3, p.~6]{Zhu} gives maximal lengths $(7,7,7,11)$ and
+$(7,7,9,9)$ for codes with an apex. The following words show that the
+unrestricted first maximum is larger. In the notation $abc:t$ the
+first three letters are $a,b,c$, and the last is the integer $t$.
+For $(7,7,7,13)$ take
+\begin{center}\ttfamily
+323:0\quad 125:1\quad 642:2\quad 644:3\quad 311:4\quad 313:5\\
+130:6\quad 632:7\quad 456:8\quad 012:9\quad 431:9\quad 062:10\\
+263:10\quad 243:11\quad 524:11\quad 000:12\quad 506:12.
+\end{center}
+Of the $136$ distinct pairs, $121$ have one contact and $15$ have
+two. The first column has multiplicities $(3,2,2,3,2,2,3)$, so no
+word is an apex. For completeness a code at $(7,7,9,9)$ is
+\begin{center}\ttfamily
+4600\quad 4401\quad 2610\quad 2411\quad 5323\quad 5124\\
+3333\quad 3134\quad 6547\quad 6348\quad 4557\quad 4358\\
+0062\quad 3475\quad 3276\quad 1485\quad 1286.
+\end{center}
+Here the apex is $0062$. Both codes are checked directly in Lean.
+
+\section{Windows and small projections}\label{sec:windows}
+Let $q=2k+1$. The sets
+\[
+ W_t=\{t,t+2,\ldots,t+2(k-1)\}\subset\Z/q\Z
+\]
+have no consecutive elements. Restricting a code to rows whose
+specified letter lies in $W_t$ therefore leaves a code upon deleting
+that column. If $m$ bounds the size in the remaining columns, write
+$n_i$ for each letter multiplicity and $d_t=m-\sum_{i\in W_t} n_i$.
+Every letter lies in $k$ windows, and $W_{i+1}$ and $W_{i+2}$ partition
+the letters other than $i$. Consequently, for a code of size $N$,
+\begin{equation}\label{eq:profile}
+ d_t\ge0,\qquad \sum_t d_t=mq-kN,\qquad
+ n_i=N-2m+d_{i+1}+d_{i+2}.
+\end{equation}
+A column accounts for $F(n)=\sum_i n_i n_{i+1}$ contacts.
+
+\begin{lemma}\label{lem:small}
+For odd lengths at least seven, a code in one, two or three columns
+has size at most $2$, $4$ or $8$, respectively.
+\end{lemma}
+\begin{proof}
+The first assertion is the absence of triangles in a cycle.
+The second follows from $kN\le 2q$ and $k\ge3$.
+For the third, first suppose at least one length is at least nine.
+Fold to lengths each seven or nine, retaining at least one nine, and
+suppose there are nine rows. For a column of length nine,
+\eqref{eq:profile} with $m=4$ gives all multiplicities one, so $F=9$.
+For length seven the deficits sum to one; two adjacent letters
+are doubled and all others occur once, so $F=12$.
+The three columns then account for at most $33$ pairs instead of $36$.
+
+For three lengths seven we use the eight-word enumeration in
+Lemma~\ref{lem:anchors}, which does not assume the present bound.
+Every eight-word code in those three columns is maximal by inclusion.
+\end{proof}
+
+For seventeen rows and four columns we can now take $m=8$. All letters
+occur. Since $\sum d_t=8-k$, a length of at least nineteen is already
+impossible. In length seven the deficits sum to five, in length nine
+to four, and in length fifteen to one. Enumerating these weak
+compositions by placing $\sum d_t$ indistinguishable marks on the
+cycle and applying \eqref{eq:profile} gives $38$, $35$, and $1$
+multiplicity vectors, respectively, up to reflections and rotations.
+The upper bounds on $F$ are $52$, $41$, and $20$.
+These conditions are necessary; we do not claim all profiles occur in codes.
+The short computation is included in \texttt{verify.py}.
+
+\begin{lemma}\label{lem:triangle}
+Among any nine rows in two nine-letter columns there are three rows
+pairwise near.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. A single nine-letter column with no three pairwise
+near admits at most four rows, since each window has at most two.
+In the two-column configuration each window in either column therefore
+has at most four rows. Formula~\eqref{eq:profile}, now merely a
+counting identity for these rows, gives one occurrence of each letter
+in each column. The graph of near pairs on the nine rows is triangle-free
+and has minimum degree at least four: at most four other rows meet a
+given row by a contact.
+
+If this graph is bipartite, one part is a code of size at least five,
+contrary to Lemma~\ref{lem:small}. Otherwise let an odd cycle of minimum
+length have length $r\ge5$. It has no chord. Each outside vertex has at
+most two neighbors on it: three or more would make arcs of lengths
+at least two, one odd and of length at most $r-4$, producing a shorter
+odd cycle. Summing degrees on the cycle gives $4r\le 2r+2(9-r)=18$,
+a contradiction.
+\end{proof}
+
+\section{The two nine-letter columns}\label{sec:plane}
+The key to two of the exclusions is to retain a projection rather
+than count full codes. Two projections are equivalent if they differ by
+independent dihedral symmetries of their letters, an interchange of equal
+length columns, and a permutation of the rows. We use the same equivalence
+for full codes.
+
+\begin{proposition}\label{prop:planes}
+Up to equivalence, precisely $26$ multisets of pairs occur as the last
+two columns of seventeen-word codes of lengths $(7,7,9,9)$. In each
+multiset a letter occurs at most three times in either column.
+No three nine-letter columns on seventeen rows can have all three of
+their two-column projections in this list up to equivalence.
+\end{proposition}
+
+\begin{proof}
+We describe the enumeration in \texttt{MixedPlanes.cpp}, followed
+by the compatibility test in \texttt{verify.py}. The file
+\texttt{planes.txt} records one full code witnessing each multiset.
+
+\smallskip\noindent
+\textit{Step 1: the first two columns.}
+Fix any feasible last two columns. Among their possible companions choose
+first two columns maximizing the number of unordered row pairs separated
+in those two columns. This normalization preserves the projection being
+classified. It allows us to reject a companion whenever a relabeling of
+one or two rows in the first two columns preserves every previously
+separated pair there and adds a new one. There is no requirement to find
+a global maximum in the computation.
+
+The first two columns are specified, up to row order, by a $7\times7$
+matrix of nonnegative multiplicities. Choose its two margins from the
+$38$ profiles in Section~\ref{sec:windows}, ordering the two profile
+indices by interchanging axes. Enumerate the matrix one row at a time
+with these margins, requiring
+\begin{equation}\label{eq:ww}
+ \sum_{i\in W_s,\ j\in W_t} M_{ij}\le 4 \quad\text{for all }s,t.
+\end{equation}
+Indeed, these rows must separate in the last two columns. Each entry is
+therefore at most four. A partial matrix is discarded if it exceeds a
+margin or a window bound, or if a comparison under the stabilizers of
+the two margins already proves it lexicographically nonminimal. For the
+last test, compare in the fixed row order used for that pair of margins,
+stopping at the first unknown row on either side. This leaves
+$98\,395\,228$ matrices for the next tests.
+
+Let $P$ be the graph of near pairs on the seventeen rows of the first
+two columns. Its independence number is at most four, and it has at most
+$82$ edges since each remaining column can supply at most $41$ contacts.
+In addition, every nine rows must contain a triangle in the complement
+of $P$. Indeed Lemma~\ref{lem:triangle} supplies three rows pairwise
+near in the last two columns, hence pairwise separated in the first two.
+To test the latter condition one searches for a triangle-free nine-set
+in the complement, appending vertices in increasing order and deleting
+any candidate that completes a triangle. Together with the one- and
+two-row improvement tests above these filters leave $937\,506$ matrices.
+
+\smallskip\noindent
+\textit{Step 2: cuts for the remaining columns.}
+Assign every edge of $P$ to one of the remaining columns which separates
+it, choosing one if both do. Each assigned graph is nonbipartite:
+otherwise a part of size at least nine would give a three-column code by
+deleting that column, contradicting Lemma~\ref{lem:small}.
+
+Each nine-letter column contains a singleton letter, since all letters
+occur and $17<18$. Translate it to zero and denote its row by $u$.
+The other rows split into two sets $D,E$ of size eight by parity of their
+nonzero letters: these are two windows, each of size at most eight.
+Only edges crossing $D,E$ or incident to $u$ can be assigned to this
+column. In particular $u$ must have an assigned neighbor in each of
+$D,E$, as otherwise the assigned graph would be bipartite.
+
+All edges of $P$ inside $D$ must be separated by the other nine-letter
+column. On eight rows its labels omit at least one letter; deleting a
+vertex from a cycle leaves a bipartite graph. Thus $P[D]$ is bipartite,
+and because $\ind(P)\le4$, its parts have sizes $4,4$. The same is true
+on $E$. To list all possible cuts $(u,\{D,E\})$ it therefore suffices to
+enumerate partitions into one singleton and four independent quartets
+of $P$, then group the quartets in pairs in the three possible ways.
+The routine \texttt{go} takes the least unused row either as the singleton
+if still available or as the least element of a quartet; a final unused
+row can also supply the singleton. We remove duplicate cuts and require
+a neighbor of $u$ on each side. Reflection of a nine-cycle exchanges its
+two parity sides, so their order is immaterial.
+
+There are $41\,612\,060$ quartet partitions and $79\,166\,838$ retained
+cuts across these matrices. Consider all unordered pairs of distinct
+cuts for the same matrix. They may not have an edge of $P$ internal to
+a side of both, as such an edge could not be assigned. This also rules
+out identical cuts, since each eight-set contains an edge of $P$.
+Of $5\,089\,843\,576$ pairs, $563\,038\,809$ pass this test.
+
+\smallskip\noindent
+\textit{Step 3: edge assignments and letters.}
+Internal edges of a side are forced to the other graph. Branch on both
+assignments of each remaining edge, using the following implications
+until no further assignment is forced.
+\begin{itemize}
+\item Each graph has at most $41$ edges. Once its quota is reached, all
+remaining edges go to the other graph.
+\item If the singleton lacks an assigned neighbor on a side and only one
+edge remains available there, assign it. An empty choice is impossible.
+\item A graph mapping to $C_9$ has no odd closed walk of length at most
+seven. Discard a violation and force to the other graph any undecided
+edge that would close such a walk.
+\end{itemize}
+For the last test the implementation uses only walks from the singleton,
+which suffices for safe pruning. Start with the assigned neighbors on
+each side and propagate alternately through the two sides. If endpoints
+can be reached in opposite starting directions by walks of lengths
+$i$ and $6-i$, an edge between them closes a forbidden walk. This
+remains true for shorter lengths of the same parities. The case of
+an edge to the singleton uses the layer at distance six. These tests
+need not detect every infeasibility.
+
+At a complete assignment, enumerate all actual maps to $C_9$ with the
+specified singleton and parities, in each column independently. At every
+step choose a row with smallest remaining domain, try each label, and
+restrict its assigned neighbors to the two consecutive possibilities.
+The edge search visits $2\,233\,658\,401$ states, with $10\,512$ terminal
+assignments and $20\,224$ combined labelings. Sort each projected
+multiset and take its least image under dihedral maps and interchange.
+A least image contains $(0,0)$, so it is enough to translate a row to
+the origin and then apply signs and interchange. There are exactly $26$
+results. Direct checks of the witnesses confirm the asserted bound of
+three on each letter multiplicity.
+
+\smallskip\noindent
+\textit{Step 4: joining two projections.}
+Normalize a putative projection $(x,y)$ to one of the $26$ representatives.
+For $(x,z)$ use any representative, either order of its columns, and
+any dihedral map on its $x$ column. We may leave the $z$ column as given, since a global dihedral change
+of $z$ preserves admissibility of all three projections.
+Match the $z$-values to the rows in each $x$-fiber in every possible
+way, treating rows with equal $(x,y)$ as interchangeable. Check whether
+the induced $(y,z)$ belongs to any of the $26$ orbits. There are $374$
+choices with matching fiber sizes, resulting in $194\,960$ assignments.
+None has an admissible third projection.
+\end{proof}
+
+\begin{corollary}\label{cor:two}
+Neither $(7,9,9,9)$ nor $(7,7,9,11)$ admits seventeen words.
+\end{corollary}
+\begin{proof}
+From $(7,9,9,9)$ fold each nine-letter column in turn to seven. This puts
+all three pairs of the original nine-letter columns into the list of
+Proposition~\ref{prop:planes}, which is impossible. For $(7,7,9,11)$
+let the last-column multiplicities be $n_t$. Each pair $t,t+2$ can be
+identified by a suitable fold from eleven to nine, by rotating the
+domain of the fold in Section~1. Hence $n_t+n_{t+2}\le3$ for all $t$.
+Summation gives $34\le33$.
+\end{proof}
+
+\section{The length-fifteen obstruction}
+We turn to the last case of \eqref{eq:three}. The structure is different:
+one long column forces an ordering of the rows, with compulsory
+nonseparations between consecutive layers. The finite tests in this
+section are carried out by \texttt{Anchors.cpp}.
+
+\begin{lemma}\label{lem:anchors}
+There are $100\,269$ equivalence classes of eight-word codes of lengths
+$(7,7,7)$. None extends by a ninth word.
+\end{lemma}
+\begin{proof}
+Encode the $343$ triples by the integers from $0$ to $342$ in base seven.
+Precompute their graph of separation and use the $48$ signed coordinate
+permutations. For a triple $v$ let $\ell(v)$ denote the smallest image
+of $v$ under these permutations. The least sorted image of any code
+under these operations and translations begins with $0$. Its second
+element is
+\[
+ \min_{x\ne y}\ell(x-y),
+\]
+where the minimum is over ordered pairs in the code: either endpoint
+may be translated to zero.
+
+Enumerate increasing lists of eight starting at zero. After appending
+a vertex, intersect the remaining candidates with its larger neighbors.
+Require that the second vertex be its own least signed image and that no
+pair yield a smaller second vertex. At length eight, take every
+translation of a row to zero and every signed permutation sending a
+difference to the current second vertex, and reject if any such sorted
+image is smaller. This retains exactly the least image per orbit.
+The resulting $100\,269$ lists are tested against all $343$ triples.
+In no case is there a triple separated from every row of a list.
+\end{proof}
+
+\begin{lemma}[Matching between layers]\label{lem:hall}
+In a code with a selected column of length $q$, put $L_t$ for the rows
+with letter $t$. Join rows in $L_t,L_{t+1}$ when they are near in the
+remaining columns. With $m,N,d_t$ as in \eqref{eq:profile}, this
+bipartite graph has a matching of size at least
+$N-2m+d_{t+2}$.
+\end{lemma}
+\begin{proof}
+For $S\subseteq L_t$, delete its neighbors in $L_{t+1}$ from the rows
+of $W_{t+1}$, and insert $S$. The result is a code in the remaining
+columns: $W_{t+1}$ contains $t+1$ but neither $t$ nor $t-1$, and all
+contacts in the selected column that would present a problem have
+therefore been accounted for. Thus
+\[
+ m-d_{t+1}-\card{N(S)}+\card S\le m.
+\]
+Hall's theorem, or the version obtained by adding $d_{t+1}$ universal
+neighbors on the right, gives a matching of size at least
+$n_t-d_{t+1}=N-2m+d_{t+2}$.
+\end{proof}
+
+\begin{proposition}\label{prop:path}
+There is no seventeen-word code of lengths $(7,7,7,15)$.
+\end{proposition}
+\begin{proof}
+Apply \eqref{eq:profile} to the last column. Its one unit of deficit may
+be placed at $d_0$, so that layers $13$ and $14$ have size two and all
+others size one. The eight rows in the odd layers
+$1,3,5,7,9,11,13,13$ project to an eight-word code in the other three
+columns. Call the resulting triples the \emph{anchor} $A$. Take $A$
+in turn from Lemma~\ref{lem:anchors}.
+
+For every possible triple $v$ compute its set $J(v)\subseteq A$ of
+anchor rows near $v$, keeping a bucket for each possible set.
+Write $a_i$ for the anchor triple at odd label $i\le11$, $b,c$ for
+the two anchor triples at $13$, and $y_i$ for the triple at even
+label $i\le12$. The remaining two triples are at $14$.
+By Lemma~\ref{lem:hall}, consecutive singleton layers must be near in
+the three remaining coordinates. Nonconsecutive layers must separate
+there. It follows that
+\begin{align*}
+ J(y_0)&=\{a_1\},\\
+ J(y_{2i})&=\{a_{2i-1},a_{2i+1}\} \qquad (1\le i\le5),\\
+ J(y_{12})&=\{a_{11}\}\cup B,\qquad
+                     \varnothing\ne B\subseteq\{b,c\}.
+\end{align*}
+The two triples at $14$ each have near set contained in $\{b,c\}$,
+and can be ordered so the first is near $b$ and the second near $c$:
+the matching between $13$ and $14$ has size two since $d_0=1$.
+
+We enumerate $a_1,a_3,\ldots,a_{11}$ without replacement from $A$,
+choosing the preceding even triple from its prescribed bucket at each
+step. Each new even triple must separate from all earlier ones. Maintain
+two sets of candidates: triples separating from every chosen even triple,
+and triples separating from every chosen even triple except possibly
+$y_0$. The second set is needed because $14$ and $0$ are consecutive.
+Discard a prefix with empty first set, since $y_{12}$ is still to come.
+
+At depth six, the two unused anchor elements are $b,c$. Intersect the
+first candidate set with the three allowed buckets for $y_{12}$, and
+the second with the three nonempty subsets of $\{b,c\}$ for the two
+triples at $14$. For each choice of $y_{12}$, test for a pair in the
+latter set separated from $y_{12}$ and each other, with the required
+matching to $b,c$. This exhausts the remaining constraints. The numbers
+of prefixes at depths zero through six are
+\[
+ 100\,269,\quad 4\,799\,386,\quad 23\,112\,486,\quad 67\,940\,506,
+ \quad 147\,915\,628,\quad 228\,128\,106,\quad 231\,253\,108.
+\]
+At $86\,005\,558$ terminal prefixes both candidate sets after the bucket
+intersections are nonempty. None admits the required final triple of
+choices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Corollary~\ref{cor:two} and Proposition~\ref{prop:path} supply all
+three exclusions in \eqref{eq:three}. The two constructions, folds
+and common upper bound of Section~1 complete the proof.
+\end{proof}
+
+\section{Full codes and an obstruction in five columns}\label{sec:lifts}
+The projection computation deliberately retained only locally maximal
+companions. We now recover \emph{all} companions, and then study what
+happens on undoing two folds.
+
+\begin{proposition}\label{prop:classes}
+There are $36$ equivalence classes of seventeen-word codes of lengths
+$(7,7,9,9)$. Seven have a unique apex and the remaining $29$ have none.
+For a code in this list and a marked row $u$, the other sixteen rows can
+be lifted to a code of lengths $(9,9,9,9)$ by inverting two cycle
+homomorphisms $C_9\to C_7$ if and only if $u$ is the apex.
+\end{proposition}
+\begin{proof}
+For each of the $26$ projections form its near graph $H$ on the
+seventeen rows. Complete the first two columns by assigning each row
+one of the $49$ pairs of seven-letter symbols, requiring separation on
+every edge of $H$. Choose any edge $ij$ of $H$; such an edge exists by
+Lemma~\ref{lem:small}. By translation, signs and interchange we may
+assign $i$ the pair $(0,0)$ and $j$ one of $(1,t)$ with $0\le t\le3$.
+For all remaining rows use the smallest-domain rule and intersection
+of neighbor domains as before. This gives $90$ normalized completions
+in \texttt{MixedOrbits.cpp}. Reordering rows with identical projected
+pairs causes no loss: every assignment of new pairs to the listed
+copies is considered.
+
+In \texttt{lifts.py}, take the least sorted image of each completion by
+translating a row to zero, trying independent signs and permitting the
+interchange of equal lengths. The $90$ completions reduce to $36$ orbits
+with the stated apex counts.
+
+A homomorphism $C_9\to C_7$ is a walk of nine unit steps whose signed
+sum is divisible by seven, hence is $7$ or $-7$. Reverse the source
+if necessary and rotate it so that the single negative step is the
+closing edge. All possibilities then have the form
+\begin{equation}\label{eq:lifts}
+ f_a(t)=(t+a)\bmod 7,\qquad t=0,\dots,8,\quad a=0,\dots,6.
+\end{equation}
+For each representative and each marked row, keep the last two
+columns. For each of the $49$ choices $f_a,f_b$, assign each unmarked
+row with first two letters $(x,y)$ an element of
+$f_a^{-1}(x)\times f_b^{-1}(y)$. Require separation on all edges of
+$H$ between unmarked rows, now with nine-letter symbols.
+The domain sizes are at most four; the same recursive intersection test
+enumerates the assignments. Each apex yields $16$ solutions summed over
+the choices of maps, and each other marked row yields none.
+\end{proof}
+
+\begin{corollary}\label{cor:36}
+Suppose a code of size $36$ exists in five columns of length nine. In
+one column take all rows at labels $0,2,4,6$ and a single additional
+row at label $7$ or $8$. Delete this column. No two of the other four
+columns can be folded from nine to seven to give a seventeen-word code.
+The same holds after a dihedral change of the selected column.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:main}, every window in any column has at most sixteen
+rows. For $36$ rows, \eqref{eq:profile} forces equality and exactly
+four rows of each letter in every column. Write $T$ for the sixteen
+projected window rows; they form a code. Write $v$ for the projection of
+the extra row.
+
+Suppose the specified folds exist. Then $(T,v)$ occurs among the
+inverse lifts just enumerated, with $v$ an arbitrary preimage of the
+marked row. Including these preimages gives $252$ choices, $36$ per
+apex class. Translate $v$ to zero and canonicalize $T$ by all signs
+and permutations of the four columns. The result is $17$ marked
+orbits. In each, exactly four rows of $T$ are near $v$ and the
+other twelve separate from it. These properties are checked by direct
+enumeration in \texttt{lifts.py}.
+
+The extra letter is adjacent to exactly one of $0,2,4,6$. Its four
+near rows must therefore be the entire layer at that adjacent letter.
+The other three rows sharing the extra letter must, on projection,
+separate from each other, from $v$, and from the twelve remaining
+rows of $T$. Enumerate all $9^4$ possible projected words separating
+from $v$ and the twelve rows. This leaves three possibilities in
+sixteen marked orbits, and nine in the last. In no case is there a
+pairwise separated triple for which every letter in every column of
+the twenty rows has multiplicity at most four.
+\end{proof}
+
+The conclusion concerns a specific possible compression of a window
+at equality, not every way to build a five-column code. In particular
+it leaves open whether $A(9,9,9,9,9)\ge33$, the first part of
+\cite[Question~10.7]{Tomar}.
+
+\section{Reproducibility and scope}
+The following commands run the computations in the accompanying
+directory. The C++ code uses GCC bit operations and a 128-bit unsigned
+edge mask. The searches are deterministic and single-threaded; no
+external solver is needed. The principal cost is the first enumeration.
+The reference run took about nine CPU minutes for
+\texttt{MixedPlanes.cpp} and half a minute for \texttt{Anchors.cpp}
+with native optimization. Times depend on the processor.
+\begin{verbatim}
+g++ -O3 -std=c++17 MixedPlanes.cpp -o planes
+./planes > regenerated.txt
+python3 verify.py regenerated.txt
+g++ -O3 -std=c++17 Anchors.cpp -o anchors
+./anchors
+g++ -O3 -std=c++17 MixedOrbits.cpp -o orbits
+./orbits < planes.txt > orbits.txt
+python3 lifts.py orbits.txt
+lean -DwarningAsError=true MixedAntiholes.lean
+\end{verbatim}
+The projection list has one line per multiset and seventeen
+four-digit words per line. The final two digits encode the projected
+pair; the first two supply a witness. The Python checks use only the
+standard library, with assertions enabled. Without an argument
+\texttt{verify.py} checks the supplied witnesses, profiles and joins,
+but does not independently establish exhaustiveness.
+
+For clarity, \texttt{MixedAntiholes.lean} uses Lean $4.36.0$ and
+\texttt{Std}. The two explicit seventeen-word lower bounds are verified
+by the kernel. The file also proves the sixteen-word lower bound,
+the absence of an apex in the first example, monotonicity by folding,
+and the reduction of the classification to the three exclusions and the
+equal-length upper bound. The classification and common upper bound take the finite
+facts as explicit hypotheses. The C++ and Python enumerations and
+the cited equal-length upper bound are not formalized in Lean.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Tomar}
+T.~S. Tomar, \emph{Euclidean prices for tensors and graphs},
+preprint, 2026, \href{https://hexagonmath.org/pdf/2612.00226v5}{Hexagon
+2612.00226v5}.
+
+\bibitem{Zhu}
+D.~G. Zhu, \emph{An improved lower bound on the Shannon capacities of
+complements of odd cycles}, preprint, 2025 revision,
+\href{https://arxiv.org/abs/2402.10025v3}{arXiv:2402.10025v3}.
+\end{thebibliography}
+\end{document}

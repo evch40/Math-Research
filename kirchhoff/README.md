@@ -26,6 +26,8 @@ The upper bound for general budgets follows by slicing an electrical potential i
 2. [Balanced networks, trees and degree restrictions](balanced.md). Proof of the specified-family bound for $k\ge3$, matching examples, and the lower bound on optimal cost for bounded-degree trees used in both upper estimates.
 3. [The two-edge lower bound](two.md). A different scale and an extra junction cluster give the matching fourth-root loss.
 
+4. [Exact two-edge lookahead](pair.md). On the original, unbalanced family, every minimizing pair contains a core edge for $k\ge5$, $d\ge50$. This proves Conjecture 2 of the same paper, including the quantifier over ties.
+
 These are written proofs with internal mathematical cross-checks, not Lean formalizations. Degree restrictions are on the input graph. All asymptotic statements take the number of added edges to be fixed.
 
 ChatGPT 6.3 Astra was used in the development of this research.

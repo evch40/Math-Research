@@ -9,6 +9,8 @@ For a fixed number of new unit links, how far can the network chosen by greedy r
 
 [Universal bounds](kirchhoff/upper.md) · [Lower bounds for three or more links](kirchhoff/balanced.md) · [Two-link construction](kirchhoff/two.md)
 
+Exact two-edge lookahead can also fail by an unbounded factor. [Proof of Balić’s Conjecture 2](kirchhoff/pair.md) for every $k\ge5$ and $d\ge50$ in the specified family.
+
 ## Acknowledgment
 
 ChatGPT 6.3 Astra was used in the development of this research.

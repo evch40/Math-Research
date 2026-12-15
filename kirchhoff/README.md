@@ -3,6 +3,8 @@
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
+[Part I: greedy and batch lookahead (PDF)](Kirchhoff-I.pdf) · [LaTeX](Kirchhoff-I.tex) · [Lean: finite cut stability](Lean/Cuts/README.md)
+
 ## Abstract
 
 Consider a connected, simple, unweighted graph and the addition of $k$ missing edges to minimize the sum of pairwise effective resistances. Exact greedy insertion maximizes the immediate reduction at every step. We determine the asymptotic worst-case ratio of its final cost to the optimal final cost. For each fixed budget and arbitrary tie breaking, the sharp orders on $n$ vertices are
@@ -18,9 +20,11 @@ The upper bound for general budgets follows by slicing an electrical potential i
 
 ## Relation to previous work
 
-[Nikola Balić, *Unbounded Cost-Ratio Gaps and Cost–Gain Separation for Greedy Kirchhoff-Index Edge Augmentation*, arXiv:2612.14559v1](https://arxiv.org/abs/2612.14559v1), established an unbounded gap of order $n^{1/10}$ on a broom-clique family and proposed the balanced family in §7, Conjecture 1. The lower bounds below build on that construction and its rank-nullity method. We prove the conjectured asymptotic bound for the **specified family**, without asserting the suggested numerical constant. The matching universal upper bounds and the separate two-edge analysis address the wider fixed-budget question in §7. The bounds concern final cost, not the fraction of the optimal gain captured by greedy.
+[Nikola Balić, *Unbounded Cost-Ratio Gaps and Cost–Gain Separation for Greedy Kirchhoff-Index Edge Augmentation*, arXiv:2612.14559v1](https://arxiv.org/abs/2612.14559v1), established an unbounded gap of order $n^{1/10}$ on a broom-clique family and proposed the balanced family in §7, Conjecture 1. The lower bounds below build on that construction and its rank-nullity method. We prove the conjectured asymptotic bound for the **specified family**, including the suggested bound at $k=3$. The optimal constant there is $1349\sqrt{13}/140<35$; see [Part I, §5](Kirchhoff-I.pdf). The matching universal upper bounds and the separate two-edge analysis address the wider fixed-budget question in §7. The bounds concern final cost, not the fraction of the optimal gain captured by greedy.
 
 ## Proofs
+
+[Part I](Kirchhoff-I.pdf) gives the unified argument for fixed budgets. In §6 the original large broom has a transition at budget five: for $k=3,4$ and $d\ge50$ the best first pair always joins the clique to two distinct tips, whereas for every $k\ge5$ an edge lies entirely in the core. The separate notes below include earlier direct arguments and additional details.
 
 1. [Universal bounds and the three-terminal inequality](upper.md). The two-edge estimate uses both greedy steps; the general bound applies even to arbitrary augmentations.
 2. [Balanced networks, trees and degree restrictions](balanced.md). Proof of the specified-family bound for $k\ge3$, matching examples, and the lower bound on optimal cost for bounded-degree trees used in both upper estimates.
@@ -48,6 +52,6 @@ Suppose an initial batch of $p$ distinct missing links minimizes the immediate i
 
 [An exact-budget 16-approximation](diameter.md). For the maximum pairwise resistance, rather than the sum, a terminal trace estimate bounds the size of a separated set. Shortcuts through common hubs or a compressed spanning tree give a polynomial-time guarantee for all budgets.
 
-The [Lean formalization](Lean/) covers the contact-row inequality from the stated exchange hypotheses. The graph-theoretic arguments and the approximation theorems are written proofs. Degree restrictions are on the input graph. All asymptotic statements take the number of added edges to be fixed.
+[Lean checks of the cut argument](Lean/Cuts/) cover the level-path and stability estimates from reduced electrical data. The [contact-row formalization](Lean/) starts from the stated exchange hypotheses. The graph-theoretic arguments and the approximation theorems are written proofs. Degree restrictions are on the input graph. All asymptotic statements take the number of added edges to be fixed.
 
 ChatGPT 6.3 Astra was used in the development of this research.

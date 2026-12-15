@@ -1,0 +1,1370 @@
+% Standalone source. Compile twice with pdfLaTeX. No external figure files.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,tikz}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9.15in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Kirchhoff-index augmentation I: Sharp worst-case bounds for greedy and batch lookahead},
+ pdfauthor={Evyavan Choudhary},pdfsubject={Effective resistance and graph augmentation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\opt}{K_{\mathrm{opt}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\widowpenalty=8000
+\clubpenalty=5000
+\makeatletter
+\renewcommand{\@settitle}{%
+ \begin{center}\large\bfseries\@title\end{center}}
+\renewcommand{\@setauthors}{%
+ \begin{center}\normalsize\scshape\authors\par
+ \vspace{3pt}\normalfont\small\itshape Georgia Institute of Technology
+ \end{center}}
+\makeatother
+\allowdisplaybreaks[1]
+\begin{document}
+\title[Kirchhoff-index augmentation I]{Kirchhoff-index augmentation I:\\
+Sharp worst-case bounds for greedy and batch lookahead}
+\author[E. Choudhary]{Evyavan Choudhary}
+\date{December 15, 2026}
+\keywords{Kirchhoff index, effective resistance, greedy augmentation,
+ electrical networks, batch lookahead, Kron reduction}
+
+\begin{abstract}
+How much can a graph lose by spending part of an edge budget
+optimally before considering the remaining edges? We study minimization
+of the sum of all pairwise effective resistances when every missing
+edge is available. For fixed budget $k$, the worst-case cost factor
+of exact greedy is of order $n^{1/4}$ for $k=2$ and $\sqrt n$ for
+$k\ge3$. More generally, an optimal first batch of $p<k$ edges followed
+by an optimal completion has the fourth-root rate if one edge remains
+and the square-root rate otherwise. The same rates hold on trees and
+on graphs of maximum degree at most three separately; on bounded-degree trees
+one replaces $n$ by $n/\log n$. The fourth-root bound follows from a
+weighted cut inequality and its stability under one final insertion.
+We also prove both conjectures of Balic on broom-clique graphs,
+determine the sharp constant for the three-leg balanced family,
+and classify the transition in the first optimal pair at budget five
+on his larger family.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}\label{sec:intro}
+
+A new unit resistor may reduce the voltage drop between many pairs
+of vertices at once. One way to choose it is to minimize the sum of
+all such drops, each measured with a unit current. The question here
+is how this choice affects the value of \emph{later} insertions. In
+particular, does optimizing two edges together suffice to avoid a
+poor final network?
+
+Let $G=(V,E)$ be a finite connected simple undirected graph with
+$n=|V|\ge2$, and give each edge unit resistance. Write $R_G(x,y)$
+for effective resistance and
+\[
+ K(G)=\sum_{\{x,y\}\subseteq V} R_G(x,y),\qquad
+ \opt=\min_{\substack{S\subseteq \binom V2\setminus E\\ |S|=k}} K(G+S).
+\]
+All pair sums count unordered pairs of distinct vertices once. Throughout,
+$1\le k\le\binom n2-|E|$ and all missing edges are eligible. A
+\emph{batch of size $p$} consists of $p$ distinct missing edges chosen
+jointly to minimize the immediate value of $K$. The batch rule repeats
+this operation, using the smaller remaining budget at the last step.
+Thus $p=1$ gives exact marginal-gain greedy, and $p=2$ gives pair
+lookahead. Let $Q$ be the final cost. We work with the factor
+$Q/\opt\ge1$; its reciprocal is the cost ratio $\eta$ in \cite{Balic}.
+This is a statement about final cost, not the fraction of the optimal
+\emph{reduction} in $K$.
+
+\begin{theorem}\label{thm:main}
+Fix $1\le p\le k$. Among graphs of order $n$ the worst-case factor of
+the batch rule has order
+\begin{equation}\label{eq:rates}
+ \begin{cases}
+ 1 & p=k,\\
+ n^{1/4} & k-p=1,\\
+ n^{1/2} & k-p\ge2 .
+ \end{cases}
+\end{equation}
+The orders are unchanged if the inputs are restricted to trees, or
+separately to graphs of maximum degree at most three. For trees of maximum
+degree at most a fixed $\Delta\ge3$, replace $n$ throughout
+\eqref{eq:rates} by $n/\log n$. All constants may depend on $k$ and,
+in the last assertion, on $\Delta$.
+
+Every upper bound holds for all tie breaks. If $k-p\ge2$, the upper
+bound holds for \emph{any} $k$ added edges. For each sufficiently large
+$n$, the matching lower examples work for \emph{every} minimizing first
+batch and every continuation, even a globally optimal one.
+\end{theorem}
+
+In particular the two-edge budget is exceptional for ordinary greedy,
+and pair lookahead has different exponents at budgets three and four.
+Even optimizing all but one of the edges in a single batch can leave an
+unbounded final-cost factor. The degree restrictions concern the input,
+not the augmented graph.
+
+\subsection{Relation to earlier work}
+The continuous problem of distributing edge conductance to reduce
+total resistance is studied by Ghosh, Boyd and Saberi \cite{GBS}.
+In the discrete problem exact minimization is NP-hard when the budget
+is part of the input \cite{KA}. Predari, Berner, Kooij and Meyerhenke
+\cite{PBKM} developed fast methods for estimating and computing greedy
+gains. Achterberg and Kooij \cite{AK} exhibited a vanishing submodularity
+ratio and finite examples of strict greedy suboptimality. The failure
+of that type of guarantee alone does not establish that the actual
+cost factor diverges.
+
+Balic \cite{Balic} proved divergence for each fixed $k\ge2$ by a family
+with cost factor $\Theta_k(n^{1/10})$. His construction uses a large
+clique joined by a stem to a junction with several legs. The first
+insertion prefers a shortcut along the stem, and a dimension count
+leaves a nonzero potential on the legs with zero drop on all added
+edges. We retain this dimension argument and the distinction between
+a first-batch decision and an arbitrary continuation. Section~7 of
+\cite{Balic} asks for sharp exponents, the effect of larger batches,
+and bounded-degree examples. It also specifies two conjectures about
+particular families. Theorem~\ref{thm:balanced} proves the first,
+including the numerical bound suggested for three legs.
+Theorem~\ref{thm:pair} proves the second and gives the complementary
+classification at budgets three and four. Our proofs of the general
+bounds do not require either family-specific calculation.
+
+\subsection{Proof strategy}
+A unit current between resistance-diametral vertices supplies a
+one-dimensional coordinate. Shortcuts leave intervals in this
+coordinate on which localized test potentials survive. This gives the
+square-root upper bound in Section~\ref{sec:diam}. The harder case is
+a single remaining edge. In Section~\ref{sec:last} we replace the
+objective, uniformly over augmentations, by a weighted sum on at most
+$k+1$ terminals. An invariant potential on these terminals gives a
+path lower bound. Near equality forces its levels toward the two ends
+of its range, so one more edge can remove most of the residual cost.
+
+For the lower bounds in Section~\ref{sec:construction}, several long
+stems force the first batch to connect a set of external terminals to
+a star. With at least three tips, the center is a strict median. With
+two tips, the median is not unique; a small cluster at the center
+breaks the tie. Balancing its size against the lengths of the stems
+accounts for the change of exponent. Sections~\ref{sec:balanced}
+and \ref{sec:pair} then return to the two specific conjectures.
+
+
+\section{Electrical bounds that survive every augmentation}\label{sec:diam}
+
+For a network $J$ with edge conductances $c_e>0$, write $L_J$ for its
+Laplacian and $L_J^+$ for the inverse on $\one^\perp$, extended by zero
+on constants. Its energy and resistance are
+\[
+ \E_J(f)=\sum_{uv\in E(J)}c_{uv}(f(u)-f(v))^2,\qquad
+ R_J(u,v)=(e_u-e_v)^\top L_J^+(e_u-e_v).
+\]
+Here $e_u$ denotes a coordinate vector. A flow of divergence $b$,
+where $\sum b_i=0$, has minimum energy
+$\sum_e I_e^2/c_e=b^\top L_J^+ b$ at the currents given by potential
+$L_J^+b$. Indeed, the electrical flow is orthogonal in this energy to
+every circulation. Equivalently,
+\begin{equation}\label{eq:dual}
+ b^\top L_J^+b=\max_f \bigl(2b^\top f-\E_J(f)\bigr),\qquad
+ (f(u)-f(v))^2\le R_J(u,v)\E_J(f).
+\end{equation}
+These follow by completing the square and scaling $f$.
+
+We use the resistance metric \cite{KR} and record a few consequences.
+The unit-current potential $\phi$ from $u$ to $v$ has maximum at $u$
+and minimum at $v$, by the averaging property at every other vertex.
+Its range and its energy both equal $R_J(u,v)$. Polarization gives
+$2(\phi(x)-\phi(v))=R_J(u,v)+R_J(v,x)-R_J(u,x)$, proving the triangle
+inequality. Sending current downhill gives an acyclic flow, hence a
+convex combination of directed simple source--sink paths: subtract
+successively the smallest current on a positive path until no edge
+carries current. In particular the throughput at each vertex is at most
+one. For an added edge $uv$ of resistance $a>0$, rank-one inversion on
+$\one^\perp$ gives
+\begin{equation}\label{eq:gain}
+ R_J(x,y)-R_{J+uv}(x,y)=
+ \frac{(\phi(x)-\phi(y))^2}{a+R_J(u,v)}.
+\end{equation}
+Thus adding edges can only decrease resistance. The case $a=0$ amounts
+to identifying $u,v$; the formula holds by a limit for $u\ne v$. More
+generally we allow zero-length segments in comparison networks.
+A flow on the contracted graph lifts by balancing each component
+of zero-length segments at no cost. This proves equivalence with
+contraction and also gives the following useful fact.
+
+\begin{lemma}[Concavity in segment lengths]\label{lem:concave}
+For a fixed connected network, each effective resistance is concave in
+the nonnegative edge resistances, as is every nonnegative weighted sum
+of effective resistances. If the order of marked points on a path is
+fixed, its successive segment lengths have fixed sum. Minimizing a
+weighted sum over this simplex, or a product of such simplexes, can
+therefore be reduced to its vertices.
+\end{lemma}
+\begin{proof}
+The energy of each feasible unit flow is a linear function of the
+edge resistances, and the set of feasible flows does not depend on
+them. The infimum of linear functions is concave. Any point in a
+product of simplexes is a convex combination of vertices, so at least
+one vertex has value no larger than the given point.
+\end{proof}
+
+Let $H$ be an optimal $k$-edge augmentation of $G$. For any augmentation
+$J$ put $C(J)=K(J)/n^2$, and set
+\[
+ A=C(H),\qquad D=\max_{x,y} R_G(x,y).
+\]
+The original unit-current potential has range and energy $R_G(x,y)$.
+Testing it after adding $k$ edges increases its energy by at most
+$kR_G(x,y)^2$. Consequently
+\begin{equation}\label{eq:pointwise}
+ R_H(x,y)\ge\frac{R_G(x,y)}{1+kR_G(x,y)}.
+\end{equation}
+
+\begin{lemma}[Voltage localization]\label{lem:tent}
+If $D\ge16(2k+2)$, then $A\ge D^2/(1024n(k+1))$.
+\end{lemma}
+\begin{proof}
+Choose a unit-current potential $\phi$ on $G$ between a diametral pair
+with range $[0,D]$. Across a level $t\in(0,D)$ that is not a vertex
+value, the sum of absolute drops of the crossing edges equals one.
+This follows by summing the current equations over $\{\phi>t\}$,
+since all conductances in $G$ are one. Each edge drop is at most one.
+
+Fix $x$. Partition $[0,D]$ at $\phi(x)$ and at the values of all new
+edge endpoints. There are at most $2k+2$ intervals. For an interval
+$I=[a,b]$ of length $g$ define
+\[
+ h_I(t)=\max\{0,\min(t-a,b-t)\}.
+\]
+The test potential $h_I\circ\phi$ vanishes at $x$ and all new endpoints.
+Its energy is at most $g$: on any old edge with potential interval $J_e$
+the squared drop is at most $|J_e|\,|J_e\cap I|$. Summing is the same
+as integrating the unit flux over $I$.
+
+Along a simple path joining the two diametral vertices there are at
+least $g/2-1$ vertices with values in the middle half of $I$, since
+every step changes the value by at most one. When $g\ge8$ there are
+at least $g/4$ such vertices $y$, and \eqref{eq:dual} gives
+$R_H(x,y)\ge g/16$ for each. These middle halves are disjoint.
+The intervals of length at least eight carry total length at least
+$D/2$, so Cauchy--Schwarz yields
+\[
+ \sum_y R_H(x,y)\ \ge\ \frac1{64}\sum_{I:\,g\ge8}g^2
+ \ \ge\ \frac{D^2}{512(k+1)} .
+\]
+Sum over $x$ and divide by $2n^2$.
+\end{proof}
+
+By \eqref{eq:pointwise}, $K(G)/\opt\le1+kD$. For sufficiently large
+$D$ the preceding lemma and $C(G)\le D/2$ give the alternative bound
+$O_k(n/D)$. Taking the smaller proves $K(G)/\opt=O_k(\sqrt n)$,
+which applies to every choice of the added edges.
+
+\begin{lemma}\label{lem:bdtree}
+If $G$ is a tree of maximum degree at most a fixed $\Delta\ge3$, then
+$A=\Omega_{k,\Delta}(\log n)$.
+\end{lemma}
+\begin{proof}
+The space of flows in $H$ with fixed unit divergence between $u,v$
+has affine dimension $|E(H)|-|V(H)|+1=k$ by the incidence matrix rank.
+Apply Carathéodory's theorem to the directed path decomposition of the
+electrical flow. It is a convex combination of at most $k+1$ such
+paths with weights $\alpha_i$. They all follow one orientation, so
+squaring currents produces nonnegative cross terms. Therefore
+\[
+ R_H(u,v)\ge \sum_i\alpha_i^2 |E(P_i)|
+ \ge \frac{\dist_H(u,v)}{k+1}.
+\]
+The maximum degree of $H$ is at most $\Delta+k$. A ball about any
+$u$ of radius $\lfloor\log n/(2\log(\Delta+k))\rfloor$ has
+$O_{k,\Delta}(\sqrt n)$ vertices. The remaining distances are
+$\Omega_{k,\Delta}(\log n)$. Summation proves the lemma.
+\end{proof}
+
+For these trees the comparison $C(G)\le D/2$ now gives the bound
+$O_{k,\Delta}(D/\log n)$. Together with Lemma~\ref{lem:tent} this proves
+the upper estimate $O_{k,\Delta}(\sqrt{n/\log n})$.
+
+\begin{remark}[Bounded diameter and expansion]
+Equation \eqref{eq:pointwise} gives a constant factor for fixed $k$ if
+the input resistance diameter is bounded, in particular if the graph
+diameter is bounded. There is a stronger conclusion for regular
+expanders. If $G$ is $b$-regular and $\lambda_2(L_G)\ge\gamma b$,
+then $L_G^+-L_H^+$ is positive semidefinite of rank at most $k$ by
+rank-one inversion. Its trace is at most $k/(\gamma b)$, whereas
+$\tr L_G^+\ge(n-1)/(2b)$ since $\lambda_{\max}(L_G)\le2b$. As
+$K(G)=n\tr L_G^+$, every augmentation satisfies
+$Q/\opt=1+O_\gamma(k/n)$ when $k=o(n)$.
+\end{remark}
+
+
+\section{When one edge remains}\label{sec:last}
+
+We now take $p=k-1\ge1$. The two stages are both optimal for their
+immediate objectives. We will show that the final cost satisfies
+\begin{equation}\label{eq:lastgoal}
+ \frac{Q}{\opt}=O_k\left(1+\sqrt{\frac{BD}{A}}\right),
+ \qquad 0\le B\le \min\{1,O_k(A)\},
+\end{equation}
+where $B$ measures the mass of distinct terminal pairs. The quantity
+$B$ is needed when the optimal average resistance is small.
+
+\subsection{Compressing the objective}
+Choose $z$ by averaging so that
+$\sum_v r_v\le2nA$, where $r_v=R_H(z,v)$. Put
+$a=4\binom{k+2}2$. Process vertices by nondecreasing $r_v$. If a
+previously selected center $u$ satisfies $R_G(u,v)\le ar_v$, assign
+$v$ to such a center; otherwise make $v$ a center assigned to itself.
+The selection uses $H$ only for the analysis. Related resistance
+packings with a common radius occur in the diameter problem in
+\cite[Appendix~C]{YB}; here the radii depend on the individual vertices.
+
+There are at most $k+1$ centers. Otherwise retain any $k+2$ centers
+and eliminate all other vertices in $G$ by minimizing the energy
+over their potentials. This is Kron reduction \cite{DB}. Eliminating
+a vertex with incident conductances $a_i$ adds conductance
+$a_i a_j/\sum_h a_h$ to each pair of neighbors, by completing the
+square at the minimizing potential. Thus the reduced network is
+connected, has nonnegative conductances $c_{ij}$, and preserves
+resistances among the retained vertices by \eqref{eq:dual}. In
+particular $c_{ij}R_G(i,j)\le1$.
+
+Harmonic extensions of the retained potentials, modulo constants,
+have dimension $k+1$. The $k$ homogeneous conditions of zero drop on
+the edges added to form $H$ leave a nonconstant extension $f$. Its
+common energy in $G,H$ is $E>0$. If center $i$ preceded $j$, then
+$R_H(i,j)\le r_i+r_j\le2r_j<2R_G(i,j)/a$. Hence
+\[
+ E=\sum_{i<j} c_{ij}(f_i-f_j)^2
+ \le E\sum_{i<j}c_{ij}R_H(i,j)
+ \le \frac2a\binom{k+2}2 E=E/2,
+\]
+a contradiction.
+
+Use all selected centers as terminals. Give terminal $i$ the weight
+$w_i$ equal to its fraction of assigned vertices. Write
+\[
+ T_J=\sum_{i<j}w_iw_jR_J(i,j),\qquad B=\sum_{i<j}w_iw_j .
+\]
+For \emph{every} augmentation $J$ the triangle inequality, applied
+to each pair and its assigned pair, gives
+\begin{equation}\label{eq:compression}
+ |C(J)-T_J|\le \frac1n\sum_v ar_v\le2aA.
+\end{equation}
+Any two terminals have $R_G(i,j)>1$: otherwise
+\eqref{eq:pointwise} gives $R_G(i,j)\le(k+1)R_H(i,j)$,
+contradicting selection. Thus $T_H\ge B/(k+1)$, and
+\begin{equation}\label{eq:B}
+ B\le\min\{1,(k+1)(1+2a)A\}.
+\end{equation}
+If there are at most $k$ terminals, at most $p$ links can connect
+them in a tree, giving terminal cost at most $pB$. Here and below,
+links already present require no insertion, and surplus slots may be
+filled with arbitrary missing edges. Optimality of the first batch
+and \eqref{eq:compression} give $Q/n^2\le pB+2aA=O_k(A)$.
+Assume henceforth there are exactly $k+1=p+2$ terminals.
+
+\subsection{A cut lower bound for arbitrary shortcuts}
+Let $J$ be the graph after the first batch. Write $\Lambda,\Lambda'$
+for the reduced Laplacians on the terminals of $G,J$ respectively,
+with conductances $c_{ij},c'_{ij}$. For each nonempty proper terminal
+subset $S$ define
+\[
+ g(S)=\sum_{i\in S,\,j\notin S}c_{ij},\qquad
+ B(S)=w(S)(1-w(S)),\qquad
+ m=\min_S\frac{B(S)}{g(S)}>0,
+\]
+where $w(S)=\sum_{i\in S}w_i$. Join the terminals on each side of a
+minimizing cut by a spanning tree. There are $p$ links in total.
+In the reduced network each has conductance at least one after
+insertion: adding terminal edges commutes with elimination, and old
+terminal edges are retained. For a pair on opposite sides send one
+unit across the cut in proportion to the original conductances,
+at energy $1/g(S)$. Route the supply and demand on the two trees.
+Each tree edge carries at most one unit and none is a cut edge, so
+the extra energy is at most $p$. A pair on one side costs at most $p$.
+This comparison gives terminal cost at most $m+pB$. Using
+\eqref{eq:compression} twice and optimality in the original graph,
+\begin{equation}\label{eq:comparecut}
+ T_J\le m+\epsilon,\qquad \epsilon=pB+4aA.
+\end{equation}
+
+For the reverse inequality the actual shortcuts need not join terminals.
+There is a nonconstant terminal potential $f$ whose harmonic extension
+in $G$ has zero drop on the $p$ new links: the space modulo constants
+has dimension $p+1$. This extension stays harmonic in $J$ and gives
+the same terminal currents, so $\Lambda f=\Lambda'f$. Normalize the
+range of $f$ to $[0,1]$. List the distinct levels
+$0=y_0<y_1<\cdots<y_b=1$ and set
+\[
+ d_\ell=y_\ell-y_{\ell-1},\quad S_\ell=\{i:f_i<y_\ell\},
+ \quad B_\ell=B(S_\ell),\quad g_\ell=g(S_\ell).
+\]
+The fluxes across the cuts agree:
+\[
+ q_\ell=\sum_{i\in S_\ell,\,j\notin S_\ell}c_{ij}(f_j-f_i)
+ =\sum_{i\in S_\ell,\,j\notin S_\ell}c'_{ij}(f_j-f_i),
+ \qquad 0<q_\ell\le g_\ell .
+\]
+
+\begin{lemma}[Path lower bound]\label{lem:levels}
+There are Euclidean vectors $v_i$ such that
+\begin{equation}\label{eq:pathres}
+ R_J(i,j)=
+ \sum_{\ell:\,S_\ell\ {\rm separates}\ i,j}\frac{d_\ell}{q_\ell}
+ +\|v_i-v_j\|^2.
+\end{equation}
+In particular every first batch has $T_J\ge m$.
+\end{lemma}
+\begin{proof}
+Take any potential $u$ constant on the levels of $f$, with values
+$\xi_0,\ldots,\xi_b$. Cauchy--Schwarz bounds the squared difference
+between levels $a_1<a_2$ by
+\[
+ (y_{a_2}-y_{a_1})\sum_{\ell=a_1+1}^{a_2}
+ \frac{(\xi_\ell-\xi_{\ell-1})^2}{d_\ell}.
+\]
+Multiply by each corresponding $c'_{ij}$ and sum. Collecting the
+fluxes gives
+\[
+ u^\top\Lambda'u\le
+ \sum_{\ell=1}^b\frac{q_\ell}{d_\ell}(\xi_\ell-\xi_{\ell-1})^2.
+\]
+For any terminal demand $b_0$ of sum zero, restrict the maximum in
+\eqref{eq:dual} to these potentials. Maximizing the successive level
+differences independently yields
+\[
+ b_0^\top(\Lambda')^+b_0
+ \ge \sum_\ell\frac{d_\ell}{q_\ell}
+       \left(\sum_{i\in S_\ell}(b_0)_i\right)^2.
+\]
+The difference between the two forms is positive semidefinite on
+$\one^\perp$. Apply its square root to $e_i-\one/(k+1)$ to define $v_i$,
+then substitute $b_0=e_i-e_j$ to obtain \eqref{eq:pathres}.
+Averaging with weights $w_iw_j$ gives
+\[
+ T_J=\sum_\ell B_\ell d_\ell/q_\ell+V,\qquad
+ V=\sum_{i<j}w_iw_j\|v_i-v_j\|^2 .
+\]
+Each $B_\ell/q_\ell\ge B_\ell/g_\ell\ge m$ and $\sum d_\ell=1$.
+\end{proof}
+
+\subsection{Stability and the last edge}
+By \eqref{eq:comparecut} and Lemma~\ref{lem:levels},
+\begin{equation}\label{eq:budget}
+ V+\sum_\ell d_\ell(B_\ell/q_\ell-m)\le\epsilon .
+\end{equation}
+Since $B_\ell/q_\ell-m\ge m(g_\ell-q_\ell)/q_\ell$ and
+$q_\ell\le g_\ell\le B/m$, this implies
+\begin{align}
+ \epsilon
+ &\ge \frac{m^2}{B}\sum_\ell d_\ell(g_\ell-q_\ell)\notag\\
+ &=\frac{m^2}{B}\sum_{i<j} c_{ij}|f_i-f_j|(1-|f_i-f_j|).
+ \label{eq:defect}
+\end{align}
+The identity sums the lengths of all gaps separating a pair. Set
+$z_i=\min(f_i,1-f_i)$. Then
+$|z_i-z_j|\le\min\{|f_i-f_j|,1-|f_i-f_j|\}$, so the squared difference
+is at most the product in \eqref{eq:defect}. One $z_i$ vanishes;
+applying the resistance inequality on the original reduced graph gives
+\begin{equation}\label{eq:beta}
+ \beta:=\max_i z_i\le \sqrt{D\epsilon B}/m.
+\end{equation}
+
+Split the terminals into $X=\{i:f_i\le1/2\}$ and $Y=\{i:f_i>1/2\}$.
+Both are nonempty. Except for the single separating gap $\ell_*$,
+the lengths of the gaps sum to at most $2\beta$. Define the weighted
+within-group variance
+\[
+ U=\sum_{Z\in\{X,Y\}}\frac{1}{w(Z)}
+       \sum_{\substack{i<j\\i,j\in Z}} w_iw_j R_J(i,j).
+\]
+For the vector term of \eqref{eq:pathres} its contribution is at most
+$V$, since the mean of each group minimizes its own sum of squared
+distances and the global mean gives total $V$. The separating gap
+does not contribute. Every other gap splits a group of weight $w$
+into two parts of weights $a_1,a_2$. Its coefficient $a_1a_2/w$ is at
+most both $a_1(1-a_1)$ and $a_2(1-a_2)$, one of which equals $B_\ell$.
+Thus \eqref{eq:budget} and \eqref{eq:beta} imply
+\[
+ U\le V+\sum_{\ell\ne\ell_*} B_\ell d_\ell/q_\ell
+ \le\epsilon+2m\beta\le\epsilon+2\sqrt{D\epsilon B}.
+\]
+
+Choose a representative in each group with probabilities proportional
+to the weights. The expected sum of weighted distances to the respective
+representatives is $2U$, so some choice attains at most $2U$. Connect
+them with the final edge, or use any remaining edge if they are already
+adjacent. The triangle inequality bounds the new terminal cost by
+$2U+B$: the coefficient of each terminal-to-representative distance is
+at most $w_i$, and the unit intergroup cost has coefficient at most
+$B$. By optimality of the last edge and \eqref{eq:compression},
+\[
+ Q/n^2\le2aA+2U+B.
+\]
+Since $\epsilon=O_k(A)$ by \eqref{eq:B}, this is \eqref{eq:lastgoal}.
+
+Using $B=O_k(A)$ gives $O_k(1+\sqrt D)$. For large $D$, using $B\le1$
+and Lemma~\ref{lem:tent} gives $O_k(1+\sqrt{n/D})$. Taking the smaller
+proves $O_k(n^{1/4})$. For bounded-degree trees, Lemma~\ref{lem:bdtree}
+improves the first bound to $O_{k,\Delta}(1+\sqrt{D/\log n})$,
+giving $O_{k,\Delta}((n/\log n)^{1/4})$ as required.
+
+
+\section{Matching lower bounds with several stems}\label{sec:construction}
+
+Fix $1\le p<k$, and put $r=k-p+1\ge2$. A hub $h$ has $p$ long
+stems, one to a center $s$ and one to each of $p-1$ satellites
+$u_j$. The center has $r$ legs to tips $t_i$. Call the hub and
+satellites the $p$ \emph{external terminals}. All stems have length
+$L$ and all legs length $d$. Counting the center, there are $N=k+2$
+terminals.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,thick]
+ \coordinate (h) at (0,0);
+ \coordinate (s) at (3.8,0);
+ \coordinate (uone) at (-2.3,1.15);
+ \coordinate (utwo) at (-2.3,-1.15);
+ \coordinate (ta) at (5.2,1.15);
+ \coordinate (tb) at (5.65,0);
+ \coordinate (tc) at (5.2,-1.15);
+ \draw (uone)--node[above right,pos=.42] {$L$} (h)--(utwo);
+ \draw (h)--node[below] {$L$} (s);
+ \draw (ta)--node[above left,pos=.46] {$d$} (s)--(tb);
+ \draw (s)--(tc);
+ \draw[densely dashed,thin] (h) to[bend left=22] (s);
+ \draw[densely dashed,thin] (h) to[bend left=24] (uone);
+ \draw[densely dashed,thin] (h) to[bend right=24] (utwo);
+ \fill (h) circle (2pt) node[below right] {$h$};
+ \draw[fill=white] (s) circle (2.3pt) node[below left] {$s$};
+ \fill (uone) circle (2pt) node[left] {$u_1$};
+ \fill (utwo) circle (2pt) node[left] {$u_2$};
+ \fill (ta) circle (2pt) node[right] {$t_1$};
+ \fill (tb) circle (2pt) node[right] {$t_2$};
+ \fill (tc) circle (2pt) node[right] {$t_3$};
+\end{tikzpicture}
+\caption{The construction for $p=3$, $k=5$. Solid segments denote
+paths, not individual edges. The dashed links are the comparison
+first batch. The open circle denotes a lighter cluster.}
+\label{fig:stems}
+\end{figure}
+
+\subsection{A comparison on the weighted tree}
+Give the center weight $0<c\le1$ and every other terminal weight one.
+Allow a batch of $p$ zero-resistance links between arbitrary points of
+the paths, and denote the sum of terminal resistances weighted by the
+products of the endpoint weights by $F$. Identifying $h$ with $s$
+and all satellites gives the reference value
+\[
+ F_0=r(p+r-1+c)d=r(k+c)d .
+\]
+
+\begin{lemma}\label{lem:distal}
+If a shortcut has an endpoint on a leg at distance at least $d/2$
+from $s$, then
+\[
+ F\ge\min\left\{\frac Lp,\
+ F_0+\frac{(r-2+c)d}{2}-\frac{2pN^2d^2}{L}\right\}.
+\]
+\end{lemma}
+\begin{proof}
+Mark the leg midpoints. Keep fixed the order of the shortcut endpoints
+on each stem and each half-leg, in particular keeping the designated
+endpoint in the closed distal half-leg. By Lemma~\ref{lem:concave}
+it suffices to consider the vertices of this product of simplexes.
+All endpoints then lie at terminals or leg midpoints.
+
+Remove the $p$ stems. Before adding shortcuts, the components are
+the $p$ isolated external terminals and the star with center $s$.
+Form the multigraph on these $p+1$ components whose edges are the
+shortcuts. If disconnected, one can separate two unit-weight terminals
+by a cut crossed only by restored stems of total conductance at most
+$p/L$. Testing the cut indicator in \eqref{eq:dual} gives $F\ge L/p$.
+
+Otherwise the multigraph is a tree. Following its unique route
+toward the star shows that each external terminal is identified with
+a point of that star. No two distinct star points are identified.
+The marked distal endpoint is the attachment of at least one external
+terminal: an internal star shortcut would be a loop. In the stemless
+network each such attachment $x$ contributes
+\[
+ \sum_{i=1}^r\dist(x,t_i)+c\dist(x,s)
+ =rd+(r-2+c)\dist(x,s)
+\]
+to the sum against the tips and center. The tip-to-tip and tip-to-center
+sums are unchanged from the reference. External-to-external terms
+are nonnegative. This gives a penalty of at least $(r-2+c)d/2$.
+Restoring a stem reduces any resistance by at most $4d^2/L$ by
+\eqref{eq:gain}, since the old diameter on the terminals is at most
+$2d$. There are $p$ restorations and fewer than $N^2/2$ unit-weight
+pairs' worth of terms, proving the result.
+\end{proof}
+
+\subsection{Parameter choice and unit-edge realization}
+Let $t$ grow through positive integers. Choose $q=1$ or
+$q=\lceil\log_2 t\rceil$. Set
+\[
+ (\lambda,H_0)=
+ \begin{cases}
+ (1,100pN^2)&r\ge3,\\
+ (2,1)&r=2,
+ \end{cases}
+ \qquad
+ d=tq,\quad L=H_0 t^\lambda q,\quad B=t^{2\lambda}q,\quad c=C_0/t .
+\]
+Use paths of the indicated lengths. Replace each unit-weight terminal
+by a cluster of $B$ vertices and $s$ by a cluster of $cB$ vertices.
+Attach paths at designated vertices of the clusters, allowing
+different attachment vertices. We require intrinsic resistance
+diameter at most $\delta\le A_0q$ in each cluster. The constructions
+below allow a fixed $A_0$ independent of $C_0$. Choose the integer
+$C_0\ge100N^2(A_0+p+1)$; only $t>C_0$ is needed.
+
+Contract the clusters and short the $p$ added links of any first batch.
+By monotonicity the immediate cost divided by $B^2$ is at least the
+weighted cost $F$. Conversely, implement the reference batch by adding
+unit edges from a hub vertex to a vertex of each satellite and the
+center. These are missing edges for large $t$. The normalized cost
+of this batch is at most
+\begin{equation}\label{eq:lift}
+ F_0+N^2\bigl(3(A_0+1)+8H_0^2\bigr)q .
+\end{equation}
+Indeed any two cluster vertices are within their reference distance
+plus $6(1+\delta)$, by following the new edges and, when needed,
+the legs between the respective ports. This includes intracluster
+pairs. There are at most $NB$ cluster vertices. The other vertices
+number at most $pL+rd\le NL$, the total order is at most $2NB$, and
+every original resistance is at most $4L$ for large $t$. Thus the
+additional contribution of pairs involving path interiors is at most
+$8N^2L^2/B=8N^2H_0^2q$ after normalization.
+
+We claim that every minimizing first batch avoids the distal halves
+of all legs, including their tip clusters. If $r\ge3$, the second
+entry of the minimum in Lemma~\ref{lem:distal} is at least
+$F_0+(1/2-1/50)d$, while $L/p=100N^2d$. Both exceed
+\eqref{eq:lift} for large $t$. If $r=2$, the median term $r-2$
+vanishes. The center mass now supplies the penalty $cd/2=C_0q/2$,
+and the restoration loss is at most $2pN^2q$.
+By the choice of $C_0$ the net penalty still exceeds the error in
+\eqref{eq:lift}, and $L/p$ dominates $F_0+O_k(q)$ for large $t$.
+This proves the claim in both cases.
+
+Use a potential that vanishes off the legs and tip clusters.
+On each leg $i$ let it be zero for the first $\lfloor d/2\rfloor$
+edges, linear on the remaining $m=d-\lfloor d/2\rfloor$ edges,
+and constant $a_i$ on the entire tip cluster. The first batch has
+zero drops. The remaining $k-p=r-1$ links impose at most $r-1$
+linear conditions on $a\in\R^r$, so one can impose zero drop on
+every link and normalize $\sum a_i^2=1$. The energy is $1/m$.
+By summing \eqref{eq:dual} over hub-to-tip-cluster pairs,
+\begin{equation}\label{eq:legnull}
+ Q\ge B^2m\ge B^2d/2.
+\end{equation}
+
+Instead join the hub to all satellites and all tips, using exactly
+$k$ edges. The external and tip clusters are within resistance
+$O_k(1+\delta)$ of the hub vertex. The center cluster is within
+$d+O_k(1+\delta)$; all path interiors are within $O_k(L)$. Summing
+the triangle inequality via the hub gives
+\[
+ \opt=O_k\!\left(n[B(1+\delta)+cBd+L^2]\right)=O_k(B^2q)
+\]
+since $cd=C_0q$, $L^2=H_0^2 Bq$ and $n\sim(k+1)B$. Thus the factor
+is $\Omega_k(t)$.
+
+\subsection{Degree restrictions and prescribed order}
+For trees of unrestricted degree take $q=1$ and use stars as clusters.
+For subcubic trees take $q=\lceil\log_2 t\rceil$ and use binary trees
+filled level by level, with distinct leaf ports at every junction.
+As each cluster has at most $t^4q$ vertices, one may take $A_0=12$
+for all large $t$. In the first case $n$ has order $t^{2\lambda}$;
+in the second it has order $t^{2\lambda}\log t$.
+
+To obtain subcubic graphs with $q=1$, we give a construction that
+works at every sufficiently large prescribed cluster order $b$ with
+a fixed number $j$ of degree-two attachment ports. Begin with the
+nearest-neighbor torus $(\mathbb Z/a\mathbb Z)^3$ for $a\ge3$.
+Its normalized characters diagonalize the Laplacian, with nonzero
+eigenvalues $4\sum_{\nu=1}^3\sin^2(\pi m_\nu/a)$ for nonzero
+frequency representatives $|m_\nu|\le a/2$. Squared differences of
+character values are at most $4/a^3$. The resistance formula therefore
+gives
+\[
+ R(x,y)\le\frac4{a^3}\sum_{m\ne0}
+ \frac1{4\sum_\nu\sin^2(\pi m_\nu/a)}
+ \le\frac1{4a}\sum_{m\ne0}\frac1{\|m\|_\infty^2}=O(1).
+\]
+The last step uses $|\sin(\pi m_\nu/a)|\ge2|m_\nu|/a$ and
+$O(b_0^2)$ frequencies of maximum norm $b_0$.
+
+Replace each torus vertex by a six-cycle with one port per original
+incident edge. Reconnect every old edge at its ports. This gives a
+cubic graph of order $6a^3$ with $9a^3$ edges. To route a unit flow
+between different cycles, lift the old electrical flow on the
+intercycle edges. Within each cycle route each of the six signed
+port currents to or from a chosen vertex by a path of length at most
+three. In the source and sink cycles choose the actual source and sink.
+Conservation holds, and Cauchy--Schwarz bounds the energy per cycle by
+$18$ times the sum of squares of its incident port currents. Summing
+costs at most $36$ times the old energy in addition to the intercycle
+energy. Two vertices on one cycle have resistance at most three.
+
+Take the largest $a$ with $6a^3\le b-j$ and subdivide $b-6a^3$
+distinct edges once each. This is possible for large $b$ since only
+$O_j(a^2)$ subdivisions are needed. Subdivision at most doubles the
+cost of a lifted flow between old vertices, and each new vertex is
+one step from an old one. We have the required bounded resistance
+diameter and at least $j$ available ports. Taking $j$ equal to each
+terminal's path degree yields subcubic input graphs.
+
+Finally, to attain any sufficiently large order $n$, choose the largest
+$t$ whose prescribed order is at most $n$. Distribute the surplus
+equally among the $k+1$ unit-weight clusters, placing the remainder
+of fewer than $k+1$ vertices at the center. Consecutive prescribed
+orders have ratio tending to one. The common enlarged size
+$\widetilde B$ therefore satisfies $\widetilde B/B\to1$, and the
+center weight becomes $(C_0+o(1))/t$ after renormalization. In
+\eqref{eq:lift} one has $L^2/\widetilde B\le H_0^2q$, and the strict
+comparisons are unchanged for large $t$. This proves the matching
+lower bounds for every claimed graph class, completing the proof of
+Theorem~\ref{thm:main}.
+
+
+\section{The balanced broom and its sharp constant}\label{sec:balanced}
+
+In the first family proposed in \cite[Conjecture~1]{Balic}, a clique of
+order $M=10d^2$ has an anchor $h$. A stem of length $L=2d$ joins $h$ to
+$s$, and $k$ legs of length $d$ join $s$ to tips $t_i$, each carrying
+$B=d^2$ pendant leaves. There are no extra leaves at $s$. Here $d$ is
+a positive integer. Put
+\[
+ W=10+k,\qquad n=Wd^2+(k+2)d,\qquad
+ P_k=\frac{k+4}{6}+\frac{k+2}{3(k+1/2)}.
+\]
+The large groups of vertices will be called the heavy sets: the clique
+and the $k$ sets of pendant leaves. In particular the tips themselves
+are not counted as heavy vertices.
+
+\begin{theorem}\label{thm:balanced}
+For every fixed $k\ge3$, as $d\to\infty$,
+\[
+ \frac{K_{\rm opt}}{d^4}\longrightarrow k(2W-1)+W P_k,
+ \qquad
+ \frac{Q}{d^5}\longrightarrow 10
+\]
+for every exact sequential greedy trace, uniformly over tie breaking.
+The lower bound $Q\ge (10-o(1))d^5$ holds for \emph{every} completion
+of an optimal first edge. In particular
+\[
+ \sqrt n\,\frac{K_{\rm opt}}Q
+ \longrightarrow\frac{\sqrt W}{10}\bigl(k(2W-1)+W P_k\bigr)
+\]
+for sequential greedy. When $k=3$, the best constant valid for all
+$d\ge1$ in $K_{\rm opt}/Q\le C_3/\sqrt n$ is
+\[
+ C_3=\frac{1349\sqrt{13}}{140}<35.
+\]
+\end{theorem}
+
+\subsection{Limiting chord gains}
+We give the limiting argument explicitly, since subsequent greedy
+choices need not be unique. Collapse the clique and the leaf sets to
+their attachment points and scale all lengths by $1/d$. The resulting
+metric tree has stem length $2$ and legs of length $1$. A fixed number
+of already added edges whose projected endpoints converge become
+identifications of the corresponding limit points. Subdivide at any endpoints of these earlier chords before taking the
+quotient; prospective endpoints are still allowed in edge interiors. The vertices $h,t_i$ carry
+masses $10,1,\ldots,1$, added if they coincide.
+
+Here and below the scaled resistances among any fixed number of marked
+vertices converge to those in this network, after passing to a
+subsequence on which the marked projections converge. Indeed, contracting
+a connected piece of intrinsic resistance diameter $\delta$ changes any resistance
+by at most $\delta$: the unit current in the contracted graph has at
+most one unit of throughput at the contracted vertex, and its incoming
+and outgoing amounts can be paired and routed internally at extra
+energy at most $\delta$ by convexity. This uses the acyclic unit-flow
+decomposition, and includes the case where one terminal is in the piece.
+The total error for the finitely many heavy clusters is thus $O_k(1/d)$
+after scaling. The remaining paths can be reduced in series. On a
+subsequence of fixed order of the marked points this leaves a fixed
+finite graph, whose resistances are continuous even as some lengths
+tend to zero. In fact a minimizing flow can be chosen with each
+current of magnitude at most one, so the change is at most the sum
+of the absolute length changes. At zero length the flow minimum agrees
+with contraction. These estimates give uniform convergence within each heavy set.
+
+Let $\ell$ denote resistance between two limiting endpoints $u,v$.
+If $\ell>0$, the gain from their chord, divided by $d^5$, tends to
+\begin{equation}\label{eq:limitgain}
+ F(u,v)=\frac{\sum_{i<j} w_iw_j(\phi_i-\phi_j)^2}{\ell},
+\end{equation}
+where $\phi_i$ are the terminal potentials for the unit current
+from $u$ to $v$. This follows from the rank-one formula and
+$2\phi(x)=R(u,v)+R(v,x)-R(u,x)$ for $\phi(v)=0$. Pairs involving any
+of the $O_k(d)$ light vertices contribute $o(1)$ after normalization,
+by the maximum principle. If $\ell=0$, the original gain is at most
+$\binom n2 R(u_d,v_d)=o(d^5)$, so define $F=0$ in this case.
+
+\begin{lemma}\label{lem:edge-end}
+In a finite metric network with positive edge lengths and all masses
+at vertices, a positive maximum of \eqref{eq:limitgain} is attained
+only by pairs of vertices.
+\end{lemma}
+\begin{proof}
+For points $u,v$ on distinct edges, take independent random endpoints
+$U,V$ of their edges with the linear interpolation probabilities.
+A point already at a vertex is taken deterministically. By reciprocity
+and linearity along each edge, the vector
+$Z(u,v)=(\sqrt{w_iw_j}(\phi_i-\phi_j))_{i<j}$ equals
+$\mathbb E Z(U,V)$. Also
+\[
+ R(u,v)\ge \mathbb E R(U,V).
+\]
+Indeed, eliminating an interior point at fraction $\theta$ on an
+edge $ab$ of length $m$ spreads its injection to $a,b$ by linear
+interpolation and contributes the series correction
+$\theta(1-\theta)m$ to the energy. This follows by completing the
+square in the two flows leaving the point. Randomizing the injection
+instead increases the mean quadratic energy by
+$\theta(1-\theta)R(a,b)\le\theta(1-\theta)m$. The two corrections
+add for distinct edges by independence. Consequently
+\[
+ \|Z(u,v)\|^2\le
+ \mathbb E R(U,V)\ \mathbb E F(U,V)
+ \le R(u,v)\max_{a,b} F(a,b)
+\]
+by Cauchy--Schwarz. Equality at a positive maximum requires every
+endpoint pair of positive probability to be maximizing and
+$Z(U,V)/R(U,V)$ to be constant on its support. Hence $R(U,V)$ too
+must be constant there. For an interior point of a nonbridge the
+energy comparison is strict, since $R(a,b)<m$. For a bridge, the
+distances to any fixed vertex from its two ends differ by $m$, so
+constancy is impossible.
+
+If the points lie on the same edge $ab$ and their separation is a
+fraction $q$ of its length $m$, linearity gives $Z(u,v)=\pm qZ(a,b)$;
+series and parallel reduction gives
+$R(u,v)=q(1-q)m+q^2R(a,b)$. An interior choice with positive gain
+is therefore strictly inferior to the full edge. This proves the claim.
+\end{proof}
+
+\subsection{Sequential greedy}
+In the original limiting star, the vertex-pair scores are
+\[
+ F(h,s)=20k,\quad F(s,t_i)=k+9,\quad
+ F(h,t_i)=\frac{41k+49}{3},\quad F(t_i,t_j)=k+10\quad(i\ne j).
+\]
+The first strictly dominates for $k\ge3$. By
+Lemma~\ref{lem:edge-end}, every optimal first edge converges in
+projection to $\{h,s\}$: otherwise take a convergent subsequence
+and compare to the feasible chord $hs$.
+For an arbitrary completion one may now take functions zero on the
+clique, the stem, and an initial $o(d)$ segment of every leg containing
+any projected first endpoint. Interpolate linearly to values $a_i$ at
+the tips and continue constantly onto the leaves. The remaining $k-1$
+chords leave a nonzero vector $a$ with zero drops. Normalizing
+$\sum a_i^2=1$, the energy is $(1+o(1))/d$. Summing the resulting
+resistance lower bounds over clique--leaf pairs gives
+$Q\ge(10-o(1))d^5$.
+
+For sequential greedy, the next limiting network has $h=s$ and a
+loop formed by the stem. Inductively the tips are partitioned into
+groups; a group of size $a$ is a vertex of mass $a$ joined to the
+center by $a$ parallel unit legs. Its resistance to the center is
+$1/a$. Its score against the center is $W-a$, whereas two distinct
+groups of sizes $a,b$ have score
+\[
+ \frac{a(W-a)/a^2+b(W-b)/b^2+2ab/(ab)}{1/a+1/b}=W .
+\]
+At any interior point of a leg the interpolation support contains
+the center, precluding equality at $W$. Thus while at least two
+groups remain, an optimal chord merges two groups. Such a score is
+attainable in the limit by joining representatives of distinct groups:
+their unscaled resistance tends to infinity, so they are nonadjacent.
+This proves the induction on every convergent subsequence. At the end
+there is one group of mass $k$ at resistance $1/k$ from the clique.
+Light vertices contribute $o(d^5)$, giving $Q/d^5\to10$ as claimed.
+
+\subsection{The optimal cost}
+Wire $h,t_1,\ldots,t_k$ to a common point $z$ in the metric star.
+The $k+1$ parallel paths to $s$ have lengths $m=2,1,\ldots,1$ and
+total effective resistance $r=1/(k+1/2)$. At distance $x$ along a
+path from $z$, the resistance back to $z$ is
+\begin{equation}\label{eq:wiredpath}
+ f_m(x)=x-\frac{m-r}{m^2}x^2,\qquad
+ \int_0^m f_m(x)\,dx=\frac{m^2}{6}+\frac{mr}{3}.
+\end{equation}
+This is the parallel law using the resistance of all other paths.
+Summing the integrals gives $P_k$.
+
+The comparator adding all $ht_i$ has cost $O_k(d^4)$: heavy vertices
+are within bounded resistance of $h$, and $O_k(d)$ others are within
+$O_k(d)$. Consider any augmentation attaining such a bound.
+At least $kB-2k$ pendant leaves are untouched. Suppressing each untouched
+leaf and placing its label at its tip subtracts exactly $n-1$ from the
+Kirchhoff index, because its pendant edge is a bridge. Resistances in
+the remaining network are counted with multiplicity of the labels.
+These bridge contributions total $(kW+o(1))d^4$.
+
+In the scaled limit all heavy terminals must be identified, since a
+positive limiting resistance between two of them would give a cost
+of order $d^5$. The $k$ zero-length chords must therefore form a tree
+on the $k+1$ heavy terminals: any extra vertex on a connecting path
+would require more than $k$ chords. In the original network contract
+the clique and all pendant stars, and contract the terminal segments
+of the stem and legs out to the farthest chord endpoints projecting
+to each terminal. These segments have lengths $o(d)$ along the
+subsequence. This can only decrease resistances. Between heavy sets
+the resulting unscaled resistances tend to the distances in that
+unit-edge tree. Indeed, after series reduction the old paths have
+conductances $O(1/d)$ and the new tree is connected on the terminals.
+Equivalently, a unit-drop test potential on the tree extends to the old
+paths at additional energy $O_k(1/d)$. Thus the heavy--heavy contribution
+after the bridge subtraction, divided by $d^4$, is at least
+\[
+ \sum_{e\text{ in the tree}} a_e(W-a_e)\ \ge\ k(W-1),
+\]
+up to $o(1)$, where $a_e$ is the total integral mass on one side
+of the cut. For the comparator equality holds in the limit:
+the star centered at $h$ has all cuts of mass one on one side,
+and clique resistances are at most $2/M$.
+
+For the light--heavy contribution we may additionally short the
+chords for a lower bound. The remaining arms have lengths
+$(2+o(1))d,(1+o(1))d,\ldots,(1+o(1))d$. Formula~\eqref{eq:wiredpath}
+and Riemann summation give a sum of resistances from light vertices
+to the wired point of $(P_k+o(1))d^2$. Multiplication by $Wd^2$
+gives the lower bound. For the comparator, replacing the shorting by
+the actual $k$ unit links changes each resistance by $O_k(1)$, by
+the contraction estimate; undoing the clique contraction costs at most
+$2/M$. Light--light pairs cost $O_k(d^3)$. Adding the three contributions
+proves the asserted limit for $K_{\rm opt}$.
+
+\subsection{A sharp all-size bound for three edges}
+We finish the proof of Theorem~\ref{thm:balanced}. For $k=3$ write
+$D=B+d$, so $n=13d^2+5d$. The case $d\le9$ follows from
+$\sqrt n\le\sqrt{1098}<1349\sqrt{13}/140$. Assume $d\ge10$.
+
+First, every optimal first edge has both endpoints in the clique and
+stem, including $s$. To see this set
+$N(p)=n\sum_x p_x^2-(\sum_xp_x)^2$ and take the unit-current
+potential $p$ along $hs$ with $p(h)=0$, increasing from $0$ to $L$.
+The benchmark gain is
+\[
+ T=\frac{N(p)}{L+1}\ge\frac{3MDL^2}{L+1}.
+\]
+An edge with both endpoints off the core has its tree-path potential
+zeroed at $s$, supported on at most $2D$ vertices and bounded in
+absolute value by both $d+1$ and the path length. Its gain is therefore
+at most $2nD(d+1)<T$. For a chord from the stem to a leg or leaf,
+moving the stem endpoint one step toward $h$ strictly increases the
+gain. Indeed, zero the potential at the old stem endpoint. If its sum
+is $S$, the old gain is at most $nS$, since the maximum value equals
+the path length. The extension increases the denominator by one and
+the numerator by at least $2MS$: the suffix including the old endpoint
+is raised by one, and the clique stays at zero. Here $2M>n$.
+
+For a chord from $h$ to depth $1\le b\le d$ along a leg, the potential
+is $p+q$ with $q$ supported on that leg and its leaves, $0\le q\le b$.
+Since $p=L$ there,
+\[
+ N(p+q)-N(p)\le \bigl(2ML+L(L-1)+nb\bigr)Db.
+\]
+The gain is strictly below $T$, with numerator slack at least
+$3Dbd^3$ against $T(1+L+b)$, because
+\[
+ \frac{3ML^2}{1+L}-2ML-L(L-1)-nd
+ \ge 7d^3-39d^2+2d\ge3d^3.
+\]
+Extending from a tip to one leaf raises the numerator by at most
+$n(6d+1)$. Starting at another clique vertex instead of $h$ adds a
+negative potential of magnitude $2/M$ there and $1/M$ at every other
+nonanchor clique vertex, with total magnitude one. This raises the
+numerator by at most $2n(3d+1)+2n/M$. Together these corrections
+are smaller than $200d^3<3Dd^3$, and the denominator cannot decrease.
+This proves the core assertion.
+
+The zero-drop argument now uses the full legs. First suppress all
+untouched pendant leaves, retaining their labels as above. The test
+potential stays constant on each suppressed pair. Thus
+\[
+ Q\ge 10d^5+(3d^2-6)(n-1)\ge10d^5+39d^4 .
+\]
+For the comparator adding $ht_i$, the parallel path lengths are now
+$2d,d+1,d+1,d+1$. Write $P$ for the sum of resistances to $h$ over
+their vertices, counting the common endpoint $s$ once. By concavity
+in \eqref{eq:wiredpath}, the trapezoidal sum on each path is at most
+its integral. The four sums together count $s$ twice with half
+weights at endpoints, so they dominate $P$. The stem integral is
+$2d^2-8d^3/(7d+1)\le 6d^2/7+8d/49$. For each other path the resistance
+of the three alternatives in parallel is at most $2(d+1)/5$, so its
+integral is at most $11(d+1)^2/42$. Hence
+\[
+ P\le \frac{23}{14}d^2+2d.
+\]
+Apply the triangle inequality through $h$, first separating out
+the pendant bridges and then omitting the zero terms from pairs of
+leaves at the same tip after suppression. The clique contributes
+less than $2$ to the sum of distances to $h$, and each tip is within
+one. We obtain
+\[
+ K_{\rm opt}\le(n-1)(3d^2+2+P)+3d^2(n-d^2)
+ \le\frac{1349}{14}d^4+70d^3 .
+\]
+Since $\sqrt n\le\sqrt{13}\,d+7/10$, multiplication gives
+\[
+ \sqrt n\,K_{\rm opt}
+ \le \frac{1349\sqrt{13}}{14}d^5+330d^4
+ \le \frac{1349\sqrt{13}}{140}Q .
+\]
+The limit already proved, with $P_3=23/14$, shows that the constant
+cannot be reduced. This also establishes the numerical suggestion
+following \cite[Conjecture~1]{Balic}.
+
+\section{The first optimal pair in the large broom}\label{sec:pair}
+
+We now turn to $G_{k,d}$ of \cite{Balic}. The construction in
+Section~\ref{sec:balanced} is modified by taking
+\[
+ B=d^6,\qquad M=kd^{10},\qquad L=2d^2,\qquad c=2/d
+\]
+and attaching $cB$ extra leaves at $s$. Here the \emph{core} is the
+clique, the stem including $s$, and the leaves attached at $s$.
+A core edge is a new link both of whose endpoints lie there.
+
+\begin{samepage}
+\begin{theorem}\label{thm:pair}
+For all integers $d\ge50$, every pair minimizing the index after
+two insertions in $G_{k,d}$ has the following property.
+\begin{enumerate}
+\item For $k\ge5$ it contains a core edge.
+\item For $k=3,4$ it consists of two clique-to-tip links at distinct tips.
+\end{enumerate}
+Thus pair lookahead on this family has unbounded final-cost factor
+for each fixed $k\ge5$, even with optimal continuation, but bounded
+factor for $k=3,4$.
+\end{theorem}
+\end{samepage}
+
+The first assertion is \cite[Conjecture~2]{Balic}. For the second
+assertion it matters that the endpoints are the tips themselves,
+not their leaves.
+
+\subsection{Bounds before the finite reduction}
+For a candidate pair contract the clique to $h$, contract touched
+leaves to their parents, and discard other leaves. Keep both new unit
+edges, allowing parallel edges and ignoring loops. In this network set
+\[
+ F=\sum_{i=1}^kR(h,t_i)+cR(h,s).
+\]
+Write $K_P$ for the actual cost of the pair $P$. Every untouched leaf
+is joined to its parent by a unit bridge. By counting only clique-to-leaf
+pairs and using monotonicity,
+\begin{equation}\label{eq:lowpair}
+ \frac{K_P}{MB}\ge k+c+F-12/d^4 .
+\end{equation}
+At most four leaves were touched and each omitted term per clique
+vertex is at most $1+L+d\le3d^2$.
+
+For the reference pairs used below the two new links run from $h$
+to $s$ or tips. In particular no leaves are touched. Let $F_{\rm ref}$
+denote their contracted cost. Then
+\begin{equation}\label{eq:uppair}
+ \frac{K_{\rm ref}}{MB}
+ \le k+c+F_{\rm ref}+
+ \begin{cases}
+  8k/d^2 & k\ge5,\\
+  7/d^2 & k=3,4.
+ \end{cases}
+\end{equation}
+To verify the estimate, clique access contributes at most $2(k+c)/M$
+in normalized cost, and the clique internally contributes at most
+$1/B$. There are $L+kd$ nonleaf path vertices outside the clique.
+Their cost against the clique is at most $(L+kd)3d^2/B$, which is at
+most $3k/d^2$ for $k\ge5$, and $6.24/d^2$ for $k=3,4$. There are at
+most $1.1kB$ nonclique vertices in all, at pairwise distance at most
+$6d^2$. Their total normalized contribution is at most
+$3(1.1kB)^2 d^2/(MB)=3.63k/d^2$. For $k=3,4$ refine this last
+estimate: leaf pairs cost at most $(k+c)^2 B^2(d+1)/(MB)\le5/d^3$
+using old distances. Other nonclique pairs involve a path vertex and
+cost at most $(L+kd)(n-M)3d^2/(MB)\le7/d^6$. This proves
+\eqref{eq:uppair}.
+
+\subsection{Excluding pairs without a core edge for \texorpdfstring{$k\ge5$}{k at least 5}}
+Use as reference $hs,ht_1$. Put
+\[
+ Y=(1/L+1+1/(d+1))^{-1},\qquad
+ U=(k-1)d+(k-1+c)Y+1.
+\]
+Here $R(h,s)=Y$, the first tip is within one of $h$ and all remaining
+tips are at resistance $d+Y$. Thus $F_{\rm ref}\le U\le(k-1)d+k+c$.
+We show that every pair without a core edge satisfies
+\begin{equation}\label{eq:gaplarge}
+ F\ge U+\frac{k}{4d}.
+\end{equation}
+This suffices since $12/d^4+8k/d^2<k/(4d)$.
+
+Mark the shortcut endpoints in the contracted tree, fixing their
+order on each stem or leg. For each leg carrying marks require the
+first segment, from $s$ to its nearest leg mark, to have length at
+least one. A mark originally at $s$ remains at $s$ and does not count
+as a leg mark. Each shortcut thereby retains an endpoint outside
+the core. Subtracting one from each constrained first segment gives
+a product of simplexes. By Lemma~\ref{lem:concave} it suffices to
+check its vertices: stem marks at $h$ or $s$, leg marks at distance
+$1$ or $d$ from $s$. We classify them by the number of new links at $h$.
+
+\smallskip
+\noindent\emph{No link at $h$.}
+The only access from $h$ to any tip is by the stem, so $F\ge kL$.
+
+\smallskip
+\noindent\emph{Two links at $h$.}
+Both other endpoints lie on legs. Write $Z=R(h,s)$.
+\begin{itemize}
+\item On the same leg, short the portion from depth one to the tip.
+The two parallel links then give resistance $1/2$ in series with
+one, in parallel with the stem. Thus $Z\ge(1/L+2/3)^{-1}\ge1.49$.
+The other legs give $F\ge(k-1)(d+1.49)\ge U+k/10$.
+\item On distinct legs, both at depth one, $Z=(1/L+1)^{-1}$.
+The two pendant tails contribute at least $2(d-1)$, giving
+\[
+ F-U\ge d-3-Y+(k-2+c)(Z-Y).
+\]
+Here $Z-Y=ZY/(d+1)\ge1/(2d)$, proving \eqref{eq:gaplarge}.
+\item On distinct legs at depths one and $d$,
+$Z=(1/L+1/2+1/(d+1))^{-1}\ge1.9$. Each new endpoint is at
+resistance at least $1/2$ from $h$, since its alternative route
+begins with a segment of length at least one. The nearer endpoint
+has a pendant tail of length $d-1$, so
+$F\ge(k-2)(d+1.9)+d\ge U+k/10$.
+\item At two distinct tips,
+$Z=(1/L+2/(d+1))^{-1}\ge d/2$. Hence
+$F\ge3(k-2)d/2\ge U+k/10$.
+\end{itemize}
+
+\noindent\emph{Exactly one link at $h$.}
+Let it be $hx$ at depth $a\in\{1,d\}$ on leg $i$. Discard the stem
+temporarily. Write $T$ for the star consisting of the legs, and $uv$
+for the second link. The first link is now a bridge. By
+\eqref{eq:gain} the savings on the sum of resistances from $x$ to
+the tips due to the second link are
+\[
+ D_x=\frac{\sum_j(\phi(x)-\phi(t_j))^2}{1+\dist_T(u,v)},
+\]
+where $\phi$ is a unit-current potential for $u,v$ in $T$; set
+$D_x=0$ for a loop. When restoring the stem, the old resistance
+between $h,s$ is at most $1+a$. By \eqref{eq:gain} the savings per
+tip are at most $(1+a)^2/L$. Dropping the center contribution gives
+\begin{equation}\label{eq:oneh}
+ F\ge k+\sum_j\dist_T(x,t_j)-D_x-k(1+a)^2/L.
+\end{equation}
+
+The potential on a tree is, up to sign and translation, the coordinate
+of projection onto the current path. If that path avoids the interior
+of leg $i$, then $D_x\le d$: the numerator is bounded by the sum of
+squares of at most two portions, each of length at most $d$ and of
+total length at most $\dist_T(u,v)$.
+
+When $a=1$, a path wholly on leg $i$ with nearer endpoint at depth at
+least one has only tip $i$ projecting differently from $x$; again
+$D_x\le d$. All remaining paths meeting leg $i$ have a portion
+$u'\in[1,d]$ from $s$ on that leg and a portion $v'\in[0,d]$ on
+another, with $v'=0$ allowed. Thus
+\[
+ D_x=\frac{(u'-1)^2+(v'+1)^2+k-2}{1+u'+v'}
+ \le d+1+\frac{k-3}{1+u'+v'}\le d+\frac{k-1}{2}.
+\]
+We used $(u')^2+(v')^2\le d(u'+v')$ and $v'-3u'+2\le d$.
+The distance sum in \eqref{eq:oneh} is $kd+k-2$, so
+\[
+ F-U\ge(k-3)/2-c-4k/L\ge k/10.
+\]
+
+When $a=d$, a path of length $\ell$ wholly on leg $i$ gives
+$D_x=(k-1)\ell^2/(1+\ell)\le(k-1)d^2/(1+d)$.
+A path from leg $i$ to another gives
+\[
+ D_x=\frac{(k-2)(u')^2+(u'+v')^2}{1+u'+v'} .
+\]
+This is convex on $[0,d]^2$: each square of an affine function divided
+by a positive affine function is convex by Cauchy--Schwarz. The four
+vertex values are
+$0,(k-1)d^2/(1+d),d^2/(1+d),(k+2)d^2/(1+2d)$.
+The second is largest since $(k-4)d\ge3$, and it also exceeds $d$.
+The distance sum in \eqref{eq:oneh} is $2(k-1)d$, yielding
+\[
+ F-U\ge(k-1)d/(1+d)-c-k(1+d)^2/L\ge k/10.
+\]
+This proves \eqref{eq:gaplarge} in every configuration.
+
+\subsection{The complementary budgets three and four}
+Take the reference pair $ht_1,ht_2$ and write $F_*$ for its contracted
+cost. Its center resistance $Z=(1/L+2/(d+1))^{-1}$ is at most
+$d/2+3/8$, by multiplication. Thus
+\begin{equation}\label{eq:pairbench}
+ F_*\le (k-2)d+(k-2+c)Z+2
+ \le \tfrac32(k-2)d+3+\tfrac38(k-2)+\tfrac{3}{4d}.
+\end{equation}
+We use a randomized form of Lemma~\ref{lem:concave}. On each path
+of length $b$ choose one uniform threshold in $[0,b]$. A mark of
+coordinate $x$ rounds to the terminal end at $b$ if the threshold
+is at most $x$, and to the initial end otherwise. Use the same
+threshold for all marks on a path. This preserves order and the
+expected length of every segment, so $F$ is at least the expectation
+of the rounded cost. The only possible rounded endpoints are
+$h,s,t_1,\ldots,t_k$.
+
+We claim that each rounded type other than two distinct $h$-to-tip
+links has cost at least $F_*+3/20$.
+\begin{itemize}
+\item Without a nonloop link at $h$, $F\ge kL$. A loop together with
+a nonloop at $h$ is no better than duplicating the latter. Duplicated
+$hs$ gives $F\ge kd$; duplicated $ht_i$ gives $R(h,s)\ge d/2$ and
+$F\ge3(k-1)d/2$.
+\item For $hs,ht_i$, both $R(h,s)$ and $R(h,t_i)$ are at least
+$1-1/d$ by the parallel law. Thus $F\ge(k-1)d+k(1-1/d)$.
+The same bound holds with $hs$ and a link inside the star: the link
+saves at most $d$ on the sum of tip distances from $s$ by
+\eqref{eq:gain}, and $R(h,s)\ge1-1/L$.
+At $k=4$ the difference from the upper bound in \eqref{eq:pairbench}
+is at least $1/4-19/(4d)\ge0.155$; at $k=3$ it exceeds $d/2-1$.
+\item For $ht_i,st_i$ one has
+$R(h,s)=(1/L+1/(1+d/(d+1)))^{-1}\ge1.9$, hence
+$F\ge(k-1)(d+1.9)$. With $ht_i$ and a star link avoiding $t_i$,
+$R(h,s)=(1/L+1/(d+1))^{-1}\ge d$. The other $k-1$ tips contribute
+at least $(k-2)d+(k-1)d$, since the star link saves at most $d$.
+In this last case and in the case of no link at $h$, the margin over
+$F_*$ is at least $d$.
+\item For $ht_i,t_it_j$ with $i\ne j$, omit the stem. The resistance
+from $h$ to $s$ is $1+d(d+1)/(2d+1)$, between $1+d/2$ and
+$1+d/2+1/4$. The two affected tips have resistance sum
+$2+2d/(2d+1)$ from $h$. Restoring the stem lowers each such
+resistance by at most $(1+d/2+1/4)^2/L<0.14$. Dropping the center
+term gives
+\[
+ F\ge\tfrac32(k-2)d+(k-2)+3-1/(2d+1)-0.14k>F_*+3/20.
+\]
+Indeed the smaller of the two margins from \eqref{eq:pairbench},
+at $k=3,d=50$, exceeds $0.18$.
+\end{itemize}
+
+If the projected pair cannot round to the reference type, the claim
+suffices. Otherwise the links start on the stem and end on distinct
+legs, with the extreme endpoints allowed. If a leg endpoint is not
+a tip, it rounds to $s$ with probability at least $1/d$, giving an
+expected gap of at least $3/(20d)$. If both are tips but a stem
+endpoint differs from $h$, it rounds to $s$ with probability at least
+$1/L$. In that event either neither link touches $h$, or there is
+one $h$-to-tip link and a star link avoiding that tip. The stronger
+margin gives expected gap at least $d/L$. Both gaps exceed
+$7/d^2+12/d^4$ for $d\ge50$, so \eqref{eq:lowpair} and
+\eqref{eq:uppair} exclude these pairs.
+
+It remains to check actual pendant leaves that project to tips.
+If a link ends at such a leaf, do not short that leaf. After clique
+contraction its two-edge path to the parent tip has resistance two.
+Omit the touched leaf in the count for \eqref{eq:lowpair}. The
+resistance from $h$ to the affected tip is at least $2d/(d+2)$,
+since the alternative route must traverse the entire leg. All other
+terminal resistances can only increase from the reference value.
+The gap is therefore at least $2d/(d+2)-1>0.9$. This leaves only
+two genuine clique-to-tip links at different tips.
+
+\subsection{Completion}
+For $k\ge5$ the core edge makes one zero-drop equation trivial in the
+leg potential argument of \cite[Section~5.3]{Balic}. Use \eqref{eq:legnull}
+on the full legs, with zero on the entire core, and sum against the
+clique rather than a hub of size $B$. Thus $Q\ge MBd$ for every
+continuation. In contrast $k$ links from the clique to the tips have
+cost $O_k(MB)$. The tip leaves are within bounded resistance of $h$,
+the $cB$ center leaves are within $d+3$, and the $O_k(d^2)$ other
+nonclique vertices are within $O(d^2)$. Since the clique contributes
+at most two to the sum of resistances to $h$, the triangle inequality
+gives the estimate even if the clique endpoints differ.
+
+When $k=3,4$ the first pair extends to just such a set of links.
+The last exact batch has no greater cost, as in
+\cite[Proposition~7]{Balic}. Conversely all but at most $2k$ tip
+leaves remain pendant under any augmentation; their resistances
+to the clique alone give $\opt\ge M(kB-2k)$. This proves both
+cost assertions of Theorem~\ref{thm:pair}.
+
+
+\section{Further questions}
+The exponents in Theorem~\ref{thm:main} keep $k$ fixed. One next
+question is to track the joint dependence on $n,k,p$ when the size of
+a batch grows with the input. The localized-voltage bound already keeps
+the dependence on the number of endpoints explicit, but the stem lengths
+and cluster sizes in the matching constructions depend on the budget.
+A different question concerns the leading constant at fixed budget.
+Theorem~\ref{thm:balanced} determines it for one proposed family rather
+than for all graphs.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+
+\bibitem{AK}
+M.~A. Achterberg and R.~E. Kooij,
+\href{https://doi.org/10.7155/jgaa.v30i1.3192}{\emph{On the
+non-submodularity of the problem of adding links to minimize the
+effective graph resistance}}, J. Graph Algorithms Appl. \textbf{30}
+(2026), no.~1, 109--132.
+
+\bibitem{Balic}
+N. Balic, \emph{Unbounded cost-ratio gaps and cost--gain separation
+for greedy Kirchhoff-index edge augmentation}, preprint,
+\arxiv{2612.14559v1} (2026).
+
+\bibitem{DB}
+F. D\"orfler and F. Bullo,
+\href{https://doi.org/10.1109/TCSI.2012.2215780}{\emph{Kron reduction
+of graphs with applications to electrical networks}},
+IEEE Trans. Circuits Syst. I Regul. Pap. \textbf{60} (2013), no.~1,
+150--163.
+
+\bibitem{GBS}
+A. Ghosh, S. Boyd and A. Saberi,
+\href{https://doi.org/10.1137/050645452}{\emph{Minimizing effective
+resistance of a graph}}, SIAM Rev. \textbf{50} (2008), no.~1, 37--66.
+
+\bibitem{KR}
+D.~J. Klein and M. Randi\'c,
+\href{https://math.pku.edu.cn/teachers/yaoy/Fall2011/KleinRandic1993.pdf}{\emph{Resistance distance}},
+J. Math. Chem. \textbf{12} (1993), 81--95.
+
+\bibitem{KA}
+R.~E. Kooij and M.~A. Achterberg,
+\href{https://doi.org/10.1016/j.orl.2023.10.002}{\emph{Minimizing the
+effective graph resistance by adding links is NP-hard}},
+Oper. Res. Lett. \textbf{51} (2023), no.~6, 601--604.
+
+\bibitem{PBKM}
+M. Predari, L. Berner, R. Kooij and H. Meyerhenke,
+\href{https://doi.org/10.1007/s13278-023-01137-1}{\emph{Greedy
+optimization of resistance-based graph robustness with global and
+local edge insertions}}, Soc. Netw. Anal. Min. \textbf{13} (2023),
+article 130.
+
+\bibitem{YB}
+P. Yalamanchili and A. Bhaskara, \emph{Graph augmentation for minimizing
+effective resistances using column subset selection}, preprint,
+\arxiv{2612.12105v1} (2026).
+\end{thebibliography}
+\end{document}
+

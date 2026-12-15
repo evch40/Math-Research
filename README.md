@@ -13,6 +13,12 @@ Exact two-edge lookahead can also fail by an unbounded factor. [Proof of Balić�
 
 The fraction of the optimal **gain** is different: with all missing edges available, greedy always captures at least $1-e^{-1/30}$ of that gain, for every graph and budget. [Uniform gain bound](kirchhoff/gain.md).
 
+## [Finite spectrogram inversion in every dimension](spectrogram/)
+
+One fixed window and nested grids of intensity measurements recover every complex square-integrable signal up to global phase in the limit. This addresses the convergence criterion in [Phasebook, Question 8.9](https://doi.org/10.1007/s43670-025-00117-0). The reconstruction costs $O_d(K\log K)$ arithmetic operations for $K$ measurements; the sample count is quadratic in the number of output cells.
+
+[Paper (PDF)](spectrogram/FiniteSpectrogram.pdf) · [LaTeX](spectrogram/FiniteSpectrogram.tex) · [Implementation](spectrogram/spectrogram.py) · [Checks](spectrogram/verify.py)
+
 ## Acknowledgment
 
 ChatGPT 6.3 Astra was used in the development of this research.

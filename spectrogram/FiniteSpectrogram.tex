@@ -1,0 +1,555 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathrm F}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\T}{\mathbb T}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\title[Finite spectrogram inversion]{Finite spectrogram inversion in every dimension\\with a one-sided polynomial window}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We give a single window and explicit finite sampling grids that recover every
+complex $L^2(\R^d)$ signal up to a constant phase in the limit of increasing sample
+count. For fixed dimension, the reconstruction takes $O(k\log k)$ arithmetic
+operations on $k$ spectrogram samples. A weighted difference in scan position
+turns the window autocorrelation kernel into an identity plus a triangular
+convolution of norm at most $5/6$ in each coordinate. This recovers a matrix
+of cell inner products without differentiating noisy data. We control the
+effects of finite bandwidth and frequency sampling using the translation
+modulus and spatial tail of the signal. The estimates give polynomial noise
+amplification and require neither a lower bound on the signal nor a connected
+support. This addresses the finite-sample convergence criterion of
+\emph{Phasebook}, Question~8.9.
+\end{abstract}
+\maketitle
+\enlargethispage{3pt}
+
+\section{Problem and result}
+For a window $W\in L^2(\R^d)$ define
+\[
+ V_Wf(x,\xi)=\int_{\R^d} f(y)\overline{W(y-x)}
+       e^{-2\pi\ii y\cdot\xi}\dd y,\qquad
+ Y(x,\xi)=|V_Wf(x,\xi)|^2.
+\]
+Question~8.9 in \cite{phasebook} asks for practical reconstruction maps from
+finite samples of $Y$ converging in $L^2$ up to phase on a dense class of
+signals, with particular interest in $d>1$. We treat the entire space.
+Our frequencies are in cycles, so the angular frequency is $2\pi\xi$.
+Our grids refine in both position and frequency. This is essential to the
+interpretation: we do not assert uniqueness on any one fixed lattice
+(cf.~\cite{barrier}) or unconditional stability on the whole unit sphere.
+
+Finite-sample approximation in one dimension for smooth signals on a
+bounded interval was studied in \cite{ip}. One-sided windows in dimension
+one are also known to give injectivity from \emph{continuous} data
+under suitable support conditions \cite[Theorem~5.1.8]{bartusel}.
+Other approaches include Gaussian-window semidefinite programming in
+dimension one \cite{jr} and multi-window reconstruction \cite{multi}.
+Here the same single window is used at every resolution, with neither
+a smoothness nor a support hypothesis for convergence.
+
+Put $w(u)=\1_{[0,\infty)}(u)/(1+u)^2$, interpreted as zero off its support,
+and $W(y)=\prod_{\nu=1}^d w(y_\nu)$. The values at the discontinuity in
+the kernel formulas below are right limits; the window in the integral
+is unchanged by altering it on null sets. For $n=1,2,\ldots$ let
+\[
+ R=2^n,\quad h=2^{-n},\quad m=2R/h,\quad P=8R,\quad L=P/h=4m,\quad B=3(m-1).
+\]
+Write $I=\{-m/2,\ldots,m/2-1\}$, $I^+=I\cup\{m/2\}$, and
+\[
+ \Omega_n= h (I^+)^d\times P^{-1}\{-B,\ldots,B\}^d,\qquad
+ K_n=|\Omega_n|=(m+1)^d (2B+1)^d .
+\]
+The superscript $+$ here just includes the extra endpoint required by a
+forward difference. The sets $\Omega_n$ are nested. Denote
+\[
+ A=\|f\|_2,\qquad
+ \omega_f(h)=\sup_{\|v\|_\infty\le h}\|f(\cdot+v)-f\|_2,\qquad
+ T_f(R)=\|\1_{\R^d\setminus[-R,R)^d}f\|_2.
+\]
+For each $i\in I^d$, let $Q_i=hi+[0,h)^d$,
+$b_i=h^{-d/2}\int_{Q_i}f$, and set $J_h b=h^{-d/2}\sum_i b_i\1_{Q_i}$.
+The symbol $\|\cdot\|_\F$ denotes the Frobenius norm.
+
+\begin{theorem}\label{thm:main}
+There is an explicit linear map $Y|_{\Omega_n}+\eps\mapsto H$ into
+$m^d$-by-$m^d$ matrices such that
+\begin{equation}\label{eq:main}
+ \|H-bb^*\|_\F\le C_d
+ \left[A\{\omega_f(h)+hA+T_f(R)\}
+       +R^{2d}\|\eps\|_{\ell^2(\Omega_n)}\right].
+\end{equation}
+The noise norm is unweighted. A deterministic extraction from $H$ gives
+$\widehat f_n$ such that
+\[
+ \lim_{n\to\infty}\inf_{|\lambda|=1}
+      \|\widehat f_n-\lambda f\|_2=0
+\]
+for every $f\in L^2(\R^d)$ provided $R^{2d}\|\eps\|_{\ell^2(\Omega_n)}\to0$.
+For fixed $d$ the maps, including extraction, require $O_d(K_n\log K_n)$
+arithmetic operations and $O_d(K_n)$ storage.
+\end{theorem}
+
+Since $K_n\asymp_d R^{4d}$, the factor $R^{2d}$ in \eqref{eq:main}
+is comparable to $\sqrt{K_n}$. This is a sufficient deterministic noise
+bound, not a claim of optimality. For any count $k$ use the largest $n$
+with $K_n\le k$, ignoring extra samples, and return zero below $K_1$.
+One can enumerate the nested grids level by level, so this defines an
+algorithm on a single sample stream. A second extraction by binary
+sketching yields a uniform quantitative estimate, Corollary~\ref{cor:rate}.
+
+\section{A triangular inverse with a uniform gap}
+We first study one coordinate and a nonnegative lag $a$. Define
+\[
+ k_a(u)=\frac{w(u)w(u+a)}{w(a)},\qquad
+ r_a(u)=k_a(u)+k_a'(u)
+       =\left(1-\frac2{1+u}-\frac2{1+a+u}\right)k_a(u),\quad u\ge0,
+\]
+with the derivative from the right at zero. In particular, $k_a(0)=1$.
+Define coefficients for $\ell=0,1,\ldots$ and $v\in[0,h]$ by
+\begin{align*}
+ c_0(a,v)&=k_a(v),\\
+ c_\ell(a,v)&=k_a(\ell h+v)-e^{-h}k_a((\ell-1)h+v) \quad(\ell\ge1).
+\end{align*}
+
+\begin{lemma}\label{lem:contract}
+For every $a\ge0$,
+\[
+ \sum_{\ell\ge1}|c_\ell(a,0)|\le\int_0^\infty |r_a(u)|\dd u\le5/6 .
+\]
+There are nonnegative numbers $\gamma_\ell$ with $\sum_{\ell\ge0}\gamma_\ell\le C$
+independently of $h\le1$, such that uniformly in $a\ge0$ and $0\le v\le h$,
+\begin{equation}\label{eq:envelope}
+ |c_\ell(a,v)|+|\partial_a c_\ell(a,v)|+|\partial_v c_\ell(a,v)|\le\gamma_\ell.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\ell\ge1$ the integrating factor identity is
+\[
+ c_\ell(a,v)=\int_{(\ell-1)h}^{\ell h} e^{u-\ell h} r_a(u+v)\dd u .
+\]
+Set $D_a=\int_0^\infty k_a(u)\dd u\in[1/3,1]$ by
+$(1+u)^{-4}\le k_a(u)\le(1+u)^{-2}$. The function
+$g(u)=(1-2/(1+u))_+$ increases, whereas $k_a(u)/w(u)$ decreases.
+They have nonpositive covariance under the probability measure $w(u)\dd u$:
+integrate the product of their differences at two independent arguments.
+It follows that
+\[
+ \int_0^\infty (r_a)_+ \le \int_0^\infty g k_a
+ \le D_a\int_1^\infty (1-2/(1+u))(1+u)^{-2}\dd u = D_a/4.
+\]
+As $\int r_a=D_a-1$, the desired norm is at most $1-D_a/2\le5/6$.
+For the envelope, the explicit rational formulas give
+$|k_a|+|\partial_a k_a|+|\partial_u k_a|
+     +|r_a|+|\partial_a r_a|+|\partial_u r_a|\le C(1+u)^{-2}$.
+Use the integrating factor identity with a larger absolute constant,
+$\gamma_0=C$ and $\gamma_\ell=C\int_{(\ell-1)h}^{\ell h} w(u)\dd u$.
+\end{proof}
+
+\section{What differencing the spectrogram measures}
+For vectors, $s_+$ and $s_-$ denote the coordinatewise positive and negative
+parts, both nonnegative. Set
+\[
+ U(s)=\prod_{\nu=1}^d w(|s_\nu|),\qquad
+ F_x(s)=\int_{\R^d} Y(x,\xi)e^{2\pi\ii \xi\cdot s}\dd\xi .
+\]
+Since $f\,W(\cdot-x)\in L^1\cap L^2$, Plancherel and translation give,
+at every lag,
+\begin{equation}\label{eq:F}
+ \frac{F_x(s)}{U(s)}
+ =\int_{[0,\infty)^d} f(x+s_++u)\overline{f(x+s_-+u)}
+                   \prod_\nu k_{|s_\nu|}(u_\nu)\dd u .
+\end{equation}
+In particular $|F_x(s)|\le A^2 U(s)$, so $F_x$ is integrable and its
+Fourier transform is the continuous function $Y(x,\cdot)$.
+
+Write $D_h=\prod_{\nu=1}^d(1-e^{-h}\tau_{h e_\nu})$ acting on scan positions,
+where $\tau_z F_x=F_{x+z}$. Use the normalized, differenced data
+$G_x(s)=D_h F_x(s)/U(s)$. By partitioning the orthant in \eqref{eq:F}
+into mesh cells and shifting the summation index for each translated term,
+\begin{equation}\label{eq:cell}
+ G_x(s)=\sum_{\ell\in\Z_{\ge0}^d}\int_{[0,h)^d}
+ f(x+s_++h\ell+v)\overline{f(x+s_-+h\ell+v)}
+ \prod_\nu c_{\ell_\nu}(|s_\nu|,v_\nu)\dd v.
+\end{equation}
+The formulas also have a bilinear version with $f_1$ and $\overline{f_2}$.
+
+Here is the matrix-norm estimate that avoids an error growing with the number
+of cells. For a fixed lag offset $z\in\R^d$ define the infinite array
+$\mathcal G_z=(G_{hb}(hq+z))_{b,q\in\Z^d}$. In this section $b$ in
+a subscript is a scan index, not the coefficient vector in Theorem~\ref{thm:main}.
+
+\begin{lemma}\label{lem:array}
+For all $z$,
+$\|\mathcal G_z(f_1,f_2)\|_{\ell^2}\le C_d\|f_1\|_2\|f_2\|_2$, and
+\begin{equation}\label{eq:modulus}
+ \|\mathcal G_z(f,f)-\mathcal G_0(f,f)\|_{\ell^2}
+ \le C_d(1+\|z\|_\infty/h)\, A(\omega_f(h)+h A).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $\ell$ and split the indices according to the $2^d$ possible signs
+of $hq+z$. In a coordinate with nonnegative sign the two unshifted lattice
+indices in \eqref{eq:cell} are $(b_\nu+q_\nu+\ell_\nu,b_\nu+\ell_\nu)$
+and the added offsets are $(z_\nu,0)$. With negative sign the indices are
+$(b_\nu+\ell_\nu,b_\nu-q_\nu+\ell_\nu)$ and offsets $(0,-z_\nu)$.
+Within a sign class the map to the two lattice indices is injective and
+the offsets are fixed. For fixed offsets $u_1,u_2$, Cauchy--Schwarz gives
+\[
+ \sum_{i,j\in\Z^d}\!
+ \left(\int_{[0,h)^d}|f_1(hi+v+u_1) f_2(hj+v+u_2)|\dd v\right)^2
+ \le\|f_1\|_2^2\|f_2\|_2^2 .
+\]
+Multiplying by $\prod_\nu\gamma_{\ell_\nu}$ and summing in $\ell$ proves
+the first claim. The same reasoning works for any cell multipliers having
+such a summable supremum envelope.
+
+When $\|z\|_\infty\le h$, $hq$ and $hq+z$ lie in common closed coordinate
+orthants for each $q$; select a common sign at zeros. The positions change
+only by the stated fixed offsets in each class. Subtract the two products
+of signals one factor at a time and apply the preceding bound to translation
+differences. Changing the coefficient product costs at most
+$d h\prod_\nu\gamma_{\ell_\nu}$ by \eqref{eq:envelope}. This proves
+\eqref{eq:modulus} for small offsets. For general $z$, write $z=h k+z_0$
+with $k\in\Z^d$, $\|z_0\|_\infty<h$, $|k_\nu|\le |z_\nu|/h$.
+The change from $hk$ to $hk+z_0$ reindexes the small-offset difference in
+$q$. Telescope the remaining shift in $\|k\|_1$ single grid steps, each
+a reindexing of the case $z=\pm h e_\nu$.
+\end{proof}
+
+\section{Replacing the inverse Fourier integral by finitely many samples}
+Let
+\[
+ J(u)=c_{m,P}\left|\sum_{j=0}^{m-1}e^{2\pi\ii j u/P}\right|^6
+     =\sum_{|\alpha|\le B}d_\alpha e^{2\pi\ii\alpha u/P},
+ \qquad \int_{-P/2}^{P/2}J(u)\dd u=1 .
+\]
+This nonnegative even trigonometric polynomial has $|d_\alpha|\le1/P$.
+On $[-P/2,P/2]$, the geometric sum has modulus at most
+$\min(m,P/(2|u|))$ and at least $2m/\pi$ on $|u|\le P/(2m)$, by the
+sine quotient. Thus $J(u)\le C h^{-1}(1+|u|/h)^{-6}$, using $P/m=4h$.
+In particular
+\begin{equation}\label{eq:moment}
+ \int_{-P/2}^{P/2} J(u)(1+|u|/h)^3\dd u\le C .
+\end{equation}
+Write $\calJ(z)=\prod_\nu J(z_\nu)$ and $d_\alpha^{(d)}=\prod_\nu d_{\alpha_\nu}$.
+Compute
+\begin{equation}\label{eq:dft}
+ \widetilde F_x(s)=\sum_{\alpha\in\{-B,\ldots,B\}^d}
+ d_\alpha^{(d)}\{Y(x,\alpha/P)+\eps(x,\alpha/P)\}e^{2\pi\ii\alpha\cdot s/P}.
+\end{equation}
+For $i,j\in I^d$, put $b=\min(i,j)$ coordinatewise, $q=i-j$, and set
+\[
+ \widetilde H_{ij}=D_h\widetilde F_{hb}(hq)/U(hq),\qquad
+ H^0_{ij}=G_{hb}(hq).
+\]
+
+\begin{lemma}\label{lem:finite}
+The sample error satisfies
+\[
+ \|\widetilde H-H^0\|_\F
+ \le C_d\big[A(\omega_f(h)+hA+T_f(R))+R^{2d}\|\eps\|_{\ell^2}\big].
+\]
+\end{lemma}
+\begin{proof}
+Put $\mathcal P=[-P/2,P/2]^d$. In the absence of noise, the finite Fourier
+series in \eqref{eq:dft} equals
+\[
+ \int_{\calP}\calJ(z)\sum_{a\in\Z^d}F_x(s+z+aP)\dd z
+ = \sum_\alpha d_\alpha^{(d)}
+ e^{-2\pi\ii\alpha\cdot s/P}Y(x,-\alpha/P).
+\]
+Indeed expand the finite polynomial and use the Fourier transform of $F_x$
+on $\R^d$; relabel $\alpha$ by $-\alpha$ since the kernel is even.
+Absolute integrability justifies the formula. After differencing and normalization the summands
+are entries of $\mathcal G_{z+aP}$ weighted by
+$U(s+z+aP)/U(s)$ and restricted to the injectively indexed pairs $(b,q)$.
+
+For $a=0$, put $D(z)=\prod_\nu(1+|z_\nu|)^2$. The ratio lies between
+$1/D(z)$ and $D(z)$, by the triangle inequality. Thus its difference from
+one is at most $D(z)-1\le 2\|z\|_1D(z)$. Subtract $H^0$, use
+Lemma~\ref{lem:array}, then integrate. The factors
+$D(z)(1+\|z\|_\infty/h)$ and $h^{-1}\|z\|_1D(z)$ have bounded integrals
+against $\calJ$ by \eqref{eq:moment}. This gives the term
+$C_d A(\omega_f(h)+hA)$.
+
+For $a\ne0$, in each coordinate with $a_\nu\ne0$,
+$|s_\nu+z_\nu+a_\nu P|\ge P|a_\nu|/4$ since $|s_\nu|<2R$.
+Hence the ratio is at most
+\[
+ C_d D(z)\prod_{\nu:a_\nu\ne0}|a_\nu|^{-2}.
+\]
+At least one lag component has modulus $\ge2R$. Consequently the contribution
+with both signals restricted to $[-R,R)^d$ is zero. Subtract that contribution,
+use bilinearity and the uniform part of Lemma~\ref{lem:array} to get a bound
+$C_d A T_f(R)$ for each restricted unweighted array. The displayed weights
+are summable in $a$, and \eqref{eq:moment} completes the alias estimate.
+
+Finally, for each scan position the noisy part is a Fourier sum evaluated at
+$s=hq$. Each residue class of $\alpha$ modulo $L$ has at most $2^d$ terms,
+since $2B+1<2L$. The relevant $q$ values are distinct modulo $L$ at each
+fixed scan index because $|q_\nu|<m$. Folding the coefficients, using
+Cauchy--Schwarz and the unnormalized discrete Parseval identity, bounds the
+noise norm over the scans and residues by
+$2^{d/2}L^{d/2} P^{-d}\|\eps\|_{\ell^2}$.
+Translations in the difference cost at most $2^d$ by the triangle inequality;
+for each translation the map $(i,j)\mapsto(b+\text{translation},q\bmod L)$
+is injective. Normalization costs $(1+2R)^{2d}$. Since $L/P^2=1/(Ph)=1/8$,
+this gives the stated noise term.
+\end{proof}
+
+\section{Inversion on a finite box}
+Let $Z^\infty_{ij}=\int_{[0,h)^d} f(hi+v)\overline{f(hj+v)}\dd v$
+for $i,j\in\Z^d$ and let $Z$ be its restriction to $I^d\times I^d$.
+Define
+\begin{equation}\label{eq:toeplitz}
+ (\mathcal L X)_{ij}=\sum_{\ell\in\Z_{\ge0}^d}
+ \left(\prod_{\nu=1}^d c_{\ell_\nu}(h|i_\nu-j_\nu|,0)\right)
+ X_{i+\ell,j+\ell},
+\end{equation}
+taking $X$ to be zero outside the finite box. This map factors into $d$
+commuting coordinate maps. On each fixed lag each coordinate map is an upper
+triangular Toeplitz convolution with leading term one. Its off-diagonal
+operator norm on the Euclidean norm of the diagonal is at most $5/6$ by
+Lemma~\ref{lem:contract} and the norm bound for shifts. Consequently
+\begin{equation}\label{eq:inverse}
+ \|\mathcal L^{-1}\|_{\F\to\F}\le6^d .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}: matrix estimate]
+Take $H=\mathcal L^{-1}\widetilde H$. In \eqref{eq:cell}, freezing each
+coefficient at $v_\nu=0$ changes the array restricted to the box by at most
+$C_d h A^2$ in Frobenius norm. This follows from \eqref{eq:envelope} and
+the cell product estimate of Lemma~\ref{lem:array}. The frozen array is
+\eqref{eq:toeplitz} applied to $Z^\infty$ before restriction; replacing
+the latter by the zero extension of $Z$ costs at most $C_d A T_f(R)$.
+Indeed on the full lattice the norm of the convolution is at most
+$(1+5/6)^d$, and Cauchy--Schwarz on omitted cell pairs bounds their
+Frobenius norm by $\sqrt2 A T_f(R)$.
+Thus Lemma~\ref{lem:finite} and \eqref{eq:inverse} give the required
+estimate relative to $Z$.
+
+The matrix $Z-bb^*$ is the Gram matrix after projecting the cell functions
+off the constants. It is positive semidefinite, with Frobenius norm at
+most its trace, which is the squared error of the cell averages inside the
+box. By Jensen's inequality this squared error is at most
+\[
+ h^{-d}\sum_i\int_{Q_i}\int_{Q_i}|f(u)-f(v)|^2\dd u\dd v
+ \le 2^d\omega_f(h)^2.
+\]
+Since $\omega_f(h)\le2A$, \eqref{eq:main} follows. Also
+$\|J_h b-f\|_2\le 2^{d/2}\omega_f(h)+T_f(R)$.
+\end{proof}
+
+\section{Phase extraction and complexity}
+Consider all the normalized indicator vectors $v_S=|S|^{-1/2}\1_S$ of
+index cubes $S$ obtained by recursively halving the sides of the full box
+$I^d$ down to individual cells. Pick the first maximizer of $\|H v_S\|_2$
+in any fixed ordering, and write $z=H v_S$. Output
+\begin{equation}\label{eq:extract}
+ \widehat f_n =
+ \begin{cases}
+ J_h\big(\|H\|_\F^{1/2} z/\|z\|_2\big),&z\ne0,\\
+ 0,&z=0 .
+ \end{cases}
+\end{equation}
+In particular, this procedure requires no preselected nonzero signal entry.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}: extraction and cost]
+Put $\delta=\|H-bb^*\|_\F$. Under the hypotheses $\delta\to0$ by
+continuity of translation in $L^2$, and $\|b\|_2\to A$.
+If $A=0$, the output norm is at most $\sqrt\delta$. Otherwise some fixed
+dyadic cube $Q\subset\R^d$ has $a_Q=|\int_Q f|/\sqrt{|Q|}>0$, since
+dyadic cell averages converge in $L^2$. Here dyadic sides are aligned
+to multiples of their length; after the first split of $[-R,R)^d$
+all descendants have this alignment. Thus $Q$ occurs in the subdivision for
+all sufficiently large $n$. Its corresponding $v_S$ satisfies
+$|b^*v_S|=a_Q$. For the maximizing cube, therefore,
+\[
+ \|z\|_2\ge a_Q\|b\|_2-\delta,\qquad
+ \|z-b(b^*v_S)\|_2\le\delta .
+\]
+The right-hand comparison vector is nonzero for all sufficiently large $n$.
+For nonzero vectors $x,y$ the norm of the difference of their unit
+normalizations is at most $2\|x-y\|/\|x\|$. Since
+$|\|H\|_\F^{1/2}-\|b\|_2|\le\delta/\|b\|_2$, this proves the explicit bound
+\[
+ \inf_{|\lambda|=1}\|\widehat f_n-\lambda f\|_2
+ \le 2^{d/2}\omega_f(h)+T_f(R)
+ +\frac{\delta}{\|b\|_2}
+ +\frac{2\delta\|b\|_2}{a_Q\|b\|_2-\delta}
+\]
+whenever the cube is available and $2\delta<a_Q\|b\|_2$.
+
+For complexity, the coefficients of $J$ are obtained by a fixed number
+of polynomial convolutions of length $O(m)$, followed by normalization.
+At each of $(m+1)^d$ scans, folding the frequencies modulo $L$ and taking a
+$d$-dimensional inverse FFT of side $L=4m$ evaluates \eqref{eq:dft}.
+Differences and diagonal reindexing are linear cost for fixed $d$.
+In each coordinate, for a diagonal of length $s=m-|q_\nu|$, the Toeplitz
+kernel has generating polynomial $C$ with $C(0)=1$. After reversing the
+diagonal, solve by convolution with $1/C$ modulo $X^s$. Starting with $D=1$,
+replace $D$ by $D(2-CD)$ modulo twice the current precision, since
+$1-CD(2-CD)=(1-CD)^2$. FFT multiplication and geometric doubling give
+$O(s\log(2s))$ operations. The diagonals partition the entries at each
+coordinate stage, hence total inversion cost $O_d(m^{2d}\log m)$.
+Finally, summing columns of $H$ up the dyadic tree computes all $H v_S$
+in $O_d(m^{2d})$ operations and space. This proves the asserted bounds
+in the arithmetic model with the fixed grid and window constants available.
+\end{proof}
+
+\section{An anchor-free quantitative alternative}
+For a rate with no dependence on the choice of cube, replace the column
+sums of the preceding section by a two-column version of Frequent Directions
+\cite{fd}. Start with the $N=m^d$ columns of $H$. Merge each successive pair
+$x,y$ into a single vector. If $\lambda_+\ge\lambda_-\ge0$ are the two
+largest eigenvalues of $xx^*+yy^*$ and $p_+$ is a corresponding unit
+top eigenvector, the replacement is
+\[
+ z_{\rm new}=\sqrt{\lambda_+-\lambda_-}\,p_+ .
+\]
+Take zero in a tie, and fix any deterministic phase convention otherwise.
+Repeat until one vector $z$ remains. Use \eqref{eq:extract} with this $z$.
+A merge costs $O(N)$ operations: diagonalize the two-by-two Gram matrix
+of $x,y$ and take the corresponding normalized linear combination. The
+tree therefore costs $O(N^2)$ in total.
+
+\begin{proposition}\label{prop:fd}
+Write $a=\|b\|_2$, $\delta=\|H-bb^*\|_\F$, and let $\widehat b$ be the
+coefficient vector returned by this alternative before applying $J_h$.
+Then
+\[
+ \inf_{|\lambda|=1}\|\widehat b-\lambda b\|_2
+ \le 5\min\{\sqrt\delta,\delta/a\},
+\]
+omitting the second term for $a=0$.
+\end{proposition}
+\begin{proof}
+At each merge $xx^*+yy^*-z_{\rm new}z_{\rm new}^*$ is positive semidefinite
+with trace $2\lambda_-$ and operator norm $\lambda_-$. Summing over the
+tree, $E=HH^*-zz^*$ is positive semidefinite with trace $2D$ and norm
+at most $D$, where $D$ sums the discarded $\lambda_-$'s.
+For $a>0$ let $u=b/a$. Then
+\[
+ D\le\operatorname{tr}((I-uu^*)E)
+ \le\|(I-uu^*)H\|_\F^2\le\delta^2 .
+\]
+If $z=0$, this implies $a^2\le\delta+\|H\|_\F\le(1+\sqrt2)\delta$.
+Otherwise let $p=z/\|z\|_2$. Taking the trace against $I-pp^*$ gives
+$\|(I-pp^*)H\|_\F\le\sqrt2\,\delta$, so
+$a\|(I-pp^*)b\|_2\le(1+\sqrt2)\delta$. Now
+\[
+ \inf_{|\lambda|=1}\|ap-\lambda b\|_2^2
+ =2a(a-|p^*b|)\le2\|(I-pp^*)b\|_2^2 ,
+ \qquad |\|H\|_\F^{1/2}-a|\le\delta/a .
+\]
+This proves the $\delta/a$ bound. For $a\le\sqrt\delta$ use
+$\|\widehat b\|_2+a\le\sqrt{a^2+\delta}+a$; otherwise use the first bound.
+\end{proof}
+
+\begin{corollary}\label{cor:rate}
+With the binary sketch, put $E_f=\omega_f(h)+hA+T_f(R)$ and
+$\eta=R^{2d}\|\eps\|_{\ell^2}$. Then
+\[
+ \inf_{|\lambda|=1}\|\widehat f_n-\lambda f\|_2
+ \le C_d\big(E_f+\min\{\eta/A,\sqrt\eta\}\big),
+\]
+omitting the quotient for $A=0$. In particular for noiseless data,
+$f\in H^1(\R^d)$ and $|x|f\in L^2(\R^d)$, the reconstruction error is
+\[
+ \le C_d K_n^{-1/(4d)}
+       \big(\|f\|_2+\|\nabla f\|_2+\||x|f\|_2\big).
+\]
+\end{corollary}
+\begin{proof}
+If $a>A/2$ and $\eta\le A^2$, apply Proposition~\ref{prop:fd} and
+\eqref{eq:main}, then add $\|J_hb-f\|_2\le C_d E_f$.
+In the other cases the triangle inequality and \eqref{eq:main} give
+$A+\|\widehat b\|_2\le C_d(A+\sqrt\eta)$ since $E_f\le4A$.
+For $\eta>A^2$ the square root dominates $A$, and for $a\le A/2$
+we have $A/2\le\|J_hb-f\|_2\le C_dE_f$. These estimates include $A=0$.
+Finally $\omega_f(h)\le\sqrt d\,h\|\nabla f\|_2$ by translation along
+line segments and density, and $T_f(R)\le R^{-1}\||x|f\|_2$.
+\end{proof}
+
+\section{Scope}
+The method is a finite-grid form of spectrogram autocorrelation inversion,
+related to Wigner distribution deconvolution \cite{wdd}. Its particular
+feature is that the inverse in scan position can be applied on finite boxes
+with a norm bound independent of both lag and grid size \emph{after}
+the lag normalization. The normalization itself is not free: the noise
+factor in \eqref{eq:main} grows polynomially. The theorem concerns exact
+arithmetic and measured-intensity perturbations, not a floating-point
+roundoff analysis. The grids have sample count quadratic in the number
+of output cells for fixed dimension, and the window is one-sided and
+noncompact. There is no assertion of sample optimality or of reconstruction
+from one fixed lattice.
+\par\medskip
+\noindent\textit{Acknowledgment.} ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{phasebook}
+M. Allain et al., \emph{Phasebook: a survey of selected open problems in
+phase retrieval}, Sampling Theory, Signal Processing, and Data Analysis
+\textbf{23} (2025), article 23, Question 8.9.
+\href{https://doi.org/10.1007/s43670-025-00117-0}{doi:10.1007/s43670-025-00117-0}.
+\bibitem{barrier}
+P. Grohs and L. Liehr, \emph{Non-uniqueness theory in sampled STFT phase
+retrieval}. \href{https://doi.org/10.1137/22M1510224}{doi:10.1137/22M1510224}.
+\bibitem{wdd}
+M. Perlmutter, S. Merhi, A. Viswanathan and M. Iwen,
+\emph{Inverting spectrogram measurements via aliased Wigner distribution
+deconvolution and angular synchronization}.
+\href{https://arxiv.org/abs/1907.10773}{arXiv:1907.10773}.
+\bibitem{ip}
+M. Iwen, M. Perlmutter, N. Sissouno and A. Viswanathan,
+\emph{Phase retrieval for $L^2([-\pi,\pi])$ via the provably accurate and
+noise robust numerical inversion of spectrogram measurements}.
+\href{https://doi.org/10.1007/s00041-022-09988-6}{doi:10.1007/s00041-022-09988-6}.
+\bibitem{bartusel}
+D. Bartusel, \emph{Injectivity conditions for STFT phase retrieval on
+$\Z$, $\Z_d$ and $\R^d$}.
+\href{https://doi.org/10.1007/s00041-023-10026-2}{doi:10.1007/s00041-023-10026-2}.
+\bibitem{jr}
+P. Jaming and M. Rathmair, \emph{Gabor phase retrieval via semidefinite programming}.
+\href{https://doi.org/10.1007/s10208-024-09683-6}{doi:10.1007/s10208-024-09683-6}.
+\bibitem{multi}
+T. Chen, H. Lu, W. Sun and Y. Zhao,
+\emph{Algorithmic implementation of multi-window STFT phase retrieval}.
+\href{https://arxiv.org/abs/2609.35329}{arXiv:2609.35329}.
+\bibitem{fd}
+M. Ghashami, E. Liberty, J. M. Phillips and D. P. Woodruff,
+\emph{Frequent directions: simple and deterministic matrix sketching}.
+\href{https://doi.org/10.1137/15M1009718}{doi:10.1137/15M1009718}.
+\end{thebibliography}
+\end{document}
+

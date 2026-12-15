@@ -1,0 +1,815 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Positive-measure crosses in multimode homodyne tomography},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T_\pi}
+\newcommand{\Nul}{\mathcal N}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\M}{\mathcal M}
+\newcommand{\F}{\mathbb K}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\partial_x}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\esssp}{\operatorname{ess\,span}}
+\newcommand{\sH}{H^{1/2}}
+\newcommand{\mH}{H^{-1/2}}
+\title[Positive-measure crosses in homodyne tomography]{Positive-measure crosses in multimode\\homodyne tomography}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+In each of $d$ modes choose a set of quadrature angles of positive
+measure. Measure the joint law whenever at least one coordinate
+belongs to its chosen set; the other coordinates are unrestricted.
+Every nonzero trace-class operator invisible to these measurements
+has rank at least $3^d$. If self-adjoint, it has at least
+$(3^d-1)/2$ eigenvalues of each sign, counted with multiplicity.
+Both bounds are sharp whenever none of the chosen sets is dense.
+At minimum rank the invisible operator must be a tensor product
+of rank-three one-mode operators.
+No angle set need contain an interval, and no moment assumption
+is made. In two or more modes a finite sign count forces a finite-dimensional space of
+transverse profiles. We prove this using a filtration by spatial
+derivatives of the complex-time free evolution. An induction on
+the number of modes then reduces the rank bound to constancy of a
+matrix kernel under that evolution.
+\end{abstract}
+\maketitle
+
+\section{The angular cross}
+
+Write $\T=\R/\pi\mathbb Z$ and $\Hh_d=L^2(\R^d;\C)$. In mode $j$
+the position and momentum operators are $Q_j=x_j$ and
+$P_j=-\ii\partial_{x_j}$. For $\theta\in\T^d$ the commuting
+quadratures
+\[
+             Q_j\cos\theta_j+P_j\sin\theta_j,\qquad 1\le j\le d,
+\]
+have a joint spectral measure $M_\theta$. For a trace-class operator
+$K$ let $\nu_{K,\theta}(B)=\tr(K M_\theta(B))$. This is a complex
+measure and is a probability law for a state, that is, a positive
+operator of trace one. Changing a representative by $\pi$ merely
+reflects the corresponding outcome.
+
+For $E_1,\ldots,E_d\subset\T$ put
+\[
+ \Omega=\bigcup_{j=1}^d
+   \T^{j-1}\times E_j\times\T^{d-j},\qquad
+ \Nul_d=\{K\text{ trace class}:\nu_{K,\theta}=0
+                             \text{ for all }\theta\in\Omega\}.
+\]
+The dependence of $\Nul_d$ on the sets is understood. We call
+$\Omega$ a cross. By strong continuity of the Weyl operators
+and uniqueness of characteristic functions, replacing any $E_j$
+by its closure does not change $\Nul_d$. A self-adjoint $K$ has
+sign counts $n_\pm(K)=\rank K_\pm$ for its positive and negative
+parts. Set
+\[
+                 R_d=3^d,\qquad s_d=(3^d-1)/2 .
+\]
+
+\begin{theorem}\label{main}
+If every $\overline E_j$ has positive Lebesgue measure and
+$0\ne K\in\Nul_d$, then
+\begin{enumerate}
+\item $\rank K\ge R_d$, without assuming self-adjointness;
+\item if $K=K^*$, then $\min(n_+(K),n_-(K))\ge s_d$.
+\end{enumerate}
+If no $E_j$ is dense, both bounds are attained by one self-adjoint
+operator with sign counts $s_d+1,s_d$.
+\end{theorem}
+
+In particular the cross distinguishes all pairs of states of ranks
+at most $s_d$. It also distinguishes any state of rank less than
+$s_d$ from \emph{every} other state. Indeed, the difference of two
+states of ranks $p,q$ has rank at most $p+q$, and its positive and
+negative sign counts are at most $p,q$, respectively. Normalizing
+the two parts of the extremizer gives the corresponding sharp
+failure at ranks $s_d+1,s_d$. For example in two modes the first
+such pair has ranks five and four. A dense $E_j$, on the other
+hand, gives all joint laws by continuity and therefore determines
+every state.
+
+The last assertion uses the classical Weyl-transform criterion
+for quadrature measurements; see \cite{KS}. The self-adjoint bounds for open slabs and the examples
+giving equality are from \cite[Proposition~3 and Theorem~4]{Angles}. Our purpose is to remove every interior assumption
+from the lower bounds. This matters, for example, when the $E_j$
+are nowhere dense sets of positive measure. In that situation
+one cannot deduce a band limit in the common translation variable
+from an open wedge of missing Weyl frequencies.
+
+We use the free Schr\"odinger evolution, following the use of
+currents in phase retrieval by Pineau, Ramos and Taylor \cite{PRT}
+and the positive-measure continuation argument in \cite{PT}.
+At one mode the pure-state conclusion is already known from
+\cite{PT}. Here the off-diagonal slices in the induction need not
+be Hermitian. Two additional features of the proof are the
+finite-dimensional reduction in Section~\ref{sec:finite} and the
+linear system in Section~\ref{sec:induction}, whose unknowns are
+operators in one lower dimension.
+
+\section{Time traces and a first-order identity}\label{sec:time}
+
+Separate the first coordinate $x\in\R$ from the transverse variable
+$y\in\R^{d-1}$, and set $\Y=\Hh_{d-1}$, interpreted as $\C$ when
+$d=1$. Write
+\[
+     U(z)=e^{-\ii zP_1^2/2},\qquad \operatorname{Im}z\le0.
+\]
+After an independent rotation in each mode we may take $0$ in
+every $\overline E_j$. We can use a bounded, positive-measure
+set $T$ of real times $t=\tan\theta_1$ with
+$\theta_1\in\overline E_1$ away from the vertical. Indeed
+$U(t)^*Q_1U(t)=Q_1+tP_1$, and a nonzero scaling of the outcomes
+does not affect a zero measure.
+
+Here and below a nontangential approach to $t$ means
+\[
+                  z=t+\delta-\ii\eps^2,\qquad
+                  |\delta|\le C\eps^2,\qquad \eps\downarrow0
+\]
+for any fixed $C$. We use the Luzin--Privalov uniqueness theorem
+\cite{LP}: a holomorphic function in a half-plane with
+nontangential limit zero on a set of positive boundary measure
+vanishes identically. No boundedness of that function is required.
+
+\begin{lemma}[Boundary estimates]\label{boundary}
+Let $h\in L^2(\R;V)$ for a separable Hilbert space $V$, and
+$h(z,x)=(U(z)h)(x)$. The function is holomorphic jointly in
+$(x,z)\in\C\times\{\operatorname{Im}z<0\}$. At almost every
+real $(t,x)$, nontangentially,
+\begin{equation}\label{rates}
+ h(z,x)=h(t,x)+o(\eps^{1/2}),\qquad
+ \dd h(z,x)=o(\eps^{-1/2}).
+\end{equation}
+For a fixed real time $t$ suppose $p,h(t,\cdot)$ belong to
+$\sH_{\loc}\cap L^2$ and
+\[
+                     p^*\dd h(t,\cdot)=0
+                         \quad\text{in }\D'(\R),
+\]
+where the product pairs $\mH$ with $\sH$ after spatial testing.
+Then at almost every $x$,
+\begin{equation}\label{horizontal}
+                     p(x)^*\dd h(z,x)=o(1)
+\end{equation}
+nontangentially.
+\end{lemma}
+\begin{proof}
+Holomorphy follows from the Gaussian Fourier multiplier. For a
+smooth compactly supported cutoff $\chi$ and a unit time interval
+$L$ we have
+\begin{equation}\label{smoothing}
+ \|\chi U(t)h\|_{L^2(L;\sH)}\le C_\chi\|h\|_2,
+\end{equation}
+uniformly in the time interval and in translates of the cutoff.
+On frequencies $\xi>1$ this follows from Plancherel in time with
+variable $\xi^2/2$, since
+$\|\chi e^{\ii x\xi}\|_{\sH}^2/\xi$ is bounded there. Treat
+$\xi<-1$ separately; the remaining frequencies give the estimate
+by the $H^1$ bound. Thus $h(t,\cdot)\in\sH_{\loc}$ for almost
+every $t$.
+
+For $a\in\sH_{\loc}$ and almost every $x$, as $r\downarrow0$,
+\begin{align}
+ \int_{|u-x|<r}\|a(u)-a(x)\|^2\,du&=o(r^2),\notag\\
+ \iint_{|u-x|,|v-x|<r}
+          \frac{\|a(u)-a(v)\|^2}{|u-v|^2}\,du\,dv&=o(r).
+                                                    \label{gag}
+\end{align}
+For the first line use the integrable fractional difference
+quotient at $x$. For the second, the functions
+$u\mapsto\int_{|v-u|<b}\|a(u)-a(v)\|^2/|u-v|^2\,dv$
+are locally integrable for small $b$ and tend to zero almost
+everywhere as $b\downarrow0$. Apply differentiation to the
+averages of these functions for a countable sequence of fixed
+$b$ and use $2r<b$. The fractional seminorm formula used here
+follows also by Plancherel and
+$\int_\R |e^{\ii\xi s}-1|^2s^{-2}\,ds=C|\xi|$.
+It follows by rescaling that for a fixed smooth cutoff $\chi$
+\begin{equation}\label{scale}
+ \|\chi(s)(a(x+rs)-a(x))\|_{\sH_s}=o(\sqrt r).
+\end{equation}
+Indeed the seminorm is invariant under this dilation and the
+error from the cutoff is bounded in square by a constant times
+the rescaled local $L^2$ integral, using a larger interval.
+
+At the fixed time $t$ the complex increment acts by convolution
+with $\eps^{-1}g_\lambda(\cdot/\eps)$, where
+$\lambda=\delta/\eps^2$ and
+\[
+ g_\lambda(s)=(2\pi(1+\ii\lambda))^{-1/2}
+                   \exp\{-s^2/(2(1+\ii\lambda))\}.
+\]
+These kernels have integral one and uniformly bounded Schwartz
+seminorms for bounded $\lambda$. The first line of \eqref{gag}
+applied to $h(t,\cdot)$ gives \eqref{rates}, using the
+zero integral of the derivative kernel. More explicitly, on
+dyadic scales $r=2^k\eps$, $k\ge0$, the error for the first
+estimate is at most $C_M 2^{-kM}\eps^{-1}o(r^{3/2})$; the second
+has an extra factor $\eps^{-1}$. Outside a fixed neighborhood of
+$x$ both errors decay faster than any power by the global $L^2$
+bound and the Gaussian tails.
+
+For \eqref{horizontal} insert a smooth cutoff equal to one near
+$x$, discarding the same negligible tail in the convolution with
+$\dd h$. On this cutoff subtract $p(u)^*$ from $p(x)^*$, using
+the distributional hypothesis. Use a smooth dyadic partition
+with central scale $\eps$ and subsequent scales $r=2^k\eps$.
+In the variable $s=(u-x)/r$ the rescaled kernel on such a piece
+has $C^1$ norm at most $C_M\eps^{-1}2^{-kM}$, with support in
+a fixed compact set. The derivative on $h$ cancels the change
+of measure. Subtract $h(t,x)$ inside that derivative and use
+slightly larger cutoffs on both differences. By \eqref{scale}
+and $\sH$--$\mH$ duality the contribution is bounded by
+\[
+                C_M\eps^{-1}2^{-kM}\,o(\sqrt r)\,o(\sqrt r).
+\]
+Here multiplication by a smooth cutoff on $\sH$ costs only
+a constant times its $C^1$ norm. For $r$ in a fixed small
+neighborhood the terms have a summable bound and tend to zero
+at each fixed $k$, proving the result.
+\end{proof}
+
+\begin{lemma}[Current]\label{current}
+Let $p(t)=U(t)p_0$ and $h(t)=U(t)h_0$ for square-integrable vector data.
+If $p(t,x)^*h(t,x)=0$ for almost every $(t,x)\in T\times\R$,
+then for almost every $t\in T$,
+\[
+                  p(t,\cdot)^*\dd h(t,\cdot)=0
+                        \quad\text{in }\D'(\R).
+\]
+\end{lemma}
+\begin{proof}
+In distributions,
+\[
+ \partial_t(p^*h)=\tfrac{\ii}{2}\dd\big(p^*\dd h-(\dd p)^*h\big),
+ \qquad
+ \dd(p^*h)=p^*\dd h+(\dd p)^*h .
+\]
+Approximate by smooth data and use \eqref{smoothing} and duality:
+each spatially tested product on the right is locally $L^1$ in
+time. Thus the tested density has an absolutely continuous
+representative and its derivative vanishes at almost every point
+of $T$ by differentiation at density points. Countably many
+tests suffice. At those times the difference of the two products
+is a spatial constant. Its pairing with translates of a smooth
+test of integral one tends to zero in $L^1(T)$ as the translates
+escape to infinity: this holds for $H^1$ data by global $L^2$
+bounds and the error is uniform in translation by \eqref{smoothing}.
+The constant is therefore zero, and the second identity gives
+the claim.
+\end{proof}
+
+\section{A finite-dimensional reduction for the free evolution}
+\label{sec:finite}
+
+For a measurable vector field its essential span is the smallest
+closed subspace containing its values almost everywhere. For a
+measurable family of subspaces, the essential intersection consists
+of the vectors in almost every member. In the following lemma
+$\Y$ may be any separable complex Hilbert space. A continuous
+linear functional on $\Y$ is denoted by $\ell$.
+
+\begin{lemma}[Transverse profiles]\label{profiles}
+Let $b_1,\ldots,b_N\in L^2(\R;\Y)$ and set
+$b_i(z,x)=(U(z)b_i)(x)$. Define
+\[
+ \mathcal A(z,x)=
+       \{(\ell(b_i(z,x)))_{i=1}^N:\ell\in\Y^*\}\subset\C^N .
+\]
+Suppose that for a positive-measure set of real times $t$ the
+essential intersection over $x$ of $\mathcal A(t,x)$ is zero.
+Let $a$ be the maximum dimension of $\mathcal A(z,x)$ for
+$\operatorname{Im} z<0$, $x\in\C$. All the initial profiles
+$b_i(x)$ then belong almost everywhere to a single subspace of
+$\Y$ of dimension at most $a(a+1)/2$.
+\end{lemma}
+
+\begin{proof}
+We may take $a>0$. A fixed choice of $a$ functional columns
+has a nonzero minor somewhere in the interior. This same minor
+is nonzero at almost every real $(t,x)$: at some fixed damped time
+it is a nonzero entire function of $x$, and at almost every real
+$x$ its limits in $t$ are nontangential by Lemma~\ref{boundary}.
+Apply Luzin--Privalov and Fubini. Larger minors vanish identically,
+so the dimension at almost every boundary point is exactly $a$,
+using a countable dense set of functionals.
+
+Write $\F$ for the field of meromorphic functions on the connected
+domain of $(x,z)$. Set $V_{-1}=0$ and let $V_n$ be the $\F$-span
+of the $\Y$-valued functions $\dd^j b_i$ for $j\le n$.
+All functions in a relation are understood away from its poles.
+Put
+\[
+ C_n=\{c\in\F^N:\textstyle\sum_i c_i\dd^n b_i\in V_{n-1}\}.
+\]
+In particular $\dim_{\F}V_0=a$: the pointwise rank is achieved
+by a minor, and solving with that minor expresses every remaining
+profile in the corresponding basis. Differentiating a relation
+once in $x$ gives $C_n\subset C_{n+1}$. In addition,
+\begin{equation}\label{filter}
+                         \dd C_n\subset C_{n+1}.
+\end{equation}
+Indeed, apply $\partial_z-\ii\dd^2/2$ to a relation of order $n$.
+Each derivative of a profile solves the same equation, so the
+only terms of order $n+1$ are
+$-\ii\sum_i (\dd c_i)\dd^{n+1} b_i$.
+
+We claim that $C_n=C_{n+1}$ is impossible when $C_n$ is proper.
+Otherwise take a basis of $C_n$ in reduced echelon form. By
+\eqref{filter} the derivative of each basis row belongs to $C_n$,
+but its pivot coordinates are all zero. Thus the basis is constant
+in $x$ wherever it is holomorphic. On a small open product of
+disks, away from poles and rank drops, its nonzero annihilator
+for the bilinear pairing on $\C^N$ lies in $\mathcal A(z,x)$ for
+every $x$ there, because $C_0\subset C_n$ and $\mathcal A(z,x)$
+is the pointwise annihilator of $C_0$ at such points.
+
+To transfer this conclusion to real times, let $P(z,x)$ consist
+of the fixed $a$ functional columns chosen above. At points of
+full rank,
+\[
+ w\in \mathcal A(z,x)\quad\Longleftrightarrow\quad
+ w\wedge P_1(z,x)\wedge\cdots\wedge P_a(z,x)=0 .
+\]
+For $N$ spatial samples $x_1,\ldots,x_N$ stack the linear equations
+on the right. Their $N$-rowed minors vanish identically in all
+variables, since they vanish on an open product of disks. If there
+are fewer than $N$ rows the same rank defect is automatic. Passing
+to the boundary, almost every $N$-tuple at almost every $t$ has
+nonzero common intersection. This contradicts the hypothesis:
+if an essential intersection in $\C^N$ is zero, then some set
+of $N$-tuples of positive measure has zero intersection. Indeed
+one can sample independently with any strictly positive probability
+density. As long as the current intersection is nonzero, it has a
+positive probability of dropping in dimension at the next sample.
+This proves the claim.
+
+Finally
+\[
+       \dim_{\F} V_n-\dim_{\F} V_{n-1}
+                             =N-\dim_{\F} C_n .
+\]
+Starting at $a$, the positive increments strictly decrease, so
+the union of the $V_n$ has dimension at most $a(a+1)/2$.
+Choose a basis from the derivatives. At a point avoiding the poles
+in the countably many expansions, all spatial derivatives belong
+to the span of the basis values there. So do all mixed derivatives
+by the equation. The convergent Taylor series, followed by
+analytic continuation, places every $b_i(z,x)$ in this fixed
+finite-dimensional subspace. Strong convergence under removal
+of heat damping recovers the initial profiles.
+\end{proof}
+
+\section{Slices of an invisible operator}\label{sec:slices}
+
+Full quadrature data in any number of modes separate trace-class
+operators. Indeed their characteristic functions give the trace
+against every product of Weyl operators. For completeness, with
+a trace-class expansion $\sum_n f_n\otimes\overline{g_n}$ in
+kernel notation, $\sum_n\|f_n\|_2\|g_n\|_2<\infty$, the trace
+against a translation followed by a modulation gives the Fourier
+transform of $\sum_n f_n(x)\overline{g_n(x+h)}$ up to a phase
+and a choice of signs. This series converges in $L^1_x$ for every
+$h$. Vanishing of all the traces forces the integral kernel to
+vanish almost everywhere by Fourier uniqueness and Fubini.
+
+In particular, if one angle is fixed at an allowed value, testing
+against any bounded function of its outcome leaves the zero
+operator in the other modes. Equivalently, the operator-valued
+diagonal in that coordinate is zero almost everywhere. To see this
+last statement, take the diagonal of the trace-class expansion in
+that coordinate. The resulting series converges in the integral of
+the trace norm, by the same product estimate. Testing scalar
+entries on a countable dense family gives the assertion.
+
+We first treat a self-adjoint $K$ with finite smaller sign count
+$q$. After changing sign if necessary, write its kernel as
+\begin{equation}\label{indef}
+             K(X,X')=F(X')^* J F(X),\qquad
+             J=\operatorname{diag}(1,-1)
+                      \text{ on } V_+\oplus\C^q .
+\end{equation}
+Here $X=(x,y)$, the components of $F$ are orthonormal eigenfunctions
+weighted by the square roots of the absolute eigenvalues, and
+$V_+$ can initially be infinite dimensional. The essential span
+of $F$ is the full coefficient space, by linear independence in
+this spectral representation. Call a subspace \emph{isotropic}
+if the form $v^*Jw$ vanishes on it. Its dimension is at most $q$,
+since projection to the negative block is injective there.
+
+\begin{lemma}\label{totalrank}
+For $d\ge2$, if $K\in\Nul_d$ is self-adjoint with smaller sign
+count $q<\infty$, its rank is at most $q^2$.
+\end{lemma}
+\begin{proof}
+Use \eqref{indef}. Put $F_t=U(t)F$, evolving only the first
+coordinate. For almost every $t\in T$ and almost every $x$,
+\[
+                 A_t(x)=\esssp_y F_t(x,y)
+\]
+is isotropic by the zero operator-valued diagonal. The analogous
+fact for the second mode at angle zero shows that for almost every
+$y$, $B(y)=\esssp_x F(x,y)$ is isotropic: for almost every fixed second coordinate, the essential span over all
+other variables together is isotropic. By Fubini almost every
+further slice takes values in this same subspace. Consequently both dimensions are at
+most $q$. The case $q=0$ is immediate.
+
+For almost every $y$ and almost every $(t,x_1,\ldots,x_q)$,
+the vectors $F_t(x_i,y)$ span $B(y)$. To prove this, fix a good
+$y$ and write $b=\dim B(y)$. At heat time $-\ii$ the curve in $x$
+lies in $B(y)$ and spans it, by injectivity of the heat operator
+on each linear functional. Thus for $b>0$ some $b$-column minor
+is a nonzero analytic function of the spatial samples, in a basis
+of $B(y)$. It is nonzero for almost all real samples. Apply
+Lemma~\ref{boundary} and Luzin--Privalov in time at these samples.
+For $b=0$ there is nothing to prove. This argument uses the
+ordinary one-coordinate evolution for a fixed slice, which agrees
+with the joint representative for almost every $(t,x,y)$ by
+Fubini. Measurability of the rank tests follows from the Gram
+matrices; $B(y)$ itself is generated by countably many integrals
+against fixed $x$-tests.
+
+Choose a good time in $T$ and a good tuple by Fubini. The essential
+span of $F_t$ lies in $\sum_{i=1}^q A_t(x_i)$ and hence has
+dimension at most $q^2$. Evolving in one coordinate preserves the
+full essential span, as can be checked against linear functionals.
+\end{proof}
+
+From now on use finite rank $N$ and the representation
+\begin{equation}\label{rep}
+                 K(X,X')=F(X')^*J G(X).
+\end{equation}
+For general $K$ of finite rank use $J=1_N$ and a singular value
+decomposition, and for self-adjoint $K$ use $F=G$ and
+\eqref{indef}. In both cases $F,G$ take values in $\C^N$ and
+each has full essential span. Write
+\[
+ \Pi(t,x)h=\int F_t(x,y)h(y)\,dy,\qquad
+ \Psi(t,x)h=\int G_t(x,y)h(y)\,dy\qquad(h\in\Y),
+\]
+using ordinary complex-linear integration, with the scalar
+interpretation if $d=1$. The operator-valued diagonal condition says
+\begin{equation}\label{ortho}
+                    \Pi(t,x)^*J\Psi(t,x)=0
+                 \quad\text{a.e. on }T\times\R.
+\end{equation}
+The order of kernel arguments in \eqref{rep} means that the matrix
+product in \eqref{ortho} represents the transpose of the physical
+slice. For each such $t$, the essential intersection of the ranges
+of $\Psi(t,x)$ over $x$ is zero: any vector in it is $J$-orthogonal
+to the ranges of $\Pi(t,x)$ almost everywhere, and these span
+$\C^N$. The same holds with the roles exchanged.
+Lemma~\ref{profiles}, applied separately to the two lists of
+profiles, therefore proves that all their rows belong to a fixed
+finite-dimensional subspace of $\Y$.
+
+Denote by $\B_F,\B_G$ the respective linear spaces generated by
+integrating $\Pi(0,x),\Psi(0,x)$ against scalar $L^2$ tests in $x$.
+These are now finite-dimensional spaces of operators $\Y\to\C^N$.
+We use ordinary matrices, restricting inputs to the finite span of
+the conjugated profiles as necessary. The values of $\Pi,\Psi$
+belong to these spaces for almost every real $(t,x)$ and everywhere
+in complex time (with complex $x$). This follows by applying the
+evolution to the scalar entries in a basis, or by annihilating
+linear functionals. For every fixed time, including damped time,
+the ranges in each family together span $\C^N$, by injectivity.
+Finally, Lemmas~\ref{current} and \ref{boundary} applied entrywise
+to \eqref{ortho} give at almost every $(t,x)\in T\times\R$
+\begin{equation}\label{orthoder}
+                 \Pi(t,x)^* J\,\dd\Psi(z,x)=o(1)
+\end{equation}
+nontangentially in $z$.
+
+\begin{lemma}\label{crossslice}
+For every $A\in\B_F$ and $B\in\B_G$, $A^*JB$ is the transpose
+of an operator invisible to the cross in the last $d-1$ modes.
+\end{lemma}
+\begin{proof}
+For $d=1$ we interpret the statement as imposing no constraint
+on a scalar. For $d>1$ fix allowed directions in the last $d-1$
+modes. The first angle is unrestricted. Test in the last modes
+against any bounded function of their joint outcome. The resulting
+operator in the first mode is zero by full one-mode tomography.
+Taking arbitrary scalar test functions as its two matrix arguments
+proves that the corresponding partial matrix element of $K$ in
+the last modes is invisible. By \eqref{rep} this gives exactly the
+asserted transpose for $A,B$ obtained by integration, and hence
+for their linear spans. Transposition preserves rank and, for a
+self-adjoint operator, both sign counts.
+\end{proof}
+
+\section{A kernel that cannot move}\label{sec:induction}
+
+We prove Theorem~\ref{main} by simultaneous induction. Set
+$R=3^{d-1}$ and $s=(R-1)/2$. By Lemma~\ref{crossslice} and
+the preceding dimension, every nonzero product $A^*JB$ has
+rank at least $R$, and if self-adjoint it has both sign counts
+at least $s$. For $d=1$ these are the trivial bounds $1,0$
+for a scalar. It follows that
+\begin{equation}\label{minrank}
+  \rank A\ge R,\quad \rank B\ge R
+     \qquad (0\ne A\in\B_F,\ 0\ne B\in\B_G).
+\end{equation}
+Indeed the opposite family has ranges spanning the whole coefficient
+space, so there is a nonzero product with any given nonzero factor.
+
+Suppose the first assertion fails, so that $K$ has finite rank
+$N<3R$. Alternatively, suppose the second assertion fails, so
+that $K$ is self-adjoint with smaller sign count $q<R+s$.
+For $d=1$ this latter alternative is impossible by trace zero.
+For $d\ge2$ it reduces to finite rank by Lemma~\ref{totalrank}.
+We can thus use \eqref{rep} and all the finite-dimensional spaces
+in Section~\ref{sec:slices}.
+
+\begin{lemma}\label{rectangle}
+In either alternative, if
+$0\ne P\in\B_F$, $0\ne B\in\B_G$ are the observed values
+$\Pi(t,x),\Psi(t,x)$ with $P^*JB=0$, then for all
+$A\in\B_F$, $D\in\B_G$,
+\begin{equation}\label{imp}
+             A^*JB=0,\quad P^*JD=0
+                   \quad\Longrightarrow\quad A^*JD=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $N<3R$, both $B$ and $D$ have ranges in $\ker(P^*J)$, and
+$A^*J$ vanishes on the range of $B$. Therefore
+\[
+ \rank(A^*JD)\le N-\rank P-\rank B<R
+\]
+by \eqref{minrank}. The inductive rank bound proves the conclusion.
+
+In the sign-count alternative $F=G$, $P=B$ and
+$\B_F=\B_G$. The range of $B$ is isotropic of dimension
+$b\ge R$. Its orthogonal complement for $J$ has negative
+index $q-b$: after choosing orthonormal bases in each sign
+block, an isotropic $b$-plane is the graph of an isometry between
+$b$-planes in those blocks. The complement consists of the graph
+itself and the unused coordinates in the two blocks.
+For every $D$ with $B^*JD=0$, the negative index of $D^*JD$ is
+thus at most $q-b<s$. The inductive sign bound forces $D^*JD=0$.
+Polarization on the common linear subspace
+$\{D:B^*JD=0\}$ now gives \eqref{imp}.
+\end{proof}
+
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{main}]
+Fix a basis $A_1,\dots,A_m$ of $\B_F$. To each $D\in\B_G$
+associate the linear map
+\[
+      L(D):\C^m\longrightarrow\M,\qquad
+      L(D)c=\sum_{\alpha=1}^m c_\alpha A_\alpha^*J D,
+\]
+where $\M$ is a finite matrix space containing all the products.
+This depends complex-linearly on $D$; in particular all its
+entries are holomorphic when $D=\Psi(z,x)$ in the interior.
+
+Let $l$ be the maximum rank of $L(\Psi(z,x))$ in the interior.
+A nontrivial minor of size $l$ stays nonzero at almost every
+real boundary point $(t,x)$ by Lemma~\ref{boundary} and
+Luzin--Privalov, as in Lemma~\ref{profiles}. Larger minors vanish
+there. Likewise $\Pi(t,x)$ and $\Psi(t,x)$ are nonzero at almost
+every point. It follows from \eqref{ortho} that $l<m$: the
+conjugated coordinates of $\Pi(t,x)$ in the chosen basis give
+a nonzero kernel vector on $T\times\R$. Also $l>0$ by the
+spanning property.
+
+Use the chosen minor as pivot, with row indices $I$ and column
+indices $J'$; use one of the remaining columns as a free coordinate
+equal to one, all other free coordinates zero. On the open set of
+matrices $D$ where the pivot is invertible let $c(D)$ be the vector
+so obtained by solving the $I$ equations. It is rational in $D$.
+At points of rank $l$ it satisfies $L(D)c(D)=0$.
+
+Fix a good boundary point $(t,x)\in T\times\R$, and put
+$P=\Pi(t,x)$, $B=\Psi(t,x)$. For every $D$ with $P^*J D=0$,
+Lemma~\ref{rectangle} gives
+\[
+                      L(D)c(B)=0.
+\]
+In fact take $A=\sum_\alpha\overline{c_\alpha(B)}A_\alpha$
+in \eqref{imp}. Thus the linear map $D\mapsto L(D)c(B)$
+factors through $D\mapsto P^*JD$ on $\B_G$. This is a
+finite-dimensional assertion at a \emph{fixed} boundary point;
+no uniform bound on the factorization is needed.
+
+Write $B_z=\Psi(z,x)$. By \eqref{orthoder} and the factorization,
+\[
+                    L(\dd B_z)c(B)=o(1).
+\]
+By \eqref{rates} we have
+$c(B_z)-c(B)=o(\eps^{1/2})$ and
+$\dd B_z=o(\eps^{-1/2})$. Consequently
+\[
+             L(\dd B_z)c(B_z)=o(1).
+\]
+Differentiating the pivot equations in the spatial variable gives
+\[
+       \dd c(B_z)_{J'}
+        =- L(B_z)_{I,J'}^{-1}\big(L(\dd B_z)c(B_z)\big)_I
+        =o(1)
+\]
+nontangentially. The other entries are constant.
+
+Clear the squared pivot determinant in this derivative. The
+resulting holomorphic entries have zero nontangential limits on
+a positive-measure set of times for almost every real $x$.
+By Luzin--Privalov and then spatial analyticity they vanish
+identically. Choose an interior time $z_0$ at which the pivot
+is nonzero somewhere. On a disk in $x$ where it is nonzero,
+$c(\Psi(z_0,x))$ is a constant vector $c_0\ne0$. It follows by
+analyticity that $L(\Psi(z_0,x))c_0=0$ for every $x$. The ranges
+of these $\Psi(z_0,x)$ span $\C^N$, so
+$\sum_\alpha\overline{(c_0)_\alpha}A_\alpha=0$, contrary to
+linear independence. Both alternatives are impossible. Since
+$3R=3^d$ and $R+s=(3^d-1)/2$, this completes the induction.
+\end{proof}
+
+\begin{proof}[Sharpness]
+For each $j$ choose an open arc disjoint from $\overline E_j$.
+The one-mode example of \cite[Lemma~2]{Angles} is a self-adjoint
+trace-class operator with sign counts $(2,1)$ whose measured laws
+vanish outside that arc. Take the tensor product of these $d$
+operators, as in \cite[Proposition~3]{Angles}. Every setting
+in $\Omega$ has a factor with zero law. The total rank is $3^d$,
+and the difference of the sign counts is $1$.
+\end{proof}
+
+\begin{remark}
+The finite-dimensional reduction also gives a restriction on
+the form of an invisible operator, not merely on its rank.
+For example, if $d\ge2$ and the smaller sign count $q$ is finite,
+then in any splitting of one coordinate from the rest, all
+eigenfunctions with nonzero eigenvalue have their transverse
+profiles in one common space of dimension at most $q(q+1)/2$.
+Indeed $a\le q$ in Lemma~\ref{profiles}, because that maximal
+rank is attained at almost every boundary point, where the
+relevant range is isotropic at the measured times. The angle
+rotations used above are local unitaries and preserve the
+dimension of this space.
+\end{remark}
+
+
+\section{Tensor rigidity at equality}\label{sec:rigid}
+
+The product examples from Section~\ref{sec:induction} are forced
+in the following sense. The assertions concern factorization by
+modes, not uniqueness of the individual one-mode examples.
+
+\begin{theorem}\label{rigid}
+Under the hypotheses of Theorem~\ref{main}, every $K\in\Nul_d$
+of rank $3^d$ is a tensor product of one-mode invisible operators
+of rank three. Among such $K$, either the range or the range of
+the adjoint determines the operator up to a scalar. If $d\ge2$
+and a self-adjoint $K\in\Nul_d$ has smaller sign count $s_d$,
+then its rank is $3^d$ and the factors may be taken self-adjoint.
+\end{theorem}
+
+\begin{proof}
+We first prove the one-mode assertion about the range of the adjoint.
+Two operators with this same range admit kernels
+\[
+             F(x')^*G(x),\qquad F(x')^*H(x)
+\]
+with each of the three lists consisting of three independent
+functions. Write $F_t,G_t,H_t$ for their evolutions. At almost
+every $(t,x)\in T\times\R$, $F_t(x)$ is nonzero and orthogonal
+to both $G_t(x)$ and $H_t(x)$. By Lemmas~\ref{current} and
+\ref{boundary}, both $G_t(x)^*\dd F(z,x)$ and
+$H_t(x)^*\dd F(z,x)$ tend nontangentially to zero.
+
+Suppose $G_t(x),H_t(x)$ are independent on a set of positive
+measure there. At each good point of that set, the distance of
+$\dd F(z,x)$ to the line through $F_t(x)$ tends to zero.
+By \eqref{rates},
+\[
+                        F(z,x)\wedge\dd F(z,x)\longrightarrow0 .
+\]
+For a positive-measure set of $x$ this holds at a positive-measure
+set of times. Hence the holomorphic wedge vanishes identically by
+Luzin--Privalov and spatial analyticity. At heat time this would
+make every component ratio locally constant wherever the denominator
+does not vanish, contradicting independence.
+
+Thus $G_t(x)\wedge H_t(x)=0$ almost everywhere on $T\times\R$.
+The same continuation gives $G(z,x)\wedge H(z,x)=0$ throughout
+the interior. On a small open set where $G\wedge\dd G\ne0$
+write $H=cG$ with $c$ holomorphic. Such a set exists by
+independence. The equation for $H$ gives
+\[
+           (\partial_z c-\ii\dd^2 c/2)G-\ii(\dd c)\dd G=0 .
+\]
+It follows that $\dd c=\partial_z c=0$, and the constant relation
+holds everywhere by analyticity. Heat injectivity recovers the
+initial relation. Taking adjoints proves the other range assertion.
+
+Let $d\ge2$ and assume the result in dimension $d-1$, using the
+notation of Section~\ref{sec:induction}. Consider either $N=3R$
+or the self-adjoint case $q=R+s$. In the latter case finiteness of rank follows from
+Lemma~\ref{totalrank}. We claim that
+\begin{equation}\label{equalrank}
+             \rank\Pi(t,x)=\rank\Psi(t,x)=R
+                   \quad\text{a.e. on }T\times\R.
+\end{equation}
+They are at least $R$ by \eqref{minrank} and attain their respective
+maximum interior ranks almost everywhere by the minor argument
+in Lemma~\ref{profiles}. If either exceeds $R$ then
+\eqref{imp} still holds at these points: for $N=3R$ the first
+bound in the proof of Lemma~\ref{rectangle} is strictly below
+$R$, and for $q=R+s$ the bound $q-b$ is strictly below $s$.
+The pivot argument proving Theorem~\ref{main} would give the same
+contradiction. This proves \eqref{equalrank}.
+
+Fix one observed value $P$ of $\Pi$ of rank $R$. Every nonzero
+$P^*JB$ with $B\in\B_G$ has rank $R$ and range $\ran P^*$.
+By Lemma~\ref{crossslice} and the inductive range assertion, all
+these products are proportional. Here transposition causes no
+problem: the range of the transpose is the complex conjugate of
+the adjoint range. At least one product is nonzero by spanning.
+For almost every measured $(t,x)$ the product $P^*J\Psi(t,x)$ is
+nonzero, by applying boundary uniqueness to a nontrivial entry
+as before. In view of \eqref{equalrank}, its adjoint range is
+$\ran\Psi(t,x)^*$. Consequently this last range is a fixed
+$R$-plane almost everywhere. It contains the adjoint ranges of
+all $B\in\B_G$: one may integrate the observed profiles at a
+single good time, which gives the same linear space by unitarity.
+Interchanging the roles shows the corresponding assertion for
+$\B_F$. Hence every nonzero $A^*JB$ has the same range and
+rank $R$. By induction these products are all proportional.
+
+Thus every first-coordinate matrix element of $K$ is a multiple
+of a fixed nonzero invisible operator $K'$ of rank $R$ on the
+remaining modes. It follows that $K=K_1\otimes K'$: take $K_1$
+by contracting the remaining modes against a matrix entry
+normalized to equal one on $K'$, and check the equality on simple
+tensors. The first factor is invisible on $E_1$ by the first slab
+of the cross and full tomography of the remaining modes.
+When $N=3R$ it has rank three. Induction gives the factorization,
+and the range of a product recovers each factor range by taking
+partial inner products. The one-mode assertion therefore gives
+uniqueness up to a scalar, also for adjoint ranges.
+
+In the self-adjoint case the two factors can be made self-adjoint
+by reciprocal phase changes, since their adjoints are reciprocal
+scalar multiples of the original factors. By Theorem~\ref{main},
+$K'$ has sign counts $s,s+1$ in some order. If those of $K_1$
+are $p_1,q_1$, its trace is zero so both are positive. Thus
+\[
+             3s+1=s_d=s(p_1+q_1)+\min(p_1,q_1).
+\]
+Here $s>0$ and $p_1+q_1\ge3$, forcing rank three. Apply the
+factorization just proved; all factors can be made self-adjoint
+by the same phase argument.
+\end{proof}
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Angles}
+E. Choudhary,
+\emph{Optimal angular dimension in multimode homodyne tomography},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/2fc4167597303cc16d37fbee0a523c53131481b3/angular-dimension/AngularDimension.pdf}{Manuscript}.
+\bibitem{PT}
+E. Choudhary,
+\emph{Phase retrieval on a half-line at a positive-measure set of times},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/1669ecda87c5386166aaaf2fdbd652a9a3e84c91/positive-times/PositiveTimes.pdf}{Manuscript}.
+\bibitem{KS}
+J. Kiukas and J. Schultz,
+\emph{Informationally complete sets of Gaussian measurements},
+J. Phys. A \textbf{46} (2013), 485303.
+\href{https://doi.org/10.1088/1751-8113/46/48/485303}{doi:10.1088/1751-8113/46/48/485303}.
+\bibitem{LP}
+N. Lusin and J. Priwaloff,
+\emph{Sur l'unicit\'e et la multiplicit\'e des fonctions analytiques},
+Ann. Sci. \'Ecole Norm. Sup. (3) \textbf{42} (1925), 143--191.
+\href{https://doi.org/10.24033/asens.763}{doi:10.24033/asens.763}.
+\bibitem{PRT}
+B. Pineau, J.\,P.\,G. Ramos and M.\,A. Taylor,
+\emph{Phase retrieval for Schr\"odinger evolutions},
+preprint (2026), \href{https://arxiv.org/abs/2609.30511}{arXiv:2609.30511}.
+\end{thebibliography}
+\end{document}
+

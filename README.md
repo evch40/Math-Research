@@ -61,6 +61,12 @@ For joint measurements in $d$ modes, the smallest possible Hausdorff and packing
 
 [Paper (PDF)](angular-dimension/AngularDimension.pdf) · [LaTeX](angular-dimension/AngularDimension.tex) · [Lean: signed jet bounds](angular-dimension/Lean/AngularJet.lean)
 
+## [Positive-measure crosses in multimode homodyne tomography](positive-crosses/)
+
+Measure the joint law whenever at least one local angle lies in its designated set. If each such set has closure of positive measure, every nonzero invisible trace-class operator has rank at least $3^d$, even without self-adjointness. At equality the operator must split into one rank-three factor per mode. The angular sets may have empty interior.
+
+[Paper (PDF)](positive-crosses/PositiveCrosses.pdf) · [LaTeX](positive-crosses/PositiveCrosses.tex) · [Lean: finite rank inequality](positive-crosses/Lean/CrossRectangle.lean)
+
 ## [Sharp moment thresholds for quadrature tomography at bounded rank](rank-moments/)
 
 For any nondense family of directions whose closure has positive measure, the sharp absolute-moment threshold is $2r-2$ for comparing two states of rank at most $r$, and $2r-1$ if the competing state has unrestricted rank. One measured direction with that finite moment suffices. Without such a bound, every nondense family admits an indistinguishable pure state and rank-two state with orthogonal supports.

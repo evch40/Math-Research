@@ -1,0 +1,485 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact coincidence sets of quadrature laws with prescribed packing dimension},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T_\pi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dpak}{\dim_{\mathrm P}}
+\newcommand{\dbox}{\overline{\dim}_{\mathrm B}}
+\newcommand{\dhaus}{\dim_{\mathrm H}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_2}
+\title[Perfect sets of quadrature directions]{Exact coincidence sets of quadrature laws\\ with prescribed packing dimension}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Every nonempty compact perfect set of quadrature directions contains
+a compact perfect subset of the same packing dimension which is
+exactly the set on which two orthogonal pure states have identical
+laws. The states can be chosen as reflections of one another, and
+the subset can contain any prescribed finite selection from the
+original set. In particular, equality on a perfect set of packing
+dimension one need not determine a pure state. Our coincidence sets
+have Hausdorff dimension zero. The proof combines a finite
+symmetrization estimate of Fang and Hou with an approximation
+flat to all orders at a movable direction and a family of displaced
+Gaussian packets that excludes equality on unwanted compact sets.
+\end{abstract}
+\maketitle
+
+\section{Coincidence of homodyne data}
+
+Let $Qf(x)=xf(x)$ and $Pf=-\ii f'$ on $L^2(\R;\C)$, with their
+usual self-adjoint realizations. Write $H=(Q^2+P^2)/2$ for the
+harmonic oscillator and $U_\theta=\exp(-\ii\theta H)$. In a unit
+vector $f$, the quadrature
+\[
+ X_\theta=Q\cos\theta+P\sin\theta=U_\theta^* Q U_\theta
+\]
+has density $|U_\theta f|^2$. Angles are taken in
+$\T=\R/\pi\mathbb Z$ with the arc metric: changing the sign of
+a quadrature reflects both laws and does not affect equality.
+Let $Rf(x)=f(-x)$ and define
+\[
+ Z(f)=\{\theta\in\T: |U_\theta f|^2=|U_\theta Rf|^2
+                         \text{ almost everywhere}\}.
+\]
+Thus $Z(f)$ records \emph{all} directions in which the two states
+agree, rather than just a known subset of them.
+
+Fang and Hou \cite{FH} proved that every finite set of quadratures
+fails to determine all pure states. In contrast, a countable dense
+set of directions suffices, by continuity and the all-angle
+uniqueness theorem \cite[Theorem~5.1 and Remark~5.2]{Jaming}.
+Neither fact decides how large a closed set of indistinguishable
+directions can be for one fixed pair. We study this question in
+terms of packing dimension.
+
+\begin{theorem}\label{main}
+Let $K\subset\T$ be nonempty, compact and perfect, and let $F\subset K$
+be finite. There is a unit vector $u$ orthogonal to $Ru$ such that
+\[
+ F\subset Z(u)\subset K,\qquad Z(u)\ \text{is perfect},\qquad
+ \dhaus Z(u)=0,\qquad \dpak Z(u)=\dpak K.
+\]
+\end{theorem}
+
+In particular, one can take $K$ to be any nondegenerate closed
+arc, however short. By prescribing a finite net, $Z(u)$ can be
+made arbitrarily close to $K$ in Hausdorff distance. The theorem
+does not assert equality on all of $K$, nor positive Hausdorff
+dimension. There is no regularity or energy constraint on the
+two vectors. Indeed, for compactly supported vectors, an angular
+accumulation point away from the position direction suffices
+for uniqueness up to constant phase \cite[Theorem~5.1(2)]{Jaming}.
+
+For finite $F$ let $\E(F)$ be the unit vectors $f$ with $F\subset Z(f)$,
+and $\E_\perp(F)$ those additionally satisfying $f\perp Rf$.
+We use the norm topology.
+\begin{theorem}\label{dense}
+Let $F\ne\varnothing$ be finite.
+In either $\E(F)$ or $\E_\perp(F)$ the vectors with $Z(f)=F$
+form a dense $G_\delta$. Nevertheless, for every open $O\supset F$
+the vectors with $Z(f)\subset O$ perfect, of Hausdorff dimension
+zero and packing dimension one, are also dense in either space.
+\end{theorem}
+
+\section{Repairing finite data and excluding other directions}
+
+The oscillator identities above, $U_{\theta+\pi}=-\ii R U_\theta$
+and $R U_\theta=U_\theta R$ follow from the Hermite basis:
+$H$ has eigenvalues $n+1/2$, reflection has eigenvalues $(-1)^n$,
+and $Q+\ii P$ lowers the index by one. Put
+\[
+ D_\theta(f)=\big\||U_\theta f|^2-|R U_\theta f|^2\big\|_1 .
+\]
+Strong continuity and the estimate
+$\||a|^2-|b|^2\|_1\le(\norm a+\norm b)\norm{a-b}$
+give continuity in $\theta$ and, for unit vectors,
+\begin{equation}\label{lip}
+ |D_\theta(f)-D_\theta(g)|\le 4\norm{f-g}.
+\end{equation}
+In particular $Z(f)$ is closed and our two spaces are complete.
+
+The only simultaneous repair theorem we use is the following
+estimate of Fang and Hou \cite[Theorem~4.1, (4.1)]{FH}:
+for any unit vector $f$ and any nonempty finite $S\subset\T$,
+\begin{equation}\label{repair}
+ \operatorname{dist}_2(f,\E(S))\le
+                 \sum_{\theta\in S}\sqrt{D_\theta(f)/2}.
+\end{equation}
+Their choice of a representative for a direction does not matter:
+the $L^1$ distance of two densities is invariant under a common
+nonzero dilation of the outcome. The sum of the \emph{individual}
+defects in \eqref{repair}, rather than a bound proportional to
+$|S|$ times the largest square root, will be essential.
+
+We also use the parity normalization in \cite[(4.4)]{FH}. If
+$f=e+o$ is the even-odd decomposition and both components are
+nonzero, set
+\[
+ Bf=\frac1{\sqrt2}\left(\frac{e}{\norm e}+\frac{o}{\norm o}\right).
+\]
+Then $Bf\perp RBf$ and $D_\theta(Bf)=D_\theta(f)/(2\norm e\norm o)$,
+by expansion of the real cross term. Thus $Z(Bf)=Z(f)$.
+The map $B$ is continuous on its domain and fixes $\E_\perp(F)$.
+It is defined whenever $Z(f)\ne\T$.
+
+\begin{lemma}[Exclusion on a compact set]\label{exclude}
+Let $S$ be nonempty and finite and $C\subset\T\setminus S$
+nonempty and compact. Every $h\in\E(S)$ is a norm limit of
+$v\in\E(S)$ for which $\min_{\theta\in C}D_\theta(v)>0$.
+\end{lemma}
+
+\begin{proof}
+Enlarge $S$ outside $C$ to distinct angles $s_1,\ldots,s_m$,
+with $m\ge3$ odd. Choose representatives, write
+$\lambda_\theta(q,p)=q\cos\theta+p\sin\theta$ and put
+\[
+ v_i=t_i(-\sin s_i,\cos s_i),\qquad
+ z_\sigma=\sum_{i=1}^m\sigma_i v_i
+ \quad\left(\sigma_i\in\{\pm1\},\ \prod_i\sigma_i=1\right).
+\]
+At $s_i$ the projections occur in opposite pairs: change all
+signs except the $i$th. Choose positive $t_i$ so that the
+projections at each $s_i$ are distinct and nonzero. This avoids
+finitely many proper hyperplanes: each other direction has
+nonzero projection there, and two admissible sign vectors cannot
+differ only at $i$.
+
+For the unit Gaussian $\gamma(x)=\pi^{-1/4}\exp(-x^2/2)$ define
+\[
+ (W(q,p)f)(x)=e^{\ii p(x-q/2)}f(x-q),\qquad
+ g_T=2^{-(m-1)/2}\sum_\sigma W(Tz_\sigma)\gamma .
+\]
+In view $\theta$ the modulus of each packet is
+$\gamma(x-T\lambda_\theta(z_\sigma))$. Indeed,
+$W(q,p)=\exp(\ii(pQ-qP))$, so conjugation by $U_\theta$ rotates
+its displacement to $(\lambda_\theta(q,p),-q\sin\theta+p\cos\theta)$;
+$U_\theta\gamma$ is a scalar multiple of $\gamma$.
+In every prescribed view the centers separate from one another
+and escape to infinity. Products of distinct packets therefore
+tend to zero in $L^1$, as do their products with $U_\theta h$
+by truncation and Cauchy--Schwarz. It follows that $\norm{g_T}\to1$,
+$\ip{h}{g_T}\to0$, and for fixed $\eps>0$,
+\[
+ w_T=\frac{h+\eps g_T}{\norm{h+\eps g_T}},\qquad
+ D_\theta(w_T)\longrightarrow0\quad(\theta\in S).
+\]
+Here the sum of the individual squared Gaussian moduli is even
+by the sign pairing.
+
+On $C$, all $|\lambda_\theta(v_i)|$ have a common positive lower
+bound $a$. Among the full $2^m$ corners the largest and smallest
+projected values are $\pm L_\theta$, where
+$L_\theta=\sum_i|\lambda_\theta(v_i)|$. Exactly one extreme belongs
+to our sign class, since $m$ is odd. All other corners lie at
+least $2a$ inside the two extremes. Integrate the intensity on
+the interval of radius one about the selected extreme scaled by
+$T$, and on its reflection. The former integral for $w_T$ tends
+uniformly on $C$ to
+\[
+ \frac{\eps^2\,2^{1-m}}{1+\eps^2}\int_{-1}^1|\gamma(x)|^2\,dx>0,
+\]
+and the latter tends uniformly to zero. In fact all other packets
+have uniformly vanishing norm on these intervals, and the family
+$U_\theta h$, $0\le\theta\le\pi$, is norm compact, hence uniformly
+tight in $L^2$. No separation of the interior projections on $C$
+is needed. Thus $\inf_C D_\theta(w_T)$ stays bounded away from
+zero. By \eqref{repair} there are $v_T\in\E(S)$ with
+$\norm{v_T-w_T}\to0$. Use \eqref{lip}, then take $\eps$ arbitrarily
+small to obtain the claim.
+\end{proof}
+
+Exhaust $\T\setminus F$ by the compact sets at distance at least
+$1/j$ from $F$, omitting empty sets. The corresponding conditions
+in Lemma~\ref{exclude} are open by \eqref{lip} and dense, also in
+$\E_\perp(F)$ by applying $B$ near any of its points. Baire's
+theorem gives the first assertion of Theorem~\ref{dense}.
+
+\section{Flatness at a movable center}
+
+\begin{lemma}\label{flat}
+If $s\in Z(v)$, then arbitrarily near $v$ there is a unit vector
+$g$ such that for every integer $N\ge1$,
+\[
+ D_{s+t}(g)\le C_N |t|^N\qquad (|t|\le1).
+\]
+Moreover $g_x=U_{s-x}g$ tends to $g$ as $x\to s$ in a local
+angle chart, and satisfies the same estimates centered at $x$
+with the same constants.
+\end{lemma}
+
+\begin{proof}
+On the positive half-line the pair
+$(U_s v(y),U_s v(-y))$ takes values almost everywhere in the
+closed cone $\{(z,w)\in\C^2:|z|=|w|\}$. Approximate it in $L^2$
+by a step function with finitely many bounded intervals away from
+zero and values in this cone. Indeed one may first approximate
+without the cone constraint and take a nearest point of the cone
+to each value, at most doubling the error. Replace each interval
+indicator by a real smooth cutoff supported strictly inside that
+interval, the same cutoff for both entries. Reassemble the two
+half-lines and normalize to obtain $f\in C_c^\infty(\R)$ arbitrarily
+close to $U_s v$.
+
+On each interval $Rf$ is a fixed unimodular multiple of $f$.
+Locality of the differential operator $H$ and commutation with
+reflection preserve the same multiplier for all $H^j f$ there;
+outside the interval pairs the functions and their derivatives
+vanish. Consequently every Taylor polynomial
+$\sum_{j<N}(-\ii t)^j H^j f/j!$ has even modulus. The spectral
+theorem bounds its $L^2$ error from $U_t f$ by
+$|t|^N\norm{H^N f}/N!$. Comparing squared moduli now proves
+the assertion for $g=U_{-s} f$. The final statement follows from
+the group law.
+\end{proof}
+
+The point of moving the center is that a large cluster of new
+angles need not be centered at any of the old angles. Only
+the old finite list contributes to the cost of moving it.
+
+\begin{lemma}[Finite extension]\label{extend}
+Suppose $v\in\E(S)$, where $S$ is nonempty and finite, and
+$s\in S$. Given $c>0$ and a positive integer $n$, there is a
+neighborhood $V$ of $s$ and a $t_0>0$ such that, for
+$x\in V$, $0<t<t_0$, and any $A\subset B(x,t)$ of cardinality
+at most $t^{-n}$, there is $w\in\E(S\cup A)$ with $\norm{w-v}<c$.
+\end{lemma}
+\begin{proof}
+Using Lemma~\ref{flat}, followed by shrinking $V$, arrange that
+$\norm{g_x-v}<c/4$ and the sum in \eqref{repair} for $g_x$ over
+$S$ is less than $c/4$, by \eqref{lip}. The new terms sum to at
+most
+\[
+ |A|\sqrt{C_{2n+2}/2}\,t^{n+1}\le\sqrt{C_{2n+2}/2}\,t.
+\]
+Choose $t_0$ small and apply \eqref{repair}.
+\end{proof}
+
+\section{Packing and exactness}
+
+For $A\subset\T$ write $N_r(A)$ for the largest size of an
+$r$-separated subset. We use upper box dimension
+$\dbox A=\limsup_{r\downarrow0}\log N_r(A)/\log(1/r)$ for
+nonempty $A$, and the countable-cover description of packing
+dimension \cite{Tricot},
+\[
+ \dpak A=\inf\left\{\sup_j\dbox A_j:A\subset\bigcup_{j=1}^\infty A_j\right\}.
+\]
+Taking closures preserves upper box dimension, as is seen by
+replacing $r$ by $r/2$. In particular if each nonempty relatively
+open part of a compact set has upper box dimension at least $a$,
+then the set has packing dimension at least $a$: close the pieces
+of any countable cover and use Baire's theorem.
+
+\begin{lemma}\label{packing}
+\leavevmode
+\begin{enumerate}
+\item If $K$ is compact and $\dpak K>a>0$, then it contains a
+nonempty compact set $L$ every nonempty relatively open part of
+which has upper box dimension greater than $a$.
+\item Let $L$ have this property, $s\in L$, and let $V$ be a
+neighborhood of $s$. For every positive integer $n$ there are
+arbitrarily small $r>0$, an $x\in L\cap V$, and an $r$-separated
+finite set
+\[
+ A\subset L\cap V\cap B(x,t),\quad t=r^{1/(n+1)},\qquad
+ \max\{1,r^{-a+2/(n+1)}\}\le |A|\le t^{-n}.
+\]
+One may exclude any finite set from $A$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1), remove the union of all relatively open sets of packing
+dimension at most $a$. This union has packing dimension at most
+$a$ by second countability and countable stability. Its complement
+$L$ is compact and nonempty. Any relatively open piece of $K$
+meeting $L$ must retain packing dimension greater than $a$ after
+the removal, proving the claim.
+
+For (2), take arbitrarily small $r$ with more than $r^{-a}$
+separated points in $L\cap V$, after the finite exclusions. This
+is possible by using a relatively open subset and noting that
+deletion of a finite set cannot reduce positive upper box dimension.
+Cover the circle by $O(1/t)$ intervals of length at most $t/2$.
+One contains at least a constant times $tr^{-a}$ points and at
+least one. Take $x$ there among the points. The lower bound follows
+for small $r$ since $t^2r^{-a}=r^{-a+2/(n+1)}$. Discard surplus
+points if necessary: $a\le1$ implies that rounding this lower
+bound up still costs at most $t^{-n}$ for sufficiently small $r$.
+\end{proof}
+
+\begin{proof}[Proof of the two theorems]
+We first give the common induction. Start with nonempty finite
+$S_1\subset K$, a unit $h_1\in\E(S_1)$, and a budget $b_1>0$.
+The compact perfect host $K$ and the initial data will be specified
+below. At step $n$ we have $h_n\in\E(S_n)$ and $b_n>0$.
+Enumerate sites in order of insertion, breaking ties arbitrarily,
+and take as active site $s$ the one of index $1+\nu_2(n)$,
+where $\nu_2(n)$ is the exponent of two in $n$. We insert at
+least one new site per step, so this index is available and
+each site is active infinitely often.
+
+Choose $0<\delta_n<2^{-n}$ with disjoint closed balls of radius
+$\delta_n$ about $S_n$, such that
+\[
+ |S_n|(2\delta_n)^{1/n}<2^{-n}.
+\]
+Their open counterparts have union $O_n$. Require their closures
+to lie in $O_{n-1}$ when $n>1$ and take $C_n=\T\setminus O_n$
+nonempty. By Lemma~\ref{exclude} choose $v_n\in\E(S_n)$ with
+$\norm{v_n-h_n}<b_n/4$ and $\mu_n=\min_{C_n}D_\theta(v_n)>0$.
+Take
+\[
+ 0<c_n<\min\{b_n/4,\mu_n/64\},\qquad b_{n+1}=c_n/2.
+\]
+Use Lemma~\ref{extend} at $v_n,s$ with $c=c_n$. Shrink its
+neighborhood $V$ inside $B(s,\delta_n)$. The insertion rule below
+chooses a nonempty finite $A\subset K\cap V$ disjoint from $S_n$
+that satisfies the lemma's cluster conditions. Put
+$S_{n+1}=S_n\cup A$ and take $h_{n+1}\in\E(S_{n+1})$ with
+$\norm{h_{n+1}-v_n}<c_n$.
+
+Then $\norm{h_{n+1}-h_n}<b_n$ and $b_{n+1}\le b_n/2$.
+The limit $u$ is within $2b_1$ of $h_1$ and within $2c_n$ of
+$v_n$ for every $n$. It agrees with its reflection in each $S_n$
+and, by \eqref{lip}, nowhere on $C_n$. Since $\delta_n\to0$,
+\[
+ Z(u)=\overline{\bigcup_n S_n}\subset K .
+\]
+Every site is approached by other sites and thus this closure is
+perfect. The covers $O_n$ prove zero Hausdorff dimension. Since
+$C_1$ is nonempty, $Bu$ is defined, with the same coincidence set.
+
+For Theorem~\ref{main} put $d=\dpak K$. If $d=0$, take
+$S_1=F$ augmented by any one point of $K$. Insert any single new
+point of $K\cap V$ at each step, possible by perfection, using
+the point itself as the center in Lemma~\ref{extend}. Take for
+$h_1$ the even Gaussian and return $Bu$.
+
+If $d>0$, there exists $s_*\in K$ such that every neighborhood
+of $s_*$ meets $K$ in a set of packing dimension $d$. Otherwise
+a finite subcover would give smaller packing dimension for $K$.
+Start at $S_1=F\cup\{s_*\}$, again with the Gaussian. Let
+$0<a_j\uparrow d$ strictly. At the $j$th activation of $s_*$
+take a compact subset of $K\cap V$ of packing dimension greater
+than $a_j$ (use a smaller closed ball about $s_*$). Apply
+Lemma~\ref{packing}(1) to obtain $L_j$ and insert a single new
+point of $L_j$ with label $j$. For any other unlabeled site,
+insert a single new unlabeled point as in the case $d=0$.
+
+When a site labeled $j$ is active, insert a cluster given by
+Lemma~\ref{packing}(2) in $L_j$ with exponent $a_j$, avoiding
+$S_n$, choosing $r<2^{-n}$ small enough for Lemma~\ref{extend}.
+Give all these sites the same label $j$. In the closure $Z_j$
+of the sites of label $j$, every nonempty relatively open set
+contains a site with that label. At infinitely many steps $n$
+the site is active, and all the new points lie in the given
+relative neighborhood for large such $n$. They exhibit upper
+box dimension at least $a_j$ there, since
+$\log |A|/\log(1/r)\ge a_j-2/(n+1)$. Thus $\dpak Z_j\ge a_j$
+by Baire's theorem. Since $Z_j\subset Z(u)\subset K$,
+$\dpak Z(u)=d$. Return $Bu$ as before.
+
+Finally for the density assertion of Theorem~\ref{dense}, take
+$K\subset O$ a finite union of nondegenerate closed arcs containing
+$F$, and $s_*$ any point of $F$. All its neighborhoods meet
+$K$ in sets of packing dimension one. Start with $S_1=F$ and
+the desired $h_1\in\E(F)$ and take $b_1$ arbitrarily small.
+This gives the assertion in $\E(F)$. For $h_1\in\E_\perp(F)$
+use $Bu$ and continuity at $h_1$.
+\end{proof}
+
+\section{Consequences}
+
+\begin{corollary}
+For every $d\in[0,1]$ and every nonempty open arc there are
+orthogonal reflection partners whose exact coincidence set is
+perfect, lies in that arc, and has packing dimension $d$ and
+Hausdorff dimension zero.
+\end{corollary}
+\begin{proof}
+Choose a closed interval inside the arc and retain, in binary
+coordinates on that interval, all expansions
+$\sum_{j\ge1}b_j2^{-j}$ with digits free on an infinite set
+$J\subset\mathbb N$ of asymptotic density $d$ and zero elsewhere.
+For example take the positive squares for $d=0$, and for $d>0$
+the indices where $\lfloor jd\rfloor$ increases. The resulting
+compact set has no isolated points. If $m_n=|J\cap[1,n]|$, it is
+covered at level $n$ by $2^{m_n}$ dyadic intervals, and their
+left endpoints belong to the set and are separated by the
+interval length. The same count, up to a constant factor,
+holds on every fixed digit cylinder. Every relatively open
+nonempty part contains such a cylinder, so the upper box and
+packing dimensions are both $d$. Apply Theorem~\ref{main}.
+\end{proof}
+
+\begin{corollary}
+Every infinite compact $K\subset\T$ contains an infinite exact
+coincidence set $Z(u)$ of orthogonal reflection partners with
+$\dhaus Z(u)=0$ and $\dpak Z(u)=\dpak K$. It may be required
+to contain any prescribed finite $F\subset K$.
+\end{corollary}
+\begin{proof}
+In the positive-dimensional construction in Theorem~\ref{main},
+activate only $s_*$ and the labeled sites, enumerating just these
+in order of insertion. No other sites need to be limit points.
+The sets $L_j$ have no isolated points by Lemma~\ref{packing}(1),
+so every such step is possible. In packing dimension zero, start
+with $F$ and an accumulation point of $K$, activating just that
+point at every step and inserting single new sites. The exclusion
+and cover arguments apply unchanged.
+\end{proof}
+
+\begin{corollary}
+Every nonempty compact perfect set of real times contains a compact
+perfect subset of the same packing dimension and Hausdorff dimension
+zero which is exactly the set of times at which two orthogonal
+unit solutions of the free Schr\"odinger equation have equal
+position densities.
+\end{corollary}
+\begin{proof}
+For the evolution $\exp(-\ii tP^2/2)$ the position observable at
+time $t$ is $Q+tP$, a nonzero multiple of $X_{\arctan t}$.
+Apply Theorem~\ref{main} to the image of the time set under
+$\arctan$. This map is bi-Lipschitz there for the arc metric,
+since the time set is bounded and its image lies in a compact
+subinterval of $(-\pi/2,\pi/2)$. Exactness follows from injectivity
+modulo $\pi$ on that open interval.
+\end{proof}
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{FH}
+X. Fang and S. Hou,
+\emph{The Pauli problem for finitely many quadratures},
+preprint (2026), \href{https://arxiv.org/abs/2612.01046}{arXiv:2612.01046}.
+\bibitem{Jaming}
+P. Jaming,
+\emph{Uniqueness results in an extension of Pauli's phase retrieval problem},
+Appl. Comput. Harmon. Anal. \textbf{37} (2014), 413--441.
+\href{https://doi.org/10.1016/j.acha.2014.01.003}{doi:10.1016/j.acha.2014.01.003}.
+\bibitem{Tricot}
+C. Tricot, Jr.,
+\emph{Two definitions of fractional dimension},
+Math. Proc. Cambridge Philos. Soc. \textbf{91} (1982), 57--74.
+\href{https://doi.org/10.1017/S0305004100059119}{doi:10.1017/S0305004100059119}.
+\end{thebibliography}
+\end{document}

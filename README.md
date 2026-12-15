@@ -49,6 +49,12 @@ For any finite set of homodyne angles there are orthogonal pure states, related 
 
 [Earlier finite-energy proof (PDF)](finite-energy-pauli/FiniteEnergy.pdf) · [LaTeX](finite-energy-pauli/FiniteEnergy.tex)
 
+## [Perfect sets of indistinguishable quadrature directions](perfect-directions/)
+
+Two orthogonal pure states can agree on the full measurement distribution at every angle of a perfect set of packing dimension one and disagree at all remaining angles. Every nonempty compact perfect family of directions contains such an exact coincidence set of the same packing dimension. The constructed sets have Hausdorff dimension zero. The proof uses the finite repair estimate of [Fang and Hou](https://arxiv.org/abs/2612.01046) and also applies to position densities under free Schrödinger evolution.
+
+[Paper (PDF)](perfect-directions/PerfectDirections.pdf) · [LaTeX](perfect-directions/PerfectDirections.tex)
+
 ## [Four translates of one window for uniform Gabor phase retrieval](four-translates/)
 
 For every cyclic length $n\ge4$, four consecutive translates of one explicit mask determine **every** complex signal up to global phase. One frequency may be omitted from each of any two distinct scans, leaving $4n-2$ intensities. The construction extends to low-rank tomography; the paper also shows why fixed-dimensional stability does not imply bounded distortion as the dimension grows.

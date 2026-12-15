@@ -1,0 +1,815 @@
+% Standalone source. Compile twice with pdfLaTeX.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,tikz}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9.15in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Kirchhoff-index augmentation IV: A sharp batch comparison and bounds for the greedy gain ratio},
+ pdfauthor={Evyavan Choudhary},pdfsubject={Effective resistance and greedy graph augmentation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\widowpenalty=8000
+\clubpenalty=5000
+\makeatletter
+\renewcommand{\@settitle}{%
+ \begin{center}\large\bfseries\@title\end{center}}
+\renewcommand{\@setauthors}{%
+ \begin{center}\normalsize\scshape\authors\par
+ \vspace{3pt}\normalfont\small\itshape Georgia Institute of Technology
+ \end{center}}
+\makeatother
+\allowdisplaybreaks[1]
+\begin{document}
+\title[Kirchhoff-index augmentation IV]{Kirchhoff-index augmentation IV:\\
+A sharp batch comparison and bounds\\
+for the greedy gain ratio}
+\author[E. Choudhary]{Evyavan Choudhary}
+\date{December 2026}
+\keywords{Kirchhoff index, effective resistance, greedy augmentation,
+graph Laplacian, graph design}
+
+\begin{abstract}
+For any connected simple unweighted graph, the decrease in the
+Kirchhoff index from inserting $k$ distinct missing edges is at most
+$4k-3$ times the largest decrease from inserting one missing edge.
+The factor is best possible for every $k$. The proof estimates
+potential differences across existing edges in terms of the best
+missing edge, then uses a diagonal relaxation on the terminals.
+It gives a guarantee greater than $1-e^{-1/4}$ for the fraction of
+optimal gain captured by greedy. Conversely, for fixed $k$ there
+are graphs of every sufficiently large order on which greedy choices
+are unique and that fraction approaches $k/(4k-3)$. In particular
+greedy cannot guarantee any constant greater than $1/4$ uniformly
+in the budget. The same examples prove sharpness of the batch
+bound. They use a matching across two cliques and a realization
+lemma converting vector signals into unweighted networks while
+preserving the effect of unavailable edges.
+\end{abstract}
+\maketitle
+
+\section{One edge, a batch, and the greedy sequence}
+
+For a connected simple graph $G$ with unit resistances, let
+\[
+ K(G)=\sum_{\{i,j\}\subseteq V(G)}R_G(i,j),\qquad
+ \Delta_G(F)=K(G)-K(G+F),
+\]
+where $R_G$ denotes effective resistance, the sum is over distinct
+unordered pairs, and $F$ consists of missing edges. We add $k$ distinct
+unit edges. The greedy rule at each step takes a currently missing edge
+maximizing the immediate decrease in $K$. For the set $S$ it returns
+write
+\[
+ \rho(G,k,S)=\frac{\Delta_G(S)}{\max_{|F|=k}\Delta_G(F)}.
+\]
+We consider only feasible integer budgets $k\ge1$. In particular no candidate set
+is supplied to the algorithm: it can use \emph{every} missing edge.
+
+Write $D_j(G)=\max_{|F|=j}\Delta_G(F)$. The comparison below
+uses the best edge in the whole graph, not necessarily a member of
+an optimal batch.
+
+\begin{theorem}\label{thm:main}
+For every such $G$ and $k$,
+\begin{align}
+ D_k(G)&\le(4k-3)D_1(G),\label{eq:batchmax}\\
+ \rho(G,k,S)&\ge 1-\left(1-\frac1{4k-3}\right)^k
+ >1-e^{-1/4}\label{eq:greedymin}
+\end{align}
+for every resolution of greedy ties.
+For each fixed $k$ there are connected simple unweighted graphs
+$G_n$ of every sufficiently large order $n$, with unique greedy choices
+through step $k$, such that
+\begin{equation}\label{eq:sharp}
+ \frac{D_k(G_n)}{D_1(G_n)}\longrightarrow 4k-3,\qquad
+ \rho(G_n,k,S_n)\longrightarrow\frac{k}{4k-3}.
+\end{equation}
+\end{theorem}
+
+For instance, two edges can achieve nearly five times the best
+single-edge gain, while greedy can capture as little as $2/5$ of
+the optimum in the limit. For the infimum of the greedy fraction
+over all graphs, budgets and resolutions of ties, the bounds are
+\[
+ 1-e^{-1/4}\ \le\ \inf_{G,k,S}\rho(G,k,S)\ \le\ \frac14.
+\]
+The left endpoint is about $0.2212$. Sharpness of the first-step
+comparison does not imply sharpness of its iteration.
+
+Achterberg and Kooij~\cite[\S6]{AK} ask for a gain ratio below
+$1-1/e$. Balic~\cite[\S7, question~2]{Balic} distinguishes that
+question from the existence of a positive absolute guarantee.
+Part~II~\cite{K2} gives such a positive guarantee.
+Part~III~\cite{K3} gives ratios below $1-1/e$ even on inputs of
+maximum degree three. Its construction approximates identifications
+of vertices in a smaller network, where every pair may be identified.
+Here it matters that a unit edge cannot be inserted twice. We keep a
+simple graph at its original resistance scale. This gives smaller
+ratios without a degree bound, and explains the factor in
+\eqref{eq:batchmax}.
+
+\subsection*{Plan}
+In Section~\ref{sec:adjacent} we prove the universal bounds.
+To prove sharpness, we then specify a gain calculation on a fixed graph with artificial
+vector signals. A pair of edges or a larger matching can expose
+directions that an individual edge does not detect. In Section~\ref{sec:design}
+we use a regular simplex of signals on each of two cliques. The matching
+between the cliques exposes opposite signals, but no insertion
+\emph{within} a clique is legal. The more delicate issue is to prevent
+new vertices used in the realization from acting as substitutes for
+those unavailable edges. Section~\ref{sec:realization} accounts
+quantitatively for the additional unit of resistance incurred by such
+a substitute.
+
+\section{An estimate on the excluded pairs}\label{sec:adjacent}
+
+Let $G$ be a finite, simple, connected, noncomplete graph on $n$
+vertices, with unit edge resistances. Write $U^+$ for the inverse of
+a connected Laplacian $U$ off constants, extended as zero on constants.
+Set $P=L_G^+$, $P_i=P e_i$,
+$R_{ij}=(e_i-e_j)^\top P(e_i-e_j)$ and
+\[
+ M=\max_{\{a,b\}\notin E(G),\ a\ne b}
+       \frac{\|P_a-P_b\|^2}{1+R_{ab}} .
+\]
+Thus $D_1(G)=nM$. In fact
+$K(G)=n\operatorname{tr}P$ by summing the resistance formula, and
+inserting $ab$ subtracts
+$(P_a-P_b)(P_a-P_b)^\top/(1+R_{ab})$ from $P$ by rank-one inversion.
+The denominator in this definition includes the resistance of the new
+edge. For pairs already present, one extra unit in that denominator
+suffices.
+
+\begin{lemma}\label{lem:adjacent}
+For every edge $ij$ of $G$,
+\[
+ \|P_i-P_j\|^2\le (2+R_{ij})M .
+\]
+\end{lemma}
+\begin{proof}
+Fix $ij$. Write $x=P_i-P_j$, $R=R_{ij}$, $g=\|x\|^2$ and
+$\mu=g/(2+R)$. We have $0<R\le1$ and $g\ge R^2/2$ by
+Cauchy--Schwarz against $e_i-e_j$. Put
+$\delta=2+|N(i)\cap N(j)|$. Call a neighbor of $i$ exclusive if it
+is neither $j$ nor adjacent to $j$, and define exclusive neighbors of
+$j$ symmetrically. Write $q$ for the total number of exclusive neighbors.
+
+First suppose $q=0$. Then $i,j$ have the same closed neighborhood
+and the same degree $d=\delta-1$. Since $L_G(e_i-e_j)=\delta(e_i-e_j)$,
+we have $\mu=1/((d+1)(d+2))$. If $i$ has a nonneighbor $a\ne i$,
+put $y=P_i-P_a$, $r=R_{ia}$. The identity
+$\langle y,L_G e_i\rangle=1$ implies $\|y\|^2\ge1/(d(d+1))$,
+which suffices when $r\le2/d$. For $r>2/d$ use
+$\|y\|^2/(1+r)\ge r^2/(2(1+r))>2/(d(d+2))$.
+If instead $i$ is universal then $d=n-1$ and any missing pair has
+resistance at least $2/n$ by comparison with the complete graph.
+Its score is therefore at least $2/(n(n+2))\ge\mu$.
+
+Suppose now $q>0$ and, seeking a contradiction, $\mu>M$.
+For every exclusive neighbor $a$ of $i$ include the vector
+$y=P_i-P_a$ in a list; for each exclusive neighbor $a$ of $j$
+include $y=P_a-P_j$. Write $t=y_i-y_j$ and let $r$ denote the
+resistance of the corresponding incident edge. The list satisfies
+\begin{equation}\label{eq:exclusive}
+ \sum_y y=e_i-e_j-\delta x,\qquad
+ \sum_y t=2-\delta R=:T .
+\end{equation}
+Indeed subtract the two column identities $P L_G e_i=e_i-\mathbf1/n$
+and $P L_G e_j=e_j-\mathbf1/n$. The edge $ij$ contributes $2x$,
+and each common neighbor contributes $x$.
+
+For each $y$ the difference $x-y$ corresponds to a missing pair,
+whose resistance is $R+r-2t$. Thus
+\begin{equation}\label{eq:exclusive-one}
+ 2\langle x,y\rangle
+ >\|y\|^2+\mu(1-r+2t).
+\end{equation}
+Here $t\ge0$ by reciprocity and the maximum principle for $x$,
+and $r\le1$. On summing, the left side is $2(R-\delta g)$.
+In particular $g<R/\delta$, so $T>0$ and
+\begin{equation}\label{eq:mu-range}
+ m:=\frac{R^2}{4+2R}\le\mu<\frac{R}{\delta(2+R)}\le\frac16.
+\end{equation}
+Neither endpoint can have degree one: a pendant edge would give
+$R=1,\delta=2$ and $T=0$.
+
+Consider $y=P_i-P_a$ with $a$ exclusive to $i$, and let
+$d_j=\deg(j)$. The vector $y$ is harmonic at $j$, and $a$ is not
+adjacent to $j$. By Cauchy--Schwarz on $N(j)\setminus\{i\}$,
+\[
+ \|y\|^2\ge y_i^2+y_j^2+y_a^2+
+              \frac{(d_j y_j-y_i)^2}{d_j-1}
+ =\frac{d_j}{d_j-1}t^2+(d_j+1)y_j^2+y_a^2 .
+\]
+Since $r=t+y_j-y_a$, completing the squares of $y_j,y_a$ gives
+\[
+ \|y\|^2-\mu r+2\mu t
+ \ge (1+\lambda)t^2+\mu t-\frac{\mu^2}{3},
+ \qquad \lambda=\frac{1}{q+\delta-2}.
+\]
+Indeed $2\le d_j\le q+\delta-1$, and
+$(1+1/(d_j+1))/4\le1/3$. The same estimate holds for the
+other orientation by swapping $i,j$ and negating $y$.
+
+Combining this with \eqref{eq:exclusive}--\eqref{eq:exclusive-one}
+and $\sum t^2\ge T^2/q$ yields
+\begin{equation}\label{eq:exclusive-key}
+ RT\ \ge\ 2(R-\delta g)\
+ >\ q\mu(1-\mu/3)+\mu T+(1+\lambda)\frac{T^2}q .
+\end{equation}
+This first bounds the number of neighbors: by \eqref{eq:mu-range},
+$q<(10/9)(4+2R)T/R$. Using $T=2-\delta R\le2-2R$, we obtain
+\[
+ q+\delta-2
+ <\frac{(10/9)(4+2R)T+2-2R-T}{R}
+ \le\frac{(10/9)(4+2R)(2-2R)}{R}<\frac9R .
+\]
+Consequently $\lambda>R/9$. Apply the arithmetic--geometric mean
+inequality to the first and last terms of \eqref{eq:exclusive-key}
+and divide by $T>0$. Since $u(1-u/3)$ is increasing up to $1/6$,
+\[
+ R>m+2\sqrt{m(1-m/3)(1+R/9)} .
+\]
+But $m\le R/6$ and $0<R\le1$ give
+\[
+ (1-m/3)(1+R/9)\ge(1-R/18)(1+R/9)
+ \ge1+4R/81\ge1+m/4 .
+\]
+This contradicts $(R-m)^2=4m+m^2$, finishing the proof.
+\end{proof}
+
+\subsection{Consequences for a batch}
+Let $F$ consist of $r\ge1$ distinct missing edges with terminal set
+$T$, and let $S$ be the response Laplacian of $G$ on $T$:
+its quadratic form is the minimum energy over extensions of the
+terminal potentials. In this section $S$ denotes this matrix rather
+than a greedy set. Write
+$\Delta$ for the Laplacian of $F$ on $T$. For any zero-sum demand $z$
+put $p=(Pz)|_T$. Completing the square in the variational formula for
+the energy after adding $F$, its decrease from the original energy is
+\[
+ \min_{w\in\mathbb R^T}\left[(p-w)^\top S(p-w)+w^\top\Delta w\right].
+\]
+Indeed fix the new terminal potentials to be $w$; the energy of the
+potential change on the old network is minimized by harmonic extension.
+Set $C=2\operatorname{diag}(\deg_F(i):i\in T)$. Replacing $\Delta$ by
+$C$ can only increase the minimum by $(w_i-w_j)^2\le2(w_i^2+w_j^2)$.
+With $A=(S+C)^{-1}$ the resulting minimum is $p^\top Bp$, where
+\[
+ B=C-CAC=S-SAS .
+\]
+This is a Laplacian: connect each terminal to its own new vertex by a
+link of conductance $C_{ii}$ and eliminate the original terminals.
+Let $b_{ij}=-B_{ij}\ge0$ for $i\ne j$. Summing over the centered
+coordinate demands $e_v-\mathbf1/n$ and using
+$K(G)=n\operatorname{tr}P$ gives
+\[
+ \frac{K(G)-K(G+F)}n
+ \le \sum_{i<j} b_{ij}\|P_i-P_j\|^2
+ \le M\left(\operatorname{tr} B+\operatorname{tr}(B S^+)
+             -\sum_{ij\in F}b_{ij}\right).
+\]
+The last inequality uses Lemma~\ref{lem:adjacent} and preservation
+of pair resistances under terminal reduction. The subtraction uses
+that every pair in $F$ is missing, so the sharper denominator
+$1+R_{ij}$ applies to it. Since
+$B=CAS$, $\mathbf1^\top CA=\mathbf1^\top$ and $SS^+$ projects off constants,
+\[
+ \operatorname{tr} B+\operatorname{tr}(BS^+)
+ =4r-1-\operatorname{tr}\!\left(C(C-I)A\right).
+\]
+There is a further saving of two. Indeed $C_{ii}(C_{ii}-1)\ge
+2\deg_F(i)$ and $b_{ij}=C_{ii}C_{jj}A_{ij}\ge4A_{ij}$ for $i\ne j$
+by nonnegativity of the inverse of the grounded matrix $S+C$.
+Moreover $\mathbf1^\top A^{-1}\mathbf1=4r$, so by Cauchy--Schwarz
+\[
+ \operatorname{tr}\!\left(C(C-I)A\right)+\sum_{ij\in F} b_{ij}
+ \ge 2\sum_{ij\in F} (e_i+e_j)^\top A(e_i+e_j)
+ \ge 2r\,\frac{4}{4r}=2 .
+\]
+Consequently
+\begin{equation}\label{eq:static}
+ K(G)-K(G+F)\le (4r-3)nM .
+\end{equation}
+In particular this compares the gain of an arbitrary batch with the
+best \emph{unrestricted} single-edge gain, not just the best edge
+within the batch.
+
+At a step before the budget $k$ is exhausted, the unused members
+of an optimal $k$-set yield at least the gap between the current
+cost and the optimal final cost. There are at most $k$ such members,
+so greedy closes at least $1/(4k-3)$ of this gap. Iteration gives
+the following bound for every resolution of ties:
+\[
+ \rho(G,k,S_{\rm gr})\ge
+ 1-\left(1-\frac1{4k-3}\right)^k > 1-e^{-1/4}.
+\]
+This proves \eqref{eq:batchmax} and \eqref{eq:greedymin}.
+
+
+\section{Signals and finite-resistance insertions}\label{sec:signals}
+
+Let $H$ be a finite connected simple unweighted graph on a terminal
+set $T$, with Laplacian $L$. In particular, writing
+$d_{uv}=e_u-e_v$ for a unit transfer, we have
+$R_H(u,v)=d_{uv}^{\top}L^+d_{uv}$. For a set $A$ of inserted edges put
+\[
+ L_A=L+\sum_{uv\in A}d_{uv}d_{uv}^{\top},\qquad
+ R_A(u,v)=d_{uv}^{\top}L_A^+d_{uv}.
+\]
+Prescribe signals $h:T\to\R^s$, with scalar coordinates $h^j$.
+The fixed zero-sum demands are $b^j=Lh^j$. After inserting $A$ the
+potential coordinates are $h_A^j=L_A^+b^j$, up to additive constants.
+Our signal gain is
+\[
+ g(A)=\sum_{j=1}^s(b^j)^\top(L^+-L_A^+)b^j .
+\]
+These artificial demands are an intermediate calculation only.
+
+For any network Laplacian $U$ the decrease in the energy of demand
+$b$ when a unit edge $uv$ is added is
+\begin{equation}\label{eq:single}
+ \frac{(d_{uv}^\top U^+b)^2}{1+d_{uv}^\top U^+d_{uv}},
+\end{equation}
+by rank-one inversion on the subspace of zero-sum vectors.
+Consequently the signal gain of an additional edge at $A$ is
+\begin{equation}\label{eq:score}
+ G_A(u,v)=\frac{\norm{h_A(u)-h_A(v)}^2}{1+R_A(u,v)}.
+\end{equation}
+Although this expression also makes sense at existing edges, those
+edges are never eligible. For a batch with oriented transfer columns
+forming a matrix $D$, let $W$ have rows $h(u)-h(v)$ in the same
+orientations. The gain at the initial graph is
+\begin{equation}\label{eq:batch}
+ \tr\!\left[(I+D^\top L^+D)^{-1}WW^\top\right].
+\end{equation}
+Indeed, on the zero-sum subspace the difference of the inverses is
+\[
+ L^+D(I+D^\top L^+D)^{-1}D^\top L^+,
+\]
+as can be checked by multiplication.
+
+We shall use the following sufficient condition for passing from
+signal gains to ordinary Kirchhoff gains. The extra maximum in the
+condition has $2+R_A$, not $1+R_A$, in the denominator.
+
+\begin{lemma}[Finite-edge realization]\label{lem:realize}
+Suppose $a_1,\ldots,a_k$ are distinct missing edges of $H$.
+For each prefix $A=\{a_1,\ldots,a_j\}$, $0\le j<k$, suppose
+$a_{j+1}$ has strictly greater signal gain than every other missing
+edge of $H+A$ and
+\begin{equation}\label{eq:proxy}
+ G_A(a_{j+1})>
+ \max_{u,v\in T,\ u\ne v}
+ \frac{\norm{h_A(u)-h_A(v)}^2}{2+R_A(u,v)} .
+\end{equation}
+Let $F$ be any $k$ missing edges of $H$ with $g(F)>0$.
+For every $\xi>0$ and every sufficiently large $n$ there is a connected
+simple unweighted graph $G$ of order $n$ whose unique greedy trace is
+$a_1,\ldots,a_k$ on its copy of $T$ and for which
+\[
+ \left|\frac{\Delta_G(A)}{\Delta_G(F)}-\frac{g(A)}{g(F)}\right|<\xi
+ \qquad\text{for each prefix } A=\{a_1,\ldots,a_j\},\ 1\le j\le k.
+\]
+\end{lemma}
+The proof is given in Section~\ref{sec:realization}.
+
+\section{A matching between two cliques}\label{sec:design}
+
+Fix $k\ge2$, a clique order $N\ge k+1$, and an even integer $r\ge4$.
+Take disjoint cliques $X,Y$ of order $N$. Mark $k$ vertices
+$x_1,\ldots,x_k$ and $y_1,\ldots,y_k$, respectively. Choose one
+additional vertex in each clique as its anchor. Join the two anchors
+by a path of length $r$ and call its midpoint $c$.
+
+Attach $k$ disjoint paths
+\[
+ c\,z_i\,w_i\,d_i,\qquad 1\le i\le k,
+\]
+each of length three and sharing only $c$. The extra edge $cz_i$ in
+front of each two-edge segment is important: the distance between two
+different tips is six, not four. The intended greedy edges are
+$a_i=z_i d_i$, and the comparison is the matching $F=\{x_i y_i\}$.
+All these edges are missing.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},
+ dot/.style={circle,draw,fill=white,inner sep=1.65pt}]
+ \foreach \t/\x/\a in {X/-4.1/-2.9,Y/4.1/2.9} {
+  \draw (\x,0) circle (1.2);
+  \node at (\x,0) {$K_N$};
+  \node[dot] at (\a,0) {};
+  \node[dot] at (\x,1.2) {};
+  \node[dot] at (\x,-1.2) {};
+ }
+ \node[above] at (-4.1,1.2){$x_1$};
+ \node[above] at (4.1,1.2){$y_1$};
+ \node[below] at (-4.1,-1.2){$x_2$};
+ \node[below] at (4.1,-1.2){$y_2$};
+ \draw[thick] (-2.84,0)--(2.84,0);
+ \node[above] at (-1.65,0) {$r/2$};
+ \node[above] at (1.65,0) {$r/2$};
+ \draw[dashed] (-4.04,1.2)--(-2.8,1.2)--(-1.3,2.65)--(1.3,2.65)--(2.8,1.2)--(4.04,1.2);
+ \draw[dashed] (-4.04,-1.2)--(-2.8,-1.2)--(-1.3,-2.65)--(1.3,-2.65)--(2.8,-1.2)--(4.04,-1.2);
+ \foreach \i/\sgn in {1/1,2/-1} {
+  \draw (0,0)--(0,.7*\sgn)--(0,1.4*\sgn)--(0,2.1*\sgn);
+  \draw[densely dotted,very thick] (0,.7*\sgn) to[bend right=45] (0,2.1*\sgn);
+  \node[dot] at (0,.7*\sgn){};
+  \node[dot] at (0,1.4*\sgn){};
+  \node[dot] at (0,2.1*\sgn){};
+ }
+ \node[left] at (0,.7){$z_1$};
+ \node[left] at (0,1.4){$w_1$};
+ \node[left] at (0,2.1){$d_1$};
+ \node[right] at (0,-.7){$z_2$};
+ \node[right] at (0,-1.4){$w_2$};
+ \node[right] at (0,-2.1){$d_2$};
+ \node[dot] at (0,0){};
+ \node[below left] at (0,0){$c$};
+\end{tikzpicture}
+\caption{Terminal graph for two insertions. Solid segments are paths
+in the input; the circles stand for complete graphs. Dotted arcs are
+the greedy choices, dashed lines the comparison matching.}
+\label{fig:design}
+\end{figure}
+
+\subsection{Signals}
+Let $f_i=e_i-\one/k$ for $1\le i\le k$ in $\R^k$. Put
+$v=1-1/k$. Thus $\norm{f_i}^2=v$ and
+$\ip{f_i}{f_j}=\mathbf1_{i=j}-1/k$. Take a vector $s_0$
+in an additional orthogonal direction, and choose orthonormal
+$u_1,\ldots,u_k$ orthogonal to all the preceding vectors. Set
+\[
+ 4\norm{s_0}^2=r+1-4v,\quad
+ h(x_i)=s_0+f_i,\qquad h(y_i)=-s_0-f_i .
+\]
+All other clique vertices have signals $s_0$ in $X$ and $-s_0$ in
+$Y$. Use linear interpolation along the path between the anchors;
+in particular $h(c)=0$.
+
+Choose $1<\lambda_k<\cdots<\lambda_1<11/10$. Set
+\[
+ h(z_i)=0,\qquad h(d_i)=\sqrt{3\lambda_i}\,u_i,\qquad
+ h(w_i)=\tfrac12 h(d_i).
+\]
+All signals on one auxiliary path, except for their values at $c$,
+are orthogonal to those in the rest of the graph.
+
+\subsection{All individual choices}
+For a prefix $A$ of the intended choices, the potentials $h_A$ agree
+with the original ones outside the completed auxiliary paths, with
+the additive constant chosen so that $h_A(c)=0$. On a completed
+path the values at $d_i,w_i$ become one third of their previous values
+and $h_A(z_i)=0$. To see this, the unit transfer from $d_i$ to
+$z_i$ has potential $2$ at $d_i$, $1$ at $w_i$ and zero elsewhere.
+Adding the link subtracts this potential times
+$(h(d_i)-h(z_i))/3$ from the signals by rank-one inversion.
+The paths meet the rest of the graph at a single point, so their
+modifications do not affect resistances between outside vertices.
+
+We check all pairs. First consider the two cliques and their joining path.
+\begin{itemize}
+\item Within either clique the squared signal difference is at most
+two. These pairs are all present, and satisfy the right hand bound in
+\eqref{eq:proxy} with value at most one.
+\item Between cliques the squared signal difference is at most
+$4\norm{s_0}^2+4v=r+1$ and the resistance is at least $r$.
+\item For a clique vertex and a path vertex at distance $t$ along
+the path from its anchor, the squared signal difference is at most
+$4\norm{s_0}^2t^2/r^2+v\le t+1$, since $4\norm{s_0}^2\le r$.
+Resistance is at least $t$. The same argument without $v$ applies
+to two path vertices separated by $t$.
+\end{itemize}
+Thus every missing pair here has score at most one. Also every such
+vertex $p$ satisfies $\norm{h_A(p)}^2\le R_A(p,c)$: on the joining
+path use the linear formula, and in either clique use
+$\norm{h_A(p)}^2\le(r+1)/4\le r/2$.
+
+Within a single triple $z_i,w_i,d_i$, the only missing pair before
+completion is $z_i d_i$. It has resistance two and score
+$\lambda_i$. Its value in the proxy test \eqref{eq:proxy} is
+$3\lambda_i/4<1$. The two adjacent pairs have squared difference
+$3\lambda_i/4$ before completion; all three differences have square
+at most $\lambda_i/3$ afterwards. Finally, for every vertex $p$ of
+this triple,
+\[
+ \norm{h_A(p)}^2\le R_A(p,c)+3/10 .
+\]
+For an untouched path the three resistances to $c$ are $1,2,3$,
+respectively. After completion they are $1,5/3,5/3$.
+For a pair from different triples, or one from a triple and one
+from the original cliques or joining path, the resistance adds
+through $c$ and the squared signal difference adds by orthogonality.
+Consequently it is at most the resistance plus $6/10$, so the
+individual score is below one.
+
+The next intended edge is therefore the unique maximizer among
+missing pairs. The proxy test is at most one even over existing
+edges and all previously inserted edges. The total signal gain of
+greedy is $\sum_i\lambda_i$.
+
+\subsection{Gain of the matching}
+Orient $x_i y_i$ from $x_i$ to $y_i$ and let $J=\one\one^\top$
+of order $k$. With the notation of \eqref{eq:batch} we obtain
+\[
+ D^\top L^+D=rJ+\frac2N(I+J),\qquad
+ WW^\top=4\norm{s_0}^2J+4(I-J/k).
+\]
+Indeed all the matching transfers have the same unit flow on the
+length-$r$ path. Within each clique the transfers are from the marked
+vertices to its anchor or the reverse. The clique Laplacian acts as
+$NI$ off constants, so the contribution of each clique to the Gram
+matrix is $(I+J)/N$. The signal Gram matrix follows from the simplex
+inner products. Splitting into the constant direction and its
+orthogonal complement gives
+\begin{equation}\label{eq:matching}
+ g(F)=
+ \frac{4(k-1)}{1+2/N}
+ +\frac{k(r+1-4v)}{1+kr+2(k+1)/N}.
+\end{equation}
+For fixed $k$ this tends to $4k-3$ as $N,r\to\infty$. The $k-1$
+orthogonal directions in the first term account for the factor four:
+the matching doubles the opposite simplex signals while each clique
+contributes vanishing electrical resistance in these directions.
+
+\begin{proof}[Proof of \eqref{eq:sharp} given Lemma~\ref{lem:realize}]
+For $k=1$ take a complete graph with one edge removed. For each
+fixed $k\ge2$, let $N$ and even $r$ tend to infinity, and let
+the distinct $\lambda_i$ approach one from above. By
+\eqref{eq:matching}, the signal gains of the first greedy edge, of
+the whole greedy set and of $F$ tend respectively to $1,k,4k-3$.
+Lemma~\ref{lem:realize} therefore produces examples with
+\[
+ \frac{D_1(G_n)}{\Delta_{G_n}(F)}\longrightarrow\frac1{4k-3},
+ \qquad
+ \frac{\Delta_{G_n}(S_n)}{\Delta_{G_n}(F)}\longrightarrow\frac{k}{4k-3}.
+\]
+Indeed, choose a sequence of terminal designs with tolerances
+decreasing to zero. Take strictly increasing order thresholds
+for their realizations and at each order $n$ use the last design
+whose threshold has been reached. Finally
+\[
+ 1\le\frac{D_k(G_n)}{\Delta_{G_n}(F)}
+ \le(4k-3)\frac{D_1(G_n)}{\Delta_{G_n}(F)}
+ \longrightarrow1
+\]
+by \eqref{eq:batchmax}. This proves both asserted limits.
+\end{proof}
+
+\section{Finite-edge realization}\label{sec:realization}
+
+We prove Lemma~\ref{lem:realize}. We adapt the diffuse-client
+construction of Part~III~\cite[\S2]{K3}. Two changes are essential.
+First, inserted edges have resistance one and do not identify their
+endpoints. Second, the terminal graph must stay at unit scale. A
+subdivision of an existing terminal edge would permit an additional
+link between its ends, changing the optimization problem.
+
+\subsection{A network with integer lengths}
+Let $\mu$ be the uniform probability vector on $T$ and fix $\delta>0$
+so small that the $l=2s$ vectors
+\[
+ \alpha_{j,\pm}=\mu\pm\delta b^j,\qquad 1\le j\le s,
+\]
+have positive entries. They are probability vectors since every
+$b^j$ sums to zero. Index them by $i=(j,\pm)$, and for an integer
+$B\ge2$ put
+\[
+ m=B^5,\qquad d=B^3,\qquad C_B=2l\delta^2m^2 .
+\]
+At each index $i$ make a set of $m$ new vertices, called a cloud.
+Join each distinct pair in that cloud by resistance $md$. Join
+each of its vertices to every terminal $v$ by resistance
+\[
+ \ell_{iv}=\left\lceil Bm/\alpha_i(v)\right\rceil .
+\]
+Keep all original terminal edges at resistance one. All the lengths
+are positive integers, and no edge between two terminals was added
+in making the clouds. In this auxiliary network initially count
+only unordered pairs of cloud vertices in the resistance sum; denote
+this sum after terminal insertions $A$ by $K_B(A)$.
+
+Write $\epsilon_i=\sum_{v\in T}m/\ell_{iv}$ and
+$\beta_i(v)=(m/\ell_{iv})/\epsilon_i$. Then
+$B\epsilon_i\to1$ and $\beta_i\to\alpha_i$. The grounded matrix on
+cloud $i$ with all terminals grounded is
+\[
+ Q_i=d^{-1}(I-\one\one^\top/m)+(\epsilon_i/m)I.
+\]
+For a vector of injections $f_i$ on that cloud and a terminal
+potential $p$, the cloud potentials are
+\begin{equation}\label{eq:cloudvolt}
+ (\beta_i^\top p)\one+Q_i^{-1}f_i.
+\end{equation}
+The inverse acts by $m/\epsilon_i$ on constants and by
+$\sigma_i=(d^{-1}+\epsilon_i/m)^{-1}\sim d$ on the orthogonal
+complement. Substitution in the terminal equations gives the reduced
+matrix
+\[
+ U_A=L_A+\sum_i\epsilon_i
+ \big(\diag(\beta_i)-\beta_i\beta_i^\top\big).
+\]
+For a zero-sum demand with terminal part $f_T$, put
+$z=f_T+\sum_i\beta_i(\one^\top f_i)$. Then $p=U_A^+z$ is a
+choice of terminal potential. Pairing the full demand with its
+potential, the energy is
+\begin{equation}\label{eq:cloudenergy}
+ \sum_i f_i^\top Q_i^{-1} f_i+z^\top U_A^+z .
+\end{equation}
+We have $U_A^+\to L_A^+$ by continuity of inversion off constants.
+
+For each pair of clients the first term in \eqref{eq:cloudenergy}
+is independent of $A$. The terminal demand is zero within one cloud
+and $\beta_i-\beta_j$ for clients in distinct clouds $i,j$.
+Thus the only part of $K_B(A)$ that depends on $A$ is
+\[
+ m^2\sum_{i<j}(\beta_i-\beta_j)^\top U_A^+(\beta_i-\beta_j)
+ =lm^2\sum_i(\beta_i-\overline\beta)^\top
+ U_A^+(\beta_i-\overline\beta),
+\]
+where $\overline\beta$ denotes the average of the $\beta_i$.
+The deviations tend to $\pm\delta b^j$, with both signs occurring.
+We conclude that
+\begin{equation}\label{eq:gainlimit}
+ \frac{K_B(\varnothing)-K_B(A)}{C_B}\longrightarrow g(A).
+\end{equation}
+The same calculation applies if an additional unit edge is placed
+between any two terminals, even in parallel for purposes of estimating
+a difference. In particular the resistance between terminals $u,v$
+tends to $R_A(u,v)$, and their pair-gain numerator divided by $C_B$
+tends to $\norm{h_A(u)-h_A(v)}^2$ by \eqref{eq:single}.
+
+\subsection{Edges incident to clients}
+Fix a greedy prefix $A$. For any proposed endpoints $p,q$ in the
+network write $R(p,q)$ for their current resistance and let
+$Z(p,q)$ be the vector of potential differences over unordered
+client pairs under a unit transfer from $p$ to $q$, divided by
+$\sqrt{C_B}$. By symmetry of the inverse and \eqref{eq:single},
+the normalized gain of a unit insertion is
+$\norm{Z(p,q)}^2/(1+R(p,q))$.
+
+First consider endpoints that are terminals or clients, at least one
+of them a client. For distinct endpoints some cloud demand is
+$\pm e_a$ or $e_a-e_b$ with $a\ne b$. Equation
+\eqref{eq:cloudenergy} yields $R(p,q)\ge\min_i \sigma_i(1-1/m)$.
+It also gives $R(p,q)=O(d)$: the constant component contributes at
+most $1/\epsilon_i$ in each cloud and $\norm z_1\le2$, where
+$\norm z_1$ denotes the $\ell^1$ norm of the reduced demand.
+The terminal potentials may be chosen bounded. By
+\eqref{eq:cloudvolt} the sum of squared client potentials is
+$O(mB^2+d^2)$, since their constant component in each cloud is
+$O(B)$ per entry and the remaining Euclidean norm is $O(d)$.
+The sum of squared pair differences is at most $lm$ times the
+sum of squared potentials. It follows that
+\begin{equation}\label{eq:clientgain}
+ \frac{\norm{Z(p,q)}^2}{1+R(p,q)}
+ =O\!\left(\frac{B^2}{d}+\frac d m\right)=o(1).
+\end{equation}
+The estimates hold uniformly, including for two endpoints in the
+same cloud.
+
+\subsection{Why the additional unit in the proxy test suffices}
+Replace each long resistance $\ell$ by a path of $\ell$ unit edges
+with distinct internal vertices. This changes neither the client-pair
+energies nor the resistances at the original vertices.
+For a prefix $A$ put
+\[
+ M_A=\max_{u,v\in T,\ u\ne v}\frac{\norm{h_A(u)-h_A(v)}^2}{2+R_A(u,v)}.
+\]
+By the terminal numerator limit following \eqref{eq:gainlimit} and
+the client bound \eqref{eq:clientgain}, uniformly for all terminals
+and clients $p,q$,
+\begin{equation}\label{eq:baseproxy}
+ \norm{Z(p,q)}^2\le (M_A+o(1))(2+R(p,q)).
+\end{equation}
+This includes equal endpoints by taking a zero numerator.
+
+Consider a proposed pair $x,y$ with at least one endpoint strictly
+inside a long path. First suppose the two are not on the same
+long path. Replace an interior endpoint at fraction $\theta$ along
+a path $uv$ by the random vertex $u$ or $v$ with probabilities
+$1-\theta,\theta$, respectively; leave terminals and clients fixed.
+Make the replacements independently, obtaining $X,Y$. By reciprocity
+and interpolation of the client-pair potentials,
+\[
+ Z(x,y)=\mathbb E Z(X,Y).
+\]
+In addition,
+\begin{equation}\label{eq:variance}
+ R(x,y)=\mathbb E R(X,Y)
+       +\sum \theta(1-\theta)(\ell-R(u,v)),
+\end{equation}
+the sum running over interior endpoints. Indeed an injection at an
+interior point splits onto the endpoints in the interpolation
+proportions and adds energy $\theta(1-\theta)\ell$ by completing the
+square on the two segments. Randomizing the endpoint instead adds
+variance energy $\theta(1-\theta)R(u,v)$ to the same mean demand.
+Independence gives the sum in \eqref{eq:variance}.
+
+Every long path has length at least $Bm$, while $R(u,v)=O(d)$.
+An interior vertex of this unit subdivision satisfies
+$1/\ell\le\theta\le 1-1/\ell$. Each summand in
+\eqref{eq:variance} is therefore at least
+\[
+ (1-1/\ell)(1-R(u,v)/\ell)=1-o(1).
+\]
+This is the step that preserves the effect of the unavailable edges.
+By Jensen's inequality and \eqref{eq:baseproxy},
+\[
+ \frac{\norm{Z(x,y)}^2}{1+R(x,y)}
+ \le(M_A+o(1))
+ \frac{2+\mathbb E R(X,Y)}{2+\mathbb E R(X,Y)-o(1)}
+ \le M_A+o(1) .
+\]
+Two distinct interior paths cause no exception even when they share
+a terminal, since the argument uses independent randomization.
+
+For two points on the same long path, possibly including one endpoint,
+let $\lambda$ be the fraction of the length between them.
+Interpolation gives a numerator $\lambda^2\norm{Z(u,v)}^2$.
+Their resistance is $\lambda^2R(u,v)+\lambda(1-\lambda)\ell$,
+by putting the intervening segment in parallel with the remaining
+route. Thus their score is at most the score of $u,v$, which is
+$o(1)$ by \eqref{eq:clientgain}. This covers all path interiors.
+
+\subsection{Returning to the ordinary Kirchhoff index}
+Take $B$ sufficiently large and fixed. Equations
+\eqref{eq:gainlimit}--\eqref{eq:clientgain} and the path estimates
+show that at each prescribed prefix the intended pair is the unique
+best missing edge for the client objective. Indeed the comparisons
+on $T$ and the gap in \eqref{eq:proxy} have a positive minimum over
+the finitely many stages. Choose $B$ also large enough that the ratio
+of the gains of $A$ and $F$ in this objective differs from $g(A)/g(F)$
+by less than $\xi/2$ for every prefix $A$ through the final step.
+
+We give each client mass through ordinary unweighted vertices.
+Let $n_0$ be the size of the subdivided network just constructed.
+For $n\ge n_0$ attach $W=\lfloor(n-n_0)/(lm)\rfloor$ new leaves
+to each client, and attach one more to each of as many distinct
+clients as needed to reach $n$. For fixed terminal insertions the
+sum of pair resistances, divided by $W^2$, has the same changes in
+the limit $W\to\infty$ as the client objective: the extra unit
+lengths at the two leaves cancel, and pairs involving the fixed
+network give only $O(W)$ terms.
+
+A prospective insertion can itself use a new leaf. Project its
+endpoints to their client vertices whenever they are leaves.
+For distinct projections the resistance between the endpoints
+is the resistance between the projections plus one for each leaf
+used. Under the unit transfer the potentials at every other leaf
+equal the potential of its client. At most two exceptional leaf
+potentials change by one, contributing only $O(W)$ to the sum of
+squared pair differences beyond the projected calculation.
+If the projections agree, those exceptional potentials alone
+contribute and the gain is $O(W)$. In either case the limiting
+gain divided by $W^2$ is at most the client-objective gain at the
+projected pair, taken as zero for identical projections. Even if the
+projected pair was adjacent, a leaf endpoint projects to a client:
+use \eqref{eq:clientgain} when the other endpoint is a terminal or
+client, and the preceding path bounds when it is an interior vertex.
+These bounds are uniform since
+the network is fixed before $W$ tends to infinity.
+
+Consequently the greedy choices for the ordinary index are exactly
+the intended terminal edges for all sufficiently large $n$. The gain
+ratio of each prefix to the comparison is within a further $\xi/2$
+of the corresponding client-objective ratio. This proves Lemma~\ref{lem:realize} and completes
+the proof of Theorem~\ref{thm:main}.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{AK}
+M.~A. Achterberg and R.~E. Kooij,
+\href{https://doi.org/10.7155/jgaa.v30i1.3192}{\emph{On the
+non-submodularity of the problem of adding links to minimize the
+effective graph resistance}}, J. Graph Algorithms Appl. \textbf{30}
+(2026), no.~1, 109--132.
+
+\bibitem{Balic}
+N. Balic, \emph{Unbounded cost-ratio gaps and cost--gain separation
+for greedy Kirchhoff-index edge augmentation}, preprint,
+\arxiv{2612.14559v1} (2026).
+
+\bibitem{K2}
+E.~Choudhary, \emph{Kirchhoff-index augmentation II: Constant
+approximations with exact edge budgets}, companion manuscript, 2026.
+
+\bibitem{K3}
+E.~Choudhary, \emph{Kirchhoff-index augmentation III: Greedy gain
+below the submodular threshold}, companion manuscript, 2026.
+\end{thebibliography}
+\end{document}

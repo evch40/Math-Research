@@ -9,6 +9,8 @@ Georgia Institute of Technology
 
 [Part III: greedy gain below the submodular threshold (PDF)](Kirchhoff-III.pdf) · [LaTeX](Kirchhoff-III.tex) · [Lean: six-terminal calculation](Lean/Gain/README.md)
 
+[Part IV: sharp batch comparison (PDF)](Kirchhoff-IV.pdf) · [LaTeX](Kirchhoff-IV.tex) · [Exact checks](Batch/README.md)
+
 ## Abstract
 
 Consider a connected, simple, unweighted graph and the addition of $k$ missing edges to minimize the sum of pairwise effective resistances. Exact greedy insertion maximizes the immediate reduction at every step. We determine the asymptotic worst-case ratio of its final cost to the optimal final cost. For each fixed budget and arbitrary tie breaking, the sharp orders on $n$ vertices are
@@ -51,6 +53,8 @@ Suppose an initial batch of $p$ distinct missing links minimizes the immediate i
 [Part II](Kirchhoff-II.pdf) studies the design problem rather than only the performance of greedy. All distinct missing edges are candidates. It gives two constant approximations for the sum and a separate one for the maximum, all at exactly the prescribed budget. Section 8 proves the uniform gain estimate and gives a family where every single link gains less than half the gain of a particular pair. That obstruction rules out a lossless averaging argument.
 
 [Part III](Kirchhoff-III.pdf) answers the separate threshold question of [Achterberg and Kooij, §6](https://doi.org/10.7155/jgaa.v30i1.3192) and [Balic, §7, question 2](https://arxiv.org/pdf/2612.14559#page=13). For every fixed budget $k\ge2$ there are connected simple unweighted inputs of maximum degree at most three on which **every** greedy trace captures less than $1-1/e$ of the optimum gain. This holds at every sufficiently large order. The worst-case ratio has upper bound $0.628535$ at budget two and $k/(2k-1)$ for $k\ge3$. A nonuniform sequence of auxiliary pairs gives a limiting upper bound below $0.4578$ as the budget grows. These bounds are not claimed sharp. [Lean](Lean/Gain/) checks the finite six-terminal calculation for two insertions; the passage to unweighted graphs and the general-budget bounds are mathematical proofs.
+
+[Part IV](Kirchhoff-IV.pdf) proves that a batch of $k$ unit links yields at most $4k-3$ times the largest single-link gain. This factor is sharp for every $k$. Greedy therefore captures at least $1-(1-1/(4k-3))^k$ of the optimal gain. There are simple unweighted graphs with unique greedy choices attaining a limiting fraction $k/(4k-3)$ for each fixed budget. The sharp guarantee across all graphs and budgets lies between $1-e^{-1/4}$ and $1/4$; the exact value remains open. These examples use unbounded degrees. [The rational verifier](Batch/README.md) checks small cases of both arguments, not the full theorem.
 
 [Fixed-parameter approximation](fpt.md). A deterministic algorithm uses exactly $k$ distinct missing links and achieves a multiplicative factor at most 837 in $2^{O(k^2)} n^{O(1)}$ bit time. The construction compresses the set of demands and guesses current fractions rather than endpoint locations. This gives a smaller proved factor at the cost of exponential dependence on the budget.
 

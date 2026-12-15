@@ -1,0 +1,651 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Greedy grounding and leader selection: sharp gaps for residual variance and bounds for exchanges},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Fopt}{F_*}
+\newcommand{\Hopt}{H_*}
+\newcommand{\Ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Floor}[1]{\left\lfloor #1\right\rfloor}
+\title[Greedy grounding and leader selection]{Greedy grounding and leader selection:\\
+sharp gaps for residual variance and bounds for exchanges}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Selecting observed vertices of a Gaussian free field and choosing leaders in a
+consensus network both lead to minimizing a grounded inverse trace. We prove
+that for each fixed budget $k\ge2$ the worst ratio of the final trace under
+forward greedy to the optimum is of order $n$, even with a prescribed pin
+in the weighted setting. A pinned weighted tree with two further observations
+disproves the ordinary forward-greedy interpretation of a multiplicative
+error guarantee in the literature. For unpinned, unweighted networks the
+sharp orders are $n$ in general, $\sqrt n$ on trees or subcubic graphs,
+and $\sqrt{n/\log n}$ on subcubic trees. We also prove direct factors
+$14$ and $21$ for two-site exchange optima without and with a pin,
+respectively. For the shifted objective of Mackin and Patterson the
+uniform greedy bound and the nontrivial swap bounds admit strict
+improvements. The finite-budget greedy bound is sharp at $k=2$ but
+not for $k\ge3$.
+\end{abstract}
+\maketitle
+
+\section{The selection problem}\label{sec:intro}
+Let $G$ be a finite connected undirected graph with positive edge
+conductances. Its vertices are clients, with unit weights unless otherwise
+stated. There may be a permanent ground $z$; write $Z=\{z\}$ if there is
+one and $Z=\varnothing$ otherwise. A ground has zero variance.
+The candidate sites are the vertices outside $Z$. A selected site $v$
+either becomes an ideal ground or has a contact to ground of finite
+conductance $\kappa_v>0$. For uniform notation, represent each finite
+contact by attaching a pendant leaf $v'$ to $v$ by a resistor of resistance
+$1/\kappa_v$. Let $v'=v$ for an ideal site. Selecting $v$ grounds $v'$.
+An unselected leaf has no effect, and leaves are not clients.
+
+In the resulting graph write $R(i,A)$ for resistance from $i$ to a nonempty
+set $A$ of vertices wired together, with value zero if $i\in A$. Let
+$R(i,j)$ denote the ordinary two-terminal resistance. For a set $S$ of sites put
+\[
+ A(S)=Z\cup\{v':v\in S\},\qquad
+ F(S)=\sum_{i\in V(G)} R(i,A(S)),\qquad
+ \Fopt=\min_{|S|=k} F(S).
+\]
+Here $n=|V(G)|$ excludes added leaves and $1\le k\le n-|Z|$. In the
+unpinned case put $F(\varnothing)=+\infty$. A forward greedy step adds a
+site giving the least new cost, hence starts at the best singleton when
+unpinned. An exchange optimum is a $k$-set for which replacing a single site
+by any unselected site cannot lower the cost. Write $F_g$ for the greedy
+cost. We compare costs directly, not after subtracting from a baseline.
+
+\begin{theorem}\label{thm:linear}
+For arbitrary conductances, ideal or finite-strength sites, and either
+choice of $Z$,
+\[
+ F_g\le [1+kn(k+|Z|)]\Fopt.
+\]
+For each fixed $k\ge2$ the order $n$ is necessary in both the pinned and
+unpinned cases, both for ideal sites and for equal positive finite strengths
+that may depend on $n$.
+Pinned examples can be weighted trees, and unpinned examples can be simple
+unweighted graphs. The lower bounds hold for all tie breaks.
+\end{theorem}
+
+\begin{theorem}\label{thm:sharp}
+Fix $k\ge2$. On simple unweighted graphs without a permanent ground the
+worst ratio $F_g/\Fopt$ has the following orders, with constants allowed
+to depend on $k$:
+\begin{itemize}
+\item $\Theta(n)$ on all graphs;
+\item $\Theta(\sqrt n)$ on trees, and separately on subcubic graphs;
+\item $\Theta(\sqrt{n/\log n})$ on subcubic trees.
+\end{itemize}
+These statements hold for ideal sites, and also in the worst case over
+finite strengths. The examples work for all sufficiently large $n$ and
+for every continuation after a greedy first choice.
+\end{theorem}
+
+\begin{theorem}\label{thm:pair}
+For $k=2$, any exchange optimum $S$ satisfies $F(S)\le14\Fopt$
+without a permanent ground and $F(S)\le21\Fopt$ with one. This remains
+true with arbitrary nonnegative client weights and arbitrary positive edge
+and contact conductances, including the ideal-contact limit.
+\end{theorem}
+
+The first theorem is proved in Sections~\ref{sec:linear}--\ref{sec:examples},
+the second in Section~\ref{sec:sharp}, and the third in Section~\ref{sec:pair}.
+Section~\ref{sec:mp} applies these results to two tightness questions for
+noise-corrupted leaders.
+
+\subsection*{Models and prior bounds}
+For an ideal nonempty ground set $A$, write $L_{-A}$ for the principal
+submatrix of the Laplacian with the rows and columns of $A$ removed.
+Then $F=\tr L_{-A}^{-1}$, with the empty trace interpreted as zero.
+Indeed the voltage at $i$ under unit injection there and zero potential
+on $A$ is the corresponding inverse diagonal entry. With a pin $z$,
+the Gaussian field with density on the free coordinates proportional to
+\[
+ \exp\!\left(-\frac12\sum_{\{i,j\}\in E}c_{ij}(X_i-X_j)^2\right),
+ \qquad X_z=0 ,
+\]
+has precision $L_{-\{z\}}$. Conditioning on any further observed coordinates
+leaves precision $L_{-A}$ by completing the square. Thus $F/n$ is the mean
+squared prediction error in \cite[(5), (7), (9)]{MS}. Theorem~9 of
+\cite{MS} states a greedy factor $(1-1/e)^{-1}$ for this \emph{error} and
+appeals immediately beforehand to the greedy theorem of
+Nemhauser, Wolsey and Fisher \cite{NWF}. We test the usual rule of taking
+the greatest marginal decrease. The example in Section~\ref{sec:examples}
+shows that the bound fails for that rule. As the statement does not specify
+pseudocode, we do not assert impossibility for all methods that might be
+called greedy. This does not affect supermodularity, the separate covering
+problem, or the bounded-treewidth algorithms in \cite{MS}.
+
+In a noisy consensus network without a permanent ground, the cost with
+finite strengths is $\tr (L+\operatorname{diag}(\kappa_v\mathbf1_{v\in S}))^{-1}$:
+the contact currents add exactly the indicated diagonal terms. This is
+twice the coherence of \cite{MP}. With ideal leaders, the inverse-trace
+problem also occurs in current-flow group closeness.
+Several known guarantees concern a \emph{reduction} from a reference
+trace or include an additive term: see \cite[Theorem~4]{CBP},
+\cite[Theorem~6.1]{Li}, \cite[Theorem~3.11]{XZ}, and
+\cite[Theorem~6]{FL}. They do not give a constant ratio of final costs
+in this model. Related work on signed Gaussian models \cite{JST} concerns
+diminishing returns for variance reductions. A companion paper \cite{K2}
+treats general-budget exchange algorithms. No result from that paper is
+required here.
+
+\section{A linear bound by assigning sites to optimal terminals}\label{sec:linear}
+We record three electrical facts. Wiring more grounds decreases
+resistance by the Dirichlet principle. The effective conductance
+$1/R(i,A)$ for $i\notin A$ is the minimum energy
+$\sum_{\{u,v\}} c_{uv}(f(u)-f(v))^2$ at $f(i)=1$, $f|_A=0$.
+Consequently, for nonempty $A,B$ with $i\notin A\cup B$,
+\begin{equation}\label{eq:cap}
+ \frac1{R(i,A\cup B)}\le \frac1{R(i,A)}+\frac1{R(i,B)}.
+\end{equation}
+Take the pointwise minimum of the two minimizing potentials, which
+lie in $[0,1]$. Its squared drop on each edge is at most the sum of
+their two squared drops. In particular, for $A\ne\varnothing$,
+$\min_{a\in A}R(i,a)\le |A|R(i,A)$, also when $i\in A$.
+
+For grounded inverse $P$ (extended by zero at grounds), $P_{ij}\ge0$
+by the minimum principle. Grounding $v\notin A$ changes it to
+\begin{equation}\label{eq:rank}
+ P_{ij}-P_{iv}P_{vj}/P_{vv},
+\end{equation}
+by cancellation of the potential at $v$. In the network with $A$ wired
+together, the pair resistance between $i,j$ is
+$P_{ii}+P_{jj}-2P_{ij}$. Nonnegativity, with the third vertex of any
+triple as ground, gives the resistance triangle inequality. In particular
+\begin{equation}\label{eq:tri}
+ R(i,A)\le R(i,j)+R(j,A)
+\end{equation}
+by the triangle inequality in the wired network and monotonicity.
+
+Finally, for an added terminal $v$, each client's gain equals
+$P_{vv}(P_{iv}/P_{vv})^2$. The ratio is the potential at $i$ when $v$
+is held at one and $A$ at zero. It lies in $[0,1]$ and decreases
+weakly as $A$ grows by the maximum principle. The same holds for
+$P_{vv}$, so the gain has diminishing returns. For unit client
+weights the gain from adding the site $v$ is at most
+\begin{equation}\label{eq:gain}
+ n R(v,A).
+\end{equation}
+For an ideal site this is immediate. For a leaf $v'$,
+$P_{iv'}=P_{iv}$ for clients $i$ and $P_{v'v'}=P_{vv}+1/\kappa_v$,
+so the same estimate holds with the original site on the right.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:linear}]
+Fix an optimal $k$-set $O$. Assign each client $i$ to a nearest
+terminal $a(i)$ of $A(O)$ in two-terminal resistance and write
+\[
+ e_i=R(i,a(i)),\qquad E=\sum_i e_i\le(k+|Z|)\Fopt
+\]
+by \eqref{eq:cap}. Write $m_a(A)$ for the gain in the total cost from
+grounding terminal $a$ in addition to $A$, zero when already grounded.
+If greedy selects site $u$ at a step with current ground set $A$,
+then after this step the gain of its assigned terminal is at most $ne_u$.
+Indeed if $a=a(u)$ was not yet grounded, greedy comparison with its site
+gives
+\[
+ m_a(A\cup\{u'\})\le m_{u'}(A\cup\{a\})\le nR(u,a).
+\]
+The first inequality compares the two finite costs after adjoining one
+terminal and subtracts the same cost with both adjoined; thus it holds
+even on the first step without a pin. The second is \eqref{eq:gain}.
+The bound persists at every later step.
+
+Suppose a selected site $v$ is assigned to a permanent ground or to
+the same terminal as a previously selected site $u$. In the first
+case its gain is at most $ne_v$. In the second, by monotonicity and
+the preceding bound it is at most
+$m_{a(v)}(A)+m_{v'}(A\cup\{a(v)\})\le n(e_u+e_v)$, where $A$
+now denotes the ground set just before choosing $v$. In both cases
+the gain is at most $nE$. Since it is the largest available gain,
+adjoining all of $O$ could reduce that current cost by at most $knE$,
+by diminishing returns. The final cost is at most $\Fopt+knE$.
+If neither case occurs, the $k$ selected sites represent all $k$
+optimal terminals outside $Z$. Their total remaining gain is at most
+$nE$, again sufficient.
+\end{proof}
+
+\section{Counterexamples with and without a pin}\label{sec:examples}
+\subsection*{A pinned Gaussian tree}
+Fix $m\ge4$. Connect the pin $z$ to a center $c$ by resistance
+$R=2m$. Connect $c$ to $a,b$ by two unit resistors. Each of $a,b$
+carries $m-1$ pendant edges of resistance $\delta=m^{-2}$. Call the
+anchor $a$ and its leaves one group of $m$ vertices, and likewise for
+$b$. Observe two coordinates beyond the pin. This means a budget of
+two free choices, or a total observed size of three if the mandatory pin
+is counted. If $z$ itself is an optional entry in the budget despite
+being deterministic, it has zero marginal gain and is never preferred.
+
+With the pin always grounded, the unnormalized costs after one
+additional observation are
+\[
+ \begin{aligned}
+ F(\{c\})&=2m+2(m-1)\delta,\\
+ F(\{a\})=F(\{b\})&=D+m(1+D)+2(m-1)\delta,\qquad
+ D=\frac{R}{R+1}.
+ \end{aligned}
+\]
+Indeed the center sees the pin and a selected anchor in parallel.
+The second value exceeds the first by $(R-m)/(R+1)>\delta$. Selecting
+a leaf instead of its anchor can save at most $\delta$: only that leaf
+can improve, since every other vertex reaches the leaf through the
+anchor. Thus $c$ is the unique greedy choice. Any second choice leaves
+an untouched group contributing at least $m$. By contrast,
+\[
+ F(\{a,b\})=\frac{R}{2R+1}+2(m-1)\delta
+ <\frac12+\frac2m .
+\]
+The ratio grows linearly with $m$; already $m=4$ exceeds
+$(1-1/e)^{-1}$. Dividing all values by $n$ as in \cite{MS} does not
+change any comparison. The inference from supermodularity to a
+multiplicative residual bound fails because the usual greedy guarantee
+is for the decrease $F(\varnothing)-F(S)$, not for $F(S)$ itself.
+
+For $m=4$ the exact greedy and optimal costs are $35/8$ and $115/136$,
+respectively, so the ratio is $119/23$. The accompanying Lean file
+\texttt{Grounding.lean} checks the inverse equations of the nine-dimensional
+pinned system and the comparisons over every singleton and ordered pair,
+including all greedy ties.
+
+For any fixed $k>2$ attach $k-2$ more leaves to $z$, each by resistance
+$100m^4$. These leaves contribute independently of the original tree.
+Greedy chooses all of them first, in arbitrary order, since the original
+tree has total unobserved cost below $10m^2$. Compare to the same
+leaves together with $a,b$. A further leaf at $z$ of resistance $\delta$
+can be added to realize either parity of $n$ without changing these
+arguments.
+
+For finite equal strengths $M$, denote the cost by $F_M$ and its ideal
+version by $F_\infty$. For every set with $A(S)\ne\varnothing$,
+\begin{equation}\label{eq:noise}
+ F_\infty(S)\le F_M(S)\le F_\infty(S)+n/M .
+\end{equation}
+Indeed the optimal unit flow from each client to ideal grounds has
+nonnegative final currents summing to one. Routing them through the new
+contacts adds at most $1/M$ energy by the minimum-energy principle.
+Taking $M=n^3$ preserves the guard choices and the strict comparison
+for $c$ and adds at most $n^{-2}$ to the exhibited upper bound on
+the attainable cost.
+
+\subsection*{Unit resistors and no pin}
+Fix $k\ge2$ and write $n=1+km+r$, $0\le r<k$. Join a central vertex
+$c$ by one edge to an anchor in each of $k$ disjoint $m$-cliques.
+Attach $r$ leaves directly to $c$. In a clique, distinct vertices have
+resistance $2/m$, since the Laplacian acts as $mI$ on the subspace
+of zero sum. Put $b_m=2(m-1)/m$. With ideal sites,
+\[
+ F(\{c\})=k(m+b_m)+r .
+\]
+Each anchor costs $(k-2)m+1+r$ more: the resistance to all vertices
+outside its clique increases by one and the resistance to each inside
+decreases by one. A nonanchor in that clique costs another
+$2(n-m)/m$ more, and any extra leaf costs $n-2$ more than $c$.
+So the first choice is forced. At least one clique has no selected
+site after any $k-1$ further choices, contributing at least $m$.
+Grounding the $k$ anchors instead costs
+\[
+ k b_m + 1/k + r(1+1/k)=O_k(1).
+\]
+With equal finite strengths $M$ every singleton cost increases by
+exactly $n/M$, since the one contact carries unit current. Again
+$M=n^3$ suffices by \eqref{eq:noise}. This proves the lower bounds
+of Theorem~\ref{thm:linear} and the unrestricted part of
+Theorem~\ref{thm:sharp}.
+
+\section{Sparse graphs and degree restrictions}\label{sec:sharp}
+We work without a pin. A current-coordinate argument related to the
+one for edge augmentation in \cite{K1} gives the upper bound. Here
+the objective counts individual vertex resistances to an absorbing
+set rather than all-pairs resistances after adding edges.
+
+\subsection*{Upper bounds}
+Let $D$ be the maximum pair resistance in the original unweighted graph.
+Drive a unit current between two vertices realizing $D$, with potential
+$f$ normalized to range from zero to $D$. The energy of $f$ is $D$.
+Every edge has drop at most one: for each positive drop, a potential
+level between its endpoints defines a cut with no incoming current and
+total outgoing current one.
+
+For any $k$ ideal sites, their potential levels leave an open subinterval
+of $[0,D]$ of length $b\ge D/(k+1)$ containing no such levels.
+On this interval take the continuous tent function of slope $1$ up to
+its midpoint and $-1$ thereafter, and zero outside. Composing with $f$
+gives a test potential of energy at most $D$ vanishing at every ground.
+For $b\ge8$, at least $b/4$ vertices have levels in the middle half of
+the interval: on a simple path from level zero to level $D$, the steps
+are of size at most one, so the middle half contains at least
+$b/2-1$ such vertices. Each sees a potential at least $b/4$, and hence
+has resistance at least $b^2/(16D)$ to the sites by the Dirichlet
+principle. Therefore
+\begin{equation}\label{eq:D}
+ \Fopt\ge D^2/[64(k+1)^3]\qquad(D\ge8(k+1)).
+\end{equation}
+This remains valid for finite strengths by monotonicity.
+
+Testing a potential supported at one unselected vertex gives the
+additional bound
+\[
+ \Fopt\ge\min_{|S|=k}\sum_{v\notin S}1/\deg v
+ \ge\frac{(n-k)^2}{2|E(G)|}.
+\]
+On trees and on subcubic graphs this is $\Omega_k(n)$.
+On subcubic trees the ball of radius $h$ about any vertex has at most
+$3\cdot2^h$ vertices. At least half the vertices are at distance greater
+than $\Floor{\log_2(n/(6k))}$ from every site. Pair resistances on
+a tree are distances, so \eqref{eq:cap} gives
+$\Fopt=\Omega_k(n\log n)$ in this case.
+
+Put $\kappa=\max_v\kappa_v$, using infinity for ideal sites.
+Greedy starts at a best singleton, so $F_g\le nD+n/\kappa$.
+For finite $\kappa$, every client sends its unit current through contacts
+of total conductance at most $k\kappa$, giving
+$\Fopt\ge n/(k\kappa)$ by Cauchy--Schwarz. Thus the second term costs
+at most a factor $k$. For $D\ge8(k+1)$, \eqref{eq:D} shows that
+$nD/\Fopt=O_k(n/\sqrt{\Fopt})$. For smaller $D$ the degree bound
+suffices. The asserted orders follow.
+
+\subsection*{A bounded-resistance room}
+We use the following elementary construction for the subcubic lower bound.
+\begin{lemma}\label{lem:room}
+Every sufficiently large order $b$ admits a connected simple graph
+of maximum degree three, with a vertex of degree at most two for
+attachment, and with resistance diameter bounded by an absolute constant.
+\end{lemma}
+\begin{proof}
+First take vertices $0,\ldots,a-1$ with directed arcs
+$i\to 2i,2i+1$ modulo $a$. Retain the underlying simple undirected
+graph. Each vertex has at most four neighbors since the directed
+indegree and outdegree are both two. To bound the resistance, start
+two walks at arbitrary vertices $s,t$, each independently choosing
+either outgoing arc with equal probability. The distribution $p_j^s$
+at time $j$ is the reduction modulo $a$ of the uniform measure on
+$2^j$ consecutive integers starting at $2^j s$. In particular,
+for $d_j=p_j^s-p_j^t$,
+\[
+ \|d_j\|_2\le
+ \begin{cases}
+ 2\cdot2^{-j/2},&2^j\le a,\\
+ 2\sqrt a/2^j,&2^j>a.
+ \end{cases}
+\]
+In the second case each mass differs from $1/a$ by at most $2^{-j}$.
+
+Send signed current $d_j(i)/2$ on each arc out of $i$, netting
+opposite currents and discarding loops. Its divergence is $d_j-d_{j+1}$
+and its Euclidean norm on the undirected edges is at most $\|d_j\|_2$
+by $(u-v)^2\le2u^2+2v^2$. Summing over $j\ge0$ converges in norm to
+a unit flow from $s$ to $t$ with bounded norm, by the geometric series.
+This also proves connectivity. The minimum-energy principle gives the
+required absolute resistance bound at degree four.
+
+Replace each vertex by a four-cycle, giving each incident edge a distinct
+port. The old flow lifts to the intercycle edges. In each cycle route its
+incident currents to a common vertex along paths of length at most two,
+choosing the actual source or sink there when appropriate. By Cauchy--Schwarz
+the internal energy per cycle is at most eight times the sum of squared
+incident currents, so total energy increases by at most a factor of
+seventeen. On a single cycle distances are at most two.
+Use $a=\Floor{b/4}$; the loop discarded at zero leaves a free port.
+Append a path of $b-4a$ new vertices there, using its end, or the port
+itself, for attachment. The resistance diameter increases by at most
+three.
+\end{proof}
+
+\subsection*{Lower bounds for every large order}
+Start with a path of $k$ vertices. At each of these attach an arm of
+length $d$ ending at a port in a disjoint connected room of $m$ vertices.
+Thus an arm including its room contributes $m+d-1$ new vertices.
+Use
+\[
+ m=\Floor{(n-k)/k}-d+1
+\]
+and append the remaining fewer than $k$ vertices to an end of the
+central path. Take the following rooms and lengths:
+\begin{itemize}
+\item for trees, stars with $d=\Floor{\sqrt n}$;
+\item for subcubic graphs, the rooms of Lemma~\ref{lem:room} with the
+same $d$;
+\item for subcubic trees, binary trees filled level by level, attached
+at the root, with $d=\Floor{\sqrt{n\log n}}$.
+\end{itemize}
+In all three cases $m\sim n/k$. Each arm, room included, has fewer
+than $n/2$ vertices. For any vertex $v$ in it, let $u$ be the attachment
+to the central path. For outsiders, resistance to $v$ exceeds resistance
+to $u$ by $R(u,v)>0$ because $u$ separates the arm. For insiders it
+can decrease by at most that amount by the triangle inequality.
+Consequently no first greedy choice lies in any arm. Equal finite
+strengths do not change this singleton comparison.
+
+Some arm remains unselected after the final $k-1$ choices, so $F_g\ge md$.
+Instead choose all room ports. With ideal sites this costs
+$O_k(mD_0+d^2)$, where $D_0$ bounds the intrinsic resistance diameter
+of a room: count each room separately, the $O_k(d)$ interior path
+vertices at distance at most $d$, and the $O_k(1)$ central vertices
+within $d+O_k(1)$ of a port. Here $D_0=O(1)$ in the first two cases
+and $D_0=O(\log n)$ in the third. Take $M=n^3$ for finite strengths
+and use \eqref{eq:noise}. This proves Theorem~\ref{thm:sharp}.
+
+\section{A two-site exchange inequality}\label{sec:pair}
+We prove Theorem~\ref{thm:pair} for arbitrary nonnegative client
+weights $w_i$, using the weighted objective $\sum_i w_iR(i,A(S))$.
+In this section identify a choice with its terminal in the expanded
+network, whether the site itself or its added leaf. Let $S=\{x,y\}$
+be exchange optimal and $O=\{a,b\}$ optimal. If $S\cap O\ne\varnothing$
+the conclusion is immediate by one exchange, so suppose the sets are
+disjoint.
+
+For $v\in\{a,b\}$ put
+\[
+ h_v=R(v,S\cup Z),\qquad
+ \Delta_{vx}=R(v,\{y\}\cup Z)-h_v,\qquad
+ u_v=\frac{\min(\Delta_{vx},\Delta_{vy})}{h_v},
+\]
+with the symmetric definition for $\Delta_{vy}$. The denominators are
+positive. By \eqref{eq:cap} applied to $\{x\}\cup Z$ and $\{y\}\cup Z$,
+the smaller resistance to these two sets is at most $2h_v$.
+Thus $0\le u_v\le1$.
+
+Let $g_a$ be the smaller resistance of $a$ to ground when replacing
+either $x$ or $y$ by $b$, always keeping $Z$ grounded. Define $g_b$
+symmetrically. We claim
+\begin{equation}\label{eq:g}
+ g_a\le h_a\left(1+\frac{u_a}{1+u_b}\right),\qquad
+ g_b\le h_b\left(1+\frac{u_b}{1+u_a}\right).
+\end{equation}
+Relabel so that $\Delta_{ax}=u_a h_a$. Take $P$ to be the inverse
+with only $\{y\}\cup Z$ grounded. By \eqref{eq:rank},
+$\Delta_{vx}=P_{vx}^2/P_{xx}$. Since the inverse after grounding $x$
+is entrywise nonnegative,
+\[
+ P_{ab}\ge P_{ax}P_{xb}/P_{xx}=\sqrt{\Delta_{ax}\Delta_{bx}} .
+\]
+Grounding $b$ instead of $x$ gives
+\[
+ g_a\le P_{aa}-P_{ab}^2/P_{bb}
+ \le h_a+\Delta_{ax}\frac{h_b}{h_b+\Delta_{bx}}
+ \le h_a+\frac{u_a h_a}{1+u_b}.
+\]
+The other estimate follows by symmetry. This calculation uses the
+shared rank-one increment: removing a site that matters to both
+optimal terminals also increases the benefit of grounding one of them.
+
+Assign each client to a nearest member of $O\cup Z$ and let $W_v$ be
+the total weight assigned to $v$. Write $E$ for the weighted sum of
+distances to assigned terminals. By \eqref{eq:cap},
+$E\le(2+|Z|)\Fopt$. Write $F=F(S)$. The wired triangle inequality
+\eqref{eq:tri} gives
+\[
+ W_a h_a+W_b h_b\le F+E .
+\]
+In the exchange giving $g_a$, clients assigned to $b$ or $Z$ cost
+at most their assignment distances; for clients assigned to $a$
+the extra cost is at most $g_a$ per unit weight. Exchange optimality
+implies $F-E\le W_a g_a$ and likewise $F-E\le W_b g_b$.
+If $F>E$, \eqref{eq:g} now yields
+\[
+ F+E\ge(F-E)\frac{2+u_a+u_b}{1+u_a+u_b}
+ \ge \frac43(F-E).
+\]
+Therefore $F\le7E$ in all cases. This proves Theorem~\ref{thm:pair}.
+
+\section{Two shifted guarantees for finite-strength leaders}\label{sec:mp}
+Here we take the precise conventions of Mackin and Patterson
+\cite[(LS), (2), Theorems~3 and~4]{MP}. There is no pin, all sites have
+finite positive strengths, and all client weights are one. Set
+\[
+ Q_S=L+\operatorname{diag}(\kappa_v\mathbf1_{v\in S}),\quad
+ H(S)=\tfrac12\tr Q_S^{-1},\quad
+ \Hopt=\min_{|S|=k}H(S),\quad B=\max_v\tr Q_{\{v\}}^{-1}.
+\]
+In particular $B$ is \emph{twice} the worst singleton coherence.
+For nonempty $S$, their $f(S)$ is $2(B-H(S))$.
+The relative loss in their shifted objective is therefore
+\[
+ \eta(S)=1-\frac{f(S)}{\max_{|T|\le k} f(T)}
+         =\frac{H(S)-\Hopt}{B-\Hopt}.
+\]
+The questions following (12) and (14) in \cite{MP} ask whether the
+respective guarantees are tight for this objective. In terms of $\eta$,
+(12) gives $(1-1/k)^k$ and its weaker uniform version $1/e$, while
+(14) gives $(k-1)/(2k-1)$. Both algorithms are exact at $k=1$.
+
+\begin{theorem}\label{thm:shifted}
+For $k\ge2$ let $S_g$ be a forward greedy set and $S_s$ any exchange
+optimum of size $k$. Then
+\[
+ \eta(S_g)\le\frac12(1-1/k)^{k-1}\le\frac14<\frac1e ,
+\quad
+ \eta(S_s)\le
+ \begin{cases}
+ 13/40,& k=2,\\
+ k/[2(2k-1)],& k\ge3.
+ \end{cases}
+\]
+The swap bounds are strictly below $(k-1)/(2k-1)$. The greedy
+bound is strictly below $(1-1/k)^k$ for $k\ge3$, and its value $1/4$
+at $k=2$ is the supremum over finite instances.
+\end{theorem}
+\begin{proof}
+For nonempty $S$ and $y\notin S$, put
+$m_y(S)=H(S)-H(S\cup\{y\})$. By diminishing returns, for any
+optimal $O$,
+\begin{equation}\label{eq:sum}
+ H(S)-\Hopt\le\sum_{y\in O\setminus S}m_y(S).
+\end{equation}
+Greedy starts at cost at most $B/2$ and each further step shrinks
+the gap to $\Hopt$ by a factor at most $1-1/k$. If no improving
+addition is possible, \eqref{eq:sum} already certifies optimality.
+Use $(B/2-\Hopt)/(B-\Hopt)\le1/2$ and
+$(1+1/(k-1))^{k-1}\ge2$. For $k\ge3$ one has $1-1/k>1/2$.
+
+For sharpness take the unpinned example of Section~\ref{sec:examples}
+with two $m$-cliques, no extra leaves, $n=2m+1$ and $\kappa_v=n^3$
+for every $v$. Every singleton has trace $2m+O(1)$, so $B=2m+O(1)$.
+Greedy first selects $c$. Its final trace is at least $m$ and at most
+$m+O(1)$, by choosing an anchor second and applying \eqref{eq:noise}.
+Grounding at both anchors gives $\Hopt=O(1)$. Since coherence is half
+the trace, $\eta(S_g)\to1/4$ as $m\to\infty$.
+
+Now fix $S=S_s$ and $y\notin S$. By exchange optimality, removing
+any $x\in S$ from $S\cup\{y\}$ increases $H$ by at least $m_y(S)$.
+The sum of these $k$ individual increases is at most
+$H(\{y\})-H(S\cup\{y\})$: removing all of $S$ one at a time can
+only increase the successive removal costs by diminishing returns.
+It follows that
+\[
+ (k-1)m_y(S)\le H(\{y\})-H(S)\le B/2-H(S).
+\]
+Sum over $O\setminus S$ and apply \eqref{eq:sum} to obtain
+\[
+ (2k-1)(H(S)-\Hopt)\le k(B/2-\Hopt).
+\]
+This proves the bound for $k\ge3$. For $k=2$ put $r=\Hopt/B$.
+The last inequality and Theorem~\ref{thm:pair} give
+\[
+ \eta(S)\le
+ \min\left\{\frac{1-2r}{3(1-r)},\frac{13r}{1-r}\right\}
+ \le\frac{13}{40}.
+\]
+The two functions are decreasing and increasing respectively on
+$[0,1/2]$ and meet at $r=1/41$.
+\end{proof}
+
+The bound for $S_g$ and the divergent examples are compatible: the
+shift $B$ can dominate $\Hopt$. The pair bound, by contrast, controls
+the unshifted cost. It holds at every exchange optimum, without an
+assumption on the initialization or the number of exchanges needed
+to reach one.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{10}
+
+\bibitem{K1}
+E.~Choudhary,
+\emph{Kirchhoff-index augmentation I: Sharp worst-case bounds for greedy
+and batch lookahead}, companion manuscript, 2026.
+
+\bibitem{K2}
+E.~Choudhary,
+\emph{Kirchhoff-index augmentation II: Constant approximations with
+exact edge budgets}, companion manuscript, 2026.
+
+\bibitem{CBP}
+A.~Clark, L.~Bushnell and R.~Poovendran,
+\emph{A supermodular optimization framework for leader selection under
+link noise in linear multi-agent systems},
+\href{https://arxiv.org/abs/1208.0946v1}{arXiv:1208.0946v1}, 2012.
+
+\bibitem{FL}
+M.~Fornace and M.~Lindsey,
+\emph{Column and row subset selection using nuclear scores:
+algorithms and theory for Nystr\"om approximation, CUR decomposition,
+and graph Laplacian reduction},
+\href{https://arxiv.org/abs/2407.01698v2}{arXiv:2407.01698v2}.
+
+\bibitem{JST}
+S.~Jain, A.~Seth and Y.~Tomar,
+\emph{Signed precision graphs and diminishing returns of Gaussian
+measurements},
+\href{https://arxiv.org/abs/2612.10331v1}{arXiv:2612.10331v1}, 2026.
+
+\bibitem{Li}
+H.~Li, R.~Peng, L.~Shan, Y.~Yi and Z.~Zhang,
+\emph{Current flow group closeness centrality for complex networks},
+\href{https://arxiv.org/abs/1802.02556v2}{arXiv:1802.02556v2}.
+
+\bibitem{MP}
+E.~Mackin and S.~Patterson,
+\emph{Submodular optimization for consensus networks with noise-corrupted
+leaders},
+\href{https://arxiv.org/abs/1712.08212v1}{arXiv:1712.08212v1}, 2017.
+
+\bibitem{MS}
+S.~Mahalanabis and D.~\v Stefankovi\v c,
+\emph{Subset selection for Gaussian Markov random fields},
+\href{https://arxiv.org/abs/1209.5991v1}{arXiv:1209.5991v1}, 2012.
+
+\bibitem{NWF}
+G.~L. Nemhauser, L.~A. Wolsey and M.~L. Fisher,
+\emph{An analysis of approximations for maximizing submodular set
+functions---I}, Math. Programming \textbf{14} (1978), 265--294,
+\href{https://doi.org/10.1007/BF01588971}{doi:10.1007/BF01588971}.
+
+\bibitem{XZ}
+H.~Xia and Z.~Zhang,
+\emph{Fast maximization of current flow group closeness centrality},
+\href{https://arxiv.org/abs/2504.04472v1}{arXiv:2504.04472v1}, 2025.
+
+\end{thebibliography}
+\end{document}

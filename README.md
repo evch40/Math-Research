@@ -73,6 +73,12 @@ For planar point defects on a known uniform background, one designed positive il
 
 [Paper (PDF)](positive-probe/PositiveProbe.pdf) · [LaTeX](positive-probe/PositiveProbe.tex) · [Lean: finite moment theorem](positive-probe/HyperbolicCross.lean) · [Reconstruction](positive-probe/prony.py)
 
+## [Greedy grounding and leader selection](greedy-grounding/)
+
+In a Gaussian field pinned at one vertex, which additional observations minimize the total variance left over? On a ten-vertex tree, choosing the greatest immediate decrease gives $119/23$ times the optimal remaining error at budget two. This rules out the ordinary forward-greedy interpretation of [Mahalanabis and Štefankovič, Theorem 9](https://arxiv.org/pdf/1209.5991v1#page=8). The paper also proves sharp worst-case growth rates and distinguishes residual error from normalized gain. [Lean](greedy-grounding/Lean/) checks the finite example under every tie break.
+
+[Paper (PDF)](greedy-grounding/GreedyGrounding.pdf) · [LaTeX](greedy-grounding/GreedyGrounding.tex) · [Exact check](greedy-grounding/verify.py)
+
 ## Acknowledgment
 
 ChatGPT 6.3 Astra was used in the development of this research.

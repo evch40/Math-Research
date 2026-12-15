@@ -55,6 +55,12 @@ For any finite set of homodyne angles there are orthogonal pure states, related 
 
 [Earlier finite-energy proof (PDF)](finite-energy-pauli/FiniteEnergy.pdf) · [LaTeX](finite-energy-pauli/FiniteEnergy.tex)
 
+## [Optimal angular dimension in multimode homodyne tomography](angular-dimension/)
+
+For joint measurements in $d$ modes, the smallest possible Hausdorff and packing dimensions of a closed angular set are $\min(d,\lfloor\log_3(2r-1)\rfloor)$ for comparing states of rank at most $r$, and $\min(d,\lfloor\log_3(2r+1)\rfloor)$ against arbitrary competing states. No moment or separability assumptions are required. The paper also gives a one-bit-per-copy consistency theorem and a connected phase path for pure-state certification.
+
+[Paper (PDF)](angular-dimension/AngularDimension.pdf) · [LaTeX](angular-dimension/AngularDimension.tex) · [Lean: signed jet bounds](angular-dimension/Lean/AngularJet.lean)
+
 ## [Sharp moment thresholds for quadrature tomography at bounded rank](rank-moments/)
 
 For any nondense family of directions whose closure has positive measure, the sharp absolute-moment threshold is $2r-2$ for comparing two states of rank at most $r$, and $2r-1$ if the competing state has unrestricted rank. One measured direction with that finite moment suffices. Without such a bound, every nondense family admits an indistinguishable pure state and rank-two state with orthogonal supports.

@@ -1,0 +1,789 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Optimal angular dimension in multimode homodyne tomography},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T_\pi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dpak}{\dim_{\mathrm P}}
+\newcommand{\dbox}{\overline{\dim}_{\mathrm B}}
+\newcommand{\dhaus}{\dim_{\mathrm H}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_2}
+\newcommand{\hs}{H^{1/2}}
+\newcommand{\hneg}{H^{-1/2}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cct}{C_c^\infty}
+\newcommand{\W}{\mathcal W}
+\newcommand{\meas}{\mathcal M}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\partial_x}
+\newcommand{\Wt}{\operatorname{Wr}}
+\newcommand{\ang}{\Theta}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Cas}{\mathcal S}
+\newcommand{\jb}[2]{\langle #1,#2\rangle_J}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\J}{\mathcal J}
+\newcommand{\D}{\mathcal D}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\kerf}{\mathsf K}
+\newcommand{\vv}{\varphi}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\locs}{\mathsf S}
+\newcommand{\Tr}{\operatorname{tr}}
+\title[Optimal angular dimension in homodyne tomography]{Optimal angular dimension in multimode\\ homodyne tomography}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+How thin can a closed set of local oscillator phases be if joint
+homodyne data are to determine every state of rank at most $r$ in
+$d$ modes? The minimum Hausdorff and packing dimensions are both
+$\min(d,\lfloor\log_3(2r-1)\rfloor)$. If the competing state may
+have arbitrary rank, replace $2r-1$ by $2r+1$. No moment or
+separability assumption is required. The base three comes from
+an exact inertia bound for kernels invisible on a union of angular
+slabs: Gaussian tests force analyticity, and a matrix of mixed
+derivatives has an invertible anti-diagonal of length at least
+$3^d$. The optimal dimensions can be attained using one binary
+observation per setting on independent copies, with almost sure
+trace-norm consistency. For pure states against arbitrary competitors
+we also obtain a single continuously differentiable curve of
+settings with total local phase variation arbitrarily close to the
+necessary $d\pi$.
+\end{abstract}
+\maketitle
+
+\section{Angular sets and the rank threshold}
+
+Let $\HH_d=L^2(\R^d;\C)$, with position $Q_j$ and momentum
+$P_j=-\ii\partial_j$ in mode $j$. A state is a positive trace-class
+operator of trace one. A setting $\theta\in\T^d$, where
+$\T=\R/\pi\mathbb Z$, measures the \emph{joint} law of the commuting
+observables
+\[
+  X_{j,\theta_j}=Q_j\cos\theta_j+P_j\sin\theta_j,
+       \qquad 1\le j\le d.
+\]
+Changing an angle representative by $\pi$ just reflects that
+outcome. Write $\nu_{\rho,\theta}$ for the law, extending by
+linearity to trace-class operators. All comparisons use the same
+representatives. For $\Omega\subseteq\T^d$, write
+$\rho\sim_\Omega\sigma$ if the laws agree at every setting in
+$\Omega$. This is unchanged by taking the closure, by strong
+continuity of the oscillator rotations in local coordinates.
+
+Call $\Omega$ \emph{$r$-complete} if $\rho\sim_\Omega\sigma$ implies
+$\rho=\sigma$ whenever both states have rank at most $r$.
+Call it \emph{strictly $r$-complete} if only $\rho$ is assumed to
+have rank at most $r$. These are statements about every state in
+the indicated class, including entangled states. Throughout, $d,r$
+are positive integers.
+Set
+\begin{equation}\label{values}
+ k_{\rm ord}=\min\{d,\lfloor\log_3(2r-1)\rfloor\},\qquad
+ k_{\rm str}=\min\{d,\lfloor\log_3(2r+1)\rfloor\}.
+\end{equation}
+
+\begin{theorem}[Optimal angular dimension]\label{main}
+Use $k=k_{\rm ord}$ for $r$-completeness and $k=k_{\rm str}$
+for strict $r$-completeness.
+\begin{enumerate}
+\item Every closed set with the designated property projects onto
+the full angular torus in every choice of $k$ coordinates.
+\item There is such a closed set consisting of
+\[
+    \locs_k=\{\theta\in\T^d:\#\{j:\theta_j\ne0\}\le k\}
+\]
+and at most countably many further points, only finitely many
+outside each neighborhood of $\locs_k$.
+\end{enumerate}
+Thus in either problem $k$ is the minimum Hausdorff dimension
+and also the minimum packing dimension. For $k>0$ the construction
+has finite positive $k$-dimensional Hausdorff measure.
+\end{theorem}
+
+The dimension assertions follow from the two parts by coordinate
+projection and countable stability. It matters that dimension is
+taken after closure: even a countable dense set determines all states.
+For instance, independently of $d$, pure states can be determined
+among pure states with one accumulation setting, but their certification
+against arbitrary states requires dimension at least one.
+Dimension one suffices even for strict completeness through rank
+three. By contrast, strict completeness at rank four already requires
+all two-coordinate projections when $d\ge2$.
+
+We prove a sampling version in Theorem~\ref{binary}: a deterministic,
+nonadaptive design uses one bit from a bounded rectangular window
+on a fresh copy at each setting. We also give a connected design
+in Theorem~\ref{path} for strict completeness at rank one. The latter
+concerns the geometry of the full-law measurement set, not the total
+travel of a sequence of statistical trials.
+
+\subsection*{Background}
+We use the rank distinction of Baldwin, Deutsch and Kalev
+\cite{BDK}, in an infinite-dimensional setting without exceptional
+states. For full state tomography the Weyl criterion of Kiukas and
+Schultz \cite{KS} gives the need for density; see also \cite{KLP}
+in one mode. For the local joint measurements here each setting
+samples a product of lines in phase space. In one mode the rank-three
+construction of \cite{RM} shows that density is necessary already for
+strict completeness at rank one. In the ordinary pure-state problem,
+\cite{FH} excludes finite sets and \cite{ST} gives a one-bit design
+with just one accumulation angle. These one-mode results do not give
+the angular dimension for entangled states. The main point here is a
+matching lower bound on the sign counts of a multimode invisible
+operator, followed by conditioning and a thinning argument. We include
+the one-mode kernel calculation so that the dimension theorem does not
+depend on a regularity or continuation result from those papers.
+
+\section{Invisible operators and angular gaps}\label{invisible}
+
+Call a self-adjoint trace-class operator $K$ invisible on a set if
+$\nu_{K,\theta}=0$ there. Write $n_+(K),n_-(K)$ for the dimensions of
+its positive and negative spectral subspaces, allowing infinity.
+For $K=\rho-\sigma$, $n_+(K)\le\rank\rho$ and
+$n_-(K)\le\rank\sigma$, by restriction to the respective kernels.
+Conversely every nonzero invisible operator on a nonempty set gives
+indistinguishable states by dividing its two sign parts by their
+common positive trace.
+
+Let $K(x,y)$ denote its kernel. Fix the representative from the
+spectral expansion
+\begin{equation}\label{spectral}
+ K(x,y)=\sum_j s_j f_j(x)\overline{f_j(y)},\qquad
+ F(x)=(f_j(x))_j,\qquad s_j=\pm1,\quad \|F\|_2^2=\|K\|_1 ,
+\end{equation}
+where the $f_j$ are orthogonal eigenfunctions scaled by the square
+roots of the nonzero absolute eigenvalues, and $\|\cdot\|_1$ on
+operators denotes the trace norm. Define
+\[
+ K_h(x)=K(x+h/2,x-h/2),\qquad
+ \widehat K_h(\xi)=\int e^{-\ii x\cdot\xi}K_h(x)\,dx.
+\]
+The sections depend continuously on $h$ in $L^1$, with norms bounded
+by $\|K\|_1$, by translation continuity and Cauchy--Schwarz. The
+Weyl translation formula gives
+\begin{equation}\label{weyl}
+ \widehat K_h(\xi)=
+ \tr\big(K\exp[-\ii(\xi\cdot Q-h\cdot P)]\big).
+\end{equation}
+Indeed the exponential acts by
+$u(y)\mapsto e^{-\ii\xi\cdot(y+h/2)}u(y+h)$.
+Thus a setting records these values when each
+$(\xi_j,-h_j)$ lies on the line of direction $\theta_j$.
+This also proves sufficiency of all settings: zero transforms give
+zero sections and hence zero kernel.
+
+\begin{lemma}[A one-mode gap, cf.\ {\cite[Section 2]{RM}}]\label{gap}
+For every nonempty open arc $G\subset\T$ there is a trace-class
+operator of sign counts $(2,1)$ invisible outside $G$.
+\end{lemma}
+\begin{proof}
+Take real solutions $u,v$ of $y''+x^2y=0$ with initial data
+$(1,0),(0,1)$ respectively at zero, so $uv'-u'v=1$.
+They are entire. On $x\ge1$ write $y=x^{-1/2}w(x^2/2)$.
+Then $w''+(1+3/(16t^2))w=0$ in $t=x^2/2$ and the energy
+$|w|^2+|w'|^2$ is bounded by Gr\"onwall. Reflection handles the
+other end. Consequently $u^2,uv,v^2$ are in $L^2$ and are independent
+since $v/u$ varies on a neighborhood of zero. The kernel
+\[
+   -D(x,y)^2,\qquad D(x,y)=v(x)u(y)-u(x)v(y)
+\]
+has an anti-diagonal coefficient matrix in that basis with entries
+$-1,2,-1$. Congruence gives sign counts $(2,1)$.
+
+For $h>0$, put $Y(s)=D(z+s,z-h/2)$ on $[-h/2,h/2]$.
+It starts at $(Y,Y')=(0,1)$ and satisfies
+$Y''+z^2Y=-(2zs+s^2)Y$. Its integral equation is
+\[
+ Y(s)=\frac{\sin(z(s+h/2))}{z}-
+ \int_{-h/2}^s\frac{\sin(z(s-a))}{z}(2za+a^2)Y(a)\,da.
+\]
+For $|z|\ge1$, applying Gr\"onwall to
+$|z|e^{-|\operatorname{Im}z|(s+h/2)}|Y(s)|$ bounds this expression by
+a constant depending only on $h$. Thus the squared section on the
+complex line is bounded by
+$C_h(1+|z|)^{-2}e^{2|h||\operatorname{Im}z|}$; use antisymmetry for
+negative $h$. Shifting the Fourier contour down or up by $\ii R$
+(the vertical sides tend to zero first) gives vanishing when
+$|\xi|>2|h|$, by letting $R\to\infty$. The zero section at $h=0$
+is immediate. By \eqref{weyl} all laws of $Q+tP$ vanish for
+$|t|<1/2$, including at frequency zero.
+
+Rotate the axes to put the vertical direction in $G$, so all desired
+directions are represented by $Q+tP$ with $|t|$ bounded. Conjugate
+using the unitary dilation $S_L f(x)=L^{-1/2}f(x/L)$, for which
+$S_L^*(Q+tP)S_L=L(Q+tL^{-2}P)$, and take $L$ sufficiently large.
+Undo the rotation.
+\end{proof}
+
+\begin{proposition}[Projection obstruction]\label{product}
+Suppose the closure of the projection onto some $s\ge1$ coordinates
+is not $\T^s$. There is a nonzero invisible operator with sign counts
+\[
+             \left(\frac{3^s+1}{2},\,\frac{3^s-1}{2}\right).
+\]
+\end{proposition}
+\begin{proof}
+Choose a product of $s$ open arcs in the missing region and tensor
+their gap operators. On the remaining coordinates use a pure state.
+Every measured product law vanishes in at least one factor. The sum
+of the sign counts is $3^s$ and their difference is $1$ by
+multiplicativity.
+\end{proof}
+Taking $s=k$ proves the necessity in Theorem~\ref{main} for $k>0$;
+the case $k=0$ asserts no projection restriction beyond nonemptiness.
+
+\section{The slab inequality}
+
+A slab is a set of the form $\{\theta:\theta_j\in I_j\}$, with
+no restriction in the other coordinates. In this section let
+\begin{equation}\label{cross}
+ \Gamma=\bigcup_{j=1}^d\{\theta:\theta_j\in I_j\}
+\end{equation}
+where each $I_j$ is a nonempty open arc. Their widths can be
+arbitrarily small.
+
+\begin{theorem}[Sharp slab inequality]\label{slab}
+Every nonzero operator invisible on $\Gamma$ satisfies
+\[
+ n_++n_-\ \ge\ 3^d,\qquad
+ \min(n_+,n_-)\ \ge\ \frac{3^d-1}{2}.
+\]
+If $d\ge2$ and $q=\min(n_+,n_-)$ is finite, then the total rank is
+finite, in fact at most $q^2$. The two lower bounds are attained
+simultaneously if $\Gamma$ is not dense.
+\end{theorem}
+
+Rotate the coordinates independently so that each $I_j$ contains all
+directions of $Q_j+tP_j$ for $|t|<1/C$, for a common $C>0$. By
+\eqref{weyl}, for all $h$,
+\begin{equation}\label{support}
+ \supp\widehat K_h\subseteq\prod_{j=1}^{d}[-C|h_j|,C|h_j|],
+ \qquad K_h=0\text{ in }L^1\ \text{if some }h_j=0.
+\end{equation}
+In fact, if $|\xi_j|>C|h_j|$ one uses that slab and chooses every
+other angle freely. If the $j$th pair is zero, its direction
+can be chosen freely as well.
+
+\begin{lemma}\label{analytic}
+If \eqref{support} holds then $K$ sends every real translate of the
+standard Gaussian to a function with an entire representative.
+If $K$ has finite rank, its kernel has an entire representative in
+the $2d$ spatial variables.
+\end{lemma}
+\begin{proof}
+Fourier inversion gives a representative $K_h(z)$, entire in $z$,
+bounded by
+\begin{equation}\label{fourier}
+ |K_h(z)|\le (C/\pi)^d \|K_h\|_{L^1}
+          \prod_j|h_j|\exp\left(C\sum_j |h_j||\operatorname{Im}z_j|\right).
+\end{equation}
+This representative is jointly measurable since $\widehat K_h$
+is jointly continuous. For $c\in\R^d$ consider
+\[
+ \int_{\R^d} K_h(z-h/2)\exp\left(-\sum_j(z_j-h_j-c_j)^2\right)\,dh .
+\]
+It is entire by the Gaussian decay, locally uniformly in $z$, using
+$\|K_h\|_{L^1}\le\|K\|_1$. By Fubini and the change of variables
+$y=x-h$, it agrees at almost every real $x$ with the image under $K$
+of $e^{-|\cdot-c|^2}$. Rational translates of this Gaussian have dense
+linear span by continuity and the nonvanishing Fourier transform of the
+Gaussian. In finite rank their images therefore span the range.
+In \eqref{spectral} all $f_j$ can now be taken entire; the conjugate
+factor is extended as $\overline{f_j(\bar z)}$.
+\end{proof}
+
+\begin{lemma}\label{finite}
+For $d\ge2$, invisibility on $\Gamma$ and finite
+$q=\min(n_+,n_-)$ imply $\rank K\le q^2$.
+\end{lemma}
+\begin{proof}
+We may assume $K\ne0$, so $q\ge1$ by the trace condition.
+The space of coefficient vectors in \eqref{spectral} has the
+signed form given by the signs $s_j$. For almost every fixed value
+of a coordinate, the essential span of $F$ as the other coordinates
+vary is totally isotropic for this form. Indeed, the second assertion
+of \eqref{support} and a change of variables give
+\[
+ K((t,z),(t,w))=0\quad\text{for a.e. }(t,z,w)
+\]
+when the coordinate in question is written first. Pairwise
+orthogonality passes to the closed essential span, for example by
+integrating against a countable dense family of tests. Projection
+onto the smaller sign space is injective on any totally isotropic
+subspace, so its dimension is at most $q$.
+
+Write $(t,z)\in\R\times\R^{d-1}$. For almost every $z$ the essential
+span $B_z$ of $t\mapsto F(t,z)$ has dimension at most $q$, using a
+\emph{different} fixed coordinate and Fubini. For almost every such $z$, this
+vector function has a real analytic representative. Indeed the countably many images of rationally
+translated Gaussians in Lemma~\ref{analytic} are fixed linear
+functionals of $F(t,z)$. The coefficient map on $L^2$ sending $u$ to
+$(s_j\int\overline{f_j}u)_j$ is bounded with dense range by
+orthogonality. Thus the functionals separate points and a finite
+subfamily gives coordinates on $B_z$. The scalar representatives
+are analytic in $t$ outside a common exceptional set of $z$'s.
+
+For each such $z$, almost every $q$-tuple $(t_1,\ldots,t_q)$ gives
+vectors spanning $B_z$. If $\dim B_z=b>0$, some $b$-column determinant
+in those analytic coordinates is not identically zero and hence is
+nonzero almost everywhere. This assertion is measurable without any
+choice of basis: equivalently the distance of $F(t,z)$ from the span
+of the sampled vectors is zero for almost every $t$, and distances
+can be computed using countably many rational complex coefficients.
+By Fubini fix a single $q$-tuple working for almost every $z$, with
+each $t_i$ also satisfying the first paragraph. The essential span of
+all $F(t,z)$ lies in a sum of $q$ subspaces of dimension at most $q$.
+This span is the whole coefficient space by orthogonality of the
+nonzero $f_j$, giving the result.
+\end{proof}
+
+\begin{lemma}[Diagonal jets]\label{jets}
+Any nonzero finite-rank $K$ satisfying \eqref{support} has the two
+lower bounds of Theorem~\ref{slab}.
+\end{lemma}
+\begin{proof}
+Take the entire representative. Its sections on real points agree
+with the inversion formula for each $h$: the finite sum gives the
+$L^1$ representative for each translate, and both versions are
+continuous in the center. Fixing the other entries of $h$ and
+letting $h_j\to0$, we have $\|K_h\|_{L^1}\to0$. By
+\eqref{fourier} on the real axis $K_h=o(|h_j|)$ uniformly in the
+center. Thus in
+\[
+    K(y+h,y)=\sum_{\gamma\in\mathbb N_0^d} c_\gamma(y)h^\gamma
+\]
+every nonzero coefficient has $\gamma_j\ge2$ for \emph{all} $j$.
+Let $m$ be the lexicographically first index with $c_m$ not
+identically zero and choose a real $y_0$ with $c_m(y_0)\ne0$.
+Index a Hermitian matrix by $0\le\alpha_j,\beta_j\le m_j$, in
+lexicographic order, and put
+\[
+ W_{\alpha\beta}=\partial_x^\alpha\partial_y^\beta
+                     K(x,y)\big|_{x=y=y_0}.
+\]
+It is a signed Gram matrix of jets of the functions in
+\eqref{spectral}. Hence neither sign count can exceed that of $K$.
+All entries with $\alpha+\beta<_{\rm lex}m$ vanish. For
+$\alpha+\beta=m$ the entry is $(-1)^{|\beta|}m!\,c_m(y_0)$;
+any differentiation of a coefficient instead of a difference
+would require a lexicographically earlier term. The map
+$\alpha\mapsto m-\alpha$ reverses the order. So $W$ is nonsingular
+by its anti-diagonal and its first $\lfloor L/2\rfloor$ coordinates
+span a totally isotropic subspace, where
+$L=\prod_j(m_j+1)\ge3^d$. This gives the claimed bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{slab}]
+For $d\ge2$ combine Lemmas~\ref{finite} and \ref{jets} unless both
+sign counts are infinite. For $d=1$, the finite-rank case follows
+from Lemma~\ref{jets}; in infinite rank, trace zero suffices.
+Proposition~\ref{product} gives sharpness.
+\end{proof}
+
+\section{From slabs to coordinate planes}
+
+\begin{proposition}\label{thick}
+Every neighborhood of $\locs_k$ has the completeness property
+specified in Theorem~\ref{main}.
+\end{proposition}
+\begin{proof}
+By compactness it suffices to use the open set where at most $k$
+coordinates fall outside a fixed small open arc $I$ about zero.
+If $k=d$ this is the full torus. Otherwise proceed by induction on
+$d$, with $r$ and the choice of comparison fixed. In dimension one
+with $k=0$ the ordinary comparison has $r=1$ and follows from
+Theorem~\ref{slab}.
+
+For $d>k$, $d\ge2$, fix any single mode and any $\alpha\in I$
+in that mode. Write a state as $\rho=\sum_l|u_l\rangle\langle u_l|$
+with the number of summands its rank. After rotating the selected
+mode to $\alpha$, the unnormalized conditional operators at its
+outcome $x$ are
+\[
+  \rho_x=\sum_l |u_l(x,\cdot)\rangle\langle u_l(x,\cdot)| .
+\]
+They are trace class for almost every $x$ by Fubini and respect
+the rank bound. The same construction applies to the second state.
+Their traces agree almost everywhere by equality of the marginal.
+For a countable dense subset of the allowed settings on the remaining
+modes, their conditional laws agree on a common full-measure set of
+$x$'s: one may test on countably many rational boxes. Extend by
+continuity and, when the trace is nonzero, normalize. The induction
+hypothesis gives equality of these conditional states. In fact
+the smaller dimension uses $\min(k,d-1)$ free coordinates, just
+as required by \eqref{values}.
+
+Consequently the laws agree for \emph{every} setting on the
+remaining modes. Vary the selected mode and $\alpha$ to obtain
+invisibility of the difference on the entire union of slabs
+\eqref{cross}. For $k<d$, in the ordinary comparison $2r<3^d$,
+while in the strict comparison $2r<3^d-1$. In each case
+Theorem~\ref{slab} forces equality.
+\end{proof}
+
+\section{Finitely many tests at each scale}
+
+Let $\D_a$ be the positive operators of trace at most one and
+rank at most $a$, using $a=\infty$ to omit the rank bound.
+Give $\D_\infty$ the weak-star topology against compact operators
+and a compatible metric $d_*$, for instance a weighted sum of
+absolute matrix entry differences in a fixed countable basis
+with positive summable weights. This space is compact and
+metrizable by trace-class duality, or by diagonal extraction of
+matrix entries and the trace bound. Rank at most $a$ is closed
+by finite minors. Set $b=r$ in the ordinary problem and $b=\infty$
+in the strict one.
+
+For a setting and a bounded open box $D$ let $E_{\theta,D}$ be
+the outcome projection onto $D$. Use local real lifts of the
+angles. If two settings differ modulo $\pi$ in every coordinate,
+the product of the two projections is compact. Indeed, between
+their position representations the oscillator rotation has an
+integral kernel of constant modulus
+\[
+       \prod_j \big(2\pi|\sin(\theta_j-\theta'_j)|\big)^{-1/2}
+\]
+by the fractional Fourier formula, so the restriction between
+bounded boxes is Hilbert--Schmidt. The projections vary strongly
+continuously and the products vary in norm locally as long as all
+differences stay nonzero. This follows by dominated convergence
+for the restricted kernels, and by strong continuity of the
+unitaries and their adjoints on the two sides of a compact
+operator.
+
+\begin{lemma}[Finite separation]\label{tests}
+Let $U$ be open and satisfy the designated completeness property.
+For every $\delta>0$ there is a finite list of tests in $U$,
+with a positive margin $\eta$, separating all
+\[
+    (\rho,\sigma)\in\D_r\times\D_b,\qquad d_*(\rho,\sigma)\ge\delta.
+\]
+More precisely, each test has an open neighborhood of settings
+and finite box endpoints. For each such pair some test has an
+oriented probability difference greater than $\eta$ for every
+choice in its neighborhood, even when the two operators use
+different choices. The orientation may depend on the pair.
+\end{lemma}
+\begin{proof}
+Fix a pair. Completeness applies also to this subnormalized
+comparison because the masses are measured. Choose an angle and
+a bounded box where the probabilities differ. Orient the pair
+as $(\tau,\omega)$ to give a positive gap. By continuity take
+$L$ settings nearby in $U$, all coordinates separately distinct
+modulo $\pi$, with the sum of their gaps greater than $2$.
+Let $S$ be the sum of their box projections. Then $S^2-S$ is
+compact and varies in norm locally. So does
+\[
+ C(S)=(S-1)_+=(S^2-S)_+\,\max(1,S)^{-1}
+\]
+by continuous functional calculus, using strong continuity on
+the compact factor for the last multiplication. As $0\le C(S)\le S$,
+we have
+\[
+       \tr(S\tau)-1-\tr(C(S)\omega)>1 .
+\]
+This expression remains strictly positive, with a fixed margin,
+on neighborhoods of the pair and of the two lists of test parameters,
+allowing sums $S_1,S_2$ in the first and last terms respectively.
+Indeed $\tr(S_1\tau)$ is jointly lower semicontinuous: approximate
+it from below by finite sums of the positive quadratic forms of
+$\tau$ on $S_1^{1/2}$ applied to basis vectors. The last term is
+jointly continuous by compactness and norm continuity.
+
+Since $S_2\le1+C(S_2)$ the perturbed summed difference is bounded
+below by the same margin. In particular, on a product of open
+parameter neighborhoods there is an individual test with a
+uniform positive oriented gap for the given pair: otherwise
+choose the two parameters independently in each slot to make the
+sum smaller than the margin. One may take half the margin divided
+by $L$. A finite cover of the compact set of pairs and the minimum
+of the resulting positive bounds prove the assertion.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{main}]
+For each $m\ge1$ apply Lemma~\ref{tests} to the $1/m$-neighborhood
+of $\locs_k$ and $\delta=1/m$, using Proposition~\ref{thick}.
+Collect one setting from each prescribed neighborhood and add
+$\locs_k$. Since each stage is finite this is a closed set of the
+claimed form. Any distinct pair in the indicated classes is
+separated for all sufficiently large stages.
+\end{proof}
+
+\begin{theorem}[One bit per setting]\label{binary}
+For either comparison one can use a sequence of settings whose
+closure has the optimal dimensions in Theorem~\ref{main}. Each
+local angle can be chosen never to repeat. At each setting use
+an independent copy of the same state and retain only the
+indicator that the joint outcome belongs to a prescribed bounded
+box. There are estimators which converge in trace norm almost
+surely for every state of rank at most $r$. In the strict design,
+a decision whether the rank exceeds $r$ is eventually correct
+almost surely for every state. Both assertions hold with sufficiently
+small, trial-dependent deterministic errors in the angles and box endpoints that need
+not be reported to the estimator.
+\end{theorem}
+\begin{proof}
+Use the preceding stages. At stage $m$, repeat each of the
+finitely many tests sufficiently often to estimate its average
+success probability to within $\eta_m/8$ simultaneously with
+failure probability at most $2^{-m}$, where $\eta_m$ is the
+margin of Lemma~\ref{tests}. The variance of each average is at
+most $1/(4N)$ for $N$ repetitions, even with different success
+probabilities. Choose a different nominal setting on each trial,
+avoiding all previously used local angles in their respective
+coordinates. Give each trial a positive tolerance small enough
+that its permitted open parameter set stays inside the prescribed
+neighborhood and within distance $1/m$ of the skeleton in angle.
+Distinctness refers to the nominal design.
+
+Fix a countable trace-norm dense family of states of rank at
+most $r$, and for each trial a countable dense family of permitted
+parameter choices. At each completed stage look for a candidate
+state and choices whose predicted averages differ from the observed
+averages by less than $\eta_m/4$ at every test of that stage.
+Take the first fit in a fixed enumeration if one exists, and use a
+default state otherwise. This defines a measurable rule, without
+asserting a finite search bound. In the strict design declare rank
+greater than $r$ precisely when no fit exists. Retain each output
+until the next stage is complete.
+
+Almost surely all sufficiently late stages meet the stated sampling
+accuracy. At such a stage a target of rank at most $r$ has a fit
+by density and continuity. Every fit has $d_*$-distance less than
+$1/m$ from the target by the uniform oriented gap, which persists
+under averaging. This last assertion holds for an arbitrary
+target in the strict design. If its rank exceeds $r$, it has
+positive $d_*$-distance from the compact set $\D_r$, so eventually
+no fit is possible.
+
+For states, convergence in $d_*$ to a state implies convergence
+in trace norm. Indeed the compression to a fixed finite-dimensional
+projection $P$ converges in norm, the complementary trace can be
+made small by first taking $P$ large for the limit, and
+\[
+ \|P\rho(1-P)\|_1\le
+   \sqrt{\tr(P\rho)\,\tr((1-P)\rho)}
+\]
+by Hilbert--Schmidt Cauchy--Schwarz. This proves consistency.
+The closure has the indicated upper dimensions by construction;
+it must also meet the lower bound, since indistinguishable states
+in the designated comparison would give the same data law and
+contradict either consistency or the rank decision.
+\end{proof}
+
+This is a pointwise assertion on independent preparations. It
+does not give a uniform error rate, or a reconstruction algorithm
+of bounded complexity. The compact-product argument uses bounded
+windows, unlike the escaping half-line tests in \cite{ST}.
+
+\section{A path of nearly minimal phase variation}
+
+The isolated settings in Theorem~\ref{main} need not form a connected
+set. In the pure-state certification problem we give a different
+construction. Length here is the sum of the variations of the local
+angles, measured on circles of circumference $\pi$.
+
+\begin{theorem}\label{path}
+For every $d$ and $\varepsilon>0$ there is a closed $C^1$ path
+in $\T^d$ of length at most $d\pi+\varepsilon$ whose image is
+strictly $1$-complete. Every continuous path with that property
+has length at least $d\pi$.
+\end{theorem}
+
+The lower bound follows from Theorem~\ref{main} by projection.
+For $d=1$ a single circuit suffices. Our proof for several modes
+uses the following support observation. For a tuple $a$ write
+$U_a$ for the product of oscillator rotations so that the measured
+density of a unit vector $f$ is $|U_a f|^2$ in position coordinates.
+A countable angle set has the \emph{overlap property} if for any
+two nonzero vectors $f,g$ some setting $a$ satisfies
+$|U_a f|\,|U_a g|\ne0$ on a set of positive measure.
+
+\begin{lemma}\label{tree}
+There is a strictly decreasing sequence of one-mode angles tending
+to zero from above such that every tail has the overlap property.
+Also, if a countable set $A$ has this property and $B_a$ has it
+in one more mode for each $a\in A$, then
+$\bigcup_{a\in A}\{a\}\times B_a$ has it in the combined system.
+\end{lemma}
+\begin{proof}
+Use the ordinary $d=r=1$ finite-stage construction, placing all
+angles on the positive side by taking a small open interval tending
+to zero at each stage. Any such interval suffices by
+Theorem~\ref{slab}, and it may be chosen below all previous angles.
+Thus every tail determines pure states. Disjoint supports at all
+these settings would imply that the two nonzero vectors are orthogonal
+by unitarity. Their normalized sum and difference would have equal
+laws but would not be proportional.
+
+For the product assertion suppose there is disjointness at every
+listed setting. Fix $a$ and rotate the first block. For almost every
+outcome in that block at least one of the two last-variable slices
+vanishes, by countability and the property of $B_a$. Contracting
+the last variable of each original vector against any fixed test
+function thus gives two vectors with disjoint supports after every
+$a$. If both original vectors are nonzero, choose the two tests
+independently to make both contractions nonzero, a contradiction.
+\end{proof}
+
+\begin{lemma}[Countably many labels]\label{label}
+Let $f\in L^2(\R)$ and $g(y)=v(y)f(y)$ for an almost everywhere
+unit vector field in a separable Hilbert space taking only countably
+many values on $\{f\ne0\}$, modulo null sets. If $|U_\beta f|^2$
+and $\|U_\beta g\|^2$ agree on an open arc about zero, then
+$g=v_0 f$ for a constant vector $v_0$.
+\end{lemma}
+\begin{proof}
+The scalar kernel
+\[
+ K(x,y)=f(x)\overline{f(y)}-\sum_jg_j(x)\overline{g_j(y)}
+\]
+has entire sections $K_h$ by \eqref{support}--\eqref{fourier} in
+one dimension. Suppose $f\ne0$. On a set of finite positive measure
+one label is constant and $f$ is nonzero. This set overlaps every
+sufficiently small translate in positive measure by translation
+continuity. Hence $K_h$ vanishes on a set of positive measure and
+is identically zero for all sufficiently small $|h|$. If $f$ vanishes
+on a set of positive measure, the same conclusion holds for
+\emph{every} $h$ using just the first kernel argument, proving the
+claim. Otherwise $v(x)=v(y)$ for almost every pair with
+$|x-y|$ sufficiently small. A chain of overlapping intervals shows
+that $v$ is essentially constant.
+\end{proof}
+
+\begin{proof}[Construction for Theorem~\ref{path}]
+Include all coordinate circles through zero. Choose a sequence
+$A_1$ as in Lemma~\ref{tree} in the first circle. Recursively, for
+$i=2,\ldots,d$ and each $a\in A_{i-1}$, include the short segment
+\[
+       (a,\beta,0,\ldots,0),\qquad |\beta|\le\eta_{i,a}
+\]
+in the $i$th direction, with positive widths satisfying
+$4\sum_{i,a}\eta_{i,a}<\varepsilon$.
+If $i<d$, choose a tail $B_a$ of the one-mode sequence inside
+$(0,\eta_{i,a})$ and put
+$A_i=\bigcup_{a\in A_{i-1}}\{a\}\times B_a$.
+All $A_i$ have the overlap property.
+
+Compare a pure vector $f$ with a square-summable list of vectors
+$g=(g_j)$ representing a competing state, so the latter density is
+the sum of their rotated squared moduli. Equality on the $i$th
+coordinate circle, with other angles zero, gives
+\begin{equation}\label{labels}
+             g(x)=v_i(x_{\widehat i})f(x)\quad\text{a.e.},
+\end{equation}
+where $x_{\widehat i}$ omits the $i$th coordinate and $v_i$ is
+a unit vector field. Indeed condition on the other positions,
+use a countable dense family of angles, and use full one-mode
+tomography. A positive sum of rank-one operators equal to
+$|f\rangle\langle f|$ has every summand supported on the same
+line. The coefficients are measurable by taking inner products
+of the slices with $f$ and dividing by its squared norm where
+nonzero; assign a fixed unit vector elsewhere.
+
+We prove inductively that the label on the right of \eqref{labels}
+can be made independent of the first $i$ arguments. The case
+$i=1$ is already proved. Write the variables as $(x,y,z)$,
+with $x$ the first $i-1$ and $y$ the $i$th. By induction and
+\eqref{labels},
+\[
+       g(x,y,z)=v(y,z)f(x,y,z)=w(x,z)f(x,y,z).
+\]
+Fix almost any $z$. For almost every $y$ with a nonzero $x$-slice,
+$v(y,z)$ is a value attained by $w(\cdot,z)$ on a set of positive
+measure. There are only countably many such values by
+$\sigma$-finiteness. Rotating the $x$ block by $a\in A_{i-1}$
+does not change this set of active $y$'s. For almost every rotated
+$x$-outcome, the short segment at $a$ now permits the use of
+Lemma~\ref{label} in $y$, again by conditioning first for countably
+many angles and extending by continuity. Thus among the nonzero
+values of the rotated scalar slice at that outcome, the label
+is essentially constant in $y$.
+
+If two distinct labels occurred with positive $|f|^2$ mass at this
+$z$, restrict $f(\cdot,\cdot,z)$ to their respective $y$-sets.
+For every $a\in A_{i-1}$, after rotation in $x$, their supports
+in the $x$-outcome (nonzero $L^2_y$ norm) are disjoint modulo null
+sets. Contract the two restrictions separately in $y$ to get
+nonzero vectors, contradicting overlap. Countability leaves one
+label for this $z$, as required. The resulting field is measurable
+by the same inner-product formula as before. At the last step
+the label is constant, proving equality of the states.
+
+To realize the set by a path, traverse each base circle once,
+returning to zero. At each attachment insert an excursion from the
+root of the segment to its negative end, then to the positive end
+and back to its root. Visit children on the return along the positive
+side, in decreasing order towards zero. On the first circle use
+the orientation approaching zero from above. There are finitely
+many generations, each list of children accumulates only at its
+parent's root, and total travel is at most $d\pi+4\sum\eta_{i,a}$.
+The countably ordered straight pieces can be traversed $C^1$:
+enumerate their lengths as $\ell_j>0$ and choose $b_j\to\infty$
+slowly enough that $\sum b_j\ell_j<\infty$. Assign time $b_j\ell_j$
+to each piece in traversal order, using a fixed rescaled smooth
+speed profile vanishing at both ends. The velocity is bounded by
+$C/b_j$ there, so extends continuously by zero on the remaining
+cuts. Its integral realizes the path by absolute summability of
+the pieces and the zero net displacement of each excursion.
+Rescale time to $[0,1]$.
+\end{proof}
+
+\begin{remark}
+The path need not be simple or regular. This last result uses
+full joint laws along its image. It does not assert that a
+single traversal with one sample at each of a prescribed increasing
+sequence of path parameters is statistically sufficient.
+\end{remark}
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{BDK}
+C.\,H. Baldwin, I.\,H. Deutsch and A. Kalev,
+\emph{Informational completeness in bounded-rank quantum-state tomography},
+preprint (2015), \href{https://arxiv.org/abs/1510.02736}{arXiv:1510.02736}.
+\bibitem{RM}
+E. Choudhary,
+\emph{Sharp moment thresholds for quadrature tomography at bounded
+rank}, preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/0fd9f2b3941cd5516e5551c46d8d9c6c89523602/rank-moments/RankMoments.pdf}{Manuscript}.
+\bibitem{ST}
+E. Choudhary,
+\emph{One bit per setting in pure-state tomography at a sequence
+of times tending to zero}, preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/9832661eaefdcafec17e0bc213069a2481c73ccc/sparse-times/SparseTimes.pdf}{Manuscript}.
+\bibitem{FH}
+X. Fang and S. Hou,
+\emph{The Pauli problem for finitely many quadratures},
+preprint (2026), \href{https://arxiv.org/abs/2612.01046}{arXiv:2612.01046}.
+\bibitem{KLP}
+J. Kiukas, P. Lahti and J.-P. Pellonp\"a\"a,
+\emph{A proof for the informational completeness of the rotated
+quadrature observables}, J. Phys. A \textbf{41} (2008), 175206.
+\href{https://doi.org/10.1088/1751-8113/41/17/175206}{doi:10.1088/1751-8113/41/17/175206}.
+\bibitem{KS}
+J. Kiukas and J. Schultz,
+\emph{Informationally complete sets of Gaussian measurements},
+J. Phys. A \textbf{46} (2013), 485303.
+\href{https://doi.org/10.1088/1751-8113/46/48/485303}{doi:10.1088/1751-8113/46/48/485303}.
+\end{thebibliography}
+\end{document}

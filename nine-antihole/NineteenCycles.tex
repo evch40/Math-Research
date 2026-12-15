@@ -1,0 +1,291 @@
+% Standalone source. Compile twice with pdfLaTeX.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9.0in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Nineteen cyclic substitutions for the complement of the nine-cycle},
+ pdfauthor={Evyavan Choudhary},pdfsubject={Zero-error codes and graph products}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\G}{\overline{C_9}}
+\newcommand{\pg}[1]{G^{\boxtimes #1}}
+\newcommand{\ttw}[1]{\text{\ttfamily #1}}
+\widowpenalty=8000
+\clubpenalty=5000
+\makeatletter
+\renewcommand{\@settitle}{%
+ \begin{center}\large\bfseries\@title\end{center}}
+\renewcommand{\@setauthors}{%
+ \begin{center}\normalsize\scshape\authors\par
+ \vspace{3pt}\normalfont\small\itshape Georgia Institute of Technology
+ \end{center}}
+\makeatother
+\allowdisplaybreaks[1]
+\newcommand{\sep}{\mathrel{\perp}}
+\begin{document}
+\title[Nineteen cyclic substitutions]{Nineteen cyclic substitutions for the\\ complement of the nine-cycle}
+\author[E. Choudhary]{Evyavan Choudhary}
+\date{December 2026}
+\keywords{Shannon capacity, odd antiholes, zero-error codes, strong product}
+\begin{abstract}
+For the complement $G$ of the nine-cycle, we give a six-coordinate
+encoder with $27$ constant blocks and $19$ cyclic blocks. It proves
+$\Theta(G)\ge\rho>2.005734551119$, where $\rho^6=27+19\rho$.
+The construction improves a fifteen-block recurrence by allowing
+several positions of a seed code to change together. We also give
+a finite matching certificate that nineteen is optimal within a
+specified relaxation of single-position repairs of the seed.
+\end{abstract}
+\maketitle
+
+\section{The coding bound}
+
+Let $G=\G$ and write $a_n=\alpha(G^{\boxtimes n})$, with $a_0=1$.
+Label symbols by $\mathbb Z/9\mathbb Z$ in cyclic order. For words
+of the same length write $x\sep y$ if
+\[
+             x_i-y_i\equiv \pm1\pmod 9\quad\text{for some }i .
+\]
+We call this relation separation. A set of words is a zero-error
+code for $G$ precisely when its distinct words separate: the two
+differences $1,-1$ are the nonconfusable differences, not the
+confusable ones. Shannon capacity is
+$\Theta(G)=\lim_{n\to\infty}a_n^{1/n}=\sup_{n\ge1}a_n^{1/n}$;
+the limit follows by concatenation.
+
+Zhu's construction \cite{Zhu} gives $65$ words of length six. A
+December 14 certificate in Mergen's \emph{Agentic Information Theory}
+project \cite[Claim~3]{Mergen} gives $35$ constant blocks and $15$
+cyclic blocks in the same length. Its recursive bound is the root
+$\lambda>2$ of $\lambda^6=35+15\lambda$. We increase the number of
+cyclic blocks while keeping the length-six specialization at $65$.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge0$,
+\begin{equation}\label{eq:rec}
+                a_{n+6}\ge 27a_n+19a_{n+1}.
+\end{equation}
+In particular $\Theta(G)\ge\rho$, where $\rho>2$ is the unique root
+on this interval of $x^6-19x-27$ and
+\[
+            2.005734551119<\rho<2.005734551120 .
+\]
+\end{theorem}
+
+The same encoder also improves a finite-length estimate. Starting at $a_j\ge2^j$ for $0\le j\le5$,
+\eqref{eq:rec} gives $a_{23}\ge8{,}915{,}471$ in place of
+$8{,}903{,}875$ from the fifteen-block recurrence. This does not
+determine the capacity or decide the length-five question
+$a_5>32$ in \cite[Question~10.7]{Tomar}.
+
+\section{A finite certificate}
+A \emph{cyclic block} is a function $F:\mathbb Z/9\mathbb Z\to
+(\mathbb Z/9\mathbb Z)^6$ satisfying $F(i)\sep F(i+1)$, including
+the step from $8$ to $0$. A constant block consists of one word.
+Two blocks are \emph{compatible} if every word in one separates
+from every word in the other.
+
+\begin{lemma}\label{lem:cert}
+The following $27$ constant blocks and $19$ cyclic blocks are
+pairwise compatible.
+\end{lemma}
+\newpage
+\noindent\emph{Constants.} Each six-digit string is a word.
+\begin{center}
+\begin{minipage}{0.94\linewidth}\small
+\begin{verbatim}
+000000 877775 877556 678775 678556 673877 673678 434877 244877
+434678 244678 775551 775312 775122 556551 556312 556122 551673
+551463 551434 551244 312673 122673 312434 312244 122434 122244
+\end{verbatim}
+\end{minipage}
+\end{center}
+\noindent\emph{Cyclic blocks.} Each line lists $F(0),\ldots,F(8)$, in order.
+\begin{center}
+\begin{minipage}{0.94\linewidth}\small
+\begin{verbatim}
+486775 485775 484775 483775 482775 461775 480775 468705 487775
+266585 485585 484385 483585 482385 481585 480565 468585 487565
+486556 485556 484556 483556 482556 461556 480556 468556 487556
+486366 485366 484364 483366 482364 481366 480366 468366 487366
+483665 483657 483647 483637 483627 483617 483607 263487 463877
+673468 673480 473461 673482 473483 673484 673485 673486 673487
+263486 463678 483266 463658 483246 483436 483426 263416 483406
+434488 434480 232481 434482 232483 434484 434485 434486 434487
+244488 244480 222481 244482 222483 244484 244485 244486 244487
+387543 387531 387523 387513 387503 387381 387573 387361 367551
+774361 773361 772361 771361 070361 558361 007361 556361 775361
+366531 368523 366513 368503 366381 368573 366361 366551 368543
+877366 877367 877368 877360 807361 877362 807363 877364 877365
+678364 678363 678362 678361 678360 678368 678367 678366 678365
+364312 363312 362312 361312 360312 368312 367312 366312 365312
+364122 363122 362122 361122 360122 368122 367122 366122 365122
+361463 361473 361483 361403 361413 361423 361433 361443 361453
+361242 361232 361022 361212 361002 361282 361272 361262 361252
+302483 380463 372483 360483 352483 142483 332483 122483 312463
+\end{verbatim}
+\end{minipage}
+\end{center}
+\begin{proof}
+Represent the $27$ constants as one-element lists and take the
+remaining $19$ lists as printed. For lists $B_1,\ldots,B_{46}$ the
+entire check is given by the following pseudocode. Index a word
+or a cyclic list starting at zero.
+\begin{quote}\small\ttfamily
+sep(x,y): return any(abs(x[j]-y[j]) in \{1,8\} for j=0,...,5)\\
+for i=1,...,46:\\
+\hspace*{1em}for j=1,...,i-1:\\
+\hspace*{2em}for x in B[i], y in B[j]: assert sep(x,y)\\
+\hspace*{1em}if i>27: for t=0,...,8:\\
+\hspace*{2em}assert sep(B[i][t], B[i][(t+1) mod 9])
+\end{quote}
+The first test succeeds in all
+$\binom{27}{2}+27\cdot19\cdot9+\binom{19}{2}9^2=18{,}819$
+comparisons and the second in all $171$. The accompanying Python
+verifier checks these comparisons; the Lean file independently
+proves the separation statements by kernel reduction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In each constant block prefix its word to a code of length $n$.
+In each cyclic block $F$ encode a word $(z,y)$ of a length-$(n+1)$
+code, with first symbol $z$, by $(F(z),y)$. Within a cyclic block
+the distinguishing position either survives in $y$ or is the first
+symbol, in which case a separator exists in $F(z)$. Distinct blocks
+are compatible. Taking maximum codes proves \eqref{eq:rec}.
+
+The polynomial $p(x)=x^6-19x-27$ is strictly increasing on $[2,\infty)$
+and $p(2)=-1$. Substitution of the two rational endpoints stated in
+the theorem gives signs $-$ and $+$, respectively. Set
+$c=\min_{0\le j\le5}2^j/\rho^j$. Induction gives
+$a_{n+6}\ge c\rho^n(27+19\rho)=c\rho^{n+6}$, proving the
+capacity bound. The same monotonicity shows that
+$\lambda<\rho$: indeed $p(\lambda)=-4(\lambda-2)<0$.
+\end{proof}
+
+\section{A matching bound for one-site repairs}\label{sec:repair}
+
+We describe how the certificate was obtained. The following
+restriction concerns the search space, not the coding bound.
+Write $\Omega=\{0,\ldots,8\}^6$. Fix this order on a folded
+Zhu seed $S=(s_0,\ldots,s_{64})$. Start with one side of length
+parameter $1$ and the list of one-letter words $1,2$. While the
+minimum side parameter $m$ is less than four, take the first
+coordinate attaining that minimum, change its parameter to the
+pair $(m+1,2m)$ and replace its letter $x$ in every word by
+\[
+                         (x,2x),\quad (x+2,2x-1).
+\]
+List both children of a word in this order before moving to the
+next word. The final parameters are $(4,6,4,4,6,4)$. Replace
+$t>8$ by $8-(t\bmod 2)$ in each word; append the zero word last.
+The verifier checks separation of these $65$ words.
+
+Define the possible repairs at site $i$ by
+\[
+             W_i=\{x\in\Omega:x\sep s_j\text{ for all }j\ne i\}.
+\]
+For a pair $i,j$ define the relaxed pool
+\[
+ U_{ij}=\{x\in\Omega:\ \forall\,\ell\notin\{i,j\}\
+                         \exists\,w\in W_\ell\text{ with }x\sep w\}.
+\]
+This is a pointwise test. The choice of $w$ may depend on $x$
+and the test is also applied at sites belonging to other pairs.
+Unlike the fixed pool, it does not insist that $x$ separate
+from the original $s_\ell$.
+
+A \emph{repair construction} selects disjoint pairs of indices,
+uses one cyclic block with values in $U_{ij}$ at each selected
+pair, and uses a constant in $W_i$ at each unpaired index.
+Actual compatibility of all selected blocks is still required.
+The pool test alone is not sufficient for compatibility.
+
+\begin{theorem}\label{thm:repair}
+The maximum number of cyclic blocks in a repair construction
+for this seed is $19$.
+\end{theorem}
+\begin{proof}
+For attainment, assign the lines of Lemma~\ref{lem:cert}, in order,
+to the pairs
+\begin{align*}
+&(53,61),\ (52,60),\ (49,57),\ (48,56),\ (44,45),\ (42,46),\ (40,41),\\
+&(34,38),\ (32,36),\ (28,29),\ (22,30),\ (20,21),\ (58,62),\\
+&(50,54),\ (17,25),\ (16,24),\ (12,13),\ (8,9),\ (4,6).
+\end{align*}
+Assign the constants in print order to the remaining indices in
+decreasing order. The verifier checks $W_i$ and $U_{ij}$ membership.
+
+For the upper bound put an edge $ij$ in a graph $H$ on the $65$
+sites if the separation graph on $U_{ij}$ admits a closed walk
+of length nine. Repeated vertices are permitted. Any admissible
+pairing is a matching in $H$. The $2{,}080$ pairs give $49$ edges,
+each contained in one of the following disjoint sets:
+\begin{align*}
+ &\{4,6,12,13,14\},\quad \{8,9\},\quad \{32,34,36,38\},\\
+ &\{16,17,20,21,22,24,25,27,28,29,30,31\},\\
+ &\{40,41,42,44,45,46,48,49,50,52,53,54,56,57,58,60,61,62\}.
+\end{align*}
+In the twelve-element set both $17$ and $27$ have only one
+possible neighbor, namely $25$. A matching there cannot be
+perfect, giving the bound $2+1+2+5+9=19$.
+
+Here are details of the finite graph calculation. For $x\in\Omega$
+write $N(x)=\{y:x\sep y\}$. Form the masks
+$W_i=\bigcap_{j\ne i}N(s_j)$ and $M_i=\bigcup_{x\in W_i}N(x)$,
+so $U_{ij}=\bigcap_{\ell\ne i,j}M_\ell$. For each $v\in U_{ij}$
+start with $D_0=\{v\}$ and compute
+\[
+             D_{t+1}=U_{ij}\cap\bigcup_{u\in D_t}N(u).
+\]
+Then $ij$ is an edge precisely when some starting $v$ belongs
+to $D_9$. The accompanying verifier first discards bipartite
+pools, where a return in an odd number of steps is impossible,
+and implements the same recurrence on every other pool.
+\end{proof}
+
+For comparison, replacing $M_i$ by $N(s_i)$ gives only $18$ edges
+on $28$ nonisolated sites, hence at most $14$ disjoint fixed-pool
+substitutions. This does not bound simultaneous changes in the
+earlier fifteen-block certificate. Nor does Theorem~\ref{thm:repair}
+rule out better constructions outside the specified repair model.
+
+\paragraph{Search and verification.}
+We first found candidate pairs by the closed-walk test and sought
+large matchings. Given a matching, we repeatedly removed words
+that could not separate from a full block in a different pool.
+When two tentative cyclic lists conflicted, we branched on which
+of the conflicting entries to exclude. The search history is
+not needed for either proof. The listed words directly verify
+Theorem~\ref{thm:main}; the matching upper bound uses a separate
+finite computation. The Lean development proves the finite
+encoder and recurrence, not the matching bound or the real
+asymptotic passage.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Mergen}
+G.~Mergen, \emph{Agentic Information Theory},
+\href{https://github.com/gokhanmergen/agentic-information-theory/blob/99328c5160963b186ddae21938446f6c7a831c39/attempts/shannon-capacity-odd-cycle-complements/2026-12-14-gemini-4-neon-audit-and-sharpening.md}{Shannon capacity of odd cycle complements},
+entry \texttt{gemini-4-neon-audit-and-sharpening}, December 14, 2026,
+Claim~3, GitHub commit \texttt{99328c516096}.
+\bibitem{Tomar}
+T.~S.~Tomar, \emph{Euclidean prices for tensors and graphs},
+\href{https://hexagonmath.org/pdf/2612.00226v5}{Hexagon preprint 2612.00226v5},
+2026, Question~10.7.
+\bibitem{Zhu}
+D.~G.~Zhu, \emph{An improved lower bound on the Shannon capacities of
+complements of odd cycles}, \href{https://doi.org/10.1090/proc/17091}{Proc.
+Amer. Math. Soc.}, DOI 10.1090/proc/17091;
+\href{https://arxiv.org/abs/2402.10025}{arXiv:2402.10025}.
+\end{thebibliography}
+\end{document}

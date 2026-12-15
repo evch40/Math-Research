@@ -35,6 +35,12 @@ For the zero-error channel with confusability graph $\overline{C_7}$, two couple
 
 [Paper (PDF)](seven-antihole/ResidualCycles.pdf) · [LaTeX](seven-antihole/ResidualCycles.tex) · [Exact checks](seven-antihole/verify.py) · [Lean: finite patterns](seven-antihole/Lean/)
 
+## [Nineteen cyclic substitutions for the complement of the nine-cycle](nine-antihole/)
+
+A six-coordinate encoder with 27 constant blocks and 19 cyclic blocks proves $\Theta(\overline{C_9})>2.005734551119$. Nineteen is optimal in the specified repair model for a folded Zhu seed. The proof does not determine the exact capacity or the independence number of the fifth power.
+
+[Paper (PDF)](nine-antihole/NineteenCycles.pdf) · [LaTeX](nine-antihole/NineteenCycles.tex) · [Certificate](nine-antihole/words.txt) · [Verifier](nine-antihole/verify.py) · [Lean: encoder and recurrence](nine-antihole/Lean/)
+
 ## [Four translates of one window for uniform Gabor phase retrieval](four-translates/)
 
 For every cyclic length $n\ge4$, four consecutive translates of one explicit mask determine **every** complex signal up to global phase. One frequency may be omitted from each of any two distinct scans, leaving $4n-2$ intensities. The construction extends to low-rank tomography; the paper also shows why fixed-dimensional stability does not imply bounded distortion as the dimension grows.

@@ -1,0 +1,1183 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ph}{\Phi}
+\newcommand{\old}{\mathrm{old}}
+\newcommand{\new}{\mathrm{new}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\title[Three settings and concentration]{Three unitary settings for phase retrieval:\\concentration and exact dispersed collisions}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We construct three unitary settings on a non-atomic complex $L^2$
+space such that the span of any nearly indistinguishable
+orthogonal pair stays uniformly separated from concentration
+in each setting. Yet the same settings have infinitely many
+orthogonal pairs with exactly equal data. This separates stability
+from the exclusion of concentration. The starting Gaussian triple
+admits concentrated counterexamples. Small rotations of selected
+cubic modes remove them, while a nonlinear Gaussian martingale
+and a weakly continuous fixed point map give the exact collisions.
+For concentration, a transfer identity orders the coefficients
+of the two interfering vectors and exposes a nonvanishing signal
+in the remaining setting. In a different model, coupling two spin
+coordinates to Gaussian channels, the sharp quadratic cost of such
+interference has determinant one. It excludes both decorrelation
+on concentrated inputs and parallel channels modulo compact errors.
+\end{abstract}
+\maketitle
+
+\section{The concentration question}
+
+A setting is a complex-linear unitary $U$ onto the complex
+$L^2$ space of a standard atomless probability space. A unit vector
+$f$ gives the probability density $|Uf|^2$. The three-setting
+stability question in \cite{LOPT} asks whether, for some fixed three
+settings and some $c>0$, one can have
+\begin{equation}\label{eq:full}
+  \max_{1\le j\le 3}\||U_j f|^2-|U_jg|^2\|_1\ge c
+\end{equation}
+for every orthonormal pair $f,g$. This is the density formulation
+of uniform phase retrieval; see \cite[Section 1]{Four}.
+More precisely, the equivalent modulus estimate on all pairs is
+\begin{equation}\label{spr}
+ \inf_{|\lambda|=1}\|f-\lambda g\|
+    \le C\max_j\||U_jf|-|U_jg|\|_2 .
+\end{equation}
+Liehr, Omer, Pineau and Taylor \cite{LOPT} showed that two settings
+can give uniqueness but never stability in this problem, and that
+five suffice for stability. Four settings suffice by \cite{Four}.
+Here we consider one potential mechanism for failure at three:
+the plane of an indistinguishable pair might contain a vector
+whose mass is almost entirely on a small set in one measurement.
+
+\begin{theorem}\label{main}
+There are three settings on a common separable infinite-dimensional
+complex Hilbert space and a number $\kappa>0$ with the following
+property. Whenever $f,g$ are orthonormal and the left side of
+\eqref{eq:full} is less than $\kappa$, then
+\begin{equation}\label{eq:strong}
+ \min_{1\le j\le3}\|U_j x\|_1\ge\kappa\quad
+   \text{for every unit }x\in\operatorname{span}_{\C}\{f,g\}.
+\end{equation}
+Nevertheless there is an orthonormal sequence
+$f_1,g_1,f_2,g_2,\ldots$ with $|U_j f_n|=|U_jg_n|$ almost
+surely for all $j,n$. In each fixed view the output pairs
+are independent across $n$.
+The settings can be taken arbitrarily close in operator norm to the
+three unperturbed Gaussian settings of Section~\ref{s:construction}.
+\end{theorem}
+
+For a sequence of unit functions, convergence to zero in $L^1$
+is equivalent to having $L^2$ mass tending to one on sets of
+probability tending to zero, by truncation and Cauchy--Schwarz.
+The property in Theorem~\ref{main} therefore excludes concentrated
+combinations of the two states, not just concentrated states
+themselves. All three output spaces may be identified with
+$L^2(0,1)$ by measure-space isomorphisms. Composition on the right
+by a common unitary permits $U_1=I$.
+
+For any fixed triple, a way of violating the density bound is
+to find a sequence of orthonormal pairs $f,y$ with
+\begin{equation}\label{inter}
+        \max_j\E|\Rea(\overline{U_j f}\,U_j y)|\longrightarrow0 .
+\end{equation}
+Indeed, the difference of measured densities for
+$(f+y)/\sqrt2$ and $(f-y)/\sqrt2$ is twice the real product
+in \eqref{inter}. We will be interested especially in witnesses
+with $\min_j\|U_j f\|_1\to0$. Section~\ref{s:reduce} explains
+why this also captures concentration in the plane of a general
+nearly indistinguishable pair in our construction.
+
+We first analyze a spin model to show which Gaussian channels
+inevitably produce concentration obstructions. A different,
+orthogonal arrangement has a particularly simple obstruction,
+which we give in Section~\ref{s:orth}. We perturb this last
+arrangement, not the spin model. Section~\ref{s:martingale}
+constructs dispersed collisions for a whole class of
+symmetry-preserving perturbations. The later sections show
+that a particular perturbation in this class eliminates
+concentrated witnesses. Whether some other triple satisfies
+\eqref{spr} remains open.
+We use $\la u,v\ra=\E\bar u v$ on scalar $L^2$ and the
+corresponding Euclidean convention on columns.
+
+\section{Spin coupled to Gaussian channels}\label{s:spin}
+
+Let $H=L^2(\Omega;\C)$ for a standard atomless probability space.
+Let $\G$ be the closed complex linear span of a countably infinite
+family of independent standard circular complex Gaussians in $H$.
+Write $E=H\ominus\G$. In particular the standard deviation of
+each Gaussian $z$ under the convention used here is
+$(\E|z|^2)^{1/2}$, and
+\begin{equation}\label{four}
+    \|z\|_4=2^{1/4}\|z\|_2,\quad
+    \|P_{\G}1_D\|_{H\to H}\le 2^{1/4}\PP(D)^{1/4}.
+\end{equation}
+Here $1_D$ in an operator denotes multiplication. Each finite
+list of elements of $\G$ is jointly proper complex Gaussian,
+by $L^2$ approximation. In particular, orthogonal members are
+independent.
+
+Choose unitaries $Q_j:E\to\G$ and orthonormal bases
+$(a_j,b_j)$ of $\C^2$, $1\le j\le 3$. On $E^2$ the setting
+\begin{equation}\label{setting}
+             U_j y=a_j^*y+Q_j b_j^*y
+\end{equation}
+is a unitary onto $H$. For instance, even if one coordinate
+has a sharp spike in a given view, a different spin axis can
+send part of that coordinate into a Gaussian channel in a
+second view. By a spike sequence we mean unit $x_n\in E$ with
+$\|x_n\|_1\to0$. Such sequences exist: project unit indicators
+of sets of measure tending to zero onto $E$ and normalize,
+using \eqref{four}. Every spike sequence tends weakly to zero
+by approximation of $L^2$ tests by bounded functions.
+
+\begin{theorem}\label{spin}
+Suppose the three settings \eqref{setting} satisfy the conclusion \eqref{eq:strong}
+of Theorem~\ref{main} for some $\kappa>0$ (in particular, if they
+satisfy \eqref{spr}).
+Then:
+\begin{enumerate}
+\item[(i)] The three traceless Hermitian matrices
+$a_ja_j^*-I/2$ are linearly independent over $\R$.
+\item[(ii)] For every pair $j\ne k$ there are $c,\eps>0$ such that
+\[
+    |\la Q_jx,Q_kx\ra|\ge c\qquad
+         (\|x\|_2=1,\ x\in E,\ \|x\|_1<\eps).
+\]
+\item[(iii)] For no pair $j\ne k$ and no unimodular $\lambda$ is
+$Q_j-\lambda Q_k$ compact.
+\end{enumerate}
+\end{theorem}
+
+For (i), linear dependence gives a nonzero traceless Hermitian
+$2\times2$ matrix $D$ orthogonal in trace pairing to all three.
+Up to scaling it has the form $u u^*-v v^*$ with $u,v$ orthogonal
+unit spinors. Thus each of the two projections onto $a_j,b_j$
+has the same probability for $u,v$. Test $u x_n,v x_n$ on
+a spike sequence. The pure terms of the measured intensities
+agree; cross terms tend to zero in $L^1$ by \eqref{four} and
+$\|x_n\|_{4/3}\to0$. The plane contains $a_1x_n$, which is measured
+as $x_n$ in the first view. This proves (i). In particular no two
+of the $a_j$ are parallel or orthogonal under this hypothesis.
+
+\section{The two transfer coordinates}\label{s:transfer}
+
+Assume (i) and test the pair $2,3$, which entails no loss.
+After changing the source spin basis, absorbing phases into
+the $Q_j$ and rephasing entire output views we may take
+\[
+  a_2=(1,0)^t,\quad a_3=(c,s)^t,\qquad
+  b_2=(0,1)^t,\quad b_3=(-s,c)^t,\qquad
+                    c,s>0,\quad c^2+s^2=1 .
+\]
+Indeed one first makes the two $a$ vectors real in these
+coordinates, and any remaining phase of a $b$ vector can be
+absorbed into its Gaussian channel. Conditions (ii),(iii)
+are unaffected. Put
+\[
+ p=(a_2^*y,a_3^*y)^t,\qquad q=(b_2^*y,b_3^*y)^t,\qquad
+ q=Cp,\quad C=\frac1s\begin{pmatrix}-c&1\\-1&c\end{pmatrix}.
+\]
+Both coordinate systems are isomorphisms on $E^2$ and $C^2=-I$.
+For a spike $x$ set $f=a_1 x$ and, for $j=2,3$, set
+\[
+    z_j=Q_j x,\quad d_j=b_j^* a_1\ne0,\quad
+    \zeta_j=d_j z_j/|d_j z_j|,\qquad
+    D=\diag(\zeta_2^2,\zeta_3^2).
+\]
+The phases are defined almost everywhere. In these views
+$U_j f=(a_j^*a_1)x+d_j z_j$.
+The following criterion is a convenient way to use small
+inputs concentrated away from the spike.
+
+\begin{lemma}\label{suff}
+For each $x$ along a spike sequence let $q\in E^2$ satisfy
+$q_2,q_3\perp x$, $\|q\|_2\ge c_0>0$, and put
+$v=(Q_2 q_2,Q_3 q_3)^t$. Suppose that
+\[
+    C^{-1}q=h+rP+e,\qquad r\to1,\quad
+    \|P\|_4\le C_0\|q\|_2,\qquad \|e\|_2=o(\|q\|_2)
+\]
+where $h$ is bounded in $L^2$, supported on sets of measure
+tending to zero with $\E |x||h|\to0$, and
+\[
+              (P+v)+D\overline{(P+v)}=o_{L^2}(\|q\|_2).
+\]
+Then there are witnesses to \eqref{inter} with first-view
+concentration, so both \eqref{eq:strong} and \eqref{spr} fail.
+\end{lemma}
+\begin{proof}
+Recover $y$ from $q$ and set $g=y/\|y\|_2$. Then
+$g\perp f$ since $q_2,q_3\perp x$, and $\|y\|_2\asymp\|q\|_2$.
+In the first view $U_1 f=x$; $U_1g$ is the sum of a uniformly
+$L^4$ bounded term, a bounded linear combination of the two
+entries of $h$, and an $L^2$ error tending to zero. The first
+term includes the Gaussian part. Hence the real product in
+\eqref{inter} tends to zero, using $\|x\|_{4/3}\to0$.
+In views $2,3$ the same argument removes the spike part of
+$U_j f$. Pairing the remaining Gaussian $d_j z_j$ against
+$h$ costs $o(1)$ by \eqref{four} and the shrinking support.
+The remaining normalized term is, up to $o_{L^2}(1)$, the
+corresponding entry of $(P+v)/\|y\|_2$, and the last hypothesis
+is exactly twice its real projection onto $\zeta_j$ being
+negligible. Cauchy--Schwarz proves \eqref{inter}.
+\end{proof}
+
+We will choose the input to a real-linear resolvent subject to
+finitely many real-linear conditions. More explicitly, let
+$D_x$ be a measurable set of positive measure tending to zero
+and contained in $\{|x|\le\sqrt{\|x\|_1}\}$. These choices are
+possible by Markov's inequality and atomlessness. In the
+infinite-dimensional $L^2(D_x;\C)$ one may impose any finite
+list of homogeneous real-linear conditions on a unit input $h_0$.
+Then $h_1=P_E h_0$ satisfies
+$\|h_1-h_0\|_2=o(1)$ by \eqref{four}. Multiplication of $h_0$
+by any bounded fixed spin vector meets the conditions on $h$
+in Lemma~\ref{suff}.
+
+\section{The minimum quadratic cost}
+
+For $q$ such that $v$ is independent of $(z_2,z_3)$ we seek
+$P\in E^2$ with $(P+v)+D\overline{(P+v)}=0$. This independence
+holds on a complex subspace of finite codimension in $E^2$,
+by requiring $Q_j q_j\perp z_2,z_3$ in each entry. Define
+\[
+ M=C^*C=\begin{pmatrix}a&-b\\-b&a\end{pmatrix},
+ \quad a=(1+c^2)/s^2,\quad b=2c/s^2,\quad
+ L=(M+D M D^*)^{-1},\quad B=\E L .
+\]
+These matrices and the inverses of the positive matrices here
+are bounded in terms of $c$ alone.
+
+\begin{lemma}\label{cost}
+The choice
+\begin{equation}\label{solution}
+             P=(L B^{-1}-I)v-D\overline{L B^{-1} v}
+\end{equation}
+belongs to $E^2$, has $\|P\|_4\le C_0\|q\|_2$ and satisfies
+the desired phase constraint. Its cost is
+\[
+             \|C P\|_2^2=\E[v^* A v],\qquad
+                   A=B^{-1}-M>0,\quad\det A=1 .
+\]
+It minimizes $\|C P\|_2$ among such $P$. If $z_2,z_3$ are
+independent then $A=I$, and $A\to I$ whenever
+$|\la z_2,z_3\ra|\to0$.
+\end{lemma}
+\begin{proof}
+Put $\alpha=L B^{-1}$. The phase and norm assertions follow
+by direct substitution and \eqref{four}. To check orthogonality
+to $\G$, split any test Gaussian into its projection onto the
+span of $z_2,z_3$ and its orthogonal complement. The first part
+pairs to zero by conditional centering. For the second, use
+independence of the joint complementary Gaussians from the
+two phases, $\E\alpha=I$ and properness. For the cost the same
+properties eliminate the cross terms and yield
+\[
+ \E\big[(\alpha-I)^*M(\alpha-I)+\alpha^*D M D^*\alpha\big]
+                     =B^{-1}-M.
+\]
+For minimality, every allowed displacement $R$ of $P$ lies
+in $E^2$ and satisfies $R=-D\bar R$. Thus the real pairing
+of $R$ with $M P$ equals that with
+\[
+       (M+D M D^*)\alpha v-M v=(B^{-1}-M)v\in\G^2 ,
+\]
+so it vanishes. Here we used $M$ real and the antiunitary
+involution $w\mapsto D\bar w$.
+
+Since $L<M^{-1}$ uniformly, $A$ is positive. For each $D$ one
+has $\tr M L=1$ by the two-by-two inverse formula and equality
+of $\det M$ and $\det(D M D^*)$. Thus $\tr(MB)=1$, and
+$\det A=\det(I-MB)/\det B=\det M=1$.
+
+In the independent case $\eta=\zeta_2^2\bar\zeta_3^2$ is uniform
+on the circle. Writing $\eta=e^{2\mathrm i t}$, the inverse is
+\[
+   L=\frac{1}{4(1+b^2\sin^2t)}
+              \begin{pmatrix}2a&b(1+\eta)\\b(1+\bar\eta)&2a\end{pmatrix}.
+\]
+The circular average of $(1+b^2\sin^2t)^{-1}$ is $1/a$ by
+the substitution $u=\tan t$ on a quadrant, since $a^2-b^2=1$.
+The imaginary part averages to zero by symmetry; using
+$1+\cos 2t=2\cos^2t$ gives
+\[
+       B=\tfrac12\begin{pmatrix}1&c\\c&1\end{pmatrix},
+                   \qquad B^{-1}=I+M .
+\]
+For correlations tending to zero, represent $z_3$ as a multiple
+of $z_2$ plus an independent Gaussian with the required
+variance. Bounded convergence gives the same limiting matrix.
+\end{proof}
+
+\section{The spike resolvent}
+
+\begin{proof}[Proof of Theorem~\ref{spin}(ii)]
+Otherwise, along some spike sequence $|\la z_2,z_3\ra|\to0$.
+On the finite-codimensional subspace preceding Lemma~\ref{cost}
+use the real-linear map $Tq=C P$ of \eqref{solution} and
+extend it by zero on the orthogonal complement. By that lemma,
+$\|T\|\le1+o(1)$. Take $0<r<1$ tending to one with
+$r\|T\|<1$. For a fixed unit spinor $d$, define
+\[
+                     q=(I-rT)^{-1}d h_1,
+\]
+where $h_1=P_E h_0$ as at the end of Section~\ref{s:transfer}.
+Impose the finitely many homogeneous real-linear constraints
+on $h_0$ ensuring that $q$ belongs to the subspace where $T$
+has the prescribed action. Then
+$\|q\|_2\ge\|h_1\|_2/(1+r\|T\|)$ is bounded below. Also
+$q_2,q_3\perp x$ and
+\[
+            C^{-1}q=(C^{-1}d)h_0+rP+o_{L^2}(1).
+\]
+Lemma~\ref{suff} gives the contradiction.
+\end{proof}
+
+This argument uses the operator norm, not just the determinant,
+of the minimum cost. A different feature of the transfer handles
+channels which are equal up to a phase and a compact error.
+
+\begin{proof}[Proof of Theorem~\ref{spin}(iii)]
+Suppose $Q_3=\lambda Q_2+K$ with $|\lambda|=1$, $K$ compact.
+Fix any spike sequence $x$. First replace $Q_3$ by $\lambda Q_2$.
+The two Gaussian phases are now constant multiples of the phase
+$\zeta$ of $z=Q_2x$. Write
+\[
+ D_0=\diag\big((d_2/|d_2|)^2,(\lambda d_3/|d_3|)^2\big),
+      \qquad D=\zeta^2 D_0,\qquad
+      D_1=\diag(1,\lambda).
+\]
+In this temporary model, define an anti-linear contraction on
+$E$ by
+\[
+        S u=\zeta^2\overline{Q_2 P_{x^\perp}u}.
+\]
+It maps into $E$ by independence of complementary Gaussians
+from $z$ and the zero circular mean of $\zeta^2$. Its norm from
+$E$ into $L^4$ is at most $2^{1/4}$.
+For $q$ with both entries perpendicular to $x$, put
+$v=D_1(Q_2 q_2,Q_2 q_3)^t$ and
+$P=-D\bar v$. Then $(P+v)+D\overline{(P+v)}=0$.
+The transfer $Tq=C P$ extends to all of $E^2$ by
+\[
+       Tq=-C D_0\overline{D_1}(S q_2,S q_3)^t .
+\]
+Its norm is bounded independently of $x$.
+
+For the anti-linear map $Lw=-C D_0\overline{D_1}\,\bar w$
+on $\C^2$, the complex-linear matrix $L^2$ has determinant one.
+Choose a unit eigenvector $d$ of $L^2$ with eigenvalue of
+modulus at most one. Thus $\sup_k\|L^k d\|<\infty$, including
+odd $k$ by boundedness of $L$. For any $r<1$ positive set
+\[
+              q=\sum_{k\ge0} r^k (L^kd)(S^kh_1).
+\]
+This converges for every $h_1=P_E h_0$. It is real-linear in
+$h_0$ and $q-rTq=d h_1$, by the formula for $T$. Hence
+$\|q\|_2\ge \|h_1\|_2/(1+r\|T\|)$.
+
+Take $r\to1$. Impose $q_2,q_3\perp x$ as before and, in
+addition, $K_0 q_3=0$ for a finite-rank approximation $K_0$ of
+$K$ with $\|K-K_0\|\to0$ along the sequence. These are still
+only finitely many real-linear constraints on each input $h_0$.
+The argument of (ii) and Lemma~\ref{suff} give \eqref{inter}
+for the temporary model. Returning to the original third channel
+changes its output on $f$ by $d_3 K x=o_{L^2}(1)$ by compactness,
+and on $g$ by $Kq_3/\|y\|_2=o_{L^2}(1)$ by the finite-rank
+constraints. Cauchy--Schwarz proves \eqref{inter} in the original
+model. This proves (iii).
+\end{proof}
+
+\section{An obstruction for orthogonal channels}\label{s:orth}
+
+We change from a two-component source to a source with three
+mutually orthogonal channels. The example used in
+Theorem~\ref{main} will be a small perturbation of this second
+model.
+
+\begin{proposition}\label{disjoint}
+Suppose $\HH$ contains three mutually orthogonal closed subspaces
+$B_1,B_2,B_3$ and the unitary $U_j$ maps $B_j^\perp$ onto the
+closed linear span of a countably infinite family of independent
+standard circular complex Gaussians in its output probability
+space. Then there are witnesses to \eqref{inter} with
+$\|U_1f\|_1\to0$. Thus the three settings fail the conclusion
+\eqref{eq:strong} of Theorem~\ref{main} for every $\kappa>0$;
+in particular, they do not satisfy \eqref{spr}.
+\end{proposition}
+\begin{proof}
+Choose a unit $f\in B_1$ with $\|U_1f\|_{4/3}$ arbitrarily small,
+using the spike construction from \eqref{four}. For $j=2,3$
+write $\zeta_j$ for the phase of $U_j f$. For $u\in B_{5-j}$
+define
+\[
+                   S_j u=U_j^{-1}(\zeta_j^2\overline{U_j u}).
+\]
+This is an anti-linear isometry into $B_j$, since $U_j u$ and
+$U_j f$ are orthogonal proper Gaussians. Orthogonality of the
+product to the Gaussian subspace follows exactly as for $S$
+in the proof of (iii). Moreover its output in view $j$ is
+centered, so the range misses the inverse image of the constant
+one in $B_j$. Thus $S_3S_2$ is a proper linear isometry on
+$B_3$. Let $w$ be a unit vector orthogonal to its range. The
+normalized sums
+\[
+              h=N^{-1/2}\sum_{k=0}^{N-1}(S_3S_2)^k w
+\]
+are unit vectors in $B_3$ and satisfy
+$\|S_3S_2h-h\|\le\sqrt{2/N}$ by orthogonality. Put
+$g=(h-S_2h)/\sqrt2$. This is unit, perpendicular to $f$, and
+$U_1 g$ is standard Gaussian. In view 2 the real product in
+\eqref{inter} is identically zero. In view 3, replacing $h$
+by $S_3S_2 h$ in the first term of $g$ gives the same property
+at cost $O(N^{-1/2})$ in the integral. The first view costs
+at most $2^{1/4}\|U_1 f\|_{4/3}$. This proves \eqref{inter}.
+\end{proof}
+
+The problem with these settings is not an absence of independent
+observations of $f$: in views 2 and 3 it is exactly Gaussian.
+Rather, the two phase cancellations can be chained by a transfer
+between the other two channels. In the rest of the paper we
+perturb the measurements so that this same transfer leaves a
+detectable trace in view 1. In contrast to the almost-fixed
+points above, we must control \emph{every} interference pair
+in which one input concentrates. In particular, the concentrated
+input need not lie in the first source channel.
+
+\section{Labels and rotations}\label{s:construction}
+
+Use the convention $\la X,Y\ra=\E\bar X Y$.
+All Gaussian variables below are standard circular complex, with
+$\E|z|^2=1$. Put $\ph(z)=z/\bar z$ off zero and $\ph(0)=0$. A countable product of such variables admits an
+orthonormal polynomial basis of products of normalized complex
+Hermite polynomials. The one-variable basis is graded by total
+degree, includes $1,z,\bar z$ and $z^2/\sqrt2$, and each
+polynomial has a definite signed degree under phase rotations.
+The positive-degree terms have mean zero. These properties
+follow by orthonormalizing the powers $z^a\bar z^b$ by
+increasing total degree, since different signed degrees $a-b$
+are orthogonal, and using polynomial density for the Gaussian
+measure. We use the elementary fixed-degree moment bound
+$\|p\|_a\le C_{a,d}\|p\|_2$ for Gaussian polynomials of degree at
+most $d$ and finite $a\ge2$. For instance it follows by expanding
+into normal-ordered products of real Gaussians and using the pairing
+formula for an even moment: factors in each product pair only to
+other products, and successive contractions of coefficient arrays
+cost at most the product of their Euclidean norms by Cauchy--Schwarz.
+There are boundedly many pairings in terms of $a,d$.
+The pairing rule here follows by comparing coefficients in
+$\E\prod_i e^{t_i\cdot Z-|t_i|^2/2}=
+ e^{\sum_{i<j}t_i\cdot t_j}$ for a real standard vector $Z$.
+All bounds extend to the $L^2$ closure at fixed degree.
+
+We construct orthonormal basis labels of three colors with positive
+integer weights, finitely many at each weight. Let $B_j$ be the
+closed span of labels of color $j$. In view $j$ introduce:
+\begin{itemize}
+\item for every label $e$ of a different color a variable $z_{j,e}$
+of weight $\wt(e)$;
+\item for each ordered pair of distinct colors $j,k$, each label $b$
+of color $j$ and each label $e$ of the remaining color $\ell$ with
+$\wt(b)<\wt(e)$, an auxiliary variable $W_{j,k,b,e}$ of weight
+$1+\wt(b)+\wt(e)$;
+\item for each $n\ge1$ two seed variables $A_{j,n,1},A_{j,n,2}$
+of weight $n$.
+\end{itemize}
+These variables are all independent. In view $j$, assign a new label
+of color $j$ to each basis monomial other than the single variables
+$z_{j,e}$. Its weight is one plus the sum of the variable weights
+with multiplicities given by polynomial degrees. In particular
+the constant has weight one. This rule is inductive because at
+each weight the required variables are determined by earlier labels.
+All the resulting bases are countably infinite. Write
+\[
+ V_j x=T_j x_j+G_j(x-x_j),\qquad x_j=P_{B_j}x,
+\]
+where $G_j$ sends other colors to the corresponding $z_{j,e}$
+and $T_j$ sends color $j$ to its assigned monomials. These are
+unitaries onto $\G_j$ and $\G_j^\perp$, respectively.
+
+For distinct $j,k$ and remaining color $\ell$ consider orthonormal
+labels $d\in B_k$ specified by
+\begin{equation}\label{eq:tag}
+ T_kd=
+       \frac{z_{k,a}z_{k,b}\overline{z_{k,e}}}
+            {\sqrt{1+\mathbf 1_{a=b}}},
+ \qquad a,b\in B_j,\quad e\in B_\ell,\quad
+                 \max\{\wt(a),\wt(b)\}<\wt(e).
+\end{equation}
+Here and below label membership denotes its color, and the pair
+$a,b$ is unordered. Denote their span by $D_{j,k}$.
+For a fixed $k$ the two choices of $j$ give orthogonal subspaces.
+Map $d$ to the following element of $\G_j^\perp$:
+\begin{equation}\label{eq:ordered}
+ S_{j,k}d=\frac{(T_j a)W_{j,k,b,e}+(T_j b)W_{j,k,a,e}}
+                     {\sqrt{2(1+\mathbf 1_{a=b})}} .
+\end{equation}
+These are orthonormal for both choices of $k$ together.
+Indeed each auxiliary variable displayed is strictly later in
+weight than all variables of the monomial multiplying it.
+Pairing products with unmatched latest variable gives zero,
+and pairing with a matched latest variable leaves precisely
+the old orthonormality relation. Each summand has label weight
+$1+\wt(a)+\wt(b)+\wt(e)=\wt(d)$ under $T_j^{-1}$.
+The ranges are orthogonal to the entire subspace of functions
+of the $z$ variables alone.
+
+Write $D_j=\bigoplus_{k\ne j}D_{j,k}$ and $S_j$ for the joint
+isometry on $D_j$. For $0<\delta<1$ set $U_j$ equal to $V_j$
+followed by the rotation
+\begin{equation}\label{eq:rotate}
+ G_jd\longmapsto (\cos\delta)G_jd+(\sin\delta)S_jd,\qquad
+ S_jd\longmapsto-(\sin\delta)G_jd+(\cos\delta)S_jd
+\end{equation}
+on these two orthogonal ranges, and the identity elsewhere.
+In particular $U_j$ is unitary, $\|U_j-V_j\|\le\delta$.
+
+
+\section{Exact dispersed collisions after rotation}\label{s:martingale}
+
+We show that even the rotated triple has exact collisions. Two
+symmetries of the construction allow a nonlinear Gaussian update
+to be applied one coordinate at a time. The update has a sufficiently
+small cost that a weakly continuous fixed point map preserves a ball.
+
+\subsection*{Phase labels and exchange}
+Use the countable set of indices $(n,\alpha)$, $n\ge1$,
+$\alpha\in\{1,2\}$. Give each label and variable a charge,
+a finitely supported integer vector on this set. The variable
+$A_{j,n,\alpha}$ has charge the corresponding unit vector
+$h_{n,\alpha}$. Give $z_{j,e}$ the charge of $e$ and
+$W_{j,k,b,e}$ the charge of $b$ minus that of $e$. A monomial
+has the sum of the charges of its variables weighted by their
+signed degrees (holomorphic minus antiholomorphic), and a new
+label inherits this sum. All definitions are inductive in weight.
+Equivalently, under the operation of multiplying each variable by
+its character of the product of unit circles, each monomial
+is multiplied by the character of its charge. For fixed $n$ let
+$J_n$ be the linear unitary exchange: interchange the two seed
+variables of index $n$ and carry this permutation to the
+variables $z,W$ by their indices and to labels by their monomials.
+It preserves colors and weights and interchanges the two charge
+coordinates of index $n$.
+
+The maps $V_j$ preserve this grading and intertwine the exchange
+with the corresponding permutations in the target. In
+\eqref{eq:tag} and \eqref{eq:ordered} each term has the charge
+of $a$ plus that of $b$ minus that of $e$; the formulas are also
+equivariant under every exchange. Therefore the unitaries
+$R_j=V_j^{-1}U_j$ preserve charges and commute with all $J_n$.
+
+\begin{theorem}\label{t:mart}
+Let $R_j$ be any source unitaries preserving charges, commuting
+with all $J_n$, and satisfying $\|R_j-I\|\le1/32$.
+For the three settings $U_j=V_jR_j$ there is an orthonormal
+sequence $f_1,g_1,f_2,g_2,\ldots$ with, for every $j,n$,
+\[
+ |U_j f_n|=|U_j g_n|\quad\text{almost surely},\qquad
+ \|U_j(a f_n+b g_n)\|_1\ge\frac1{5\sqrt2}
+             \quad (|a|^2+|b|^2=1).
+\]
+In each fixed view the output pairs are independent across $n$.
+\end{theorem}
+
+\subsection*{A conditional update}
+For independent standard circular Gaussians $X,Y$ and $m\ge0$
+put $R=|m+X|$, $S=|m+Y|$, and
+\[
+ P=\frac{R+S}{2}\frac{m+X}R,\qquad
+ Q=\frac{R+S}{2}\frac{m+Y}S .
+\]
+Values at zero may be chosen arbitrarily on the unit circle in
+the phase factors. Thus $(P,Q)$ is a nearest pair to
+$(m+X,m+Y)$ with equal moduli.
+Write $a=\E R$, $b=\E[(m+X)/R]$, and $\ell=\E R^{-1}$.
+These quantities are real, and
+\begin{equation}\label{eq:radial}
+ a=mb+\ell/2,\qquad g=\E P=(m+ab)/2,\qquad
+ c=\E[P\bar X]=1/2+a\ell/4\ge3/4 .
+\end{equation}
+Indeed, Gaussian integration by parts in the two real coordinates
+gives $\E[\bar X(m+X)/R]=\ell/2$. The derivative singularity is
+locally integrable, or one can remove a small disk at the origin
+and the boundary term tends to zero. The last inequality follows
+from $a\ell\ge1$.
+
+We claim that
+\begin{equation}\label{eq:variance}
+                 \E|P-g|^2\le \tfrac43 c^2 .
+\end{equation}
+First $\E|P|^2=\E[P\overline{(m+X)}]=mg+c$, by symmetry,
+so $\operatorname{Var}P=c+g(m-g)$. By the Gaussian Poincar\'e
+inequality $\operatorname{Var}R\le1/2$, since the two real
+coordinates have variance $1/2$ and the distance function is
+$1$-Lipschitz. For completeness, expansion of a smooth function
+in normalized real Hermite polynomials gives its variance as
+the sum of squared positive-degree coefficients, and half
+its mean squared gradient as the same sum with each term
+multiplied by its degree, by integration by parts. Apply this to
+$(R^2+s^2)^{1/2}$ and pass to $s\downarrow0$.
+Consequently $a^2\ge m^2+1/2$. Substitution from
+\eqref{eq:radial} gives
+\[
+ 4(2c-3/4-\operatorname{Var}P)
+          =2(a^2-m^2-1/2)+(ab-m)^2\ge0 .
+\]
+Now $2c-3/4\le 4c^2/3$, proving \eqref{eq:variance}.
+
+The continuous function $m\mapsto g/c$ takes every nonnegative
+value. It vanishes at zero and tends to infinity:
+$a/m\to1$, $b\to1$, and $\ell=O(m^{-1})$ as $m\to\infty$,
+by splitting at $R=m/2$ and using the translated Gaussian density
+on the inner disk. Continuity follows by local domination against
+that density, including the integrable $1/R$ singularity.
+In fact $g/c$ is strictly increasing. The even convex function
+$a$ has derivative $b$, so $b$ is nondecreasing. Also
+$(m/a)'=(a-mb)/a^2=\ell/(2a^2)>0$, while $\ell$ is nonincreasing:
+each centered disk has nonincreasing probability under translation
+of the Gaussian along the positive real axis, by conditioning on
+the imaginary coordinate, and one can integrate these disk
+probabilities by the layer-cake formula. Hence
+$g/a=(m/a+b)/2$ is strictly increasing and
+$c/a=1/(2a)+\ell/4$ nonincreasing. We thus have a continuous
+inverse on the nonnegative half-line.
+
+Suppose the current pair is $(r\zeta,r\eta)$, with $r>0$,
+$|\zeta|=|\eta|=1$, invariant in law under separate deterministic
+phase multiplications. Let $(D_1,D_2)$ be a pair of independent
+circular Gaussians of common variance $s^2>0$, independent of all
+old variables. In the construction above use
+\[
+ X=\bar\zeta D_1/s,\qquad Y=\bar\eta D_2/s,\qquad
+ g/c=r/s,\qquad
+ (F',G')=(s\zeta P/c,s\eta Q/c).
+\]
+The new pair has equal positive moduli almost surely, preserves
+the phase invariance in law and has conditional mean equal to
+the old pair. The two correction terms
+\[
+             (H_1,H_2)=(F',G')-(r\zeta,r\eta)-(D_1,D_2)
+\]
+are conditionally centered, and
+$\E[H_j\bar D_j\mid\mathrm{old}]=0$ by \eqref{eq:radial}.
+Also $\E|H_j|^2\le s^2/3$ by \eqref{eq:variance} and subtraction
+of the orthogonal Gaussian term. Joint equivariance under the
+two phases gives
+\[
+       \E[H_1\bar H_2]=\E[H_1\bar D_2]=\E[H_2\bar D_1]=0 .
+\]
+Only unconditional vanishing is needed here. Symmetry of the
+update gives the same second moment for both correction terms.
+
+\subsection*{A weakly continuous lift}
+Fix $n$ and a view $j$. Write $\HH_1,\HH_2$ for the two closed
+source subspaces of charges $h_{n,1},h_{n,2}$, respectively,
+and write $P_j$ for projection onto $B_j$. Given
+$d\in \HH_1\cap B_j^\perp$, we claim there is a map
+\[
+ \mathcal L_j(d)\in \HH_1\cap B_j,\qquad
+          \|\mathcal L_j(d)\|^2\le1+\|d\|^2/3 ,
+\]
+weakly continuous on bounded sets, such that the two fields
+\begin{equation}\label{eq:lift}
+ G_jd+T_j\mathcal L_j(d),\qquad
+ G_jJ_nd+T_jJ_n\mathcal L_j(d)
+\end{equation}
+have equal moduli and have conditional means, given the two
+seed variables $A_{j,n,1},A_{j,n,2}$, equal to their respective
+unit phases.
+
+Initialize the fields with these independent uniform phases.
+Fix an enumeration of labels $e$ of charge $h_{n,1}$ outside
+$B_j$. In that order, use the updates above with
+\[
+                (D_1,D_2)=d_e(z_{j,e},z_{j,J_n e}),
+\]
+skipping zero coefficients. These are indeed fresh independent
+pairs, since the two charge classes are disjoint. At every step
+the new field has the required charge in each component, by
+equivariance of the update under separate phases, and its
+second component is the exchange of its first. The correction
+to each component is orthogonal to the whole Gaussian subspace
+$\G_j$: use conditional centering against earlier variables, the
+two moment tests against the current variables, and independence
+from all unused ones. For either component the correction terms
+at distinct stages are mutually orthogonal by conditional
+centering and also orthogonal to the initial phase.
+
+Consequently the fields converge in $L^2$, and equality of
+moduli passes to the limit. The sum of first-component
+corrections and the initial phase is orthogonal to $\G_j$,
+has squared norm at most $1+\sum_e|d_e|^2/3$, and has charge
+$h_{n,1}$. Taking its $T_j$ preimage defines $\mathcal L_j(d)$.
+The conditional means follow from the same centering.
+
+For weak continuity, a test depending only on the two seeds
+and finitely many used Gaussian variables sees just a finite
+prefix of the update, by conditional centering. That prefix
+depends continuously in $L^2$ on its coefficients. Indeed if a
+coefficient tends to zero, the entire increment tends to zero
+by the variance estimate. At nonzero coefficients the displayed
+formulas are continuous almost surely at the limiting inputs,
+as all phase denominators are nonzero almost surely. Induction
+gives convergence in probability; it gives $L^2$ convergence
+as well. To see the latter explicitly, $m\le C(1+g/c)$ by the
+large-$m$ bounds, and the modulus of either updated entry is
+at most $C(r+s+|D_1|+|D_2|)$, so fourth moments stay bounded
+on each finite prefix of bounded inputs. Arbitrary $L^2$
+tests can first be conditioned on the seeds and all used
+variables, then approximated by finite-prefix tests. The
+uniform norm bound proves the asserted weak continuity
+(the weak topology on bounded sets is metrizable here).
+
+\begin{proof}[Proof of Theorem~\ref{t:mart}]
+Put $L=\sum_{j=1}^3 P_j R_j$. As the colors partition the
+source, $\|L-I\|\le\sqrt3/32$; hence $L$ is invertible and
+$\|Lx\|\ge c_*\|x\|$ with $c_*=1-\sqrt3/32$.
+On the closed radius-five ball in $\HH_1$ consider
+\[
+            \Psi(x)=L^{-1}\sum_{j=1}^3
+                        \mathcal L_j\big((I-P_j)R_jx\big).
+\]
+All linear maps here preserve charges. The map is weakly
+continuous, and using $\sum_j\|(I-P_j)R_jx\|^2=
+3\|x\|^2-\|Lx\|^2$ we have
+\[
+     c_*^2\|\Psi(x)\|^2\le 3+(1-c_*^2/3)\|x\|^2
+                                      \le25 c_*^2 .
+\]
+Thus there is a fixed point $x$. For example project the map
+onto increasing finite-dimensional coordinate balls and use
+Brouwer's theorem. A weakly converging subsequence of these
+fixed points exists by weak compactness; testing in each
+coordinate and using weak continuity gives the claim.
+
+The fixed point identity says precisely that $U_j x,U_j J_n x$
+are \eqref{eq:lift} in each view. In particular $x\ne0$ by
+the prescribed conditional means. The pair $x,J_nx$ is
+orthogonal by charge and has common norm at most five.
+After normalization, conditional expectation given the seed
+variables gives the asserted $L^1$ lower bound: the norm for
+the combination of independent uniform phases is at least
+$\max(|a|,|b|)$ by conditioning on either one. Take a fixed
+point for each $n$. The charges give orthogonality across $n$;
+in each view the fields for distinct $n$ use disjoint sets of
+independent variables by \eqref{eq:lift}. This proves the theorem.
+\end{proof}
+
+This settles the exact-collision assertion of Theorem~\ref{main}
+for all sufficiently small rotations \eqref{eq:rotate}. Its
+uniform exclusion of concentration is the remaining task.
+
+\section{Reduction to a concentrated interference pair}\label{s:reduce}
+
+We argue by contradiction along $\delta\downarrow0$. All little-oh
+bounds in the sequel are along this sequence.
+If arbitrarily small choices of $\delta$ produce settings
+for which there is no $\kappa$ as in \eqref{eq:strong}, take the near-equality and the minimum over the plane in
+\eqref{eq:strong} smaller than $\delta^{1000}$. By relabeling let
+the minimum occur in view 1 at a unit vector $f$, with unit
+orthogonal mate $y$ in the same plane. Then, after a phase change
+of $y$,
+\begin{equation}\label{eq:small}
+ \|U_1f\|_1\le\delta^{1000},\qquad
+ \max_j\E|\Rea(\overline{U_j f}\,U_j y)|\le \delta^{100}.
+\end{equation}
+Here are details for the second bound. The original difference
+of the two rank-one projectors on the plane has, in the basis
+$f,y$, a traceless Hermitian matrix with eigenvalues $1,-1$,
+diagonal $a,-a$ and off-diagonal entry of modulus
+$\sqrt{1-a^2}$. The $L^2$ distance between the original measured
+moduli is at most $\delta^{500}$. By the triangle inequality,
+in view 1 this bounds the product of $\|U_1y\|_1$ and the
+difference in absolute values of the two original $y$ coefficients
+by $\delta^{500}+2\delta^{1000}$. The squared absolute values of
+those coefficients differ by $|a|$. Moreover $\|U_1y\|_1$ stays
+bounded below. Otherwise the projections onto $\G_1$ of both
+original fields in view 1 tend to zero, by interpolation in
+$L^{4/3}$ and testing against Gaussians. The source vectors then
+lie within $o(1)$ of $B_1$, since $U_1-V_1\to0$. In view 2 their
+images would differ by $o(1)$ in $L^2$ from a pair of independent
+standard Gaussians, contrary to near equality. Thus $|a|=O(\delta^{500})$,
+and removing the diagonal terms gives \eqref{eq:small}.
+
+Put $X=U_1 f$. Its projections onto $\G_1$ and the Gaussian
+cubic subspaces $T_1D_{k,1}$, $k=2,3$, have norm $O(\delta^{500})$
+by interpolation and the fixed-degree moment bound.
+Define the unit vector $x=T_1^{-1}P_{\G_1^\perp}X/
+\|P_{\G_1^\perp}X\|$ in $B_1$ and
+\[
+              d_i=S_{1,i}^*X\in D_{1,i},\qquad i=2,3 .
+\]
+The adjoint is understood on the whole output space.
+In particular $\|T_1 x-X\|_2=O(\delta^{500})$.
+Undoing \eqref{eq:rotate} gives
+\begin{align}
+ f_1&=x+(\cos\delta-1)T_1^{-1}\sum_{i=2,3}S_{1,i}d_i+
+                                  O_{L^2}(\delta^{500}),\notag\\
+ f_i&=(\sin\delta)d_i+O_{L^2}(\delta^{500})\quad(i=2,3).
+ \label{eq:input}
+\end{align}
+In views $i=2,3$ the rotation is therefore inactive on $f$ up
+to this same error: its $B_1$ component has negligible projection
+onto $D_{i,1}$, the other two components belong, up to negligible
+errors, to tags for view 1 only, and the tags in their own view
+are functions of the $z$ variables alone. For $\ell=5-i$ put
+\begin{align}
+ z_i&=G_i x,\qquad
+ A_i=G_i d_\ell+T_i d_i,\qquad
+ B_i'=-\tfrac12G_i T_1^{-1}\sum_{k=2,3}S_{1,k}d_k,\notag\\
+ F_i(t)&=z_i+t A_i+t^2 B_i',\notag\\
+ U_i f&=F_i(\delta)+O_{L^2}(\delta^3).\label{eq:polynomial}
+\end{align}
+To keep the near-equality error in \eqref{eq:small}, in what follows
+we take $A_i$ multiplied by $\sin\delta/\delta$ and $B_i'$ by
+$2(1-\cos\delta)/\delta^2$, so that the final error in
+\eqref{eq:polynomial} is $O_{L^2}(\delta^{500})$.
+The coefficients of $F_i$ are Gaussian polynomials of degree
+at most three, uniformly bounded in every finite $L^p$.
+
+\section{The order forced by near equality}
+
+Throughout, indices $i,\ell$ range over $2,3$, with $\ell=5-i$.
+For a unit-modulus random variable $b$ write $J_b u=b\bar u$.
+Changing a value on a null set will not matter. Start by ignoring
+the $O(\delta)$ perturbations. Put $w_i=G_i y_\ell$ and
+$a_i=G_i(y_1+y_\ell)$. We claim
+\begin{equation}\label{eq:free}
+  \|y_1\|\longrightarrow0,\qquad
+  \|y_i\|^2\longrightarrow\tfrac12,\qquad
+  T_i y_i=-\ph(z_i)\bar w_i+o_{L^2}(1).
+\end{equation}
+Indeed $|\la x,y_1\ra|=O(\delta)$ by \eqref{eq:input}
+and orthogonality. Also
+$\E|\Rea(\bar z_i V_i y)|=O(\delta)$. It follows that
+$V_i y+\ph(z_i)\overline{V_i y}=o_{L^{4/3}}(1)$:
+the left side is bounded in $L^2$ and tends to zero in
+probability since $z_i$ is standard Gaussian.
+Now use the identity
+\begin{equation}\label{eq:defect}
+ \|Y-a+b\bar a\|_2^2
+ =1-2\|a\|_2^2-2\Rea\E[b\bar a^2]
+     +2\Rea\la Y+b\bar Y,a\ra
+\end{equation}
+for a unit $Y$, its projection $a$ onto the Gaussian subspace,
+and $|b|=1$. With $Y=V_i y$ and $b=\ph(z_i)$ the last term
+tends to zero by H\"older, and $\E[b\bar a_i^2]=O(\delta^2)$
+by decomposing $a_i$ into its component along $z_i$ and a
+proper Gaussian independent of $z_i$. Since
+$\sum_i\|a_i\|_2^2=1+\|y_1\|^2$, summing \eqref{eq:defect}
+proves \eqref{eq:free}.
+
+For a coefficient vector $v$, let $v^{\le N}$ denote its truncation
+to labels of weight at most $N$.
+\begin{lemma}\label{lem:order}
+There are integers $N$ along the sequence such that
+\[
+   \|x^{>N}\|+\sum_{i=2,3}
+             (\|d_i^{>N}\|+\|y_i^{\le N}\|)\longrightarrow0 .
+\]
+In particular $\la x,y_1\ra=o(\delta)$.
+\end{lemma}
+\begin{proof}
+Fix $N$ for the moment. The low part $T_i y_i^{\le N}$ is a
+function only of variables of weight strictly less than $N$.
+Condition \eqref{eq:free} on these variables. The conditional
+expectation of $\ph(z_i)\bar w_i$ factors into two expectations
+because the two colors of Gaussian variables are disjoint.
+The squared norm of the factor from $w_i$ is bounded by
+$\|y_\ell^{\le N}\|^2$.
+With $\gamma=\|x^{<N}\|^2$, the squared norm of the factor from
+$z_i$ is at most $(1+\gamma^2)/2$. In fact the projection of
+$\ph(z_i)$ onto $z_i^2/\sqrt2$ has coefficient $1/\sqrt2$.
+The difference between $z_i^2/\sqrt2$ and its conditional mean
+has squared norm $1-\gamma^2$ and pairing
+$(1-\gamma^2)/\sqrt2$ with $\ph(z_i)$, by conditioning the low
+Gaussian on $z_i$. This proves the asserted loss. Pairing
+\eqref{eq:free} with $T_i y_i^{\le N}$ therefore gives
+\[
+ \|y_i^{\le N}\|^2\le
+       \tfrac12(1+\gamma^2)\|y_\ell^{\le N}\|^2+o(1)
+\]
+uniformly in $N$. Choose $\tau\downarrow0$ slowly enough to
+dominate these errors, and $N$ least with $\|x^{>N}\|^2\le\tau$.
+Then $\gamma\le1-\tau$. Adding the two estimates gives
+$\sum_i\|y_i^{\le N}\|^2=o(1)$.
+The assertion for $d_i$ follows from the weight preservation of
+$T_1^{-1}S_{1,i}$. Thus $\la d_i,y_i\ra=o(1)$, proving the
+final assertion by \eqref{eq:input}.
+\end{proof}
+
+\section{The phase at second order}
+
+For readability we record a local Gaussian estimate.
+\begin{lemma}\label{lem:smooth}
+Let $z$ be standard circular Gaussian. Let $A(z),B(z),C(z)$
+be polynomials in $z,\bar z$ of fixed bounded degree, with
+random coefficients jointly independent of $z$, uniformly
+bounded in every finite $L^p$. Put $F(t)=z+tA(z)+t^2B(z)$ for
+real $t$. Then for $0<t<1$ and $r>0$,
+\[
+  \PP(|F(t)|\le r)\le C_0 r^2+C_M t^M\qquad(M>0).
+\]
+Moreover
+\[
+ \E[C(z)\ph(F(t))]
+          =c_0+c_1t+c_2t^2+O(t^3).
+\]
+The coefficients $c_j$ are expectations of fixed polynomials
+in the random coefficients and their conjugates, depending only
+on the degree bounds. In particular they change by $o(1)$
+under $o(1)$ perturbations of those coefficients in every finite
+$L^p$. The expansion is uniform under the stated moment bounds.
+\end{lemma}
+\begin{proof}
+Condition on the coefficients and let $d\ge1$ bound the degrees.
+Take $R=t^{-1/(4d+8)}$. Discard the event that any coefficient
+exceeds $R$ in modulus; its contribution to any fixed moment
+is $O_M(t^M)$ by the higher moment bounds. In the remaining
+integral, smoothly cut off $A,B$ outside $|z|\le2R$, leaving
+them unchanged up to radius $R$. This alters the desired quantities
+by $O_M(t^M)$ by the Gaussian tail. For every $0\le s\le t$
+the map $z\mapsto z+sA(z)+s^2 B(z)$ with cutoff differs from
+the identity by $o(1)$ in supremum norm and in the supremum norm
+of its first real derivatives. For small $t$ it is a global
+diffeomorphism by the contraction mapping theorem; the absolute
+Jacobian of its inverse is at most four. This proves the probability
+bound by change of variables.
+
+In the integral with the cutoff, change variables to this image
+$w$, so that the only nonsmooth factor is $\ph(w)$, independent
+of $s$. The transformed Gaussian density times the polynomial
+test and inverse Jacobian can be differentiated three times in
+$s$, with bounds of the form
+\[
+      C(1+H)^b(1+|w|)^b e^{-|w|^2/2}
+\]
+for a fixed $b$, where $H$ is the sum of the coefficient moduli.
+Indeed the inverse lies within distance one of $w$; implicit
+differentiation uses only polynomially bounded derivatives of
+the cutoff polynomials and uniformly bounded inverse first
+derivative matrices. Taylor expansion between $0$ and $t$ is
+therefore valid with the stated uniform remainder after expectation.
+At $s=0$ the change is the identity, so the Taylor coefficients
+are obtained by polynomial operations, derivatives in $w$, and
+integration against the Gaussian density and $\ph(w)$. Removing
+the cutoff in these coefficients costs only $O_M(t^M)$ by the
+same tail estimate. This proves the claim.
+\end{proof}
+
+Apply the lemma to $F_i(t)$ of \eqref{eq:polynomial}. The required
+polynomial decomposition follows by separating $z_i$ from its
+orthogonal Gaussian coordinates. At each bounded degree the
+finite-dimensional polynomial norms in $z_i$ control its
+coefficient norms, so the moment bounds persist. Set
+$b_i=\ph(F_i(\delta))$; the polynomial is not identically zero,
+and has zero probability of vanishing. For example the coefficient
+of $z_i$ as a polynomial in $z_i$ is one plus a term of order
+$\delta^2$ and a term of order $\delta$ which is conditionally
+centered Gaussian after fixing all the remaining color-one
+variables. Even if the conditional variance is zero, the coefficient
+is nonzero a.s.\ for small $\delta$.
+
+\begin{lemma}\label{lem:cov}
+For $a_i=G_i(y_1+y_\ell)$,
+\[
+       \E[b_i\bar a_i^2]=o(\delta^2)+o(1)\|y_1\|^2 .
+\]
+The assertion means an absolute bound by a sum of the indicated
+orders.
+\end{lemma}
+\begin{proof}
+Write $a_i=w_i+G_i y_1$. If $y_1\ne0$ let
+$u=G_i y_1/\|y_1\|$; if zero, discard the terms involving $u$.
+Use Lemma~\ref{lem:smooth} with the three tests
+$\bar w_i^2,\bar w_i\bar u,\bar u^2$.
+At order zero, $\ph(z_i)$ gives zero against the first two
+tests by independence of $w_i$ from the color-one variables.
+The last test, after restoring the factor $\|y_1\|^2$, contributes
+at most $|\la x,y_1\ra|^2=o(\delta^2)$.
+At order one, the first test gives zero: negating the color-$\ell$
+Gaussian variables changes $A_i$ to $-A_i$, leaving $z_i,B_i'$
+and $\bar w_i^2$ unchanged. Thus the tested expectation is even
+in $t$.
+
+At order two with the first test and order one with the second,
+we claim that the coefficients are $o(1)$. By Lemma~\ref{lem:order}
+we may replace $w_i$ by $G_i y_\ell^{>N}$ and the two $d$ vectors
+in \eqref{eq:polynomial} by their parts of weight at most $N$.
+Indeed these changes are $o(1)$ in every finite $L^p$ by the
+fixed-degree bound; the continuity assertion of
+Lemma~\ref{lem:smooth} applies also after the separation of
+$z_i$. Following these replacements the test Gaussian
+$G_i y_\ell^{>N}$ is independent of all the field coefficients
+and of $u$. In fact $T_i d_i^{\le N}$ uses only earlier
+color-$\ell$ variables. The two tested expectations therefore
+vanish for all $t$, by properness and centering. The omitted
+terms are bounded by $O(\delta)\|y_1\|^2$ or
+$O(\delta^2)\|y_1\|+O(\delta^3)$. Finally
+$o(\delta)\|y_1\|\le o(1)(\delta^2+\|y_1\|^2)$, proving the claim.
+\end{proof}
+
+\section{Closing the interference estimate}
+
+Use the actual fields in views $i=2,3$:
+\[
+ Y_i=U_i y,\qquad \eta_i=P_{\G_i}Y_i,\qquad
+ R_i=Y_i-\eta_i+b_i\bar\eta_i.
+\]
+By \eqref{eq:small} and \eqref{eq:polynomial},
+$\E|\Rea(\overline{F_i(\delta)}Y_i)|=O(\delta^{100})$.
+Splitting at $|F_i(\delta)|=\delta^{20}$ and using
+Lemma~\ref{lem:smooth} gives
+$\|Y_i+b_i\bar Y_i\|_1=O(\delta^{20})$.
+Thus its pairing with $\eta_i$ is $o(\delta^2)$ by interpolation
+in $L^{4/3}$. Identity \eqref{eq:defect} yields
+\begin{equation}\label{eq:actual}
+    \|R_i\|_2^2=1-2\|\eta_i\|_2^2-
+                    2\Rea\E[b_i\bar\eta_i^2]+o(\delta^2).
+\end{equation}
+
+Write $h_i=P_{D_i}y$, $p_i=S_i^*T_i y_i$. The rotation gives
+\begin{align}
+ \|\eta_i-a_i\|_2&\le\delta\|p_i\|+\delta^2\|h_i\|,\notag\\
+ \big|\|\eta_i\|_2^2-\|a_i\|_2^2\big|
+                   &\le C\delta(\|p_i\|^2+\|h_i\|^2),\label{eq:rotatecost}\\
+ \|p_i\|&\le 2\|R_i\|_2+2\delta\|h_i\| .\notag
+\end{align}
+For the last inequality project $R_i$ onto the range of $S_i$:
+$b_i\bar\eta_i$ is a function of the $z$ variables only, so
+$S_i^*R_i=(\cos\delta)p_i+(\sin\delta)h_i$.
+
+We also have
+\begin{equation}\label{eq:tagcost}
+             \|h_i\|\le \|y_1\|+\|R_\ell\|_2+C\delta^{3/4}.
+\end{equation}
+To see this, the part of $h_i$ in $B_\ell$ corresponds under
+$T_\ell$ to a Gaussian cubic tag with two positive factors of
+color $i$. Its projection in $Y_\ell$ is unchanged under the
+rotation. On the other hand the projection there of
+$\ph(z_\ell)\bar\eta_\ell$ is zero: $z_\ell$ uses only color one,
+and $\bar\eta_\ell$ is anti-linear in the Gaussian variables.
+Finally, for any $v\in\G_i$ of norm at most one,
+\begin{equation}\label{eq:frac}
+             \|(b_i-\ph(z_i))v\|_2\le C\delta^{3/4}.
+\end{equation}
+Indeed $|\ph(z+u)-\ph(z)|\le C\min(1,|u|/|z|)$ off $z=0$.
+Raise the fraction to power $3/4$ and use H\"older, the moment
+bounds for $A_i,B_i',v$, and $\E|z_i|^{-a}<\infty$ for $a<2$.
+Applying this in view $\ell$ proves \eqref{eq:tagcost}.
+
+In \eqref{eq:actual} the replacement of $\eta_i$ by $a_i$
+inside the phase pairing costs at most
+\[
+ C\delta^{3/4}\|\eta_i-a_i\|_2+\|\eta_i-a_i\|_2^2 .
+\]
+In fact \eqref{eq:frac} bounds the contribution to the linear
+term from $b_i-\ph(z_i)$, while
+$\|P_{\G_i}(\ph(z_i)\bar a_i)\|_2=|\la x,y_1\ra|=o(\delta)$.
+By \eqref{eq:rotatecost} and Young's inequality this cost is
+$O(\delta)(\|p_i\|^2+\|h_i\|^2)+o(\delta^2)$.
+Using Lemma~\ref{lem:cov} and summing \eqref{eq:actual} now gives
+\[
+ 2\|y_1\|^2+\sum_i\|R_i\|_2^2
+ \le o(\delta^2)+o(1)\|y_1\|^2+
+                 C\delta\sum_i(\|p_i\|^2+\|h_i\|^2).
+\]
+The last term is absorbed by \eqref{eq:rotatecost} and
+\eqref{eq:tagcost}, up to $O(\delta^{5/2})$. Hence
+\begin{equation}\label{eq:tiny}
+                      \|y_1\|=o(\delta).
+\end{equation}
+
+It remains to use the rotation in view 1. Take the cut $N$ of
+Lemma~\ref{lem:order} and set $x_0=x^{\le N}$,
+$y_{\ell,1}=y_\ell^{>N}$, $Z_0=T_1 x_0$. In view $i$ the
+projection of $\ph(z_i)\bar w_i$ onto the cubic tag for view 1
+is, up to $o_{L^2}(1)$,
+\[
+                 \tfrac12(G_i x_0)^2\,\overline{G_i y_{\ell,1}} .
+\]
+Indeed the full cubic projection with the same colors but no
+order restriction equals $z_i^2\bar w_i/2$, by independence and
+$\E[\ph(z_i)\bar z_i^2]=1$. Truncating the inputs as indicated
+costs $o(1)$ and leaves only ordered coefficients. By
+\eqref{eq:free}, \eqref{eq:tag} and \eqref{eq:ordered} this gives
+\begin{equation}\label{eq:signal}
+ S_1 h_1=-\frac1{\sqrt2} Z_0 W+o_{L^2}(1),
+ \quad
+ W=\sum_{\substack{i=2,3\\ b\in B_1,\ e\in B_{5-i}\\
+                         \wt(b)\le N<\wt(e)}}
+             (x_0)_b\,\overline{(y_{5-i,1})_e}\,W_{1,i,b,e}.
+\end{equation}
+For example the coefficient of the tag with $a=b$ in the
+positive cubic projection is
+$(x_0)_a^2\overline{(y_{\ell,1})_e}/\sqrt2$; the two terms of
+\eqref{eq:ordered} give the stated product for $a\ne b$.
+The variable $W$ is proper Gaussian independent of $Z_0$, of
+variance $\|x_0\|^2\sum_i\|y_{5-i,1}\|^2\to1$.
+Since $\|Z_0-X\|_2\to0$,
+\[
+       \E|\Rea(\bar X S_1h_1)|
+            \longrightarrow \frac1{\sqrt{2\pi}} .
+\]
+Here we replaced $X$ by $Z_0$ in the pairing using
+Cauchy--Schwarz, then used independence and
+$\E|\Rea W|\to1/\sqrt\pi$.
+
+Finally $U_1y$ is a Gaussian term bounded in $L^2$ plus
+$(\sin\delta)S_1h_1$ up to an $o_{L^2}(\delta)$ error by
+\eqref{eq:tiny}. The Gaussian term paired with $X$ costs
+$O(\delta^{500})$ by \eqref{eq:small} and H\"older.
+Thus
+\[
+             \E|\Rea(\bar X U_1y)|
+              =\delta(1/\sqrt{2\pi}+o(1)),
+\]
+contradicting \eqref{eq:small} and proving Theorem~\ref{main}.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{LOPT}
+L. Liehr, D. Omer, B. Pineau and M. A. Taylor,
+\emph{Informational completeness for pure quantum states: minimality
+and stability}, preprint (2026).
+\href{https://arxiv.org/abs/2612.01251}{arXiv:2612.01251}.
+\bibitem{Four}
+E. Choudhary,
+\emph{Four unitary settings for stable phase retrieval on non-atomic spaces},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/7dd0d786925227e1278dc8725e2d2940a0f1ae3e/four-settings/FourSettings.pdf}{Manuscript}.
+\end{thebibliography}
+\end{document}
+
+

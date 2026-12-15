@@ -47,6 +47,12 @@ For four complements of odd cycles of lengths at least seven, a seventeenth zero
 
 [Paper (PDF)](odd-products/MixedAntiholes.pdf) · [LaTeX](odd-products/MixedAntiholes.tex) · [Exact checks](odd-products/#verification) · [Lean](odd-products/MixedAntiholes.lean)
 
+## [Three unitary settings: concentration and exact dispersed collisions](three-settings/)
+
+Three measurements can prevent every nearly indistinguishable orthogonal pair from concentrating in any direction of its span, yet admit infinitely many exactly indistinguishable pairs. A separate sharp transfer estimate excludes several Gaussian-channel designs. Whether **some** triple gives uniform stability remains open.
+
+[Paper (PDF)](three-settings/ThreeSettings.pdf) · [LaTeX](three-settings/ThreeSettings.tex) · [Lean: cone estimates](three-settings/ConeBudget.lean) · [Lean: ordered rotations](three-settings/OrderedGrades.lean)
+
 ## [Four unitary settings for stable phase retrieval](four-settings/)
 
 Four unitary measurement settings suffice to recover every pure state up to phase with a uniform Lipschitz bound on non-atomic separable complex $L^2$ spaces. This answers the four-setting question of [Liehr, Omer, Pineau and Taylor](https://arxiv.org/pdf/2612.01251#page=3). The theorem concerns arbitrary unitary designs and complete modulus functions. It does not settle three settings.

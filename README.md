@@ -15,11 +15,13 @@ Exact two-edge lookahead can also fail by an unbounded factor. [Proof of Balić�
 
 More generally, after an optimal initial batch of $p$ links and optimal completion to $k$, the worst-case factor is $1$ for $p=k$, of order $n^{1/4}$ for $p=k-1$, and of order $\sqrt n$ for $p\le k-2$, for fixed budgets. [Batch construction](kirchhoff/batches.md) · [One-edge remainder](kirchhoff/remainder.md) · [Matching example](kirchhoff/light.md).
 
+[Part II: exact edge budgets (PDF)](kirchhoff/Kirchhoff-II.pdf) · [LaTeX](kirchhoff/Kirchhoff-II.tex) · [Lean: exchange estimates](kirchhoff/Lean/)
+
 The fraction of the optimal **gain** is different: with all missing edges available, greedy always captures at least $1-e^{-1/30}$ of that gain, for every graph and budget. [Uniform gain bound](kirchhoff/gain.md).
 
-For the design problem, a [fixed-parameter approximation algorithm](kirchhoff/fpt.md) returns **exactly** $k$ new simple links within a constant factor of the optimum in $2^{O(k^2)} n^{O(1)}$ time, with no additive cost.
+For the design problem, a [fixed-parameter approximation algorithm](kirchhoff/fpt.md) returns **exactly** $k$ new simple links with final cost at most 837 times the optimum in $2^{O(k^2)} n^{O(1)}$ time, with no additive cost.
 
-A second algorithm runs in **polynomial time for unrestricted budgets** and gives a purely multiplicative constant approximation with exactly $k$ new simple links. The proved factor is 85,000, a worst-case bound rather than an empirical estimate. The proof combines [single-contact local search](kirchhoff/contacts.md) with [a conversion to distinct links](kirchhoff/polynomial.md). A [Lean check](kirchhoff/Lean/) covers the central contact-row inequality, not the full approximation theorem.
+A second algorithm runs in **polynomial time for unrestricted budgets** and gives a purely multiplicative constant approximation with exactly $k$ new simple links. The proved factor is 85,000, a worst-case bound rather than an empirical estimate. The proof combines [single-contact local search](kirchhoff/contacts.md) with [a conversion to distinct links](kirchhoff/polynomial.md). [Lean](kirchhoff/Lean/) checks the contact-row estimate and the finite counting argument under explicit electrical and norm hypotheses, not the entire graph theorem.
 
 For the distinct problem of minimizing the **largest** pairwise resistance, [a packing and hub algorithm](kirchhoff/diameter.md) gives a factor of 16 in polynomial time with exactly $k$ new links.
 

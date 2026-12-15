@@ -1,0 +1,1223 @@
+% Standalone source. Compile twice with pdfLaTeX. No external figure files.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,tikz}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9.15in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Kirchhoff-index augmentation II: Constant approximations with exact edge budgets},
+ pdfauthor={Evyavan Choudhary},pdfsubject={Effective resistance and graph augmentation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\opt}{K_{\mathrm{opt}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\widowpenalty=8000
+\clubpenalty=5000
+\makeatletter
+\renewcommand{\@settitle}{%
+ \begin{center}\large\bfseries\@title\end{center}}
+\renewcommand{\@setauthors}{%
+ \begin{center}\normalsize\scshape\authors\par
+ \vspace{3pt}\normalfont\small\itshape Georgia Institute of Technology
+ \end{center}}
+\makeatother
+\allowdisplaybreaks[1]
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\res}{\mathcal R}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\title[Kirchhoff-index augmentation II]{Kirchhoff-index augmentation II:\\
+Constant approximations with exact edge budgets}
+\author[E. Choudhary]{Evyavan Choudhary}
+\date{December 15, 2026}
+\keywords{Effective resistance, Kirchhoff index, grounded Laplacian,
+local search, graph augmentation, current-flow centrality}
+
+\begin{abstract}
+We give a deterministic polynomial-time constant-factor approximation
+for minimizing the Kirchhoff index by adding exactly $k$ distinct missing
+edges to a connected simple graph. The bound is multiplicative, with
+neither additional edges nor additive error. The key step is a
+single-exchange theorem for the sum of resistances to ground. We
+represent competing contacts by two sets of boundary vertices.
+If the current cost were much too high, optimal contacts would have
+nearly disjoint client supports, but the exchange inequalities would
+require those supports to overlap. The same argument bounds the final
+trace after selecting a prescribed number of grounded vertices.
+We also give a fixed-parameter approximation with a smaller constant,
+a $16$-approximation for resistance diameter at the exact edge budget,
+and a uniform lower bound on the fraction of the available decrease
+realized by greedy edge addition.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $G=(V,E)$ be a connected undirected simple graph with $n\ge2$
+vertices and unit resistances. Write $R_G(u,v)$ for effective resistance,
+and define the Kirchhoff index and the resistance diameter by
+\[
+ K(G)=\sum_{\{u,v\}\subseteq V}R_G(u,v),\qquad
+ \Gamma(G)=\max_{u,v\in V}R_G(u,v).
+\]
+All pair sums in this paper count distinct unordered pairs once.
+Given $0\le k\le\binom n2-|E|$, we may add any $k$ distinct
+missing links, each of unit resistance. Denote by $O_k$ and $D_k$ the
+least possible values of the two objectives, respectively. Their
+minimizers need not agree.
+
+\begin{theorem}\label{thm:main}
+There are deterministic algorithms returning exactly $k$ distinct
+missing edges such that the resulting graph $J$ satisfies, respectively,
+\begin{enumerate}
+\item $K(J)\le85\,000\,O_k$ in polynomial time;
+\item $K(J)\le837\,O_k$ in $2^{O(k^2)}n^{O(1)}$ time;
+\item $\Gamma(J)\le16 D_k$ in polynomial time.
+\end{enumerate}
+All time bounds are bit bounds. In particular the first and third
+algorithms are polynomial in the full input, even when $k$ grows with $n$.
+\end{theorem}
+
+The constants are explicit upper bounds and are not intended as predictions
+of numerical performance. We give both index algorithms because they
+use different ideas: exchanges of individual grounding contacts in the
+first, and simultaneous rounding of a small array of terminal currents
+in the second. Neither algorithm has to know the value of the optimum.
+
+There is a separate question about the usual forward greedy rule, which
+adds a link minimizing the immediate value of $K$ at each step. Let $Q_k$
+be its final cost under any resolution of ties.
+\begin{theorem}\label{thm:greedy}
+For every feasible $k\ge1$,
+\[
+ \frac{K(G)-Q_k}{K(G)-O_k}\ge1-\left(1-\frac1{30k}\right)^k
+ \ge1-e^{-1/30}.
+\]
+\end{theorem}
+
+This is a bound on \emph{gain}, not on the final cost.
+Part I~\cite{partI} shows that for each fixed $k\ge2$, the worst-case
+ratio $Q_k/O_k$ grows without bound. Theorem~\ref{thm:greedy} says that
+even in this setting greedy must capture a positive fraction of what
+can be saved. Its proof compares a whole batch to the best single
+link in the \emph{global} pool. A comparison confined to the batch
+would encounter the obstruction of Achterberg and Kooij~\cite{AK}.
+
+\subsection{Context}
+The resistance design problem goes back to Ghosh, Boyd and
+Saberi~\cite{GBS}; minimizing the index by adding links is
+NP-hard~\cite{KA}. Yalamanchili and Bhaskara~\cite{YB1,YB2} give
+bicriteria algorithms. Their column-selection theorem
+\cite[Theorem~5.1]{YB2} allows $2k(1+\eps)$ edges and an additive
+$n(n-1)$ term for simple graphs. Their diameter analysis
+\cite[Theorem~5.2 and Appendix~C.2]{YB2} also permits extra edges.
+We use related ideas of passing to one source and packing terminals.
+Theorem~\ref{thm:main} gives purely multiplicative bounds at the
+original budget, addressing the polynomial and parameterized
+questions in \cite[Section~7, question~5]{Balic}.
+Theorem~\ref{thm:greedy} answers the positivity part of question~2
+there; the constant in it does not decide the $1-1/e$ threshold.
+
+For a root $z$ put $U_z(G)=\sum_v R_G(v,z)$. Adding links incident
+to $z$ is the information-centrality problem of
+Shan, Yi and Zhang~\cite{SYZ}. A related problem chooses an entire
+set of vertices to ground and minimizes the trace of the inverse
+grounded Laplacian. This is the reciprocal objective, up to scale,
+in current-flow group closeness~\cite{LPSYZ,XZ}. Those greedy bounds
+compare the \emph{improvement} from a baseline. The exchange theorem
+below compares the final cost itself and applies to arbitrary positive
+contact strengths and nonnegative client weights. For a pinned Gaussian
+free field, Mahalanabis and \v{S}tefankovi\v{c}~\cite[Theorem~9]{MS}
+state a greedy error bound in the vertex-observation model.
+Our argument does not use that statement: it compares single
+\emph{exchanges} of contacts, not forward greedy observations.
+The forward rule in Theorem~\ref{thm:greedy} instead inserts
+graph edges and the guarantee concerns gain.
+
+\subsection{Organization}
+Section~\ref{sec:electrical} records the electrical facts and replaces
+an arbitrary set of new edges by contacts to one root.
+Sections~\ref{sec:exchange}--\ref{sec:count} prove the exchange theorem.
+Section~\ref{sec:simple} turns contacts, including repeated contacts,
+back into distinct missing links. Sections~\ref{sec:packing}--\ref{sec:fpt}
+give the diameter and fixed-parameter algorithms.
+Section~\ref{sec:greedy} proves the gain theorem. We may assume $k\ge1$;
+adding no edges is exact for either objective.
+
+\section{Electrical reductions}\label{sec:electrical}
+
+In auxiliary networks we allow parallel links and conductances $c_{uv}>0$.
+The weighted graph Laplacian $L$ has quadratic form
+$x^\top Lx=\sum_{uv}c_{uv}(x_u-x_v)^2$. Put $b_{uv}=e_u-e_v$.
+For a demand $b$ of sum zero the electrical flow is the gradient of
+the potential $L^+b$, multiplied edgewise by the conductances.
+The corresponding minimum energy is
+\begin{equation}\label{eq:dual}
+ b^\top L^+ b
+ =\max_x(2b^\top x-x^\top Lx)
+ =\min_{\operatorname{div} j=b}\sum_{uv} j_{uv}^2/c_{uv}.
+\end{equation}
+Here $L^+$ is the inverse on the orthogonal complement of constants,
+zero on constants. Completing the square gives the maximum; the
+electrical flow is orthogonal, for the indicated energy inner product,
+to every divergence-free flow, giving the minimum.
+Taking $b=b_{uv}$ gives $R(u,v)$, and summing gives $K=n\tr L^+$.
+Increasing conductances only decreases resistances.
+
+Grounding a nonempty set of vertices means holding their potentials
+at zero. The inverse $P$ of the principal Laplacian on free vertices,
+extended by zero rows and columns, has nonnegative entries by the
+minimum principle. Its diagonal gives the resistance to the grounded
+set, wired as one node. For a single ground $z$,
+\[
+ 2P_{ij}=R(i,z)+R(j,z)-R(i,j).
+\]
+This proves the triangle inequality~\cite{KR}. Grounding another
+free vertex $u$ replaces $P$ by $P-P_{\cdot u}P_{u\cdot}/P_{uu}$,
+as is seen by imposing the new zero potential with one extra current.
+Eliminating free interior vertices while retaining terminals gives
+the \emph{response Laplacian}: its quadratic form is the minimum
+extension energy of prescribed terminal potentials. Eliminating one
+vertex with incident conductances $c_i$ adds $c_i c_j/\sum_h c_h$
+between neighbors $i,j$, by completing the square. Thus the response
+remains a Laplacian, and by \eqref{eq:dual} preserves all demand
+energies supported on the terminals; see also~\cite{DB}.
+
+A \emph{unit contact} at $x\ne z$ adds a link $xz$ of conductance one,
+possibly parallel to an existing link. Let
+$T_z(J)=\sum_i w_i R_J(i,z)$ for nonnegative weights $w_i$.
+\begin{lemma}\label{lem:star}
+For every augmentation $H$ by $k$ unit links and every root $z$,
+some list of $k$ unit contacts gives a network $J$ with
+$T_z(J)\le2T_z(H)$.
+\end{lemma}
+\begin{proof}
+Remove one of the new links $uv$, keeping all earlier replacements.
+If it is incident to $z$, replace it by a contact of conductance two
+at the same endpoints. Otherwise let $P$ be the grounded inverse
+without it, and set $a=P_{uu}$, $b=P_{vv}$, $c=P_{uv}$,
+$x_i=P_{iu}$ and $y_i=P_{iv}$. The maximum principle gives
+$0\le c\le\min(a,b)$. Grounding $u$ and using nonnegativity of the
+new inverse gives $y_i\ge(c/a)x_i$; similarly $x_i\ge(c/b)y_i$.
+Splitting according to the sign of $x_i-y_i$ yields
+\[
+ (x_i-y_i)^2\le(1-c/a)^2x_i^2+(1-c/b)^2y_i^2.
+\]
+Rank-one inversion gives the gains from restoring the link or
+using conductance two at $u$ or $v$, respectively:
+\[
+ \frac{\sum_iw_i(x_i-y_i)^2}{1+a+b-2c},\qquad
+ \frac{\sum_iw_i x_i^2}{a+1/2},\qquad
+ \frac{\sum_iw_i y_i^2}{b+1/2}.
+\]
+The first is at most the larger of the others, since
+\[
+ (1-c/a)^2(a+1/2)+(1-c/b)^2(b+1/2)\le 1+a+b-2c.
+\]
+Indeed $(1-c/a)^2a\le a-c$, and likewise for $b$.
+Repeat for every new link. Now halve all new conductances; every
+potential energy stays at least half as large, so every resistance
+at most doubles.
+\end{proof}
+
+\section{Comparing two sets of contacts}\label{sec:exchange}
+
+Fix a connected network with ground $z$ and nonnegative weights $w_i$
+on the remaining vertices. A candidate is a link to ground of
+specified positive conductance; different candidates may share the
+same endpoint. For a selected $k$-subset $S$ of a finite candidate
+list write $F(S)$ for $T_z$ in the augmented network. Parallel copies
+are counted separately.
+\begin{theorem}[Contact exchange]\label{thm:exchange}
+Let $k\ge1$. Suppose replacing any one selected candidate by any
+unselected candidate decreases $F=F(S)$ by at most $10^{-6}F/k$.
+Then
+\[
+ F\le10^4 F_*,\qquad F_*=\min_{|S'|=k} F(S').
+\]
+For rational data such a set is found in polynomial bit time.
+\end{theorem}
+
+For unlimited repetitions of unit contacts it suffices to list $k$
+copies of each permitted contact. The point of the theorem is that
+even a contact whose removal alone would be very costly can be
+controlled by considering its interaction with an entire second
+solution.
+
+\subsection{Boundary variables}
+If $F=0$ there is nothing to prove. Fix an optimal list, and absorb
+all contacts common to it and the current list into the base network.
+There remain equally many disjoint labels on the two sides, say $h$
+on each side. If $h=0$ the two costs agree. Otherwise the exchange
+hypothesis holds with the weaker threshold
+$\eps=10^{-6}F/h$. Call the remaining current and optimal label
+sets $X$ and $Y$. Represent each label by a leaf incident to the
+candidate's endpoint with its prescribed conductance. To activate
+a contact, ground its leaf. A free pendant leaf has no effect on
+the old vertices. Figure~\ref{fig:contacts} illustrates the boundary
+representation.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,thick,
+ term/.style={circle,draw,fill=white,inner sep=1.35pt},
+ int/.style={circle,fill=black,inner sep=1.15pt},
+ every label/.style={font=\footnotesize}]
+ \draw (0,1.6)--(1,1.6)--(2,1.6)--(3,1.6)--(4,1.6);
+ \draw (0,0)--(1,0)--(2,0)--(3,0)--(4,0);
+ \draw (1,1.6)--(1,0) (2,1.6)--(2,0)
+       (3,1.6)--(3,0) (1,0)--(2,1.6)--(3,0);
+ \draw (1,0)--(2,-.73)--(3,0);
+ \foreach \x in {1,2,3}\foreach \y in {0,1.6}
+    \node[int] at (\x,\y){};
+ \node[term,label=left:$x_1$] at (0,1.6){};
+ \node[term,label=left:$x_2$] at (0,0){};
+ \node[term,label=right:$y_1$] at (4,1.6){};
+ \node[term,label=right:$y_2$] at (4,0){};
+ \node[term,label=below:$z$] at (2,-.73){};
+ \node[above,font=\footnotesize] at (2,1.6){original network};
+ \draw[->] (4.85,.8)--(6.05,.8);
+ \node[above,font=\scriptsize] at (5.45,.8){eliminate};
+ \begin{scope}[xshift=6.9cm]
+ \foreach \x/\y in {0/1.6,0/0,3/1.6,3/0}\draw[thin] (\x,\y)--(1.5,-.73);
+ \draw[thin] (0,0)--(0,1.6) (3,0)--(3,1.6);
+ \draw (0,0)--(3,0) (0,1.6)--(3,0) (0,0)--(3,1.6) (0,1.6)--(3,1.6);
+ \node[term,label=left:$x_1$] at (0,1.6){};
+ \node[term,label=left:$x_2$] at (0,0){};
+ \node[term,label=right:$y_1$] at (3,1.6){};
+ \node[term,label=right:$y_2$] at (3,0){};
+ \node[term,label=below:$z$] at (1.5,-.73){};
+ \node[above,font=\footnotesize] at (1.5,1.6){boundary response};
+ \end{scope}
+\end{tikzpicture}
+\caption{Two competing lists of contacts. Open circles are retained
+terminals. The thick links in the response join $X$ to $Y$ and
+give the entries of $C$; links inside either group or to $z$ also
+contribute to the diagonal conductances.}
+\label{fig:contacts}
+\end{figure}
+
+Eliminate all vertices except $X,Y,z$ and omit the row and column
+of $z$. Write the resulting positive definite matrix as
+\[
+ \begin{pmatrix}D&-C\\-C^\top&E\end{pmatrix},\qquad
+ C=(c_{xy})\ge0,\quad K_0=E^{-1},\quad
+ a_x=D_{xx},\quad B_y=(K_0)_{yy}.
+\]
+Here and below entrywise nonnegativity of a matrix is denoted by
+$\ge0$, and positive semidefinite order by $\succeq$.
+For $x\in X$, $y\in Y$ define
+\begin{equation}\label{eq:rowparams}
+ \pi_{xy}=c_{xy}/a_x,\qquad b_{xy}=(CK_0)_{xy},\qquad
+ t_x=\sum_y\pi_{xy}b_{xy},\qquad d_x=1-t_x .
+\end{equation}
+The response conductances give $\sum_y\pi_{xy}\le1$.
+The number $b_{xy}$ is the current reaching $x$ when one unit
+is injected at $y$ with $X,z$ grounded, so $\sum_x b_{xy}\le1$.
+Also $a_xd_x$ is the $xx$ diagonal of $D-CK_0 C^\top$, so $d_x>0$.
+Put
+\[
+ l_{xy}=c_{xy}\sqrt{B_y/a_x},\qquad
+ r_{xy}=b_{xy}/\sqrt{a_x B_y}.
+\]
+Since $K_0\ge0$, $r_{xy}\ge l_{xy}\ge0$ and
+$l_{xy}r_{xy}=\pi_{xy}b_{xy}$. Cauchy--Schwarz for the inner product
+defined by $K_0$ gives $r_{xy}^2\le t_x$. In particular
+$(l_{xy})$ is a contraction: for any reals $v_y$,
+\begin{equation}\label{eq:contract}
+ \sum_x\Big(\sum_y l_{xy}v_y\Big)^2
+ \le \sum_x\Big(\sum_y\pi_{xy}\Big)\sum_y b_{xy}v_y^2
+ \le \sum_y v_y^2 .
+\end{equation}
+
+\subsection{Currents from a client}
+Consider a unit injection at client $i$. First ground both $X,Y$ and
+$z$. Write $g_{ix},\alpha_{iy}$ for the nonnegative currents entering
+$X$ and $Y$, respectively, and $R_i^0$ for the resistance to ground.
+With just $X,z$ grounded, let $P$ be the grounded inverse on all
+vertices, $F_i=P_{ii}$, and $H_{ix}$ the current into $x$. Then
+$P_{YY}=K_0$ and
+\begin{equation}\label{eq:client}
+ P_{iy}=\sum_{y'}\alpha_{iy'} (K_0)_{y'y},\qquad
+ F_i=R_i^0+\sum_y\alpha_{iy}P_{iy},\qquad
+ H_{ix}=g_{ix}+\sum_y c_{xy}P_{iy}.
+\end{equation}
+Indeed, releasing $Y$ cancels its previous absorbed currents by
+superimposing injections $\alpha_i$ at those vertices. The new
+boundary voltages are $K_0\alpha_i$ and reciprocity gives the
+increment at $i$. Likewise with $Y,z$ grounded the resistance is
+$R_i^0+g_i^\top D^{-1}g_i$.
+
+On client vectors use the inner product weighted by $w_i$, ignoring
+zero-weight coordinates. Define
+\[
+ Z_y=(P_{iy}/\sqrt{B_y})_i,\qquad
+ U_x=(H_{ix}/\sqrt{a_x})_i,\qquad V_x=(g_{ix}/\sqrt{a_x})_i,
+\]
+and write $m_y=\norm{Z_y}^2$ and $q_x=\norm{V_x}^2$.
+By the extra-ground formula $m_y$ is exactly the gain from adding $y$.
+The matrix $D^{-1}$ is nonnegative, with diagonal entries at least
+$1/a_x$ by the Schur complement formula. Thus
+\begin{equation}\label{eq:decomp}
+ U_x=V_x+\sum_y l_{xy} Z_y,\qquad
+ \sum_iw_i R_i^0+\sum_x q_x\le F_*.
+\end{equation}
+We also have
+\begin{equation}\label{eq:mass}
+ \sum_x\norm{U_x}^2\le(\sqrt F+\sqrt{F_*})^2,\qquad
+ A:=\sum_y m_y\ge F-F_* .
+\end{equation}
+For the first inequality, by Cauchy--Schwarz,
+$\sum_x(\sum_y c_{xy}P_{iy})^2/a_x\le\sum_{xy}c_{xy}P_{iy}^2$.
+This is at most the energy of the reduced potential with $X,z$ at zero
+and values $P_{iY}$ on $Y$. That energy is
+$\alpha_i^\top K_0\alpha_i=F_i-R_i^0$. Sum over clients with weights
+and use the triangle inequality in \eqref{eq:decomp}.
+For the second inequality, $\alpha_{iy}B_y\le P_{iy}$ by nonnegativity.
+Sum \eqref{eq:client} over clients.
+
+\subsection{The exchange inequality}
+Argue by contradiction under $F_*<10^{-4}F$. Rescale all client
+weights to give $\max_y m_y=1$; this is possible by \eqref{eq:mass}.
+Costs, squared norms and $\eps$ scale together. Put
+$e_x=\norm{U_x}^2+\eps$. Exchanging $x$ for $y$ first gains $m_y$,
+then incurs the loss
+\begin{equation}\label{eq:loss}
+ \frac{\norm{U_x-r_{xy} Z_y}^2}{d_x+r_{xy}^2}.
+\end{equation}
+In fact grounding $y$ reduces the vector of currents into $x$ by
+$b_{xy} P_{\cdot y}/B_y$. It raises the conductance seen at $x$
+with the other current leaves grounded from $a_x d_x$ to
+$a_x d_x+b_{xy}^2/B_y$, by the same rank-one update on $K_0$.
+Releasing $x$ costs the square of the current absorbed there divided
+by this new conductance for each client: cancel the absorbed current
+by raising the potential at $x$ and apply reciprocity.
+This proves \eqref{eq:loss}.
+
+The permitted improvement is at most $\eps$. Multiplying by
+$d_x+r_{xy}^2\le1$ and cancelling $r_{xy}^2m_y$ gives
+\begin{equation}\label{eq:exchange}
+ e_x\ge d_x m_y+2r_{xy}\ip{U_x}{Z_y},\qquad
+ e_x\ge d_x .
+\end{equation}
+For the second assertion take a column with $m_y=1$.
+As all entries in \eqref{eq:decomp} are nonnegative,
+\begin{equation}\label{eq:paired}
+ e_x\ge(d_x+2\pi_{xy} b_{xy})m_y .
+\end{equation}
+
+\section{A local estimate and two counts}\label{sec:count}
+
+\subsection{Row estimate}
+Fix $x$, suppress that index, and put
+\[
+ B=\sum_y b_y,\qquad s_y=l_y\ip{U}{Z_y}/e,\qquad
+ v=\sqrt d,\quad u=\sqrt t,\quad h_y=\sqrt{\pi_y b_y}.
+\]
+The row sum $B$ here is distinct from the diagonal $B_y$ above.
+We have $\sum_y h_y^2=t$, $v>0$ and $u^2+v^2=1$.
+The two inequalities that drive the count are
+\begin{equation}\label{eq:rowin}
+ \sum_y s_y\ge1-\eps/e-\sqrt{q/e},\qquad
+ v^2 s_y^2+2 h_y^2 s_y\le h_y^2 .
+\end{equation}
+For the first, take the inner product in \eqref{eq:decomp} with $U$.
+For $l_y>0$, Cauchy--Schwarz gives $m_y\ge e s_y^2/l_y^2$.
+Multiply \eqref{eq:exchange} by $l_y^2/e$ and use
+$l_y^2\le l_y r_y=h_y^2$ to obtain the second inequality.
+When $l_y=0$, $s_y=0$ and the inequality still holds.
+
+\begin{lemma}\label{lem:row}
+With these definitions,
+\begin{equation}\label{eq:penalty}
+ vt/3\le\sqrt B-1+v(\eps/e+\sqrt{q/e}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $a'_y=\sqrt{v^2+h_y^2}\le1$. Solving the quadratic in
+\eqref{eq:rowin} at its nonnegative root gives
+\[
+ v s_y\le\frac{v h_y}{a'_y+h_y}
+ =h_y-\frac{2h_y^2}{a'_y+h_y+v}.
+\]
+This includes $h_y=0$. Sum over $y$ using $h_y\le u$ and
+$\sum_y h_y\le\sqrt B$ by Cauchy--Schwarz. Hence
+\[
+ v(1-\eps/e-\sqrt{q/e})\le\sqrt B-\frac{2t}{1+u+v}.
+\]
+Now $t/(1+v)=1-v$ and
+\[
+ \frac2{1+u+v}-\frac1{1+v}
+ =\frac{2v}{(1+u+v)^2}\ge v/3,
+\]
+since $(1+\sqrt2)^2<6$. Substitution proves the claim.
+\end{proof}
+
+\subsection{Counting the rows}
+Let $B(x)=\sum_y b_{xy}$ and $E_0=\sum_x e_x$.
+By \eqref{eq:mass}, $E_0<1.020101 F$. Partition rows into
+\[
+ \mathcal J=\{x:d_x\ge1/4\},\qquad
+ \mathcal H=\{x:d_x<1/4,\ B(x)>5/4\},\qquad
+ \mathcal L=X\setminus(\mathcal J\cup\mathcal H).
+\]
+Define $T=\sum_{x\in\mathcal J}t_x$ and
+$E_J=\sum_{x\in\mathcal J}e_x$. Thus $|\mathcal J|\le E_J+T$
+by \eqref{eq:exchange}. For $x\in\mathcal L$ with $B\le1$,
+$t>3/4$ so \eqref{eq:penalty} implies
+$e/4\le\eps+\sqrt{eq}\le\eps+e/8+2q$.
+As $1-B\le1-t=d\le e$,
+\[
+ \sum_{x\in\mathcal L}(1-B(x))_+
+ \le 8h\eps+16F_*<0.001608 F.
+\]
+On $\mathcal J$, $v\ge1/2$ and $e\ge v^2$. Using
+$\sqrt B-1\le(B-1)/2$ in \eqref{eq:penalty} gives
+$t/6\le(B-1)/2+2\eps+\sqrt q$.
+Since $\sum_x B(x)\le h$, summation yields
+\begin{equation}\label{eq:counts}
+ \frac T6+\frac{|\mathcal H|}8
+ \le0.000806 F+0.01\sqrt{|\mathcal J|F}
+ \le0.000806 F+0.01\sqrt{(1.020101F+T)F}.
+\end{equation}
+It follows that $T<0.068 F$: the inequality fails at equality
+and the right side has smaller slope thereafter. Substituting this
+bound back into \eqref{eq:counts} gives
+\[
+ T+|\mathcal H|\le0.09 F-T/3.
+\]
+In each $\mathcal L$ row some $b_{y_0}\ge t>3/4$ and the other
+entries sum to less than $1/2$. Consequently
+\[
+ t-\pi_{y_0}b_{y_0}\le(1-\pi_{y_0})/2\le d,
+\]
+where the second inequality follows from
+$t\le\pi_{y_0}+(1-\pi_{y_0})/2$.
+Thus $d+2\pi_{y_0}b_{y_0}\ge2-3d>1.25$ and \eqref{eq:paired}
+implies $m_{y_0}\le0.8e$. The selected columns are distinct by
+their column sum bound. Every other $m_y\le1$ and there are as
+many columns as rows, whence
+\begin{align}
+ A&\le|\mathcal J|+|\mathcal H|+0.8(E_0-E_J)\notag\\
+  &\le0.2E_J+0.8E_0+0.09F-T/3.\label{eq:Aupper}
+\end{align}
+In particular $A\le1.110101F$ and, since $A\ge F-F_*$,
+\begin{equation}\label{eq:Elower}
+ E_J>0.469F+5T/3.
+\end{equation}
+
+\subsection{Near equality forces nearly disjoint supports}
+For each client with $F_i>0$, put
+\[
+ \rho_i=R_i^0/F_i,\qquad
+ \beta_{iy}=\alpha_{iy}P_{iy}/F_i,\qquad
+ W_{iy}=P_{iy}^2/(B_y F_i).
+\]
+Then $\sum_y\beta_{iy}=1-\rho_i$ and $W_{iy}\ge\beta_{iy}$.
+Grounding $i$ in addition to $X,z$ gives
+$(K_0)_{yy'}\ge P_{iy}P_{iy'}/F_i$. Separate the diagonal term
+in \eqref{eq:client} and apply this bound to the rest:
+\[
+ P_{iy}\ge B_y\alpha_{iy}+P_{iy}(1-\rho_i-\beta_{iy}).
+\]
+For $\beta_{iy}>0$ this implies
+$W_{iy}\ge\beta_{iy}/(\rho_i+\beta_{iy})$.
+Writing $M_i=\max_y\beta_{iy}$ we obtain
+\[
+ \sum_y W_{iy}\ge\frac{1-\rho_i}{\rho_i+M_i}.
+\]
+Put $L_i=\sum_y W_{iy}-(1-\rho_i)\ge0$.
+Since $0<\rho_i+M_i\le1$, the preceding bound gives
+$L_i\ge(1-\rho_i)(1-\rho_i-M_i)$, so
+$1-\rho_i-M_i\le L_i+\rho_i$.
+
+In each client row of the matrix with columns $Z_y$ retain only
+one entry maximizing $\beta_{iy}$. Since $W_{iy}\ge\beta_{iy}$,
+the squared weighted Frobenius norm discarded is at most
+\begin{equation}\label{eq:discard}
+ \sum_iw_i F_i(2L_i+\rho_i)
+ =2(A-F)+3\sum_iw_iR_i^0<0.221 F.
+\end{equation}
+By \eqref{eq:contract}, applying $(l_{xy})$ to the column index
+does not increase this discarded norm. On the retained matrix the
+columns have disjoint supports, so the resulting squared norm
+on $\mathcal J$ is at most
+$\sum_{x\in\mathcal J}\sum_y l_{xy}^2 m_y\le T$.
+Using \eqref{eq:decomp} and the triangle inequality gives
+\begin{equation}\label{eq:Eupper}
+ E_J\le\left(\sqrt{0.221 F}+\sqrt T+0.01\sqrt F\right)^2+10^{-6} F
+ \le0.39 F+5T/2.
+\end{equation}
+For the last inequality use
+$2\sqrt{0.221FT}\le(2/3)\cdot0.221F+(3/2)T$;
+the terms involving $0.01$ and $10^{-6}$ contribute at most
+$0.016F$ since $T<0.068F$.
+This contradicts \eqref{eq:Elower}, as $(5/2-5/3)\cdot0.068<0.079$.
+
+\subsection{Algorithm and grounding limit}
+To finish Theorem~\ref{thm:exchange}, start with any feasible
+$k$-subset and perform an exchange decreasing the cost by more
+than $10^{-6}F/k$ while possible. All exchanges are evaluated
+by rational grounded inversion. With rational input, clearing
+denominators and applying determinant bounds gives a uniform
+polynomial bound on the bit length of any feasible cost.
+Every positive cost therefore lies between $2^{-b}$ and $2^b$
+for a polynomial $b$ in the input length. As each step decreases
+the cost geometrically, at most $O(10^6 k(b+1))$ steps suffice,
+including any final step to zero. This proves the theorem.
+
+\begin{corollary}\label{cor:ground}
+In a connected network with positive rational conductances,
+choose $k\ge1$ distinct permitted vertices to wire to ground.
+The minimum weighted sum of resistances to this set admits
+a deterministic polynomial-time $10^4$-approximation.
+\end{corollary}
+\begin{proof}
+Use exchanges on the grounded problem itself, with threshold
+$10^{-6}F/(2k)$. If $F=0$ the conclusion is immediate.
+Append an auxiliary ground $z$ with ties of conductance $1/M$
+to all vertices and candidates of conductance $M$ to each
+permitted vertex. For any fixed nonempty selected set $S$ the
+inverse of
+\[
+ L+M^{-1}I+M\diag(\ind_S)
+\]
+converges to the inverse grounded on $S$ with zero rows and
+columns there. Indeed the block on $S$ has inverse tending
+to zero and the complementary Schur complement tends to the
+positive definite principal Laplacian on $V\setminus S$.
+For $S=V$ the inverse simply tends to zero.
+There are finitely many neighboring exchanges. The slack factor
+two ensures that for all sufficiently large $M$ the terminating
+set obeys the hypothesis of Theorem~\ref{thm:exchange} in the
+finite-contact instance. Apply that result and pass to the limit
+over the finite family of feasible sets. The algorithm never
+uses $M$; rational complexity follows as before.
+\end{proof}
+
+
+\section{From contacts to distinct simple links}\label{sec:simple}
+
+Return to the original unweighted simple graph $G$. The contact
+optimization need not respect simplicity. We show how to enforce it
+by rerouting currents through the original neighbors of the root,
+without increasing the number of links.
+
+\begin{lemma}\label{lem:simple}
+Let $\Delta=\deg_G(z)$ and augment $G$ by a list of $k$ unit contacts
+at $z$ to obtain a multigraph $J$. In deterministic polynomial time
+one can add exactly $k$ distinct missing edges of $G$ to obtain $J'$
+with
+\begin{equation}\label{eq:simple}
+ U_z(J')\le 2U_z(J)+3n/\Delta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $v\ne z$ let $h_v$ be the electrical potential in $J$ for
+a unit current from $v$ to $z$, normalized by $h_v(z)=0$. It is
+nonnegative. Group contacts by their other endpoint $x$. For each
+nonempty group let $m_x$ be its size, $t_x=\min(m_x,\Delta)$, and
+$I_{vx}$ its total current into $z$. Put
+\[
+ S_v=\sum_x I_{vx}\le1,\qquad P_v=\sum_x I_{vx}^2,\qquad
+ D_v=\sum_x I_{vx}^2/t_x .
+\]
+Write $E_{0v},E_{cv}$ for the energies on original edges and on
+contacts. Cauchy--Schwarz gives
+\begin{equation}\label{eq:split}
+ D_v\le E_{cv}+P_v/\Delta
+\end{equation}
+since $1/t_x\le1/m_x+1/\Delta$.
+
+For each group $x$ choose $t_x$ distinct destinations $y$ in the open
+neighborhood $N_G(z)$. Route $I_{vx}/t_x$ from $x$ to each such $y$
+and then along $yz$. Omit the first leg if $x=y$; otherwise add
+$xy$ only if not already present. This needs at most $\sum_x t_x\le k$
+links. Keep the original flow on $G$ and pad to budget with arbitrary
+missing links.
+
+For each demand the sum of the squared norms of the new individual
+legs is at most $2D_v$. First legs never touch $z$ and can coincide
+with one another only in opposite orientations, hence have nonpositive
+cross terms. It remains to control interactions of last legs and
+overlap with the original flow. Process the groups in a fixed order;
+let $L_{vy}$ be the total current from previous groups assigned to
+last leg $yz$. At group $x$ take the $t_x$ neighbors with smallest
+scores
+\[
+ \sum_{v\ne z}I_{vx}
+ \big[L_{vy}+h_v(y)+\ind_{\{xy\in E\}}(h_v(x)-h_v(y))\big].
+\]
+The three terms account respectively for previous loads on $yz$,
+the original current on $yz$, and the original current on $xy$,
+with the sign of the flow along the new leg. The increase from
+cross terms, summed over all demands, is at most twice the average
+of the selected scores and hence at most twice the average over
+all $\Delta$ neighbors.
+
+For each $v$ we have
+\[
+ \sum_{y\in N_G(z)} h_v(y)=1-S_v,\qquad
+ \sum_{y\in N_G(z)\cap N_G(x)}(h_v(x)-h_v(y))\le1-I_{vx}.
+\]
+The latter follows because all positive outflow at $x$, including
+the contacts, is at most one. Indeed the cut at potential at least
+$h_v(x)$ has no incoming positive flow and includes every positive
+outgoing edge at $x$ among its crossing edges.
+Since $\sum_y L_{vy}$ is the sum of earlier group currents,
+the total upper bound on cross terms is
+\[
+ \frac1\Delta\sum_{v\ne z}
+ [S_v^2-P_v+2S_v(1-S_v)+2S_v-2P_v]
+ =\frac1\Delta\sum_{v\ne z}(4S_v-S_v^2-3P_v).
+\]
+The rerouted flows are feasible, so \eqref{eq:split} gives
+\[
+ U_z(J')\le\sum_{v\ne z}
+ \left(E_{0v}+2E_{cv}+\frac{4S_v-S_v^2-P_v}{\Delta}\right).
+\]
+Now $4S_v-S_v^2\le3$, proving \eqref{eq:simple}.
+All scores are computed by rational linear algebra and summation.
+\end{proof}
+
+\subsection{A suitable root or a hub construction}
+Let $H$ attain $O_k$ and let $A=K(H)/n^2$. Some vertex $z$ satisfies
+\begin{equation}\label{eq:root}
+ U_z(H)\le2.1nA,\qquad \deg_H(z)-\deg_G(z)\le42k/n .
+\end{equation}
+Indeed the means are $2nA$ and $2k/n$, so the two fractions of
+strict violations are less than $20/21$ and $1/21$.
+A unit flow from $z$ has energy at least $1/\deg_H(z)$ already
+on its incident edges. Thus $\deg_H(z)\ge(n-1)/(2.1nA)\ge1/(4.2A)$.
+If $k<n$, then $\deg_H(z)\le\Delta+42\le43\Delta$, so
+$1/\Delta\le181A$. If $k\ge n$ and $A\le n/(512k)$, then
+$\Delta\ge(1/4.2-42/512)/A>1/(7A)$, with the same conclusion.
+
+For each root $z$ use Theorem~\ref{thm:exchange} on $k$ copies
+of each unit contact and apply Lemma~\ref{lem:simple}.
+For the root of \eqref{eq:root}, Lemma~\ref{lem:star} gives a contact
+benchmark of at most $4.2nA$. Whenever $1/\Delta\le181A$ we obtain
+\[
+ K(J')\le nU_z(J')\le (8.4\cdot10^4+543)\,K(H)<85\,000\,K(H)
+\]
+by the resistance triangle inequality.
+
+If $k\ge n$ also try making $m=\lfloor k/n\rfloor$ vertices universal,
+inserting at most $mn\le k$ edges and padding to budget. Every pair
+has at least $m$ edge-disjoint paths of length at most two.
+Two nonhubs use all hubs; a hub and a nonhub have a direct path and
+$m-1$ paths through the other hubs. For two hubs use the direct edge
+and all $n-2$ other vertices. Splitting current gives resistance
+at most $2/m$ and normalized cost at most $1/m\le2n/k$.
+In the remaining case $A>n/(512k)$ this is less than $1024A$.
+Taking the lowest actual index of all candidates proves the first
+assertion of Theorem~\ref{thm:main}.
+
+\section{Terminal packing and resistance diameter}\label{sec:packing}
+
+The next lemma controls the number of terminals on which a small
+augmentation can simultaneously decrease resistance by a large
+relative amount. It will be used for both remaining algorithms.
+
+\begin{lemma}\label{lem:trace}
+Let $H=G+F$ with $|F|=k$. On a set of $t\ge2$ terminals let
+$\Lambda_G,\Lambda_H$ be the response Laplacians, and $c_{ij}$
+the original response conductances. Then
+\begin{align}
+ \sum_{i<j} c_{ij}(R_G(i,j)-R_H(i,j))
+ &=(t-1)-\tr(\Lambda_G\Lambda_H^+)\notag\\
+ &\le\sum_{e\in F} R_H(e)\le k\min(1,\Gamma(H)).
+ \label{eq:trace}
+\end{align}
+The sum on the left ranges over the terminal pairs.
+\end{lemma}
+\begin{proof}
+The equality follows by expanding the response Laplacian as
+$\sum c_{ij} b_{ij}b_{ij}^\top$ on the terminals. Work off constants
+on both vertex sets. The relative loss
+$P=I-L_G^{1/2}L_H^+ L_G^{1/2}$ is positive semidefinite and
+\[
+ \tr P=(n-1)-\tr(L_GL_H^+)=\sum_{e\in F}R_H(e).
+\]
+Let $B$ extend terminal demands by zero. By \eqref{eq:dual},
+$B^\top L_G^+ B=\Lambda_G^+$ as forms on zero-sum demands,
+and likewise for $H$. Consequently
+$U=(L_G^+)^{1/2}B\Lambda_G^{1/2}$ is an isometry. The left-hand
+quantity in \eqref{eq:trace} is $\tr(U^\top P U)\le\tr P$.
+Every new edge itself gives resistance at most one.
+\end{proof}
+
+Let $H$ now attain $A=D_k$. If centers have mutual original
+resistance strictly greater than $r>A$, their number $t\ge2$
+satisfies
+\begin{equation}\label{eq:pack}
+ (1-A/r)(t-1)<k\min(1,A)
+\end{equation}
+by \eqref{eq:trace}, since $\sum c_{ij}R_G(i,j)=t-1$.
+The $kA$ estimate and the common-hub method below are related
+to \cite[Appendix~C.2]{YB2}; the additional $k$ bound permits
+a second compression for larger diameters.
+
+Take a maximal set of centers separated by more than $r$ by
+processing vertices in fixed order and taking each vertex not
+yet covered within radius $r$. A singleton gives diameter at most
+$2r$. Suppose $t\ge2$.
+
+\subsection{Smaller diameters}
+Suppose $A\le1/2$. Take $r=2A$. By \eqref{eq:pack}, $t-1<2kA\le k$, so $t\le k$.
+Choose any $h=\min(n,\lfloor k/t\rfloor)$ hubs and insert all
+missing center-to-hub links, at most $th\le k$.
+Two centers have resistance at most $2/h$. Each hub different
+from both gives a two-edge path; if one or both centers are hubs,
+the direct unit edge supplies at least the conductance of the
+missing paths. When $h=n$, $2/n\le A$ by comparison with the
+complete graph. Otherwise $k\le ht+t-1\le h(2t-1)$, hence
+\[
+ 2/h\le (4t-2)/k\le6(t-1)/k<12A.
+\]
+The diameter is at most $2r+12A=16A$.
+
+\subsection{Larger diameters}
+Suppose $A>1/2$. Set $r=2A/(2-\min(1,A))$. Then $1-A/r=\min(1,A)/2$, whence
+$t-1<2k$ and $t\le2k$. Assign each vertex to a closest center.
+Join two centers in an auxiliary graph whenever their cells
+are linked by an original edge. This graph is connected, and
+each such center pair has original resistance at most $2r+1$.
+Take the smaller bipartition class of a spanning tree of the
+auxiliary graph. It has at most $t/2\le k$ centers and every
+other center has a tree neighbor in it. Thus all vertices are
+within resistance $3r+1$ of this class. Joining the class by a
+star, inserting only missing edges, gives diameter at most
+$2(3r+1)+2=6r+4\le16A$. For $A\ge1$ the last inequality is
+immediate; for $1/2\le A\le1$ the convex function
+$12/(2-A)+4/A$ equals $16$ at both endpoints.
+
+\subsection{Eliminating the unknown scale}
+Try each original pair distance as $r$, including zero. Rounding any
+theoretical radius down to the largest such value no greater than it
+does not alter the greedy comparisons. Try the hub construction for
+$t\le k$ and the tree construction for $2\le t\le2k$, treating a
+singleton separately. Pad every feasible candidate to budget and
+return one of minimum diameter. This is polynomial in bit time
+and proves the third assertion of Theorem~\ref{thm:main}.
+For any prescribed vertex the same output also gives a factor $32$
+for its resistance eccentricity under unrestricted edge placement,
+since this lies between half the diameter and the diameter.
+
+\section{A fixed-parameter algorithm}\label{sec:fpt}
+
+We next give an alternative to exchange. It has a smaller guarantee,
+but runs in exponential time in the square of the budget.
+Throughout this section let $H$ be optimal for the index and put
+$A=K(H)/n^2$, $q=3k+1$. If $n\le6kq$ we simply enumerate the
+augmentations in $n^{2k}n^{O(1)}=2^{O(k\log(k+1))} n^{O(1)}$ time.
+Assume $n>6kq$.
+
+\subsection{Compressing the demands}
+For analysis choose $o$ such that $r_v=R_H(o,v)$ satisfies
+$\sum_v r_v\le2nA$. Process vertices in nondecreasing order of
+$r_v$, assigning $v$ to a previous center $u$ with $R_G(u,v)\le3r_v$
+if one exists, and otherwise choosing $v$ as its own center.
+For centers $i$ earlier than $j$,
+\[
+ R_H(i,j)\le r_i+r_j\le2r_j<\tfrac23 R_G(i,j).
+\]
+By Lemma~\ref{lem:trace} their number is at most $q$.
+Consequently the minimum metric $q$-median cost in $R_G$ is at most
+$3\sum_v r_v\le6nA$, using extra centers if needed.
+Also some center $z$ satisfies
+\begin{equation}\label{eq:goodcenter}
+ U_z(H)\le6nA,\qquad
+ |\{y:R_G(y,z)\le12A\}|>3k .
+\end{equation}
+Indeed at least half the vertices have $r_v\le4A$. Some center
+receives more than $3k$ such vertices, has $r_z\le4A$ by the
+ordering and is within $12A$ of each in $R_G$. Use the triangle
+inequality in $R_H$ for the other bound.
+
+We find $q$ centers without knowledge of $H$ using the metric
+median exchange argument of Arya et al.~\cite{Arya}. Start with
+any $q$ centers and, while possible, take a swap reducing the
+total nearest-center distance $D$ by at least $D/(10q)$.
+The procedure is polynomial since $2/n\le D\le n^2$. For clarity
+we include the approximate stopping calculation. Map each optimal
+center $b$ to a nearest current center $\phi(b)$; common centers map
+to themselves. For each optimal center $b$ absent from the current
+set consider inserting it. Remove $\phi(b)$ if it has a unique
+preimage. Otherwise remove a center with no preimages, using each
+such center at most twice. This is possible: the total preimage count
+of centers with at least two preimages is at most twice the number
+with none, by summing the excess over one. No other optimal center
+loses its image.
+
+Write $D_v,D_v^*$ for current and optimal distances of $v$, and
+$D_*=\sum_v D_v^*$. In the swap inserting $b$, assign its optimal
+clients to it, at change $D_v^*-D_v$. Any other client losing
+its center may use the image of its own optimal center, at distance
+at most $2D_v^*+D_v$ by the triangle inequality. Each current center
+is removed at most twice. Clients whose optimal center was already
+present satisfy $D_v^*-D_v\ge0$. Thus summed cost changes of the
+swaps are at most $5D_*-D$, and at termination at least $-D/10$.
+It follows that $D\le(50/9)D_*\le34nA$.
+
+Let $S$ be this computed center set. Give each $i\in S$ weight $w_i$
+equal to its number of assigned clients, with all other weights zero.
+For every root $z$ and every augmentation $J$, including multigraphs,
+\begin{equation}\label{eq:metricapprox}
+ |T_z(J)-U_z(J)|\le D
+\end{equation}
+by the triangle inequality and monotonicity. The root
+in \eqref{eq:goodcenter} therefore has $T_z(H)\le40nA$.
+
+\subsection{Enumerating currents instead of vertices}
+Write $X_v=(L_G^+)^{1/2}e_v$. The squared distance of $X_i$ and
+$X_x$ equals $R_G(i,x)$ and
+\begin{equation}\label{eq:acute}
+ \ip{X_i-X_x}{X_i-X_y}
+ =\tfrac12\big(R_G(i,x)+R_G(i,y)-R_G(x,y)\big)\ge0 .
+\end{equation}
+Consider contacts at $x_1,\ldots,x_k$, put $x_0=z$, and for each
+terminal $i\in S$ take a probability row $b_{ij}$ on $0\le j\le k$.
+A test-flow cost to $z$ is
+\begin{equation}\label{eq:test}
+ E_i(x,b)=\norm{\sum_{j=0}^k b_{ij}(X_i-X_{x_j})}^2
+ +\sum_{j=1}^k b_{ij}^2 .
+\end{equation}
+Route $e_i-\sum_j b_{ij}e_{x_j}$ optimally in $G$, then $b_{ij}$
+along the $j$th contact for $j\ge1$. Conversely an electrical unit
+flow in the contact network has nonnegative currents into ground,
+so taking the contact currents and, for $j=0$, the total remaining
+inflow gives a row attaining the minimum, by \eqref{eq:dual}.
+If $i=z$ take $b_{i0}=1$.
+
+Let $h=k+1$. For each row choose nonnegative integers
+$m_j\le\lfloor6hb_{ij}\rfloor$ with sum $5h$, possible as the
+upper bounds sum to at least $6h-h$. The rounded values
+$m_j/(5h)$ are at most $(6/5)b_{ij}$ entrywise. By
+\eqref{eq:acute} all coefficients of the quadratic form
+\eqref{eq:test} are nonnegative; rounding increases cost by a
+factor at most $36/25$. There are $\binom{5h+k}{k}=2^{O(k)}$
+choices per row. With $q$ rows, we enumerate $2^{O(k^2)}$ arrays.
+
+\subsection{Locating the contacts}
+For fixed $b$ and $z$, give each slot $j\ge1$ a probability
+distribution $p_j$ on $V\setminus\{z\}$, with
+$\mu_j=\sum_xp_{jx}X_x$, and put $\mu_0=X_z$.
+Over the product of simplexes minimize the convex quadratic
+\begin{align*}
+ \Phi(p)=\sum_{i\in S} w_i \bigg[
+ &\norm{\sum_{j=0}^k b_{ij}(X_i-\mu_j)}^2+
+ \sum_{j=1}^k b_{ij}^2\\
+ &+\sum_{j=1}^k b_{ij}^2\sum_x p_{jx}R_G(i,x)\bigg].
+\end{align*}
+For a deterministic choice the last term in brackets is at most
+the first by \eqref{eq:acute}. Thus $\min\Phi$ is at most twice
+the best deterministic weighted test cost. Conversely sampling
+locations independently, the extra variance in the first term is
+$\sum_{j=1}^k b_{ij}^2\mathbb E\norm{X_{x_j}-\mu_j}^2$.
+This is at most the last term, since a mean minimizes squared error.
+The expected weighted test cost is therefore at most $\Phi(p)$.
+Choose one location at a time by conditional expectations, never
+increasing the expected cost; these are explicit quadratic expressions
+in the remaining probabilities.
+
+We need no exact real optimizer. From any vertex of the product simplex
+iterate $p_{\ell+1}=(1-\alpha_\ell)p_\ell+\alpha_\ell s_\ell$ with
+$\alpha_\ell=2/(\ell+2)$, where $s_\ell$ chooses a minimum gradient
+coordinate in each slot. The quadratic remainder is at most
+$\alpha_\ell^2 n^2$: the convex hull of the $X_x$ has diameter at most
+$\sqrt n$, the rows sum to one, and $\sum_iw_i=n$. By convexity
+the objective gaps satisfy
+\[
+ g_{\ell+1}\le(1-\alpha_\ell)g_\ell+\alpha_\ell^2 n^2.
+\]
+Since $\alpha_0=1$, induction gives $g_\ell\le4n^2/(\ell+2)$
+for $\ell\ge1$. Thus $4n^2$ iterations give additive error at most
+one. Only rational Gram entries of $L_G^+$ are needed. The product
+of the step denominators has polynomial bit length and bounds a
+common denominator for the probabilities. All oracle calls,
+conditional expectations and resistance evaluations consequently
+take polynomial bit time per array and root.
+
+\subsection{Filling the exact budget}
+Try every root. For the one in \eqref{eq:goodcenter},
+Lemma~\ref{lem:star} gives a contact list of weighted cost at most
+$80nA$. Combining the rounding, convex optimization and
+\eqref{eq:metricapprox}, some computed list gives $J$ with
+\[
+ T_z(J)\le 2(36/25)\cdot80nA+1\le233nA,\qquad
+ U_z(J)\le267nA .
+\]
+Here $nA=K(H)/n\ge(n-1)/n\ge1/2$ by comparison with the complete
+graph.
+
+For each computed list, take $k$ distinct vertices $y_j$ nearest
+to $z$ in $R_G$ outside $\{z,x_1,\dots,x_k\}$. Use $x_j y_j$ in
+place of $x_j z$, keeping any existing links and padding the budget.
+These edges are distinct since the endpoint sets are disjoint and
+the $y_j$ are distinct. For the good root all $R_G(y_j,z)\le12A$
+by \eqref{eq:goodcenter}. For a unit flow from $v$ to $z$ in $J$
+let $a_j$ be the electrical contact currents. Keep its old-edge
+part, send $a_j$ along each replacement edge and then use $a_j$
+times an original electrical unit flow from $y_j$ to $z$.
+The energies of the first two parts separately sum to $R_J(v,z)$.
+By convexity of squared norm, since $\sum_j a_j\le1$, the last
+part has energy at most $\sum_j a_j R_G(y_j,z)\le12A$.
+The three parts may overlap, but the squared norm of their sum is at
+most three times the sum of their squared norms. The resulting
+simple graph $J'$ satisfies
+\[
+ K(J')\le nU_z(J')\le3(267+12)n^2 A=837K(H).
+\]
+Return the least actual index among all candidates. This proves
+the remaining assertion of Theorem~\ref{thm:main}.
+
+\section{Forward greedy and the gain objective}\label{sec:greedy}
+
+We now prove Theorem~\ref{thm:greedy}. In this section the network
+is the current simple graph, $L$ its Laplacian, $u_i=L^+ e_i$
+and $R_{ij}=R(i,j)$. If at least one missing edge remains, the best
+single-step gain divided by $n$ is, by rank-one inversion,
+\[
+ M=\max_{ij\notin E,\ i\ne j}
+ \frac{\norm{u_i-u_j}^2}{1+R_{ij}} .
+\]
+When the ordinary graph diameter is at least four, for all distinct
+$i,j$ we also have
+\begin{equation}\label{eq:adj}
+ \norm{u_i-u_j}^2\le M(14+R_{ij}).
+\end{equation}
+For missing pairs this follows from the definition. For $ij\in E$
+the closed neighborhoods of $i,j$ cannot cover the graph, as that
+would give diameter at most three. Take a vertex at distance exactly
+two from the set $\{i,j\}$. Its links to both are missing and their
+lengths in graph distance are at most two and three in some order.
+Resistance is bounded by graph distance, so the triangle inequality
+for the Euclidean norm gives
+$\norm{u_i-u_j}\le(\sqrt3+2)\sqrt M<\sqrt{14M}$.
+
+\subsection{A whole batch versus one unrestricted edge}
+Let $F$ contain $r\ge1$ distinct missing edges, with terminal set
+$T$ of $t\le2r$ endpoints. Write $S$ for the response of $G$ on
+$T$, $\Delta$ for the Laplacian of $F$ on $T$, and $L_F$ for its
+extension by zeros. Given a zero-sum demand $b$ let
+$p=(L^+ b)|_T$. By \eqref{eq:dual},
+\begin{equation}\label{eq:batch}
+ b^\top\big(L^+-(L+L_F)^+\big)b
+ =\min_{z\in\R^T}\big[(p-z)^\top S(p-z)+z^\top\Delta z\big].
+\end{equation}
+Indeed, after subtracting the augmented maximum in \eqref{eq:dual}
+from the old energy, complete the square and fix the new potential
+on $T$ to equal $z$. Minimizing the remaining extension energy gives
+the response form. Sum \eqref{eq:batch} over $b=e_a-\one/n$ for
+all $a\in V$. The left side sums to $(K(G)-K(G+F))/n$ because both
+pseudoinverses kill constants.
+
+If the graph diameter is at most three, take $z=p$ to bound the sum by
+\[
+ \sum_{ij\in F}\norm{u_i-u_j}^2
+ \le\sum_{ij\in F}(1+R_{ij})M\le4rM.
+\]
+Otherwise put $C=2\diag(\deg_F(i):i\in T)$. Then $\Delta\preceq C$
+by $(z_i-z_j)^2\le2(z_i^2+z_j^2)$. Replacing $\Delta$ by $C$
+in \eqref{eq:batch} increases the minimum weakly to $p^\top Bp$,
+where
+\[
+ B=S-S(S+C)^{-1}S=C-C(S+C)^{-1}C .
+\]
+This is the response on copies of the terminals, each joined only
+to its original by conductance $C_{ii}$. Thus it is a Laplacian,
+with $w_{ij}=-B_{ij}\ge0$ for distinct terminals. By taking $z=0,p$
+in the new minimum, $B\preceq S$ and $B\preceq C$. Hence
+\[
+ \sum_{i<j}w_{ij}=\tfrac12\tr B\le2r,\qquad
+ \sum_{i<j}w_{ij}R_{ij}=\tr(BS^+)\le t-1.
+\]
+Summing the bound $p^\top Bp$ and using \eqref{eq:adj} gives
+\[
+ \frac{K(G)-K(G+F)}n\le\sum_{i<j}w_{ij}\norm{u_i-u_j}^2
+ \le M(28r+t-1)\le30rM .
+\]
+In particular the batch is compared to the best link in the
+\emph{entire} remaining pool, not just one in $F$.
+
+\subsection{Iteration}
+After $j<k$ greedy steps put $D_j'=K(G_j)-O_k\ge0$.
+Adding the unused members of an optimal set to $G_j$ improves the
+index by at least $D_j'$ using at most $k$ links. The batch comparison
+therefore gives $D_{j+1}'\le(1-1/(30k))D_j'$.
+Every missing edge strictly reduces the index, so $D_0'>0$.
+Iterating and rearranging gives Theorem~\ref{thm:greedy}.
+
+\subsection{An obstruction to lossless global averaging}
+One might hope to replace $30rM$ in the batch argument by $rM$;
+this would immediately give the gain fraction $1-1/e$.
+Even in the unrestricted pool that comparison fails.
+Write $g(F)=K(G)-K(G+F)$, using the unnormalized gain here.
+\begin{proposition}\label{prop:average}
+There is a sequence of simple unweighted connected graphs for which
+\[
+ \limsup\frac{2\max_e g(\{e\})}{\max_{|F|=2}g(F)}
+ \le\frac{35824}{35895}<1.
+\]
+Both maxima are over all missing links or pairs of missing links.
+\end{proposition}
+\begin{proof}
+First use a metric cycle on $0,1,2,3,4$ with successive lengths
+$(3,2,3,3,3)$ and vertex masses $(4,8,8,4,3)$.
+Use the cost $\sum_{i<j}w_iw_j R(i,j)$ and shortcuts of zero resistance.
+At separation $a$ the cycle has resistance $a(14-a)/14$, giving cost
+$5196/7$. By rank-one inversion in the infinite-conductance limit
+the gain for a short between distinct $u,v$ is
+\[
+ \frac1{4R(u,v)}\sum_{i<j}w_i w_j
+ \big(R(v,i)-R(u,i)-R(v,j)+R(u,j)\big)^2 .
+\]
+The six pairs $01,02,03,04,12,14$ represent all pairs under reflection
+and have respective gains
+\[
+ \frac{1500}7,\quad\frac{8956}{35},\quad\frac{1458}7,\quad
+ \frac{11124}{77},\quad\frac{1458}7,\quad\frac{3525}{14}.
+\]
+The maximum remains $8956/35$ even if endpoints can lie on edge
+interiors. Indeed mark both endpoints, fix their order on each edge
+and let the marked segments vary subject to their original edge totals.
+By the flow minimum the shorted cost is concave in these lengths:
+each feasible flow has linear energy in them. A minimum on the
+product of simplexes is therefore attained at one of its vertices,
+where both endpoints are original vertices, possibly coincident.
+
+Shorting both $02$ and $13$ gives three masses $12,12,3$.
+The first two have direct conductance $1/3+1/2+1/3=7/6$,
+and each joins the last by resistance three. The three effective
+resistances are $3/4,27/16,27/16$, so the resulting cost is $459/2$.
+The two-link gain is therefore
+$7179/14=2(8956/35)+71/70$.
+
+For an integer $d$ multiply lengths by $d$, realize each by a path
+of unit edges and put a star of $w_i d^2$ vertices at each original
+vertex $i$, counting it as the center. Divide costs by $d^5$.
+The $O(d)$ nonstar vertices contribute only $O(d^4)$ before
+normalization, since all resistances are $O(d)$. For a pair of
+star vertices, contracting the stars and up to two new shortcuts
+changes resistance by $O(1)$ uniformly in the chosen endpoints.
+To see this, retain only leaves used as demand terminals or shortcut
+endpoints; all other dangling edges carry zero current. Each connected
+piece being contracted now has bounded size. A unit electrical flow
+on the contracted graph has total throughput at most one at each
+vertex by a potential cut. Lifting it through a spanning tree of
+each such piece costs bounded energy, since a tree edge carries
+the net imbalance on one side, of absolute value at most one.
+Contraction itself cannot increase resistance. This argument also
+covers a demand pair identified by contraction.
+Thus the maximum single gain divided by $d^5$ tends to $8956/35$,
+and the specified pair of chords between centers has normalized gain
+tending to $7179/14$. Taking the ratio gives the assertion.
+\end{proof}
+
+Both chords are maximizers of the limiting first-step gain.
+The example rules out the proposed averaging inequality, not the
+$1-1/e$ conjectural threshold for the \emph{final} greedy gain.
+
+\section*{Verification and scope}
+The accompanying Lean file \texttt{ContactExchange.lean} verifies
+the scalar estimate and finite-row aggregation in
+Lemma~\ref{lem:row} from \eqref{eq:rowin} and the stated row
+data. A second file, \texttt{ContactCounts.lean}, verifies the
+finite row and column counts and the factor $10^4$ from the row
+penalties, the matching of dominant columns on light rows, and the
+input norm and mass bounds. In particular it takes the discarded
+norm estimate and the first inequality of \eqref{eq:Eupper} as
+hypotheses. The electrical reductions and the graph approximation
+theorems are mathematical proofs, not claims of full formalization.
+The edge algorithms require the full missing-edge pool. In
+particular a restricted pool need not contain the links used in
+Lemma~\ref{lem:simple} or the missing pairs used in \eqref{eq:adj}.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{99}
+
+\bibitem{AK}
+M.~A. Achterberg and R.~E. Kooij,
+\href{https://doi.org/10.7155/jgaa.v30i1.3192}{\emph{On the
+non-submodularity of the problem of adding links to minimize the
+effective graph resistance}}, J. Graph Algorithms Appl. \textbf{30}
+(2026), no.~1, 109--132.
+
+\bibitem{Arya}
+V. Arya, N. Garg, R. Khandekar, A. Meyerson, K. Munagala and
+V. Pandit, \href{https://doi.org/10.1137/S0097539702416402}{\emph{Local
+search heuristics for $k$-median and facility location problems}},
+SIAM J. Comput. \textbf{33} (2004), no.~3, 544--562.
+
+\bibitem{Balic}
+N. Balic, \emph{Unbounded cost-ratio gaps and cost--gain separation
+for greedy Kirchhoff-index edge augmentation}, preprint,
+\arxiv{2612.14559v1} (2026).
+
+\bibitem{partI}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/eddbe06b199abf15b4601d9df43bfa66e16c0c74/kirchhoff/Kirchhoff-I.pdf}{\emph{Kirchhoff-index augmentation I: Sharp worst-case bounds for greedy and batch lookahead}}, companion manuscript (2026).
+
+\bibitem{DB}
+F. D\"orfler and F. Bullo,
+\href{https://doi.org/10.1109/TCSI.2012.2215780}{\emph{Kron reduction
+of graphs with applications to electrical networks}},
+IEEE Trans. Circuits Syst. I Regul. Pap. \textbf{60} (2013), no.~1,
+150--163.
+
+\bibitem{GBS}
+A. Ghosh, S. Boyd and A. Saberi,
+\href{https://doi.org/10.1137/050645452}{\emph{Minimizing effective
+resistance of a graph}}, SIAM Rev. \textbf{50} (2008), no.~1, 37--66.
+
+\bibitem{KR}
+D.~J. Klein and M. Randi\'c,
+\href{https://math.pku.edu.cn/teachers/yaoy/Fall2011/KleinRandic1993.pdf}{\emph{Resistance distance}},
+J. Math. Chem. \textbf{12} (1993), 81--95.
+
+\bibitem{KA}
+R.~E. Kooij and M.~A. Achterberg,
+\href{https://doi.org/10.1016/j.orl.2023.10.002}{\emph{Minimizing the
+effective graph resistance by adding links is NP-hard}},
+Oper. Res. Lett. \textbf{51} (2023), no.~6, 601--604.
+
+\bibitem{LPSYZ}
+H. Li, R. Peng, L. Shan, Y. Yi and Z. Zhang, \emph{Current flow group
+closeness centrality for complex networks}, \arxiv{1802.02556v2} (2018).
+
+\bibitem{MS}
+S. Mahalanabis and D. \v{S}tefankovi\v{c}, \emph{Subset selection for Gaussian
+Markov random fields}, \arxiv{1209.5991} (2012).
+
+\bibitem{SYZ}
+L. Shan, Y. Yi and Z. Zhang, \href{https://doi.org/10.24963/ijcai.2018/491}{\emph{Improving information centrality of a node in complex networks by adding edges}}, in Proc. 27th Int. Joint Conf. Artificial Intelligence (2018), 3535--3541.
+
+\bibitem{XZ}
+H. Xia and Z. Zhang, \emph{Fast maximization of current flow group
+closeness centrality}, \arxiv{2504.04472} (2025).
+
+\bibitem{YB1}
+P. Yalamanchili and A. Bhaskara, \href{https://proceedings.mlr.press/v300/yalamanchili26a.html}{\emph{Clustering-based edge augmentation for minimizing the Kirchhoff index}}, in Proc. 29th Int. Conf. Artificial Intelligence and Statistics, Proc. Mach. Learn. Res. \textbf{300} (2026), 3745--3753.
+
+\bibitem{YB2}
+P. Yalamanchili and A. Bhaskara, \emph{Graph augmentation for minimizing
+effective resistances using column subset selection}, preprint,
+\arxiv{2612.12105v1} (2026).
+\end{thebibliography}
+\end{document}

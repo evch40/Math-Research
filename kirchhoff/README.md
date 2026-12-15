@@ -5,6 +5,8 @@ Georgia Institute of Technology
 
 [Part I: greedy and batch lookahead (PDF)](Kirchhoff-I.pdf) · [LaTeX](Kirchhoff-I.tex) · [Lean: finite cut stability](Lean/Cuts/README.md)
 
+[Part II: exact edge budgets (PDF)](Kirchhoff-II.pdf) · [LaTeX](Kirchhoff-II.tex) · [Lean: exchange estimates](Lean/README.md)
+
 ## Abstract
 
 Consider a connected, simple, unweighted graph and the addition of $k$ missing edges to minimize the sum of pairwise effective resistances. Exact greedy insertion maximizes the immediate reduction at every step. We determine the asymptotic worst-case ratio of its final cost to the optimal final cost. For each fixed budget and arbitrary tie breaking, the sharp orders on $n$ vertices are
@@ -44,7 +46,9 @@ Suppose an initial batch of $p$ distinct missing links minimizes the immediate i
 
 ## Algorithms for the exact budget
 
-[Fixed-parameter approximation](fpt.md). A deterministic algorithm uses exactly $k$ distinct missing links and achieves a multiplicative factor at most 1000 in $2^{O(k^2)} n^{O(1)}$ bit time. The construction compresses the set of demands and guesses current fractions rather than endpoint locations. This gives a smaller proved factor at the cost of exponential dependence on the budget.
+[Part II](Kirchhoff-II.pdf) studies the design problem rather than only the performance of greedy. All distinct missing edges are candidates. It gives two constant approximations for the sum and a separate one for the maximum, all at exactly the prescribed budget. Section 8 proves the uniform gain estimate and gives a family where every single link gains less than half the gain of a particular pair. That obstruction rules out a lossless averaging argument; it does not decide whether the final greedy gain fraction can be below $1-1/e$.
+
+[Fixed-parameter approximation](fpt.md). A deterministic algorithm uses exactly $k$ distinct missing links and achieves a multiplicative factor at most 837 in $2^{O(k^2)} n^{O(1)}$ bit time. The construction compresses the set of demands and guesses current fractions rather than endpoint locations. This gives a smaller proved factor at the cost of exponential dependence on the budget.
 
 [Polynomial-time approximation](polynomial.md). We address the unrestricted version of §7, question 5 by a different argument: [grounded contacts and single exchanges](contacts.md) give a uniform approximation, then the root and simple-link conversion preserve a constant factor. No extra links or additive term are used. The explicit bound 85,000 is theoretical, not an estimate of typical performance.
 
@@ -52,6 +56,6 @@ Suppose an initial batch of $p$ distinct missing links minimizes the immediate i
 
 [An exact-budget 16-approximation](diameter.md). For the maximum pairwise resistance, rather than the sum, a terminal trace estimate bounds the size of a separated set. Shortcuts through common hubs or a compressed spanning tree give a polynomial-time guarantee for all budgets.
 
-[Lean checks of the cut argument](Lean/Cuts/) cover the level-path and stability estimates from reduced electrical data. The [contact-row formalization](Lean/) starts from the stated exchange hypotheses. The graph-theoretic arguments and the approximation theorems are written proofs. Degree restrictions are on the input graph. All asymptotic statements take the number of added edges to be fixed.
+[Lean checks of the cut argument](Lean/Cuts/) cover the level-path and stability estimates from reduced electrical data. The [exchange formalization](Lean/) proves the contact-row estimate and the subsequent finite count under explicit matching, mass and norm hypotheses. The graph-theoretic arguments and the approximation theorems are written proofs. Degree restrictions are on the input graph. All asymptotic statements take the number of added edges to be fixed.
 
 ChatGPT 6.3 Astra was used in the development of this research.

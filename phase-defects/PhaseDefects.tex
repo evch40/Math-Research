@@ -1,0 +1,720 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\od}{\odot}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Span}{\operatorname{span}}
+\title[Probe shifts for sparse phase defects]{One or two probe shifts for sparse phase defects:\\
+generic thresholds and stable reconstruction}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+A known unit background is modified at at most $N$ positions on a cyclic
+grid of length $n$. We ask how many translations of one probe suffice to
+identify the modifications from Fourier intensities. For unimodular
+objects of odd prime length, one generic probe position suffices for
+$2N<n-1$. At $2N=n-1$, one fails generically and two consecutive positions
+suffice generically. If $2N\ge n$, global phase precludes uniqueness.
+In contrast, for $n=h^2$ with $h\ge7$, the threshold for almost-everywhere
+success of a single probe is $N=2h-3$, with an open set of ambiguities
+at the next integer. We also obtain a sharp prime-length single-position
+threshold $4N<n$ for arbitrary complex defects. An explicit two-position
+construction works in every length for $2N<n$ under upper and lower
+bounds on the object modulus. A separate single-position chirp scheme
+treats bounded defects of order $\sqrt n$. Both algorithms have deterministic
+noise bounds and use fast Fourier transforms.
+\end{abstract}
+\maketitle
+
+\section{Model and main results}
+Let $G=\Z/n\Z$, $n\ge2$, $\T=\{z\in\C:|z|=1\}$, and let $F$ be the
+unitary discrete Fourier transform, $F_{kj}=n^{-1/2}e^{-2\pi\ii kj/n}$.
+Write $(S_rw)_j=w_{j-r}$, with all subscripts taken modulo $n$.
+For a known probe $w\in\C^n$ and a set $R\subseteq G$ of shifts, observe
+\[
+ \calA_{w,R}(f)=\big(|F((S_rw)\od f)|^2\big)_{r\in R}.
+\]
+Products and squared moduli inside this expression are coordinatewise.
+Each shift gives one full diffraction pattern of $n$ real intensities.
+Consider two classes, with $1\le N\le n$:
+\[
+ \calX_N=\{f\in\C^n:|\supp(f-\1)|\le N\},\qquad
+ \calU_N=\calX_N\cap\T^n .
+\]
+The aim is to recover $f$ itself, not just its orbit under constant phase.
+Its nonzero defects $a_j=f_j-1$ and their distinct locations are then
+determined. Coincident defects would only define their sum; zero defects
+do not have identifiable positions.
+
+These are the discrete models in \emph{Phasebook} \cite[Questions~4.6
+and~4.7]{phasebook}. In particular $\calU_N$ retains the law
+$a_j=e^{\ii\omega_j}-1$ of its equation~(7); $\calX_N$ allows arbitrary
+complex amplitudes in equations~(9)--(10). The phase factors outside the
+Fourier sum in that formulation do not affect intensities.
+We call a result generic if it holds outside a semialgebraic subset of
+$\C^n\simeq\R^{2n}$ of dimension $<2n$. This concerns Lebesgue-generic
+\emph{complex probes}, not random phase-only masks. In all injectivity
+claims the same probe works for \emph{every} object in the indicated class.
+
+\begin{theorem}[Prime lengths]\label{thm:prime}
+Let $n$ be an odd prime.
+\begin{enumerate}
+\item On $\calU_N$ a generic single shift is injective if $2N<n-1$.
+At $2N=n-1$, one shift fails generically, but the two shifts $\{0,1\}$
+suffice generically. No single shift at this boundary admits a Lipschitz
+inverse on the whole class.
+\item On $\calX_N$ a generic single shift is injective if and only if
+$4N<n$. For $4N>n$ a generic probe already has distinct objects with
+identical data arbitrarily near $\1$.
+\end{enumerate}
+The positive assertions are bi-Lipschitz on $\calU_N$ and on every bounded
+part of $\calX_N$, respectively; the constants need not be uniform over probes.
+\end{theorem}
+
+\begin{theorem}[Square lengths]\label{thm:square}
+Let $n=h^2$ with integer $h\ge7$. For $N\le2h-3$ a generic single shift
+is bi-Lipschitz on $\calU_N$. For $N\ge2h-2$ there is a nonempty Euclidean
+open set of probes for which a single shift is not injective on $\calU_N$.
+The latter assertion rules out almost-everywhere success, without asserting
+almost-everywhere failure.
+\end{theorem}
+
+\begin{theorem}[Constructive recovery]\label{thm:construct}
+For every $n$ and $2N<n$, two shifts of an explicit probe suffice on
+$\calX_N$ whenever $0<\rho\le|f_j|\le M$ with known bounds. In particular
+they suffice on $\calU_N$. A single explicit quadratic chirp suffices on
+$\calX_N$ when $|f_j-1|\le B$ and
+$4N(B+\sqrt{\gcd(2,n)})<\sqrt n$. Both schemes converge geometrically in
+the absence of noise, have deterministic error bounds, and use
+$O(n\log n)$ arithmetic per iteration.
+\end{theorem}
+
+If $2N\ge n$, choose $D\subset G$ with $|D|,|G\setminus D|\le N$ and
+$\lambda\in\T\setminus\{1\}$. Let $f=\lambda$ on $D$ and $1$ elsewhere;
+$g=\bar\lambda f$ is distinct and also belongs to $\calU_N$. All probes
+and shifts give them identical intensities. Thus the two-shift scheme
+covers the entire identifiable sparsity range of the phase model. On the
+other hand, a probe supported at one point measures no phase information
+even with all shifts. There cannot be a meaningful shift bound independent
+of probe assumptions.
+
+\paragraph{Related work.}
+Sparse phase constraints and a projection algorithm are studied in
+\cite{thao}. The generic sparse affine measurements of \cite[Theorem~3.5]{gao}
+give a $4N+1$ sufficient count for complex signals. Here both the matrix
+and the offset are tied to the same probe: $F\operatorname{diag}(w)$
+and $Fw$. This family occupies a small subset of the general affine
+parameter space. Similarly, generic changes of basis for crystallographic
+phase retrieval \cite{edidin} differ from diagonal multiplication of a
+known background with unknown local defects. Our prime-length proof uses
+the Fourier uncertainty principle \cite{tao} and the finiteness mechanism
+in Haagerup's work on cyclic roots \cite{haagerup}. We use the latter on
+a family of auxiliary pairs in order to count exceptional probes, including
+singular strata of the measurement map.
+
+\section{An incidence estimate for a single shift}
+It suffices to analyze shift zero. Restrict to probes with no zero entries,
+omitting a lower dimensional set. Let $S,T\subset G$ with $|S|,|T|\le N$
+be allowed defect supports for $f,g$; set $J=S\cap T$ and $j=|J|$.
+For a collision with $f\ne g$ define
+\[
+ x=w\od f,\qquad y=w\od g,\qquad d=x-y,\qquad u=(x+y)/2 .
+\]
+Write $\Delta=\supp d$, $\Gamma=\supp Fd$, $t=|\Delta|$, $r=|\Gamma|$.
+In particular $t>0$ and $t+j\le2N$. Let
+\[
+ \calV=\{v\in\C^n:\supp v\subseteq\Delta,\ \supp Fv\subseteq\Gamma\},
+ \qquad k=\dim_\C\calV .
+\]
+For each $d$ with these exact supports define real vector spaces
+\[
+ P_d=\{\alpha\od d:\alpha\in\R^n\},\qquad
+ Q_d=\{F^*(\beta\od Fd):\beta\in\R^n\},\quad
+ \calE_d=P_d\cap Q_d,\quad \ell=\dim_\R\calE_d .
+\]
+We use the real inner product $\Re\sum\bar v_i u_i$. Equality of the
+intensities is exactly $u\perp Q_d$. For $f,g$ unimodular, the equality
+$|x|=|y|$ adds $u\perp P_d$. Conversely these orthogonalities express the
+two equalities of moduli, since
+$|u_i+d_i/2|^2-|u_i-d_i/2|^2=2\Re(\bar d_i u_i)$.
+
+We use real semialgebraic dimension throughout. All relevant sets are
+described by polynomial conditions in real and imaginary parts, or by
+projections of such sets. We use the dimension rules for projections,
+finite unions and constant-dimensional fibers, as follow for example
+from semialgebraic triviality \cite[Theorem~4.1 and Corollary~4.2]{coste}.
+There are finitely many choices of supports and ranks. For fixed
+$\Delta,\Gamma,\ell$, let $D_\ell$ denote the set of possible nonzero
+$d$ with these exact supports and intersection dimension, before imposing
+any conditions involving $u$ or $w$.
+
+\begin{lemma}[Dimension bounds]\label{lem:dim}
+The dimension of the collision incidence in $(w,d,u)$ is at most
+\begin{align}
+ \dim_\R D_\ell+2n-t-r+\ell+j
+   &\quad\text{on }\calU_N,\label{eq:phase}\\
+ 2k+2n-r+2j
+   &\quad\text{on }\calX_N.\label{eq:complex}
+\end{align}
+Always $\dim_\R D_\ell\le2k$, $\ell\le k$ and $k\le tr/n$.
+\end{lemma}
+\begin{proof}
+The allowed $u$ lie in a subspace of real dimension $2n-t-r+\ell$ or
+$2n-r$, respectively. Given $d,u$, the vectors $x,y$ are fixed. For
+$i\notin J$ at least one of $x_i,y_i$ equals $w_i$. On $J$, $w_i$ has
+at most one real parameter in the phase model because $|w_i|=|x_i|$;
+in the unrestricted model it has two. This gives both bounds.
+The space $\calE_d\subseteq\calV$ is totally real since it lies in
+$P_d$, which meets $\ii P_d$ only in zero. Thus $\ell\le k$.
+For the last estimate the submatrix $F_{\Gamma,\Delta}$ acts isometrically
+on $\calV$ restricted to $\Delta$. Its squared Frobenius norm is $tr/n$,
+at least $k$.
+\end{proof}
+
+\begin{lemma}[Limiting secants]\label{lem:lim}
+If the right side of \eqref{eq:phase} or \eqref{eq:complex} is at most
+$2n$ on every stratum, then for generic $w$ no sequence of distinct
+objects in the corresponding bounded class can coalesce while the ratio of
+their data distance to object distance tends to zero.
+\end{lemma}
+\begin{proof}
+Take a subsequence with supports contained in fixed $S,T$ and common
+limit $f_0$. Normalize $d$ by its Euclidean norm, pass to a unit limit
+$d_0$, and take $u_0=w\od f_0$. Since multiplication by $w$ is invertible,
+the normalized difference of intensities tends to zero. Thus
+$u_0\perp Q_{d_0}$, also $u_0\perp P_{d_0}$ in the phase model.
+Here $d_0$ is supported in $S\cup T$, and $w_i=(u_0)_i$ off $J$. The same
+bounds apply, with $\Delta,\Gamma$ now the actual supports of $d_0,Fd_0$.
+Normalizing $d_0$ removes one real dimension because each $D_\ell$ is
+invariant under positive dilation (in \eqref{eq:complex} use the unit
+sphere of $\calV$). The exceptional probes therefore form a set of
+dimension at most $2n-1$, independent of the size of the bounded class.
+\end{proof}
+Consequently, whenever injectivity also holds, compactness gives a
+Lipschitz inverse on the phase class or each bounded part of the complex
+class. Indeed a sequence with ratios tending to zero would either coalesce
+or have distinct limits with equal data. The forward maps are Lipschitz
+on bounded sets.
+
+\section{Prime lengths and the half-density boundary}
+\begin{lemma}[Finite fibers for two moduli]\label{lem:pauli}
+For $n$ prime, prescribing both $|v|$ and $|Fv|$ leaves only finitely
+many vectors $v\in\C^n$ modulo constant phase.
+\end{lemma}
+\begin{proof}
+We recall a matrix form of the compactness argument in \cite{haagerup}.
+Consider the complex algebraic cone of matrices $X$ of rank at most one
+and the complex-linear map $X\mapsto(\operatorname{diag}X,
+\operatorname{diag}FXF^*)$, where here $\operatorname{diag}$ extracts the
+diagonal. Its kernel meets this cone only at zero. Indeed, if $X=ab^*$
+is nonzero and lies in the kernel, $a,b$ have disjoint supports and
+so do $Fa,Fb$. But $|\supp a|+|\supp Fa|\ge n+1$ and likewise for $b$
+by prime Fourier uncertainty \cite{tao}, a contradiction after addition.
+Any fixed fiber on the cone is bounded: an unbounded sequence normalized
+to Frobenius norm one would have a subsequential limit contradicting the
+kernel assertion. This fiber is a compact complex affine algebraic set,
+hence finite \cite[Theorem~3.1]{haagerup}. Apply this to $X=vv^*$.
+\end{proof}
+
+\begin{lemma}\label{lem:paired}
+For prime $n$ and nonempty $D_\ell$ one has $k=t+r-n$ and
+$\dim_\R D_\ell+\ell\le2k+1$.
+\end{lemma}
+\begin{proof}
+All square minors of the prime Fourier matrix are nonzero by Chebotarev's
+theorem \cite[Theorem~3.2]{haagerup}. Thus $k$ is the nullity of the
+$(n-r)$-by-$t$ submatrix $F_{G\setminus\Gamma,\Delta}$, and $k>0$ gives
+the formula. Now consider the semialgebraic set of pairs $(d,v)$ with
+$d\in D_\ell$ and $v\in\calE_d$. It has dimension $\dim_\R D_\ell+\ell$.
+The two vectors
+\[
+ p=d+\ii v,\qquad q=d-\ii v
+\]
+belong to $\calV$ and satisfy $|p|=|q|$, $|Fp|=|Fq|$ because the multipliers
+defining $P_d,Q_d$ are real. The change of variables is invertible.
+The first vector has at most $2k$ real parameters and for each such
+vector the second has at most one by Lemma~\ref{lem:pauli}.
+\end{proof}
+
+\begin{proof}[Proof of the single-shift positive parts of Theorem~\ref{thm:prime}]
+In the phase model \eqref{eq:phase} is at most
+$2k+1+2n-t-r+j=t+r+1+j\le n+2N+1$. This is $<2n$ if $2N<n-1$,
+and $\le2n$ at the boundary. In the complex model
+\eqref{eq:complex} is at most $2t+r+2j\le n+4N$.
+Projection onto $w$ and Lemma~\ref{lem:lim} prove the assertions.
+At the phase boundary the lemma still rules out degenerating local
+secants for generic $w$.
+\end{proof}
+
+\begin{proof}[Proof of the single-shift obstructions in Theorem~\ref{thm:prime}]
+Write $n=2m+1$. First take $N=m$ in the phase model and partition the
+indices other than zero into disjoint sets $S,T$ of size $m$. Vary $f$
+on $S$ and $g$ on $T$ by independent unit factors, keeping all other
+entries one. Their intensity difference maps the torus $\T^{n-1}$ to
+the real sum-zero hyperplane of dimension $n-1$ by Parseval. It vanishes
+at the identity. The differential there is, up to signs of columns,
+the differential of all phases except coordinate zero:
+\[
+ h\longmapsto 2\Re\big(\overline{Fw}\od F(\ii w\od h)\big),
+ \qquad h\in\R^n,\quad h_0=0.
+\]
+It is invertible onto the hyperplane for generic $w$. To see a nonzero
+minor take $w_0=1$ and, for $1\le j\le m$, take
+$w_j=\eps$, $w_{-j}=\ii\eps$. After division by $\eps$ the limiting
+columns as $\eps\downarrow0$ are nonzero multiples of the sine and cosine
+vectors at frequencies $1,\dots,m$, a basis of that hyperplane.
+
+A smooth map from a compact oriented manifold without boundary to a
+Euclidean space of the same positive dimension cannot have a unique
+regular preimage of zero: as a map to the one-point compactification it
+has degree zero since it misses infinity, whereas that preimage would
+give degree $\pm1$. Thus another pair has the same intensities. The
+supports are disjoint, so only the identity could give $f=g$. If the
+differential instead has a kernel, moving along a nonzero kernel
+direction gives object distance of first order and intensity difference
+of second order. This also proves the impossibility of a Lipschitz
+inverse for \emph{any} one probe at this boundary.
+
+For the unrestricted model assume $4N>n$. Partition
+$\{0,1,\ldots,m\}$ into disjoint $S,T$ of sizes at most $N$.
+Take $x=w+d_S$ and $y=w-d_T$ with $d$ supported on $S\cup T$ and $d_S,d_T$
+the corresponding zero-extended restrictions. At $d=0$ the differential
+of $|Fx|^2-|Fy|^2$ in the complex coordinates of $d$ is the real-linear map
+$d\mapsto2\Re(\overline{Fw}\od Fd)$. It is onto $\R^n$ generically:
+at $w=e_0$ the constant, sine and cosine vectors all occur. This witness
+is only used to exhibit a nonzero polynomial minor. For a generic probe
+with all entries nonzero, the zero set near $d=0$ therefore has real
+dimension $2(m+1)-n=1$ by the implicit function theorem. Dividing $x,y$
+by $w$ entrywise gives the asserted nearby collisions.
+\end{proof}
+
+\subsection{Why one extra shift removes the boundary collisions}
+It remains to handle $\calU_N$ when $2N=n-1$. We give the details because
+the second probe is a translate of the first, not an independent mask.
+The dimension bound $t+r+1+j$ is already strict unless
+\begin{equation}\label{eq:edge}
+ r=n,\qquad t+j=2N,\qquad |S|=|T|=N,\qquad \Delta=S\cup T .
+\end{equation}
+Indeed $t\le|S\cup T|=|S|+|T|-j$. Exclude probes with a zero entry
+or with two entries of equal modulus, a lower dimensional condition.
+We show that on the remaining incidence the second equality costs at
+least one real dimension.
+
+\paragraph{Overlapping allowed supports.}
+Suppose $i\in J$. Fix $x,y$ and all probe entries except for the phase
+of $w_i$. Varying it to $\zeta w_i$, $\zeta\in\T$, still gives admissible
+objects by division because $i$ belongs to both allowed supports.
+For the shifted pattern put
+\[
+ X_j=w_{j-1}x_j/w_j,\quad Y_j=w_{j-1}y_j/w_j,\quad
+ s_j=X_j/Y_j=x_j/y_j,\quad
+ C_{ab}=X_a\overline{X_b}-Y_a\overline{Y_b}.
+\]
+Both $X_j,Y_j$ acquire a factor $\zeta^{e_j}$,
+where $e_{i+1}=1$, $e_i=-1$ and all other exponents vanish.
+Equality of shifted intensities is equivalent to equality of all cyclic
+autocorrelations. If it held identically on this circle, then for all lags
+$l$ the Laurent polynomial
+\[
+ \sum_a C_{a,a-l}\,\zeta^{e_a-e_{a-l}}
+\]
+would vanish identically. At $l=1$ its degree-two coefficient forces
+$s_{i+1}=s_i=:s\ne1$ by \eqref{eq:edge}. For any $b\notin\{i,i+1\}$,
+write $b'=2i+1-b$. The coefficient of $\zeta$ at lag $i+1-b$
+gives $C_{i+1,b}+C_{b',i}=0$, and similarly with $b,b'$ exchanged.
+Since $|Y_j|=|w_{j-1}|$, taking moduli gives
+\[
+ |w_i|L_b=|w_{i-1}|L_{b'},\qquad
+ |w_i|L_{b'}=|w_{i-1}|L_b,\qquad
+ L_b=|w_{b-1}|\,|s_b-s|.
+\]
+Some $b$ outside $\Delta$ has $s_b=1$, so $L_b>0$. The equalities
+contradict distinct probe moduli. Thus at least one Laurent polynomial is
+nonzero and only finitely many phases work. This replaces one of the $j$
+free real parameters in \eqref{eq:phase} by a finite choice.
+
+\paragraph{Disjoint allowed supports.}
+Now $J=\varnothing$, so $\Delta=G\setminus\{b\}$ for some $b$. The
+first-pattern equations are invariant under $u\mapsto u(\tau)=u+\ii\tau d$
+for real $\tau$. Set $x(\tau)=u(\tau)+d/2$, $y(\tau)=u(\tau)-d/2$;
+the probe $w(\tau)$ is forced to be $y(\tau)$ on $S$, $x(\tau)$ on $T$
+and their common value at $b$. All coordinates stay nonzero: on $\Delta$
+the real projection of $x_j(\tau)/d_j$ or $y_j(\tau)/d_j$ is $\pm1/2$.
+For the shifted pattern the corresponding midpoint and difference are
+\[
+ u'_j(\tau)=\frac{w_{j-1}(\tau)}{w_j(\tau)}u_j(\tau),\qquad
+ d'_j(\tau)=\frac{w_{j-1}(\tau)}{w_j(\tau)}d_j .
+\]
+As $\tau\to+\infty$, $u'(\tau)/(\ii\tau)\to v=S_1d$ and
+$d'(\tau)\to\1_\Delta\od v$. If the shifted intensities agreed identically
+along the line, dividing $\Re(\overline{Fd'(\tau)}\od Fu'(\tau))=0$
+by $\tau$ and taking limits would give
+\[
+ \Im\big(\overline{F(v_b e_b)}\od Fv\big)=0 .
+\]
+Here $v_b=d_{b-1}\ne0$. It follows that $j\mapsto v_{b+j}/v_b$ has a
+real Fourier transform and is therefore conjugate symmetric. But
+$v_{b+1}=0$ and $v_{b-1}=d_{b-2}\ne0$, a contradiction.
+The equations are rational in $\tau$, so each such line contains only
+finitely many solutions. For each $d$ split the space of midpoints along
+$\R\,\ii d$ and its real orthogonal complement therein. The dimension
+allowed for $u$ thus drops by at least one.
+
+In either case the two-shift exceptional projection has dimension
+$<2n$. Lemma~\ref{lem:lim} for the first pattern already supplies the
+local bound. This proves the remaining assertion of Theorem~\ref{thm:prime}.
+
+\section{Square lengths: an arithmetic obstruction}
+\begin{proof}[Proof of the positive part of Theorem~\ref{thm:square}]
+By Lemma~\ref{lem:dim}, the collision incidence has dimension at most
+$2n-(t+r-3k)+j$. For $t<n/3$, the estimate $1\le k\le tr/n$ implies
+\[
+ t+r-3k\ \ge\ t+r(1-3t/n)\ \ge\ t+n/t-3\ \ge\ 2h-3\ \ge\ j.
+\]
+For $t\ge n/3$ we instead use $r\le n$ to get
+\[
+ t+r-3k-j\ge n-2t-j\ge n-4N
+ \ge h^2-8h+12=(h-2)(h-6)>0.
+\]
+Thus Lemma~\ref{lem:lim} applies. Only equality in the first chain needs
+attention for actual collisions. Equality forces
+\[
+ t=r=h,\qquad k=1,\qquad j=N=2h-3,\qquad S=T=J .
+\]
+Here every fiber of the collision incidence over $w$ has positive dimension,
+so projection lowers the dimension by at least one. To check this, note
+that $F_{\Gamma,\Delta}$ has squared Frobenius norm one and takes $d$ to
+$Fd$ without norm loss. It therefore has rank one and, using restrictions
+to the indicated coordinates, equals $(Fd)d^*/\|d\|_2^2$. In particular
+every vector $v$ supported on $\Delta$ with $v_i\in\ii\R d_i$ satisfies
+$\Re(\overline{Fd}\od Fv)=0$.
+
+Keeping $w$ fixed, replace $d$ by $\sigma d$ for $0<\sigma<1$. Keep
+$u$ fixed off $\Delta$; on $\Delta$ take any $u'_i\in\ii\R d_i$ of modulus
+$\sqrt{|w_i|^2-\sigma^2|d_i|^2/4}$. This square root is real since the
+original $|d_i|\le2|w_i|$. The modification of $u$ does not change the
+Fourier orthogonality, by the rank-one observation. Both vectors
+$u'\pm\sigma d/2$ have modulus $|w|$, and after division by $w$ their
+defects are supported in $J$. The new pairs are still distinct with the
+same supports of the difference and its transform. The parameter
+$\sigma$ supplies the claimed dimension, finishing the proof.
+\end{proof}
+
+The following obstruction explains the appearance of a square root.
+We state it for a rectangular factorization as well.
+\begin{proposition}\label{prop:coset}
+If $n=pq$ with integers $p\ge4$, $q\ge2$, then a nonempty Euclidean
+open set of probes has ambiguous pairs in $\calU_{p+q-2}$.
+\end{proposition}
+\begin{proof}
+Let $H=q\Z/n\Z$ have size $p$ and index the cosets by $a\in\Z/q\Z$.
+Take $d=e^{\ii\theta}\1_H$. We will prescribe $x=u+d/2$, $y=u-d/2$,
+each of modulus $|w|$. Require $|w_i|>1/2$ on $H$ and put
+\[
+ u_i=\ii e^{\ii\theta}\sqrt{|w_i|^2-1/4}\qquad(i\in H).
+\]
+Outside $H$ take $u_i=w_i$, except at $q-2$ selected indices where
+$u_i=w_i e^{\ii\phi_i}$. Write $U_a=\sum_{i\in a+H}u_i$.
+The transform of $d$ is supported on the multiples of $p$, and there
+$Fd$ has constant argument $\theta$. Hence the Fourier condition is
+exactly that the length-$q$ Fourier transform of $e^{-\ii\theta}U$ be
+purely imaginary. Equivalently,
+\begin{equation}\label{eq:quot}
+ U_a+e^{2\ii\theta}\overline{U_{-a}}=0\quad(a\bmod q).
+\end{equation}
+The equation at zero holds automatically. Each unordered pair
+$\{a,-a\}$ of distinct nonzero cosets gives one complex equation; the
+nonzero self-opposite coset, if present, gives the real equation
+$\Re(e^{-\ii\theta}U_{q/2})=0$. This leaves $q-1$ real constraints.
+
+Here is a base point with an invertible derivative in the $q-1$ real
+variables $\theta$ and $(\phi_i)$. Set them all to zero.
+For even $q$, set $U_{q/2}=\ii$, so its real equation has nonzero
+$\theta$-derivative. For odd $q$, designate the pair $\{1,-1\}$ and
+set $U_1=U_{-1}=\ii$. Choose one adjustable position of value $1$
+in coset $1$. For the equation at $1$ the derivatives in $\theta$
+and that angle are $2$ and $\ii$. In either parity, for every remaining
+pair of distinct nonzero cosets set both sums to zero and choose two
+adjustable positions of values $1,\ii$ in one of the cosets. Their
+derivatives are $\ii,-1$ for its equation. These choices use exactly
+$q-2$ positions. The prescribed sums can be attained with all entries
+nonzero because each coset has at least four positions. This yields the
+required nonsingular real Jacobian.
+
+The implicit function theorem now gives a solution of \eqref{eq:quot}
+for every probe in an open neighborhood of the base probe. Dividing
+$x,y$ by $w$ yields two distinct phase objects, each changed on at most
+$p+q-2$ positions, with the same single intensity pattern.
+\end{proof}
+Taking $p=q=h$ proves the negative part of Theorem~\ref{thm:square}.
+
+\section{Two constructive shifts in every length}
+Let $2N<n$, $f\in\calX_N$, and assume
+$0<\rho\le1\le M$, $\rho\le|f_j|\le M$ for all $j$.
+Put
+\[
+ m=\lfloor n/2\rfloor,\qquad \alpha=\rho/(16M),\qquad \beta=\alpha/m .
+\]
+Use shifts $R=\{0,m\}$ and the single probe
+\[
+ w_0=1,\qquad w_m=\alpha e^{\ii\pi/4},\qquad
+ w_j=\beta\ (1\le j<m),\qquad w_j=0\ (m<j<n).
+\]
+For each shift $r$ form the cyclic autocorrelation coefficients from
+its measured intensities $Y_{rk}$:
+\[
+ C_\ell^{(r)}=\sum_{k\in G}Y_{rk}\,e^{2\pi\ii k\ell/n}
+ =\sum_{j\in G} w_j\bar w_{j-\ell} f_{r+j}\bar f_{r+j-\ell}.
+\]
+Tildes will denote their noisy versions. For real additive intensity
+noise $\eps_r$ one has
+\[
+ \max_{r,\ell}|\widetilde C_\ell^{(r)}-C_\ell^{(r)}|
+ \le \eta:=\sqrt n\,\max_r\|\eps_r\|_2 .
+\]
+For $1\le\ell<m$ put $z_\ell^{(r)}=C_\ell^{(r)}/w_\ell$.
+The endpoint product $z_m^{(r)}=f_{r+m}\bar f_r$ follows from
+$C_m^{(r)}/w_m$ when $n$ is odd. When $n=2m$, lag $m$ is self-opposite.
+For $f_m\bar f_0=a+\ii b$ the two measurements give
+\[
+ C_m^{(0)}=\sqrt2\alpha(a-b),\qquad
+ C_m^{(m)}=\sqrt2\alpha(a+b).
+\]
+Solve these two real equations and take the conjugate for the second
+endpoint product. In either case
+$\|\widetilde z^{(r)}-z^{(r)}\|_\infty\le\eta/\beta$.
+
+Fix a shift and drop the superscript. In local coordinates
+$g_j=f_{r+j}\bar f_r/|f_r|$, $0\le j\le m$, one has $g_0>0$.
+Write $v=(g_1,\dots,g_m)$. Since no other wraparound correlations
+appear for $1\le\ell<m$, the data satisfy
+\begin{align*}
+ C_0&=g_0^2+\sum_{j=1}^m|w_j|^2|v_j|^2,\qquad
+ z_\ell=g_0v_\ell+D_\ell(v),\\
+ D_\ell(v)&=\sum_{j=\ell+1}^m
+      \frac{w_j\bar w_{j-\ell}}{w_\ell}v_j\bar v_{j-\ell}
+       \quad (1\le\ell\le m).
+\end{align*}
+Thus $D_m=0$. For a closed disk or real interval $K$, write $\Pi_K$
+for Euclidean nearest-point projection, and let $B_M$ be the closed
+complex disk of radius $M$. Define
+\begin{align}
+ s(v)&=\sqrt{\Pi_{[\rho^2,M^2]}\left(\widetilde C_0-
+             \sum_{j=1}^m|w_j|^2 |v_j|^2\right)},\notag\\
+ \mathcal T_\ell(v)&=\Pi_{B_M}
+       \left(\frac{\widetilde z_\ell-D_\ell(v)}{s(v)}\right).
+ \label{eq:iteration}
+\end{align}
+Use the real part of $\widetilde C_0$ if needed. Starting at zero, iterate
+$v^{(j+1)}=\mathcal T(v^{(j)})$ and set $\widehat g=(s(v^{(j)}),v^{(j)})$.
+
+\begin{proposition}\label{prop:two}
+Let $q_0=33/128$ and define
+\[
+ E=\eta\left(\frac1{\rho\beta}+\frac M{2\rho^2}\right),\qquad
+ e_j=M q_0^j+3E.
+\]
+The local errors after $j$ iterations satisfy
+$\max_r\|\widehat g^{(r)}-g^{(r)}\|_\infty\le e_j$.
+The two local solutions can be combined to give
+\begin{equation}\label{eq:error}
+ \|\widehat f-f\|_\infty
+ \le(1+\sqrt2 M)(1+2M/\rho)e_j .
+\end{equation}
+\end{proposition}
+\begin{proof}
+On $B_M^m$ the weight square sum $\sum_{j=1}^m |w_j|^2$ is at most
+$2\alpha^2$, and each sum of absolute multiplier coefficients in $D_\ell$
+is at most $\alpha+m\beta=2\alpha$. Hence in the maximum norm,
+\[
+ \operatorname{Lip}(s)\le2\alpha^2M/\rho,\qquad
+ \operatorname{Lip}(D)\le4\alpha M .
+\]
+For fixed $a\in\C$ and $s,t\ge\rho$, radial projection gives
+$|\Pi_{B_M}(a/s)-\Pi_{B_M}(a/t)|\le M|s-t|/\rho$ by comparing the radii
+$\min(M,|a|/s)$ and $\min(M,|a|/t)$. Projection is also nonexpansive.
+Thus the Lipschitz constant of \eqref{eq:iteration} is bounded by
+$4\alpha M/\rho+2\alpha^2M^2/\rho^2=q_0$ even with noise.
+Changing the data perturbs the map by at most $E$, since the change in
+$s$ at fixed $v$ is at most $\eta/(2\rho)$. The noiseless fixed point is
+the true local vector without its initial entry, so the error in that
+part is at most $M q_0^j+E/(1-q_0)$. The error in the initial entry
+is bounded by $\eta/(2\rho)$ plus $2\alpha^2 M/\rho$ times this last
+bound, yielding $e_j$.
+
+The two arcs $0,\dots,m$ and $m,\dots,2m$ cover $G$. Align the second
+arc with the first by multiplying it by the phase of $\widehat g_m^{(0)}$,
+taking phase one at zero, and retain the first estimate at any duplicate.
+The phase error is at most $2e_j/\rho$ by normalization, so the resulting
+vector differs from $f\bar f_0/|f_0|$ by at most
+$E_*=(1+2M/\rho)e_j$ in maximum norm. A strict majority of the latter
+vector equals the same unit number $\bar f_0/|f_0|$. Taking medians of the
+real and imaginary coordinates separately and projecting the resulting
+complex number to $B_1$ estimates this unit number to within $\sqrt2 E_*$.
+Multiply the aligned vector by the conjugate of this estimate.
+This proves \eqref{eq:error}.
+\end{proof}
+
+All components of $D$ can be computed together by one zero-padded
+autocorrelation of $(w_jv_j)_{j=1}^m$, dividing the positive lags by
+$w_\ell$ and setting $D_m=0$. Thus the cost is $O(n\log n)$ per iteration.
+The limit at zero noise recovers $f$ and \eqref{eq:error} gives stability.
+If the minimum nonzero defect exceeds twice the final uniform error bound,
+thresholding $|\widehat f_i-1|$ at that bound also recovers its support.
+
+\section{A one-shift algorithm for bounded defects}
+We give a different construction when $N$ is smaller. Let
+$\nu=0$ for even $n$ and $\nu=1$ for odd $n$. Use the periodic Chu
+sequence \cite{chu}
+\[
+ w_j=\exp\big(\pi\ii(j^2+\nu j)/n\big),\qquad b=Fw .
+\]
+Completing the square shows
+$b_k=b_0\exp(-\pi\ii(k^2-\nu k)/n)$, so $|b_k|=1$ by unitarity.
+Write $c=w\od(f-\1)$ and $Y=|b+Fc|^2$. For a data vector $y$ set
+\[
+ \mathcal B(y)=F^*(b\od(y-\1)),\qquad
+ U=F^*\operatorname{diag}(b^2)\bar F,\qquad Q(c)=F^*(b\od|Fc|^2).
+\]
+Here $\bar F$ is the entrywise conjugate and $\operatorname{diag}(b^2)$
+is a diagonal matrix. Expansion gives
+\begin{equation}\label{eq:chirp}
+ \mathcal B(Y)=c+U\bar c+Q(c).
+\end{equation}
+Let $\Pi$ be a Euclidean nearest-point projection onto the vectors with
+at most $N$ nonzero entries of modulus at most $B$. Keep the $N$ largest
+moduli with deterministic tie-breaking and clip them radially at $B$.
+Indeed the reduction of squared distance by keeping a coordinate of modulus
+$t$ is $t^2-(t-B)_+^2$, nondecreasing in $t$.
+In the spirit of iterative hard thresholding \cite{iht}, set $c^{(0)}=0$
+and iterate
+\[
+ c^{(j+1)}=\Pi\left(\mathcal B(Y+\eps)-U\overline{c^{(j)}}-Q(c^{(j)})\right).
+\]
+
+\begin{proposition}\label{prop:chirp}
+If $|f_i-1|\le B$ on $\calX_N$ and
+$\gamma=4N(\sqrt{\gcd(2,n)}+B)/\sqrt n<1$, then
+\[
+ \|\1+\bar w\od c^{(j)}-f\|_2
+ \le\gamma^j\|c\|_2+\frac{2\|\eps\|_2}{1-\gamma}.
+\]
+\end{proposition}
+\begin{proof}
+Put $\kappa=\sqrt{\gcd(2,n)}$. Each entry of $U$ has modulus at most
+$\kappa/\sqrt n$. In fact, apart from a unit factor it is
+$n^{-1}\sum_k e^{2\pi\ii(-k^2+a k)/n}$ for an integer $a$. On expanding
+the squared modulus of the sum and grouping by the difference $l$ of
+the two indices, only $2l=0$ modulo $n$ contributes; each contribution
+has modulus $n$. Thus for any row and column sets of sizes at most $2N$,
+the corresponding submatrix has operator norm at most
+$2N\kappa/\sqrt n$ by its Frobenius norm. Also
+$\|Fc^{(j)}\|_\infty,\|Fc\|_\infty\le NB/\sqrt n$. Factoring the
+difference of squared moduli and using unitarity gives
+\[
+ \|Q(c^{(j)})-Q(c)\|_2\le (2NB/\sqrt n)\|c^{(j)}-c\|_2.
+\]
+If $v$ is the argument of $\Pi$ in the iteration and
+$D=\supp c\cup\supp c^{(j+1)}$, then
+$\|c^{(j+1)}-c\|_2\le 2\|(v-c)_D\|_2$, by the nearest-point property
+after cancelling equal errors off $D$. Apply \eqref{eq:chirp}, the
+submatrix bound with columns $\supp(c-c^{(j)})$, and
+$\|\mathcal B(Y+\eps)-\mathcal B(Y)\|_2=\|\eps\|_2$. This gives the
+recurrence with factor $\gamma$ and additive term $2\|\eps\|_2$.
+\end{proof}
+Each step uses a fixed number of Fourier transforms and a selection or
+sort. This completes the proof of Theorem~\ref{thm:construct}.
+
+\paragraph{Why a square-root restriction matters for this probe.}
+For $n=h^2$ let $H=h\Z/n\Z$. On the coset $a+H$,
+\[
+ w_{a+\ell h}=w_a\,\exp\left(2\pi\ii\ell\frac{a+(h+\nu)/2}{h}\right).
+\]
+Thus $F(w\od\1_{a+H})$ is supported on
+$k\equiv a+(h+\nu)/2\bmod h$. The supports for different cosets are
+disjoint. Arbitrary constant phase changes on individual cosets leave
+all intensities unchanged. Moreover $S_rw$ is a constant phase times
+a modulation of $w$, so extra shifts merely permute these intensities.
+One changed coset yields $h$ defects. Consequently the order $\sqrt n$
+for the chirp cannot be improved uniformly over lengths, even with all
+translations, although the sufficient constant is not claimed to be sharp.
+
+\section{Scope}
+The one-pattern theorems distinguish the arithmetic of the grid, the
+probe model and the amplitude prior. Their dimension arguments do not
+supply an efficient inversion for generic probes. The two explicit
+algorithms have different hypotheses: the two-shift method covers all
+identifiable sparsities of the phase model but its probe contrast and
+conditioning depend on length and amplitude bounds; the one-shift chirp
+allows zeros but requires smaller sparsity. No claim is made here about
+the continuous atom model, about a probe fixed by a particular instrument,
+or about optimal shift counts for arbitrary unbounded complex amplitudes
+in every composite length.
+\par\medskip
+\noindent\textit{Acknowledgment.} ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{phasebook}
+M. Allain et al., \emph{Phasebook: a survey of selected open problems in
+phase retrieval}, Sampling Theory, Signal Processing, and Data Analysis
+\textbf{23} (2025), article 23, Section 4.
+\href{https://doi.org/10.1007/s43670-025-00117-0}{doi:10.1007/s43670-025-00117-0}.
+\bibitem{thao}
+N. H. Thao, D. R. Luke, O. Soloviev and M. Verhaegen,
+\emph{Phase retrieval with sparse phase constraint}.
+\href{https://doi.org/10.1137/19M1266800}{doi:10.1137/19M1266800}.
+\bibitem{gao}
+B. Gao, Q. Sun, Y. Wang and Z. Xu,
+\emph{Phase retrieval from the magnitudes of affine linear measurements}.
+\href{https://arxiv.org/abs/1608.06117}{arXiv:1608.06117}.
+\bibitem{edidin}
+D. Edidin and A. Suresh, \emph{The generic crystallographic phase retrieval
+problem}. \href{https://arxiv.org/abs/2307.06835}{arXiv:2307.06835}.
+\bibitem{tao}
+T. Tao, \emph{An uncertainty principle for cyclic groups of prime order}.
+\href{https://arxiv.org/abs/math/0308286}{arXiv:math/0308286}.
+\bibitem{haagerup}
+U. Haagerup, \emph{Cyclic $p$-roots of prime lengths $p$ and related
+complex Hadamard matrices}.
+\href{https://arxiv.org/abs/0803.2629}{arXiv:0803.2629}.
+\bibitem{coste}
+M. Coste, \emph{An introduction to semialgebraic geometry}.
+\href{https://arxiv.org/abs/2611.31550}{arXiv:2611.31550}.
+\bibitem{chu}
+D. C. Chu, \emph{Polyphase codes with good periodic correlation properties}.
+\href{https://ieeexplore.ieee.org/document/1054840/}{IEEE Trans. Inform. Theory
+\textbf{18} (1972), 531--532}.
+\bibitem{iht}
+T. Blumensath and M. E. Davies, \emph{Iterative hard thresholding for
+compressed sensing}.
+\href{https://www.sciencedirect.com/science/article/pii/S1063520309000384}{Appl.
+Comput. Harmon. Anal. \textbf{27} (2009), 265--274}.
+\end{thebibliography}
+\end{document}

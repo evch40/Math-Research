@@ -55,6 +55,12 @@ With $m=n+5$ links, the [Petersen classification](corank-six-reliability/Peterse
 
 [Paper (PDF)](corank-six-reliability/PetersenReliability.pdf) · [LaTeX](corank-six-reliability/PetersenReliability.tex) · [Exact verification](corank-six-reliability/README.md#verification)
 
+## [One or two probe shifts for sparse phase defects](phase-defects/)
+
+A signal on a cyclic grid differs in phase from a known unit background at at most $N$ out of $n$ sites. In the model of [Phasebook, Problems 4.6–4.7](https://doi.org/10.1007/s43670-025-00117-0), two shifts of one explicit probe suffice whenever $2N<n$. The paper gives one-shift thresholds for prime and square lengths under precise genericity conditions. The algorithms and numerical examples accompany a mathematical proof.
+
+[Paper (PDF)](phase-defects/PhaseDefects.pdf) · [LaTeX](phase-defects/PhaseDefects.tex) · [Reconstruction](phase-defects/defects.py) · [Examples](phase-defects/verify.py)
+
 ## Acknowledgment
 
 ChatGPT 6.3 Astra was used in the development of this research.

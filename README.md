@@ -49,6 +49,12 @@ For a fixed sensor count, eleven width scores suffice to find all maximum-apertu
 
 [Paper (PDF)](klove-arrays/ExactKlove.pdf) · [LaTeX](klove-arrays/ExactKlove.tex) · [Design tool](klove-arrays/klove.py) · [Checks](klove-arrays/verify.py) · [Lean: unrestricted integer optimization](klove-arrays/Lean/)
 
+## [All-terminal reliability of networks with six redundant links](corank-six-reliability/)
+
+With $m=n+5$ links, the [Petersen classification](corank-six-reliability/PetersenReliability.pdf) addresses [Landgren and Steif, Conjecture 2](https://arxiv.org/pdf/2407.20217v2#page=41): every optimum at every survival probability $0<p<1$ is a balanced weak subdivision of the Petersen graph. At the exceptional sizes $m=11,20,22$ and $m=15q+6,15q+9$ for $q\ge1$, two optimal designs trade places exactly once; at other sizes one design wins throughout. This is a computer-assisted mathematical proof. [Lean](corank-six-reliability/Lean/) verifies the third deletion coefficient, not the entire classification.
+
+[Paper (PDF)](corank-six-reliability/PetersenReliability.pdf) · [LaTeX](corank-six-reliability/PetersenReliability.tex) · [Exact verification](corank-six-reliability/README.md#verification)
+
 ## Acknowledgment
 
 ChatGPT 6.3 Astra was used in the development of this research.

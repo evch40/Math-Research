@@ -1,0 +1,700 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Pstar}{\mathcal P}
+\title[Optimal networks of corank six]{Optimal networks of corank six:\\ Petersen subdivisions and reliability transitions}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For any $n\ge1$ and any common survival probability $0<p<1$, we
+classify the connected multigraphs with $n$ vertices and $m=n+5$
+edges that maximize all-terminal reliability. Every maximizer is a
+balanced weak subdivision of the Petersen graph, proving Conjecture~2
+of Landgren and Steif. Except at $m=11,20,22$ and at $m=15q+6,15q+9$
+with $q\ge1$, a single isomorphism class is strictly optimal for every
+$p$. At each exception precisely two classes occur, and exchange
+optimality once. The two infinite sequences of transition probabilities
+interlace and approach one at an explicit rate. The proof combines a
+discrete convexity inequality for cubic graphs, log-concavity of matroid
+basis polynomials, a tensor bound for integer rounding, and reproducible
+finite calculations with exact arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Classification}
+
+Let $G$ be a connected undirected multigraph of order $n\ge1$ and size
+$m=n+5$, so its corank $m-n+1$ is six. Loops and parallel edges are
+allowed. If each edge survives independently with probability $p$, write
+$R_G(p)$ for the probability that the surviving graph is connected.
+A graph maximizing $R_G(p)$ at fixed $(n,m,p)$ is \emph{$p$-optimal}.
+Uniform optimality means optimality for every $0<p<1$. Graphs are
+identified up to isomorphism.
+
+Give an edge of a graph an integral length by replacing it with a chain
+of that many edges. In a \emph{weak subdivision} some lengths may be
+zero: the corresponding edges form a forest and are contracted.
+The lengths are \emph{balanced} when their maximum and minimum differ
+by at most one. Denote the Petersen graph by $P$, and write
+$m=15q+r$ with $0\le r<15$.
+
+\begin{theorem}\label{thm:main}
+For $0<p<1$, every $p$-optimal graph of corank six is a balanced weak
+subdivision of $P$. Put
+\[
+ \mathcal E=\{11,20,22\}\cup\{15q+6,15q+9:q\ge1\}.
+\]
+If $m\notin\mathcal E$, the graph $A_m$ defined below is the unique
+$p$-optimal graph for every $p$. If $m\in\mathcal E$, there is a number
+$p_m\in(0,1)$ with the following property:
+\begin{itemize}
+\item for $p<p_m$, the unique optimizer is $B_m$;
+\item for $p>p_m$, the unique optimizer is $A_m$;
+\item for $p=p_m$, precisely $A_m$ and $B_m$ are optimal.
+\end{itemize}
+These statements also hold for simple graphs whenever the class is
+nonempty, that is, for $m\ge10$.
+\end{theorem}
+
+Consequently a uniformly most reliable graph exists exactly outside
+$\mathcal E$. In particular the admissible sizes have natural density
+$13/15$. For a fixed size the transition depends only on a cubic
+polynomial; Section~\ref{sec:transitions} gives its coefficients and
+the interlacing law.
+
+\subsection*{Explicit construction}
+Use vertices $0,\ldots,9$. For $0\le i<5$ the edges with indices
+$i,5+i,10+i$ are, respectively,
+\[
+ \{i,(i+1)\bmod 5\},\quad
+ \{5+i,5+((i+2)\bmod 5)\},\quad
+ \{i,5+i\}.
+\]
+An integer mask $M$ marks edge $i$ when bit $i$ is set, with bit zero
+least significant. Write $\chi(M)$ for its indicator vector. When
+$q\ge1$, give $A_m$ the lengths $q\one+\chi(X_r)$, where
+\begin{equation}\label{eq:mask}
+\begin{split}
+ (X_0,\ldots,X_7)&=(0,1,40,1540,105,1226,235,1645),\\
+ (X_8,\ldots,X_{14})&=(1662,1775,1023,4094,16125,16127,16383).
+\end{split}
+\end{equation}
+For $6\le m\le14$, use $\chi(U_m)$, where
+\[
+ (U_6,\ldots,U_{14})=(63,1583,1662,1775,1023,4094,16125,16127,16383).
+\]
+At the exceptional sizes with $q\ge1$, $B_m$ uses
+$q\one+\chi(Y_r)$, with
+\[
+ (Y_5,Y_6,Y_7,Y_9)=(122,3628,3629,7804).
+\]
+Finally $B_{11}$ has lengths $\chi(2047)$. Thus the construction uses no
+search as the number of vertices increases.
+
+\subsection*{Context}
+Landgren and Steif \cite[Conjecture~2]{LS} proposed the Petersen
+structure for every $p$, and in particular uniform optimality for
+$m=15q,15q\pm1$ with $q\ge1$. They proved the obstruction at
+$m=11$ in \cite[Proposition~10.5]{LS}. Romero \cite{R} proved
+nonexistence of a uniform optimizer among simple graphs at
+$n=15q+4$, equivalently $m=15q+9$, for $q\ge1$. See also \cite{B}
+for asymptotic results near zero \emph{failure} probability. We use
+$p$ throughout for \emph{survival}. The result here concerns all
+sizes and all probabilities. It identifies every optimizer, not just
+whether one graph works throughout the interval. The argument develops
+the coefficient comparison used for corank five in \cite{C1,C2}.
+The scripts \code{petersen.py} and \code{loads.cpp} accompanying this
+paper are part of the proof.
+
+\section{From networks to fifteen variables}\label{sec:reduce}
+
+Let $c_k(G)$ count $k$-edge sets whose deletion leaves $G$ connected.
+In particular, $c_6(G)$ counts spanning trees. At $z=(1-p)/p$,
+\begin{equation}\label{eq:poly}
+ p^{-m}R_G(p)=\sum_{k=0}^6 c_k(G)z^k .
+\end{equation}
+For a core $H$ of corank six let
+\[
+ \D_k(H)=\{D\subseteq E(H):|D|=k,\ H-D\text{ connected}\},\qquad
+ F_{H,k}(x)=\sum_{D\in\D_k(H)}\prod_{i\in D}x_i .
+\]
+For a weak subdivision with lengths $x$, $c_k=F_{H,k}(x)$: two
+deletions in a chain isolate the intervening vertices, and a single
+deletion offers $x_i$ choices. Edges of length zero are always retained
+in this connectivity test. For $x\ge0$ the zero set is a forest if
+and only if $F_{H,6}(x)>0$, since a forest extends to a spanning tree.
+
+\begin{lemma}\label{lem:reduce}
+For every $p$-optimal multigraph $G$ there exist a simple
+three-edge-connected cubic graph $H$ on ten vertices and a nonnegative
+integer vector $x$ of sum $m$ such that $c_k(G)=F_{H,k}(x)$ for all $k$.
+If $x$ is balanced then $G$ itself is the associated weak subdivision.
+\end{lemma}
+\begin{proof}
+We give the reduction, following the framework of \cite[Sections~5--6]{LS}
+and \cite{C1}. Contract a bridge to obtain $J$, then subdivide a
+nonbridge $e$ of $J$ once to obtain $G'$. Such an edge exists by positive
+corank. Conditioning on the states of $J-e$ gives
+\[
+ R_{G'}(p)-R_G(p)=p(1-p)R_{J-e}(p)>0 .
+\]
+Indeed, if $J-e$ stays connected the new vertex needs either new edge
+instead of the old bridge. If $e$ is needed for connection, both edges
+are required in either graph; if connection is impossible, both fail.
+So $G$ is bridgeless.
+
+Suppress degree-two vertices, recording chain lengths. The core has
+minimum degree at least three, since it is bridgeless and not a cycle.
+If $\{e,f\}$ is a two-edge cut, no admissible deletion contains both.
+Swapping their roles in a deletion containing exactly one preserves
+connectivity: each of the two shores must remain internally connected.
+Hence we can add $x_e$ to $x_f$, set $x_e=0$ and contract $e$. Repeat.
+This preserves all coefficients and minimum degree at least three.
+A cut of size one after contraction would already have been present.
+
+At a vertex $v$ of degree at least four move two incidences to a new
+vertex $w$ joined to $v$ by a zero-length edge. We explain how to
+avoid creating a cut of size at most two, which would have to separate
+$v$ from $w$. If there is a loop, move one end of it and an incidence
+from a different edge. The split loop and $vw$ already cross any such
+cut. If the second edge is another loop it also crosses; otherwise
+its other endpoint would have to be on the side of $w$, giving an
+old cut of size one on removing $w$ from that side.
+
+If there is no loop at $v$, the shores avoiding $v$ of all three-edge
+cuts form a laminar family. If two crossed, submodularity applied to the
+shores, and to one shore and the other's complement, would force their
+intersection, exterior and both differences each to have boundary size
+three. A shore, being the disjoint union of two such parts, would have
+even boundary. Thus the maximal shores are disjoint. None contains all
+neighbors of $v$. Choose two incidences whose endpoints are in no common
+shore, choosing one in a maximal shore meeting the neighbors and another
+outside it if such a shore exists. In a new small cut with $w$-side
+$S\cup\{w\}$ we have $S\ne\varnothing$ and $v\notin S$. If $a$ of the
+two moved incidences lead outside $S$ and $b$ other old edges leave $S$,
+then $1+a+b\le2$ and $2-a+b\ge3$. This forces $a=0,b=1$, contrary to
+the choice of incidences for the three-edge cut at $S$.
+
+Each split reduces the degree surplus above three by one. Its effect is
+undone by contracting the new edge, and the resulting zero edges form a
+forest. The cubic result has ten vertices and fifteen edges by the
+degree sum. A loop or a parallel pair would yield a cut of size at most
+two, so it is simple.
+
+If $m\ge15$ and $x$ is balanced then all lengths are positive. No split
+was made, so no two-cut contraction occurred either: such a contraction
+creates a vertex of degree at least four, and further contractions do
+not remove this surplus. If $m<15$ and $x$ is balanced, all lengths are
+zero or one and $c_2(G)=\binom m2$. In particular there was no degree-two
+vertex or two-edge cut in $G$. In both cases the only transformations
+were genuine subdivision and contraction of the zero forest.
+\end{proof}
+
+\subsection*{Core enumeration}
+There are fourteen possible cores up to isomorphism. The procedure
+\code{enumerate\_cores} in \code{petersen.py} discovers vertices in
+breadth-first order. At vertex $i$ it fills the remaining degree with
+any subset of already discovered later vertices of available degree
+and the requisite number of new vertices with consecutive indices. A
+discovery order exists for every connected cubic graph. Of the $639$
+generated edge lists we retain only those without a cut of size below
+three, computing a canonical form by trying all roots and orders of new
+neighbors, taking the least sorted edge list. The resulting fourteen
+lists are checked against the literal input of \code{loads.cpp}.
+
+For each $H$ we enumerate $\D_k(H)$ by excluding sets containing an
+entire cut, represented by the nonempty shores avoiding vertex nine.
+For $P$ this gives
+\[
+ \bigl(|\D_3(P)|,|\D_4(P)|,|\D_5(P)|,|\D_6(P)|\bigr)
+ =(445,1230,2172,2000).
+\]
+Write $F_k=F_{P,k}$ and $C_k=c_k(A_m)$. For every core the first
+three terms are $1,m$ and $F_{H,2}(x)=(m^2-\sum_i x_i^2)/2$. The
+last is at most $C_2$ and strictly less unless $x$ is balanced.
+The following sections prove the higher coefficient bounds needed
+to exclude every unbalanced vector and, for $q\ge1$, every other core.
+
+\section{The third coefficient and small sizes}\label{sec:star}
+
+\begin{lemma}\label{lem:three}
+If $q\ge1$, then $F_{H,3}(x)\le C_3$ for every core and every
+nonnegative integer vector of sum $m$.
+\end{lemma}
+\begin{proof}
+Write $e_k$ for the elementary symmetric function. For each vertex let
+$(a_v,b_v,c_v)$ denote the lengths in its star and set
+$s_v=a_v+b_v+c_v$. Since all ten stars are forbidden deletions,
+\[
+ F_{H,3}(x)\le e_3(x)-\sum_v a_v b_v c_v .
+\]
+Equality holds for $P$, as $445=\binom{15}3-10$.
+
+If some $s_v\ge m/2$, average the entries within its triple and within
+the complementary twelve coordinates. Pairwise averaging does not
+decrease $e_3$: only the product of the pair changes at fixed sum.
+Transfer mass from the first group to the second until the triple has
+sum $m/2$, maintaining equality within each group. This too is
+averaging, since the first group still has larger entries. Thus
+\[
+ e_3(x)\le m^3 e_3((1/6)^3,(1/24)^{12})<C_3 ,
+\]
+where exponents in the argument mean repetitions. The final inequality
+is checked in \code{star\_check}: for each of the fifteen residues,
+$C_3$ minus this bound has strictly positive coefficients in $q-1$.
+
+Otherwise use Newton's identity for $e_3$, counting each edge in two
+stars, to write the upper bound as
+\[
+ \frac{m^3}6-\sum_v \Pstar(a_v,b_v,c_v),\qquad
+ \Pstar(a,b,c)=\frac m4(a^2+b^2+c^2)-\frac16(a^3+b^3+c^3)+abc .
+\]
+At fixed sum $s\le m/2$, the minimum over nonnegative integer triples
+is attained by balancing: when $a\ge c+2$,
+\begin{equation}\label{eq:transfer}
+ \Pstar(a,b,c)-\Pstar(a-1,b,c+1)
+   =\tfrac12(a-c-1)(m-s-b)\ge0 .
+\end{equation}
+Such transfers reduce the sum of squares until the triple is balanced.
+Let $L_m(s)$ be the value at a balanced triple. Its first differences
+at $s=3h,3h+1,3h+2$ are respectively $D_h,D_h+h,D_h+2h+1$, where
+\[
+ D_h=\frac m4(2h+1)-\frac16(3h^2+3h+1)+h^2 .
+\]
+Since $D_{h+1}-D_h=m/2+h$, the jump from the last of the three
+differences to the next is $m/2-h-1\ge0$ on the relevant range.
+The other jumps are $h$ and $h+1$. Hence $L_m$ is discretely convex.
+The sum of $L_m(s_v)$ at fixed total $2m$ is minimized by balancing
+the ten star sums: each unit transfer between two sums differing by
+at least two does not increase it. In $A_m$ each triple is balanced
+and its star sums differ by at most one, as checked directly on
+\eqref{eq:mask}. Thus $A_m$ attains the bound.
+\end{proof}
+
+For $6\le m\le14$, the balanced vectors have entries zero and one.
+If $x$ is unbalanced, then for $3\le k\le6$,
+\begin{equation}\label{eq:small}
+ F_{H,k}(x)\le e_k(x)\le \binom mk-\binom{m-2}{k-2}.
+\end{equation}
+Indeed, unit transfers from a largest coordinate to a smallest one
+never decrease $e_k$ and the last vector before balance has one double
+and $m-2$ ones. The subtracted term counts choosing both copies in the
+double coordinate. Comparing the right side directly to the values at
+$U_m$ gives $F_{H,k}(x)\le C_k$ through $m=14,12,10,9$ respectively
+for $k=3,4,5,6$ (\code{raw\_bound}). The remaining small unbalanced
+cases will be included in Section~\ref{sec:finite}.
+
+\section{Large sizes: other cores}\label{sec:nonP}
+
+Every nonzero $F=F_{H,k}$ is a basis polynomial of a matroid: retaining
+connectivity after deletion defines independence in the cographic
+matroid, and the sets of size $k$ are the bases after rank-$k$
+truncation. Consequently $F$ is log-concave on the positive orthant
+by \cite[Theorem~4.2]{AOV}. For $x,y\ge0$, $F(y)>0$, $g=\nabla F(y)$,
+the tangent bound, extended to the boundary by continuity, is
+\begin{equation}\label{eq:tangent}
+ F(x)\le F(y)\exp\!\bigl(g\cdot(x-y)/F(y)\bigr).
+\end{equation}
+By homogeneity $g\cdot y=kF(y)$. Apply \eqref{eq:tangent} to $sx$
+with $s=kF(y)/(g\cdot x)$ to obtain
+\begin{equation}\label{eq:power}
+ F(x)\le\frac{(g\cdot x)^k}{k^kF(y)^{k-1}}\quad(k>0).
+\end{equation}
+If $g\cdot x=0$, take $s\to\infty$ in \eqref{eq:tangent} for $sx$.
+
+\begin{lemma}\label{lem:other}
+For $H\ne P$, $k=4,5,6$ and $q\ge 8,4,3$ respectively, every
+nonnegative real vector $x$ of sum $m$ satisfies $F_{H,k}(x)<C_k$.
+\end{lemma}
+\begin{proof}
+Set $(B_4,B_5,B_6)=(4913/4,2155,1950)$. For each of the $39$ pairs
+$(H,k)$, \code{tangent\_witness} finds a nonnegative integral $y$
+with $F(y)>0$ satisfying
+\[
+ (15\max_i\partial_i F(y))^k\le B_k k^k F(y)^{k-1}.
+\]
+Starting with all coordinates $10^5$, the routine shifts mass from a
+positive coordinate of least derivative to one of greatest derivative,
+choosing the nearest feasible integer to the maximum of the resulting
+quadratic. At most nineteen such exchanges are needed; only the final
+displayed inequality is used. By \eqref{eq:power},
+$F(x)\le B_k(m/15)^k$. For each $r$ the coefficients of
+$C_k-B_k(q+r/15)^k$ in $q-q_0$ are strictly positive at the indicated
+threshold $q_0$, by \code{star\_check}. This proves the assertion.
+\end{proof}
+
+\section{Large sizes: rounding on the Petersen graph}\label{sec:round}
+
+\begin{lemma}\label{lem:round}
+For $H=P$, $k=4,5,6$ and $q\ge3,5,6$ respectively, every unbalanced
+nonnegative integer vector $x$ of sum $m$ satisfies $F_k(x)<C_k$.
+\end{lemma}
+\begin{proof}
+Put $a=m/15$, $d=\chi(X_r)-(r/15)\one$ and
+$K=2+r(15-r)/15$. Then $a\one+d$ is the proposed vector,
+$\norm d^2=K-2$, and $\norm{x-a\one}^2\ge K$ for every unbalanced
+integer vector, since a transfer towards balance saves at least two
+in squared distance. All displacements lie in
+$E=\{v:\sum_i v_i=0\}$.
+
+By edge transitivity and log-concavity, the center $a\one$ maximizes
+$F_k$: average a positive vector over all automorphisms and pass to
+limits. It suffices to beat every nonnegative point at distance
+$\sqrt K$ from this center. Indeed, a farther point with value at least
+$C_k$ would give such a point on the sphere by log-concavity.
+
+For $I\subseteq E(P)$ put $f[I]=|\{D\in\D_k(P):D\supseteq I\}|$. The
+linear term vanishes on $E$ by transitivity, so
+\begin{equation}\label{eq:expand}
+ F_k(a\one+v)=F_k(\one)a^k+\sum_{h=2}^k a^{k-h}T_h(v),\qquad
+ T_h(v)=\sum_{|I|=h} f[I]\prod_{i\in I} v_i .
+\end{equation}
+We give the precise finite norm bounds and their verification. For
+$k=4,5,6$ respectively, use $L=2699/100,7299/100,9999/100$.
+On $E$, $T_2(v)\le -L\norm v^2$. To certify this,
+\code{lower\_test} takes the symmetric matrix with diagonal $-2L$
+and off-diagonal entries $-f[\{i,j\}]$, restricts it to the basis
+$e_i-e_{14}$ for $0\le i<14$, and checks positive pivots under successive
+exact Schur complements.
+
+For $3\le h\le k$ we use $|T_h(v)|\le A_h\norm v^h$, with the lists
+of upper bounds $(A_3,\ldots,A_k)$ in order $k=4,5,6$ given by
+\begin{equation}\label{eq:As}
+ \frac{(6931,1646)}{1000},\quad
+ \frac{(33884,13946,1287)}{1000},\quad
+ \frac{(67369,39946,7033,803)}{1000}.
+\end{equation}
+To reproduce them, let $S_h$ be the symmetric tensor with entries
+$f[I]/h!$ for distinct indices with underlying set $I$ and zero
+otherwise. Let $Q=I_{15}-\one\one^{\mathsf T}/15$ be the orthogonal
+projection onto $E$. For $v\in E$,
+\[
+ T_h(v)=\langle Q^{\otimes h}S_h,v^{\otimes h}\rangle .
+\]
+For $h=3$, unfold $Q^{\otimes3}S_3$ as a $15$ by $225$ matrix $M$.
+Its operator norm is at most the square root of the maximum absolute
+row sum of $MM^{\mathsf T}$. Thus this bound suffices for
+$|v^{\mathsf T}M(v\otimes v)|/\norm v^3$; \code{cubic\_bound} uses
+the integer matrix $6\cdot15^3M$.
+
+For $h\ge4$ we use the Frobenius norm, given by
+\begin{equation}\label{eq:frob}
+ \norm{Q^{\otimes h}S_h}_F^2
+ =\frac1{h!}\sum_{j=0}^h
+ (h-j)!\left(-\frac1{15}\right)^{h-j}
+ \binom{k-j}{h-j}^{\!2}
+ \sum_{|J|=j} f[J]^2.
+\end{equation}
+Indeed the squared norm equals $\langle S_h,Q^{\otimes h}S_h\rangle$.
+For a pair of $h$-sets $U,V$, their contribution is
+$f[U]f[V]/h!$ times the permanent of $Q[U,V]$. Expanding each entry
+as $\delta_{il}-1/15$, a term using $j$ Kronecker factors chooses
+a $j$-set $J\subseteq U\cap V$ and a permutation of the remaining
+$h-j$ positions. Now
+$\sum_{U\supseteq J,\,|U|=h} f[U]=\binom{k-j}{h-j}f[J]$ by
+double counting. This gives \eqref{eq:frob}, implemented in
+\code{projected\_bound}.
+
+Write $\lceil t\rceil_*=\lceil1000t\rceil/1000$. Every square root in
+\eqref{eq:As} and in the next comparison is rounded up in this way by
+integer square roots. Let $q_0$ be the threshold of the lemma and
+$a_0=q_0+r/15$. On $\norm v^2=K$ the difference between the candidate
+and $F_k(a\one+v)$, divided by $a^{k-2}$, is bounded below by
+\begin{equation}\label{eq:margin}
+ T_2(d)+LK+
+ \sum_{h=3}^k a_0^{\,2-h}\bigl(T_h(d)-A_h\lceil K^{h/2}\rceil_*\bigr).
+\end{equation}
+Here every bracket is nonpositive, so $a\ge a_0$ justifies using $a_0$.
+For each of the $45$ pairs $(k,r)$, \code{local\_test} evaluates
+$T_h(d)$ as the coefficient of $y^{k-h}$ in $F_k(d+y\one)$.
+The three respective minima of \eqref{eq:margin} are bounded below
+by $12356/1000$, $15494/1000$ and $2152/1000$. All are positive,
+as required.
+\end{proof}
+
+\section{Finite integer comparisons}\label{sec:finite}
+
+\begin{lemma}\label{lem:finite}
+If $x$ is unbalanced, then $F_{H,k}(x)\le C_k$ for every $k$. If
+$q\ge1$ and $H\ne P$, the same inequalities hold even at balanced
+vectors and the inequality for $k=6$ is strict.
+\end{lemma}
+\begin{proof}
+The coefficients through degree three were treated in
+Sections~\ref{sec:reduce}--\ref{sec:star}. For $k=4,5,6$, respectively,
+the finite cases left by \eqref{eq:small} and
+Lemmas~\ref{lem:other}--\ref{lem:round} are:
+\begin{itemize}
+\item $q=0$ and $m>12,10,9$ respectively, all cores, unbalanced only;
+\item $1\le q<8,4,3$ respectively, all cores other than $P$, all vectors;
+\item $1\le q<3,5,6$ respectively, core $P$, unbalanced only.
+\end{itemize}
+Here and below the three thresholds in a list correspond in order to
+the three degrees. In the last case one coordinate must lie outside
+$[q,\lceil m/15\rceil]$; by edge transitivity we may take it to be
+coordinate zero. This gives two initial boxes, one on each side of the
+interval. Every other case starts with one box $[0,m]^{15}$. In each
+box the constraint is $\sum x_i=m$. We compare with $C_k$, subtracting
+one from this integer target for the strict comparison.
+
+Here is the exact branch-and-bound test in \code{loads.cpp}. Scale
+coordinates by $b=64,40,16$ for the three degrees and scale the
+target by $b^k$. Given integer coordinate bounds $l_i,u_i$, discard an
+empty box by the sums of the bounds, and tighten each bound using the
+sum constraint on all other coordinates. Where only unbalanced vectors
+are required, boxes wholly in the balanced range may be discarded.
+Take any integer test point $y$ in the scaled box, of total $mb$, and
+write $F=F_{H,k}$ and $g=\nabla F(y)$. If $F(y)>0$ and
+$\Delta\ge\max g\cdot(bx-y)$ over the continuous box and sum constraint,
+then
+\begin{equation}\label{eq:gap}
+ 0\le 2\Delta\le F(y)
+ \quad\Longrightarrow\quad F(bx)\le F(y)+2\Delta .
+\end{equation}
+This follows from \eqref{eq:tangent} and $e^t\le1+2t$ for
+$0\le t\le1/2$.
+
+The routine first uses $\lambda=\max\{g_i:y_i<bu_i\}$ and
+\[
+ \Delta=\sum_i\min(0,g_i-\lambda)(bl_i-y_i).
+\]
+Indeed, subtracting $\lambda$ from all gradients does not affect their
+pairing with a sum-zero displacement, and a positive difference can only
+occur at an upper bound. If no increase is possible, or if the greatest
+derivative among increasable entries does not exceed the least among
+decreasable entries, one can take $\Delta=0$. The exact maximum is
+also available by starting at $bl$ and filling the remaining mass in
+decreasing gradient order.
+
+If the bound does not suffice, a bounded number of pairwise exchanges
+can improve the test point, as in Section~\ref{sec:nonP}. No assumption
+that the exchanges reach a maximum is needed. An unresolved box with
+a variable coordinate splits at an integer between its lower bound
+and one less than its upper bound; the two children partition every
+possible integer vector. A singleton is checked directly. The procedure
+therefore terminates. In total $2\,824$ initial boxes gave $733\,112$
+visited boxes and $5\,155\,230$ evaluations without a failed comparison.
+
+For clarity, the evaluator enumerates deletion sets by connectivity
+from vertex zero, using nine passes through the retained edges. It
+computes $F$ as a directed acyclic graph by combining subpolynomials
+as $u+x_iw$, sharing nodes having the same $i,u,w$. The reverse chain
+rule gives all derivatives. Each nonzero node of degree $d$ is a sum
+of distinct squarefree monomials on the variables already combined.
+The reverse derivative at a node is likewise a sum of distinct
+squarefree monomials of degree $k-d$ on the remaining variables:
+a chosen subset determines the path from the root, taking $w$ exactly
+when the corresponding variable occurs. A skipped variable is absent.
+Thus intermediate polynomial values of degree $j$ at nonnegative
+arguments of sum $mb$ are bounded by $(mb)^j/j!$, including the
+partial sums for each gradient and mixed derivative. Each positive
+or negative part of a gradient displacement sum is bounded by
+$(mb)^k/(k-1)!$, since at most $mb$ mass moves in either direction.
+For all three scales and $m\le119$,
+\[
+ (1+2k)(119b)^k/k!< 2^{63}-1 .
+\]
+The same bound covers the scaled targets and exchange rule, so signed
+64-bit arithmetic suffices.
+\end{proof}
+
+\section{Balanced vectors and equality cases}\label{sec:masks}
+
+By Lemma~\ref{lem:finite}, an unbalanced vector loses strictly at the
+second coefficient and ties or loses at every other coefficient.
+A core different from $P$ loses strictly at the sixth coefficient when
+$q\ge1$. We now classify balanced vectors, including equality up to
+isomorphism. Two vectors are compared \emph{coefficientwise} if each
+of their deletion coefficients is compared in the same direction.
+
+\subsection*{The contractions}
+For $6\le m\le14$ and each core, consider all $15$-bit masks $M$ of
+weight $m$. At $x=\chi(M)$ the value of $F_{H,k}$ is the number of
+sets in $\D_k(H)$ contained in $M$. The subset sum transform starts
+with the indicator of $\D_k(H)$ and for each bit adds to each entry
+having that bit the entry with that bit removed. After processing
+any group of bits the added sets are exactly those obtained by
+removing any subset of that group, proving the count.
+
+Discard masks with $F_{H,6}=0$. For each of the remaining $286\,822$
+core-mask pairs, \code{small\_check} checks componentwise dominance by
+$A_m$ or, at $m=11$, by one of $A_{11},B_{11}$. All $26\,088$ cases
+of equality of the full vectors yield isomorphic contractions: the
+program contracts the unmarked edges, forms the adjacency matrix with
+edge multiplicities and loops on the diagonal, and verifies a row and
+column permutation by successive vertex matching. Both targets at
+$m=11$ and the other targets for $m\ge10$ are simple. At $m=11$ the
+coefficients in degrees three through six are
+\[
+ (163,310,370,224),\qquad (163,309,368,225)
+\]
+for $A_{11},B_{11}$ respectively.
+
+\subsection*{Positive subdivisions}
+For $q\ge1$ only $P$ remains. Its vertices in our order can be labeled by
+the two-subsets
+\[
+ 01,\ 23,\ 04,\ 12,\ 34,\ 24,\ 14,\ 13,\ 03,\ 02
+\]
+of five symbols; adjacency is disjointness. Thus all permutations of
+the symbols act on the edges, transitively. Taking the smallest integer
+in each mask orbit under this action gives $396$ representatives, of
+which $395$ have weight below fifteen. No knowledge that these are all
+automorphisms is required.
+
+For a representative $M$ write $h_{k,j}(M)$ for the number of
+$D\in\D_k(P)$ meeting its marked set in $j$ edges. The polynomial
+used by \code{orbit\_check} is
+\begin{equation}\label{eq:hist}
+ F_k(q\one+\chi(M))=\sum_{j=0}^k h_{k,j}(M)(q+1)^j q^{k-j}.
+\end{equation}
+At $q=1$, for every representative other than the masks prescribed for
+$A_m$ and, when applicable, $B_m$, one of the prescribed masks dominates
+in degrees three through six with at least one strict inequality.
+For $q\ge2$ the same comparison holds with $B_m$ now present only
+at $r=6,9$: expansion about $q=2$ gives nonnegative coefficients of
+each difference and a positive constant in at least one degree.
+The exceptional masks have distinct coefficient vectors, so cannot give
+isomorphic graphs. All the positive subdivisions are simple.
+
+These calculations show that only the stated graphs can be optimal.
+They also give a strengthening: every bridgeless competitor outside the
+listed classes is beaten coefficientwise by a listed graph, strictly
+in at least one degree. Indeed, only the bridge step in
+Lemma~\ref{lem:reduce} used optimality. Bridge elimination also improves
+the coefficient vector: the difference in that step divided by $p^m$
+is $z$ times the normalized polynomial of $J-e$. Repeating removes all
+bridges. Hence the same dominance holds for all other competitors.
+
+\section{The transitions}\label{sec:transitions}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+At $m\in\mathcal E$ put $D_k=c_k(B_m)-c_k(A_m)$. The difference of
+reliabilities, divided by $p^m z^3$, is
+\[
+ H_m(z)=D_3+D_4z+D_5z^2+D_6z^3 .
+\]
+For $m=11,20,22$, respectively, the four coefficients are
+\[
+ (0,-1,-2,1),\quad (-1,-11,-33,43),\quad (-1,-11,-39,1).
+\]
+For the two infinite families \eqref{eq:hist} gives
+\begin{align*}
+ H_{15q+6}(z)
+ &= -q-(6q^2+2q)z-(11q^3+6q^2)z^2\\
+ &\qquad +(20q^4+36q^3+13q^2-2q-1)z^3,\\
+ H_{15q+9}(z)
+ &= -(q+1)-(6q^2+10q+4)z-(11q^3+27q^2+21q+5)z^2\\
+ &\qquad +(20q^4+44q^3+25q^2-2)z^3 .
+\end{align*}
+In all cases $H_m(z)/z^3$ is strictly increasing on the positive
+axis, from $-\infty$ to $D_6>0$. If $z_m$ is the unique positive
+zero, then $p_m=1/(1+z_m)$, in particular $p_{11}=1-1/\sqrt2$.
+Section~\ref{sec:masks} now yields the stated optimality. Since all
+winners are simple whenever such graphs exist, the same conclusion
+holds in the simple model.
+\end{proof}
+
+\begin{proposition}\label{prop:limit}
+The two infinite families satisfy, for all $q\ge1$,
+\[
+ p_{15q+9}<p_{15q+6}<p_{15(q+1)+9}.
+\]
+Along either family $m(1-p_m)\to15\tau$, where $\tau$ is the unique
+positive root of $20t^3-11t^2-6t-1=0$.
+\end{proposition}
+\begin{proof}
+Let $U_q,V_q$ be the two cubics displayed above in order, each divided
+by its leading coefficient. For the first inequality, the constant,
+linear and quadratic coefficients of $U_q-V_q$ are strictly positive.
+For the second, in $V_{q+1}-U_q$ the constant and linear coefficients
+are positive, the quadratic one negative, and the value at $1/q$ is
+positive. Here are short checks of the signs: put $w=q-1$ and clear
+the two positive leading coefficients in each difference. In ascending
+order of powers of $w$, the coefficient lists of $1,z,z^2$ for the
+first difference are
+\[
+\begin{gathered}
+ (45,141,155,72,12),\qquad (624,2378,3474,2452,840,112),\\
+ (2745,12327,22388,21150,10995,2988,332).
+\end{gathered}
+\]
+For the second difference they are
+\[
+\begin{gathered}
+ (572,1336,1102,384,48),\qquad (2992,8504,9352,4972,1280,128),\\
+ -(2948,12536,19870,15536,6422,1344,112).
+\end{gathered}
+\]
+At $1/q$, multiplying the latter difference also by $q^2$ gives
+$(616,1440,2332,2712,1748,544,64)$. Thus $V_{q+1}-U_q$ is positive
+on $[0,1/q]$ by concavity. Moreover $q^3H_{15q+6}(1/q)$ has list
+$(40,116,109,36,2)$, so the root of $U_q$ lies in that interval.
+At this root $V_q$ is negative and $V_{q+1}$ positive. Passing from
+odds to survival probability gives the claimed interlacing.
+
+Finally $q^{-1}H_{15q+r}(t/q)$ converges coefficientwise for $r=6,9$
+to $20t^3-11t^2-6t-1$. Its unique positive zero is trapped between any
+two fixed positive numbers straddling $\tau$ for all sufficiently large
+$q$, by the strict signs there. Thus $qz_m\to\tau$, and the conclusion
+follows from $1-p_m=z_m/(1+z_m)$.
+\end{proof}
+
+\section*{Reproduction}
+Use Python 3.10 or later and a C++17 compiler such as GCC.
+Keep the two source files in the same directory and assertions enabled:
+\begin{verbatim}
+python3 petersen.py
+g++ -std=c++17 -O3 loads.cpp -o loads
+./loads
+\end{verbatim}
+No external data, floating-point optimization or third-party libraries
+are used in these comparisons.
+
+In addition, \code{Lean/ThirdCoefficient.lean} proves the weighted
+inequality of Lemma~\ref{lem:three} for cubic incidence systems and
+explicit Petersen masks, taking the competitor's deletion triples to be
+any subfamily of its nonstars and the target family to be all Petersen
+nonstars. Its heavy-star estimate uses polynomial supporting lines.
+The file does not formalize the graph reduction, the connectivity tests,
+the other coefficients or the classification.
+
+\medskip
+\noindent\textit{Acknowledgment.} ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{99}
+\bibitem{AOV} N. Anari, S. Oveis Gharan and C. Vinzant,
+\emph{Log-concave polynomials I: Entropy and a deterministic approximation
+algorithm for counting bases of matroids},
+\href{https://arxiv.org/abs/1807.00929}{arXiv:1807.00929}.
+\bibitem{B} R. Brand, R. Cohen, S. Haber and B. Barzel,
+\emph{On the most reliable graphs with fixed redundancy},
+\href{https://arxiv.org/abs/2603.01256}{arXiv:2603.01256}.
+\bibitem{C1} E. Choudhary, \emph{An exact classification of uniformly
+most reliable graphs of corank five}, companion manuscript, 2026.
+\bibitem{C2} E. Choudhary, \emph{Pointwise optimal networks of corank five:
+Wagner topology and separate balancing}, companion manuscript, 2026.
+\bibitem{LS} L. F. Landgren and J. E. Steif,
+\emph{A new framework for identifying most reliable graphs and a correction
+to the $K_{3,3}$-theorem},
+\href{https://arxiv.org/abs/2407.20217v2}{arXiv:2407.20217v2}.
+\bibitem{R} P. Romero,
+\emph{Infinitely many counterexamples to conjectures by Boesch and Ath-Sobel},
+\emph{Networks} \textbf{87} (2026), 247--256,
+\href{https://doi.org/10.1002/net.70022}{doi:10.1002/net.70022}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,430 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\eps}{\varepsilon}
+\title[One positive probe for sparse crystallography]{A single positive probe for sparse crystallography\\
+with a known continuous background}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We construct a strictly positive Schwartz probe that recovers a finite
+planar atomic measure superimposed on a known unit background from one
+unshifted Fourier intensity pattern. The probe separates the real and
+imaginary parts of the atomic Fourier sum from its autocorrelation by
+assigning distinct real exponential rates. For at most $N$ atoms with
+arbitrary complex weights, almost every choice of $8N+1$ frequencies on
+any open arc of a fixed parabola gives simultaneous uniqueness; the count
+is $6N+1$ for phase defects. We also give a deterministic construction
+using $O(N^2\log^2(2N))$ samples and a recursive Prony algorithm. Neither
+a known field of view, a separation bound nor distinct pair differences
+are required for noiseless identification. The measurement maps are
+bi-Lipschitz on compact nondegenerate parameter sets, not uniformly on
+unbounded configurations. This addresses the continuous model in
+\emph{Phasebook}, Problem~4.4.
+\end{abstract}
+\maketitle
+
+\section{Problem and results}
+Let $\lambda$ be Lebesgue measure on $\R^2$. Consider
+\[
+ f=\lambda+\sum_{j=1}^m a_j\delta_{t_j},\qquad
+ 0\le m\le N,\quad t_j\in\R^2,\quad a_j\in\C\setminus\{0\}.
+\]
+The locations are distinct; coincident atoms can only be identified
+through the sum of their weights. We know the bound $N\ge1$, not the
+positions, weights or cardinality. A phase defect is a weight of the form
+$a_j=e^{\ii\omega_j}-1$, $\omega_j\in\R$. For a known probe $w$, observe
+\[
+ Y_f(\xi)=|\widehat{wf}(\xi)|^2,\qquad
+ \widehat\mu(\xi)=\int_{\R^2}e^{-2\pi\ii t\cdot\xi}\,\mathrm d\mu(t).
+\]
+This is Problem~4.4 of \cite{phasebook} with the shift set $\{0\}$,
+allowing arbitrary complex weights in addition to the prescribed phase
+law. We choose the probe, rather than assuming that every probe suffices.
+A probe vanishing at an atom would be blind to it at that position.
+
+Set
+\begin{equation}\label{eq:probe}
+ w(t)=\sqrt2\,e^{\pi t_1}\sech(2\pi t_1)\sech(\pi t_2).
+\end{equation}
+This is real, positive and rapidly decreasing with all derivatives.
+Let $\N_0=\{0,1,\ldots\}$. For $s\ge1$ and $L\ge1$ write
+\[
+ \calH_s(L)=\{\alpha\in\N_0^s:\prod_{i=1}^s(1+\alpha_i)\le L\}.
+\]
+Define $M=4(N^2+1)$ and, for any fixed $\tau>0$, define
+\begin{equation}\label{eq:grid}
+ V\alpha=\tau(\alpha_1+\sqrt2\alpha_3,\ \alpha_2+\sqrt3\alpha_3),
+ \qquad \Omega_L=\{V\alpha:\alpha\in\calH_3(L)\}.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+For the single probe \eqref{eq:probe} the following hold.
+\begin{enumerate}
+\item Let $I\subset\R$ be any nonempty open interval. For Lebesgue
+almost every $(s_1,\ldots,s_K)\in I^K$, the measurements at
+$(s_j,s_j^2)$ determine every admissible object, up to permutation,
+if $K=8N+1$. For phase defects alone $K=6N+1$ suffices.
+\item The explicit set $\Omega_{2M}$ suffices for uniqueness, and
+$\Omega_{8M}$ admits the exact reconstruction algorithm of
+Section~\ref{sec:prony}. Both counts are $O(N^2\log^2(2N))$.
+\item In both sampling results the data map has injective differential
+at every configuration of distinct atoms with nonzero weights.
+It is bi-Lipschitz on compact subsets of each fixed-cardinality
+configuration space, with parameters compared up to permutation.
+\end{enumerate}
+There is no ambiguity of constant phase, translation or conjugate
+reflection in these statements.
+\end{theorem}
+
+The deterministic grids can be fitted in a small frequency box by reducing
+$\tau$; this is not a prescription for good numerical conditioning.
+Likewise, the last assertion gives no uniform inverse on unbounded
+configurations. Moving a single atom of fixed weight to infinity makes
+its contribution tend to zero because $w(t)\to0$.
+
+\paragraph{Context.}
+Known references have long been used in holographic phase retrieval
+\cite{holo}; sparse multivariate Fourier phase retrieval without this
+background is treated using Prony methods in \cite{beinert}. Here the
+reference and the unknown coefficients are tied to the \emph{same}
+strictly positive probe. We separate their contributions without
+requiring spatial separation of object and reference, or reconstructing
+positions from a list of pair differences. The generic count uses the
+analytic finite-measurement principle of \cite{alberti}; the point to
+check in this model is injectivity, including the differential, on a
+single parabolic arc. The deterministic argument uses hyperbolic crosses
+as in multivariate interpolation \cite{sauer}. We supply the details of
+a recursive reconstruction handling projected nodes whose coefficients
+cancel.
+
+\section{Separating the reference from the autocorrelation}
+For the Fourier convention above,
+$\widehat{\sech(\pi\,\cdot)}(\xi)=\sech(\pi\xi)$.
+Indeed, substitution $u=e^{2\pi t}$ gives
+$\pi^{-1}\int_0^\infty u^{-1/2-\ii\xi}/(1+u)\,\mathrm du$,
+which has this value by Euler's beta integral, also for $|\Im\xi|<1/2$.
+Write $x=\pi\xi_1/2$ and $D(\xi)=\cosh(\pi\xi_1)\cosh(\pi\xi_2)$.
+Scaling the first factor and evaluating at $\xi_1+\ii/2$ gives
+\[
+ \widehat w(\xi)
+ =\frac{\sech(\pi\xi_1/2+\ii\pi/4)}{\sqrt2}\sech(\pi\xi_2)
+ =\frac{\cosh x-\ii\sinh x}{D(\xi)}.
+\]
+Let $c_t=a_j w(t_j)$ when $t=t_j$ and zero otherwise. Put
+\[
+ P(\xi)=\sum_t c_t e^{-2\pi\ii t\cdot\xi},\qquad
+ Z(\xi)=D(\xi)\big(Y_f(\xi)-|\widehat w(\xi)|^2\big).
+\]
+Expanding $Y_f=|\widehat w+P|^2$ yields
+\begin{equation}\label{eq:separation}
+ Z(\xi)=D(\xi)|P(\xi)|^2+
+ \sum_{\sigma=\pm1}e^{\sigma x}\Re\big((1+\ii\sigma)P(\xi)\big).
+\end{equation}
+All terms can be written as exponentials
+$e^{(\pi g-2\pi\ii t)\cdot\xi}$. The quadratic part has $g\in\{-1,1\}^2$
+and uses $t$ among at most $m(m-1)+1$ distinct pair differences.
+The two linear parts have $g=(\sigma/2,0)$, and the coefficient at
+location $t$ for sign $\sigma$ is
+\begin{equation}\label{eq:linear}
+ q_\sigma(t)=\frac{(1+\ii\sigma)c_t+(1-\ii\sigma)\overline{c_{-t}}}{2},
+ \qquad
+ c_t=\frac{(1-\ii)q_+(t)+(1+\ii)q_-(t)}2 .
+\end{equation}
+Each sign uses at most $2m$ locations. Consequently, after collecting
+equal exponents and deleting zero coefficients, $Z$ contains at most
+$4(m(m-1)+1)+4m\le M$ terms. Equations \eqref{eq:linear} recover the
+weighted atoms even if the original set contains the origin, opposite
+pairs or repeated differences. Finally divide by $w(t)>0$.
+
+For later use, consider any infinitesimal change of parameters at fixed
+cardinality; a dot denotes differentiation in its direction. In the
+linear channels replace $P$ by
+\begin{equation}\label{eq:derivative}
+ \dot P(\xi)=\sum_{j=1}^m
+  (\dot c_{t_j}-2\pi\ii c_{t_j}\dot t_j\cdot\xi)
+    e^{-2\pi\ii t_j\cdot\xi},\qquad
+ \dot c_{t_j}=w(t_j)\dot a_j+a_j\nabla w(t_j)\cdot\dot t_j .
+\end{equation}
+Each quadratic exponential likewise acquires a coefficient affine in $\xi$.
+Thus $\dot Z$ has at most $M$ exponent labels with affine coefficients;
+labels that cancel for $Z$ itself must still be allowed in $\dot Z$.
+If every grouped coefficient of $\dot Z$ vanishes, then its two linear
+channels vanish separately, giving $\dot P=0$ by \eqref{eq:separation}
+applied to those channels. Independence of the polynomial exponentials
+in \eqref{eq:derivative} then implies $\dot t_j=0$ and $\dot a_j=0$ for
+all $j$, since $c_{t_j}\ne0$ and $w(t_j)>0$. The next section verifies
+this independence even on a parabolic arc.
+
+\section{Parabolic sampling}
+\begin{lemma}\label{lem:curve}
+For distinct pairs $(b_j,d_j)\in\C^2$ the functions
+$e^{b_j s+d_j s^2}$ are independent over the polynomials in $s$ on
+any nonempty open real interval.
+\end{lemma}
+\begin{proof}
+An identity extends to all complex $s$ by analyticity. Take
+$s=R e^{\ii\theta}$ with $\theta$ chosen so that distinct $d_j$ have
+distinct real parts after multiplication by $e^{2\ii\theta}$, and
+distinct $b_j$ with common $d_j$ have distinct real parts after
+multiplication by $e^{\ii\theta}$. Only finitely many angles are excluded.
+Divide by the lexicographically fastest exponential, ordered first by the
+quadratic and then by the linear real part. All other terms tend to zero
+as $R\to\infty$ even with their polynomial factors, so the leading
+polynomial tends to zero on the ray and must be identically zero.
+Repeat for the other pairs.
+\end{proof}
+
+It follows from \eqref{eq:separation}--\eqref{eq:linear} that distinct
+configurations give distinct analytic functions $s\mapsto Z(s,s^2)$.
+For a tangent direction, separate the linear channels of $\dot Z$ on
+the curve and apply Lemma~\ref{lem:curve} to $\dot P(s,s^2)$.
+The coefficients in \eqref{eq:derivative} are affine in the two frequency
+coordinates and become polynomials in $1,s,s^2$, so all tangent parameters
+vanish if the differentiated data vanish on the curve.
+
+\begin{lemma}\label{lem:generic}
+Let $F(\theta,s)$ be real analytic on a second-countable real analytic
+parameter manifold of dimension $d$ times an open interval $I$.
+If no $F(\theta,\cdot)$ vanishes identically, then for $K>d$ the set
+of $(s_1,\dots,s_K)\in I^K$ with $F(\theta,s_j)=0$ for all $j$ for
+some common $\theta$ has Lebesgue measure zero.
+\end{lemma}
+\begin{proof}
+At a common zero choose for each $j$ its finite order $m_j\ge1$ in $s$.
+The equations $\partial_s^{m_j-1}F(\theta,s_j)=0$ have invertible diagonal
+Jacobian in the $s_j$ variables there. For each fixed list of orders the
+corresponding incidence is therefore contained in a countable union of
+smooth graphs over $d$-dimensional domains, by the implicit function theorem
+and second countability. Their projections to $\R^K$ have measure zero
+by the lower dimension. Take the countable union over lists.
+\end{proof}
+
+Apply the lemma to the difference of the data curves of two ordered
+configurations excluding pairs equal up to permutation. Their total
+dimension is at most $8N$ for arbitrary complex weights and $6N$ for
+phase defects, since each defect angle contributes just one parameter.
+For the differential apply it to the differentiated curve on the
+unit tangent bundle of each nonempty configuration space, of dimension
+at most $8N-1$ or $6N-1$. The empty configuration is a point and needs
+no derivative test. Taking the finite union over cardinalities proves
+the generic uniqueness and immersion assertions of Theorem~\ref{thm:main}.
+
+\section{An explicit finite grid}
+For a sequence $u:\N_0^s\to\C$, let
+$(T^\beta u)(\alpha)=u(\alpha+\beta)$ and define its shift rank as the
+dimension of the complex span of all its shifts.
+\begin{lemma}[Finite determination]\label{lem:rank}
+If $u$ has shift rank at most $L$ and vanishes on $\calH_s(L)$, then it
+vanishes identically.
+\end{lemma}
+\begin{proof}
+Otherwise take the first $\alpha$ with $u(\alpha)\ne0$ in graded
+lexicographic order. All sequences $T^\beta u$ with $0\le\beta_i\le\alpha_i$
+are linearly independent. Indeed, in any putative nonzero relation choose
+its largest index $\beta$ and evaluate at $\alpha-\beta$.
+All other indices give arguments strictly earlier than $\alpha$, since
+the order is preserved by addition. The surviving term cannot vanish.
+Thus $\prod_i(1+\alpha_i)\le L$, contradicting the assumed zeros.
+\end{proof}
+
+For $z\in(\C\setminus\{0\})^s$ write $z^\alpha=\prod_i z_i^{\alpha_i}$.
+An exponential $z^\alpha$ has shift rank one. A sequence
+$p(\alpha)z^\alpha$ with $p$ affine has shift rank at most two: all shifts
+are combinations of itself and $z^\alpha$. Terms with distinct $z$
+are independent even with affine coefficients. Indeed to isolate one node
+$z$, for each other node $y$ choose $i$ with $y_i\ne z_i$ and apply
+$(T^{e_i}-y_i I)^2$. This kills the term at $y$ and is invertible on
+the space of affine polynomials times $z^\alpha$ since $T^{e_i}$ there
+is $z_i I$ plus a square-zero operator.
+
+A label $(g,t)$ in \eqref{eq:separation} induces the node
+\begin{equation}\label{eq:node}
+ z_i=\exp\big((\pi g-2\pi\ii t)\cdot V e_i\big),
+ \qquad 1\le i\le3 .
+\end{equation}
+Its first two moduli determine $g$ by logarithms. If two such nodes
+agree, then $\tau(t-t')=(a,b)\in\Z^2$ and
+$\sqrt2 a+\sqrt3 b\in\Z$. This forces $a=b=0$: squaring excludes
+$ab\ne0$ by irrationality of $\sqrt6$, and each remaining case is
+immediate. Thus even unrestricted real locations have distinct nodes
+for a fixed channel.
+
+The difference between the sequences $Z(V\alpha)$ for two objects has
+shift rank at most $2M$. If the samples agree on $\Omega_{2M}$, then
+Lemma~\ref{lem:rank} and node independence give equal coefficients at
+every node. By \eqref{eq:linear} the objects agree up to permutation.
+For the differential, $\dot Z(V\alpha)$ has at most $M$ nodes with
+affine coefficients, hence shift rank at most $2M$. The same argument
+forces every grouped affine coefficient to vanish on $\N_0^3$. It then
+vanishes as an affine form in $\xi$ since the first two columns of $V$
+span $\R^2$. Equation~\eqref{eq:derivative} proves immersion.
+
+For either sampling scheme, give the configuration space of $m$ points
+the distance obtained by minimizing the Euclidean distance between lists
+of positions and complex weights over permutations. On a compact subset
+of distinct locations and nonzero weights the analytic measurement map
+is Lipschitz. For an inverse lower bound, if a sequence of distance
+ratios tended to zero, pass to convergent subsequences with optimally
+matched labels. By injectivity the two configurations converge to the
+same point. A subsequential limit of their normalized differences is a
+unit tangent vector there, even in the phase-only model. The first-order
+expansion would annihilate it, contradicting immersion. Distinct
+cardinalities on a finite union of such compact classes have disjoint
+compact images, so their images are also positively separated.
+
+Finally $|\calH_s(L)|\le L(1+\log L)^{s-1}$ by induction, summing the
+bound for $\calH_{s-1}(\lfloor L/j\rfloor)$ over $1\le j\le L$.
+If the locations are known to satisfy $|\tau t_i|<1/2$ in each coordinate,
+one may use just the first two columns of $V$ and $\calH_2$ instead.
+Quadratic nodes may then alias one another, but their moduli separate
+them from the two linear channels and all needed linear labels are
+unaliased. This reduces the count to $O(N^2\log(2N))$.
+
+\section{Exact reconstruction by recursive Prony interpolation}\label{sec:prony}
+We include an algorithm so that the explicit sampling result does not
+rely on solving the original nonlinear phase retrieval system.
+The arithmetic model allows exact comparisons, univariate polynomial
+root finding and, when converting measurements and decoding locations,
+exact evaluations of exponentials, logarithms and complex arguments.
+
+\begin{proposition}\label{prop:prony}
+Let $u_\alpha=\sum_{j=1}^L c_j z_j^\alpha$ have at most $L$ distinct
+nonzero-coordinate nodes in $s$ variables, omitting zero coefficients.
+The values on $\calH_s(2^s L)$ determine the nodes and coefficients
+constructively, even if projections of nodes coincide and sums of
+coefficients on a projection vanish.
+\end{proposition}
+\begin{proof}
+For $s=1$, the first $2L$ moments suffice. The rank of the
+$L$-by-$L$ Hankel matrix $(u_{i+j})_{0\le i,j<L}$ is the number $l$
+of nodes by its Vandermonde--diagonal--transpose factorization.
+Its leading $l$-by-$l$ block is invertible since the nodes are distinct
+and their coefficients nonzero. Solve
+$\sum_{j=0}^{l-1}p_j u_{i+j}=-u_{i+l}$ for $0\le i<l$.
+The polynomial $X^l+\sum_{j=0}^{l-1}p_j X^j$ vanishes precisely at
+the nodes by the same factorization. Recover the weights by a Vandermonde
+solve; rank zero means the empty sum.
+For data that are not promised to have at most $L$ nodes, this is also
+a test for such a representation of the available moments: reject any
+invalid block, roots or coefficients, and verify all supplied moments
+before accepting. A valid representation cannot be rejected.
+
+Suppose the result holds in $s-1$ variables. Group true nodes by their
+first $s-1$ coordinates, writing $z_j=(y_g,x_j)$ for $j$ in group $g$,
+and put $l_g=|g|$ and
+\[
+ m_g(q)=\sum_{j\in g}c_j x_j^q,\qquad
+ u_{(\beta,q)}=\sum_g y_g^\beta m_g(q).
+\]
+We reconstruct these grouped moments sequentially, for
+$q=0,\ldots,2L-1$. At the start of step $q$ keep all groups with
+a previous nonzero moment, together with all their moments before $q$.
+For each such group, test whether its previous moments have a univariate
+representation with at most $\lfloor q/2\rfloor$ nodes. Predict the
+next moment from that representation if it exists, and predict zero
+otherwise. For groups not yet seen the prediction is zero.
+An empty prediction at $q=0$ requires no computation.
+
+Subtract the sum of the predictions multiplied by $y_g^\beta$ from the
+available slice $u_{(\beta,q)}$. Any group with $l_g\le\lfloor q/2\rfloor$
+has been predicted correctly: the first $2l_g$ moments determine its
+representation and cannot all vanish. Therefore the residual on this
+slice contains at most
+\[
+ L_q=\left\lfloor\frac{L}{\lfloor q/2\rfloor+1}\right\rfloor
+ \le \frac{2L}{q+1}
+\]
+nodes in $s-1$ variables, regardless of any incorrect predictions for
+larger groups. The slice supplies $\calH_{s-1}(2^{s-1}L_q)$, since
+$(q+1)2^{s-1}L_q\le2^s L$. By induction the residual is recovered
+exactly. Add it to the predictions, introducing each newly detected
+group with all its preceding moments zero. Every newly detected node
+is a true prefix since the predictions involve only previously detected
+true prefixes. This maintains the stated invariant.
+
+After $2L$ slices, every group has been seen: its first $l_g$ moments
+cannot all vanish by invertibility of the corresponding Vandermonde
+matrix. Apply univariate Prony recovery to each group to obtain every
+last coordinate and coefficient.
+\end{proof}
+
+For \eqref{eq:grid}, compute $Z$ by \eqref{eq:separation} using its
+definition from the measured intensities. Apply Proposition~\ref{prop:prony}
+with $L=M,s=3$, and use the first two moduli of each recovered node to
+retain only the linear channels. To decode a location, the first two
+arguments give $\tau t$ modulo $\Z^2$. Enumerate integer pairs in
+increasing boxes until the third argument in \eqref{eq:node} agrees.
+Exactly one pair agrees, and one exists, so this terminates in the
+noiseless exact model. Match the two signs at each location, filling
+missing coefficients by zero. Apply \eqref{eq:linear}, discard zeros
+and divide the remaining coefficients by \eqref{eq:probe}. This finishes
+the proof of Theorem~\ref{thm:main}.
+
+\paragraph{Formal verification of the algebraic step.}
+The accompanying Lean~4.36.0 file \texttt{HyperbolicCross.lean} proves
+the three-variable finite-determination lemma in the equivalent
+factor-rank formulation for the matrix $(u_{i+j})_{i,j\in\N_0^3}$.
+It also proves that for two sums with at most $M$ terms each, the
+samples on $\calH_3(2M)$ determine the aggregate coefficient at every
+node, allowing coincident nodes and cancellation. These are algebraic
+statements over a field; the analytic reduction, sampling geometry,
+stability and algorithmic claims above are separate mathematical proofs.
+
+\section{Limits of the guarantee}
+No quantitative separation is needed for exact identification.
+The deterministic algorithm is not a uniform numerical stability
+result: it can require ill-conditioned moment solves, exact rank
+decisions and arbitrarily long phase unwrapping at unbounded positions.
+The compact inverse bound is a property of the measurement map, not a
+roundoff analysis of that algorithm. For a bounded known field of view
+the two-coordinate variant avoids the integer search. The generic arc
+theorem uses fewer samples but does not by itself provide a fast inversion.
+All counts concern the specified idealized known-background model and
+probe, not a statement about arbitrary experimental illumination.
+\par\medskip
+\noindent\textit{Acknowledgment.} ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{phasebook}
+M. Allain et al., \emph{Phasebook: a survey of selected open problems in
+phase retrieval}, Sampling Theory, Signal Processing, and Data Analysis
+\textbf{23} (2025), article 23, Problem 4.4.
+\href{https://doi.org/10.1007/s43670-025-00117-0}{doi:10.1007/s43670-025-00117-0}.
+\bibitem{holo}
+D. A. Barmherzig, J. Sun, T. J. Lane, P.-N. Li and E. J. Cand\`es,
+\emph{Holographic phase retrieval and reference design}.
+\href{https://arxiv.org/abs/1901.06453}{arXiv:1901.06453}.
+\bibitem{beinert}
+R. Beinert and S. Rezaei, \emph{Prony-based super-resolution phase retrieval of
+sparse, multivariate signals}.
+\href{https://arxiv.org/abs/2301.07696}{arXiv:2301.07696}.
+\bibitem{alberti}
+G. S. Alberti, D. Poletti, S. Sanna and M. Santacesaria,
+\emph{Analytic inverse problems with finitely many random measurements}.
+\href{https://arxiv.org/abs/2608.14324}{arXiv:2608.14324}.
+\bibitem{sauer}
+T. Sauer, \emph{Prony's method in several variables: symbolic solutions
+by universal interpolation}.
+\href{https://arxiv.org/abs/1603.03944}{arXiv:1603.03944}.
+\end{thebibliography}
+\end{document}

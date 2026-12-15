@@ -61,6 +61,12 @@ A signal on a cyclic grid differs in phase from a known unit background at at mo
 
 [Paper (PDF)](phase-defects/PhaseDefects.pdf) · [LaTeX](phase-defects/PhaseDefects.tex) · [Reconstruction](phase-defects/defects.py) · [Examples](phase-defects/verify.py)
 
+## [A single positive probe for continuous sparse crystallography](positive-probe/)
+
+For planar point defects on a known uniform background, one designed positive illumination suffices. Almost every selection of $8N+1$ frequencies on a specified parabola distinguishes all configurations of at most $N$ complex defects. For phase defects, $6N+1$ suffice. A different deterministic grid permits exact reconstruction. Compact stability does not imply uniform conditioning for unbounded locations.
+
+[Paper (PDF)](positive-probe/PositiveProbe.pdf) · [LaTeX](positive-probe/PositiveProbe.tex) · [Lean: finite moment theorem](positive-probe/HyperbolicCross.lean) · [Reconstruction](positive-probe/prony.py)
+
 ## Acknowledgment
 
 ChatGPT 6.3 Astra was used in the development of this research.

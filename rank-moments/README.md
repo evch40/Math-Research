@@ -26,6 +26,20 @@ In particular, on an open angular interval a pure state is unique among pure sta
 
 The theorem concerns exact quadrature laws. It does not give stable reconstruction, identify all determining sets of measure zero, or extend the rank bounds to general potentials.
 
+## Formal verification of the coefficient algebra
+
+[SignedKernel.lean](Lean/SignedKernel.lean) proves the binomial expansion in Section 2 and gives an explicit complex linear equivalence diagonalizing the finite coefficient operator. It counts positive and negative entries of the resulting real diagonal in each parity. The counts give the prescribed pair of ranks after the paper's linear independence and congruence arguments.
+
+The ODE estimates, Fourier support, passage from the coefficient matrix to operators on the line and the uniqueness theorem remain paper proofs. The five checked results report only `propext`, `Classical.choice`, and `Quot.sound`. Lean 4.36.0 and the Mathlib revision are pinned.
+
+From the [Lean directory](Lean/):
+
+```sh
+lake update
+lake exe cache get
+lake env lean -DwarningAsError=true SignedKernel.lean
+```
+
 ## Acknowledgment
 
 ChatGPT 6.3 Astra was used in the development of this research.

@@ -59,7 +59,7 @@ For any finite set of homodyne angles there are orthogonal pure states, related 
 
 For any nondense family of directions whose closure has positive measure, the sharp absolute-moment threshold is $2r-2$ for comparing two states of rank at most $r$, and $2r-1$ if the competing state has unrestricted rank. One measured direction with that finite moment suffices. Without such a bound, every nondense family admits an indistinguishable pure state and rank-two state with orthogonal supports.
 
-[Paper (PDF)](rank-moments/RankMoments.pdf) · [LaTeX](rank-moments/RankMoments.tex)
+[Paper (PDF)](rank-moments/RankMoments.pdf) · [LaTeX](rank-moments/RankMoments.tex) · [Lean: signed spectrum](rank-moments/Lean/SignedKernel.lean)
 
 ## [One bit per setting in pure-state tomography](sparse-times/)
 

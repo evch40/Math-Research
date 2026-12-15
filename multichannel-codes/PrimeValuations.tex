@@ -1,0 +1,835 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Prime valuations and asymptotic packing in multichannel conflict-avoiding codes},
+ pdfauthor={Evyavan Choudhary},pdfsubject={Coding theory and additive combinatorics}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{H}
+\newcommand{\QQ}{Q}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\off}{\operatorname{off}}
+\newcommand{\gG}{G}
+\newcommand{\cm}{c_{M,w}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\sgn}[1]{\langle #1\rangle}
+\newcommand{\diff}[2]{\Delta_{#1}(#2)}
+\newcommand{\C}{\mathcal C}
+\newcommand{\K}{K(M,L,w)}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\mr}{\mathrm{m}}
+\newcommand{\pr}{\mathrm{p}}
+\allowdisplaybreaks[1]
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Ka}{K_{\mathrm{AP}}(M,L,w)}
+\newcommand{\Fbox}{\mathcal F}
+\newcommand{\vzero}{\boldsymbol 0}
+\title[Prime valuations and asymptotic packing]{Prime valuations and asymptotic packing in\\ multichannel conflict-avoiding codes}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\keywords{Multiple access, conflict-avoiding codes, translational tilings, prime valuations, arithmetic graphs}
+\subjclass[2020]{94B25, 05B40, 11B13, 05C15}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For multichannel conflict-avoiding codes built from pure or common-step
+progressions, we determine which arithmetic data of the period govern
+the asymptotic code size. The normalized maximum differs by a vanishing
+error from a continuous function of the valuations at the primes below
+the weight. We approximate this function by finite packing problems
+with explicit uniform error bounds. The construction uses exponent
+boxes for invertible multipliers and rooted trees for powers of the
+primes dividing the period. A stability argument makes attainment of
+the conjectured unrestricted limsup equivalent to a maximum condition
+on this function. When the number of channels equals the weight,
+attainment along periods with no small prime factors is equivalent
+to a coloring problem for an arithmetic graph.
+\end{abstract}
+\maketitle
+
+\section{Codes and limiting profiles}
+
+Fix $2\le M\le w$, and write $\Z_L=\Z/L\Z$. A word specifies a
+set $A_i\subseteq\Z_L$ of transmission times on each channel
+$i\in\{1,\ldots,M\}$, with $\sum_i\abs{A_i}=w$. Define
+\[
+ D_A(i,j)=
+ \begin{cases}
+ A_i-A_j,&i\ne j,\\
+ (A_i-A_i)\setminus\{0\},&i=j .
+ \end{cases}
+\]
+A multichannel conflict-avoiding code is a collection of words with
+pairwise disjoint difference sets at each fixed position $(i,j)$.
+Equivalently, two distinct transmission patterns have at most one
+collision under any relative time shift. Let $\K$ denote its maximum
+size. Put
+\begin{equation}\label{eq:param}
+ T=w-1,\quad S=w-M,\quad D=2w-M,\qquad
+ \cm=\frac{M}{2T}+\frac{M(M-1)}{DT}.
+\end{equation}
+Wong, Xu, Lo, Shum and Zhang~\cite[Conjecture~1]{Wong} ask whether
+\begin{equation}\label{eq:conj}
+ \limsup_{L\to\infty}\frac{\K}{L}=\cm .
+\end{equation}
+The upper bound and several families of equality cases were obtained
+in~\cite{MC}. In particular the unrestricted ratio need not have
+an ordinary limit. Here we isolate the arithmetic dependence of a
+restricted extremal function that detects equality in~\eqref{eq:conj}.
+
+\begin{definition}
+Write $I_k(d)=\{0,d,\ldots,kd\}$ for a step $d\in\Z_L$ of
+additive order greater than $2w$. A \emph{pure} word occupies
+only one row, a translate of $I_T(d)$. A \emph{mixed} word has
+rows $x_i+I_{k_i}(d)$ with $k_i\ge0$ and $\sum_i k_i=S$.
+Thus every mixed word occupies all $M$ rows and has a common
+step. Denote by $\Ka$ the maximum size of a code containing only
+these two types of words. The subscript refers to this precise
+class; it does not include words using intermediate numbers of rows.
+\end{definition}
+
+Let $\Pp$ be the set of primes at most $T$ and $r=\abs{\Pp}$.
+For a prime $p$ write $v_p$ for its valuation. Set
+\[
+ \E=\prod_{p\in\Pp}(\Z_{\ge0}\cup\{\infty\}),\qquad
+ e(L)=(v_p(L))_{p\in\Pp}.
+\]
+Each factor has isolated finite points, and a sequence tends to
+$\infty$ exactly when it eventually exceeds every finite threshold.
+The product $\E$ is compact. We assume $T\ge2$ from now on. If $T=1$,
+then $M=w=2$; taking every sign pair of sufficiently large order in
+each row and all $L$ cross offsets gives the constant limit $2$.
+
+\begin{theorem}[Limit profile]\label{thm:profile}
+There is a continuous function $\Lambda:\E\to[0,\cm]$ such that
+\begin{equation}\label{eq:profile}
+ \frac{\Ka}{L}=\Lambda(e(L))+o(1)
+ \quad(L\to\infty).
+\end{equation}
+In fact $\Ka/L\le\Lambda(e(L))$ for every $L$.
+Every point of $\E$ occurs as a limit of period profiles.
+Consequently the set of subsequential limits in \eqref{eq:profile}
+is exactly $\Lambda(\E)$.
+\end{theorem}
+
+The finite optimization in Section~\ref{sec:finite} and the error
+estimate in Theorem~\ref{thm:finite} approximate $\Lambda$ uniformly.
+For example, for fixed $M,w$ the ratio has a limit along the
+prime periods. The theorem also covers sequences such as
+$L=2^a$, for which no large prime divisor is available.
+
+\begin{theorem}[Unrestricted comparison]\label{thm:unrestricted}
+For every sequence $L\to\infty$ with $e(L)\to e\in\E$,
+\begin{equation}\label{eq:comparison}
+ \Lambda(e)\ \le\ \liminf\frac{\K}{L}\ \le\
+ \limsup\frac{\K}{L}\ \le\
+ \cm-\frac{\cm-\Lambda(e)}{DT+1}.
+\end{equation}
+In particular, \eqref{eq:conj} holds if and only if
+$\max_{e\in\E}\Lambda(e)=\cm$.
+\end{theorem}
+
+The comparison does not assert that progression codes give the
+unrestricted optimum at an arbitrary profile. The equivalence concerns
+attainment of the upper coefficient, not equality of the two extremal
+functions below it.
+
+\section{The finite packing problem}\label{sec:finite}
+
+Write $\Gamma=\Z^{\Pp}$, $\nu(j)=(v_p(j))_{p\in\Pp}$ for
+$1\le j\le T$, and
+\[
+ H=\lfloor\log_2 T\rfloor,\qquad
+ B_b=\{0,\ldots,b-1\}^{\Pp}\quad(b\ge1).
+\]
+Each coordinate of $\nu(j)$ lies between zero and $H$.
+For a finite profile $e$ put
+\[
+ A_e=\prod_{p\in\Pp}\Z_{p^{e_p}},\qquad
+ h_e=\abs{A_e}=\prod_{p\in\Pp}p^{e_p}.
+\]
+A factor $\Z_1$ is the trivial group. A site $(x,v)\in A_e\times B_b$
+has one resource for each channel.
+
+A mark consists of a center $(x,v)$ and a profile $(k_1,\ldots,k_M)$.
+For a pure mark one entry is $T$ and all others are zero.
+For a mixed mark the entries are nonnegative integers of sum $S$;
+when $S=0$ we omit mixed marks entirely. A mark consumes the resources
+\begin{equation}\label{eq:mark}
+ (i,jx,v+\nu(j))\qquad(1\le i\le M,\ 1\le j\le k_i).
+\end{equation}
+It is allowed only if every resource lies inside the box.
+A packing is a family of marks with disjoint consumed resources.
+Every mark uses its own center in at least one row, because
+$\nu(1)=0$. Thus a center carries at most $M$ marks.
+
+Let $\Fbox_{e,b}$ be the convex hull of the pairs $(P,N)$ of pure and
+mixed mark counts divided by $h_e b^r$, over all such packings.
+For $S=0$ the second coordinate is always zero. Define
+\begin{equation}\label{eq:score}
+ \Phi(P,N)=
+ \begin{cases}
+ \tfrac12P+\min(\tfrac12N,M/D),& S>0,\\
+ \tfrac12P+1,& S=0,
+ \end{cases}
+ \qquad
+ C_{e,b}=\max_{(P,N)\in\Fbox_{e,b}}\Phi(P,N).
+\end{equation}
+The factor $1/2$ converts directed differences into sign pairs.
+The cap on the mixed contribution is the cross-channel capacity.
+The maximization is a rational linear program: a further variable
+can be bounded above by both terms in the minimum. Counting consumed
+resources gives $TP+SN\le M$, so $\Phi(P,N)\le\cm$. For $S>0$
+equality requires both $TP+SN=M$ and $N=2M/D$, since $0<S<T$.
+
+For finite $e$ define $\Lambda(e)=\sup_{b\ge1} C_{e,b}$.
+For arbitrary $e$ write $e\wedge s=(\min(e_p,s))_{p\in\Pp}$.
+
+\begin{theorem}[Uniform finite approximation]\label{thm:finite}
+The function on finite profiles extends continuously to $\E$ by
+$\Lambda(e)=\lim_{s\to\infty}\Lambda(e\wedge s)$. For integers
+$b,s>H$ put
+\[
+ f_b=(1-H/b)^r,\qquad
+ \epsilon_s=\frac M2\sum_{p\in\Pp}p^{H-s}.
+\]
+Then
+\begin{equation}\label{eq:error}
+ C_{e\wedge s,b}-\epsilon_s
+ \ \le\ \Lambda(e)\ \le\
+ C_{e\wedge s,b}+\epsilon_s+\cm(1-f_b).
+\end{equation}
+Writing $C^*_{s,b}$ for the largest $C_{a,b}$ over
+$a\in\{0,\ldots,s\}^{\Pp}$, we have
+\begin{equation}\label{eq:maxerror}
+ C^*_{s,b}\le\max_{e\in\E}\Lambda(e)
+ \le C^*_{s,b}+\epsilon_s+\cm(1-f_b).
+\end{equation}
+\end{theorem}
+
+\subsection{Box boundaries}
+
+For finite $e$ we have
+\begin{equation}\label{eq:box}
+ f_b\Lambda(e)\le C_{e,b}\le\Lambda(e),\qquad b>H.
+\end{equation}
+Indeed a packing in any box $B_{a_0}$ can be repeated by translation
+in $B_a$ for arbitrarily large multiples $a$ of $a_0$ without
+changing its normalized counts. Choose a translation of $B_b$ by a
+vector with each coordinate uniform and independent in
+$\{-b,\ldots,a-1\}$. Keep only the marks centered in the corresponding
+translate of $B_{b-H}$, and translate back. Every retained mark fits
+in $B_b$. The expected normalized counts are the original pair
+multiplied by
+\[
+ \frac{(b-H)^r}{b^r}\frac{a^r}{(a+b)^r}.
+\]
+The same reasoning applies to any mixture of original packings.
+For $0\le u\le1$ we have $\Phi(uP,uN)\ge u\Phi(P,N)$.
+Letting $a\to\infty$ and taking the supremum over $a_0$ proves
+\eqref{eq:box}.
+
+\subsection{The trees of prime powers}
+
+For each prime $p$ change the coordinate $x_p$ at lattice index $v$
+to
+\begin{equation}\label{eq:normalize}
+ y_p=x_p\left(\prod_{\ell\in\Pp\setminus\{p\}}\ell^{v_\ell}\right)^{-1}
+       \pmod{p^{e_p}} .
+\end{equation}
+The trivial factor may simply be ignored. This relabeling is a
+bijection, and the multiplication by $j$ in \eqref{eq:mark}
+now acts on $y_p$ by multiplication by $p^{v_p(j)}$ alone.
+The relabeling may be performed at any subset of the primes.
+
+For $a>s$, consider the residues of $\Z_{p^a}$ of valuation less
+than $s$. Draw an arrow $y\to py$ whenever both residues are
+in this set. This is a forest with
+$(p-1)p^{a-s}$ roots of valuation $s-1$. Each root has a full
+$p$-ary tree with $s$ levels: every residue of positive valuation
+below $s$ has $p$ preimages one level lower in valuation.
+Grouping the roots into sets of $p-1$ gives $p^{a-s}$ copies of
+the corresponding forest on $\Z_{p^s}\setminus\{0\}$.
+The isomorphisms preserve multiplication by every $p^k$ that
+stays in the forest.
+
+\begin{lemma}\label{lem:truncate}
+For a finite profile $e$, truncate any collection of its coordinates
+$e_p>s$ to $s>H$, obtaining $a$. Then
+\[
+ \abs{C_{e,b}-C_{a,b}}
+ \le\frac M2\sum_{p:\,a_p<e_p}p^{H-s}.
+\]
+The same estimate holds with $\Lambda$ in place of $C_{\cdot,b}$.
+\end{lemma}
+
+\begin{proof}
+Normalize the coordinates to be truncated. Discard each mark whose
+center is divisible by $p^{s-H}$ in any such coordinate.
+In either packing problem this discards at most
+$M\sum_{p:\,a_p<e_p}p^{H-s}$ marks per site on average. Every
+resource of every retained mark has valuation below $s$ in those
+coordinates. The forest decomposition therefore puts the retained
+packing on $A_e$ into $h_e/h_a$ copies of the smaller problem,
+with zero nodes on the shortened coordinates left unused. Choosing
+a uniform copy preserves the normalized counts in expectation.
+Conversely, after the same deletion a packing on $A_a$ can be
+repeated in every forest copy on $A_e$. These operations also apply
+to mixtures. The score decreases by at most half the normalized
+number of discarded marks. Taking maxima and then suprema over
+$b$ proves the estimates.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Lemma~\ref{lem:truncate} makes the sequence
+$\Lambda(e\wedge s)$ uniformly Cauchy, with its distance from the
+limit at most $\epsilon_s$. Each truncated function is continuous,
+being constant on each of finitely many open and closed sets.
+The uniform limit is continuous. Apply \eqref{eq:box} and
+$\Lambda\le\cm$ to obtain \eqref{eq:error}. The lower bound in
+\eqref{eq:maxerror} follows by using the finite maximizing profile
+itself, and the upper bound by \eqref{eq:error}.
+\end{proof}
+
+\section{From codes to boxes}\label{sec:pull}
+
+Write $e=e(L)$, $h=h_e$, $L=hd$ with $\gcd(d,T!)=1$. By the
+Chinese remainder theorem, $\Z_L=A_e\times\Z_d$. For a given
+progression code let $P_0$ count its pure words and $N_0$ its mixed
+words. Each mixed word uses $k_i+k_j+1$ differences at position
+$(i,j)$, $i<j$. Summing over these pairs gives $N_0\le ML/D$.
+
+For each word with nonempty diagonal resources put down
+\emph{both} signs of its step, keeping the same profile.
+In particular when $S=0$ only pure words are marked. On a fixed
+row the positive multiples of all the signed steps are disjoint:
+this follows between words by disjointness and within a word by
+the order requirement.
+
+For $v\in B_b$ put $m_v=\prod_{p\in\Pp}p^{v_p}$, using $v_p$
+without an argument for the $p$-coordinate of the vector $v$.
+Choose $z$ uniformly in $\Z_d$, including zero. For $v\in B_{b-H}$
+at $(x,v)$ put the marks of all signed steps $(x,m_v z)$.
+A coincidence of two resources in the box would give the same
+directed residue on the same row in the code, since
+$m_{v+\nu(j)}=jm_v$. Thus the two signed steps and multipliers
+would coincide, forcing equality of the lattice indices and the
+centers. The pulled-back marks form a packing.
+
+For fixed $v$, multiplication by $m_v$ permutes $\Z_d$.
+The expected normalized pair is consequently
+$f_b(2P_0/L,2N_0/L)$ for $S>0$, and $f_b(2P_0/L,0)$ otherwise.
+This holds even for $d=1$. Since $N_0\le ML/D$, we conclude that
+$C_{e,b}\ge f_b(P_0+N_0)/L$. Letting $b\to\infty$ proves the
+finite upper bound $\Ka/L\le\Lambda(e(L))$.
+
+\section{Completing and embedding packings}\label{sec:embed}
+
+A diagonal packing at period $L$ specifies steps of order above
+$2w$ and profiles for pure words and mixed templates, meeting
+the diagonal disjointness conditions. A center with step $d$
+consumes the sign pairs $\{\pm jd\}$, $1\le j\le k_i$, on
+each row $i$. We must choose the mixed offsets to meet all
+cross-channel conditions. We first give the version of completion
+that accounts for the minimum in \eqref{eq:score}.
+
+\begin{lemma}[Completion with spare cross capacity]\label{lem:complete}
+Suppose a sequence of diagonal packings has $P_0$ pure words and
+$N_0$ mixed templates, where $N_0=0$ if $S=0$. For $S>0$, suppose
+that in each row the sum of the mixed parameters is
+$SN_0/M+o(L)$. Then
+\[
+ \frac{\Ka}L\ge
+ \Phi(2P_0/L,2N_0/L)-o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+For $S>0$ put $n=\lfloor ML/D\rfloor$. When $N_0>n$ keep a
+uniform $n$-subset of the mixed templates. Each row total has
+expectation $Sn/M+o(L)$ and variance $O_{M,w}(L)$ by sampling
+without replacement. Hence we may keep a subset satisfying all
+row counts up to $o(L)$. When $N_0<n$, add $n-N_0$ auxiliary
+templates with all the excess on one row, distributing these rows
+evenly. Assign them distinct steps of order greater than $2w$,
+ignoring diagonal conflicts for these auxiliary templates only.
+This is possible for large $L$ since $M/D<1$ and the number of
+low-order steps is bounded. For $S=0$ add $L$ genuine mixed
+templates with zero profile and any permitted step.
+
+The resulting indexed templates satisfy
+\[
+ \sum_{\mathrm{mixed}}(k_i+k_j+1)=L+o(L)\qquad (i<j).
+\]
+For $S>0$ any fixed step appears at most $M+1$ times: each
+original template consumes its step on some row. We recall the
+matching argument of~\cite[\S3]{MC} to check that this bounded
+multiplicity suffices. The vertices are the mixed templates and
+all triples $(i,j,t)$ with $i<j$, $t\in\Z_L$. A template of step
+$d$, together with offsets $x_1=0,x_2,\ldots,x_M$, makes an edge
+consisting of the template vertex and
+\[
+ (i,j,x_i-x_j+ud),\qquad -k_j\le u\le k_i,\quad i<j .
+\]
+All edges have size $1+(M-1)S+\binom M2$. The interval of
+multiples at each pair is shorter than the order of $d$,
+so its translate has a unique first point under addition of $d$.
+Thus positions $(1,j)$ recover the offsets, and distinct choices
+give distinct edges.
+
+Every template vertex has degree $L^{M-1}$; a triple at pair
+$(i,j)$ has degree $L^{M-2}\sum(k_i+k_j+1)=(1+o(1))L^{M-1}$.
+Two template vertices have codegree zero. A template vertex and
+a triple have codegree $O_w(L^{M-2})$. Two triples on distinct
+pairs impose two independent differences of offsets for fixed
+multipliers, because two distinct pairs form a forest.
+Their codegree is $O_{M,w}(L\cdot L^{M-3})$. Finally, two
+distinct residues on the same pair require a nonzero multiple
+$ud$ of the step with $|u|\le S$. For $S=0$ this is impossible;
+otherwise there are at most $\gcd(u,L)\le |u|$ choices of $d$
+for a fixed $u$, with bounded multiplicity. The codegree is again
+$O_{M,w}(L^{M-2})$.
+
+Pippenger's matching theorem in the form of
+Alon and Yuster~\cite[Theorem~1.1]{AY} gives a matching leaving
+$o(L)$ vertices uncovered. Use the resulting offsets and discard
+the auxiliary templates, keeping the pure words. The original
+diagonal constraints and all selected cross constraints now hold.
+\end{proof}
+
+\subsection{Disjoint multiplicative boxes}
+
+Write $G_a=(\Z_a)^\times/\{\pm1\}$ for $a>2$. An element is a
+unit modulo sign, denoted $[z]$. The following elementary consequence
+of finite character orthogonality will be used twice.
+
+\begin{lemma}\label{lem:tower}
+Fix a finite set $Q$ of primes and a positive integer $b$.
+As $a\to\infty$ through integers coprime to all primes in $Q$,
+there are disjoint subsets of $G_a$, each of the form
+\begin{equation}\label{eq:tower}
+ \left\{\left[z\prod_{q\in Q}q^{u_q}\right]:
+             u\in\{0,\ldots,b-1\}^{Q}\right\},
+\end{equation}
+of cardinality $b^{|Q|}$, whose union has size
+$(1-o(1))|G_a|$.
+\end{lemma}
+
+\begin{proof}
+For $Q=\varnothing$ use all singletons. Otherwise put
+$k=|Q|$ and $\TT=\mathbb R/\mathbb Z$. We can choose
+homomorphisms $\chi_a:G_a\to\TT^k$ with
+$\chi_a([q])\to\mathbf e_q/b$ for the coordinate vectors
+$\mathbf e_q$, and with image measures of uniform probability
+converging to Haar measure. Here is the character argument.
+
+Take each coordinate independently and uniformly in the finite
+character group. Any nontrivial product of powers of distinct
+primes in $Q$ is a fixed positive rational $A/B\ne1$ and hence
+has nonidentity sign class for $a>A+B$. Orthogonality makes
+each fixed nonconstant Fourier coefficient of the joint evaluation
+distribution eventually zero. Approximation by trigonometric
+polynomials gives convergence of the evaluation law to Haar
+measure. Consequently every fixed tolerance for the target values
+has probability bounded away from zero. Fix $q_0\in Q$ and let
+$m_a$ be the order of $[q_0]$. It tends to infinity since $a$
+cannot divide $q_0^j\pm1$ for fixed $j$ and unbounded $a$.
+For a fixed nonzero integer vector $z$, conditioning on all
+coordinates but one with $z_i\ne0$ gives
+\[
+ \Pr(z\cdot\chi_a\equiv0)
+ \le \Pr(z\cdot\chi_a([q_0])=0)
+ \le |z_i|/m_a.
+\]
+Indeed a uniform character evaluated at $[q_0]$ is uniform on
+the subgroup of order $m_a$, by orthogonality. Avoiding finitely
+many such relations and letting their cutoff increase sufficiently
+slowly while the tolerance goes to zero proves the assertion,
+again by Fourier approximation.
+
+Select as roots $[z]$ all classes with $\chi_a([z])$ in the
+open cube $(0,1/b)^k$, trimmed on all sides by a margin
+tending to zero more slowly than the errors in the finitely
+many multiplier shifts. Every index $u$ in \eqref{eq:tower}
+then lands in the distinct grid cell $u/b+(0,1/b)^k$.
+Within each cell multiplication is injective. The number of
+roots is $(b^{-k}+o(1))|G_a|$, by convergence for fixed
+inner and outer cubes and passage to the boundary.
+\end{proof}
+
+\subsection{A growing factor coprime to the small primes}
+
+Suppose first that $e(L)=e$ is fixed, so $L=h_e d$ and
+$d\to\infty$. Fix $b>H$ and a mixture of packings realizing a
+pair $(P,N)$ attaining $C_{e,b}$. Average the mixture over all
+row permutations; the expected mixed parameter on each row is
+now $SN/M$ per site. It suffices to use at most three packings
+before symmetrization by the convex hull theorem in the plane.
+Thus rounding frequencies on many disjoint copies gives errors
+tending to zero in every normalized count.
+
+For each divisor $a\mid d$ with $a>\max(2w,d^{1/3})$, the
+sign pairs of order $a$ in $\Z_d$ are indexed by $G_a$ via
+$[z]\mapsto[\,(d/a)z\,]$, now using brackets for additive
+sign pairs as well. The omitted orders account for at most
+$\sum_{a\le\max(2w,d^{1/3})}a=o(d)$ residues.
+Apply Lemma~\ref{lem:tower} with $Q=\Pp$ to each retained
+order. Its errors are uniform since the least retained order
+tends to infinity.
+
+For a root $[z]$, choose a representative $z$ and send each site
+to a sign pair in $A_e\times\Z_d$ by
+\begin{equation}\label{eq:rough}
+ (x,v)\longmapsto [(x,(d/a)m_v z)] .
+\end{equation}
+Different orders, roots and lattice indices are separated by the
+second coordinate modulo sign. With these fixed, the second
+coordinate has order greater than two and fixes the orientation,
+so the first coordinate is distinguished as well. The map
+intertwines the multipliers in \eqref{eq:mark} with multiplication
+by $j$ in $\Z_L$. All steps used have order greater than $2w$.
+
+There are $(1+o(1))d/(2b^r)$ copies. Assigning the symmetrized
+mixture to them realizes $P L/2+o(L)$ pure words and
+$N L/2+o(L)$ mixed templates with balanced row totals. Therefore
+Lemma~\ref{lem:complete} gives $\Ka/L\ge C_{e,b}-o(1)$.
+Taking the supremum over fixed $b$ proves the lower bound in
+\eqref{eq:profile} for this case.
+
+\subsection{A growing prime power}\label{sec:largepower}
+
+Suppose instead that $A=v_p(L)\to\infty$ for some $p\in\Pp$.
+The other valuations and the factor coprime to $T!$ may now vary
+arbitrarily. Write
+\[
+ \Z_L=\Z_{p^A}\times G\times\Z_d,\qquad
+ G=\prod_{\ell\in\Pp\setminus\{p\}}\Z_{\ell^{v_\ell(L)}},
+ \qquad \gcd(d,T!)=1 .
+\]
+Fix $s,b>H$, and let $a$ be $e(L)$ with only its $p$-coordinate
+changed to $s$. Thus $A_a=\Z_{p^s}\times G$. We will embed a
+mixture attaining $C_{a,b}$, despite the possible growth of $G$.
+
+Normalize only the $p$-coordinate in \eqref{eq:normalize}, calling
+it $y$; write the remaining coordinate as $x\in G$.
+Discard centers with $p^{s-H}\mid y$. This costs at most
+$(M/2)p^{H-s}$ in the score and ensures that all retained
+$p$-coordinates, including those of the consumed resources,
+are nonzero in $\Z_{p^s}$. Denote the normalized counts after
+deletion by $(P',N')$ and symmetrize over row permutations.
+
+\smallskip
+\noindent\emph{Slices.}
+Write a lattice point as $(v_p,u)$, with
+$u\in\{0,\ldots,b-1\}^{\Pp\setminus\{p\}}$. For a nonzero $y$
+let $\ell(y)\in\{0,\ldots,s-1\}$ be its valuation. Partition
+the sites into $b$ slices according to
+\begin{equation}\label{eq:slice}
+ \ell(y)-v_p\equiv c\pmod b,\qquad c\in\Z_b.
+\end{equation}
+A mark and all its resources are in the same slice: a multiplier
+$j$ increases both terms by $v_p(j)$. Inside a fixed slice the
+data $(y,x,u)$ determine the full site, since $0\le v_p<b$.
+Taking a uniform slice therefore divides the expected number of
+marks in each packing by exactly $b$.
+
+\smallskip
+\noindent\emph{Roots in the physical group.}
+The roots of the forest on $\Z_{p^A}$ of valuation $s-1$
+are the elements $p^{s-1}z$, indexed by units $z$ modulo
+$p^{A-s+1}$. Their sign pairs are indexed by $G_{p^{A-s+1}}$.
+Use Lemma~\ref{lem:tower} with $Q=\Pp\setminus\{p\}$, setting
+$m_u=\prod_{q\in Q}q^{u_q}$. Group the resulting sets of
+root pairs in batches of $p-1$ sets, ignoring fewer than $p-1$
+sets. The number of batches is
+\begin{equation}\label{eq:batches}
+ (1+o(1))\,\frac{p^{A-s}}{2b^{r-1}}.
+\end{equation}
+This tends to infinity even when $Q$ is empty.
+
+Within a batch choose representatives for its $p-1$ roots at
+index $u=0$. The forest on $\Z_{p^s}\setminus\{0\}$ has exactly
+$p-1$ roots. Choose a forest isomorphism $\psi$ onto the
+$p-1$ full trees at the chosen representatives in $\Z_{p^A}$.
+It preserves valuation and commutes with multiplication by $p$
+whenever both nodes are in the source forest. For every index
+$u$, multiplication by $m_u$ transports these trees to the
+corresponding trees at index $u$.
+
+\smallskip
+\noindent\emph{Embedding.}
+For each batch and each $z_0\in\Z_d$ take one chosen slice of
+a packing. Map its sites to physical sign pairs by
+\begin{equation}\label{eq:power}
+ (y,x,u)\longmapsto
+ \big[(m_u\psi(y),\,x,\,p^{\ell(y)}m_u z_0)\big].
+\end{equation}
+This is injective over all the chosen slices and copies. Indeed,
+the first coordinate gives its valuation and hence its ancestor
+of valuation $s-1$, up to sign. The ancestor determines the batch,
+which of its $p-1$ trees is involved, and $u$, by disjointness of
+the sets in Lemma~\ref{lem:tower}. The chosen root representative
+fixes the sign because the ancestor has order $p^{A-s+1}>2$.
+We can now recover $y$ and $x$, and then $z_0$, since
+$p^{\ell(y)}m_u$ is a unit modulo $d$. The batch and $z_0$
+determine the slice, and \eqref{eq:slice} recovers $v_p$.
+
+If $j=p^\alpha j'$ with $p\nmid j'$, then $y$ changes to
+$p^\alpha y$, $x$ to $jx$, and $m_u$ to $j'm_u$ under
+\eqref{eq:mark}. Thus the image in \eqref{eq:power} changes
+by multiplication by $j$ exactly. The first coordinate has
+order at least $p^{A-s+1}>2w$ for large $A$.
+
+The mixture may depend on $L$, but the number of choices needed
+before selecting slices is at most $3M!$. Choose their frequencies
+and those of the $b$ slices by rounding across the batches, using
+the same choice for every $z_0$ in a batch. The number of marks in
+a single packing is at most $M p^s |G| b^r$, so the errors after
+normalization by $L$ tend to zero uniformly in $G$ and $d$.
+By \eqref{eq:batches}, the counts per unit of $L$ tend to
+$(P'/2,N'/2)$ in the sense of an additive $o(1)$ error: the
+factor multiplying $(P',N')$ is asymptotic to
+\[
+ \frac{p^{A-s}}{2b^{r-1}}\cdot d\cdot
+ \frac{p^s|G|b^r}{b}\cdot\frac{1}{p^A|G|d}=\frac12 .
+\]
+The row totals are balanced up to $o(L)$. Lemma~\ref{lem:complete}
+and Lemma~\ref{lem:truncate} consequently yield
+\[
+ \frac{\Ka}{L}
+ \ge C_{a,b}-\tfrac M2 p^{H-s}-o(1)
+ \ge \Lambda(e(L))-\cm(1-f_b)-M p^{H-s}-o(1).
+\]
+Take $L\to\infty$ first, then $b,s\to\infty$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:profile}]
+Any sequence of periods tending to infinity has a subsequence
+on which the valuation profile converges. If every coordinate
+of the limit is finite then the profile is eventually fixed,
+and the first embedding applies. If a coordinate is infinite
+then the second embedding applies. Together with the pointwise
+upper bound from Section~\ref{sec:pull}, this proves
+\eqref{eq:profile} by contradiction on subsequences.
+Given $e\in\E$, choose $L_s=h_{e\wedge s} q_s$ for primes
+$q_s>T$ tending to infinity. Then $e(L_s)\to e$.
+Continuity and compactness now give the assertion on all
+subsequential limits.
+\end{proof}
+
+\section{The unrestricted comparison and its use}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unrestricted}]
+For clarity we recall the finite inputs from
+\cite[\S\S2--3]{MC}. Delete all words having a nonzero
+within-row difference of order at most $8^w$. At most
+$M\sum_{a=2}^{8^w}\varphi(a)$ words are deleted, by disjointness.
+For each remaining word with $m$ occupied rows, put
+\[
+ q_A=\tfrac12\sum_i |D_A(i,i)|,\qquad
+ u_A=\sum_{i\ne j}|D_A(i,j)|.
+\]
+The sumset bounds give $q_A\ge w-m$ and
+$u_A\ge(m-1)(2w-m)$; moreover
+\begin{equation}\label{eq:slack}
+ q_A+\frac{u_A}{D}\ge T+\frac{(m-1)(M-m)}D .
+\end{equation}
+Equality in the cost bound $q_A+u_A/D\ge T$ forces $m=1$ or
+$m=M$ and equality in every local sumset bound. By the
+rectification lemma in~\cite{MC}, for $L>2w$ these words belong
+to the progression class. Other words cost at least $T+1/D$,
+since $q_A$ is integral after deletion.
+
+If $K_0$ words remain, no more than $\Ka$ of them can have cost
+$T$. The total available cost is at most $\cm TL$, so
+\[
+ TK_0+(K_0-\Ka)/D\le\cm TL.
+\]
+Restore the bounded deletion and apply
+Theorem~\ref{thm:profile} to obtain \eqref{eq:comparison}.
+The maximum criterion follows by taking subsequences and using
+the realization of every profile.
+\end{proof}
+
+\subsection{What a finite search can certify}
+
+The error in \eqref{eq:maxerror} is at most
+\[
+ \frac{Mr}2\,2^{H-s}+\frac{\cm rH}{b}.
+\]
+For fixed $M,w$ the maximum is thus a computable real with
+two-sided rational approximations. A strict rational test
+\begin{equation}\label{eq:negative}
+ C^*_{s,b}+\epsilon_s+\cm(1-f_b)<\cm
+\end{equation}
+would disprove \eqref{eq:conj} for those parameters. Conversely,
+if the conjecture fails there, sufficiently large $s,b$ pass
+this test. This is a terminating search in the negative case,
+not a decision procedure for equality. In particular, a numerical
+value near the coefficient is not a certificate of attainment.
+
+The search need not be small. There are $(s+1)^r$ finite profiles
+to consider. For each of them the number of possible marks before
+the boundary test is at most
+\[
+ h_{e\wedge s}b^r\left(M+\binom{S+M-1}{M-1}\right).
+\]
+Enumerating all subsets of these marks is a finite implementation
+but is exponential in this already large quantity. The bounds do
+not give a practical running time or an effective rate for the
+$o(1)$ term in the realization by codes.
+
+\section{Arithmetic graphs at the zero profile}\label{sec:graph}
+
+Suppose $M=w=T+1$. Put $V_T=\{\nu(1),\ldots,\nu(T)\}\subseteq\Gamma$.
+Let $\rho_T$ be the supremum, over $b\ge1$, of the proportion of
+$B_b$ covered by disjoint translates of $V_T$ contained in $B_b$.
+The arithmetic graph $\mathcal B_T$ has vertex set the positive
+integers, joining distinct $a,b$ when
+$\max(a,b)/\gcd(a,b)\le T$. The equivalence between its colorings
+and exponent tilings is standard in this problem; see
+Wang and Wang~\cite[\S2]{WW}.
+
+\begin{theorem}\label{thm:rough}
+For $M=w$ we have
+\[
+ \Lambda(\vzero)=1+\frac{M\rho_T}{2T}.
+\]
+The following statements are equivalent.
+\begin{enumerate}
+\item[\rm (i)] The unrestricted ratio $\K/L$ attains $\cm$ in
+the limit along some sequence with $\gcd(L,T!)=1$.
+\item[\rm (ii)] Both ratios $\K/L$ and $\Ka/L$ tend to $\cm$
+as $L\to\infty$ through all such periods.
+\item[\rm (iii)] $V_T$ tiles $\Gamma$ by translations.
+\item[\rm (iv)] $\chi(\mathcal B_T)=T$.
+\end{enumerate}
+In fact, along these periods one has the sharper estimate
+\begin{equation}\label{eq:roughgap}
+ \K/L\le\cm-\frac{1-\rho_T}{2T}+O_w(1/L).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The zero profile makes $A_e$ trivial, and $S=0$ leaves only the
+pure marks, independently on each row. Thus the formula for
+$\Lambda(\vzero)$ follows from \eqref{eq:score}.
+Theorems~\ref{thm:profile} and~\ref{thm:unrestricted} identify
+(i) and (ii) with $\rho_T=1$.
+
+If a tiling exists, retaining only tiles wholly inside $B_b$
+loses at most a boundary strip of thickness $H$, so $\rho_T=1$.
+Conversely, if no packing on $\Gamma$ covers a particular finite
+box, then every translate of that box contains a hole in any
+packing. Partitioning arbitrarily large cubes into such boxes
+up to a boundary strip bounds their covered proportions strictly
+below one. Since a packing in a smaller cube can be repeated in
+larger cubes, $\rho_T=1$ therefore implies that every finite cube
+can be covered. Select packings covering expanding cubes centered
+at the origin. A diagonal subsequence of their binary center
+indicators converges pointwise. Each resource depends on only
+finitely many centers, so the limit covers every site exactly
+once. This proves (iii).
+
+For completeness, each set $a,2a,\ldots,Ta$ is a clique, and
+every edge lies in such a clique. A proper $T$-coloring restricts
+on the integers with prime factors in $\Pp$ to a coloring of the
+nonnegative exponent lattice, with every translate of $V_T$
+containing each color once. Translating far into the positive
+orthant and taking a pointwise convergent subsequence gives the
+same property on $\Gamma$. If $C$ is one color class, every $x$
+has a unique representation $x=c-v$ with $c\in C$, $v\in V_T$.
+Negating gives a tiling by $-C+V_T$.
+
+Conversely, suppose $\Gamma=A+V_T$ uniquely. Color $x\in\Gamma$
+by the unique $v$ in $-x=a+v$. If $x+\nu(i)$ and $x+\nu(j)$
+have the same color $v$, then $-x-v$ has representations
+$a_i+\nu(i)$ and $a_j+\nu(j)$, so $i=j$. Color each positive
+integer by its exponent vector at the primes of $\Pp$, ignoring
+the other prime factors. Each clique $a,2a,\ldots,Ta$ is
+rainbow, proving (iv).
+
+Finally use the deletion and cost notation from
+\eqref{eq:slack}, now with $D=M$. Write $P_0$ for the number
+of remaining pure progression words. The one-row packing argument
+of Section~\ref{sec:pull}, summed over rows, gives
+$TP_0\le M\rho_T L/2$. For any other remaining word,
+\[
+ q_A+u_A/M-T\ge q_A/M .
+\]
+Indeed a one-row word outside the progression class has
+$q_A\ge T+1=M$. If $m\ge2$, its slack is at least
+$q_A-(M-m)+(m-1)(M-m)/M$, which is at least $q_A/M$.
+Charge unused diagonal differences in sign-pair units, including
+half a unit for an unused self-inverse residue if present.
+All diagonal capacity outside the pure progression words
+thus costs at least $1/M$ of its value in slack or unused weight.
+Hence
+\[
+ TK_0\le \cm TL-\frac M2
+       -\frac1M\left(\frac{M(L-1)}2-TP_0\right)
+ \le \cm TL-\frac{1-\rho_T}{2}L .
+\]
+Restore the bounded deletion to get \eqref{eq:roughgap}.
+\end{proof}
+
+\begin{corollary}\label{cor:wang}
+Using the arithmetic graph results of Wang and
+Wang~\cite[Theorem~1.1]{WW}, at $M=w=206$ and at $M=w=212$
+the unrestricted ratio stays strictly below $\cm$ in the
+limsup over periods coprime to $(w-1)!$. At $M=w=209$ it tends
+to $\cm$ along all those periods.
+\end{corollary}
+\begin{proof}
+The reported chromatic numbers at $205$ and $211$ exceed
+the respective clique sizes, whereas
+$\chi(\mathcal B_{208})=208$. Apply Theorem~\ref{thm:rough}.
+\end{proof}
+
+The corollary uses the cited tiling results, including their
+computational inputs; it does not independently verify those
+computations. At all three parameters the unrestricted limsup
+over \emph{all} periods is nevertheless $\cm$, by the column
+construction for $M=w$ in~\cite{MC}. The analogous question at
+$M=w=196$ along periods coprime to $195!$ is equivalent to asking
+whether $\chi(\mathcal B_{195})=195$, the boundary case raised
+in~\cite[\S7]{WW}. Nonexistence of a cyclic logarithm alone
+would not yield a negative answer. No assertion of a general
+resolution of \eqref{eq:conj} is made here.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{AY}
+N.~Alon and R.~Yuster,
+\href{https://web.math.princeton.edu/~nalon/PDFS/ayhyper2.pdf}{On a hypergraph matching problem},
+\emph{Graphs Combin.} \textbf{21} (2005), 377--384.
+
+\bibitem{MC}
+E.~Choudhary,
+\href{https://github.com/evch40/Math-Research/blob/bf547ee00d51ffef246d83d2781f3e456dc09115/multichannel-codes/MultichannelCapacity.pdf}{Asymptotic bounds for multichannel conflict-avoiding codes},
+research manuscript, version of December 2026.
+
+\bibitem{WW}
+L.~Wang and R.~Wang, Obstructions to coloring arithmetic graphs,
+\href{https://arxiv.org/abs/2609.15081}{arXiv:2609.15081} (2026).
+
+\bibitem{Wong}
+T.-L.~Wong, K.~Xu, Y.-H.~Lo, K.~W. Shum and Y.~Zhang,
+Multichannel conflict-avoiding codes for expanded scenarios,
+\href{https://arxiv.org/abs/2602.22081v2}{arXiv:2602.22081v2} (2026).
+\end{thebibliography}
+\end{document}

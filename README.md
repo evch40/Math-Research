@@ -37,6 +37,8 @@ For deterministic channel access without feedback, we prove the upper coefficien
 
 The ordinary limit is a different matter. For two channels, the maximum code size divided by the period converges over all periods exactly when $w\le4$. For every fixed number of channels it fails to converge at all sufficiently large weights.
 
+For the progression class, only the prime exponents below $w$ govern the asymptotic capacity. A [companion paper](multichannel-codes/PrimeValuations.pdf) gives finite approximations with error bounds and a test that would detect a strict failure of the unrestricted conjecture. It does not establish such a failure.
+
 [Paper (PDF)](multichannel-codes/MultichannelCapacity.pdf) · [LaTeX](multichannel-codes/MultichannelCapacity.tex) · [Lean: finite accounting and modulus-48 certificate](multichannel-codes/Lean/)
 
 ## [All-terminal reliability of networks with five redundant links](corank-five-reliability/)

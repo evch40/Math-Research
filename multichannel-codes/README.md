@@ -5,6 +5,8 @@ Georgia Institute of Technology
 
 [Full paper (PDF)](MultichannelCapacity.pdf) · [LaTeX](MultichannelCapacity.tex) · [Lean: resource accounting and modulus-48 certificate](Lean/)
 
+[Companion paper (PDF)](PrimeValuations.pdf) · [Companion LaTeX](PrimeValuations.tex)
+
 ## Abstract
 
 For fixed numbers of channels and transmissions $2\le M\le w$, we prove the upper bound predicted by Conjecture 1 of Wong, Xu, Lo, Shum and Zhang, with an additive error bounded independently of period. We attain that coefficient throughout $M\le w\le 2M$. A near-perfect hypergraph matching separates the choice of within-channel arithmetic progressions from the alignment of their starting points across channels. The construction addresses the unrestricted code model in Definition 1 of the cited paper. This is a partial result for the general conjecture.
@@ -20,6 +22,14 @@ $$
 whereas other periods approach the upper coefficient $5/16$. This addresses the dependence on the period, not a disproof of the conjectured limit superior.
 
 The [Lean 4.36.0 proof](Lean/ResourceAccounting.lean) verifies the finite weighted counting and stability bounds from local difference and resource-pool hypotheses. It does not formalize the Kneser argument that gives those inputs or the asymptotic constructions. A second [Lean certificate](Lean/Mod48.lean) verifies the modulus-48 weight calculation and total bound under the stated local alternatives and pool hypotheses, not the reduction to these hypotheses or the entire limit classification. Both proofs use only [standard axioms](Lean/).
+
+## Dependence on the prime factors of the period
+
+The [second paper](PrimeValuations.pdf) asks how much information about a period is needed to predict the size of a progression code. Its two allowed word types are a progression on one channel, or progressions with a common step occupying all channels. In this class, the normalized capacity is asymptotically a continuous function of the exponents of the primes below $w$ in the period. Finite packing problems approximate that function with explicit uniform error bounds.
+
+For unrestricted codes the conjecture holds precisely when the maximum of this function reaches the proposed coefficient. The approximation would detect strict failure after finitely many steps if it occurred; this is neither a decision procedure for equality nor a practical running-time guarantee. The general conjecture remains open.
+
+For $M=w$ and periods coprime to $(w-1)!$, attaining the coefficient is equivalent to a tiling problem for the exponent vectors of $1,\ldots,w-1$. The [arithmetic-graph results of Wang and Wang](https://arxiv.org/abs/2609.15081) therefore imply a strict gap on those periods for $w=206,212$ and attainment for $w=209$. These are not counterexamples over all periods. The companion is a mathematical proof; the Lean files concern only the indicated parts of the first paper.
 
 ## Relation to previous work
 

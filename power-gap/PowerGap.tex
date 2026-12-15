@@ -1,0 +1,710 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A power gap for invisible finite-rank quantum operators},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T_\pi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Op}{\operatorname{Op}^{\rm W}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\bk}{\mathsf B}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\G}{\mathsf G}
+\title[A power gap for invisible finite-rank operators]{A power gap for invisible finite-rank quantum operators}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Suppose a nonzero self-adjoint operator of rank $n$ has zero
+quadrature data on an angular interval. We prove a dichotomy
+for the probability tails of its range. Either they are collectively
+at least of order $R^{-(n-3)}$ at every interior direction, or
+every nonzero vector has a positive, finite tail coefficient at
+order $R^{-(n-2)}$ in \emph{every} direction. In the second case
+we classify the operator by a real Weyl polynomial of degree $n$.
+Its principal part has $n$ distinct real projective roots. These
+give the exact arc of invisibility and a spline profile for the
+first departure from equality. Both powers are attained for every
+$n\ge4$. The proof uses a one-sided inverse of a differential
+operator and polynomially corrected decaying solutions of its
+rescaled equations.
+\end{abstract}
+\maketitle
+
+\section{Probability tails and angular information}
+
+On $L^2(\R;\C)$ write $Q=x$, $P=-\ii\,d/dx$ and
+$X_\theta=Q\cos\theta+P\sin\theta$. For self-adjoint trace-class
+$K$ let $\nu_{K,\theta}$ be its signed quadrature law,
+\[
+ \nu_{K,\theta}(B)=\tr\big(K\,1_B(X_\theta)\big),\qquad
+ Z(K)=\{\theta\in\T:\nu_{K,\theta}=0\},\qquad
+ \T=\R/\pi\mathbb Z.
+\]
+Changing an angle by $\pi$ reflects the law, leaving its vanishing
+and its two-sided tails unchanged. The set $Z(K)$ is closed by
+continuity of the characteristic functions. For $f\in L^2$ put
+$\nu_{f,\theta}=\nu_{|f\rangle\langle f|,\theta}$. Define
+\[
+ T_{K,\theta}(R)=\nu_{|K|,\theta}(\{|s|>R\}),\qquad
+       |K|=(K^2)^{1/2}.
+\]
+For finite rank this is a positive weighted sum of the tails of
+an orthonormal eigenbasis for the range. Up to fixed positive
+factors it is the sum of the tails of any basis of that space.
+
+\begin{theorem}[Power gap]\label{gap}
+Let $K\ne0$ be self-adjoint and have finite rank $n$, with
+$Z(K)$ of nonempty interior. Then $n\ge3$, and precisely one of
+the following holds.
+\begin{enumerate}
+\item[\rm(S)] For every $\theta\in\operatorname{int} Z(K)$,
+\[
+                  \liminf_{R\to\infty} R^{n-3}T_{K,\theta}(R)>0 .
+\]
+\item[\rm(F)] For every $\theta\in\T$ and every nonzero
+$f\in\ran K$,
+\begin{equation}\label{fast}
+        \lim_{R\to\infty}R^{n-2}\nu_{f,\theta}(\{|s|>R\})
+                         \in(0,\infty).
+\end{equation}
+The two sign counts of $K$ differ by at most one and $Z(K)$ is
+a single proper closed arc.
+\end{enumerate}
+Case \textup{(F)} occurs for every $n\ge3$ and every prescribed
+proper closed arc of positive length. For each $n\ge4$ there is
+an example of \textup{(S)} with
+$0<\lim R^{n-3}T_{K,0}(R)<\infty$ at an interior direction $0$.
+\end{theorem}
+
+Here \textup{(S)} is a lower bound, not an assertion that all
+slower tails have the same power. For example, at rank five the
+alternatives are a collective tail at least of order $R^{-2}$ on
+the interior or an exact $R^{-3}$ tail for each nonzero vector in
+all directions. Even the rate $R^{-2}/\log R$ at one interior
+direction is excluded.
+
+\begin{corollary}[State pairs]\label{states}
+Let distinct states $\rho,\sigma$ of finite ranks $r,s$ give equal
+laws throughout an open arc, and put $N=r+s$. Then $N\ge3$. If
+at one angle of the arc
+\[
+ \liminf_{R\to\infty}R^{N-3}\nu_{\rho+\sigma,\theta}(\{|x|>R\})=0 ,
+\]
+then $|r-s|\le1$, the ranges have zero intersection, and the
+full coincidence set is a single proper closed arc. Every nonzero
+vector in the sum of the ranges satisfies \eqref{fast} with $n=N$.
+A finite absolute moment of order $N-3$ of the common law at
+one angle suffices.
+\end{corollary}
+\begin{proof}[Deduction from Theorem~\ref{gap}]
+Set $K=\rho-\sigma$. On the finite-dimensional sum of the two
+ranges, $\rho+\sigma$ is positive definite, so
+$|K|\le C(\rho+\sigma)$. For $n=\rank K\le N$ the theorem gives
+$T_{K,\theta}(R)\ge cR^{-(n-2)}$ for large $R$. Thus $n=N$,
+and only (F) is possible. Equality of dimensions gives the
+direct sum and the sign counts must be $r,s$, since these are
+upper bounds for the positive and negative indices respectively.
+The moment implication follows by truncating an integrable function.
+\end{proof}
+
+\subsection*{Relation to previous results}
+For unrestricted states the criterion for completeness of
+a family of quadratures is density of its directions \cite{KS}.
+At finite rank, the moment thresholds in \cite{RM} give uniqueness
+from sets of positive angular measure and sharp examples on
+nondense families. In particular, at ranks $r,r$ or $r,r+1$ the
+threshold is $N-2$. That uniqueness statement does not classify
+pairs below the threshold. Here the observation set must contain
+an interval, but a one-power weaker condition, even just on a
+subsequence of radii, yields a classification. In rank three,
+(S) is impossible; the answer reduces to the cubic theorem of
+\cite{CA}. A complication in higher rank is that square
+integrability no longer rules out repeated characteristic
+directions. Those directions will supply the sharp examples in (S).
+
+\subsection*{The inverse description}
+Write $\Op(A)$ for the Weyl ordering of a polynomial in $q,p$:
+a monomial becomes the average over orderings of $Q$ and $P$.
+Call $A$ admissible if it is real of total degree $n$, monic
+in $p$ of degree $n$, and its homogeneous part of degree $n$ is
+\begin{equation}\label{princ}
+ A_n(q,p)=\prod_{j=1}^n(p-\lambda_j q),\qquad
+                    \lambda_1<\cdots<\lambda_n\quad\text{real}.
+\end{equation}
+For any real monic $A$ of this order use the kernel $H_A$ given
+by the initial value problem in $x$:
+\begin{equation}\label{initial}
+ \Op(A)_x H_A=0,\qquad
+ (P_x^j H_A)(y,y)=
+ \begin{cases}0&0\le j<n-1,\\1&j=n-1.\end{cases}
+\end{equation}
+These are differential expressions, with no choice of a
+self-adjoint extension on the line.
+
+Let $\bk_\lambda$ be the density of $\sum_j u_j\lambda_j$ on
+the simplex $u_j\ge0$, $\sum u_j=1$, using Lebesgue measure in
+$u_1,\ldots,u_{n-1}$ (total mass $1/(n-1)!$). This is a
+univariate spline; we will use its continuous representative.
+
+\begin{theorem}[Normal form and measurable profile]\label{class}
+Take $0\in\operatorname{int} Z(K)$ as coordinates in
+Theorem~\ref{gap}, using an oscillator rotation if needed.
+In case \textup{(F)} there are unique $c\in\R\setminus\{0\}$
+and admissible $A$ with $K=c H_A$ as kernels. Conversely all
+these choices for $n\ge3$ give case \textup{(F)}. For
+$\sin\theta\ne0$,
+\begin{align}
+ \theta\in Z(K)
+    &\ \Longleftrightarrow\ -\cot\theta\notin(\lambda_1,\lambda_n),
+                                                    \label{arc}\\
+ \lim_{h\downarrow0}h^{2-n}
+       \tr\big(K e^{\ii (h/\sin\theta)X_\theta}\big)
+    &=2\pi c\,\ii^{n-1}\bk_\lambda(-\cot\theta).      \label{spline}
+\end{align}
+The limit is nonzero precisely on the open complementary arc.
+\end{theorem}
+
+The following sections first recover a differential equation from
+one tail subsequence. We then rule out nonreal roots and repeated
+roots by testing a one-sided inverse at different spatial scales.
+The argument for the converse gives both the exact tail and
+the low-frequency profile.
+
+
+\section{From a tail subsequence to a real Weyl polynomial}
+
+Rotate a chosen interior direction to zero. Use the spectral
+representation $K(x,y)=F(y)^*J F(x)$ with $J$ the diagonal signs
+and $F$ the column of eigenfunctions weighted by square roots of
+absolute eigenvalues. Thus
+$T_{K,0}(R)=\int_{|x|>R}|F(x)|^2\,dx$. Write
+\[
+ K_h(u)=K(u+h/2,u-h/2),\qquad
+ \widehat K_h(\xi)=\int e^{-\ii u\xi}K_h(u)\,du .
+\]
+The sections are continuous in $h$ in $L^1$ by translation, and
+the Weyl action
+$e^{-\ii(\xi Q-hP)}f(y)=e^{-\ii\xi(y+h/2)}f(y+h)$ gives
+\begin{equation}\label{support}
+ \widehat K_h(\xi)=\tr(K e^{-\ii(\xi Q-hP)}),\qquad
+ \supp\widehat K_h\subset[-C|h|,C|h|]
+\end{equation}
+for some $C>0$. In particular $K_0=0$.
+
+\begin{lemma}[Diagonal jets]\label{jets}
+The entries of $F$ have entire representatives, and $n\ge3$.
+If
+\begin{equation}\label{liminf}
+              \liminf_{R\to\infty}R^{n-3}T_{K,0}(R)=0 ,
+\end{equation}
+then with $U_j=P^jF$ for $j\ge0$,
+\begin{equation}\label{products}
+  U_i^*J U_j\ \text{is polynomial of degree at most }i+j-n+1 .
+\end{equation}
+A negative upper bound means zero. If $i+j=n-1$ these
+polynomials have the same nonzero real value $c$.
+\end{lemma}
+
+\begin{proof}
+For clarity we give the Gaussian test of \cite[Lemma 5]{AD}.
+Inverting \eqref{support} gives entire sections with
+\[
+ |K_h(z)|\le(C|h|/\pi)\|K_h\|_1\exp(C|h||\im z|),\qquad
+ \|\partial_u^j K_h\|_\infty\le C_j|h|^{j+1}\|K_h\|_1 .
+\]
+The images under $K$ of the Gaussian translates $e^{-(x-b)^2}$
+are entire by the formula
+$\int_{\R}K_h(z-h/2)e^{-(z-h-b)^2}\,dh$, locally uniformly
+convergent since $\sup_h\|K_h\|_1<\infty$. These translates have
+dense span, so their images span the finite-dimensional range.
+We may now use entire representatives for $F$; the sections
+computed from them agree with inversion everywhere on the line
+for each $h$. Conjugated factors are extended by reflection.
+
+For every such $K$ we have $K_h=o(|h|)$ uniformly since $K_0=0$
+in $L^1$. Let $m$ be the first exponent with coefficient
+$k_m(u)$ not identically zero in the Taylor series
+$K_h(u)=\sum k_j(u)h^j$. Thus $m\ge2$. At any $u$ where
+$k_m(u)\ne0$, the matrix $(U_i^*J U_j)_{0\le i,j\le m}$
+is zero below total order $m$ and has constant nonzero
+anti-diagonal $(-\ii)^m m!\, k_m(u)$, by differentiation in
+$x,y$ with $h=x-y$. Its rank is $m+1$, so $m+1\le n$.
+
+For \eqref{liminf}, take a witnessing sequence $R\to\infty$ and
+put $h=\delta/R$ with $\delta>0$ small and fixed. On $|u|>2R$
+the $L^1$ norm of $K_h$ is at most $T_{K,0}(R)$ by
+Cauchy--Schwarz. On $|u|\le2R$ it is at most
+$4R(C|h|/\pi)\|K_h\|_1$, which we absorb. Thus along the sequence
+\[
+           \|\partial_u^j K_h\|_\infty=o(h^{n-2+j}).
+\]
+Taylor expansion at each $u$ gives $k_\ell=0$ for $\ell<n-1$
+and $k_\ell$ polynomial of degree at most $\ell-n+1$ otherwise,
+by taking $j=\ell-n+2$. Hence $m=n-1$, with constant leading
+coefficient; its anti-diagonal value $c$ is real by Hermitian
+symmetry. Differentiating in $x,y$ gives \eqref{products}, since
+each derivative falling on a coefficient reduces its degree.
+\end{proof}
+
+The matrix of $U_0,\ldots,U_{n-1}$ is invertible at every point.
+The anti-triangular Gram matrix has at least $\lfloor n/2\rfloor$
+directions of each sign, since the first $\lfloor n/2\rfloor$
+vectors are totally isotropic. More precisely, scale all entries
+of higher total order than $n-1$ continuously to zero. The
+determinant never vanishes and the result is $c$ times reversal.
+
+\begin{lemma}[Recovery of the equation]\label{operator}
+Under \eqref{liminf}, $K=cH_A$ for a unique real polynomial
+$A$ of total degree $n$, monic of degree $n$ in $p$.
+\end{lemma}
+\begin{proof}
+Define functions $a_j$ uniquely by
+$U_n+\sum_{j=0}^{n-1}a_j U_j=0$. Pairing successively with
+$U_i$ for $i=0,\ldots,n-1$ solves for $a_{n-1-i}$ with coefficient
+$c$. By induction its degree is at most $i+1$:
+the term $U_i^*J U_n$ has this bound, and a previous coefficient
+$a_j$ of degree at most $n-j$ multiplies a polynomial of degree
+at most $i+j-n+1$. Thus
+\[
+              L=P^n+\sum_{j<n}a_j(Q)P^j
+\]
+has a unique Weyl polynomial $A$ of total degree $n$, initially
+complex. Indeed reordering via $PQ=QP-\ii$ only adds terms of
+lower degree. We have $L_x K=0$ and
+$\overline L_y K=0$ by Hermitian symmetry, where the bar
+conjugates the differential expression, including $\ii$.
+
+Put $G(x,y)=1_{x>y}K(x,y)$. The diagonal data of
+Lemma~\ref{jets} give the distributional identities
+\begin{equation}\label{ret}
+            L_xG=-\ii c\,\delta(x-y)=\overline L_y G.
+\end{equation}
+For the first identity the jump coefficient is
+$(-\ii)^n\ii^{n-1}c$; for the second it is
+$-\ii^n(-\ii)^{n-1}c$. Commuting the two operators shows
+$L_x\delta=\overline L_y\delta$. Applied to test functions this
+says $L=L^*$ formally. The formal adjoint conjugates a Weyl
+symbol, hence $A$ is real. The initial conditions give the kernel
+claimed, and the reconstruction proves uniqueness.
+\end{proof}
+
+We record also the converse at the level of differential equations.
+For any real monic $A$ of the stated orders, $H=H_A$ is Hermitian.
+Indeed $G_+=1_{x>y}H$ satisfies $L_xG_+=-\ii\delta$ and
+$G_+L=-\ii I$ on compactly supported smooth test functions by
+uniqueness of the equation with zero data on the left. Thus
+$L_xG_+^*=\ii\delta$, with $G_+^*$ supported on $x\le y$.
+This identifies it with $1_{x<y}H$ by the same uniqueness on
+the right. Distributional uniqueness follows by writing a
+homogeneous scalar equation as a first-order system and multiplying
+by the inverse fundamental matrix. The initial conditions and
+Hermitian symmetry give the same invertible anti-triangular mixed
+jet matrix on the diagonal as above with $c=1$. If all solutions
+belong to $L^2$, $H$ is therefore a self-adjoint rank-$n$ operator:
+its columns span the $n$-dimensional solution space, and expansion
+in a basis of $n$ columns has $L^2$ coefficients in $y$ by
+evaluating at $n$ suitably chosen $x$-points and using symmetry.
+
+
+\section{A one-sided test for the characteristic roots}
+
+The next argument uses the \emph{one-sided} kernel in
+\eqref{ret}, not just a basis of solutions. In this section
+assume \eqref{liminf}. We may shear $p$ to $p+\lambda q$ in
+$A$ at any stage for real $\lambda$: conjugate $L$ by
+multiplication by $e^{-\ii\lambda x^2/2}$ on the output side
+and its inverse on the input side. This also conjugates $G$,
+does not change $|F(x)|$, and preserves \eqref{ret}.
+The substitution rule for Weyl ordering follows by checking powers
+of linear forms and polarizing.
+
+\begin{lemma}[Decaying test]\label{test}
+Fix a sign $\sigma\in\{-1,1\}$ and a rational $\beta\ge0$.
+For $X\to+\infty$ make the change
+$x=\sigma X+X^{-\beta}s$, and divide $L$ by $X^D$, with $D$
+rational. Suppose the resulting expression $L_X$ is polynomial
+in $X^{-1/q}$ for some positive integer $q$, with polynomial
+differential coefficients, and constant term $R(P_s)$ for a
+nonzero real polynomial $R$. Then $R$ has only real roots.
+\end{lemma}
+\begin{proof}
+If not, choose a root $\zeta$ with positive imaginary part. On
+$s\ge0$ construct test functions
+\[
+ \psi_X(s)=e^{\ii\zeta s}
+             \left(1+\sum_{j=1}^N X^{-j/q}p_j(s)\right),
+ \qquad p_j(0)=0 ,
+\]
+with $p_j$ polynomials, so that
+$\|L_X\psi_X\|_{L^2(0,\infty)}=O_N(X^{-(N+1)/q})$.
+At each successive power one must solve
+$R(P_s+\zeta)p_j=$ a known polynomial. This operator is
+surjective on polynomials: factor out a positive power of $P_s$,
+after which the remaining factor has nonzero constant term and is
+invertible on each finite degree space. Constants lie in the
+kernel of the product, so the initial value can be prescribed.
+The unremoved terms are a finite sum of polynomial multiples
+of a decaying exponential. Extend the tests smoothly to the left
+using the same formula with a cutoff below $-1$.
+
+Set $y=\sigma X$. Testing \eqref{ret} in $x$ with the rescaled
+function gives
+\begin{equation}\label{testineq}
+ |c|\le X^{D-\beta/2}
+      \|K(\cdot,y)\|_2\,\|L_X\psi_X\|_{L^2(0,\infty)} .
+\end{equation}
+Indeed $\psi_X(0)=1$, $L$ is formally symmetric, and the test is
+Schwartz for each fixed $X$. The jump identity holds for each
+fixed $y$ by the same calculation. Since
+$\|K(\cdot,y)\|_2\le\|F\|_2|F(y)|$, take $X$ along a sequence
+with $|F(\sigma X)|\le1$ and take $N$ large. This is impossible.
+\end{proof}
+
+\begin{proposition}\label{simple}
+The Weyl symbol recovered in Lemma~\ref{operator} is admissible.
+\end{proposition}
+\begin{proof}
+First take $\sigma=1$, $\beta=1$, $D=n$. The leading polynomial
+is $A_n(1,p)$, so all its roots are real. Suppose a root of
+multiplicity $m\ge2$ exists, and shear it to zero. Write
+$A=\sum c_{ab}q^a p^b$ in the new coordinates. We have
+$c_{n-m,m}\ne0$ and $a+b<n$ for each nonzero coefficient with
+$b<m$. Put
+\[
+ \beta=\max\left(\{0\}\cup
+  \left\{\frac{a-n+m}{m-b}:c_{ab}\ne0,\ b<m\right\}\right),
+       \qquad D=n-m+\beta m .
+\]
+Thus $0\le\beta<1$. The exponent $a+\beta b$ is at most $D$
+and is strictly smaller when $b>m$. After scaling as in the lemma,
+all lower terms are powers of $X^{-1/q}$ for a common denominator,
+and the constant part is
+\[
+               R_\sigma(p)=\sum_{a+\beta b=D}c_{ab}\sigma^a p^b.
+\]
+This follows directly by Weyl substitution
+$Q=\sigma X+X^{-\beta}s,\ P=X^\beta P_s$.
+
+Suppose $\beta>0$. Normalize both $R_\sigma$ to be monic.
+At $p^{m-j}$ with $j>0$ the two coefficients can only come
+from $a=n-m+\beta j$, and then they differ by the sign
+$(-1)^{\beta j}$. Both coefficients at $j=1$ are zero,
+since $0<\beta<1$. At $j=2$ they are opposites, since the
+only possible integer $2\beta$ is one. For a monic real-rooted
+polynomial the sum of the squares of the roots is the square of
+the first lower coefficient minus twice the second. The two sums
+of squares therefore add to zero. By Lemma~\ref{test} all roots
+are real, so both polynomials are $p^m$. But the positive
+maximum defining $\beta$ is attained by a nonzero lower term,
+a contradiction.
+
+Thus $\beta=0$, so every $q$-degree in the sheared symbol is
+at most $n-m$. Use \eqref{ret} with $y=X$ and a fixed smooth
+test of $x-X$ supported in $(-1,1)$ with value one at zero.
+The differential expression on the test is $O(X^{n-m})$.
+Consequently
+\[
+  |c| X^{m-n}\le C |F(X)|\int_0^1 |F(X+s)|\,ds .
+\]
+Integrating from $R$ to $2R$ and using Cauchy--Schwarz gives
+$T_{K,0}(R)\ge c' R^{m+1-n}$, contradicting
+\eqref{liminf}. This proves the proposition.
+\end{proof}
+
+
+\section{Oscillatory solutions and the two powers}
+
+We give the asymptotic argument also for the example with a
+double root. In addition to symbols with $n$ distinct real
+projective roots we will use
+\begin{equation}\label{sharp}
+ A(q,p)=(p^2-1)\prod_{j=1}^{n-2}(p-jq),\qquad n\ge4 .
+\end{equation}
+
+\begin{lemma}[Asymptotic basis]\label{wkb}
+Let $A$ be real of total degree $n$. In each of the following
+cases $\Op(A)f=0$ has a solution basis at either end of the
+real line of the form
+\begin{equation}\label{waves}
+ f_j(x)=e^{\ii(\lambda_j x^2/2+b_j x)}
+     |x|^{-d_j/2+\ii\gamma_j}\big(1+O(|x|^{-1})\big)
+\end{equation}
+with real parameters.
+\begin{enumerate}
+\item If $A_n$ has $n$ distinct real projective roots, take
+the finite slopes $\lambda_j$, each once, and $d_j=n-1$.
+One root may be vertical.
+\item For \eqref{sharp} take slopes $1,\ldots,n-2$ with
+$d_j=n-1$ and two zero slopes with $b_j=\pm1$, $d_j=n-2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $r$ be the momentum degree, equal to the number of waves
+listed, and let $a_r(x)$ be the coefficient of $P^r$. Then
+$|a_r(x)|\asymp |x|^{n-r}$ on the tails. For a wave put
+$\phi=\lambda_j x^2/2+b_j x$, $d=d_j$. In the first case choose
+$b_j$ to make the coefficient of $q^{n-1}$ in
+$A(q,p+\lambda_jq+b_j)$ a nonzero real multiple of $p$.
+This is possible because the root is simple. In the second
+case take $b_j=0$ at the nonzero slopes and use the indicated
+offsets at zero. In all cases
+\begin{equation}\label{branch}
+ A(q,p+\lambda_jq+b_j)
+  =q^d R(p)+q^{d-1}S(p)+\text{terms of lower degree in }q,
+ \quad R(0)=0,\quad R'(0)\ne0 .
+\end{equation}
+In particular the double direction in \eqref{sharp} gives the
+leading factor proportional to $(p+b_j)^2-1$.
+
+The expression with symbol \eqref{branch} is
+$e^{-\ii\phi}\Op(A)e^{\ii\phi}$. Its action on $|x|^z$
+gives $|x|^z$ times a finite Laurent polynomial whose coefficient
+at the highest possible power $x^{d-1}$ is
+\begin{equation}\label{indicial}
+              S(0)-\ii R'(0)(z+d/2) .
+\end{equation}
+Indeed $\Op(q^dp)=(Q^dP+PQ^d)/2$ and each momentum derivative
+lowers the power by one. The unique zero of \eqref{indicial}
+has form $z=-d/2+\ii\gamma_j$ with $\gamma_j$ real. As the
+coefficient is nonzero at $z-l$ for all positive integers $l$,
+successive cancellation produces, for any $N$,
+\[
+ u_j=e^{\ii\phi}|x|^z\left(1+\sum_{l=1}^N c_{jl} x^{-l}\right),
+ \qquad \Op(A)u_j=O\big(|x|^{d/2-N-2}\big).
+\]
+This works on the negative tail as well, since
+$(|x|^z)'=z|x|^z/x$.
+
+For completeness we pass from these approximations to exact
+solutions. Use the first-order system for
+$(x^{-k}P^k f)_{0\le k<r}$, with coefficient matrix $B(x)$.
+Let $M$ have columns given by the approximate solutions in
+these coordinates. After removing the nonzero factors $u_j$
+from the columns, its entries are
+\[
+        (\lambda_j+b_j/x)^k+O(|x|^{-2}).
+\]
+This follows by differentiating the displayed finite expansions.
+The normalized determinant is a Vandermonde determinant up to
+$O(|x|^{-2})$. In the first case it has a nonzero limit; in the
+second the two offsets split the zero slopes by $2/x$, so its
+absolute value is asymptotic to a positive constant times $1/|x|$.
+Hence $\|M^{-1}\|=O(|x|^{(n-1)/2+1})$ in either case.
+
+The error $M'-BM$ is zero except for its last row. There its
+entries have modulus $|\Op(A)u_j|/(|x|^{r-1}|a_r(x)|)$.
+Taking $N=n+4$ therefore gives
+$M^{-1}(M'-BM)=O(|x|^{-4})$ or better. The system
+$C'=-M^{-1}(M'-BM)C$ has a solution matrix
+$C=I+O(|x|^{-3})$ on the tail by the integral equation from
+infinity (a contraction sufficiently far out). Then $MC$
+is an exact fundamental matrix, and the first row yields
+\eqref{waves}, since the powers $d_j/2$ differ by at most
+$1/2$.
+\end{proof}
+
+For distinct real projective roots all nonzero solutions on a tail
+have a strictly positive finite limit for the mass there multiplied
+by $R^{n-2}$. Indeed the diagonal terms of \eqref{waves} give
+the squared moduli of the coefficients divided by $n-2$.
+The cross terms are smaller by integration by parts, since phase
+differences have derivative of size comparable to $|x|$ and
+bounded second derivative, including the logarithmic phases.
+For \eqref{sharp}, the two waves at the zero slope give the
+corresponding limit at power $R^{n-3}$, positive for any solution
+with a nonzero coefficient there. Their phase difference has
+derivative tending to $\pm2$, sufficient for the same estimate.
+The other waves have smaller mass.
+
+In both monic cases every solution is square integrable on the
+whole line, since all finite points are regular. Thus $H_A$
+is a self-adjoint rank-$n$ operator and the tail conclusions
+apply to its range. For \eqref{sharp} the collective limit at
+power $R^{n-3}$ is positive: a basis on the whole line spans
+the full tail solution space. For distinct roots we claim
+\eqref{fast} in every quadrature. A rotation to the position
+representation at $\theta$ substitutes
+\[
+ (Q,P)\longmapsto(Q\cos\theta-P\sin\theta,\ P\cos\theta+Q\sin\theta)
+\]
+in the Weyl expression, preserving the distinct projective roots.
+Here we use the usual oscillator rotation on Schwartz space and
+its action on tempered distributions. The new equation has
+order $n$ or $n-1$; in the latter case the leading coefficient
+is affine with a single zero. On regular intervals distributional
+solutions are classical, and a nonzero $L^2$ solution must be
+nonzero on at least one tail, by uniqueness on each such
+interval. Lemma~\ref{wkb} now proves the claim, including when
+a root is vertical.
+
+
+\section{From principal directions to the exact zero set}
+
+In the following, $A$ is monic and either admissible or given
+by \eqref{sharp}. Denote by $\lambda_1,\lambda_n$ the least and
+greatest slopes of the principal roots, allowing repetitions in
+the list for \eqref{sharp}. Write $H=H_A$ and
+$H_h(u)=H(u+h/2,u-h/2)$.
+
+\begin{lemma}[Angular gap]\label{band}
+For $h>0$ the transform $\widehat H_h$ vanishes off
+$(h\lambda_1,h\lambda_n)$, including at the endpoints.
+\end{lemma}
+\begin{proof}
+For fixed $h>0$ and complex $z$, propagate
+$g(s)=H(z+s,z-h/2)$ from $s=-h/2$ to $s=h/2$ with the
+data \eqref{initial}. The solutions and kernel are entire by
+the monic polynomial differential equation and the fundamental
+matrix formula. For $|z|\ge1$ the vector
+$(z^{-k}P_s^k g)_{0\le k<n}$ starts with norm $|z|^{1-n}$
+and solves a system with coefficient $\ii z M_0+O_h(1)$, where
+$M_0$ is the companion matrix of $A_n(1,p)$. This follows by
+collecting the highest total degree, since commutations lower
+degree. Put $M_0$ in Jordan form and scale the off-diagonal
+entries of the blocks to be as small as desired by a constant
+similarity. The squared norm inequality for this system gives
+for every $\eps>0$
+\[
+ |H_h(z)|\le C_{h,\eps}|z|^{1-n}
+       \exp\big(h\max_j(-\lambda_j\im z)+\eps |z|\big).
+\]
+
+If $\xi>h\lambda_n$, insert the factor $e^{-\eta z^2/R}$ in
+the Fourier integral with $\eta>0$ small, and move down by
+$\ii R$, $R\ge1$. For fixed $R$ the vertical side integrals
+tend to zero by Gaussian decay. On $z=u-\ii R$ use
+$|z|\le |u|+R$ and complete the square. The resulting bound
+is a constant times
+\[
+ \sqrt R\exp\left[-R\left(\xi-h\lambda_n-\eta-\eps
+                                      -\eps^2/(4\eta)\right)\right].
+\]
+Choose $\eta$ then $\eps$ so the exponent tends to $-\infty$.
+The original regularized integral tends to $\widehat H_h(\xi)$
+by $H_h\in L^1$. Moving up proves vanishing for
+$\xi<h\lambda_1$, and continuity gives both endpoints.
+\end{proof}
+
+In particular $0$ belongs to the interior of the invisible set:
+use \eqref{support}'s trace formula and conjugate symmetry for
+negative $h$, with the diagonal zero at $h=0$.
+This already verifies invisibility on an interval for the example
+\eqref{sharp}. For the rest of the proof assume $A$ admissible.
+
+\begin{lemma}[Simplex limit]\label{profile}
+Uniformly for $w\in\R$,
+\[
+       h^{2-n}\widehat H_h(hw)\longrightarrow
+               2\pi\ii^{n-1}\bk_\lambda(w)\quad(h\downarrow0).
+\]
+\end{lemma}
+\begin{proof}
+Put $X=hu$, and on $-1/2\le s\le1/2$ set
+\[
+        g_h(s)=(\ii h)^{1-n}H(X/h+hs,X/h-h/2).
+\]
+The derivatives of orders $0,\ldots,n-2$ at the left endpoint
+vanish and $g_h^{(n-1)}(-1/2)=1$. In the differential equation
+substitute $Q=X/h+hs$ and $P=h^{-1}P_s$, multiplying by $h^n$.
+For bounded $X$ the coefficients converge uniformly to those
+of $A_n(X,P_s)$, since each monomial of smaller degree acquires
+a positive power of $h$. After normalizing the highest derivative,
+the limiting equation has operator
+$\prod_j(\partial_s-\ii\lambda_j X)$. Its solution with these
+data is the convolution of the $n$ causal exponentials translated
+to start at $-1/2$; applying the factors successively verifies
+the equation and the initial data. Hence
+\[
+  \lim_{h\downarrow0}g_h(1/2)
+   =\int_{\substack{u_j\ge0\\\sum u_j=1}}
+         e^{\ii X\sum u_j\lambda_j}\,du_1\cdots du_{n-1}
+   =:\G(X).
+\]
+Convergence is uniform for bounded $X$ by continuous dependence
+of the initial value problem. For $|X|\ge1$ and $0<h\le1$ both
+arguments of the kernel have modulus at least $|X|/(2h)$.
+Lemma~\ref{wkb} and the finite expansion of the kernel give
+$|g_h(1/2)|\le C|X|^{1-n}$. Thus convergence is in $L^1(dX)$.
+
+Fourier inversion now gives the continuous density
+$\bk_\lambda=\widehat{\G}/(2\pi)$, zero outside the open interval
+$(\lambda_1,\lambda_n)$ and strictly positive inside. Indeed every
+interior value is attained in the interior of the simplex, and
+an interior ball contributes a density bounded below on a
+neighborhood of that value. Fourier transformation of
+$g_h(1/2)=(\ii h)^{1-n}H_h(X/h)$ gives the asserted uniform
+convergence.
+\end{proof}
+
+\begin{proof}[Completion of Theorems~\ref{gap} and \ref{class}]
+If (S) fails, rotate a witnessing direction to zero.
+Lemmas~\ref{jets} and \ref{operator} and
+Proposition~\ref{simple} give the admissible form, with the
+stated sign counts. For every admissible form we proved
+\eqref{fast} in Section 4. The trace at the frequency in
+\eqref{spline} equals $c\widehat H_h(-h\cot\theta)$.
+Lemmas~\ref{band} and \ref{profile} give \eqref{arc} and
+\eqref{spline}. The resulting zero set is one closed arc since
+$-\cot$ maps $(0,\pi)$ increasingly onto the line.
+
+The two cases are disjoint, and in (F) the same reconstruction
+applies at \emph{any} interior angle. To prescribe an arc, put
+one of its interior points at zero, take the endpoints of its
+open complement in the $-\cot$ coordinate as the extreme slopes,
+and choose any $n-2$ distinct intermediate slopes. Use $A=A_n$
+and undo the rotation. Normalization of the positive and negative
+parts by their common nonzero trace also gives a pair of states
+with orthogonal supports realizing that arc. Finally
+\eqref{sharp} gives the claimed sharp rate in (S), by Section 4
+and Lemma~\ref{band}.
+\end{proof}
+
+\begin{remark}
+The tail condition only involves the range, but the polynomial
+and normalization reconstruct the signed operator. We have not
+classified all operators in (S), nor assumed that a positive
+measure set of angles must contain an interval. The latter
+distinction is essential to the Fourier support argument.
+\end{remark}
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{AD}
+E. Choudhary,
+\emph{Optimal angular dimension in multimode homodyne tomography},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/2fc4167597303cc16d37fbee0a523c53131481b3/angular-dimension/AngularDimension.pdf}{Manuscript}.
+\bibitem{CA}
+E. Choudhary, \emph{Cubic equations and exact coincidence arcs in quantum homodyne tomography},
+preprint (2026). \href{https://github.com/evch40/Math-Research/blob/6349f36e64e263c2421141d10220915d2c707d88/cubic-arcs/CubicArcs.pdf}{Manuscript}.
+\bibitem{RM}
+E. Choudhary,
+\emph{Sharp moment thresholds for quadrature tomography at bounded
+rank}, preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/0fd9f2b3941cd5516e5551c46d8d9c6c89523602/rank-moments/RankMoments.pdf}{Manuscript}.
+\bibitem{KS}
+J. Kiukas and J. Schultz,
+\emph{Informationally complete sets of Gaussian measurements},
+J. Phys. A \textbf{46} (2013), 485303.
+\href{https://doi.org/10.1088/1751-8113/46/48/485303}{doi:10.1088/1751-8113/46/48/485303}.
+\end{thebibliography}
+\end{document}

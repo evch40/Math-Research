@@ -73,6 +73,12 @@ For any nondense family of directions whose closure has positive measure, the sh
 
 [Paper (PDF)](rank-moments/RankMoments.pdf) · [LaTeX](rank-moments/RankMoments.tex) · [Lean: signed spectrum](rank-moments/Lean/SignedKernel.lean)
 
+## [A power gap for invisible finite-rank operators](power-gap/)
+
+For a rank-$n$ self-adjoint operator invisible throughout an angular interval, either the range has a collective probability tail at least of order $R^{-(n-3)}$ on every interior direction, or **each nonzero vector** has a strictly positive, finite tail coefficient at power $R^{-(n-2)}$ in every direction. In the second case a real polynomial reconstructs the operator and determines the exact coincidence arc. Both powers occur for every $n\ge4$.
+
+[Paper (PDF)](power-gap/PowerGap.pdf) · [LaTeX](power-gap/PowerGap.tex) · [Lean: two-sided scaling obstruction](power-gap/Lean/FaceObstruction.lean)
+
 ## [Cubic equations and exact coincidence arcs](cubic-arcs/)
 
 If a pure state and a distinct state of rank at most two have identical quadrature laws on an open interval, their **full** set of matching directions is one proper closed arc, modulo $\pi$. Every such arc of positive length occurs. A third-order equation determines the ambiguity, the profile of disagreement outside the arc and the inverse-linear probability tails in every direction.

@@ -29,11 +29,11 @@ A second algorithm runs in **polynomial time for unrestricted budgets** and give
 
 For the distinct problem of minimizing the **largest** pairwise resistance, [a packing and hub algorithm](kirchhoff/diameter.md) gives a factor of 16 in polynomial time with exactly $k$ new links.
 
-## [A two-state code for the complement of the seven-cycle](seven-antihole/)
+## [A coupled recurrence for the complement of the seven-cycle](seven-antihole/)
 
-For the zero-error channel with confusability graph $\overline{C_7}$, two coupled recurrences give $\Theta(\overline{C_7})>2.055934852966$. Joint encoding of two residual symbols improves the growth rate of Mergen’s December 14 one-state construction. This is a lower bound, not a determination of the capacity.
+For the zero-error channel with confusability graph $\overline{C_7}$, returning a residual symbol inside a joint code gives $\Theta(\overline{C_7})>2.055936965720$. This improves the growth rate of Mergen’s December 14 one-state construction. The lower bound, including its asymptotic passage, is verified in Lean. The exact capacity remains open.
 
-[Paper (PDF)](seven-antihole/ResidualCycles.pdf) · [LaTeX](seven-antihole/ResidualCycles.tex) · [Exact checks](seven-antihole/verify.py) · [Lean: finite patterns](seven-antihole/Lean/)
+[Paper (PDF)](seven-antihole/ResidualCycles.pdf) · [LaTeX](seven-antihole/ResidualCycles.tex) · [Exact checks](seven-antihole/verify.py) · [Lean: complete lower bound](seven-antihole/Lean/)
 
 ## [Nineteen cyclic substitutions for the complement of the nine-cycle](nine-antihole/)
 

@@ -19,6 +19,12 @@ B = """0066* 1600* 16*66 0*002
 36560 46360 21214 04021 02031 00562 05043 66415 03053 21166 51665""".split()
 
 
+# In the joint block, replace two further rows by an embedded copy of R.
+C = [p for p in B if p not in {"0066*", "00562"}]
+F = ["0" + ("2" if s in {"04", "41", "46", "66"} else "0")
+     + s[1] + "6" + str((int(s[0]) + 2) % 7) for s in R]
+
+
 def separated(x, y):
     return any(a != "*" and b != "*" and abs(int(a)-int(b)) in (1, 6)
                for a, b in zip(x, y))
@@ -36,8 +42,12 @@ def test_patterns(rows, counts):
     assert all(separated(x, y) for x, y in combinations(rows, 2))
 
 
+def Y(x):
+    return x**5 - x*x - 8*x - 13
+
+
 def polynomial(x):
-    return x*(x**5 - x*x - 8*x - 13)**2 - 11 - 4*x
+    return x*Y(x)**2 - Y(x) - 10 - 3*x
 
 
 def check():
@@ -54,13 +64,24 @@ def check():
             assert w[:2] in R and w[2:4] in R
     assert all(separated(w, v) == separated(w[1:3], v[1:3])
                for w, v in combinations(E, 2))
+    test_patterns(C, [10, 3, 0, 0, 0, 0])
+    assert len(set(F)) == len(F) == len(R)
+    for w in F:
+        assert w[:2] in R and w[2:4] in R
+        assert all(separated(w, p) for p in C)
+    for i, j in combinations(range(len(F)), 2):
+        assert separated(F[i], F[j]) == separated(R[i], R[j])
+    print("B prime, pairs against returned residual embeddings:", len(C)*len(F))
     print("A, template cross-pairs:", len(list(combinations(A, 2))))
     print("A, pairs against residual embeddings:", len(A)*len(R))
     print("B, template cross-pairs:", len(list(combinations(B, 2))))
     print("B, legal fillings:", sum(1 for p in B for _ in fill(p)))
-    lo, hi = Q("2.055934852966"), Q("2.055934852967")
+    prev = Q("2.055934852967")
+    assert prev*Y(prev)**2 > 11 + 4*prev
+    lo, hi = Q("2.055936965720"), Q("2.055936965721")
     assert polynomial(lo) < 0 < polynomial(hi)
-    assert lo**5 - lo**2 - 8*lo - 13 > 0
+    assert Y(lo) > 3 and Y(lo) > 1 + hi
+    assert prev < lo
     old = Q("2.055909902828")
     assert old**5 - old**2 - 9*old - 14 > 0
     assert old < lo
@@ -71,4 +92,3 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O.")
     check()
-

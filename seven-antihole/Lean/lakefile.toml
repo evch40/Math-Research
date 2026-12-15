@@ -1,0 +1,23 @@
+name = "ResidualCycles"
+version = "2.0.0"
+defaultTargets = ["Growth"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "ResidualSeven"
+
+[[lean_lib]]
+name = "Encoders"
+
+[[lean_lib]]
+name = "Joint"
+
+[[lean_lib]]
+name = "Renewal"
+
+[[lean_lib]]
+name = "Growth"

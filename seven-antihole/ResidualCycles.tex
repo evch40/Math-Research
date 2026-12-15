@@ -37,15 +37,15 @@ of the complement of the seven-cycle}
 \keywords{Shannon capacity, zero-error communication, odd antiholes, strong product}
 \begin{abstract}
 We construct zero-error codes for the complement of the seven-cycle
-with asymptotic growth rate at least $\rho>2.055934852966$, where
-$\rho(\rho^5-\rho^2-8\rho-13)^2=11+4\rho$ and $\rho>2$.
-The starting point is the five-coordinate construction recorded in
-Mergen's \emph{Agentic Information Theory} project. We replace two of
-its patterns by a common residual graph on seventeen vertices.
-Keeping that graph as a second state allows two residual factors to
-be encoded together with one ordinary letter. The resulting coupled
-recurrence strictly improves the growth rate of the original
-one-state recurrence.
+with asymptotic growth rate at least $\rho>2.055936965720$.
+The starting point is a five-coordinate construction recorded in
+Mergen's \emph{Agentic Information Theory} project. We replace two
+of its patterns by a residual graph on seventeen vertices. Two
+residual symbols can be encoded together with an ordinary letter;
+the joint code itself contains another copy of the residual graph.
+This yields a coupled recurrence with a strictly larger growth
+rate. The complete lower bound, including the construction of
+arbitrarily long codes, is verified in Lean.
 \end{abstract}
 \maketitle
 
@@ -78,26 +78,77 @@ than the maximum size at length five.
 
 \begin{theorem}\label{thm:main}
 Put $Y(x)=x^5-x^2-8x-13$. There is a unique solution $\rho>2$
-with $Y(\rho)>0$ of
+with $Y(\rho)>3$ of
 \begin{equation}\label{eq:poly}
-                  xY(x)^2=11+4x.
+                  xY(x)^2=10+3x+Y(x).
 \end{equation}
 For the complement of the seven-cycle,
 \[
  \Theta(G)\ \ge\ \rho,\qquad
- 2.055934852966<\rho<2.055934852967 .
+ 2.055936965720<\rho<2.055936965721 .
 \]
 In particular $\rho$ exceeds the root $\lambda>2$ of
 $\lambda^5=\lambda^2+9\lambda+14$ supplied by \eqref{eq:old}.
 \end{theorem}
 
-The idea is to defer a coding decision. If one fixed word and one
-free letter are set aside in \eqref{eq:old}, the resulting contribution
-is $1+x$ at growth rate $x$. We retain these two possibilities inside
-a larger alphabet $W$. Coding two copies of $W$ and an ordinary letter
-separately would give $x(1+x)^2$; the joint template below gives
-$11+4x$. At $x=\lambda$ the second quantity is larger. A recurrence
-with two states converts this local gain into an improved rate.
+The idea is to defer a coding decision. One fixed word and one
+free letter contribute $1+x$ to \eqref{eq:old} at a trial growth
+rate $x$. We replace them by a larger alphabet $W$, keeping the
+ability to send a fixed word or a free letter. Write $y$ for the
+weight of a residual symbol in this alphabet. Jointly encoding two
+residual symbols and one ordinary letter gives weight $11+4x$
+instead of $x(1+x)^2$. The first version of this note used this
+joint code directly and obtained a lower bound of $2.055934852966$.
+Here we also feed a residual symbol back into the joint code itself,
+increasing the contribution to $10+3x+y$. At the rate we obtain,
+$y>1+x$.
+
+\section{A residual-symbol principle}
+For finite graphs $U,V$, write $U\succeq V$ if there is a map from
+the vertices of $V$ to those of $U$ which takes distinct nonadjacent
+vertices to distinct nonadjacent vertices. Put $UV=U\boxtimes V$
+and use $+$ for disjoint union; write $U^k$ for the strong power
+and $1$ for the one-vertex graph. These operations preserve
+$\succeq$, and a code in a disjoint union can be obtained by joining
+codes in its summands. No multiplicativity of Shannon capacity is
+assumed.
+
+\begin{proposition}\label{prop:general}
+Suppose that for nonempty finite graphs $G,R$, integers $K,d\ge1$, $t\ge0$, and
+polynomials $P,Q$ with nonnegative integer coefficients,
+\[
+  G^K\succeq P(G)+R,\qquad R^dG^t\succeq Q(G,R).
+\]
+Assume $\deg P<K$ and that every monomial $G^uR^v$ in $Q$ has
+$u<K+t$ and $v<d$. If $x,y>0$ satisfy
+\[
+  x^K\le P(x)+y,\qquad x^t y^d\le Q(x,y),
+\]
+then $\Theta(G)\ge x$.
+\end{proposition}
+\begin{proof}
+Write $c_{i,n}=\alpha(R^iG^n)$ for $0\le i<d$.
+We show $c_{i,n}\ge C y^i x^n$ by simultaneous induction on $n$,
+with $C>0$ small enough for $0\le n<K+t$. For $n\ge K+t$
+apply the first map to the last $K$ ordinary letters, carrying
+$i$ residual symbols unchanged. Each monomial of $P$ uses fewer
+than $n$ ordinary letters, so those summands contribute at least
+$Cy^i x^{n-K}P(x)$. If $i<d-1$ the remaining summand contributes at
+least $Cy^{i+1}x^{n-K}$. If $i=d-1$, apply the second map there
+to the $d$ residual symbols and $t$ of the remaining ordinary
+letters. By the degree conditions, induction gives at least
+$Cx^{n-K-t}Q(x,y)\ge Cy^d x^{n-K}$ words in this summand.
+Adding the bounds proves the induction. Use $i=0$ and take
+$n$th roots.
+\end{proof}
+
+The inequalities can also be viewed through the asymptotic spectrum
+of graphs \cite[Theorem~1.1]{Zuiddam}: a monotone spectral point takes
+$G$ and $R$ to numbers satisfying the two graph inequalities in
+the same direction. The induction above instead gives actual finite
+codes, and it works directly with trial weights in the reverse
+inequalities. For a different recursive construction on the
+seven-cycle itself, rather than its complement, see Gao~\cite{Gao}.
 
 \section{A residual alphabet and its joint code}
 A \emph{pattern} is a word in which some coordinates may be free,
@@ -176,6 +227,37 @@ calculation, including all $11+4\cdot7=39$ legal fillings of $\B$,
 is reproduced in the accompanying verifier.
 \end{proof}
 
+\subsection{Returning a residual symbol}
+Delete $\ttw{0066*}$ and $\ttw{00562}$ from $\B$ to obtain
+$\B'$. For $ab\in W$ define the five-letter word
+\begin{equation}\label{eq:return}
+ F(ab)=\ttw{0}\,\tau(ab)\,b\,\ttw{6}\,(a+2),\qquad
+ \tau(ab)=
+ \begin{cases}
+ 2,&ab\in\{\ttw{04},\ttw{41},\ttw{46},\ttw{66}\},\\
+ 0,&\text{otherwise},
+ \end{cases}
+\end{equation}
+where addition is modulo seven. Every such word is legal for
+$W\times W\times\mathbb Z/7\mathbb Z$, since the first pair
+starts in 0 and the second ends in 6. Separation is preserved and
+reflected: the third and fifth letters reproduce the input up to
+permutation and translation, while the possible second letters
+0 and 2 do not separate. The same five-column test as in
+Lemma~\ref{lem:finite} gives
+\[
+   \sum_{p\in\B'}\sum_{s\in W}\mathrm{sep}(p,F(s))=221=13\cdot17 .
+\]
+Thus the two deleted patterns may be replaced by a copy of $R$.
+In graph notation our two maps give
+\begin{equation}\label{eq:dominations}
+  G^5\succeq 13+8G+G^2+R,\qquad
+  R^2G\succeq 10+3G+R .
+\end{equation}
+A coefficient on a graph denotes the indicated number of disjoint
+copies. At a star, the map takes the actual input letter, so
+different inputs in each summand retain their separating positions.
+
 \section{Coupled recurrences}
 Let $b_n=\alpha(R\boxtimes\pg n)$ for $n\ge0$. A word counted by
 $b_n$ has one leading symbol in $W$ followed by $n$ ordinary letters.
@@ -185,7 +267,7 @@ It suffices for two words to separate in either part.
 For all $n\ge0$,
 \begin{align}
  a_{n+5}&\ge13a_n+8a_{n+1}+a_{n+2}+b_n,\label{eq:a}\\
- b_{n+6}&\ge13b_{n+1}+8b_{n+2}+b_{n+3}+11a_n+4a_{n+1}.\label{eq:b}
+ b_{n+6}&\ge13b_{n+1}+8b_{n+2}+b_{n+3}+10a_n+3a_{n+1}+b_n.\label{eq:b}
 \end{align}
 \end{proposition}
 \begin{proof}
@@ -207,22 +289,24 @@ $E$ in the five positions, can transmit any independent set in
              R^{\boxtimes2}\boxtimes G\boxtimes\pg n .
 \]
 Indeed the first $R$-symbol is carried unchanged, the second enters
-$E$, and all ordinary letters follow. In the first three factors of
-this display use $\B$: a pattern with $j$ stars receives $j$ letters
-from a code of length $n+j$ and the remaining $n$ letters are appended.
-All fillings are legal. Separation within each group is preserved,
-and separation between groups follows first from $\B$ and then from
+$E$, and all ordinary letters follow. In the first three factors use $\B'$:
+a pattern with $j$ stars receives $j$ letters from a code of length
+$n+j$, the remaining $n$ letters being appended. Finally
+\eqref{eq:return} transmits one residual symbol from a code counted
+by $b_n$, followed by its $n$ ordinary letters. All fillings are
+legal. Separation within each group is preserved, and separation
+between groups follows from $\B'$ against $F(W)$ and then from
 $\A$ against $E(W)$. Thus the residual group supplies at least
-$11a_n+4a_{n+1}$ additional words.
+$10a_n+3a_{n+1}+b_n$ additional words.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-For $x\ge2$, $Y$ is strictly increasing and $Y(2)<0$.
-On the branch $Y(x)>0$, equation \eqref{eq:poly} reads
-$Y(x)=\sqrt{4+11/x}$, whose right side is strictly decreasing.
+For $x\ge2$, $Y$ is strictly increasing. On the branch
+$Y(x)>3$, the function $xY(x)^2-Y(x)-3x-10$ is strictly increasing
+as well: its derivative is $Y(x)^2-3+(2xY(x)-1)Y'(x)>0$.
 Substitution of the two rational endpoints in the theorem gives,
-in order, negative and positive values of $xY(x)^2-11-4x$,
-with $Y$ positive at both. The old polynomial
+in order, negative and positive values, with $Y>3$ at both.
+The old polynomial
 $x^5-x^2-9x-14$ increases on $[2,\infty)$, is negative at $2$,
 and is positive at $2.055909902828$. These comparisons use only
 integer arithmetic after the denominators are cleared.
@@ -230,10 +314,11 @@ integer arithmetic after the denominators are cleared.
 Set $y=Y(\rho)>0$. Then
 \begin{align*}
  \rho^5&=13+8\rho+\rho^2+y,\\
- y\rho^6&=13y\rho+8y\rho^2+y\rho^3+11+4\rho .
+ y\rho^6&=13y\rho+8y\rho^2+y\rho^3+10+3\rho+y .
 \end{align*}
 The second identity follows by multiplying the first by $y\rho$
-and using \eqref{eq:poly}. Choose $c>0$ sufficiently small that
+and using \eqref{eq:poly}. This is the equality case of
+Proposition~\ref{prop:general} with $K=5,d=2,t=1$. Explicitly, choose $c>0$ sufficiently small that
 $a_n\ge c\rho^n$ and $b_n\ge cy\rho^n$ for $0\le n\le5$; all
 these initial terms are positive. The two bounds now follow together
 for every $n$ by strong induction, using \eqref{eq:a} and \eqref{eq:b}
@@ -241,11 +326,35 @@ and the displayed identities. Taking $n$th roots in the first bound
 and passing to the limit proves the assertion.
 \end{proof}
 
+The growth rate is exact for this recurrence scheme with any fixed
+positive initial sizes $a_0,\dots,a_4$ and $b_0,\dots,b_5$. Indeed, if one uses equality in
+\eqref{eq:a}--\eqref{eq:b}, the same induction with a sufficiently
+large constant bounds both sequences from above by the respective
+geometric sequences. This does not supply an upper bound for
+$\Theta(G)$, since codes outside the scheme need not obey such an
+upper estimate.
+
+\section*{Verification}
+The accompanying Lean files check the finite rows, build the
+encoders for arbitrary lengths and cardinalities, and prove the
+growth and root bounds. The definition of capacity used there is
+the infimum of the nonnegative numbers $t$ such that every
+length-$n$ code has size at most $t^n$. This is equivalent to the
+supremum in Section~1. The theorem
+\texttt{CycleGrowth.arbitrarily\_long\_codes} states the conclusion
+directly: for every $N$ there are $n\ge N$ and more than
+$2.055936965720^n$ words over seven letters such that every pair
+differs by $\pm1$ modulo seven at some coordinate.
+
 \section*{Acknowledgment}
 ChatGPT 6.3 Astra was used in the development of this research.
 
 \begin{thebibliography}{9}
 \raggedright
+\bibitem{Gao}
+Y.~Gao, \emph{A recursive construction improving the lower bound on
+the Shannon capacity of $C_7$}, 2026,
+\href{https://arxiv.org/abs/2607.27869}{arXiv:2607.27869}.
 \bibitem{Mergen}
 G.~Mergen, \emph{Agentic Information Theory},
 \href{https://github.com/gokhanmergen/agentic-information-theory/blob/85005a0db7a583c37608e858aaf448c5af6b8004/attempts/shannon-capacity-odd-cycle-complements/2026-12-14-codex-scheduled.md}{Shannon capacity of odd cycle complements},
@@ -255,5 +364,9 @@ GitHub commit \texttt{85005a0db7a5}, Claim~1.
 T.~S.~Tomar, \emph{Euclidean prices for tensors and graphs},
 \href{https://hexagonmath.org/pdf/2612.00226v5}{Hexagon preprint 2612.00226v5},
 2026, Question~10.7.
+\bibitem{Zuiddam}
+J.~Zuiddam, \emph{The asymptotic spectrum of graphs and the Shannon
+capacity}, Combinatorica \textbf{39} (2019), 1173--1184,
+\href{https://arxiv.org/abs/1807.00169}{arXiv:1807.00169}.
 \end{thebibliography}
 \end{document}

@@ -79,6 +79,12 @@ For any nondense family of directions whose closure has positive measure, the sh
 
 [Paper (PDF)](rank-moments/RankMoments.pdf) · [LaTeX](rank-moments/RankMoments.tex) · [Lean: signed spectrum](rank-moments/Lean/SignedKernel.lean)
 
+## [Pure states indistinguishable from classical light on prescribed quadratures](classical-partners/)
+
+Every proper closed set of homodyne directions is exactly the set on which a pure state and a faithful mixture of coherent states give identical probability laws. One pure state suffices for all closed subsets of a fixed proper arc. It can lie arbitrarily far in trace distance from all mixtures of Gaussian states. The common tails have order $1/R$, and the paper gives a matching necessary lower bound on the interior of an interval of agreement.
+
+[Paper (PDF)](classical-partners/ClassicalPartners.pdf) · [LaTeX](classical-partners/ClassicalPartners.tex) · [Lean: projection and positivity estimates](classical-partners/CauchyPartners.lean)
+
 ## [One-sided rank rigidity and exact coincidence arcs](finite-partners/)
 
 If a pure state and any distinct finite-rank state agree on an open interval of quadrature directions, they agree on **exactly one proper closed arc**. No energy or moment assumption is needed. More generally the required tail bound depends only on the smaller sign count of the difference. Outside the arc, the first detectable order can vary with direction.

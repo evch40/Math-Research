@@ -1,0 +1,742 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Pure states indistinguishable from classical light on prescribed sets of quadratures},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T_\pi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\gm}{\mathcal G}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\pr}[1]{|#1\rangle\!\langle #1|}
+\newcommand{\dd}{\,d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Real}{\operatorname{Re}}
+\title[Classical partners on prescribed quadratures]{Pure states indistinguishable from classical light\\ on prescribed sets of quadratures}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Every proper closed set of one-mode homodyne directions is
+the exact set of agreement of a pure state and a classical
+mixture of coherent states. On any fixed proper closed arc,
+one pure state works simultaneously for all its closed subsets,
+by varying only the classical partner. The pure state can be
+arbitrarily far in trace distance from all convex mixtures of
+states of any prescribed bounded stellar rank. The classical
+partner has a smooth strictly positive mixing density and can
+have arbitrarily small operator norm. In particular, even full
+probability laws on a nondense scan cannot universally distinguish
+these two classes. The construction uses two independent Cauchy
+variables, heat smoothing, and a correction to the mixing density
+that preserves positivity. The common tails have order $1/R$,
+which we show is necessary as a lower bound inside an interval
+of agreement with a pure state.
+\end{abstract}
+\maketitle
+\enlargethispage{4pt}
+
+\section{The detection problem}
+
+A one-mode homodyne measurement at angle $\theta$ gives the
+probability law
+\[
+  \nu_{\rho,\theta}(B)=\tr\big(\rho\,1_B(X_\theta)\big),\qquad
+  X_\theta=Q\cos\theta+P\sin\theta,
+        \quad Q=x,\quad P=-\ii\,d/dx
+\]
+of a state $\rho$ on $L^2(\R)$. Here and below states are
+positive operators of trace one. We regard directions modulo
+$\pi$, since a sign change reflects both laws. Write
+\[
+ \T=\R/\pi\mathbb Z,\qquad
+ Z(\rho,\sigma)=\{\theta\in\T:\nu_{\rho,\theta}=\nu_{\sigma,\theta}\}.
+\]
+By strong continuity of the Weyl operators, $Z$ is closed;
+it is the whole circle only for $\rho=\sigma$. Indeed the
+characteristic functions on all lines give the full Weyl
+transform, which determines the integral kernel by Fourier inversion.
+
+An optical state is called \emph{classical} if it is a probability
+mixture of coherent states, i.e.\ phase-space translates of the
+vacuum $\pi^{-1/4}\exp(-x^2/2)$. Denote the class by $\cl$.
+For $m\ge0$ an integer let $\gm_m$ be the trace-norm closed convex
+hull of the pure states with unit wave functions of the form
+\begin{equation}\label{pack}
+ s^{-1/2}p\big((x-b)/s\big)
+ \exp\big(-(x-b)^2/(2s^2)+\ii(\alpha x^2+\gamma x)\big),
+ \qquad s>0,
+\end{equation}
+where $b,\alpha,\gamma$ are real and $p$ is a complex polynomial
+of degree at most $m$. These are the pure Gaussian-polynomial
+packets of stellar rank at most $m$ \cite{Star}, \cite[Theorem 3]{Wave}.
+In particular $\cl\subset\gm_0$; $\gm_0$ allows arbitrary
+squeezing as well as displacement and mixing. We use trace
+distance $d(\rho,\sigma)=\frac12\|\rho-\sigma\|_1$, whose maximum
+is one, and write $d(\rho,\gm_m)$ for distance to the set.
+
+\begin{theorem}\label{main}
+Let $A\subsetneq\T$ be a closed arc of positive length,
+$m\ge0$ an integer and $0<\eta<1$. There exists a single pure
+state $\rho$ with
+\[
+                        d(\rho,\gm_m)>1-\eta
+\]
+such that for every closed $E\subseteq A$, including the empty set,
+there exists a classical state $\sigma_E$ satisfying
+\[
+          Z(\rho,\sigma_E)=E,\qquad
+          \|\sigma_E\|_{\rm op}<\eta .
+\]
+The mixing density on the phase plane can be taken smooth and
+strictly positive. In particular $\sigma_E$ is faithful and of
+infinite rank. Both states have finite absolute moments of every
+order $0\le p<1$ in every quadrature. At every $\theta\in E$,
+the common tail probability is bounded above and below by
+positive multiples of $R^{-1}$ for large $R$.
+\end{theorem}
+
+Consequently the possible coincidence sets of such pairs are
+\emph{all} proper closed subsets of the circle: the complement
+of any one of them contains an open arc. Agreement on even a
+very long interval need not force agreement at a single specified
+angle outside it. Conversely, one can add any closed subset of
+the missing directions as long as the resulting closed set is
+proper, by choosing the initial arc large enough.
+
+\begin{corollary}\label{density}
+A set of directions distinguishes every classical state from
+every pure state at distance greater than $1-\eta$ from $\gm_m$
+if and only if it is dense in $\T$.
+\end{corollary}
+\begin{proof}
+Density gives full tomography by continuity. For a nondense
+set take its closure as $E$ in Theorem~\ref{main}.
+\end{proof}
+
+This concerns exact probability laws, not a shortage of samples.
+If a protocol using independent copies selects settings in a
+fixed nondense set, even adaptively, all its finite data records
+have the same distributions on the two states. This follows by
+conditioning successively on the earlier observations. With equal
+prior probabilities, no such procedure can improve on guessing.
+
+\subsection*{Context}
+Density is the criterion for informational completeness on all
+states \cite{KS}. An unrestricted invisible trace-class operator
+does not give the separation of state classes in Corollary~\ref{density}.
+On the other hand a single marginal can already witness
+nonclassicality for broad families, including non-Gaussian states
+of finite Fock support \cite{Park}. Single-quadrature witnesses
+can also certify high stellar rank in suitable examples
+\cite{Single}. Here the issue is \emph{uniform} detection:
+one and the same classical explanation must fit every measured
+direction. We impose no energy bound.
+
+The first absolute moment is a genuine boundary. Against an
+arbitrary state a pure state with a finite such moment in one
+observed direction is determined if the direction set has
+positive-measure closure \cite[Theorem 1]{RM}. We give the
+pointwise tail obstruction on an open interval in
+Section~\ref{sec:tail}. With a finite-rank competitor and no
+moment condition, interval agreement with a pure state forces
+one closed arc as the entire coincidence set \cite{FP}.
+Prescribed single arcs with orthogonal supports and even
+infinite-rank competitors are realized in \cite{IP}. In
+contrast, the theorem here allows arbitrary closed sets and
+requires a positive coherent-state mixture, not orthogonality.
+
+\subsection*{Proof strategy}
+Start with a classical displacement distribution whose projections
+are all the same Cauchy law on a cone. On that cone the pure state
+is designed to have nearly this law after removing the vacuum
+Gaussian. The key issue is whether the signed correction needed
+for \emph{exact} equality can be absorbed by the positive density.
+We obtain the matching decay exponent four on the two-dimensional
+phase plane. A second correction away from frequency zero selects
+the exact closed set, while a phase in the pure wave function
+gives the separation from $\gm_m$.
+
+
+\section{The classical reference distribution}
+
+Rotate the directions so that $A$ has slopes
+$|t|=|\tan\theta|\le B$, with $0<B<\infty$. Such a rotation
+is implemented by harmonic-oscillator evolution, which rotates
+coherent states and preserves the classes $\gm_m$. To recall
+the latter fact, a packet \eqref{pack} is a displaced, dilated
+and chirped combination of the first $m+1$ Hermite functions.
+The metaplectic rotation acts on the Gaussian by another Gaussian
+and conjugates each linear factor in $Q,P$ to a linear factor.
+Equivalently this follows from the quadratic-phase integral for
+the rotation and differentiation of the Gaussian integral.
+
+Use coordinates $Q_\eps=x$ and $P_\eps=-\ii\eps\,d/dx$,
+$0<\eps<1$. This is only a change of units: under the unitary
+$f(x)\mapsto\eps^{1/4} f(\sqrt\eps\,x)$ these observables become
+$\sqrt\eps\,Q$ and $\sqrt\eps\,P$. The same factor multiplies
+every quadrature and preserves coincidence directions. Packets
+\eqref{pack} retain their form. Coherent states in these units are
+\[
+ g_{a,b}(x)=(\pi\eps)^{-1/4}
+     \exp\big(-(x-a)^2/(2\eps)+\ii b(x-a/2)/\eps\big).
+\]
+For a probability density $w$ on $\R^2$ put
+$\sigma[w]=\int \pr{g_{a,b}} w(a,b)\dd a\dd b$.
+Use the Fourier transform $\widehat w(\xi,h)=
+\int e^{-\ii(a\xi+bh)}w(a,b)\dd a\dd b$.
+Direct substitution in the Weyl operator gives the characteristic
+functions of $\sigma[w]$ and a unit vector $f$:
+\begin{align}
+ \tr\big(\sigma[w]e^{-\ii(\xi Q_\eps+hP_\eps)}\big)
+   &=e^{-\eps(\xi^2+h^2)/4}\widehat w(\xi,h),\label{coh}\\
+ \chi_f(\xi,h)
+   &=\int e^{-\ii \xi x} f(x-\eps h/2)
+                      \overline{f(x+\eps h/2)}\dd x .\label{pure}
+\end{align}
+For any unit $v$, Plancherel in $b$ and integration in $a$
+give $\int_{\R^2}|\ip{v}{g_{a,b}}|^2\dd a\dd b=2\pi\eps$.
+In particular
+\begin{equation}\label{norm}
+ \|\sigma[w]\|_{\rm op}\le 2\pi\eps\|w\|_\infty ,
+ \qquad \ker\sigma[w]=0 \quad\text{if }w>0\text{ a.e.}
+\end{equation}
+
+Let $U,V$ be independent standard Cauchy variables, of density
+$p(x)=1/(\pi(1+x^2))$, and use the law $w_0$ of
+$((U+V)/2,(U-V)/(2B))$. Then
+\begin{align}
+ w_0(a,b)&=\frac{2B}{\pi^2(1+(a+Bb)^2)(1+(a-Bb)^2)}
+            \ge c_B\br{(a,b)}^{-4},\label{floor}\\
+ \widehat w_0(\xi,h)&=
+ \exp\big(-\tfrac12|\xi+h/B|-\tfrac12|\xi-h/B|\big)
+     =\exp\big(-\max\{|\xi|,|h|/B\}\big).\label{profile}
+\end{align}
+Here $\br z=(1+|z|^2)^{1/2}$ on any Euclidean space. Thus
+$\widehat w_0=e^{-|\xi|}=\widehat p(\xi)$ throughout the closed
+cone $|h|\le B|\xi|$.
+
+\section{Choosing a distant pure state}
+
+\begin{lemma}\label{far}
+For every $m$ and every $\delta>0$ there is an even, real
+$\phi\in C_c^\infty(\R)$ such that
+$f=\sqrt p\,e^{\ii\phi}$ satisfies
+$|\ip{u}{f}|<\delta$ uniformly for all unit packets $u$ of
+the form \eqref{pack}.
+\end{lemma}
+\begin{proof}
+Choose $R$ so the $L^2$ norm of $\sqrt p$ on $|x|>R$ is
+less than $\delta/3$. Take $\phi(x)=Lx^4$ on $[-R,R]$, smoothly
+cut off outside a larger interval. The normalized functions
+$v(y)=p_m(y)e^{-y^2/2}$, $\deg p_m\le m$, have uniformly bounded
+$L^1$ and sup norms and uniformly bounded $\|v'\|_1$ by finite
+dimensionality. For $s<L^{-1/4}$ the entire overlap is bounded
+by $C_m s^{1/2}$ using the $L^1$ norm of the packet.
+
+For $s\ge L^{-1/4}$ consider the middle interval $[-R,R]$.
+The amplitude $s^{-1/2}\overline{v((x-b)/s)}\sqrt{p(x)}$ has
+sup norm plus total variation at most $C_m s^{-1/2}$. The phase
+is $Lx^4-\alpha x^2-\gamma x$. The integral with unit amplitude
+on any subinterval is $O(L^{-1/4})$ uniformly in $\alpha,\gamma$:
+discard intervals of radius $L^{-1/4}$ about the real parts
+of the three roots of the derivative, counted with multiplicity.
+Outside, factorization gives derivative of absolute value at
+least $4L^{1/4}$. Split at its at most two turning points and
+integrate by parts on the resulting intervals of monotonicity.
+A second integration by parts against the amplitude now bounds
+the middle overlap by $C_m L^{-1/4}s^{-1/2}\le C_m L^{-1/8}$.
+Together with the tail bound this suffices for large $L$.
+\end{proof}
+
+Choose $\phi$ as in the lemma with $\delta=\sqrt\eta/4$
+and keep $f$ fixed. Let $H_a$ denote convolution with a centered
+Gaussian of variance $2a$, that is, the Fourier multiplier
+$e^{-a\xi^2}$. Fix $L_0>B$ and $A_0>(1+L_0^2)/2$. We smooth
+in a way that leaves the leading tail coefficient unchanged:
+\begin{equation}\label{heat}
+ f_\eps=H_{A_0\eps} F_\eps,\qquad F_\eps=f+c_\eps g,\qquad
+               \|f_\eps\|_2=1,\qquad c_\eps=O(\eps).
+\end{equation}
+Here $g$ is even, smooth and compactly supported with
+$\Real\ip{f}{g}>0$, for instance $g=f$ times a nonnegative
+even cutoff. Such a real $c_\eps$ exists for small $\eps$:
+$\|H_{A_0\eps}f-f\|_2=O(\eps)$ since $f''\in L^2$, and the
+derivative at zero of the squared norm as a function of $c_\eps$
+stays bounded away from zero. Ordinary scalar normalization
+would change the leading Cauchy tail and is avoided.
+
+We have $\|f_\eps-f\|_2=O(\eps)$. For all small $\eps$ the
+overlap with any packet is at most $\sqrt\eta/2$, hence
+$\ip{f_\eps}{\tau f_\eps}\le\eta/4$ for every $\tau\in\gm_m$
+by convexity and continuity. Testing the projection
+$\pr{f_\eps}$ gives
+\begin{equation}\label{distance}
+            d(\pr{f_\eps},\gm_m)\ge 1-\eta/4.
+\end{equation}
+
+
+\section{An exact correction on a cone}
+
+Take a real smooth function $\zeta$ supported in $(-L_0,L_0)$
+and equal to one on $[-B,B]$. For $\xi\ne0$ put
+\begin{equation}\label{correction}
+ D_\eps(\xi,h)=\zeta(h/\xi)
+    \left[e^{\eps(\xi^2+h^2)/4}\chi_{f_\eps}(\xi,h)
+                        -e^{-|\xi|}\right],
+\end{equation}
+and put $D_\eps(0,h)=0$.
+The factor with positive exponent undoes the coherent-state
+smoothing, so high frequencies as well as the behavior at the
+origin matter.
+
+\begin{lemma}\label{correct}
+The function $D_\eps$ is the Fourier transform of a smooth,
+real, integrable function $d_\eps$ of integral zero satisfying
+\[
+             |d_\eps(z)|\le C\eps\br z^{-4}\qquad(z\in\R^2).
+\]
+Furthermore as $(\xi,h)\to0$, without a cone restriction,
+\begin{equation}\label{origin}
+          \chi_{f_\eps}(\xi,h)
+               =e^{-|\xi|}+O\big(\eps(\xi^2+h^2)\big).
+\end{equation}
+The constants may depend on $f,g,A_0,L_0$ and the cutoff, but
+not on small $\eps$.
+\end{lemma}
+\begin{proof}
+\textit{Center and difference variables.}
+In \eqref{pure}, apply the two heat convolutions in \eqref{heat}
+using independent Gaussian shifts of variance $2A_0\eps$.
+Their average and half-difference are independent of variance
+$A_0\eps$. Integration over the average gives
+\begin{align}
+ \chi_{f_\eps}(\xi,h)&=e^{-A_0\eps\xi^2/2}
+             \big(e^{-|\xi|}+\widehat R_\eps(\xi,h)\big),\label{split}\\
+ R_\eps(x,h)&=\E\big[F_\eps(x-S)\overline{F_\eps(x+S)}\big]-p(x),
+       \qquad S=\eps h/2+\sqrt{A_0\eps}\,Z,\label{R}
+\end{align}
+where $Z$ is standard normal and the hat on $R_\eps$ transforms
+only $x$.
+
+For each $j,k\ge0$ and some $M=M(j,k)$,
+\begin{equation}\label{decay}
+ |\partial_x^j\partial_h^k R_\eps(x,h)|
+ \le C_{jk}\eps(1+|h|+\eps h^2)
+               \br{\eps h}^{M}\br x^{-4-j}.
+\end{equation}
+Indeed, for
+$L(x,s)=F_\eps(x-s)\overline{F_\eps(x+s)}$ the value
+$L(x,0)-p(x)$ and its derivatives are compactly supported and
+$O(\eps)$. The derivative $L_s(x,0)$ is uniformly smooth
+and compactly supported, since outside a fixed compact set
+$F_\eps$ is real. For $l\ge2$ we have
+\[
+ |\partial_x^j\partial_s^l L(x,s)|
+        \le C_{jl}\br s^{2+j+l}\br x^{-2-j-l}
+\]
+by the product rule, the uniform decay
+$|F_\eps^{(a)}(x)|\le C_a\br x^{-1-a}$, and
+$\br{x\pm s}^{-1}\le \sqrt2\,\br s/\br x$.
+For $k=0$ use Taylor's formula with the linear term
+$\E S\,L_s(x,0)$ and a remainder controlled by
+$\E[|S|^2\br S^{4+j}]\le C_j\eps(1+\eps h^2)\br{\eps h}^{4+j}$.
+For $k=1$ expand $L_s$ to its constant term with one remainder,
+noting the factor $\eps/2$ from the chain rule. For $k\ge2$
+use the bound for $l=k$ directly. This proves \eqref{decay}.
+
+By normalization, $\widehat R_\eps(0,0)=0$. The evenness of
+$F_\eps$ gives $R_\eps(-x,-h)=R_\eps(x,h)$, so both first
+derivatives of $\widehat R_\eps$ vanish at zero as well.
+The second derivatives on a fixed neighborhood are $O(\eps)$
+by \eqref{decay}. This proves \eqref{origin} from \eqref{split}.
+
+\smallskip\noindent
+\textit{Derivative estimates.}
+Write $y=(\xi,h)$ and $r=|y|$. On the support of the cutoff
+we have $|\xi|\asymp r$ and
+\[
+ B_0(y)=A_0\xi^2/2-(\xi^2+h^2)/4\ge c r^2
+\]
+for some $c>0$. The bracket in \eqref{correction} is
+\begin{equation}\label{bracket}
+   (e^{-\eps B_0(y)}-1)e^{-|\xi|}
+           +e^{-\eps B_0(y)}\widehat R_\eps(\xi,h).
+\end{equation}
+For every multi-index $\gamma$ and every $N\ge0$, we claim
+\begin{equation}\label{symbol}
+ |\partial^\gamma D_\eps(y)|\le C_{\gamma,N}\eps
+ \begin{cases}
+ r^{2-|\gamma|}, & 0<r\le1,\\
+ r^{-N}, & r\ge1 .
+ \end{cases}
+\end{equation}
+
+For the first term in \eqref{bracket} this follows by writing
+$e^{-\eps B_0}-1=-\eps B_0\int_0^1 e^{-s\eps B_0}\dd s$;
+the angular cutoff costs at most $C_j r^{-j}$ for $j$ derivatives.
+For the second term and $r\le1$, orders up to two before applying
+the cutoff are covered by the vanishing and bounds at the origin.
+For total order $l>2$, with $a$ derivatives in $\xi$, use a
+smooth dyadic partition of the $x$-line. On $|x|\asymp M\ge1$
+the contribution to $\partial_\xi^a\partial_h^{l-a}\widehat R_\eps$
+is bounded by
+\[
+ C_{l,N}\eps\, M^{a-3}(1+M|\xi|)^{-N}
+\]
+by \eqref{decay} and integration by parts. The central bounded
+piece costs $O_l(\eps)$. The dyadic sum for $M\le1/|\xi|$ is
+bounded, logarithmic or $O(|\xi|^{3-a})$ after removing $\eps$,
+according as $a<3$, $a=3$ or $a>3$. The higher scales obey the
+same bounds by taking $N$ large. All are $O(r^{2-l})$.
+These estimates justify differentiation away from $\xi=0$
+by local uniform convergence of the differentiated series.
+
+For $r\ge1$ the same integration by parts, including on the
+bounded central piece, gives arbitrary inverse powers of $r$
+with the additional factor
+$(1+|h|+\eps h^2)\br{\eps h}^{M'}$ from \eqref{decay}.
+The exponent $M'$ can depend on the number of integrations.
+This causes no loss of rapid decay: the Gaussian
+$e^{-c\eps r^2}$ absorbs all powers of $\eps h$ and $\eps h^2$
+uniformly in $\eps\le1$, and the single factor $1+|h|$
+costs at most one power of $r$. Derivatives of the Gaussian
+are controlled in the same way. This proves \eqref{symbol}.
+
+\smallskip\noindent
+\textit{Fourier inversion.}
+In particular $D_\eps$ is continuous at zero. It is real and
+even under simultaneous sign reversal by the parity of $f_\eps$.
+Its inverse transform $d_\eps$ is real and smooth, since all
+polynomial multiples of $D_\eps$ are integrable.
+On a dyadic frequency annulus $|y|\asymp s\le1$, the inverse
+transform of the localized term has absolute value at most
+\[
+                     C\eps\,s^4(1+s|z|)^{-5}.
+\]
+Indeed, rescale to a fixed annulus and use \eqref{symbol}
+with up to five integrations by parts. The sum is bounded by $C'\eps\br z^{-4}$ without a logarithmic
+loss. In fact for $R=|z|$ and $s>0$ the bound telescopes:
+\[
+ \frac{s^4}{(1+Rs)^5}\le
+ \frac{2s^4}{(1+Rs)^4}-\frac{2(s/2)^4}{(1+Rs/2)^4}.
+\]
+To see this divide by $s^4$ and clear denominators; the
+difference reduces to a polynomial in $Rs$ with positive
+coefficients. The smooth high-frequency part is $O(\eps\br z^{-5})$.
+Now $d_\eps$ is integrable and $\int d_\eps=D_\eps(0)=0$.
+\end{proof}
+
+
+\section{Selecting the coincidence set}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix $\eps$ sufficiently small. By \eqref{floor} and
+Lemma~\ref{correct}, $w_*=w_0+d_\eps$ is a probability density
+bounded below by $\frac34 c_B\br z^{-4}$. By \eqref{coh},
+\eqref{profile} and \eqref{correction}, the states
+$\rho=\pr{f_\eps}$ and $\sigma[w_*]$ give identical characteristic
+functions on every line $|h|\le B|\xi|$.
+
+To check the other lines, as $y=(\xi,h)\to0$ we have
+\begin{align*}
+  \chi_{f_\eps}(y)&=1-|\xi|+O(|y|^2),\\
+ e^{-\eps|y|^2/4}\widehat w_*(y)
+         &=1-\max\{|\xi|,|h|/B\}+O(|y|^2).
+\end{align*}
+The first equality follows from \eqref{origin}, the second from
+\eqref{profile} and \eqref{symbol}. The linear orders differ
+on every line outside the cone, including $\xi=0$.
+
+Now fix any closed $E\subseteq A$. Choose a smooth nonnegative
+function $b_E$ on the projective circle with zero set exactly
+$E$. For example cover its complement by countably many open
+intervals with closures in the complement, and sum smooth
+nonnegative bumps supported there and positive on a covering
+family of smaller intervals. Positive coefficients decreasing
+sufficiently fast make the sum converge in every derivative.
+Choose a nonzero real smooth $\psi$ supported in $(1,2)$ and put
+\[
+                  \widehat v_E(y)=\psi(|y|) b_E([y])
+\]
+with value zero at $y=0$, where $[y]$ denotes the direction.
+The function $v_E$ is real Schwartz with integral zero. Take
+$\delta_E>0$ so small that
+$|\delta_E v_E(z)|\le \frac14 c_B\br z^{-4}$. Then
+\[
+            w_E=w_*+\delta_E v_E
+                \ge\tfrac12 c_B\br z^{-4},\qquad
+            \sigma_E=\sigma[w_E]
+\]
+have the required properties. Indeed the annular term vanishes
+on exactly the selected lines within the cone, and cannot affect
+the linear order at zero outside it. The sup norms of the
+densities are bounded independently of $E$ and small $\eps$,
+so \eqref{norm} gives faithfulness and the operator-norm bound
+after choosing $\eps$ small enough at the outset.
+Equation \eqref{distance} applies to the same $\rho$ for every $E$.
+
+For the tail assertion, in any unit direction the projection
+of $w_0$ is a Cauchy law of positive scale by \eqref{profile}.
+The projected correction has density bounded in absolute value
+by $C\br u^{-3}$, by integrating $C\br z^{-4}$ on a line.
+Convolution with the fixed vacuum Gaussian preserves this error
+bound and the leading Cauchy density asymptotic. This follows
+by splitting the Gaussian integral at displacement $|u|/2$.
+Thus every quadrature of $\sigma_E$ has a tail of order $R^{-1}$,
+as does the common law on $E$. In every direction,
+$1-\Real\chi_{f_\eps}$ along the line is $O(|u|)$ at the origin.
+For $0<p<1$ this implies the claimed moment bound: integrate
+against $|u|^{-1-p}\dd u$ and use Tonelli with the identity
+\[
+ \int_\R(1-\cos(ux)) |u|^{-1-p}\dd u=C_p|x|^p,
+                 \qquad 0<C_p<\infty .
+\]
+Finally return to the original units and orientation.
+\end{proof}
+
+\begin{remark}[The choice of the pure state]
+One cannot require a single nonclassical pure state to work
+for every proper closed set on the whole circle. Otherwise,
+use increasing finite sets containing the position and momentum
+directions and having dense union. The corresponding classical
+displacement measures are tight: their two coordinate marginals
+convolved with the vacuum Gaussian are fixed, hence the two
+marginals are tight by the triangle inequality. A weakly convergent
+subsequence would give a classical mixture matching the pure
+state on a dense set by \eqref{coh}, hence equal to it.
+\end{remark}
+
+\begin{corollary}[Finite energy and finite precision]
+For every $\delta>0$ one may instead require finite oscillator
+energy for both states, retaining the two strict distance and
+operator-norm bounds and replacing exact agreement by total
+variation distance less than $\delta$, uniformly on the entire
+prescribed arc.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{main} with $E=A$ and approximate the pure
+vector by normalized Schwartz vectors. Restrict the mixing
+measure to increasing phase-space balls and renormalize; the
+new classical mixtures have finite energy. Both approximations
+converge in trace distance, so the strict bounds persist.
+Every measurement contracts trace distance to total variation
+distance of its outcome laws. This gives uniformity without
+any discretization of the angle.
+\end{proof}
+
+\section{A critical tail bound with one finite sign index}\label{sec:tail}
+
+We finish with the necessity of the tail order, in a more general form.
+The argument is local in the measured direction. In particular,
+no regularity of the range and no bound on the larger sign index are
+needed. We write $Q=x$, $P=-i\,d/dx$ and
+$X_\theta=Q\cos\theta+P\sin\theta$ on $L^2(\mathbb R)$.
+Let $\nu_{K,\theta}$ be the signed quadrature law of a self-adjoint
+trace-class operator $K$, and let
+$Z(K)=\{\theta:\nu_{K,\theta}=0\}$.
+
+\begin{theorem}\label{t:critical-tail}
+Suppose $K\ne0$ is self-adjoint trace class with smaller sign index
+$q<\infty$, and $\theta_0\in\operatorname{int}Z(K)$. In the spectral
+representation of $X_{\theta_0}$, suppose the integral kernel satisfies
+\begin{equation}\label{e:majorant}
+             |K(x,y)|\le\sqrt{p(x)p(y)}\qquad\text{a.e.},
+            \qquad 0\le p\in L^1(\mathbb R).
+\end{equation}
+Then $q\ge1$ and
+\begin{equation}\label{e:sharp-tail}
+       \liminf_{R\to\infty}R^{2q-1}\int_{|x|>R}p(x)\,dx>0 .
+\end{equation}
+This applies to the density of $\nu_{|K|,\theta_0}$.
+If $K=\sigma-\rho$ for two states, it also applies to twice
+the density of their common law at $\theta_0$.
+\end{theorem}
+
+\begin{proof}
+Rotate to $\theta_0=0$. The trace vanishes, so $q\ge1$. Negate $K$
+if necessary to give it negative index $q$.
+Put $K_h(u)=K(u+h/2,u-h/2)$, taking the continuous $L^1$ sections
+supplied by the spectral expansion. Indeed that expansion is a sum
+of products of translates of $L^2$ functions, converging uniformly in
+$h$ in $L^1$ by absolute summability of the eigenvalues. With Fourier
+convention $e^{-iu\xi}$ the Weyl identity reads
+\[
+   \widehat K_h(\xi)=\operatorname{tr}(K e^{-i(\xi Q-hP)}).
+\]
+This follows by applying the exponential to a test function as
+$e^{-i\xi(x+h/2)}f(x+h)$ and passing to the spectral sum. Consequently
+$K_0=0$ and $\operatorname{supp}\widehat K_h\subset[-C|h|,C|h|]$.
+Fourier inversion gives entire representatives in $u$ with
+\begin{equation}\label{e:centerbound}
+ |K_h(u)|\le C' |h|\|K_h\|_1 e^{C|h||\operatorname{Im}u|}.
+\end{equation}
+Moreover \eqref{e:majorant} holds along each real section for a.e.
+$u$, by $L^1$ continuity of both the section and its majorant.
+
+\smallskip\noindent
+\emph{A finite analytic negative part.}
+Using the square roots of the absolute eigenvalues and the
+eigenfunctions, write
+\[
+ K(x,y)=F(y)^*JF(x),\quad
+ J=(-I_q)\oplus I_{\mathcal H},\quad
+ F\in L^2(\mathbb R;\mathbb C^q\oplus\mathcal H).
+\]
+Here $\mathcal H$ is separable and may be infinite-dimensional.
+For scalar $\psi$ in the linear span of translated real Gaussians,
+let $v_\psi=\int F(y)\psi(y)\,dy$. These vectors are dense in the
+coefficient space: translated Gaussians span a dense subspace by
+Fourier transformation, and a vector annihilating $F$ a.e.\ is
+zero by orthogonality of the original eigenfunctions. Each function
+\[
+ v_\psi^*JF(x)
+     =\int_{\mathbb R} K_h(x-h/2)\overline{\psi(x-h)}\,dh
+\]
+has an entire representative. Indeed \eqref{e:centerbound} and Gaussian
+decay give integrable domination on compact complex sets, with the
+conjugate extended by reflection.
+
+Choose $q$ such vectors approximating a basis of the negative
+coordinate space, so their span is strictly negative. Orthonormalize
+them for the negative of the signed form. The signed orthogonal
+complement is uniformly positive: the negative space is the graph
+of a map $L:\mathbb C^q\to\mathcal H$ with $\|L\|<1$, so its
+complement consists of $(L^*z,z)$. Taking these new coordinates gives
+\begin{equation}\label{e:analyticnegative}
+   K(x,y)=g(y)^*g(x)-f(y)^*f(x),
+   \qquad f:\mathbb R\to\mathbb C^q,\quad
+          g:\mathbb R\to\mathcal H',
+\end{equation}
+with both functions in $L^2$ and the entries of $f$ entire and linearly
+independent. This step does not assert analyticity of $g$.
+The product expression still gives the stated representatives on
+every real section as an identity in $L^1$.
+
+\smallskip\noindent
+\emph{Small sections and a local differential equation.}
+If \eqref{e:sharp-tail} fails, choose corresponding radii
+$R\to\infty$ and set $h=\delta/R$ for a sufficiently small fixed
+$\delta>0$. For $|j|\le q$ the integral of $|K_{jh}|$ outside
+$[-2R,2R]$ is at most $\int_{|x|>R}p(x)\,dx$ by Cauchy--Schwarz.
+Inside, it is at most $4C'q\delta\|K_{jh}\|_1$ by
+\eqref{e:centerbound}. Absorbing and using that bound once more,
+\begin{equation}\label{e:smallsections}
+   \max_{|j|\le q}\|K_{jh}\|_\infty=o(h^{2q})
+\end{equation}
+along the chosen sequence.
+
+Choose a bounded interval $I$ on whose closure
+$[f,f',\ldots,f^{(q-1)}]$ is invertible. Such an interval exists:
+independent analytic functions have nonzero Wronskian somewhere,
+as follows by taking a basis with distinct vanishing orders at a
+point and computing the leading Vandermonde term. With
+$\Delta_h w(x)=(w(x+h)-w(x))/h$ let
+\[
+  \Delta_h^q f=\sum_{j=0}^{q-1}c_j(x,h)\Delta_h^j f .
+\]
+The coefficients exist for all small $h$ and converge smoothly on
+$\overline I$ to the corresponding coefficients for derivatives.
+This follows by inverting the matrix of divided differences, whose
+columns converge smoothly by the fundamental theorem of calculus.
+Write $\mathcal L_h=\Delta_h^q-\sum_{j<q}c_j(\cdot,h)\Delta_h^j$.
+In terms of the $q+1$ evaluation points $x,x+h,\ldots,x+qh$ its
+coefficients are $O(h^{-q})$. The signed Gram matrix of the
+values of $(f,g)$ at these points has entries $o(h^{2q})$
+uniformly for a.e.\ $x\in I$ by \eqref{e:smallsections}. Hence
+\[
+   \|\mathcal L_hg(x)\|^2
+       =\|\mathcal L_hg(x)\|^2-\|\mathcal L_hf(x)\|^2=o(1).
+\]
+Passing to distributions, $g^{(q)}=\sum_{j<q}c_j(\cdot,0)g^{(j)}$
+on $I$: this follows by passing the differences to smooth compactly
+supported tests, including the coefficient factors. Thus $g=A f$
+there for a fixed linear map $A:\mathbb C^q\to\mathcal H'$.
+Indeed multiplying the first-order distributional jet system by
+the inverse fundamental matrix formed from the scalar solutions
+$f_1,\ldots,f_q$ gives a vector distribution of derivative zero.
+
+This map is isometric. On a smaller interval take the signed Gram
+matrix of the divided differences of orders $0,\ldots,q-1$.
+Its entries tend to zero by \eqref{e:smallsections}, whereas it equals
+$W_h^*(A^*A-I)W_h$ with $W_h=[f,\Delta_h f,\ldots,\Delta_h^{q-1}f]$
+uniformly invertible. Consequently $A^*A=I$.
+
+\smallskip\noindent
+\emph{Propagation.}
+Now $K=0$ a.e.\ on $I\times I$. Entirety in the center and continuity
+of the sections in $L^1$ give $K_h=0$ for $|h|<|I|$.
+On every interval of length less than $|I|$, the ordinary Gram kernels
+of $f,g$ therefore agree a.e. This gives a single isometry mapping
+$f$ to $g$ on that interval: match their integrals against test
+functions, which have equal Gram matrices by integration. The
+integrals of $f$ span $\mathbb C^q$ on every open interval by
+analytic independence. The isometries on overlapping intervals
+thus agree, giving $g=A f$ globally. This contradicts $K\ne0$.
+
+For the indicated choices of $p$, use Cauchy--Schwarz respectively
+in the spectral expansion and in the two separate positive kernels
+of $\rho,\sigma$. No operator inequality between $|K|$ and the sum
+of the states is required.
+\end{proof}
+
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Star}
+U. Chabaud, D. Markham and F. Grosshans,
+\emph{Stellar representation of non-Gaussian quantum states},
+\href{https://arxiv.org/abs/1907.11009}{arXiv:1907.11009}.
+\bibitem{Wave}
+S. Cerf, C. Wassner, J. Davis, F. Arzani and U. Chabaud,
+\emph{On the complex zeros of the wavefunction},
+\href{https://arxiv.org/abs/2507.23468}{arXiv:2507.23468}.
+\bibitem{RM}
+E. Choudhary,
+\emph{Sharp moment thresholds for quadrature tomography at bounded rank},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/0fd9f2b3941cd5516e5551c46d8d9c6c89523602/rank-moments/RankMoments.pdf}{Manuscript}.
+\bibitem{FP}
+E. Choudhary,
+\emph{One-sided rank rigidity and exact coincidence arcs in homodyne tomography},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/28551f9294f5e42737bb66e6fac32871fd568d03/finite-partners/FinitePartners.pdf}{Manuscript}.
+\bibitem{IP}
+E. Choudhary,
+\emph{Finite and infinite ranks on prescribed quadrature arcs},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/7bdb431f9481b5e5b5e15ee665a01262af69987c/infinite-partners/InfinitePartner.pdf}{Manuscript}.
+\bibitem{KS}
+J. Kiukas and J. Schultz,
+\emph{Informationally complete sets of Gaussian measurements},
+J. Phys. A \textbf{46} (2013), 485303.
+\href{https://doi.org/10.1088/1751-8113/46/48/485303}{doi:10.1088/1751-8113/46/48/485303}.
+\bibitem{Park}
+J. Park, Y. Lu, J. Lee, Y. Shen, K. Zhang, S. Zhang, M. S. Zubairy,
+K. Kim and H. Nha, \emph{Revealing nonclassicality beyond Gaussian states
+via a single marginal distribution},
+\href{https://arxiv.org/abs/1702.01387}{arXiv:1702.01387}.
+\bibitem{Single}
+C. Wassner, J. Davis, S. Cerf, U. Chabaud and F. Arzani,
+\emph{Detecting quantum non-Gaussianity with a single quadrature},
+\href{https://arxiv.org/abs/2507.23005}{arXiv:2507.23005}.
+\end{thebibliography}
+\end{document}

@@ -17,7 +17,9 @@ More generally, after an optimal initial batch of $p$ links and optimal completi
 
 [Part II: exact edge budgets (PDF)](kirchhoff/Kirchhoff-II.pdf) · [LaTeX](kirchhoff/Kirchhoff-II.tex) · [Lean: exchange estimates](kirchhoff/Lean/)
 
-The fraction of the optimal **gain** is different: with all missing edges available, greedy always captures at least $1-e^{-1/30}$ of that gain, for every graph and budget. [Uniform gain bound](kirchhoff/gain.md).
+The fraction of the optimal **gain** is different: with all missing edges available, greedy always captures at least $1-e^{-1/30}$ of that gain, for every graph and budget. [Uniform gain bound](kirchhoff/gain.md). But for every budget $k\ge2$, even the best greedy tie breaking can fall below $1-1/e$ on simple unweighted graphs of maximum degree three.
+
+[Part III: gain below the submodular threshold (PDF)](kirchhoff/Kirchhoff-III.pdf) · [LaTeX](kirchhoff/Kirchhoff-III.tex) · [Lean: six-terminal certificate](kirchhoff/Lean/Gain/)
 
 For the design problem, a [fixed-parameter approximation algorithm](kirchhoff/fpt.md) returns **exactly** $k$ new simple links with final cost at most 837 times the optimum in $2^{O(k^2)} n^{O(1)}$ time, with no additive cost.
 

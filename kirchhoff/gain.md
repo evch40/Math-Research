@@ -19,7 +19,7 @@ $$
 \ \ge\ 1-e^{-1/30}.
 $$
 
-This answers the positivity part of [Balić, §7, question 2](https://arxiv.org/pdf/2612.14559#page=13). It does not decide whether the optimal universal lower bound is below $1-1/e$. The vanishing submodularity ratio in [Achterberg and Kooij, §§4–6](https://jgaa.info/index.php/jgaa/article/download/3192/3021/3613) is compatible with this result: the best global edge need not lie in a proposed comparison set. The theorem gives no constant bound on $Q_k/O_k$; see the [matching final-cost estimates](README.md).
+This answers the positivity part of [Balić, §7, question 2](https://arxiv.org/pdf/2612.14559#page=13). The separate construction in [Part III](Kirchhoff-III.pdf) shows that the optimal universal guarantee is below $1-1/e$. The vanishing submodularity ratio in [Achterberg and Kooij, §§4–6](https://jgaa.info/index.php/jgaa/article/download/3192/3021/3613) is compatible with this result: the best global edge need not lie in a proposed comparison set. The theorem gives no constant bound on $Q_k/O_k$; see the [matching final-cost estimates](README.md).
 
 ## Single-edge scores
 

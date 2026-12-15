@@ -7,6 +7,8 @@ Georgia Institute of Technology
 
 [Part II: exact edge budgets (PDF)](Kirchhoff-II.pdf) · [LaTeX](Kirchhoff-II.tex) · [Lean: exchange estimates](Lean/README.md)
 
+[Part III: greedy gain below the submodular threshold (PDF)](Kirchhoff-III.pdf) · [LaTeX](Kirchhoff-III.tex) · [Lean: six-terminal calculation](Lean/Gain/README.md)
+
 ## Abstract
 
 Consider a connected, simple, unweighted graph and the addition of $k$ missing edges to minimize the sum of pairwise effective resistances. Exact greedy insertion maximizes the immediate reduction at every step. We determine the asymptotic worst-case ratio of its final cost to the optimal final cost. For each fixed budget and arbitrary tie breaking, the sharp orders on $n$ vertices are
@@ -46,7 +48,9 @@ Suppose an initial batch of $p$ distinct missing links minimizes the immediate i
 
 ## Algorithms for the exact budget
 
-[Part II](Kirchhoff-II.pdf) studies the design problem rather than only the performance of greedy. All distinct missing edges are candidates. It gives two constant approximations for the sum and a separate one for the maximum, all at exactly the prescribed budget. Section 8 proves the uniform gain estimate and gives a family where every single link gains less than half the gain of a particular pair. That obstruction rules out a lossless averaging argument; it does not decide whether the final greedy gain fraction can be below $1-1/e$.
+[Part II](Kirchhoff-II.pdf) studies the design problem rather than only the performance of greedy. All distinct missing edges are candidates. It gives two constant approximations for the sum and a separate one for the maximum, all at exactly the prescribed budget. Section 8 proves the uniform gain estimate and gives a family where every single link gains less than half the gain of a particular pair. That obstruction rules out a lossless averaging argument.
+
+[Part III](Kirchhoff-III.pdf) answers the separate threshold question of [Achterberg and Kooij, §6](https://doi.org/10.7155/jgaa.v30i1.3192) and [Balic, §7, question 2](https://arxiv.org/pdf/2612.14559#page=13). For every fixed budget $k\ge2$ there are connected simple unweighted inputs of maximum degree at most three on which **every** greedy trace captures less than $1-1/e$ of the optimum gain. This holds at every sufficiently large order. The worst-case ratio has upper bound $0.628535$ at budget two and $k/(2k-1)$ for $k\ge3$. A nonuniform sequence of auxiliary pairs gives a limiting upper bound below $0.4578$ as the budget grows. These bounds are not claimed sharp. [Lean](Lean/Gain/) checks the finite six-terminal calculation for two insertions; the passage to unweighted graphs and the general-budget bounds are mathematical proofs.
 
 [Fixed-parameter approximation](fpt.md). A deterministic algorithm uses exactly $k$ distinct missing links and achieves a multiplicative factor at most 837 in $2^{O(k^2)} n^{O(1)}$ bit time. The construction compresses the set of demands and guesses current fractions rather than endpoint locations. This gives a smaller proved factor at the cost of exponential dependence on the budget.
 
@@ -56,6 +60,6 @@ Suppose an initial batch of $p$ distinct missing links minimizes the immediate i
 
 [An exact-budget 16-approximation](diameter.md). For the maximum pairwise resistance, rather than the sum, a terminal trace estimate bounds the size of a separated set. Shortcuts through common hubs or a compressed spanning tree give a polynomial-time guarantee for all budgets.
 
-[Lean checks of the cut argument](Lean/Cuts/) cover the level-path and stability estimates from reduced electrical data. The [exchange formalization](Lean/) proves the contact-row estimate and the subsequent finite count under explicit matching, mass and norm hypotheses. The graph-theoretic arguments and the approximation theorems are written proofs. Degree restrictions are on the input graph. All asymptotic statements take the number of added edges to be fixed.
+[Lean checks of the cut argument](Lean/Cuts/) cover the level-path and stability estimates from reduced electrical data. The [exchange formalization](Lean/) proves the contact-row estimate and the subsequent finite count under explicit matching, mass and norm hypotheses. The graph-theoretic arguments and the approximation theorems are written proofs. Degree restrictions are on the input graph. In the final-cost estimates the budget is fixed. Part III's large-budget estimate takes the graph-order limit first.
 
 ChatGPT 6.3 Astra was used in the development of this research.

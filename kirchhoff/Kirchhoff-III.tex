@@ -1,0 +1,729 @@
+% Standalone source. Compile twice with pdfLaTeX. No external figure files.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,tikz}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9.15in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Kirchhoff-index augmentation III: Greedy gain below the submodular threshold},
+ pdfauthor={Evyavan Choudhary},pdfsubject={Effective resistance and graph augmentation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\opt}{K_{\mathrm{opt}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\widowpenalty=8000
+\clubpenalty=5000
+\makeatletter
+\renewcommand{\@settitle}{%
+ \begin{center}\large\bfseries\@title\end{center}}
+\renewcommand{\@setauthors}{%
+ \begin{center}\normalsize\scshape\authors\par
+ \vspace{3pt}\normalfont\small\itshape Georgia Institute of Technology
+ \end{center}}
+\makeatother
+\allowdisplaybreaks[1]
+\begin{document}
+\title[Kirchhoff-index augmentation III]{Kirchhoff-index augmentation III:\\
+Greedy gain below the submodular threshold}
+\author[E. Choudhary]{Evyavan Choudhary}
+\date{December 15, 2026}
+\keywords{Kirchhoff index, effective resistance, greedy augmentation,
+ electrical networks, submodularity, Kron reduction}
+
+\begin{abstract}
+For every fixed budget $k\ge2$ we construct connected simple
+unweighted graphs on which exact greedy insertion of $k$ edges
+achieves less than $1-1/e$ of the optimal decrease in the Kirchhoff
+index. Every missing edge is available, and the inequality holds for
+every resolution of ties. The examples have maximum degree at most
+three before insertion and exist at every sufficiently large order.
+For two edges the gain ratio is less than $22/35$; for fixed $k\ge3$
+it can be made at most $k/(2k-1)$ plus an arbitrarily small error.
+With couplings chosen separately at successive steps we obtain an
+asymptotic upper bound below $0.4578$ as $k$ grows.
+We first design potential functions on a small electrical network.
+We then realize their projected energies as changes in the ordinary
+Kirchhoff index, while controlling all shortcuts incident to the
+vertices used for the realization.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $G=(V,E)$ be a finite connected simple graph with unit edge
+resistances. Its Kirchhoff index is
+\[
+ K(G)=\sum_{\{a,b\}\subseteq V} R_G(a,b),
+\]
+where $R_G(a,b)$ is the effective resistance between $a,b$ and every
+distinct unordered pair is counted once. For a set $F$ of missing
+edges let $\Delta_G(F)=K(G)-K(G+F)$. Given a positive feasible
+budget $k$, a greedy trace $S$ inserts $k$ edges, at each step
+choosing a missing edge with largest immediate decrease in $K$.
+We use the same symbol for the trace and its edge set. Put
+\[
+ \rho(G,k,S)=\frac{\Delta_G(S)}
+  {\max_{|F|=k}\Delta_G(F)},\qquad
+ \rho_k=\inf_G \max_{S\ \mathrm{greedy}}\rho(G,k,S),
+\]
+where in the infimum we impose the \emph{additional} restriction
+that the input have maximum degree at most three. There is no
+restriction on the pairs eligible for insertion other than absence
+of the edge. The resulting upper bounds therefore hold also if the
+degree restriction is omitted.
+
+\begin{theorem}\label{thm:main}
+For every $k\ge2$ we have $\rho_k<1-1/e$. More precisely,
+\[
+ \rho_2\le \frac{2}{(5/3)(5/3+1/\sqrt{17})}<\frac{22}{35},
+ \qquad
+ \rho_k\le\frac{k}{2k-1}\quad(k\ge3).
+\]
+For each fixed $k$, each displayed non-strict upper bound plus
+any prescribed positive error can be attained or bettered at
+\emph{every} sufficiently large order.
+\end{theorem}
+
+The question concerns the gain itself. A vanishing submodularity ratio
+does not imply that the greedy gain is small, and a large ratio of
+the final costs need not imply it either. Achterberg and Kooij
+\cite[Section~6]{AK} gave examples for which a general lower bound
+from submodularity ratios becomes ineffective. They reported $0.882$
+as their smallest observed gain ratio and asked for an example below
+$1-1/e$, the familiar threshold for monotone submodular maximization
+\cite{NWF}. Balic \cite[Section~7, question~2]{Balic} repeated the
+question for the full pool of missing edges, distinguishing it from
+the question of a positive uniform guarantee. Theorem~\ref{thm:main}
+answers the threshold question, including at the smallest nontrivial
+budget. Part~II \cite{K2} gives a positive lower bound. Theorem~\ref{thm:repeat} below improves the asymptotic upper bound
+to less than $0.4578$ as $k\to\infty$. We do not determine the exact
+infimum.
+
+Our proof separates the small network responsible for greedy's choices
+from the vertices that account for most of the change in $K$.
+On the small network a short removes one direction from a space of
+potentials. The example uses a bipartite graph: identifying a matching
+eliminates the full contrast between its sides, while greedy prefers an auxiliary pair.
+The technical issue is that prescribing this signal is not part of the
+original optimization problem. Section~\ref{sec:cloud} realizes it
+using ordinary pair demands, without offering a competitive shortcut
+to any one of the new clients. Section~\ref{sec:lift} removes weights
+and handles shortcuts anywhere on the resulting paths and trees.
+Section~\ref{sec:repeat} gives the terminal construction and proves
+Theorem~\ref{thm:main}.
+
+\subsection*{Electrical conventions}
+An edge of length $\ell>0$ has conductance $1/\ell$. Shorting two
+points means adding a zero-resistance link, or equivalently identifying
+them. A loop can be ignored for calculations at vertices, but we retain
+its interior when choosing possible shortcuts. For a network Laplacian
+$L$ and a demand $b$ of sum zero, the minimum energy of a flow with
+divergence $b$ is $b^\top L^+b$, where $L^+$ denotes the inverse off
+constants and zero on constants. Indeed the gradient flow of $L^+b$,
+multiplied by the edge conductances, solves the demand and is orthogonal
+in the energy inner product to every divergence-free flow. For
+$b=e_p-e_q$ this energy is $R(p,q)$. The same energy is the maximum
+of $2b^\top x-x^\top Lx$, by completing the square. Shorting $p,q$
+in this maximum restricts $x$ to $x_p=x_q$. For any other demand $b$
+the resulting decrease is therefore
+\begin{equation}\label{eq:short}
+ \frac{(b^\top L^+(e_p-e_q))^2}{R(p,q)} ,
+\end{equation}
+by projection off the potential of the unit $p,q$ transfer. For
+coincident points the decrease is zero. These identities apply also
+to a finite network obtained by subdividing edges at specified points.
+
+\section{Realizing terminal signals by diffuse clients}\label{sec:cloud}
+
+A terminal calculation alone does not control the unrestricted problem.
+Vertices introduced to realize a signal could offer better shortcuts
+than the intended ones. We realize the signal using groups of clients
+whose aggregate response is large even though the gain at any one
+of them is small.
+
+Let $H$ be a finite connected network on a terminal set $T$, with
+positive rational conductances and Laplacian $L$. Prescribe $s\ge1$
+real signals $h^0,\ldots,h^{s-1}$ on $T$. Write
+$\langle f,g\rangle_L=f^\top Lg$. A partition $\mathcal P$ of $T$
+denotes a set of identifications; it leaves all nonterminals distinct.
+Write $J_{\mathcal P}$ for the matrix lifting a function on the blocks
+to the corresponding block-constant function on $T$. The Laplacian of
+$H/\mathcal P$ is $L_{\mathcal P}=J_{\mathcal P}^\top L J_{\mathcal P}$.
+Define the remaining signal energy
+\begin{equation}\label{eq:signal-energy}
+ E(\mathcal P)=
+ \sum_{j=0}^{s-1}(J_{\mathcal P}^\top Lh^j)^\top
+ L_{\mathcal P}^{+}(J_{\mathcal P}^\top Lh^j).
+\end{equation}
+This is the sum of squared norms of the projections of the signals onto
+block-constant functions in the $L$ inner product modulo constants.
+Indeed the normal equations for a projection are
+$L_{\mathcal P}v=J_{\mathcal P}^\top Lh^j$. In particular the discrete
+partition has energy $\sum_j\langle h^j,h^j\rangle_L$.
+
+\begin{lemma}\label{lem:cloud}
+There are finite connected networks $H_b$ containing $H$, with positive
+rational conductances, mass zero on $T$ and mass one on every added
+vertex, and positive constants $C_b$ with the following properties.
+Let $K_b(\mathcal P)$ be the sum of pair resistances over unordered
+pairs of mass-one vertices after the identifications $\mathcal P$.
+As the integer $b\to\infty$:
+\begin{enumerate}
+\item For every coarsening $\mathcal P'$ of $\mathcal P$,
+\[
+ \frac{K_b(\mathcal P)-K_b(\mathcal P')}{C_b}
+ \longrightarrow E(\mathcal P)-E(\mathcal P').
+\]
+In particular, for a short between distinct blocks $p,q$, the limit is
+\begin{equation}\label{eq:signal-score}
+ \frac{\sum_{j=0}^{s-1}\langle h^j,u\rangle_L^2}
+      {R_{\mathcal P}(p,q)},\qquad
+ u=J_{\mathcal P} L_{\mathcal P}^+(e_p-e_q),
+ \quad R_{\mathcal P}(p,q)=\langle u,u\rangle_L .
+\end{equation}
+\item After any terminal identifications $\mathcal P$, the gain of
+any single short with at least one endpoint an added vertex is
+$o(C_b)$, uniformly over those vertices and the partitions.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The single-short formula follows from the energy formula: equality of
+the potentials at $p,q$ removes the direction $u$ from the current
+block-constant space, since
+$\langle J_{\mathcal P}v,u\rangle_L=v_p-v_q$.
+
+Put $l=2s$, and index $l$ clouds by $c=(j,\pm)$. Let $\mu$ be the
+uniform probability vector on $T$. Choose $\delta>0$ small enough
+that all
+\[
+ \alpha_{j,\pm}=\mu\pm\delta Lh^j
+\]
+have strictly positive entries. These entries sum to one, because
+$L$ has zero column sums. For each $b$ take strictly positive rational
+probability vectors $\alpha_{c,b}\to\alpha_c$.
+
+Let $\epsilon=1/b$, $D=b^3$, $m=b^5$. Each cloud consists of $m$
+vertices, all pairs within it joined by conductance $1/(mD)$.
+Join each vertex of cloud $c$ to every terminal $v$ by conductance
+$\epsilon\alpha_{c,b}(v)/m$. There are no links between clouds.
+This gives $H_b$. Set $C_b=2l\delta^2 m^2$.
+
+Fix a partition and abbreviate $J=J_{\mathcal P}$,
+$\beta_c=J^\top\alpha_{c,b}$. Given terminal potentials $v$ on the
+blocks, the grounded matrix on a cloud is
+\[
+ A=D^{-1}\big(I-\mathbf 1\mathbf 1^\top/m\big)+(\epsilon/m)I .
+\]
+For a vector of current injections $d_c$ on that cloud the potentials
+therefore equal
+\begin{equation}\label{eq:cloud-voltage}
+ (\beta_c^\top v)\mathbf 1+A^{-1}d_c .
+\end{equation}
+The eigenvalues of $A^{-1}$ are $m/\epsilon$ on constants and
+$\lambda=(D^{-1}+\epsilon/m)^{-1}$ on the orthogonal complement.
+Eliminating the clouds gives the terminal matrix
+\[
+ B_{\mathcal P}=L_{\mathcal P}
+   +\epsilon\sum_c\big(\operatorname{diag}(\beta_c)-\beta_c\beta_c^\top\big)
+\]
+and adds $\beta_c(\mathbf 1^\top d_c)$ to the terminal demand from
+each cloud. This follows by substituting \eqref{eq:cloud-voltage}
+in the terminal current equations. For a global zero-sum demand
+with resulting terminal demand $d$, its energy is thus
+\[
+ \sum_c d_c^\top A^{-1}d_c+d^\top B_{\mathcal P}^+d .
+\]
+In particular $B_{\mathcal P}^+\to L_{\mathcal P}^+$, by invertibility
+on the space orthogonal to constants (with the one-block case zero).
+
+For a unit transfer between clients the first sum is independent of
+the partition. The terminal demand is zero within a cloud and
+$\beta_c-\beta_{c'}$ for distinct clouds. Hence the only
+partition-dependent part of $K_b(\mathcal P)$ is
+\[
+ m^2\sum_{c<c'}(\beta_c-\beta_{c'})^\top
+ B_{\mathcal P}^+(\beta_c-\beta_{c'}).
+\]
+The sum over pairs is $l$ times the sum of squared deviations from
+the mean in the same quadratic form, by expansion. As $b\to\infty$
+these deviations tend to the vectors $\pm\delta J^\top Lh^j$.
+Dividing by $C_b$ gives exactly \eqref{eq:signal-energy} in the limit.
+Taking differences proves the first assertion.
+
+For the second assertion drive one unit of current across the proposed
+short in the network \emph{before} adding it. At least one cloud has
+an injection of the form $\pm e_i$ or $e_i-e_j$ for distinct $i,j$.
+For $b\ge2$ the resistance between the endpoints is at least
+$\lambda(1-1/m)$ by the energy formula, hence at least a constant
+times $D$. The reduced terminal demand has $\ell^1$ norm at most two,
+so we can take $v=B_{\mathcal P}^+d$ with bounded entries.
+In \eqref{eq:cloud-voltage} the constant part is then $O(1/\epsilon)$
+per entry, and the remaining part has Euclidean norm $O(D)$ in
+each cloud. The sum of squared potentials over all clients is
+$O(m/\epsilon^2+D^2)$.
+
+A short decreases each pair resistance by the square of that pair's
+potential difference in this unit flow divided by the resistance
+between the endpoints of the short. This is the rank-one inverse
+formula, or projection off the unit-flow potential. The sum of the
+squared pair differences over the $lm$ clients is at most $lm$
+times the sum of their squared potentials. Dividing also by $C_b$,
+the normalized gain is
+\[
+ O\!\left(\frac1{D\epsilon^2}+\frac Dm\right)=O(1/b).
+\]
+All constants can be taken uniformly since $H$, the signals and the
+finite set of terminal partitions are fixed.
+\end{proof}
+
+
+\section{Transfer to unweighted graphs}\label{sec:lift}
+
+We call the decrease in \eqref{eq:signal-energy} the \emph{score}
+of a terminal identification. In a terminal calculation all distinct
+pairs of current blocks are eligible. A strict greedy sequence means
+that at every step one pair of blocks has positive score strictly
+larger than every other pair's score. We allow ties at the last step,
+where only the value of the positive maximum will matter.
+
+\begin{lemma}[Transfer]\label{lem:transfer}
+Suppose the terminal calculation on $H$ has a strict greedy sequence
+of length $k$, with total score $g$. Suppose $k$ prescribed
+identifications give total score $o>0$. For every $\xi>0$, at every
+sufficiently large order $n$ there is a connected simple unweighted
+graph of maximum degree at most three on which \emph{every} exact
+greedy trace of length $k$ has gain ratio at most $g/o+\xi$.
+\end{lemma}
+
+\begin{proof}
+First apply Lemma~\ref{lem:cloud}. For all sufficiently large $b$,
+greedy shorting of vertices in $H_b$ under the client pair objective
+makes the prescribed strict choices up to the last step. At the last
+step its gain divided by $C_b$ tends to the prescribed maximum as well. Indeed all terminal inequalities
+persist because there are only finitely many of them, and the
+uniform estimate on cloud shortcuts excludes the other vertices.
+The ratio to the prescribed comparison converges to $g/o$. Fix $b$
+large enough to make this ratio less than $g/o+\xi/2$, and assume
+$b\ge2$.
+
+\smallskip
+\noindent\textit{No maximizing shortcut needs an interior point.}
+Regard the edges of this fixed $H_b$ as intervals of their given
+lengths. After any of the terminal identifications, every edge $ab$
+of length $\ell$ satisfies
+\begin{equation}\label{eq:nonbridge}
+ R(a,b)<\ell .
+\end{equation}
+Indeed in $H_b$ each edge has an alternate path: use a client for a
+terminal edge, another member of its cloud for a client-to-terminal edge,
+and a terminal for an edge within a cloud. This gives a strict inequality
+by parallel reduction, preserved under identification even if the
+edge becomes a loop.
+
+For points $p,q$ let $Z(p,q)$ be the vector whose coordinates, over
+unordered client pairs, are the potential differences for a unit
+transfer from $p$ to $q$. Thus the gain is
+$\|Z(p,q)\|^2/R(p,q)$ by \eqref{eq:short}. If $p,q$ are on different
+edges, replace each independently by a random endpoint $X,Y$ of
+its own edge with linear interpolation probabilities. A point
+already at a vertex stays there. Reciprocity and linear interpolation
+of client-pair potentials give $Z(p,q)=\mathbb E Z(X,Y)$. Moreover
+\[
+ R(p,q)-\mathbb E R(X,Y)
+  =\sum \theta(1-\theta)(\ell-R(a,b)),
+\]
+where the sum runs over interior points at fraction $\theta$ of
+their respective edges $ab$. To see this, eliminating an interior
+unit injection distributes its current in proportions $1-\theta,\theta$
+to $a,b$ and adds energy $\theta(1-\theta)\ell$, by completing
+the square on the two incident segments. Randomizing its location
+instead adds $\theta(1-\theta)R(a,b)$ to the energy of the mean
+demand. The two variance terms add by independence.
+If $M>0$ is the largest vertex-pair gain and one point is interior,
+Jensen's inequality and \eqref{eq:nonbridge} give
+\[
+ \|Z(p,q)\|^2\le\mathbb E\|Z(X,Y)\|^2
+ \le M\mathbb E R(X,Y)<M R(p,q).
+\]
+For points on the same edge separated by a fraction $\lambda$
+of its length, the numerator is $\lambda^2\|Z(a,b)\|^2$ and the
+denominator is $\lambda^2R(a,b)+\lambda(1-\lambda)\ell$.
+The first equality is interpolation; the second follows by putting
+the intervening segment in parallel with the rest of the edge and
+the network outside it. Again no interior choice attains a positive
+maximum. This proves that all positive maximizing pairs are vertex pairs,
+including at the last step.
+
+\smallskip
+\noindent\textit{A graph of every large order.}
+Let $d$ tend to infinity through multiples of a common denominator of
+the edge lengths. For each vertex of $H_b$ take a fixed finite tree
+of maximum degree three with a different leaf port for each incident
+edge, and one extra port at a client. Realize an edge of length $\ell$
+by a path of $d\ell$ unit edges between its ports, using separate
+internal vertices. At each client extra port attach by one edge a
+binary tree of $d^2$ vertices, filled level by level. These vertices
+will carry the mass of that client. The resulting graph is connected,
+simple and of maximum degree at most three. If the number of clients
+is $W$, its order is $Wd^2+O(d)$, with consecutive orders differing
+by $O(d)$. Given $n$, use the largest allowed $d$ for which this
+order does not exceed $n$, and place the remaining $O(d)$ vertices
+in the first client's binary tree, still filling it level by level.
+All constants in this step may depend on the fixed $H_b$.
+
+\smallskip
+\noindent\textit{Uniform comparison and ties.}
+Project each vertex of a port tree or its attached binary tree to its
+vertex of $H_b$, and each path vertex to its position on the corresponding
+edge. For a list $F$ of at most $k$ unit insertions let $\widehat F$
+short their projected endpoints in the metric network. With $G_n$ the
+unweighted graph and $K_b(\widehat F)$ the resulting client-pair cost,
+we have, uniformly over the lists,
+\begin{equation}\label{eq:scale}
+ d^{-5}K(G_n+F)=K_b(\widehat F)+o(1).
+\end{equation}
+Here is a flow justification that also covers multiple insertions
+meeting the same tree. Divide all unit resistances by $d$. Contract
+the trees to their vertices and give each new link resistance zero.
+Resistances can only decrease. Conversely a minimum-energy unit flow
+between projected vertices can be expressed as a convex combination
+of simple paths, keeping zero lengths in the graph. Indeed one may
+cancel directed cycles without increasing energy, then decompose
+the remaining flow into paths. Equivalently, a flow on the contracted
+network first lifts through the zero-length components at no cost.
+Lift each simple path through the trees by paths between its ports,
+including the prescribed source and sink. A simple path visits each
+projected tree vertex at most once. The sum of the tree diameters is
+$O(\log d/d)$ in the rescaled units, and the new links cost at most
+$k/d$ along each path. By convexity the added energy of the lifted
+mixture is at most this same bound on the added length. If the
+projections agree even before any short, routing inside a tree suffices;
+if they only agree after identification, retain the zero-length links
+in the path lift as above.
+Thus the scaled pairwise resistances differ by $O(\log d/d)$.
+Each client represents $d^2+O(d)$ vertices; the other $O(d)$ vertices
+have bounded scaled resistance to every vertex by the original graph
+distances. Summing proves \eqref{eq:scale}.
+
+Finally, from any sequence of exact greedy traces as $n\to\infty$,
+pass to a subsequence on which each projected endpoint converges
+and the order of the finitely many marks on each edge is fixed.
+Metric costs after each prefix converge to the costs of the limiting
+shorts, including coincident endpoints. In fact on a fixed marked
+multigraph a unit-flow energy is minimized over the compact convex
+hull of simple path flows just described. It is continuous in all
+nonnegative lengths, since changing lengths changes every such
+energy by at most the sum of the absolute changes. Zero-length
+segments implement the limiting identifications.
+
+Inductively, the limiting endpoints at the next step must realize
+a maximizing pair of current blocks, unique except possibly at the
+last step. To see this, choose
+representative vertices in the two port trees of that pair. Their
+unit link is missing for large $d$: original paths have length
+tending to infinity and any previous insertion between those trees
+would already have identified the two blocks in the limit.
+Comparison with this link in \eqref{eq:scale} shows that the
+limiting choice attains the positive metric maximum. The preceding
+interior-point argument forces a maximizing vertex pair, proving the
+induction and determining the gain even at a tied last step.
+The prescribed comparison shorts are similarly realized by links
+between representatives. Redundant identifications, if any, may be
+dropped and the budget filled arbitrarily. Since the optimum gains
+at least as much as this comparison, every subsequential limiting
+ratio is at most $g/o+\xi/2$. In particular no sequence of tie
+resolutions can violate $g/o+\xi$ at arbitrarily large orders.
+\end{proof}
+
+\section{A decreasing schedule of marginal gains}\label{sec:repeat}
+A sequence of auxiliary pairs does more than repeat independent low-value
+choices. Each identification removes part of the contrast on the complete
+bipartite graph. The next pair can then attract the greedy rule at a
+lower gain. Here we choose the couplings so that this effect is
+stronger early in the sequence.
+
+\begin{theorem}\label{thm:repeat}
+Put $a=\pi/6$ and let $B>0$ be the unique solution of
+\[
+ \frac{B(1+2B)}{1+B}=2a(\tan a-a).
+\]
+Then
+\[
+ \limsup_{k\to\infty}\rho_k
+ \ \le\ \frac{1+2B}{2}\,\frac{\sin(2a)}{2a}
+ \ <\ 0.4578 .
+\]
+The bound also holds with the limit superior over graph orders
+taken first, for each fixed budget.
+\end{theorem}
+
+\subsection{The finite schedule}
+Take the complete bipartite graph on $P_1,\ldots,P_k$ and
+$N_1,\ldots,N_k$ with conductances $1/k^2$. Add $k-1$ pairs
+$u_j,v_j$ indexed by $0\le j<k-1$. Join $u_j$ to all $P_i$ and
+$v_j$ to all $N_i$, each link of conductance $2/(kt_j)$.
+Use a single signal with values $1/2,-1/2$ on the two sides and
+$D_j/2,-D_j/2$ on the auxiliary pairs. Define
+\[
+ b=\frac{k-1}{1+2\sum_{j=0}^{k-2}1/t_j},\qquad
+ m_j=\frac{1}{1+\sum_{i<j}1/t_i}\qquad(0\le j\le k-1).
+\]
+Assume $1<t_0\le\cdots\le t_{k-2}$ and $t_0>2b$. Write
+\[
+ \gamma_j=\frac{m_j}{\sqrt{(t_j+m_j)(2b+m_j)}}\qquad(0\le j<k-1).
+\]
+\begin{proposition}\label{prop:finite}
+For this choice of $b,t_j,\gamma_j$, the gain ratio satisfies
+\begin{equation}\label{eq:repeat-bound}
+ \rho_k\le
+ \frac{1}{2b+1}\sum_{j=0}^{k-1}
+ \prod_{i<j}\frac{1-\gamma_i}{1+\gamma_i}.
+\end{equation}
+The upper bound plus any positive error holds for examples of every
+sufficiently large order, uniformly in the tie rule.
+\end{proposition}
+\begin{proof}
+To see the electrical decomposition, write $p,n$ for the mean
+potentials on the two sides. The energy is the sum of $(p-n)^2$,
+the squared deviations within the two sides multiplied by
+$(1+2\sum 1/t_j)/k$, and
+\[
+ \sum_j\frac2{t_j}\big((u_j-p)^2+(v_j-n)^2\big),
+\]
+where a letter in a square denotes its potential. Identifying
+$u_i,v_i$ replaces the corresponding summand by
+$(p-n)^2/t_i+4(u_i-(p+n)/2)^2/t_i$.
+After the first $j$ such identifications the resistance of the
+mean contrast is $m_j$. The resistance contribution from an
+individual side deviation is $b$, since the projection of a
+coordinate onto the mean-zero subspace has squared norm $1-1/k$.
+An unmerged auxiliary point has contribution $t_i/2$ relative to its
+side mean, and a merged point contributes $t_i/4$ relative to the
+midpoint. These contributions add for differences in orthogonal
+coordinates. In particular a pair across the two sides has resistance
+$m_j$ plus the two endpoint contributions.
+
+The matching of all $k$ pairs $P_iN_i$ has score exactly one. Indeed the squared energy
+distance to its block-constant space is at least one from the mean
+contrast alone, and one is attained by setting both sides to zero and
+preserving the deviations of all auxiliary points from their side means.
+We now specify the auxiliary contrasts. Start at $A_0=1$ and set
+\[
+ r_j(T)=\sqrt{\frac{T+m_j}{2b+m_j}},\quad
+ D_j=1-A_j+A_jr_j(t_j),\qquad
+ A_{j+1}=A_j(1-\gamma_j).
+\]
+Just before choice $j$, the projected side contrast is $A_j$ and
+the remaining auxiliary contrasts are $D_i-1+A_j$.
+Indeed the projection onto $u_j=v_j$ reduces the mean contrast
+by $m_j(D_j-1+A_j)/(t_j+m_j)=A_j\gamma_j$ and preserves the
+deviations of every unmerged pair. Merged potentials are zero by
+antisymmetry. Thus $u_jv_j$ has score $g_j=A_j^2/(2b+m_j)$, tying
+the cross-side core pairs.
+
+No future pair reaches this score. In fact the cap
+$1-A_j+A_jr_j(T)$ strictly decreases at step $j$ for $T\ge t_j$.
+For $T=t_j$, let $\alpha=m_j/(t_j+m_j)$ and $r=r_j(t_j)>1$.
+Then $m_{j+1}=m_j(1-\alpha)$, $\gamma_j=\alpha r<1$, and
+\[
+ \frac{r_{j+1}(t_j)}r
+ =\sqrt{\frac{1-\alpha^2}{1-\alpha^2r^2}}.
+\]
+The required inequality $(1-\alpha r)(r_{j+1}(t_j)-1)<r-1$
+reduces after squaring to
+$(1+\alpha)(1-\alpha r)<(1-\alpha)(1+\alpha r)$.
+For larger $T$, the ratio $(r_{j+1}(T)-1)/(r_j(T)-1)$ is
+nonincreasing: the negative logarithmic derivative of
+$\sqrt{(T+m)/(2b+m)}-1$ in $m$ equals
+\[
+ \frac{1+\sqrt{(2b+m)/(T+m)}}{2(2b+m)},
+\]
+which decreases in $T$. This proves the cap assertion.
+Every remaining auxiliary contrast is positive since $D_i>1$.
+
+For completeness, any mixed cross-side pair has potential difference
+equal to the arithmetic mean of its two full contrasts, and resistance
+equal to the arithmetic mean of their full resistances. Its score
+is bounded by the larger full score, strictly unless both contrasts
+are equal and both scores maximal. For endpoints on one side the
+core-core difference vanishes. If at least one is auxiliary, use
+half the larger contrast in absolute value. If the larger is an
+auxiliary contrast, its squared value is at most $g_j(t_i+m_j)$
+and the resistance is at least $t_i/2$. If the larger is a core
+contrast, its square is $g_j(2b+m_j)$ and the resistance is at
+least $b+t_i/2$. Both bounds give strict inequality since
+$t_i>1\ge m_j$. Against a merged point, a full contrast is halved
+while the resistance is strictly larger than one quarter of its
+full resistance, by the midpoint decomposition. Pairs of merged
+points have zero score.
+
+Replace $r_j(t_j)$ in the definition of $D_j$ by
+$(1+\epsilon)r_j(t_j)$ and replace $\gamma_j$ in the recurrence for
+$A_{j+1}$ by $(1+\epsilon)\gamma_j$. For each fixed $k$ all strict
+inequalities persist for sufficiently small $\epsilon>0$, and the
+designated pair now strictly wins at every auxiliary step.
+At the last step all maximizers have the same gain, tending to
+$g_{k-1}$. The transfer in Lemma~\ref{lem:transfer} applies; real
+conductances may first be approximated by rational ones by continuity
+of the finitely many response calculations and strict comparisons.
+Letting $\epsilon$ tend to zero gives a ratio at most $\sum_j g_j$.
+Finally $(2b+m_{j+1})/(2b+m_j)=1-\gamma_j^2$, so
+$g_{j+1}/g_j=(1-\gamma_j)/(1+\gamma_j)$ as claimed.
+\end{proof}
+
+\subsection{The fixed-budget threshold}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $k\ge3$ take all $t_j=t$ and let $t\to\infty$. The hypotheses
+hold for large $t$, $b\to k-1$, and each $\gamma_j\to0$.
+Thus \eqref{eq:repeat-bound} gives $\rho_k\le k/(2k-1)\le3/5$.
+The order assertion follows by first fixing $t$, then the strict
+perturbation, and finally the two scales of Lemma~\ref{lem:transfer}.
+
+For $k=2$ take $t_0=16$. The auxiliary resistance is $17$ and
+the across-side core resistance is $1+2b=25/9$. In particular
+$\gamma_0=3/(5\sqrt{17})$. Hence
+\[
+ \rho_2\le\frac{1}{25/9}
+ \left(1+\frac{1-\gamma_0}{1+\gamma_0}\right)
+ =\frac{2}{(5/3)(5/3+1/\sqrt{17})}<\frac{22}{35}.
+\]
+Indeed $\sqrt{17}<33/8$ makes the last denominator greater than
+$35/11$. Finally $e>65/24>35/13$ gives $22/35<1-1/e$.
+Again the bound up to any positive error holds at every sufficiently
+large order by Lemma~\ref{lem:transfer}.
+\end{proof}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\coordinate (u) at (-3,0); \coordinate (v) at (3,0);
+\coordinate (p1) at (-1.25,.73); \coordinate (p2) at (-1.25,-.73);
+\coordinate (n1) at (1.25,.73); \coordinate (n2) at (1.25,-.73);
+\draw (u)--(p1) (u)--(p2) (v)--(n1) (v)--(n2);
+\draw (p1)--(n2) (p2)--(n1);
+\draw[line width=1pt] (p1)--(n1) (p2)--(n2);
+\draw[densely dashed] (u) .. controls (-2.2,2.25) and (2.2,2.25) .. (v);
+\foreach \x in {p1,p2,n1,n2,u,v} \fill (\x) circle (1.6pt);
+\node[left] at (u) {$u_0$}; \node[right] at (v) {$v_0$};
+\node[above] at (p1) {$P_1$};\node[below] at (p2) {$P_2$};
+\node[above] at (n1) {$N_1$};\node[below] at (n2) {$N_2$};
+\end{tikzpicture}
+\caption{The terminal calculation for $k=2$. Each core edge has
+conductance $1/4$ and each auxiliary spoke $1/16$. The dashed arc
+is the first greedy short; the two heavy lines mark the comparison
+matching. They represent pairs of terminals, not candidate parallel
+edges in the final unweighted graph.}
+\label{fig:two}
+\end{figure}
+
+\subsection{Choosing the couplings}
+\begin{proof}[Proof of Theorem~\ref{thm:repeat}]
+Write
+\[
+ \mu(x)=2a\tan(a(1-x)),\qquad
+ y(x)=\frac1{2(1+2B)}\int_0^x\mu(s)^2\,ds,\qquad
+ C(x)=\frac{y(x)}{1-y(x)} .
+\]
+The equation defining $B$ gives $y(1)=B/(1+B)$ and $C(1)=B$.
+Here $0<B<0.054$, $\mu(0)<0.61$ and $C'(x)<1/4$.
+Also $C'$ decreases on $[0,1]$: for $x<1$,
+\[
+ \frac{C''}{2C'}=\frac{\mu'}{\mu}+\frac{y'}{1-y}<0
+\]
+since $-\mu'/\mu\ge2a$ and $y'/(1-y)<1/4$.
+Take $1/t_j=C((j+1)/k)-C(j/k)$ for $0\le j<k-1$.
+These choices have $t_j>4k>2b$ and increase with $j$.
+Now $m_j=1/(1+C(j/k))$ and $b/k\to1/(1+2B)$. Uniformly in $j$,
+\[
+ 2k\gamma_j=
+ \frac{\sqrt{2(1+2B)C'(j/k)}}{1+C(j/k)}+o(1)
+ =\mu(j/k)+o(1).
+\]
+Indeed $k/t_j=C'(j/k)+o(1)$ uniformly by continuity, and no
+division by $C'$ is required. Taking logarithms in the product of
+\eqref{eq:repeat-bound} gives a uniform Riemann sum since
+$\log((1-z)/(1+z))=-2z+O(z^3)$. Therefore the limiting right
+side of \eqref{eq:repeat-bound} is
+\[
+ \frac{1+2B}{2}
+ \int_0^1\exp\!\left(-\int_0^x\mu(s)\,ds\right)dx
+ =\frac{1+2B}{2}\int_0^1\frac{\cos^2 a}{\cos^2(a(1-x))}\,dx
+ =\frac{1+2B}{2}\frac{\sin(2a)}{2a}.
+\]
+For the numerical bound use that $2a(1/\sqrt3-a)$ decreases
+in $a$ near $\pi/6$ and insert
+$3.14159<\pi<3.14160$ and $1.73205<\sqrt3<1.73206$ in the
+defining equation, obtaining $B<0.053566$ and the stated estimate.
+\end{proof}
+
+\begin{remark}[Choosing the schedule]
+The tangent profile minimizes the limiting integral at this fixed
+total coupling $B$ within the continuous relaxation above. Indeed, any
+nonnegative profile $\nu$ obtained from another continuously differentiable
+increasing $C$ with the same endpoints has
+$\int_0^1\nu^2=\int_0^1\mu^2=2B(1+2B)/(1+B)$.
+Write $f(x)=\exp(-\int_0^x\mu)$. By the supporting line of the
+exponential function and interchange of integrals,
+\[
+ \begin{aligned}
+ \int_0^1\left[\exp\left(-\int_0^x\nu\right)-f(x)\right]dx
+ &\ge \int_0^1(\mu(s)-\nu(s))\int_s^1 f(x)\,dx\,ds\\
+ &= \frac{\cos^2 a}{2a^2}\int_0^1(\mu-\nu)\mu\,ds\ \ge\ 0.
+ \end{aligned}
+\]
+The identity uses the tangent antiderivative, and the last inequality
+is Cauchy--Schwarz. This comparison does not assert optimality among
+all networks or even among all choices of $B$.
+\end{remark}
+
+\section*{A finite verification}
+For two insertions, rescale the signal so the side contrast is
+$5/3$, and choose the auxiliary contrast $2577/625>\sqrt{17}$.
+The accompanying file \texttt{TerminalGain.lean} proves, for this
+rational perturbation, that the first maximizing unordered pair
+is uniquely $u_0v_0$. It verifies the minimum squared energy distances
+for the first choice, every second choice, and the comparison
+matching. The ratio of the greedy score to the matching score is
+exactly $25534809/40625000<22/35$. This is a verification of the
+six-terminal calculation. The realization, the transfer to simple
+graphs and the general-budget estimates are proved above.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+
+\bibitem{AK}
+M.~A. Achterberg and R.~E. Kooij,
+\href{https://doi.org/10.7155/jgaa.v30i1.3192}{\emph{On the
+non-submodularity of the problem of adding links to minimize the
+effective graph resistance}}, J. Graph Algorithms Appl. \textbf{30}
+(2026), no.~1, 109--132.
+
+\bibitem{Balic}
+N. Balic, \emph{Unbounded cost-ratio gaps and cost--gain separation
+for greedy Kirchhoff-index edge augmentation}, preprint,
+\arxiv{2612.14559v1} (2026).
+
+\bibitem{K2}
+E.~Choudhary, \emph{Kirchhoff-index augmentation II: Constant
+approximations with exact edge budgets}, companion manuscript, 2026.
+
+\bibitem{NWF}
+G.~L. Nemhauser, L.~A. Wolsey and M.~L. Fisher,
+\href{https://doi.org/10.1007/BF01588971}{\emph{An analysis of
+approximations for maximizing submodular set functions---I}},
+Math. Programming \textbf{14} (1978), 265--294.
+
+\end{thebibliography}
+\end{document}
+

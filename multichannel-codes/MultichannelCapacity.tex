@@ -130,8 +130,7 @@ $T,S,\lceil S/2\rceil$ admits a logarithm.
 \item[\rm (iv)] $S=Mk>0$ and either $\gcd(T,k!)=1$, or
 $2k+1=q^a$ for an odd prime $q$ and
 $T=q^b R$ with $q\nmid R$ and $\gcd(R,k!)=1$.
-In particular, the two-channel case holds whenever $T$ is an odd
-prime power.
+The two-channel case also holds whenever $T$ is any prime power.
 \item[\rm (v)] $M\ge3$, $S=r(M-2)$ with $r$ a positive divisor
 of $M$, and at least one of $M-2,T$ admits a logarithm.
 \end{enumerate}
@@ -635,7 +634,35 @@ only half the excess, rounded up.
 
 \section{Lifting through a prime power}\label{sec:lift}
 
-\begin{proof}[Proof of Theorem~\ref{thm:lower}\textup{(iv)}]
+
+\begin{lemma}[Finite multiplicative labels]\label{lem:twist}
+Let $A$ be a finite abelian group, written multiplicatively,
+and $\eta:\{1,\ldots,k\}\to A$ satisfy $\eta(ij)=\eta(i)\eta(j)$
+whenever $ij\le k$. Assume $p$ tends to infinity through primes
+as in Section~\ref{sec:column}, with $k\le T$. There is a map
+$\delta:Q\to A$ such that
+\begin{equation}\label{eq:twist}
+ \delta(jz)=\eta(j)\delta(z)\qquad(1\le j\le k)
+\end{equation}
+simultaneously for all but $o(n)$ elements $z\in Q$.
+\end{lemma}
+
+\begin{proof}
+Decompose $A$ into finitely many cyclic factors. For a factor of
+order $m$ with generator $g$, let $\eta_0$ be the corresponding
+component of $\eta$. Assign a coordinate of Lemma~\ref{lem:char}
+with targets $\log_g\eta_0(\ell)/m$ on the primes $\ell\le k$,
+using zero for any unused primes. Identify $H_p$ with $Q$.
+For the resulting coordinate $\chi$, represented in $[0,1)$,
+put $\delta_0(z)=g^{\lfloor m\chi(z)\rfloor}$. The character shift
+under $j$ differs from $\log_g\eta_0(j)/m$ by $o(1)$.
+Thus the desired identities hold componentwise whenever $\chi(z)$
+avoids the grid $i/m$ by more than the maximum approximation error.
+Equidistribution excludes only $o(n)$ values in each of the
+finitely many factors. The trivial target is immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}\textup{(iv)} for $S=Mk$]
 Let $U=2k+1$, so $D=MU$. Use the primes and notation of
 Section~\ref{sec:column}, but now take $L=UTp$ and use the
 representation $\Z_{UT}\times\F_p$. If needed, discard the finitely
@@ -664,22 +691,9 @@ $j=q^v u$ with $q\nmid u$ and define
  \eta(j)=u^{1-q^b}\pmod{q^{a+b}}.
 \end{equation}
 This function is multiplicative on products in range and takes
-values among units. There is a map
-$\delta:Q\to(\Z_{q^{a+b}})^\times$ such that
-\begin{equation}\label{eq:twist}
- \delta(jz)=\eta(j)\delta(z)\qquad(1\le j\le k)
-\end{equation}
-simultaneously for all but $o(n)$ values of $z$. To see this,
-choose a generator $g$ of the unit group, which is cyclic of order
-$m=\varphi(q^{a+b})$ for odd $q$. Apply Lemma~\ref{lem:char}
-to $H_p\simeq Q$ with one coordinate $\chi$ and prime targets
-$\log_g\eta(\ell)/m$ for $\ell\le k$, adding the prime $2$ with
-zero target when $k=1$. With $\chi(z)$ represented in $[0,1)$,
-take $\delta(z)=g^{\lfloor m\chi(z)\rfloor}$. For each of the
-finitely many $j$, the character shift differs from
-$\log_g\eta(j)/m$ by $o(1)$. The equations therefore hold whenever
-$\chi(z)$ avoids the endpoints $i/m$ by more than the maximum
-error; equidistribution excludes only $o(n)$ choices of $z$.
+values among units. By Lemma~\ref{lem:twist}
+there is a map $\delta:Q\to(\Z_{q^{a+b}})^\times$ satisfying
+\eqref{eq:twist} for all but $o(n)$ choices of $z$.
 
 For each good $z$ use all the steps
 \begin{equation}\label{eq:steps}
@@ -725,6 +739,57 @@ are $n$ pure words per row and $2Tn+o(n)$ mixed templates, and
 $B_i=kN$. This gives \eqref{eq:target} since $L=UTp$ and
 $D=MU$. For $M=2$ and odd prime power $T$, we have
 $k=(T-1)/2$ and $U=T$, so the second construction applies.
+\end{proof}
+
+
+\begin{proposition}\label{prop:dyadic}
+For $M=2$ and $T=2^a$ with $a\ge1$, equality \eqref{eq:conj}
+holds.
+\end{proposition}
+
+\begin{proof}
+The case $a=1$ is included in Theorem~\ref{thm:lower}(i).
+Suppose $a\ge2$. Take $L=T^2p$ with the primes and square
+representatives of Section~\ref{sec:column}. Use pure steps
+$(T,z)$ for all $z\in Q$ in each row. Their sign pairs have
+precisely the first coordinates divisible by $T$ and nonzero
+second coordinates.
+
+Write $1\le j<T$ as $j=2^v u$ with $u$ odd. We apply
+Lemma~\ref{lem:twist} with target $(\Z_{T^2})^\times$, which need
+not be cyclic, and with
+\[
+ \eta(j)=u^{1-2^{a-1}}\pmod{T^2}.
+\]
+For every good $z$ and $0\le l<T$ use the step
+$((1+2l)\delta(z),z)$ twice, once with all $S=T-1$ units of
+excess on each of the two rows. Normalizing the first coordinate
+of a resource by $\delta$ of its second coordinate as above gives
+\[
+ \big(2^v u^{2^{a-1}}(1+2l),jz\big).
+\]
+The first coordinate is not divisible by $T$. If two such resources
+agree in one row then $v=v'$, and after dividing by $2^v$ the
+modulus is $2^{2a-v}$. Every odd square is $1$ modulo $8$, so
+successive squaring gives $u^{2^{a-1}}\equiv1\pmod{2^{a+1}}$.
+Since $2a-v\ge a+1$, we obtain $l=l'\pmod{2^a}$, hence $l=l'$.
+
+After cancellation suppose $u\ne u'$. Factoring a difference of
+successive squares gives
+\[
+ v_2\big(u^{2^{a-1}}-(u')^{2^{a-1}}\big)
+  = v_2(u-u')+v_2(u+u')+a-2.
+\]
+Indeed each of the $a-2$ factors that is a sum of two odd squares
+has valuation one. Of $u-u'$ and $u+u'$ exactly one has valuation
+one. Congruence of the powers modulo $2^{2a-v}$ therefore forces
+$u\equiv\pm u'\pmod{2^{a+1-v}}$. But both positive odd parts
+are less than $2^{a-v}$, excluding either congruence for unequal
+values. Thus $u=u'$, and the second coordinate determines $z$.
+
+Each row has $n$ pure words and $Tn+o(n)$ unbalanced templates
+with excess on that row. Since $D=2T$ these are the counts in
+\eqref{eq:target}.
 \end{proof}
 
 \section{A path decomposition for unequal row lengths}\label{sec:path}

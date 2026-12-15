@@ -1,0 +1,1176 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Scl}{\mathcal S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\title[Finite-energy Pauli partners]{Finite-energy Pauli partners for every\\ finite family of quadratures}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+For every finite family of one-dimensional quadratures and every
+$1\le s<3/2$, there are orthogonal unit vectors in
+$\operatorname{Dom}(1+Q^2+P^2)^{s/2}$ with identical probability laws
+in the prescribed directions. In particular the two states have finite
+oscillator energy. This addresses the energy question left by Fang and
+Hou after their nonuniqueness theorem in $L^2$. We correct both states
+at once. Finite trigonometric polynomials correct the density in one
+view; systems of displaced copies pair the correction packets in each
+other view. A moment adjustment and a decomposition into finite
+differences close the compatibility conditions between views. A
+variable regularization near common zeros keeps the cost of each
+correction summable in the oscillator norm.
+\end{abstract}
+\maketitle
+
+\section{The question and result}
+Put $Qf(x)=xf(x)$ and $Pf=-\ii f'$ on the real line. Use the usual
+self-adjoint realizations, defined by closure from the Schwartz space
+$\Scl(\R)$. A quadrature is $aQ+bP$ with real $(a,b)\ne(0,0)$.
+Its law in a unit vector $f$ is the measure
+$E\mapsto\la f,\mathbf 1_E(aQ+bP)f\ra$.
+For $s\ge0$ write
+\[
+ \|h\|_{\HH^s}=\|(1+Q^2+P^2)^{s/2}h\|_2.
+\]
+We use the positive self-adjoint harmonic oscillator and denote the
+domain with this norm by $\HH^s$. In particular
+$\|h\|_{\HH^1}^2=\|h\|_2^2+\|xh\|_2^2+\|h'\|_2^2$.
+
+\begin{theorem}\label{t:main}
+For every finite set of quadratures and every $1\le s<3/2$ there
+exist orthogonal unit vectors $f,g\in\HH^s$ with the same law for
+each quadrature in the set.
+\end{theorem}
+Consequently no finite choice of homodyne angles determines all
+finite-energy pure states. Equivalently, fractional Fourier intensities
+at finitely many orders do not suffice in this class. There are also
+orthogonal finite-energy initial states giving equal position densities
+at any prescribed finite set of times for the free evolution
+$U(t)=\exp(-\ii tP^2/2)$, since $U(t)^*QU(t)=Q+tP$.
+The theorem puts no common upper bound on the energies as the family
+changes. It does not assert the Schwartz property, a reflection
+relation between the partners, or a sharp regularity threshold.
+
+Fang and Hou \cite{FH} give orthogonal reflection partners for every
+finite family in $L^2$. They ask in Section~5.4 about finite energy and
+Schwartz regularity. The distinction matters: their oscillatory
+repair uses a square wave and does not control derivatives or moments.
+Earlier nonuniqueness results include three arbitrary directions and
+angle differences rational in units of $\pi$ \cite{CHST}, and finite families with
+rational cotangents \cite{AJ}. By contrast, suitable measurements
+give uniqueness within classes such as finite Hermite expansions
+\cite{Jaming}. Theorem~\ref{t:main} imposes neither arithmetic
+conditions on the directions nor finite spectral support on the states.
+
+\subsection{Outline}
+We iterate on a pair of Schwartz functions $f,g$. Their signed
+density in each view is the difference of their squared moduli there.
+An update has to cancel a prescribed small signed density while
+creating almost no signed density elsewhere. Merely putting a
+correction at high frequency separates it from the old signal in
+another view, but does not eliminate its own intensity. We do the
+following instead.
+\begin{enumerate}
+\item In a selected view, a trigonometric polynomial in a fast
+variable adds a finite family of modulated packets. The two updated
+values have equal moduli up to a high-order error. Each new frequency
+is either confined to one component or has a constant unimodular
+ratio between components. The latter packets already balance in every
+other view.
+\item For the one-component packets, construct displaced copies.
+In every other view they occur in opposite pairs of equal modulus,
+with distinct pairs far apart. In the selected view, the extra copies
+occur in groups that balance as coherent sums. The mechanism uses
+finite differences and an elementary identity for trigonometric
+polynomials. The necessary low moments are reset by a finite-dimensional
+perturbation after each step.
+\item The most expensive corrections are near small values of both
+signals. A spatially varying scale, estimated by integrating the
+derivative of an arctangent, permits frequencies slightly larger than
+$\eps^{-1}$ with an $L^2$ cost close to $\eps^{3/2}$. This is the
+source of the exponent in the theorem.
+\end{enumerate}
+There are finitely many packets in each step, bounded in number
+independently of $\eps$. Constants can depend on the prescribed
+directions and on $s$.
+
+\section{Coordinates for the measurements}\label{s:coords}
+A nonzero rescaling of an observable just rescales its law. Remove
+repetitions and enlarge the family if necessary so its $m\ge2$
+directions are distinct. Put $d=m-1$. We index the directions by a
+finite subset $S$ of $\R\cup\{\infty\}$:
+\[
+ X_j=P+jQ,\quad V_j=\F C_j\quad(j\in\R),\qquad
+ X_\infty=Q,\quad V_\infty=I.
+\]
+Here $C_j h(x)=e^{\ii jx^2/2}h(x)$ and
+$\F h(y)=(2\pi)^{-1/2}\int e^{-\ii xy}h(x)\,dx$. Thus
+$V_j^*QV_j=X_j$ and the signed density in view $j$ is
+\[
+ D_j(f,g)=|V_jf|^2-|V_jg|^2 .
+\]
+An update written in coordinates $j$ is pulled back by $V_j^*$.
+
+Write $W_{u,v}h(x)=e^{\ii vx}h(x-u)$. In view $j$, a displacement
+$(u,v)$ moves the center in view $k$ by
+$\lambda_{kj}(u,v)$, the first coordinate of $M_kM_j^{-1}(u,v)^t$,
+where
+\[
+ M_j=\begin{pmatrix}j&1\\-1&0\end{pmatrix},\qquad M_\infty=I.
+\]
+In fact $V_kV_j^*W_{u,v}$ equals
+$W_{M_kM_j^{-1}(u,v)^t}V_kV_j^*$ up to a constant phase, by the
+translation and modulation rules for $\F$ and $C_j$. Write
+$\lambda_{kj}(u,v)=a_{kj}u+b_{kj}v$. We have
+$\lambda_{jj}(u,v)=u$, and $b_{kj}\ne0$ for $k\ne j$. In particular
+there is a vector $v_{kj}$ with first coordinate 1 and
+$\lambda_{kj}(v_{kj})=0$, and
+$\lambda_{ij}(v_{kj})\ne0$ for $i\ne k$. Later we use products
+of displacements; their order affects only a constant phase.
+
+For $k\ne j$, the transformation $V_kV_j^*$ is a Fourier transform
+with fixed quadratic phases on the input and output, and a fixed
+nonzero dilation. For finite distinct $j,k$, this follows by evaluating
+the Fresnel kernel of $\F C_{k-j}\F^*$; for an infinite index it is
+immediate. Equivalently, the kernel is a constant times
+$\exp(\ii(\alpha x^2+\beta xy+\gamma y^2))$ with real constants
+and $\beta\ne0$. The Fresnel formula follows by inserting a Gaussian
+factor $e^{-\eta t^2}$ in the middle integral and letting $\eta$
+decrease to zero, using the complex Gaussian integral and dominated
+convergence on Schwartz inputs.
+
+\subsection{A localization estimate}
+We write $\la x\ra=(1+x^2)^{1/2}$. Suppose $p$ is supported in
+$[-CR,CR]$, $U\ge R\ge1$, and
+$\|p^{(r)}\|_\infty\le C_r U^r$ for all required $r$. Then
+\begin{equation}\label{e:tail}
+ |V_kV_j^*W_{u,v}p(y)|
+ \le C_N R(1+|y-\lambda_{kj}(u,v)|/U)^{-N}
+ \quad(k\ne j).
+\end{equation}
+Indeed, remove the displacement and integrate by parts $N$ times in
+the Fourier transform of the input times the fixed chirp. Its $N$th
+derivative has $L^1$ norm at most $C_N R U^N$. This estimate will
+separate different groups of packets, not different members of a
+group. Within a group the cancellations below are algebraic.
+
+\section{A uniform finite moment correction}\label{sec:momentreset}
+
+Write $X_j=u_j Q+v_j P$ in the coordinates above. Put $l=m-2$.
+For $a+b\le l$ let $S_{ab}$ be the average of the words consisting
+of $a$ copies of $Q$ and $b$ of $P$, with $S_{00}=I$, and set
+\[
+ \mathcal M(f)=(\langle f,S_{ab} f\rangle)_{a+b\le l}.
+\]
+The entries are real since each reversed word occurs with the same
+weight. For any pair of Schwartz functions define the measured
+defects $D_j=|V_jf|^2-|V_jg|^2$. Then
+\[
+ \int x^kD_j(x)\,dx
+ =\sum_{a+b=k}\binom{k}{a}u_j^a v_j^b
+             (\mathcal M(f)-\mathcal M(g))_{ab},
+ \qquad 0\le k\le l.
+\]
+Indeed the right side is the expansion in words of the difference
+of expectations of $X_j^k$. A nonzero real homogeneous binary form
+of degree $k$ cannot vanish in more than $k$ projective directions,
+as follows by dehomogenizing in a chart containing the given finite
+set. Thus the displayed linear evaluation maps are injective,
+with bounded left inverses. In particular
+\begin{equation}\label{eq:momentcontrol}
+ |\mathcal M(f)-\mathcal M(g)|
+ \le C\max_{j}\int (1+|x|)^l|D_j(x)|\,dx.
+\end{equation}
+Equality of the moment vectors is equivalent to vanishing of all
+these moments of the defects.
+
+\begin{lemma}\label{lem:momentreset}
+There exist orthogonal unit Schwartz pairs $f_T,g_T$, for all
+sufficiently large $T$, with identical moment vectors and with
+measured defects decreasing faster than any inverse power of $T$
+in each fixed Schwartz seminorm. There are fixed compactly
+supported smooth functions $\xi_1,\ldots,\xi_N$, $N=(l+1)(l+2)/2$,
+and $\rho_*>0$ independent of $T$, with the following property.
+If $f,g$ are Schwartz,
+$\|f-f_T\|_2<\rho_*$ and
+$|\mathcal M(f)-\mathcal M(g)|<\rho_*$, then one can replace $f$
+by $f+\sum_i c_i\xi_i$ to make the moment vectors equal, where
+$c\in\mathbb R^N$ and
+$|c|\le4|\mathcal M(f)-\mathcal M(g)|$.
+\end{lemma}
+
+\begin{proof}
+Choose a smooth compactly supported $\phi$ of norm $1/\sqrt2$
+agreeing on $l+1$ disjoint open intervals with nonzero constant
+multiples of $e^{\mathrm i r x}$, respectively for
+$r=0,\ldots,l$. One obtains it using cutoffs with disjoint supports
+and a final normalization. The functions $Q^aP^b\phi$,
+$a+b\le l$, are complex-linearly independent: restriction of a
+putative relation to each interval gives a polynomial identity
+in $x$ with coefficients polynomial in $r$ of degree at most $l$.
+All those coefficients vanish by the $l+1$ choices of $r$.
+The commutator $[Q,P]=\mathrm i I$ expresses each $S_{ab}$ as
+$Q^aP^b$ plus terms of lower total degree, so $S_{ab}\phi$ are
+also independent. List these operators as $S_1,\ldots,S_N$.
+Inverting the real Gram matrix gives fixed real linear
+combinations $\xi_i$ of $S_j\phi$ such that
+\[
+ 2\operatorname{Re}\langle S_j\phi,\xi_i\rangle=\delta_{ji}.
+\]
+
+Choose $y\ne0$ and $\eta$ with $u_j y+v_j\eta\ne0$ for every $j$.
+Set $\psi_T(x)=e^{\mathrm i T\eta x}\psi(x-Ty)$ for a fixed smooth
+compactly supported $\psi$ of norm $1/\sqrt2$, and take
+$f_T=\phi+\psi_T$, $g_T=\phi-\psi_T$. For large $T$ the two
+summands have disjoint supports; hence the asserted orthogonality,
+norms and equality of moments follow by locality of all the
+operators $S_j$. In a measured coordinate the defect is four times
+the real part of the product of one fixed Schwartz profile with
+the conjugate of a profile translated by $T(u_jy+v_j\eta)$ and
+modulated at frequency $O(T)$. At each point at least one profile
+is being evaluated at distance $\gtrsim T$ from zero. Leibniz'
+rule and rapid decay, absorbing any fixed polynomial weights
+and derivative costs, give the asserted seminorm estimates.
+The individual profiles $V_j f_T,V_jg_T$ themselves have weighted
+supremum norms of derivatives of order $q$ with weight
+$(1+|x|)^p$ bounded by $C_{p,q}(1+T)^{p+q}$.
+
+Write $Xc=\sum_i c_i\xi_i$. The exact change in the moment vector
+is $A(f)c+\mathcal M(Xc)$, where
+\[
+ A(f)_{ji}=2\operatorname{Re}\langle f,S_j\xi_i\rangle.
+\]
+This way of writing the derivative is essential: its distance from
+$A(f_T)=I$ is bounded by $C\|f-f_T\|_2$, without a derivative
+or a moment of $f-f_T$. Here $S_j\xi_i$ is supported away from
+$\psi_T$. For sufficiently small fixed $\rho_*$ we have
+$\|A(f)^{-1}\|\le2$. If $w=\mathcal M(f)-\mathcal M(g)$, solve
+\[
+ c=-A(f)^{-1}\big(w+\mathcal M(Xc)\big).
+\]
+The quadratic term is bounded by $C|c|^2$ and has Lipschitz
+constant at most $C'r$ on a ball of radius $r$. By decreasing
+$\rho_*$ further, the right side maps the closed ball of radius
+$4|w|$ into itself and has Lipschitz constant at most $1/2$ there.
+This proves the claim by contraction, including $w=0$. Each fixed
+Schwartz seminorm of the correction is consequently bounded by
+a constant times $|w|$.
+\end{proof}
+
+\paragraph{Orthogonality at the limit.}
+Suppose $f,g$ of finite oscillator energy are obtained sufficiently
+close in $L^2$ to $f_T,g_T$, respectively, and all their measured
+densities agree. They are linearly independent, and equality of
+their norms follows by integration. The self-adjoint rank-two
+operator $ff^*-gg^*$ has trace zero and hence is of the form
+$\lambda(uu^*-vv^*)$, $\lambda>0$, for orthonormal $u,v$ in the
+span of $f,g$. Its expectation against the spectral projection
+of any measured quadrature on any Borel set is zero by hypothesis,
+so $u,v$ have the same measured laws. Both retain the prescribed $\HH^s$ regularity
+when $f,g\in\HH^s$, because this domain is linear. This argument requires no
+passage of higher moments to the limit.
+
+
+\section{Compact difference decomposition}\label{sec:compactdifferences}
+
+Write $T_h F(x)=F(x-h)$ and $\Delta_h=I-T_h$. The following
+construction uses fixed translations, independent of the input.
+All Sobolev orders below are nonnegative integers.
+
+\begin{lemma}\label{lem:compactdifferences}
+Fix $d\ge1$. Put $a_i=4^{i-d}$ and $b_i=\sqrt{2}\,a_i$ for
+$i=1,\ldots,d$. Every real smooth $F$ supported in $[-1,1]$
+with
+\[
+ \int x^j F(x)\,dx=0\qquad(0\le j<d)
+\]
+admits a decomposition
+\[
+ F=\sum_{h\in\prod_{i=1}^d\{a_i,b_i\}}
+       \Delta_{h_1}\cdots\Delta_{h_d}A_h,\qquad
+ \|A_h\|_{H^s(\mathbb R)}\le C_{d,s}\|F\|_{H^{s+d}(\mathbb R)}.
+\]
+The $A_h$ are real smooth functions, supported in $[-C_d,C_d]$,
+and depend linearly on $F$. For each $h$ the $2^d$ subset sums
+are separated by at least $c_d=4^{1-d}$.
+\end{lemma}
+
+\begin{proof}
+We describe a reduction from $D$ vanishing moments to $D-1$
+for $D\ge1$. The input support is now allowed to lie in any
+fixed compact interval, and $a>0$ is fixed; put $b=\sqrt{2}\,a$.
+Periodize $F$ on the circle of length $a$:
+\[
+ f=P_a F,\qquad P_a F(x)=\sum_{j\in\mathbb Z}F(x+ja).
+\]
+On one period only a bounded number of translates can contribute.
+Applying Cauchy--Schwarz to each derivative and integrating shows
+that $P_a$ is bounded from each such compactly supported $H^s$
+space to $H^s$ of the circle. Here and below, for fixed period,
+the norms using derivatives through order $s$ and the Fourier
+weights $(1+|k|^2)^s$ in the squared norm are equivalent by Parseval.
+
+The function $f$ has zero mean. Solve $f=\Delta_b\phi$ on
+the circle with $\widehat\phi(0)=0$ and
+\[
+ \widehat\phi(k)=\frac{\widehat f(k)}
+             {1-\exp(-2\pi\mathrm i k\sqrt{2})},\qquad k\ne0.
+\]
+If $p$ is the nearest integer to $k\sqrt{2}$, then
+$|k\sqrt{2}-p|\ge 1/(4|k|)$ by
+$|2k^2-p^2|\ge1$. Since $|\sin\pi x|\ge2|x|$ for $|x|\le1/2$,
+we have $\|\phi\|_{H^s}\le C_s\|f\|_{H^{s+1}}$.
+In particular the Fourier coefficients and their polynomial
+multiples are summable, and conjugate symmetry shows that $\phi$
+is real and smooth.
+
+Choose a real $\chi\in C_c^\infty(\mathbb R)$ with $P_a\chi=1$,
+by dividing a nonnegative compactly supported bump by its strictly
+positive periodization. Then $B=\chi\phi$ is a compact lift of
+$\phi$, with integral zero. Its $H^s$ norm is controlled by that
+of $\phi$ on the circle, by the product rule on finitely many
+periods. Modify $B$ by adding $\Delta_a C$ so that the resulting
+$B$ has zero moments of orders $0,\ldots,D-2$. Indeed,
+\[
+ \int x^k\Delta_a C(x)\,dx
+  =\int \big(x^k-(x+a)^k\big) C(x)\,dx .
+\]
+For $k\ge1$ the polynomial on the right has degree $k-1$ and
+leading coefficient $-ka$. Thus finitely many moments of $C$ are
+prescribed by a triangular linear system. These moments can be
+realized using fixed smooth functions supported in $(-1,1)$:
+invert the Gram matrix of the requisite monomials against a
+nonnegative smooth bump positive on an interval. The coefficients
+of this correction are bounded by $C_D\|B\|_2$ with constants
+allowed to depend on $a$ and the support interval, by Cauchy--Schwarz.
+No change to $P_a B$ results, and no modification is needed for $D\le2$.
+
+Now $H=F-\Delta_bB$ has $P_aH=0$ and its first $D$ moments
+zero. Put
+\[
+ A(x)=\sum_{k\ge0}H(x-ka).
+\]
+To the right of the support interval of $H$ this is the zero
+periodization, and to the left it is empty. On that interval
+the sum has bounded overlap, giving the required $H^s$ estimate
+for $A$ from that for $H$. We have $\Delta_a A=H$, so the
+triangular identity shows that $A$ too has its first $D-1$
+moments zero. This proves $F=\Delta_a A+\Delta_b B$ with
+controlled support and a loss of one derivative.
+
+Iterate at $a=a_1,\ldots,a_d$. Each intermediate support interval
+can be fixed in advance, since the cutoffs and steps are fixed.
+Finally, two different subsets with largest differing index $i$
+give sums differing by at least
+\[
+ a_i-\sqrt2\sum_{j<i}a_j
+   = (1-\sqrt2/3)a_i+(\sqrt2/3)a_1\ge a_1 .
+\]
+\end{proof}
+
+
+
+\section{Scales and smooth approximation}\label{s:scales}
+Fix $s$ as in the theorem and choose $0<\tau<1/40$ with
+\begin{equation}\label{e:budget}
+ s(1+3\tau)<3/2-4\tau .
+\end{equation}
+Use the constants
+\[
+ \rho=\frac{\tau}{1000(m+1)},\quad \mu=\rho/100,\quad
+ B>100/\mu,\quad H=1000B,\quad K>100H/\rho .
+\]
+Take $B,K$ to be integers. No parameter here changes with the stage.
+For a small positive $\eps$ write
+\begin{equation}\label{e:scales}
+ R=\eps^{-\rho},\quad L_i=\eps^{-1-i\tau}\ (0\le i\le3),\qquad
+ \delta=\eps^8,\qquad \eta=\eps^{10\rho}.
+\end{equation}
+Constants in $\lesssim$ and $O(\cdot)$ are independent of $\eps$
+and of the stage. They may depend on the fixed parameters,
+cutoffs and derivative orders.
+
+We maintain exact equality of the polynomial moments through degree
+$d-1$ as above, and for $j\in S$ and $h=V_j f,V_jg$ require
+\begin{align}
+ \|D_j(f,g)\|_\infty&\le\eps^{100}, \label{e:initiald}\\
+ \|\la x\ra^q h^{(r)}\|_\infty
+   &\le\eps^{-\mu(1+q+r)}\qquad(q+r\le K). \label{e:initials}
+\end{align}
+Small signed densities do not mean small individual signals. The
+next stage uses $\eps^B$. The large gap between these scales lets us
+work with a fixed finite list of seminorms.
+
+In one view replace $V_jf,V_jg$, for designing the correction only, by
+smooth compactly supported $F,G$ on $[-R,R]$. For $h=V_j f$ and
+its approximation $F$ we can arrange
+\begin{equation}\label{e:smooth}
+ \|\la x\ra^{m+4}(F-h)\|_\infty\le \eps^{10H},\qquad
+ \|F^{(r)}\|_\infty\lesssim_r R^{r+1}\quad(r\ge0),
+\end{equation}
+and similarly for $G$. Convolve with $R\zeta(Rx)$
+where $\zeta$ is Schwartz, has integral 1 and has all positive
+moments zero (use a smooth Fourier cutoff constant near zero).
+Taylor's formula to order $\lfloor K/2\rfloor-1$ gives unweighted
+error $O(R^{-\lfloor K/2\rfloor}
+\eps^{-\mu(1+\lfloor K/2\rfloor)})$. Multiply by a fixed cutoff
+scaled to be 1 on $[-R/2,R/2]$ and 0 off $[-R,R]$. On the larger
+interval the weight costs $O(R^{m+4})$; the discarded part of $h$
+is bounded in the weighted norm by
+$O(R^{m+4-K}\eps^{-\mu(K+1)})$. Differentiating the kernel and
+cutoff gives the other assertions. In particular there is no
+loss of derivatives from one stage to the next.
+
+Set $D=|F|^2-|G|^2$. Exact input moments imply
+\begin{equation}\label{e:smallmom}
+ \left|\int x^rD(x)\,dx\right|\lesssim\eps^{9H}\quad(0\le r<d),
+ \qquad \|D^{(r)}\|_\infty\lesssim_r \eps^{50}R^{r+1}\quad(r\ge0).
+\end{equation}
+For the second estimate use $\|D\|_\infty\le 2\eps^{100}$ and
+$\|D^{(2r)}\|_\infty\lesssim_r R^{2r+2}$. The interpolation
+$\|h^{(r)}\|_\infty\lesssim_r
+\|h\|_\infty^{1/2}\|h^{(2r)}\|_\infty^{1/2}$
+follows by evaluating a Taylor polynomial at $2r$
+equally spaced points and optimizing the spacing.
+
+\section{A local correction by trigonometric polynomials}\label{s:local}
+In one view a packet at frequency $\lambda$ means
+$e^{\ii\lambda x}p(x)$, with envelope $p$. In a pair of fields,
+a \emph{pure} packet is present in only one field, with sign $+$
+for the first field and $-$ for the second. A \emph{balanced}
+packet has coefficients $(p,\omega p)$ with $\omega$ a constant
+of modulus 1. It has zero signed density in every view by itself.
+In the selected view we may superpose many harmonics at the
+central location; their interference there is part of the construction.
+Write
+\[
+ U_1=L_0\eta^{-1},\qquad U_2=L_1\eta^{-2}.
+\]
+In particular $U_i/L_i\le\eps^{\tau/2}$ for $i=1,2$.
+
+\begin{lemma}[Local correction]\label{l:loop}
+Given $F,G$ as above and any fixed $c>0$, one can add finitely many
+packets to them with the following properties:
+\begin{enumerate}
+ \item Their frequencies are nonzero integer multiples of $cL_1$
+ or $cL_2$, with indices bounded independently of $\eps$. Each
+ frequency occurs once, counting a balanced pair as one packet.
+ The new signed density is $O(\eps^{5H})$ uniformly on the line.
+ \item All packets are balanced except four pure packets: one
+ positive and one negative at each scale, at indices 1 and 3
+ respectively. With $p_\nu$ their scalar envelopes and $\sigma_\nu$
+ their signs,
+ \[
+  \sum_\nu \sigma_\nu |p_\nu|^2=-D,\qquad
+  \|p_\nu^{(r)}\|_\infty\lesssim_r\delta U_1^r .
+ \]
+ \item All envelopes are supported on $[-2R,2R]$. At scale $i=1,2$
+ each envelope $p$ satisfies
+ \[
+  \|p^{(r)}\|_\infty\lesssim_r U_i^r,\qquad
+  \|p^{(r)}\|_2\lesssim_r\eps^{3/2-3\rho} U_i^r.
+ \]
+\end{enumerate}
+\end{lemma}
+We prove the lemma in the rest of this section.
+
+\subsection{A spatially varying scale}
+We may multiply $G$ by one constant of modulus 1, undoing this on
+the final second field. Put $a=(F+G)/2,\ b=(F-G)/2$, so that
+$D=4\Rea(\bar a b)$. Define
+\begin{equation}\label{e:guard}
+ T^2=|a|^2+|b|^2,\quad
+ u^2=\eps^3+\eps^2(|a'|^2+|b'|^2),\quad
+ W=(T^2+u^2)^{1/2},\quad h=u^2/W .
+\end{equation}
+These four nonnegative functions do not depend on that choice of
+phase. We have $u\ge\eps^{3/2}$, $u\lesssim\eps R^2$,
+$W\lesssim R$, and $\eps^3/R\lesssim h\le u$.
+On $[-2R,2R]$,
+\begin{equation}\label{e:hintegral}
+ \int h^2\lesssim \eps^3 R^6 .
+\end{equation}
+In fact, let $M=\sup u$ and let $y$ run through the four real
+components of $a,b$. Then
+\[
+ h^2\le\eps^3+\eps^2\sum_y |y'|^2\frac{M^2}{y^2+M^2},\qquad
+ \int |y'|^2\frac{M^2}{y^2+M^2}
+  =-M\int y''\arctan(y/M)\lesssim M R^4.
+\]
+The last integrals are over the line. This proves
+\eqref{e:hintegral}, including the contribution of broad regions
+where the signals and their derivatives are both small.
+
+We say a smooth function $p$ has \emph{size $w$ at scale $L$} if
+$|p^{(r)}(x)|\lesssim_r w(x)L^r$ for every required $r$.
+Products multiply the sizes at the larger scale; reciprocals invert
+them when the modulus is bounded below by a constant times the
+stated size, by repeated differentiation. The positive functions
+$u,W,h$ are of their own sizes at scale $L_0$; $a,b$ are of size
+$W$ there. Indeed $|a'|,|b'|\le u/\eps$,
+$|a^{(r)}|+|b^{(r)}|\lesssim_r R^{r+1}\le\eps^{3/2-r}$
+for $r\ge2$, and $\eps a',\eps b'$ are of size $u$ at scale $L_0$.
+Taking Euclidean lengths of vectors whose derivatives obey these
+relative bounds preserves them, as is seen by differentiating the
+squared length where it is nonzero.
+
+
+\subsection{Two overlapping charts}
+Set $t=T^2/W^2$. We can choose the phase of $G$ and a number
+$t_*\in[1/2,3/4]$ so that
+\begin{equation}\label{e:avoid}
+ |t-t_*|\le\eta\quad\Longrightarrow\quad |b|\ge\eta W.
+\end{equation}
+Here is a quantitative justification that does not assume isolated
+zeros. Before changing phase, consider the curve
+\[
+ x\longmapsto (t(x),\,\overline{F(x)}G(x)/W(x)^2)
+ \in[0,1]\times\C.
+\]
+Off $[-R,R]$ the curve is zero. On each of $O(R^3)$ intervals of
+length at most $R^{-2}$ approximate $F,G$ by their Taylor polynomials
+of fixed degree $J>30/\rho$. By \eqref{e:smooth}, their value and
+first derivative errors are $O_J(R^{2-J})$. Substitution in the
+curve gives error $o(\eta)$ since $W^2\ge\eps^3$. Each approximating
+coordinate (real and imaginary parts separately) is a bounded real
+rational function of degree $O(J)$ with no pole on the interval,
+so has variation $O_J(1)$ by splitting at the zeros of its derivative.
+The curve therefore has a cover by $O_J(R^3/\eta)$ balls of
+radius $2\eta$.
+
+If after replacing $G$ by $e^{\ii\theta}G$ we had $|b|<\eta W$,
+then before the change the second curve coordinate would be within
+$C\eta$ of $e^{-\ii\theta}t$, by
+$|F-e^{\ii\theta}G|<2\eta W$. Each covering ball thus excludes at
+most $O(\eta^2)$ area of parameters $(t_*,\theta)$: the radial
+interval has length $O(\eta)$ and $t_*\ge1/2$ gives the same bound
+on the angular arc. Since $R^3\eta=o(1)$, a choice satisfying
+\eqref{e:avoid} exists. Use that phase henceforth.
+
+Choose smooth $c_1,c_2\ge0$ with $c_1^2+c_2^2=1$ as follows. Put
+$c_1=\sin(\pi\chi/2)$, $c_2=\cos(\pi\chi/2)$. Take $\chi$ to be the
+product of two smooth increasing cutoffs from 0 to 1, in $t$ between
+$t_*-\eta$ and $t_*+\eta$, and in $|a|^2/W^2$ between $1/10$ and
+$1/5$. They are fixed smooth cutoffs rescaled to those intervals.
+Both $c_i$ have size 1 at scale $U_1$. These choices give:
+\begin{align}
+ & |a|\gtrsim W \quad\text{on }\supp c_1,\label{e:chart1}\\
+ & W\lesssim |b|+h \quad\text{on }\supp c_2,\label{e:chart2}\\
+ & |b|\ge\eta W\quad\text{on }\supp c_1\cap\supp c_2 .\label{e:overlap}
+\end{align}
+Indeed $h=(1-t)W$, and in the angular transition with
+$t\ge t_*-\eta$ one has $|b|^2/W^2\ge t-1/5$.
+The quantitative overlap prevents a singularity when switching off
+the second correction.
+
+\subsection{A compression identity}
+For complex fields $(A+B_0,A-B_0)$ the signed density is
+$4\Rea(\bar A B_0)$. We use Laurent polynomials in $z$,
+$|z|=1$, temporarily writing $\mathcal A,\mathcal B$ for the
+two coordinates. If $\mathcal B=\ii J\mathcal A$ with $J$ real
+on the circle, the density vanishes. More generally
+\begin{equation}\label{e:reciprocal}
+ \mathcal B=\ii J\mathcal A+v/\overline{\mathcal A}
+ \quad\Longrightarrow\quad
+ \Rea(\overline{\mathcal A}\mathcal B)=v
+ \quad(v\in\R)
+\end{equation}
+when $\mathcal A$ has no zeros there.
+
+Use either $\Lambda=\{0,1,3\}$ or
+$\Lambda=\{0,1,3,9,27,81\}$. Its ordered nonzero differences are
+all distinct: a positive difference of powers of 3 has 3-adic
+valuation equal to the smaller exponent and cannot be a power of 3.
+For $\mathcal A=\sum_{k\in\Lambda}A_k z^k$, the coefficients
+of $J\mathcal A$ on $\Lambda$ are $M A$, where
+$M_{kl}=\widehat J(k-l)$. Any Hermitian $M$ with constant real
+diagonal is realized by a real trigonometric polynomial $J$, by
+declaring these coefficients and setting all others to zero.
+
+Suppose the desired coefficients of $\ii J\mathcal A$ on
+$\Lambda$ form the vector $b_*$, with
+\begin{equation}\label{e:compat}
+ \Rea\sum_{k\in\Lambda}\overline{A_k}(b_*)_k=0 .
+\end{equation}
+For $A_0\ne0$ and $|A_0|^2>E=\sum_{k>0}|A_k|^2$, provided
+$\overline{A_k}(b_*)_k$ is real for $k>0$, take
+\begin{equation}\label{e:star}
+ M_{kk}=\lambda=\frac{\Ima(\overline{A_0}(b_*)_0)}{|A_0|^2-E},
+ \qquad M_{k0}=\frac{-\ii(b_*)_k-\lambda A_k}{A_0}\quad(k>0).
+\end{equation}
+Fill the conjugate entries and put the other entries equal to zero.
+Then $M A=-\ii b_*$. Rows $k>0$ are immediate; on multiplying
+row 0 by $\overline{A_0}$, the real part is $\lambda(|A_0|^2-E)$
+and the imaginary part is $\sum_{k>0}\overline{A_k}(b_*)_k$,
+as required by \eqref{e:compat}.
+
+For the larger $\Lambda$ we also use a solution with no division
+by $A_0$. Let $A_9=A_{27}=A_{81}=w>0$, with corresponding entries
+of $b_*$ zero. Set $v_k=-\ii(b_*)_k$, take
+$M_{k,9}=v_k/w$ for $k=0,1,3$, and put
+\[
+ C=\sum_{k=0,1,3}\bar v_k A_k/w,\qquad
+ M_{9,27}=M_{9,81}=-C/(2w),\qquad M_{27,81}=C/(2w).
+\]
+Here $C$ is real by \eqref{e:compat}. Complete by Hermitian
+symmetry and zeros, including zero diagonal. Direct substitution
+again gives $MA=-\ii b_*$. We call the last three equal coefficients
+guards.
+
+\subsection{First scale}
+For $i=1,2$ put
+\begin{equation}\label{e:pq}
+ p_i=c_i(\delta-D/(16\delta)),\qquad
+ q_i=c_i(\delta+D/(16\delta)).
+\end{equation}
+They have size $\delta$ at scale $U_1$ by \eqref{e:smallmom}, and
+$p_i^2-q_i^2=-c_i^2 D/4$. Work first on $\supp c_1$. In the
+smaller index set prescribe
+\[
+ \mathcal A=a+p_1 z+q_1 z^3,\qquad
+ v=c_2^2D/4,\qquad b_*=(b-v/\bar a,\ p_1,\ -q_1).
+\]
+Now \eqref{e:compat} holds exactly, and \eqref{e:star} applies since
+$|a|\gtrsim W\ge\eps^{3/2}$. Define $\mathcal B$ by
+\eqref{e:reciprocal}. The reciprocal has only nonpositive powers
+of $z$, with constant $1/\bar a$, by its convergent geometric series.
+Thus $\mathcal B$ has coefficients $(b,p_1,-q_1)$ on $\Lambda$.
+The updated pair is
+$(\mathcal A+\mathcal B,\mathcal A-\mathcal B)$. Its constant
+coefficient is $(F,G)$, the coefficients at 1 and 3 are
+$(2p_1,0)$ and $(0,2q_1)$, and all other nonzero frequencies are
+balanced. Where $c_1=0$ make no change.
+
+The increments have size $\delta$ at scale $U_1$, uniformly for
+fixed $z$. In detail, $\lambda$ has size 1 and
+$M_{k0}$ size $\delta/W$ for $k>0$, so every nonconstant term of
+$\ii J\mathcal A$ has the asserted bound. The reciprocal minus
+its constant term has the geometric factor
+$(\bar p_1 z^{-1}+\bar q_1 z^{-3})/\bar a$ of size
+$O(\delta/W)$ at this scale, and $v$ has size $\eps^{50}R$
+at scale $U_1$ by the derivative bound in \eqref{e:smallmom}
+and the cutoff estimates. The bounds also apply after any fixed number of
+angular derivatives, since the series ratio is $O(\eps^{13/2})$.
+These formulas extend smoothly by zero for the increments at the
+edge of the chart. Evaluating at $z=e^{\ii c L_1 x}$ gives a
+smooth pair $(F_1,G_1)$ of signed density $c_2^2D$, differing from
+$(F,G)$ by functions of size $\delta$ at scale $L_1$.
+
+For the actual packet list we retain only the powers through
+order $2H$ in the reciprocal's geometric series. The discarded
+field is $O(\eps^{8H})$ uniformly by the ratio just given.
+We use the \emph{exact} $F_1,G_1$ to design the next correction,
+and account for the discarded part only at the end.
+
+\subsection{Second scale}
+Swap the coordinates: $a_2=(F_1-G_1)/2=b+O(\delta)$,
+$b_2=(F_1+G_1)/2=a+O(\delta)$. In the larger index set take
+\begin{equation}\label{e:guardvec}
+ A=(a_2,p_2,q_2,w,w,w),\quad b_*=(b_2,p_2,-q_2,0,0,0),\quad
+ w=c_2\eta^2 h .
+\end{equation}
+Again \eqref{e:compat} holds, now because
+$4\Rea(\bar a_2 b_2)=c_2^2D$. On $\supp c_2$ we have
+$W\lesssim |a_2|+h$ by \eqref{e:chart2}. For
+$|a_2|\ge4\eta^2 h$ use \eqref{e:star}:
+indeed $E\le4\eta^4h^2$ for small $\eps$, since
+$\delta=o(\eta^2h)$. For $|a_2|\le5\eta^2 h$ use the guard
+solution. In the latter region $c_2=1$ and $W\lesssim h$:
+otherwise an overlap would contradict \eqref{e:overlap} since
+$5\eta^2 h+O(\delta)<\eta W$. Blend the two matrices linearly
+with a fixed smooth cutoff of $|a_2|^2/(\eta^4 h^2)$ between
+16 and 25. Both solve the same linear system. Put
+$\mathcal B=\ii J\mathcal A$ and take the pair
+$(\mathcal A+\mathcal B,-\mathcal A+\mathcal B)$, evaluating
+$z=e^{\ii cL_2 x}$. Off $\supp c_2$ do not change the fields.
+The only pure coefficients are $(2p_2,0),(0,-2q_2)$ at 1 and 3.
+The guards give balanced packets, as do all indices off $\Lambda$.
+The signed density is zero, since outside the chart it was
+$c_2^2 D=0$ already.
+
+Here are derivative details for this second step. The functions
+$a_2,b_2$ have size $W$ at scale $L_1$. In the range of
+\eqref{e:star}, $W\lesssim\eta^{-2}|a_2|$, so $a_2$ has its own
+size at scale $U_2=L_1\eta^{-2}$. The denominator of $\lambda$
+is comparable to $|a_2|^2$ with the same relative derivative bounds.
+Consequently $\lambda$ has size $\eta^{-2}$ and the off-diagonal
+entries in column 0 have size $h/|a_2|$ at scale $U_2$.
+Every nonconstant coefficient of $\ii J\mathcal A$ has size $h$
+there: the diagonal multiplies a nonconstant coefficient of size
+at most $\eta^2h$, and the off-diagonal terms multiply coefficients
+of size at most a constant times $|a_2|$. In the guard range
+$W\lesssim h$, $a_2$ has size $\eta^2h$ at scale $U_2$
+(the derivative bound for positive orders follows from
+$WL_1^r$). Thus all matrix entries have size at most
+$\eta^{-2}$ there, including $C/w$ because all $A_k$ have size
+at most $\eta^2h$. The same bound of size $h$ for the increments
+follows. The blending cutoff has size 1 at scale $U_2$ and the
+increments extend smoothly by zero at the chart boundary, where
+only \eqref{e:star} is needed.
+
+Finally multiply the second increments by a smooth cutoff equal to 1
+on $[-R,R]$ and 0 off $[-2R,2R]$, scaled from a fixed function.
+Outside $[-R,R]$ the old fields and the first increments are zero,
+so this preserves the equality there. The second-scale pure envelopes in the lemma include this
+factor, but where it differs from 1 we have $D=0$
+and $p_2^2=q_2^2$. Undo the constant phase of $G$. Replacing the
+first step by its finite truncation changes the density by
+$O(\eps^{5H})$ since all fields are $O(R)$. The bounds from
+\eqref{e:hintegral} and the first step prove
+Lemma~\ref{l:loop}.\qed
+
+
+\section{Completing a list of signed packets}\label{s:routing}
+
+Fix view $j$ and work in its coordinates. The four pure packets of
+Lemma~\ref{l:loop} correct an intensity locally, but in another view
+each alone would create an error of the size of its power. We now
+add auxiliary pure packets, far from the origin in view $j$. The
+other views can pair \emph{all} the pure packets, including the
+original four. Crucially, a pair has just one member in each field:
+equality of individual powers then suffices. At places where several
+packets share a field we instead enforce an identity of coherent
+sums.
+
+\subsection{An algebra of envelopes}
+For a smooth envelope $p$, let $[p]$ be a formal symbol determined
+by its pointwise modulus, with $[0]=0$. Add signed symbols in the
+free abelian group: cancellation at this stage means equal modulus
+and opposite signs, \emph{not} equality of sums of powers. All
+envelopes in this section are supported in $[-C R,C R]$ for fixed
+$C$ and of size $\delta$ at scale $U_1$. All lists have lengths
+bounded independently of $\eps$.
+
+We first express $\sum_\nu \sigma_\nu[p_\nu]$ as a sum of elementary
+lists of two kinds:
+\begin{enumerate}
+ \item[(I)] A polynomial list, given by scalar envelopes $p_l$ and
+ signs $\sigma_l$ at distinct integer indices with
+ \begin{equation}\label{e:polylist}
+  \left|\sum_{\sigma_l=+1}p_l(x)z^l\right|^2
+   =\left|\sum_{\sigma_l=-1}p_l(x)z^l\right|^2\qquad(|z|=1).
+ \end{equation}
+ We also permit one two-term list with error $O(\eps^{8H})$ in
+ this squared-modulus identity, one term on each side.
+ \item[(II)] A difference list, up to an overall sign, of the form
+ \begin{equation}\label{e:difflist}
+   \sum_{\alpha\in\{0,1\}^d}(-1)^{|\alpha|}
+   [T_{\alpha\cdot r}p].
+ \end{equation}
+ The $r_i$ are $O(R)$, their subset sums are separated by at least
+ $c_d R$ as in Lemma~\ref{lem:compactdifferences}, and the support of
+ $p$ lies in an interval of length less than $c_d R/4$.
+\end{enumerate}
+A list can always be negated by reversing all its signs.
+
+First, in the rescaled variable $y=x/R$ subtract from $D(Ry)$ a
+linear combination of fixed smooth functions in $(-1,1)$, dual
+to the first $d$ moments, so the resulting function has those
+moments zero. In the original variable denote it by $D_*$. By
+\eqref{e:smallmom} the change is $O(\eps^{9H})$ in each fixed
+rescaled derivative. Apply Lemma~\ref{lem:compactdifferences} to
+$-D_*(R\,\cdot)$. In the original variable its compact primitives
+$A$ obey
+\begin{equation}\label{e:divided}
+ \|\partial^k A\|_\infty
+  \lesssim_k\eps^{50} R^{2(k+d+1)+1}
+  \lesssim_k\delta^2 U_1^k .
+\end{equation}
+Indeed each rescaled derivative of order $l$ costs at most
+$C_l\eps^{50}R^{2l+1}$; take $k+d+1$ derivatives and use
+one-dimensional Sobolev embedding. With a smooth cutoff $\psi$
+equal to 1 on the primitive support, scaled from a fixed compact
+interval, write
+\[
+ A=\left(\frac{\delta\psi+A/\delta}{2}\right)^2
+      -\left(\frac{\delta\psi-A/\delta}{2}\right)^2 .
+\]
+Split each square into finitely many squares on intervals of
+length less than $c_d R/4$, using a fixed smooth partition by
+squares in the rescaled coordinate (normalize a finite family of
+bumps by its Euclidean length on the support). Thus $-D_*$
+is exactly the sum of signed powers of a family of lists (II).
+
+Subtract these difference lists formally from
+$\sum_\nu \sigma_\nu[p_\nu]$. The remaining signed sum of
+\emph{powers} is $D_*-D=O(\eps^{9H})$. We show how to represent
+the remaining formal list by lists (I). The following operation is
+the reason polynomial lists are useful:
+\begin{equation}\label{e:addrel}
+ [r]+[v]-\big[\sqrt{r^2+v^2}\,\big]
+ \quad\text{is a sum of lists (I)}.
+\end{equation}
+Here $v$ is a real envelope, $r$ a smooth nonnegative envelope at
+least $C_0\delta$ on a neighborhood of $\supp v$, and $|v|\le r$
+there. All our symbols admit real smooth representatives in this
+operation: the four original packets have only constant phases
+times the real functions in \eqref{e:pq} with cutoff, and the
+difference envelopes are real. No modulus is differentiated at
+a zero.
+
+To prove \eqref{e:addrel}, set $t_0=1/2$, $a=r/(1-t_0^2)$, and
+$b=-t_0 a e^{\ii\theta}$ with $\theta=2\arcsin(v/(2t_0a))$
+on this neighborhood and zero off $\supp v$. This is smooth:
+the argument is bounded by $3/4$. The polynomials
+\[
+ (1+t_0z)(a+bz),\qquad
+ z^3(1+t_0z)(\bar b+\bar a z)
+\]
+have equal modulus on the circle and their indices are disjoint.
+The middle coefficients have moduli $|v|$ and $\sqrt{r^2+v^2}$,
+respectively. The other four moduli are independent of $\theta$.
+Subtract the list for $\theta=0$ to get \eqref{e:addrel}.
+
+Start each of the positive and negative lists with the same
+auxiliary envelope $r_0=C_0\delta\psi_0$, where $\psi_0$ is a
+nonnegative cutoff equal to 1 on a neighborhood of all supports
+and $C_0$ exceeds all absolute envelope bounds divided by $\delta$.
+Repeatedly apply \eqref{e:addrel}, updating $r$ to
+$\sqrt{r^2+v^2}$. These envelopes, and the coefficients in the
+polynomial identities, have size $\delta$ at scale $U_1$: divide
+by $\delta$ where the radical is bounded below after normalization,
+and elsewhere keep $r_0$. The two final envelopes have squared
+moduli differing by $O(\eps^{9H})$. Their difference of symbols is
+the permitted two-term inexact list. The two initial $[r_0]$
+cancel. This proves the asserted formal decomposition.
+
+\subsection{Realizing lists by displacements}
+Give each occurrence in a list a packet in view $j$, in the first or
+second field according to sign. Call these the base packets. Their
+envelopes are the actual complex coefficients just constructed;
+the frequencies are free for now, subject for (I) to being
+$\lambda_0+l\lambda_1$ on its indices $l$. Both $\lambda_0$ and
+$\lambda_1$ may be chosen anew for each list. For a two-term
+opposite pair of equal or approximately equal modulus, \emph{any}
+two frequencies are allowed. Additional, remote packets are
+specified below. All list constructions use independent large
+translation parameters.
+
+Label the $d$ other views by $i=1,\ldots,d$, and abbreviate their
+vectors $v_{kj}$ from Section~\ref{s:coords} by $v_i$. In
+particular a displacement along $v_i$ does not shift view $i$.
+For a packet $p_0$ and real numbers $s_i$ the cube of copies
+\begin{equation}\label{e:cube}
+ W_{\sum_{i\in I}s_i v_i}p_0,\qquad I\subseteq\{1,\ldots,d\},
+\end{equation}
+is assigned alternating signs, multiplying its initial sign by
+$(-1)^{|I|}$. The member for $I=\varnothing$ is the base. In any
+other view $i$, toggling $i$ pairs packets with identical moduli
+and opposite signs by displacement covariance. For a list (I) take
+the \emph{same} $s_i$ for all its base packets. At every nonempty
+$I$ the entire group is displaced by one common operator, with a
+possible swap of fields. Its signed density in view $j$ thus
+vanishes by \eqref{e:polylist}, or has the stated small error for
+the permitted inexact pair. This uses the common displacement on
+the complete modulated packets, so there is no undetermined
+relative phase.
+
+For a list (II), index the base packets by $\alpha$ in
+\eqref{e:difflist}, with arbitrary, independent frequencies.
+For each $i$ and binary prefix $\beta$ of length $i-1$ choose
+a large number $s_{i,\beta}$. Use \eqref{e:cube} on base $\alpha$
+with steps
+\[
+ s_i(\alpha)=s_{i,\alpha_{<i}}-\alpha_i r_i .
+\]
+At a nonempty $I$ the envelope in view $j$ is centered, relative
+to the common envelope $p$, at
+\begin{equation}\label{e:tree}
+ \sum_{i\in I}s_{i,\alpha_{<i}}
+       +\sum_{i\notin I}\alpha_i r_i .
+\end{equation}
+Put $a=\max I$. The large parameters in this sum identify $I$ and
+the prefix $\alpha_{<a}$, for generic choices as specified below.
+The small remaining shifts distinguish all choices of the later
+bits $\alpha_{>a}$ by the subset-sum separation and the support
+bound in (II). Exactly two packets remain at each such location,
+differing in bit $\alpha_a$ and hence of opposite signs and equal
+modulus. Their modulations need not agree. This prefix dependence
+is important: choosing the large steps independently of the prefix
+would allow multiple overlapping pairs.
+
+\subsection{Eliminating the extra base packets}
+Arrange that there is a distinct occurrence with the requested sign
+for each nonzero requested packet. This is always possible: even
+if two requested symbols cancel each other, one may insert as many
+opposite pairs of that symbol as necessary, each a list (I) with
+its own fresh frequencies. The remaining occurrences cancel
+formally in opposite pairs. The equality of symbols alone would not
+cancel interference
+between fields. We implement it as follows.
+\begin{enumerate}
+ \item For two formally canceling occurrences, introduce one extra
+ list (I) with the same two complete base waveforms, including their
+ frequencies, but signs reversed relative to the originals. It is
+ a two-term list of equal moduli.
+ \item For an occurrence corresponding to a requested symbol,
+ introduce such a two-term list with one reversed copy of the
+ original and the actual requested pure packet, with its prescribed
+ phase and frequency and original sign. Their moduli agree.
+\end{enumerate}
+Complete each extra list by its own cube. Now \emph{delete} each
+original base waveform and its exact opposite-sign duplicate,
+keeping the four requested base packets and all nonempty vertices.
+Identically zero base waveforms can simply be omitted with their
+copies. In each view $i$ other than $j$ the two deleted bases were
+matched to their respective singleton vertices $\{i\}$. These two
+vertices now match each other: both have the measured modulus of
+the same deleted waveform and their signs are opposite. All other
+pairings, including those of the four retained base packets, are
+unchanged. No deletion affects a remote group in view $j$. This
+procedure explains why arbitrary phases in the power decomposition
+are legitimate without requiring a spatially varying phase to
+commute with a Fourier transform.
+
+\subsection{Separation of the groups}\label{s:separate}
+We give details to ensure these cancellations do not presuppose
+any rational relations among the views. Use the construction for
+all $m$ selected views at once. All frequencies and displacement
+lengths will be $O(L_3)$, and the independent large parameters
+below are fixed real multiples of $L_3$.
+\begin{enumerate}
+\item First choose the constants $c=c_j>0$ of
+Lemma~\ref{l:loop} so that in every view $k$ the nonzero numbers
+$b_{kj}l c_j$ for $j\ne k$ and the relevant distinct nonzero
+harmonic indices $l$ are distinct at each scale. This avoids a
+finite set of proper linear equations. Use these constants for
+both scales. The bounded sets of possible indices are fixed by
+the construction, including the truncation degree.
+\item For the original lists (I) choose fresh independent large
+offsets and spacings for the base frequencies. For (II) choose a
+fresh large frequency per base. Two-term lists introduced in
+the deletion procedure inherit frequencies; each original frequency
+then occurs exactly twice at the base, before deletion. The
+requested frequencies are smaller, of scale $L_1$ or $L_2$.
+\item Use fresh large steps per list in (I), including the
+introduced two-term lists, and fresh large prefix parameters per
+list in (II). Take the scalar multipliers of all large parameters
+generic in a fixed open box, for example $(1,2)$ in each coordinate.
+\end{enumerate}
+To check the last choice, compare the coefficients of $L_3$ in
+the center of each packet projected on any fixed view $k$.
+For lists made in view $k$ itself, these are the large translation
+sums in \eqref{e:cube} or \eqref{e:tree}, and different formal sums
+can be separated. The remaining coincidences in \eqref{e:tree}
+have already been accounted for by the small shifts. For lists
+made in view $j\ne k$, a nonzero large base frequency contributes
+$b_{kj}$ times its scalar multiplier, or $b_{kj}$ times the
+offset plus the indexed multiple of the spacing. Thus different
+original base labels give distinct formal expressions. A step along
+$v_i$ contributes a fresh parameter with coefficient
+$\lambda_{kj}(v_i)\ne0$ unless $i$ denotes view $k$ itself. Within
+one base's cube this leaves exactly the toggled pair. Across
+a duplicated base, different step families can coincide only if no
+step visible in view $k$ is present. These are precisely the
+singleton neighbors matched after deletion.
+
+The remaining cases have no large base frequency: the requested
+packets in the introduced lists and the balanced packets of
+Lemma~\ref{l:loop}. In an introduced list only one base is a
+requested packet. Any step visible in $k$ separates its group
+from all others except the toggled mate. Without such a step,
+the center is a projected local frequency at $L_1$ or $L_2$, with
+just its assigned mate for a pure packet and no mate needed for a
+balanced one. A zero projected center is reserved for the central
+update in view $k$. Large parameters for different lists and
+selected views are independent. It follows that all unintended
+coincidences of large coefficients are excluded by finitely many
+proper linear equations. Once excluded, nonzero gaps of those
+coefficients are bounded below by a fixed positive constant.
+There are only finitely many list layouts, including possible
+zero omissions; one may retain zero placeholders throughout.
+
+Thus at large scale different groups are separated by a constant
+times $L_3$, except for the explicitly disjoint compact translates
+in \eqref{e:tree}. At lower scales the nonzero centers of order
+$L_i$ are separated from each other and all smaller centers by a
+constant times $L_i$, $i=1,2$. All packets in the large-scale
+construction have envelopes of size $\delta$ at scale $U_1$
+before displacement and modulation. In particular a lower-scale
+group of order $L_1$ contains no envelope with the wider bandwidth
+$U_2$.
+
+
+\section{The iteration}\label{s:iteration}
+We now prove Theorem~\ref{t:main}. Denote the current pair by
+$f,g$. In each view $j$ add the packets of
+Lemma~\ref{l:loop} and their completion in Section~\ref{s:routing},
+pulling all these increments back to the original space by $V_j^*$.
+Count each of the four requested pure packets just once. Write the
+resulting pair as $\widetilde f,\widetilde g$.
+
+\subsection{The new signed densities}
+We claim that for every $k\in S$,
+\begin{equation}\label{e:newd}
+ \|\la y\ra^{m+2} D_k(\widetilde f,\widetilde g)\|_\infty
+   \lesssim \eps^{3H}.
+\end{equation}
+For this calculation only, replace the old fields in view $k$ by
+their compact approximations \eqref{e:smooth}. Put these together
+with their own local corrections in the central group. It is
+supported on $[-2R,2R]$ and has signed density $O(\eps^{5H})$.
+Auxiliary groups from the same view have compact support on distant
+intervals and have zero signed density except for the allowed
+two-term errors $O(\eps^{8H})$. In particular any close groups
+in \eqref{e:tree} are disjoint by support.
+
+Every group from another view is either a single balanced packet
+or a pair of opposite pure packets with equal moduli, giving zero
+signed density within the group. We bound the interference between
+distinct groups. A packet centered at $Y$ in this view and coming
+from another view has modulus bounded by
+\[
+ C_N R(1+|y-Y|/U)^{-N}
+\]
+by \eqref{e:tail}, with $U=U_1$ or $U_2$ according to its envelope.
+A scale-$L_1$ center always has $U=U_1$. For any two groups not
+already disjoint by support, Section~\ref{s:separate} shows that
+their center distance is at least a constant times
+$\eps^{-\tau/2}$ times the greater of their two bandwidths
+(take bandwidth $R$ for compact groups). Fixed $O(R)$ offsets
+in centers do not affect this. At each point at least one
+factor in a cross product is evaluated at no less than half this
+distance from its center. If this factor belongs to a compact
+group it vanishes; otherwise it gains $O_N(\eps^{N\tau/2})$
+apart from the prefactor $R$. To include the weight, reserve
+$m+2$ further powers in the decay estimate, using
+\[
+ \la y\ra^{m+2}\lesssim L_3^{m+2}(1+|y-Y|/U)^{m+2}.
+\]
+All centers are $O(L_3)$ and group sizes are bounded independently
+of $\eps$. Take $N$ large compared to $(H+m)/\tau$. The weight
+also costs $O(L_3^{m+2})$ on compact groups. Finally, restoring
+the true old fields in place of the approximations costs at most
+$O(R\eps^{10H})$ in this weighted norm, since the complete fields
+are bounded by $O(R)$. These estimates prove \eqref{e:newd}.
+
+\subsection{Norm cost and finite derivative budget}
+All increments are sums of a bounded number of terms
+\begin{equation}\label{e:typical}
+  V_j^*W_{u,v}p,\quad |u|+|v|\lesssim L_3,\quad
+  \supp p\subset[-CR,CR].
+\end{equation}
+Constant phases are harmless. Their envelopes obey, for every
+fixed $r$,
+\begin{equation}\label{e:cost}
+ \|p^{(r)}\|_2\lesssim_r\eps^{3/2-3\rho}U_2^r,\qquad
+ \|p^{(r)}\|_\infty\lesssim_r U_2^r .
+\end{equation}
+Indeed this holds by the local lemma and for the auxiliary packets
+by their smaller size $\delta$ on supports of length $O(R)$.
+By unitarity the $L^2$ cost is $O(\eps^{3/2-3\rho})$. The
+$\HH^2$ cost is $O(\eps^{3/2-3\rho}L_3^2)$: conjugate
+$Q,P$ by the fixed Fourier transforms and chirps, obtaining
+fixed linear combinations of $Q,P$, then by the displacements,
+adding constants $O(L_3)$. Use the support, $R,U_2\le L_3$
+and \eqref{e:cost} on the resulting words of length at most two.
+Spectral interpolation, i.e.\ H\"older's inequality for the
+spectral measure of $1+Q^2+P^2$, gives
+\begin{equation}\label{e:hs}
+ \|\widetilde f-f\|_{\HH^s}+\|\widetilde g-g\|_{\HH^s}
+ \lesssim \eps^{3/2-3\rho}L_3^s\lesssim \eps^\tau
+\end{equation}
+by \eqref{e:budget}.
+
+For precision about convergence of the iteration, the output in
+every view is Schwartz. For a term \eqref{e:typical} its weighted
+supremum seminorm with $q$ powers of $\la y\ra$ and $r$ derivatives
+is at most
+\begin{equation}\label{e:semin}
+ C_{q,r} L_3^{q+r+1}.
+\end{equation}
+Indeed $\|u_0\|_\infty\lesssim\|u_0\|_2+\|u_0'\|_2$ applied to
+$u_0=Q^aP^r V_kV_j^*W_{u,v}p$ for $0\le a\le q$ reduces the
+estimate to words of length at most $q+r+1$. Commute $Q,P$ as
+above, then order the remaining words using $[Q,P]=\ii I$ and
+apply \eqref{e:cost}. This uses more derivatives of the packets
+than we require of the input. They are available because of the
+smoothing step \eqref{e:smooth}.
+
+\subsection{Reset and passage to the limit}
+By \eqref{eq:momentcontrol} and \eqref{e:newd}, the difference of
+the low moment vectors of $\widetilde f,\widetilde g$ is
+$O(\eps^{3H})$. Provided the first field stays in the neighborhood
+of Lemma~\ref{lem:momentreset}, use that lemma to add a fixed
+finite-dimensional correction to $\widetilde f$. The new pair
+$f^+,g^+$ has equal moment vectors, and this last correction is
+$O(\eps^{3H})$ in each fixed Schwartz seminorm as well as in
+$\HH^s$. Since the fields in each view are $O(R)$, the unweighted
+signed densities of $f^+,g^+$ are $O(R\eps^{3H})$, less than
+$(\eps^B)^{100}$ for small $\eps$. Further, \eqref{e:initials}
+for the old fields and \eqref{e:semin} for the increments give
+\[
+ \|\la x\ra^q h^{(r)}\|_\infty
+ \le(\eps^B)^{-\mu(1+q+r)}
+ \quad(q+r\le K,\ h=V_j f^+,V_jg^+)
+\]
+for small $\eps$, since $B\mu>100$. This closes the induction,
+with $\HH^s$ increment bounded by $C\eps^\tau$.
+
+To start, fix $\eps_0$ sufficiently small and use
+Lemma~\ref{lem:momentreset} with $T=\eps_0^{-\mu/2}$. Its
+rapid defect decay, exact moments and individual seminorm
+bounds imply \eqref{e:initiald}--\eqref{e:initials}. Iterate at
+$\eps_n=\eps_0^{B^n}$. All estimates use constants independent of
+$n$ and of the initial separation $T$, including the neighborhood
+in the moment reset. By decreasing $\eps_0$ we can make
+$C\sum_n\eps_n^\tau$ less than both a quarter of that neighborhood
+radius and $1/10$. This ensures applicability of the reset,
+including just before each reset, and gives convergence in $\HH^s$
+to a pair of linearly independent fields.
+
+The signed densities converge to zero uniformly by
+\eqref{e:initiald}, and they converge in $L^1$ to those of the
+limiting fields by unitarity and Cauchy--Schwarz. Hence the
+limiting laws agree on the entire line. Orthogonalize by the
+rank-two argument of Section~\ref{sec:momentreset}. The resulting
+orthogonal unit vectors belong to $\HH^s$, proving the theorem.\qed
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{AJ}
+S. Andreys and P. Jaming,
+\emph{Zak transform and non-uniqueness in an extension of Pauli's
+phase retrieval problem}, Anal. Math. \textbf{42} (2016), 185--201.
+\href{https://doi.org/10.1007/s10476-016-0301-z}{doi:10.1007/s10476-016-0301-z}.
+\bibitem{CHST}
+C. Carmeli, T. Heinosaari, J. Schultz and A. Toigo,
+\emph{Nonuniqueness of phase retrieval for three fractional Fourier
+transforms}, Appl. Comput. Harmon. Anal. \textbf{39} (2015), 339--346.
+\href{https://doi.org/10.1016/j.acha.2014.11.001}{doi:10.1016/j.acha.2014.11.001}.
+\bibitem{FH}
+X. Fang and S. Hou,
+\emph{The Pauli problem for finitely many quadratures},
+preprint (2026), \href{https://arxiv.org/abs/2612.01046}{arXiv:2612.01046}.
+\bibitem{Jaming}
+P. Jaming,
+\emph{Uniqueness results in an extension of Pauli's phase retrieval problem},
+Appl. Comput. Harmon. Anal. \textbf{37} (2014), 413--441.
+\href{https://doi.org/10.1016/j.acha.2014.01.003}{doi:10.1016/j.acha.2014.01.003}.
+\end{thebibliography}
+
+\end{document}

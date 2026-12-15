@@ -41,6 +41,12 @@ A six-coordinate encoder with 27 constant blocks and 19 cyclic blocks proves $\T
 
 [Paper (PDF)](nine-antihole/NineteenCycles.pdf) · [LaTeX](nine-antihole/NineteenCycles.tex) · [Certificate](nine-antihole/words.txt) · [Verifier](nine-antihole/verify.py) · [Lean: encoder and recurrence](nine-antihole/Lean/)
 
+## [Finite-energy Pauli partners for every finite family of quadratures](finite-energy-pauli/)
+
+For any finite choice of position–momentum quadratures, two orthogonal pure states of finite oscillator energy have identical probability laws in every chosen direction. The proof addresses the finite-energy question in [Fang and Hou, §5.4](https://arxiv.org/pdf/2612.01046#page=12) and obtains every fixed oscillator Sobolev order $1\le s<3/2$. It does not establish the Schwartz case.
+
+[Paper (PDF)](finite-energy-pauli/FiniteEnergy.pdf) · [LaTeX](finite-energy-pauli/FiniteEnergy.tex)
+
 ## [Four translates of one window for uniform Gabor phase retrieval](four-translates/)
 
 For every cyclic length $n\ge4$, four consecutive translates of one explicit mask determine **every** complex signal up to global phase. One frequency may be omitted from each of any two distinct scans, leaving $4n-2$ intensities. The construction extends to low-rank tomography; the paper also shows why fixed-dimensional stability does not imply bounded distortion as the dimension grows.

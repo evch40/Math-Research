@@ -1,0 +1,605 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Cubic equations and exact coincidence arcs in quantum homodyne tomography},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T_\pi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dpak}{\dim_{\mathrm P}}
+\newcommand{\dbox}{\overline{\dim}_{\mathrm B}}
+\newcommand{\dhaus}{\dim_{\mathrm H}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_2}
+\newcommand{\hs}{H^{1/2}}
+\newcommand{\hneg}{H^{-1/2}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cct}{C_c^\infty}
+\newcommand{\W}{\mathcal W}
+\newcommand{\meas}{\mathcal M}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\partial_x}
+\newcommand{\Wt}{\operatorname{Wr}}
+\newcommand{\ang}{\Theta}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Cas}{\mathcal S}
+\newcommand{\jb}[2]{\langle #1,#2\rangle_J}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Op}{\operatorname{Op}^{\rm W}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\pol}{\mathsf p}
+\newcommand{\gv}{\mathsf G}
+\newcommand{\bk}{\mathsf B}
+\title[Cubic equations and coincidence arcs]{Cubic equations and exact coincidence arcs\\ in quantum homodyne tomography}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Suppose a pure state and a distinct state of rank at most two
+have the same quadrature laws on a nonempty open interval of
+angles. Then their full coincidence set is a single proper closed
+arc. Every such arc of positive length occurs. We classify all
+rank-three self-adjoint operators invisible on an interval: after a
+rotation and a quadratic phase, their ranges are precisely the
+solution spaces of a family of third-order equations with polynomial
+coefficients. The principal cubic has three distinct real directions.
+Its roots determine an explicit triangular profile for the
+low-frequency disagreement of the measured laws. In every
+quadrature, each nonzero vector in the combined state space has
+a strictly positive inverse-linear tail coefficient.
+\end{abstract}
+\maketitle
+
+\section{An inverse problem at the first ambiguous rank}
+
+Let $Q$ be multiplication by $x$ and $P=-\ii\partial_x$ on
+$L^2(\R;\C)$. For a state $\rho$ (positive trace-class operator
+of trace one), write $\nu_{\rho,\theta}$ for the probability law of
+\[
+                   X_\theta=Q\cos\theta+P\sin\theta.
+\]
+We use directions $\theta\in\T=\R/\pi\mathbb Z$; changing a lift
+by $\pi$ reflects the law. For self-adjoint trace-class $K$ write
+$\nu_{K,\theta}$ for the corresponding signed measure, and put
+\[
+  Z(K)=\{\theta:\nu_{K,\theta}=0\},\qquad
+  \chi_\theta(\tau)=\tr(K e^{-\ii\tau X_\theta}).
+\]
+The set $Z(K)$ is closed by continuity of the characteristic
+functions in local angle coordinates.
+
+\begin{theorem}[Coincidence arcs]\label{arc}
+Let $\rho\ne\sigma$ be states with $\rank\rho=1$ and
+$\rank\sigma\le2$. Suppose $\nu_{\rho,\theta}=\nu_{\sigma,\theta}$
+on a nonempty open arc. Then $\rank\sigma=2$ and the full
+coincidence set is a single proper closed arc.
+Every proper closed arc of positive length occurs, even with
+orthogonal supports of the two states. Moreover:
+\begin{enumerate}
+\item For $K=\sigma-\rho$, the limit
+$\lim_{\tau\to0}\chi_\theta(\tau)/|\tau|$ exists in every direction.
+It is zero on the coincidence arc and strictly negative off it.
+\item In every direction $\theta$ and for every unit vector
+$f\in\ran(\rho)+\ran(\sigma)$, its law $\nu_{f,\theta}$ satisfies
+\begin{equation}\label{tail}
+  \lim_{R\to\infty}R\,\nu_{f,\theta}(\{|x|>R\})\in(0,\infty).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Full state tomography requires dense directions \cite{KS}. On an
+angular interval two pure states with equal laws coincide, by the
+free evolution result in \cite{PRT}; see also the positive-measure
+extension \cite{PT}. In contrast, every nondense family permits
+some pure versus rank-two ambiguity \cite[Theorem 2]{RM}.
+The question here is about the \emph{same} pair throughout.
+Can it agree on two disjoint intervals but disagree on angles
+between them on either side? Can a single extra coincidence
+angle be isolated from an arc? Theorem~\ref{arc} excludes both.
+It also specifies how the finite-first-moment uniqueness threshold
+of \cite{RM} fails. No claim is made here when $Z(K)$ has empty
+interior.
+
+\subsection*{The normal form}
+For real polynomials $V,W$ of degrees at most two and three,
+let $v_2,w_3$ denote their respective coefficients of $x^2,x^3$.
+Consider
+\begin{equation}\label{ode}
+ f'''+V f'+(\tfrac12 V'+\ii W)f=0,\qquad
+ p(\lambda)=\lambda^3-v_2\lambda-w_3.
+\end{equation}
+For each real $y$, define $H(x,y)$ as the solution in $x$ with
+\begin{equation}\label{data}
+             H(y,y)=H_x(y,y)=0,\qquad H_{xx}(y,y)=-1 .
+\end{equation}
+For three distinct real numbers $\lambda_1<\lambda_2<\lambda_3$
+write
+\[
+ \bk(w)=\frac1{\lambda_3-\lambda_1}
+ \begin{cases}
+ (w-\lambda_1)/(\lambda_2-\lambda_1),&\lambda_1\le w\le\lambda_2,\\
+ (\lambda_3-w)/(\lambda_3-\lambda_2),&\lambda_2\le w\le\lambda_3,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+This triangle has area $1/2$.
+
+\begin{theorem}[Classification]\label{class}
+Let $K$ be self-adjoint, nonzero, of rank at most three,
+with $0\in\operatorname{int} Z(K)$. Then $K$ has rank three.
+After changing its sign if needed it has two positive and one
+negative eigenvalues. With that sign its kernel is
+\begin{equation}\label{normal}
+ K(x,y)=c\exp\{\ii(\phi(x)-\phi(y))\}\,H(x,y),
+ \qquad \phi(x)=a x^2/2+b x ,
+\end{equation}
+where $c>0$, $a,b$ are real, and $V,W$ in \eqref{ode} are real
+polynomials as above for which $p$ has three distinct real roots.
+Conversely every such choice gives an operator of the stated rank
+and signs. For $\sin\theta\ne0$,
+\begin{align}
+ \theta\in Z(K)
+     &\ \Longleftrightarrow\ 
+       -\cot\theta-a\notin(\lambda_1,\lambda_3),\label{exact}\\
+ \lim_{\tau\to0}\frac{\chi_\theta(\tau)}{|\tau|}
+     &=-2\pi c\,|\sin\theta|\,\bk(-\cot\theta-a),
+                                                       \label{cusp}
+\end{align}
+where $\lambda_j$ are the ordered roots of $p$.
+The direction zero always belongs to $Z(K)$.
+\end{theorem}
+
+An arbitrary interior direction can be moved to zero by an
+oscillator rotation, which just translates the angular coordinate.
+In the coordinate system of the theorem, all the parameters in
+\eqref{normal} are determined by the kernel as shown below.
+The square of the two-point kernel in \cite[Section 2]{RM} is
+the case $V=4x^2$, $W=0$, up to sign and normalization.
+
+There is also a link to cubic squeezing. For $V=3x^2$, $W=0$,
+the differential expression $\ii$ times the left side of
+\eqref{ode} is $\sqrt2\,\ii(A^3-(A^\dagger)^3)$ for the
+annihilation operator $A=(Q+\ii P)/\sqrt2$. Its zero modes
+have been studied in the number and momentum representations
+\cite{PB}; for questions of self-adjoint realization see
+\cite{FBL}. Here we work with distributional solutions and
+their quadrature data, not with a particular operator domain.
+
+\section{The diagonal determines a cubic equation}
+
+We first obtain the differential equation without imposing a
+condition on the roots. Let
+\[
+              K_h(u)=K(u+h/2,u-h/2),\qquad
+ \widehat K_h(\xi)=\int e^{-\ii u\xi}K_h(u)\,du.
+\]
+Use the finite spectral representation
+\[
+ K(x,y)=F(y)^*J F(x)
+\]
+with $F$ a column of independent $L^2$ functions and $J$ the
+diagonal matrix of the signs. The sections are continuous in
+$h$ in $L^1$. By the Weyl translation formula
+\begin{equation}\label{weyl}
+ \widehat K_h(\xi)=\tr(K e^{-\ii(\xi Q-hP)}),\qquad
+ \chi_\theta(\tau)=\widehat K_{-\tau\sin\theta}(\tau\cos\theta).
+\end{equation}
+Indeed $e^{-\ii(\xi Q-hP)}u(y)=e^{-\ii\xi(y+h/2)}u(y+h)$.
+Hence for a finite constant $C$,
+\[
+ K_0=0,\qquad \supp\widehat K_h\subseteq[-C|h|,C|h|].
+\]
+
+\begin{lemma}\label{jets}
+The entries of $F$ have entire representatives. For nonnegative
+integers $i,j$, the function
+$(F^{(i)})^*JF^{(j)}$ on the real axis is a polynomial of degree
+at most $i+j-2$, interpreted as zero for negative degree bounds.
+\end{lemma}
+\begin{proof}
+For the first assertion we recall the Gaussian test of
+\cite[Lemma 5]{AD}. Inversion gives an entire representative of
+$K_h$, bounded by
+\[
+       (C|h|/\pi)\|K_h\|_{L^1}e^{C|h||\im z|}.
+\]
+For each real $s$, the image of $e^{-(\cdot-s)^2}$ under $K$
+therefore has the entire representative
+$\int_\R K_h(z-h/2)e^{-(z-h-s)^2}\,dh$.
+These Gaussians have dense span and the range is finite dimensional.
+Thus its basis functions have entire representatives. The analytic
+sections now agree everywhere on the real axis with Fourier
+inversion for each $h$.
+
+For $j\ge0$,
+$\|\partial_u^j K_h\|_\infty\le C_j |h|^{j+1}\|K_h\|_{L^1}
+=o(|h|^{j+1})$.
+Consequently the coefficients of $h^n$ in $K_h(u)$ vanish for
+$n=0,1$, and for $n\ge2$ their derivatives in $u$ of order $n-1$
+vanish. The coefficients are polynomials of degree at most $n-2$.
+Taking derivatives in the two original variables gives the result.
+\end{proof}
+
+Take the sign so that $J$ has just one negative entry, possible
+because $\tr K=0$ and the rank is at most three. Write
+$[u,v]=u^*Jv$. We have $[F,F]=[F,F']=0$ and
+$[F',F']=c$ constant. A nonzero null vector has a positive
+semidefinite orthogonal complement with radical its own line,
+as is seen by a unitary change in the positive block. Hence
+$c\ge0$; if zero, $F'$ is proportional to $F$ wherever $F\ne0$.
+This would make the component ratios constant locally and then
+the components dependent by analyticity. Thus $c>0$ and the rank
+is three. Divide $K$ by $c$ and $F$ by $\sqrt c$.
+
+The scalar $[F',F'']$ is imaginary by differentiation and equals
+$\ii P_1(x)$ for a real affine polynomial $P_1$ by Lemma~\ref{jets}.
+As $[F,F'']=-1$, replacing $F$ by $e^{-\ii\phi}F$ changes this
+scalar to $\ii(P_1-3\phi')$. Take $\phi'=P_1/3$ and $\phi(0)=0$.
+The translated frequency support still obeys a linear bound in $|h|$
+since the change multiplies the section by $e^{-\ii h(au+b)}$.
+
+Write $F$ now for the transformed column and
+$V=[F'',F'']$, $W=\im[F'',F''']$. They are real polynomials of
+the asserted degrees or lower. The Gram matrix of $F,F',F''$ is
+\begin{equation}\label{gram}
+ \gv(x)=
+ \begin{pmatrix}0&0&-1\\0&1&0\\-1&0&V(x)\end{pmatrix}.
+\end{equation}
+It is nonsingular. Differentiation gives
+$[F,F''']=0$, $[F',F''']=-V$, and
+$[F'',F''']=V'/2+\ii W$. Solving in this basis gives
+\eqref{ode} componentwise. Thus the transformed kernel is
+\eqref{data} by uniqueness, and its range contains all three
+solutions.
+
+Conversely take the column $F$ of fundamental solutions with
+$(F,F',F'')(0)$ the identity, and use $\gv(0)$ as the constant
+Hermitian form in place of $J$. Its Gram matrix is \eqref{gram}
+at every real $x$: both sides solve the same first-order linear
+matrix equation obtained by differentiating and using \eqref{ode}.
+Then $F(y)^*\gv(0)F(x)$ satisfies \eqref{data}. Whenever all
+solutions are square integrable this is a self-adjoint rank-three
+kernel of signs $(2,1)$ by congruence, since the fundamental
+solutions are independent and $\gv(0)$ has those signs.
+
+
+\section{Real characteristic directions and square-integrable solutions}
+
+Multiplication of \eqref{ode} by $\ii$ gives the formally symmetric
+Weyl-ordered expression
+\begin{equation}\label{symbol}
+ P^3-\tfrac12(V(Q)P+P V(Q))-W(Q),\qquad
+ \pol_3(q,\xi)=\xi^3-v_2 q^2\xi-w_3 q^3
+\end{equation}
+with homogeneous principal polynomial $\pol_3$. We only use
+differential equations in distributions, not a self-adjoint domain
+for this expression. Here Weyl ordering of a monomial means the
+average over permutations of its factors. For instance
+$QPQ=(Q^2P+PQ^2)/2$ by the commutation relation.
+A real linear canonical change of $Q,P$ thus acts by ordinary
+substitution on real polynomial symbols: check on powers of a
+linear form and polarize. We need only the oscillator rotations
+and multiplication by $e^{\ii\phi}$, which preserve the Schwartz
+space and act on tempered distributions. The latter substitutes
+$P-\phi'(Q)$ for $P$ when conjugating an equation for $F$ to
+one for $e^{\ii\phi}F$. Rotation of the state to the position
+representation at $\theta$ makes the substitution
+\[
+       (Q,P)\longmapsto
+       (Q\cos\theta-P\sin\theta,\ P\cos\theta+Q\sin\theta).
+\]
+In particular the principal cubic for a rotated equation is the
+rotated homogeneous polynomial.
+
+\begin{lemma}\label{split}
+If all three solutions of \eqref{ode} belong to $L^2$, then
+$p$ has three distinct real roots.
+\end{lemma}
+\begin{proof}
+A real cubic has at least one real projective root. Rotate such
+a root to the vertical, so that the coefficient of $P^3$ vanishes.
+There must still be three independent distributional $L^2$
+solutions. With real polynomials $A,B,C$ of degrees at most
+one, two and three, the rotated expression takes the form
+\begin{equation}\label{second}
+      P A(Q) P+\tfrac12(B(Q)P+P B(Q))+C(Q).
+\end{equation}
+The principal polynomial is
+$a_1 q\xi^2+b_2 q^2\xi+c_3 q^3$, with letters denoting
+the respective leading coefficients.
+
+If the chosen root is multiple, $a_1=0$. A nonzero constant
+$A$ gives a nonsingular second-order equation, impossible.
+If $A=0$ and $B\ne0$, solutions on intervals avoiding zeros
+of $B$ have modulus a constant times $|B|^{-1/2}$, by the
+first-order equation. Every interval with a finite endpoint at a
+zero therefore contributes no nonzero $L^2$ solution. If there
+are no real zeros the dimension is at most one. If $B=0$ as
+well the nonzero multiplication operator has zero $L^2$ kernel.
+We used here the elementary regularity of distributional solutions
+on nonsingular intervals: writing the equation as a first-order
+system and multiplying by the inverse fundamental matrix makes the
+distributional derivative zero.
+
+It remains to exclude one simple real root and two nonreal roots.
+In that case $a_1\ne0$ and $b_2^2-4a_1 c_3<0$. On each side of
+the unique zero of $A$ remove the first-order term by a unit
+modulus factor with phase derivative $-B/(2A)$. The equation becomes
+\begin{equation}\label{gauged}
+      -(A u')'+D u=0,\qquad D=C-\frac{B^2}{4A}.
+\end{equation}
+Indeed the substitution $P\mapsto P-B/(2A)$ in \eqref{second}
+gives this expression. On both tails $D/A$ is eventually positive.
+At each end at least one solution is not square integrable:
+in the outward coordinate, multiply by a sign to make $A,D>0$
+far out and start with $u=1,u'=0$. Then $Au'$ is increasing while
+$u$ is positive and $u$ stays at least one. The space of solutions
+square integrable towards that end has dimension at most one.
+Restriction to the two open half-lines is injective on $L^2$
+solutions, so the total dimension is at most two, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{asym}
+If $p$ has three distinct real roots, every solution of
+\eqref{ode} is square integrable and $O(1/|x|)$ at either infinity.
+Every nonzero solution has the tail property \eqref{tail}, after
+normalization, in every quadrature. This remains true after
+multiplication by a linear or quadratic phase.
+\end{lemma}
+\begin{proof}
+First work in the coordinate of \eqref{ode}. For $|x|$ large set
+$v=V/x^2$, $w=W/x^3$, $Y=(f,f'/x,f''/x^2)^{\mathsf T}$.
+Then
+\[
+ Y'=x M Y+x^{-1}N Y,\qquad
+ M=\begin{pmatrix}0&1&0\\0&0&1\\-\ii w&-v&0\end{pmatrix},
+ \qquad
+ N=\begin{pmatrix}0&0&0\\0&-1&0\\-V'/(2x)&0&-2\end{pmatrix}.
+\]
+The polynomial $\lambda^3-v\lambda-w$ has separated real roots
+$\mu_j(x)$ near $\lambda_j$, analytic in $1/x$ near zero.
+Let $S$ have columns $(1,\ii\mu_j,-\mu_j^2)^{\mathsf T}$. It
+and its inverse are bounded, $S'=O(x^{-2})$, and
+$S^{-1}M S=\Lambda=\operatorname{diag}(\ii\mu_j)$.
+The diagonal entries of $S^{-1}NS$ are
+\[
+  \frac{3\mu_j^2-V'/(2x)}{v-3\mu_j^2}=-1+O(1/|x|),
+\]
+as follows by using the left eigenrows
+$(v-\mu_j^2,\ii\mu_j,1)$. Thus $Z=S^{-1}Y$ satisfies
+\[
+ Z'=\big[x\Lambda+x^{-1}(-\Id+E)+O(x^{-2})\big]Z ,
+\]
+where $E$ is the off-diagonal part of $S^{-1}NS$.
+Choose a matrix $T$ with zero diagonal and
+$T_{ij}=-E_{ij}/(\ii\mu_i-\ii\mu_j)$ off the diagonal. It is
+bounded and analytic in $1/x$. Substitution of
+$Z=(\Id+x^{-2}T)Z_1$ cancels $E$ since $[\Lambda,T]=-E$.
+The equation for $xZ_1$ has coefficient $x\Lambda+O(x^{-2})$.
+Removing the unitary diagonal phases yields a system with integrable
+coefficient of order $O(x^{-2})$. Its fundamental matrix and inverse
+are bounded by Gr\"onwall and converge to inverse limits, with
+errors $O(1/|x|)$. In particular, at each end
+\begin{equation}\label{wkb}
+ f(x)=x^{-1}\sum_{j=1}^3 c_j e^{\ii\Phi_j(x)}+O(x^{-2}),
+ \qquad \Phi_j'=x\mu_j(x),
+\end{equation}
+with not all coefficients zero for a nonzero solution. The constants
+can differ at the two ends. In integrating $|f|^2$ on a tail, the
+cross terms contribute $o(1/R)$ by integration by parts: the
+phase derivatives of the differences have modulus at least
+$c_0|x|$ and bounded derivative. The diagonal terms give the
+positive limit $\sum|c_j|^2$ on each end.
+
+For a phase change followed by any oscillator rotation, the new
+real principal cubic still has three distinct real projective roots.
+If the $P^3$ coefficient is nonzero, divide by it. The coefficient
+of the quadratic power of the momentum in the Weyl symbol is
+affine, so a linear or quadratic phase removes it by completing
+the cube. This is again \eqref{ode}, and \eqref{wkb} applies
+without changing the modulus.
+
+If the vertical direction is a root, use \eqref{second}
+and \eqref{gauged} with $a_1\ne0$, $b_2^2-4a_1c_3>0$. On either
+tail put $u=|A|^{-1/2}w_0$. Then $w_0''+\kappa^2 w_0=0$, where
+\[
+      \kappa^2=-D/A+(A'/A)^2/4,\qquad \kappa\sim c_0|x|,
+            \quad c_0>0.
+\]
+Taking $\kappa$ positive, set $s'=\kappa$ and $w_0=\kappa^{-1/2}z(s)$.
+The result is $z''+(1+e(s))z=0$ with
+\[
+ e=\frac{3(\kappa')^2}{4\kappa^4}-\frac{\kappa''}{2\kappa^3}
+                 =O(x^{-4})=O(|s|^{-2}),
+\]
+using the rational expression for $\kappa^2$. Removing the
+unperturbed rotations of this system as above gives
+$z(s)=c_+e^{\ii s}+c_-e^{-\ii s}+O(|s|^{-1})$ with a nonzero
+coefficient pair unless the solution vanishes on that half-line.
+Since $|A|^{-1/2}\kappa^{-1/2}$ is asymptotic to a positive
+constant times $1/|x|$, integration gives a positive inverse-linear
+tail coefficient on each nonzero side. At least one side is
+nonzero, as a nonzero $L^2$ function cannot be supported at the
+single zero of $A$. This proves \eqref{tail}.
+\end{proof}
+
+
+\section{Which angles see the difference?}
+
+We work first with the normalized response $H$ in
+\eqref{data}, writing $H_h(u)=H(u+h/2,u-h/2)$. The preceding
+section gives square integrability of all fundamental solutions.
+
+\begin{lemma}\label{band}
+For $h>0$ the transform $\widehat H_h$ vanishes off
+$(h\lambda_1,h\lambda_3)$, endpoints included in the zero set.
+\end{lemma}
+\begin{proof}
+For a fixed $h>0$ and complex $z$ let
+$g(s)=H(z+s,z-h/2)$, $-h/2\le s\le h/2$, with the analytic
+extension in both variables. The initial conditions \eqref{data}
+hold by analytic continuation. For $|z|\ge1$ the vector
+$(g,g'/z,g''/z^2)^{\mathsf T}$ starts at $(0,0,-z^{-2})^{\mathsf T}$
+and satisfies a system with coefficient $z M_0+O_h(1)$ on this
+interval, where $M_0$ is the constant matrix $M$ of
+Lemma~\ref{asym} with $v,w$ replaced by $v_2,w_3$.
+It is diagonalizable with eigenvalues $\ii\lambda_j$. In its
+eigenbasis, the squared norm differential inequality therefore gives
+\[
+ |H_h(z)|\le C_h |z|^{-2}
+             \exp\left(h\max_j(-\lambda_j\im z)\right).
+\]
+For $\xi>h\lambda_3$ move the Fourier integral down by $\ii R$:
+the vertical sides vanish in the limit and the new integral is
+bounded by $C_h\pi R^{-1}e^{-R(\xi-h\lambda_3)}$ for $R\ge1$.
+Move up when $\xi<h\lambda_1$. Continuity gives the endpoints.
+\end{proof}
+
+Containment of Fourier supports alone does not exclude additional
+coincidences. To do that we use a second scale.
+
+\begin{lemma}\label{spline}
+Uniformly in $w\in\R$,
+\[
+       h^{-1}\widehat H_h(hw)\longrightarrow -2\pi\bk(w)
+                      \quad\text{as }h\downarrow0 .
+\]
+\end{lemma}
+\begin{proof}
+For real $X$ define
+\[
+ g_h(s)=-h^{-2} H(X/h+hs,X/h-h/2),\qquad -1/2\le s\le1/2 .
+\]
+Its initial data are $(0,0,1)$, and its differential equation is
+\[
+ g_h'''+h^2V(X/h+hs)g_h'
+   +h^3\big(V'/2+\ii W\big)(X/h+hs)g_h=0 .
+\]
+Uniformly for bounded $X$ the two coefficients converge to
+$v_2 X^2$ and $\ii w_3 X^3$. The limiting operator factors as
+$\prod_{j=1}^3(\partial_s-\ii\lambda_j X)$. Convolution of its
+three causal exponential solutions, or direct differentiation,
+therefore gives
+\begin{align*}
+ \lim_{h\downarrow0}g_h(1/2)
+ &=\int_{\substack{u,v\ge0\\u+v\le1}}
+   \exp\big(\ii X(\lambda_1 u+\lambda_2 v+
+                         \lambda_3(1-u-v))\big)\,du\,dv\\
+ &=\int_{\R}\bk(w)e^{\ii Xw}\,dw=:G(X).
+\end{align*}
+In the second line the area of the sublevel set for
+$\lambda_1\le w\le\lambda_2$ is
+$(w-\lambda_1)^2/(2(\lambda_2-\lambda_1)(\lambda_3-\lambda_1))$;
+at the other end use the reflected triangle. Differentiation
+gives precisely $\bk$.
+
+Convergence is in $L^1(dX)$. On compact $X$-sets use continuous
+dependence for the displayed initial value problem. For $|X|\ge1$
+and $0<h\le1$ both original arguments have modulus at least
+$|X|/(2h)$, so the finite representation and Lemma~\ref{asym}
+give $|g_h(1/2)|\le C |X|^{-2}$. Fourier transformation in $X$
+and the substitution $X=hu$ now yield the assertion, since
+$g_h(1/2)=-h^{-2} H_h(X/h)$ and $\widehat G=2\pi\bk$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{class}]
+The reduction in Section 2 and Lemmas~\ref{split} and \ref{asym}
+prove both directions of the normal form. In \eqref{normal}
+the sections satisfy
+\[
+     \widehat K_h(\xi)=c e^{\ii bh}\widehat H_h(\xi-ah).
+\]
+For $\sin\theta\ne0$ put $h=-\tau\sin\theta$ in \eqref{weyl}.
+Then $\tau\cos\theta/h=-\cot\theta$. Use Lemmas~\ref{band}
+and \ref{spline} for $h>0$ and conjugate symmetry for the other
+sign. This gives vanishing at all frequencies in \eqref{exact}
+outside the indicated interval, and \eqref{cusp} excludes every
+further direction by strict positivity of $\bk$ in its interior.
+In particular there is a neighborhood of zero consisting of
+invisible directions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{arc}]
+Rotate an interior point to zero. The rank of $\sigma-\rho$
+is at most three and its negative index at most one. Thus
+Theorem~\ref{class} applies with the stated positive sign and forces
+rank three. In particular $\sigma$ has rank two and the range of the
+difference equals the sum of the state ranges. Lemma~\ref{asym}
+proves the tail assertion. Since $\theta\mapsto-\cot\theta$
+maps $(0,\pi)$ increasingly onto $\R$, the exact zero set is a
+proper closed arc including a neighborhood of zero, and the
+low-frequency assertion follows from \eqref{cusp}.
+
+Conversely, given such a closed arc, rotate an interior point to
+zero. Its open complement maps under $-\cot$ to a bounded interval
+$(L,R)$. Take $a=(L+R)/2$, $s=(R-L)/2$, $V(x)=s^2x^2$, $W=0$,
+$b=0$, $c=1$. The roots are $-s,0,s$. The two sign parts of
+\eqref{normal} have the same positive trace since the diagonal
+is zero. Normalize each by this common trace and undo the rotation.
+Their supports are orthogonal and the coincidence arc is the one
+prescribed.
+\end{proof}
+
+\begin{remark}
+The exact form of \eqref{tail} implies that all absolute moments
+of orders $0\le p<1$ are finite, while the first absolute
+moment truncated at $R$ grows as a positive constant times
+$\log R$. The same holds for either state, by finite summation.
+Thus the lack of a first moment is forced in every direction,
+including the directions where the two laws differ.
+\end{remark}
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{AD}
+E. Choudhary,
+\emph{Optimal angular dimension in multimode homodyne tomography},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/2fc4167597303cc16d37fbee0a523c53131481b3/angular-dimension/AngularDimension.pdf}{Manuscript}.
+\bibitem{PT}
+E. Choudhary,
+\emph{Phase retrieval on a half-line at a positive-measure set
+of times}, preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/1669ecda87c5386166aaaf2fdbd652a9a3e84c91/positive-times/PositiveTimes.pdf}{Manuscript}.
+\bibitem{RM}
+E. Choudhary,
+\emph{Sharp moment thresholds for quadrature tomography at bounded
+rank}, preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/0fd9f2b3941cd5516e5551c46d8d9c6c89523602/rank-moments/RankMoments.pdf}{Manuscript}.
+\bibitem{FBL}
+F. Fischer, D. Burgarth and D. Lonigro,
+\emph{Self-adjoint realizations of higher-order squeezing operators},
+J. Phys. A \textbf{59} (2026), 255203.
+\href{https://arxiv.org/abs/2508.09044}{arXiv:2508.09044}.
+\bibitem{KS}
+J. Kiukas and J. Schultz,
+\emph{Informationally complete sets of Gaussian measurements},
+J. Phys. A \textbf{46} (2013), 485303.
+\href{https://doi.org/10.1088/1751-8113/46/48/485303}{doi:10.1088/1751-8113/46/48/485303}.
+\bibitem{PB}
+A. Pereverzev and E.\,R. Bittner,
+\emph{On the derivation of exact eigenstates of the generalized
+squeezing operator}, J. Phys. Commun. \textbf{5} (2021), 055004.
+\href{https://arxiv.org/abs/0805.3666}{arXiv:0805.3666}.
+\bibitem{PRT}
+B. Pineau, J.\,P.\,G. Ramos and M.\,A. Taylor,
+\emph{Phase retrieval for Schr\"odinger evolutions}, preprint
+(2026), \href{https://arxiv.org/abs/2609.30511}{arXiv:2609.30511}.
+\end{thebibliography}
+\end{document}

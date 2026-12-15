@@ -73,6 +73,12 @@ For any nondense family of directions whose closure has positive measure, the sh
 
 [Paper (PDF)](rank-moments/RankMoments.pdf) · [LaTeX](rank-moments/RankMoments.tex) · [Lean: signed spectrum](rank-moments/Lean/SignedKernel.lean)
 
+## [Cubic equations and exact coincidence arcs](cubic-arcs/)
+
+If a pure state and a distinct state of rank at most two have identical quadrature laws on an open interval, their **full** set of matching directions is one proper closed arc, modulo $\pi$. Every such arc of positive length occurs. A third-order equation determines the ambiguity, the profile of disagreement outside the arc and the inverse-linear probability tails in every direction.
+
+[Paper (PDF)](cubic-arcs/CubicArcs.pdf) · [LaTeX](cubic-arcs/CubicArcs.tex) · [Lean: finite frame and coefficient identities](cubic-arcs/Lean/CubicFrame.lean)
+
 ## [One bit per setting in pure-state tomography](sparse-times/)
 
 One binary observation on a fresh copy at each of a sequence of distinct times tending to zero suffices for almost-sure recovery of every pure state on the line, up to phase. A single moving threshold works, even as it tends to positive infinity. The design is nonadaptive and uses infinitely many copies. The theorem gives no sample complexity bound.

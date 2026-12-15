@@ -38,6 +38,10 @@ Suppose an initial batch of $p$ distinct missing links minimizes the immediate i
 - [Universal upper bound when one link remains](remainder.md). A cut of the reduced network and a stable path comparison bound the final cost. This also gives another proof of the two-link upper bound.
 - [Matching one-link-remainder lower bound](light.md). A light central cluster breaks a tie in the two-tip construction.
 
+## An algorithm for the exact budget
+
+[Fixed-parameter approximation](fpt.md). A deterministic algorithm uses exactly $k$ distinct missing links and achieves a multiplicative factor at most 1000 in $2^{O(k^2)} n^{O(1)}$ bit time. The construction compresses the set of demands and guesses current fractions rather than endpoint locations. This answers the fixed-parameter part of §7, question 5, not its unrestricted polynomial-time version.
+
 These are written proofs with internal mathematical cross-checks, not Lean formalizations. Degree restrictions are on the input graph. All asymptotic statements take the number of added edges to be fixed.
 
 ChatGPT 6.3 Astra was used in the development of this research.

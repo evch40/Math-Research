@@ -15,6 +15,8 @@ More generally, after an optimal initial batch of $p$ links and optimal completi
 
 The fraction of the optimal **gain** is different: with all missing edges available, greedy always captures at least $1-e^{-1/30}$ of that gain, for every graph and budget. [Uniform gain bound](kirchhoff/gain.md).
 
+For the design problem, a [fixed-parameter approximation algorithm](kirchhoff/fpt.md) returns **exactly** $k$ new simple links within a constant factor of the optimum in $2^{O(k^2)} n^{O(1)}$ time, with no additive cost.
+
 ## [Finite spectrogram inversion in every dimension](spectrogram/)
 
 One fixed window and nested grids of intensity measurements recover every complex square-integrable signal up to global phase in the limit. This addresses the convergence criterion in [Phasebook, Question 8.9](https://doi.org/10.1007/s43670-025-00117-0). The reconstruction costs $O_d(K\log K)$ arithmetic operations for $K$ measurements; the sample count is quadratic in the number of output cells.

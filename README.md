@@ -79,6 +79,12 @@ In a Gaussian field pinned at one vertex, which additional observations minimize
 
 [Paper (PDF)](greedy-grounding/GreedyGrounding.pdf) · [LaTeX](greedy-grounding/GreedyGrounding.tex) · [Exact check](greedy-grounding/verify.py)
 
+## [Uniform all-terminal reliability at corank seven](corank-seven-reliability/)
+
+For $m=n+6$, a single graph maximizes all-terminal reliability for every common edge-survival probability at exactly 100 multigraph sizes, 95 of them with simple designs. The largest has 266 vertices and 272 edges. The [asymptotic obstruction](https://arxiv.org/abs/2603.01256) is known; the paper gives an exact size criterion and a first-transition law. This is a computer-assisted proof. Lean checks the third deletion coefficient for $m\ge18$, not the full classification.
+
+[Paper (PDF)](corank-seven-reliability/SevenReliability.pdf) · [LaTeX](corank-seven-reliability/SevenReliability.tex) · [Exact verifier](corank-seven-reliability/seven.cpp) · [Lean](corank-seven-reliability/Lean/)
+
 ## Acknowledgment
 
 ChatGPT 6.3 Astra was used in the development of this research.

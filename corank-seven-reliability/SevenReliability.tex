@@ -1,0 +1,665 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cH}{\mathcal H}
+\title[Reliability at corank seven]{Uniform reliability at corank seven\\ and the first loss of optimality}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+At corank seven, exactly one hundred edge budgets admit a uniformly
+most reliable connected multigraph. We give a residue criterion, prove strict optimality of the
+admitted designs throughout the open probability interval, and identify
+the largest budget as $272$ edges on $266$ vertices. Ninety-five of
+the budgets admit simple graphs and give the same classification in that
+model. The proof combines a symbolic comparison at high survival,
+spanning-tree obstructions and a finite integer certificate for all
+remaining deletion coefficients. We also give a general asymptotic
+law for the first loss of optimality of equal subdivisions. For the
+winning twelve-vertex cubic core with each edge subdivided into $q$
+links, the first transition occurs at failure probability asymptotic
+to $3^{-1/3}q^{-4/3}$.
+\end{abstract}
+\maketitle
+
+\section{The size criterion}
+
+Suppose every edge of a connected graph survives independently with
+probability $p$. Its all-terminal reliability $R_G(p)$ is the probability
+that all vertices remain connected. Among graphs of fixed order $n$
+and size $m$, a graph is \emph{uniformly most reliable} if it maximizes
+$R_G(p)$ for every $0<p<1$. We work with undirected multigraphs, including
+loops and parallel edges, up to isomorphism. The corank $m-n+1$ is seven
+throughout the classification.
+
+\begin{theorem}\label{thm:main}
+Let $m=n+6\ge7$, and write $m=18q+r$ with $0\le r<18$. Define
+\begin{equation}\label{eq:cut}
+\begin{split}
+ (t_0,\ldots,t_8)&=(9,9,16,1,2,14,14,9,1),\\
+ (t_9,\ldots,t_{17})&=(2,1,5,5,5,1,4,6,5).
+\end{split}
+\end{equation}
+A uniformly most reliable graph exists if and only if
+\[
+ q<t_r\qquad\text{and}\qquad m\notin\{14,30\}.
+\]
+At every admitted size the graph $A_m$ below strictly outperforms
+every nonisomorphic competitor for every $0<p<1$. The classification
+also holds in the simple-graph model whenever that class is nonempty,
+namely for $m\ge12$.
+\end{theorem}
+
+There are $\sum_r t_r-7-2=100$ admitted sizes, of which $95$ admit
+simple graphs. The largest is $18\cdot15+2=272$. The criterion is not
+monotone within the residue $12$: it admits $m=12,48,66,84$, but not
+$m=30$.
+
+\subsection*{The designs}
+We give ordered edge lists on vertices $0,\ldots,11$. The first nine
+edges of both $Y$ and $A$, in order, are
+\[
+ 01,\ 02,\ 03,\ 14,\ 15,\ 26,\ 27,\ 38,\ 39,
+\]
+where $ij$ denotes the edge $\{i,j\}$. The last nine are
+\begin{align*}
+ Y:&\quad 47,\ 49,\ 56,\ 58,\ (6,10),\ (7,11),\ (8,11),\ (9,10),\ (10,11),\\
+ A:&\quad 47,\ 49,\ 58,\ (5,10),\ 68,\ (6,11),\ (7,10),\ (9,11),\ (10,11).
+\end{align*}
+A mask $M$ marks edge $i$ when its bit of value $2^i$ is set, starting
+with edge zero. Write $\chi(M)$ for the corresponding indicator.
+A length vector replaces each edge by a chain of the prescribed length,
+contracting any zero-length edges, which must form a forest. This
+operation is a weak subdivision.
+
+For $q\ge1$ take $A_m$ on core $Y$ with lengths $q\one+\chi(X_r)$,
+where
+\begin{equation}\label{eq:masks}
+\begin{split}
+ (X_0,\ldots,X_5)&=(0,1,131073,168,8833,131745),\\
+ (X_6,\ldots,X_{11})&=(134337,134049,140241,142289,144361,145393),\\
+ (X_{12},\ldots,X_{17})&=(161715,163755,191997,192509,196591,196607).
+\end{split}
+\end{equation}
+There is one exception in this definition: $A_{21}$ uses core $A$ and
+mask $16900$ at $q=1$. For $7\le m\le17$, use $Y$ with lengths
+$\chi(U_m)$, where
+\[
+\begin{split}
+ (U_7,\ldots,U_{12})&=(2731,8160,30610,58810,59315,126174),\\
+ (U_{13},\ldots,U_{17})&=(161275,125949,192447,192511,196607).
+\end{split}
+\]
+The design $A_m$ is defined even at the excluded sizes: it is the
+unique optimizer for sufficiently high survival, but at those sizes
+another design has more spanning trees.
+
+\subsection*{Background}
+Ath and Sobel \cite{AS} proposed uniformly optimal constructions for
+several small coranks. Landgren and Steif \cite[Section~10]{LS} pointed
+out an obstruction to the prescribed subdivisions at corank seven.
+Brand, Cohen, Haber and Barzel \cite[Theorem~2.9 and Lemma~4.9]{B}
+identified asymptotic structural candidates near zero \emph{failure}
+probability and an obstruction from nonuniform edge incidences among
+spanning trees. Their discussion includes the problem of obtaining
+explicit size bounds. The finiteness mechanism is therefore known.
+Here we obtain an exact classification with no unspecified large-size
+threshold. The analytic result in Section~\ref{sec:scaling} describes
+when the equal subdivision first ceases to win, rather than testing it
+only in the spanning-tree regime. Our $p$ denotes \emph{survival}.
+
+\section{Representation by deletion polynomials}\label{sec:red}
+
+Let $c_k(G)$ count the $k$-edge deletions leaving $G$ connected.
+At $z=(1-p)/p$,
+\begin{equation}\label{eq:rel}
+ p^{-m}R_G(p)=\sum_{k=0}^7 c_k(G)z^k .
+\end{equation}
+In particular $c_7$ counts spanning trees. The coefficient vector
+in increasing degree, ordered lexicographically, determines the optimum
+near $p=1$. For a core $H$ put
+\[
+ \D_k(H)=\{D\subseteq E(H):|D|=k,\ H-D\text{ connected}\},\qquad
+ F_{H,k}(x)=\sum_{D\in\D_k(H)}\prod_{i\in D}x_i .
+\]
+On a weak subdivision with lengths $x_i$, the coefficient $c_k$ equals
+$F_{H,k}(x)$. Two deletions in a single chain would isolate the
+intervening vertices, whereas a single deletion in chain $i$ gives
+$x_i$ choices. A nonnegative integer vector has a valid zero forest
+exactly when $F_{H,7}(x)>0$, by the spanning-tree extension criterion.
+
+\begin{lemma}\label{lem:red}
+For a bridgeless graph at this corank, the coefficients are
+$F_{H,k}(x)$ for a simple three-edge-connected cubic core $H$ of order
+twelve and $x\in\Z_{\ge0}^{18}$ of sum $m$. If $x$ is balanced, that
+is, its entries differ by at most one, the graph itself is the resulting
+weak subdivision. Graphs with bridges are strictly suboptimal.
+\end{lemma}
+
+\begin{proof}
+We record the reduction for completeness; see
+\cite[Sections~5--6]{LS} and \cite{C}. If a bridge is contracted to
+give $J$, subdivide a nonbridge $e$ of $J$ once. This gives a graph
+of the original size and order with gain $p(1-p)R_{J-e}(p)>0$.
+Indeed, when the retained edges of $J-e$ connect all vertices,
+at least one of two edges can replace the required bridge. When $e$
+is required, both old edges or both new edges are necessary. Otherwise
+both graphs fail. This removes a bridge and creates none.
+
+Suppress degree-two vertices of a bridgeless graph, recording positive
+lengths. A two-edge cut $\{e,f\}$ cannot lie in an admissible deletion.
+If exactly one of the two edges is deleted, exchanging it with the other
+preserves the connectivity test, since each of the two shores must
+remain internally connected. Thus moving all of $x_e$ to $x_f$ and
+contracting $e$ preserves all coefficients. Repeat until there are no
+such cuts. Minimum degree at least three and absence of bridges persist.
+
+Split high-degree vertices by moving two incidences from $v$ to a new
+neighbor $w$, inserting a zero-length edge $vw$. A new cut of size at
+most two must separate $v$ and $w$. If $v$ has a loop, move one end
+and an incidence from a different edge. The split loop and $vw$ already
+cross. The other edge cannot be a split loop too, and its other endpoint
+must lie with $w$, giving an old one-edge cut upon removing $w$ from
+that shore.
+
+At a loopless $v$, the shores of three-edge cuts avoiding $v$ are
+laminar. Otherwise submodularity on two crossing shores, and on one
+and the other's complement, forces their intersection, exterior and
+both differences each to have boundary three. Either original shore
+would then have even boundary. The maximal shores are disjoint and none
+contains all the neighbors of $v$. Choose the moved incidences so their
+endpoints share no such shore: if a maximal shore contains a neighbor,
+choose one in it and one outside it. For a hypothetical new small cut
+with $w$-side $S\cup\{w\}$, $S$ is nonempty. If $a$ moved incidences
+lead outside $S$ and $b$ other old edges leave $S$, then $1+a+b\le2$
+and $2-a+b\ge3$. Hence $a=0,b=1$, contrary to the choice for the old
+three-edge cut at $S$.
+
+Each split reduces the degree surplus by one, preserving the polynomial.
+The new edges form a forest since their contractions undo the splits.
+The final core is cubic with twelve vertices and eighteen edges by
+the degree sum; a loop or parallel pair would produce a cut of size
+below three. If the resulting vector is balanced and $m\ge18$, all
+lengths are positive, so no split was necessary. Thus no two-cut
+contraction occurred either, since each creates a vertex of degree at
+least four and later contractions preserve that surplus. For $m<18$
+a balanced vector has only zeros and ones, so $c_2=\binom m2$.
+This precludes both degree-two vertices and two-edge cuts in the
+original graph. In either case the weak subdivision represents the
+graph itself.
+\end{proof}
+
+For the finitely many computations in the proof we use the accompanying
+program \code{seven.cpp}. Its enumerator processes vertices in discovery
+order. At each vertex it chooses a subset of later discovered vertices
+with available degree and introduces enough new neighbors, in consecutive
+order, to complete the degree. Every connected cubic graph admits such
+an ordering. At each new graph all possible roots and all orders of
+new neighbors are tried to mark its isomorphism class. After checking
+every nonempty cut shore avoiding the last vertex, $9\,609$ discovery
+labelings yield $57$ three-edge-connected cores up to isomorphism.
+The deletion lists are obtained independently of the length choices by
+excluding supersets of cuts.
+
+\section{The high-survival candidate}\label{sec:high}
+
+\begin{lemma}\label{lem:high}
+At each $m\ge7$, $A_m$ is, up to isomorphism, the unique maximizer
+of $(c_0,\ldots,c_7)$ in lexicographic order.
+\end{lemma}
+\begin{proof}
+After Lemma~\ref{lem:red}, the first three coefficients are
+$1,m,(m^2-\sum_i x_i^2)/2$. Thus only balanced vectors need be
+considered. The masks in Section~1 supply such vectors, including a
+valid contraction in each of the small cases.
+
+For $q=0$, write $x=\chi(M)$. Then $F_{H,k}(x)$ counts members of
+$\D_k(H)$ contained in the mask $M$. Compute all the counts by a subset
+sum transform: starting with the indicator of $\D_k(H)$, for each bit
+add to each entry having that bit the entry with that bit removed.
+After processing any group of bits, the sum is over the masks obtained
+by removing an arbitrary subset of those bits. Filtering out the
+invalid vectors by the top coefficient gives $9\,176\,193$ valid
+core-mask pairs for $7\le m<18$. In \code{contractions}, the program
+compares each vector to that of $A_m$ in lexicographic order, and at
+admitted sizes also in every degree separately. All $455\,567$ ties
+in the full vector are isomorphic to $A_m$. To test this, contract the
+zero forest and successively match vertices, preserving the adjacency
+matrix with multiplicities and loop counts. The routine also checks
+simplicity for $m\ge12$.
+
+Suppose now $q\ge1$. All lengths are $q$ or $q+1$, with the long
+edges specified by a mask of weight $r$. A three-edge star at a
+vertex is a forbidden triple. Its product with $j$ marked incident
+edges is $q^{3-j}(q+1)^j$. As $j$ runs from zero to three the successive
+differences are $q^2,q(q+1),(q+1)^2$, strictly increasing. Since the
+sum of the twelve such $j$'s is $2r$, the star loss is minimized exactly
+by balancing them. The full third elementary symmetric sum of the lengths
+is independent of the mask. Consequently an optimum at degree three
+requires balanced star loads and no other forbidden triple, provided
+both can be achieved. The prescribed masks do achieve these conditions.
+
+For the $191\,816$ remaining core-mask pairs, all coefficients in $q$
+are obtained by the identity
+\begin{equation}\label{eq:zeta}
+ F_{H,k}(q\one+\chi(M))=
+ \sum_{j=0}^k q^{k-j}\!
+ \sum_{\substack{J\subseteq M\\|J|=j}}
+ |\{D\in\D_k(H):J\subseteq D\}|.
+\end{equation}
+This follows by choosing the $j$ factors that contribute a marked unit.
+A superset sum transform gives the inner counts, and the subset sum
+transform then adds the counts at fixed $j$. The procedure
+\code{near\_one} compares the results directly at $q=1$. For $q\ge2$,
+in the first degree with a different polynomial, the difference in
+favor of \eqref{eq:masks} has nonnegative coefficients in $q-2$ and a
+strictly positive constant. The $113$ ties at $q=1$ and $118$ polynomial
+ties for $q\ge2$ are checked by finding a vertex permutation preserving
+the two edge colors. Hence the underlying subdivisions are isomorphic.
+\end{proof}
+
+\section{All excluded sizes}
+
+Only $A_m$ can be uniformly most reliable, by Lemma~\ref{lem:high}.
+We give a spanning-tree witness for each excluded size. This is enough:
+the highest coefficient in \eqref{eq:rel} dominates for sufficiently
+large $z$.
+
+For $m=14$, the contraction of $Y$ with mask $192471$ has $1280$
+trees instead of $1254$. For $m=21$, the positive subdivision of
+$Y$ with mask $131105$ has $26411$ trees instead of $26244$. For
+$m=30$, use the following third core $B$, with length vector
+$\one+\chi(178099)$:
+\[
+\begin{gathered}
+ 01,\ 02,\ 03,\ 14,\ 15,\ 25,\ 26,\ 37,\ 38,\\
+ 48,\ 49,\ (5,10),\ 69,\ (6,11),\ 79,\ (7,10),\ (8,11),\ (10,11).
+\end{gathered}
+\]
+It has $331776$ trees instead of $330992$. All three witnesses are
+simple.
+
+For the infinite tails put $a_r=t_r$ except $a_3=2$ to account for
+$m=21$ separately. We give $Y$ lengths
+\[
+ q\one+v_r,\qquad v_r=-\chi(L_r)+\chi(M_r)+2\chi(N_r).
+\]
+For reproducibility the nonzero entries of $L,N$ are
+\[
+ \begin{gathered}
+ L_0=L_1=L_5=2,\quad L_2=24586,\\
+ N_2=N_6=131073,\quad N_5=N_{11}=N_{16}=1,\quad
+ N_7=N_{13}=N_{17}=131072 .
+ \end{gathered}
+\]
+The middle masks are
+\[
+\begin{split}
+ (M_0,\ldots,M_5)&=(1,131073,2112,131105,131713,131744),\\
+ (M_6,\ldots,M_{11})&=(3072,4897,142273,135137,145377,139232),\\
+ (M_{12},\ldots,M_{17})&=(145395,8181,192501,196589,196588,49151).
+\end{split}
+\]
+The lengths are positive at $q=a_r$ and sum to $18q+r$. Expanding
+\begin{equation}\label{eq:witness}
+ F_{Y,7}(q\one+v_r)-F_{Y,7}(q\one+\chi(X_r))
+\end{equation}
+in $q-a_r$ gives a strictly positive constant and nonnegative remaining
+coefficients in every residue. The check \code{exclusions} multiplies
+the seven linear factors for each admissible deletion and adds the
+results. For example, at residue zero the difference is
+$140q^5(q-8)$: the two edge incidences differ by $140$ and their
+mixed incidence is $1120$. Thus every tail is excluded without a size
+cutoff left to check.
+
+\section{All admitted sizes}
+
+We prove the stronger statement that $C_k=c_k(A_m)$ is simultaneously
+maximal in every degree at each admitted size.
+
+\subsection*{Balanced vectors}
+The case $q=0$ was covered by \code{contractions}. For each admitted
+$q>0$ the routine \code{balanced} checks all cores and all masks of
+the relevant weights, \emph{including} masks with unbalanced star loads,
+in degrees four through seven. For clarity, evaluating
+$F_{H,k}(q\one+\chi(M))$ for every $M$ only requires applying a
+two-entry transform in each bit. Start with the indicator of $\D_k(H)$,
+pairing the entries with a given bit unset and set, respectively.
+Replace each pair $(u,v)$ by
+\[
+ (u+qv,\ u+(q+1)v).
+\]
+This substitutes the two possible lengths into the multiaffine
+polynomial, one variable at a time. All $201\,091\,440$ comparisons
+hold. Degree three follows from the argument of Lemma~\ref{lem:high}.
+
+\subsection*{Unbalanced vectors: elementary bounds}
+At $m<18$ a vector not consisting of zeros and ones satisfies
+\begin{equation}\label{eq:raw}
+ F_{H,k}(x)\le e_k(x)\le\binom mk-\binom{m-2}{k-2},
+\end{equation}
+where $e_k$ is elementary symmetric. Transferring a unit between entries
+differing by at least two towards balance cannot decrease $e_k$, and
+the last vector before balance has one double and $m-2$ ones. The
+subtraction counts taking both copies of the doubled coordinate. Direct
+comparison with $C_k$ by \code{contractions} proves the bound through
+$m=17,15,13,12,10$ for $k=3,4,5,6,7$ respectively.
+
+For $m\ge18$ we use the following argument for the third coefficient.
+For a vertex $v$ write $(a_v,b_v,c_v)$ for its incident lengths and
+$s_v=a_v+b_v+c_v$. Then
+\[
+ F_{H,3}(x)\le e_3(x)-\sum_v a_vb_vc_v .
+\]
+Equality holds at $A_m$. If some $s_v\ge m/2$, averaging within that
+triple and its complement and then transferring mass to the latter
+until the triple has sum $m/2$ can only increase $e_3$. Indeed, pairwise
+averaging increases the product at fixed sum, and the first group still
+has the larger entries throughout. Thus
+\[
+ e_3(x)\le m^3 e_3((1/6)^3,(1/30)^{15})
+   < \left(\frac16-\frac{29}{54}\cdot\frac5{72}\right)m^3\le C_3 .
+\]
+The exponents in $e_3$ denote repetitions; the strict comparison is
+rational arithmetic. For the last inequality write $y$ for the lengths
+of $A_m$. By $3abc\le a^3+b^3+c^3$ and Newton's identity,
+\[
+ C_3\ge \frac{m^3}{6}-\frac m2\sum_i y_i^2-\frac13\sum_i y_i^3.
+\]
+Use $\max y_i\le m/9$ and
+$\sum_i y_i^2=m^2/18+r(18-r)/18\le5m^2/72$.
+
+Otherwise every $s_v\le m/2$. As each edge belongs to two stars,
+the star upper bound is
+\[
+ \frac{m^3}6-\sum_v L(a_v,b_v,c_v),\qquad
+ L(a,b,c)=\frac m4(a^2+b^2+c^2)-\frac16(a^3+b^3+c^3)+abc .
+\]
+At fixed total $s=a+b+c\le m/2$, the minimum is attained at a
+balanced triple: transferring one unit from $a$ to $c$ when $a\ge c+2$
+decreases $L$ by $(a-c-1)(m-s-b)/2\ge0$. Let $L_*(s)$ be this minimum.
+Its second differences $L_*(s+2)-2L_*(s+1)+L_*(s)$ at
+$s=3h,3h+1,3h+2$ are, respectively, $h,h+1,m/2-h-1$, nonnegative
+when $s+2\le m/2$. Hence balancing the twelve sums with total $2m$
+minimizes $\sum_v L_*(s_v)$. The chosen $A_m$ balances both individual
+triples and their sums, proving $F_{H,3}(x)\le C_3$.
+
+\subsection*{Unbalanced vectors: finite certificate}
+Only the admitted $m\le272$ and $k=4,5,6,7$ above the small thresholds
+in \eqref{eq:raw} remain. We detail the integer verification so its
+stopping criteria can be checked independently.
+
+The sets in $\D_k(H)$ are the bases of the rank-$k$ truncation of the
+cographic matroid: independence means that deleting the set preserves
+connectivity. The basis polynomial $F=F_{H,k}$ is log-concave on the
+positive orthant by \cite[Theorem~4.2]{AOV}. For $X,y\ge0$, $F(y)>0$,
+$g=\nabla F(y)$, the tangent inequality and continuity at the boundary
+give
+\[
+ F(X)\le F(y)\exp\!\left(\frac{g\cdot(X-y)}{F(y)}\right).
+\]
+In particular, if $\Delta$ is an upper bound on $g\cdot(X-y)$ and
+$0\le8\Delta\le F(y)$, then
+\begin{equation}\label{eq:gap}
+ 8 F(X)\le 8 F(y)+9\Delta .
+\end{equation}
+Indeed, for $0\le t\le1/8$ one has
+$e^t\le1+t+t^2/(2(1-t))\le1+9t/8$.
+
+For each core, degree and remaining size, \code{boxes} starts with
+the integer box $[0,m]^{18}$, restricting to total $m$. A node with
+bounds $l_i,u_i$ is empty if the total is outside the sums of the bounds.
+Otherwise tighten each coordinate using the sums of all the other bounds.
+Discard boxes wholly in the balanced range, since the separate comparison
+covers them. Set $Q=1008$ and scale coordinates by $Q$; by homogeneity
+the target is $T=Q^k C_k$. For any integer test point $y$ satisfying
+$Ql\le y\le Qu$ and $\sum y_i=mQ$, the following linear bounds apply
+to all $X$ satisfying these same inequalities, without requiring
+integrality.
+
+If no coordinate can increase, or if every derivative on an increasable
+coordinate is at most every derivative on a decreasable one, use
+$\Delta=0$. Otherwise let $\lambda$ be the largest derivative on an
+increasable coordinate. Then
+\[
+ \Delta=\sum_i\min(0,g_i-\lambda)(Ql_i-y_i)
+\]
+is valid. Subtracting $\lambda$ from all derivatives does not change
+their pairing with a sum-zero displacement, and any positive difference
+occurs at an upper bound. The exact maximum of $g\cdot(X-y)$ is also
+available by starting at $Ql$ and filling the remaining mass in
+decreasing derivative order. Use \eqref{eq:gap} to discard a box
+only if the resulting upper bound is at most $T$.
+
+The algorithm can try other test points by taking a gradient step and
+projecting onto the scaled box with its total constraint, or by transferring
+mass along a pair. Both operations use integers and preserve feasibility.
+These are search heuristics only. If no bound succeeds after a bounded
+number of trials, split a nonsingleton coordinate at an integer $j$
+between its lower bound and one less than its upper bound. The children
+impose $x_i\le j$ and $x_i\ge j+1$ on the original integer coordinates.
+This partition is exhaustive and terminates. Unresolved singletons
+are evaluated directly. The test used $21\,375$ roots,
+$9\,958\,559$ boxes and $80\,860\,296$ evaluations, with no violations.
+
+\subsection*{Arithmetic}
+The evaluator combines the monomials successively in each variable
+into nodes $u+x_i w$, sharing identical nodes with the same variable.
+The reverse chain rule gives all derivatives. Each intermediate
+polynomial of degree $j$ has distinct squarefree terms. The same
+holds for the reverse derivative at a node, since a subset of the
+later variables determines the path from the root by selecting the
+$w$ branch exactly for included variables. At total at most
+$V=272Q+1=274177$, these nonnegative sums are bounded by $V^j/j!$.
+The extra unit allows a mixed derivative to be evaluated by incrementing
+one coordinate and differencing a first derivative. Each positive or
+negative part of the linear-gap calculation is at most $V^k/(k-1)!$,
+since at most $V$ mass is moved in either direction. The largest
+comparison is safely within signed 128-bit range:
+\[
+ (8+9k)V^k/k!<2\cdot10^{36}<2^{127}-1 \qquad (4\le k\le7).
+\]
+The auxiliary gradient step divides by the scaled total before
+multiplying by $18k(k-1)$, then clips increments at twice that total.
+The smaller transforms use 32-bit counts bounded by
+$\binom{18}7\,2^7$ or smaller in \eqref{eq:zeta}, and 64-bit values
+bounded by $\binom{18}7\,16^7$ for the positive balanced evaluations.
+The shifted symbolic polynomial comparisons use signed 128-bit integers
+as well.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+At admitted sizes, every coefficient of a bridgeless competitor is at
+most the corresponding coefficient of $A_m$, with some strict loss
+unless it is isomorphic to $A_m$ by Lemma~\ref{lem:high}. Equation
+\eqref{eq:rel} now gives strict optimality throughout the interval.
+A bridge can be eliminated with a strict improvement, so cannot give
+an exception. At excluded sizes the spanning-tree witnesses beat the
+only high-survival candidate near $p=0$. For $m\ge12$ the candidates
+and witnesses are simple, so both conclusions pass to simple graphs.
+For $7\le m<12$ there are too few vertices for a simple graph of this
+size.
+\end{proof}
+
+\section{How equal subdivision first loses optimality}\label{sec:scaling}
+
+A spanning-tree obstruction establishes failure at low survival. It
+does not tell us how far from perfect survival one must go before the
+uniform candidate first loses. We next prove a scaling result for a
+general finite family of cubic cores. It explains why the fifth
+coefficient, rather than the tree count, governs the first transition
+at corank seven.
+
+Let $\cH$ be a finite family of pairwise nonisomorphic three-edge-connected
+cubic cores with $D$ edges and common corank $R\ge3$. We optimize over their
+weak subdivisions of size $m=Dq+r$, for a fixed $0\le r<D$. Write
+\[
+ a_{H,k}=F_{H,k}(\one),\quad g_{H,k}=\nabla F_{H,k}(\one),\quad
+ \cH_2=\cH,\quad
+ \cH_k=\mathop{\rm arg\,max}_{H\in\cH_{k-1}} a_{H,k}\quad(3\le k\le R).
+\]
+Call a gradient flat if all its entries are equal.
+
+\begin{theorem}\label{thm:scale}
+Suppose $\cH_d=\{H_*\}$ for some $3\le d\le R$, and that $g_{H,k}$
+is flat for $3\le k<d$ and $H\in\cH_k$. Put
+$\gamma=(d-1)/(d-2)$, $g=g_{H_*,d}$, and take positive odds $z_q$
+such that $q^\gamma z_q\to t>0$, or $t=0$ when $r=0$. For all sufficiently large
+$q$, every optimizer is on $H_*$ with lengths $q\one+b$, where $b$ is
+an integer minimizer of
+\begin{equation}\label{eq:round}
+ \norm{b-t^{d-2}g}^2,\qquad \sum_i b_i=r .
+\end{equation}
+In case of ties, the assertion only restricts the optimizer to this
+set of minimizers.
+
+If $r=0$ and $\rho=\max_i g_i-\min_i g_i>0$, let $z_q^*$ be the
+infimum of the positive odds where the equal subdivision of $H_*$
+is not uniquely optimal. Then
+\begin{equation}\label{eq:first}
+ q^\gamma z_q^*\ \longrightarrow\ \rho^{-1/(d-2)} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use a fixed balanced integer vector $u$ of zeros and ones with sum $r$
+on $H_*$ as a reference. Write the optimizing vector as $q\one+b$.
+Let $w=qz_q$, so $w\to0$ and $q w^{d-2}\to t^{d-2}$. Compare the
+polynomials \eqref{eq:rel} with upper index $R$, dividing their
+difference by $z_q^2$. At degree two the gain is
+$(\norm u^2-\norm b^2)/2$. Every coordinate is $O(q)$ and the sum of
+all higher-degree contributions is $O(q^2 w)$. Hence
+$\norm b=O(1+q\sqrt w)=o(q)$.
+
+If the chosen core $H$ is not $H_*$, let $j\le d$ be the first index
+at which it drops out of the maximizing family. For $3\le k<j$,
+the constant parts agree, as do the linear parts at fixed total:
+flat gradients equal $(ka_{H,k}/D)\one$ by Euler's identity. The
+difference at such a degree is therefore
+$O(q^{k-2}(1+\norm b^2))$ before weighting, by polynomial expansion.
+Together these terms give $O(w)(1+\norm b^2)$ after weighting. At $j$
+and above, the normalized difference is
+\[
+ q^2 w^{j-2}(-\delta+o(1)),\qquad
+ \delta=a_{H_*,j}-a_{H,j}>0,
+\]
+since $b=o(q)$ and $w\to0$. If $t>0$, the factor $q^2 w^{j-2}$ tends
+to infinity. Even if $t=0$, an unbalanced $b$ loses at least one at
+degree two, which absorbs the error $O(w)(1+\norm b^2)$ for large $q$.
+When $t=0$ the hypothesis $r=0$ ensures that a balanced $b$ is zero
+and every lower-degree difference is exactly zero. Thus the negative
+contribution at $j$ and above also rules out $H$ in this last case.
+All estimates are uniform over the finite family.
+
+On $H_*$ the degrees below $d$ contribute the same error bound.
+The remaining normalized terms are
+$O(qw^{d-2})(1+\norm b)$ by first-order expansion. The degree-two
+loss now forces $\norm b=O(1)$. For bounded displacements the normalized
+gain compared with any fixed $u$ of sum $r$ is
+\[
+ -\tfrac12(\norm b^2-\norm u^2)+t^{d-2}g\cdot(b-u)+o(1).
+\]
+There are finitely many bounded integer vectors. Any nonminimizer of
+\eqref{eq:round} that recurred infinitely often would therefore lose
+to a fixed minimizer on that subsequence. All these vectors give positive
+lengths eventually.
+
+Now let $r=0$. For a nonzero integer $b$ of sum zero set
+$M=\frac12\sum_i |b_i|$. Then $g\cdot b\le\rho M$ and
+$\norm b^2\ge2M$. Thus $b=0$ is the unique limiting optimum when
+$t^{d-2}\rho<1$, and loses when $t^{d-2}\rho>1$ by transferring one
+unit from a smallest-gradient coordinate to a largest. For any fixed
+$c<\rho^{-1/(d-2)}$, equal subdivision must be uniquely optimal
+throughout $0<z\le cq^{-\gamma}$ for all sufficiently large $q$:
+a sequence of exceptions would have a subsequence with scaled odds
+converging in $[0,c]$, a contradiction. Taking any fixed $c$ above
+the threshold gives loss at $z=cq^{-\gamma}$ for large $q$. These
+bounds prove \eqref{eq:first}.
+\end{proof}
+
+\begin{corollary}\label{cor:first}
+Let $m=18q$. Starting from perfect survival and increasing the failure
+probability, the first loss of unique optimality of the equal subdivision
+of $Y$ occurs at failure probability asymptotic to
+$3^{-1/3}q^{-4/3}$.
+\end{corollary}
+\begin{proof}
+Of the $57$ cores, $18$ have the maximum third count $804$, and their
+third gradients are flat with entry $134$. Of these, $Y,A$ maximize
+the fourth count at $2862$, with all gradient entries $636$.
+The fifth counts are respectively $7048,7047$. On $Y$ the fifth gradient
+is $1960$ at indices $0,17$, $1958$ at indices $5,\ldots,12$, and
+$1957$ elsewhere. These counts follow by tallying memberships of each
+edge in the deletion lists (\code{gradients}). Thus $d=5$ and
+$\rho=3$. Apply Theorem~\ref{thm:scale}; the conversion from odds $z$
+to failure probability $z/(1+z)$ leaves the leading term unchanged.
+By Lemma~\ref{lem:red}, any competing optimum in the original graph
+problem gives a competing weak subdivision, and a balanced winning
+vector gives the graph itself. The same scale therefore holds in
+the multigraph model, and also for simple graphs since the competing
+one-unit transfer has positive lengths for $q\ge2$.
+\end{proof}
+
+The two asymptotic questions are different. The top coefficient detects
+failure of uniform optimality for each excluded size. The first transition,
+on the other hand, is controlled by a lower-order coefficient and already
+occurs while the expected number of failed links tends to zero.
+
+\section*{Reproduction}
+
+Use a C++17 compiler supporting signed 128-bit integers and the GCC
+bit-count and trailing-zero builtins, with assertions enabled:
+\begin{verbatim}
+g++ -std=c++17 -O3 seven.cpp -o seven
+./seven
+\end{verbatim}
+The optional arguments \code{algebra} and \code{boxes} run the two
+parts separately. Only the complete run or both parts together verify
+all comparisons. The program requires no data files and uses no
+floating-point arithmetic.
+
+The separate file \code{Lean/ThirdCoefficient.lean} verifies the
+third-coefficient inequality for $m\ge18$ under the incidence conditions
+of a cubic core. It treats the competitor's deletion family as a
+subfamily of the nonstar triples and the prescribed target family as
+all nonstar triples. It checks the two explicit incidence systems and
+their masks, including the exceptional size $21$, and uses polynomial
+supporting lines in the heavy-star case. The graph reduction, the
+connectivity checks, the other coefficients and the transition law
+are outside its scope.
+
+\medskip
+\noindent\textit{Acknowledgment.} ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{99}
+\bibitem{AOV} N. Anari, S. Oveis Gharan and C. Vinzant,
+\emph{Log-concave polynomials I: Entropy and a deterministic approximation
+algorithm for counting bases of matroids},
+\href{https://arxiv.org/abs/1807.00929}{arXiv:1807.00929}.
+\bibitem{AS} Y. Ath and M. J. Sobel,
+\emph{Some conjectured uniformly optimal reliable networks},
+\emph{Probability in the Engineering and Informational Sciences}
+\textbf{14} (2000), 375--383.
+\bibitem{B} R. Brand, R. Cohen, S. Haber and B. Barzel,
+\emph{On the most reliable graphs with fixed redundancy},
+\href{https://arxiv.org/abs/2603.01256}{arXiv:2603.01256}.
+\bibitem{C} E. Choudhary, \emph{Optimal networks of corank six:
+Petersen subdivisions and reliability transitions}, companion manuscript, 2026.
+\bibitem{LS} L. F. Landgren and J. E. Steif,
+\emph{A new framework for identifying most reliable graphs and a correction
+to the $K_{3,3}$-theorem},
+\href{https://arxiv.org/abs/2407.20217v2}{arXiv:2407.20217v2}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,616 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp moment thresholds for quadrature tomography at bounded rank},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T_\pi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dpak}{\dim_{\mathrm P}}
+\newcommand{\dbox}{\overline{\dim}_{\mathrm B}}
+\newcommand{\dhaus}{\dim_{\mathrm H}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_2}
+\newcommand{\hs}{H^{1/2}}
+\newcommand{\hneg}{H^{-1/2}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cct}{C_c^\infty}
+\newcommand{\W}{\mathcal W}
+\newcommand{\meas}{\mathcal M}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\partial_x}
+\newcommand{\Wt}{\operatorname{Wr}}
+\newcommand{\ang}{\Theta}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Cas}{\mathcal S}
+\newcommand{\jb}[2]{\langle #1,#2\rangle_J}
+\title[Sharp moment thresholds for quadrature tomography]{Sharp moment thresholds for quadrature\\ tomography at bounded rank}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+For any nondense family of quadrature directions whose closure
+has positive measure, we determine two sharp moment thresholds.
+A state of rank at most $r$ is determined among states of rank
+at most $r$ if one observed law has a finite absolute moment
+of order $2r-2$. Against unrestricted competitors the threshold
+is $2r-1$. Below each positive threshold, indistinguishable states
+can have orthogonal supports and finite moments of every smaller
+order in every direction. In particular, every nondense family
+fails to distinguish some pure state from a state of rank two.
+The examples come from powers of a two-point solution kernel for
+the inverted harmonic oscillator. For uniqueness we recover Gram
+matrices of spatial derivatives from the free evolution of the
+density. At the lower endpoint a pair of moving orthogonal
+complements reduces the last Wronskian to a scalar current identity.
+\end{abstract}
+\maketitle
+
+\section{Two notions of determination}
+
+On $\HH=L^2(\R;\C)$ let $Q$ be position and $P=-\ii\partial_x$
+momentum. A state is a positive trace-class operator of trace one.
+Write $\nu_{\rho,\theta}$ for the probability law of
+\[
+ X_\theta=Q\cos\theta+P\sin\theta
+\]
+in the state $\rho$. Directions belong to $\T=\R/\pi\mathbb Z$:
+changing the representative by $\pi$ reflects the law and hence
+does not affect equality or absolute moments. Put
+\[
+ m_s(\rho,\theta)=\int_{\R}|x|^s\,d\nu_{\rho,\theta}(x)
+ \quad(s>0),\qquad m_0(\rho,\theta)=1.
+\]
+For a direction set $\ang$, write $\rho\sim_\ang\sigma$ if their
+laws agree for every $\theta\in\ang$. Agreement extends to the
+closure by strong continuity of the oscillator rotations implementing
+the quadratures.
+
+\begin{theorem}[Determination]\label{positive}
+Suppose $\overline\ang$ has positive Lebesgue measure,
+$\rho\sim_\ang\sigma$ and $\rank\rho\le r$, where $r\ge1$ is an
+integer. Let $\beta\in\overline\ang$.
+\begin{enumerate}
+\item If $\rank\sigma\le r$ and $m_{2r-2}(\rho,\beta)<\infty$,
+then $\rho=\sigma$.
+\item Without any rank bound on $\sigma$, if
+$m_{2r-1}(\rho,\beta)<\infty$, then $\rho=\sigma$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharpness]\label{negative}
+Suppose $\ang$ is not dense in $\T$.
+\begin{enumerate}
+\item For each $r\ge2$ there are states of ranks $r,r$ with
+orthogonal supports, equal laws on $\ang$, and finite absolute
+moments of every order $0\le s<2r-2$ in \emph{all} directions.
+\item For each $r\ge1$ the same assertion holds with ranks
+$r,r+1$ and every order $0\le s<2r-1$.
+\end{enumerate}
+\end{theorem}
+
+Thus at rank one the distinction between competitors matters even
+for an open arc of observed directions. No moment is needed for
+pure versus pure. A finite first absolute moment in a single
+observed law suffices for pure versus arbitrary. Without that
+condition the two states in the second example can be perfectly
+distinguishable by an unrestricted measurement, yet agree in all
+prescribed quadratures.
+
+Dense directions determine arbitrary states by the Weyl transform
+\cite{KLP}. Kiukas and Schultz \cite[Proposition~4 and the ensuing
+one-mode example]{KS} proved that density is also necessary for
+unrestricted tomography. The rank distinction is the one between
+completeness on a low-rank class and strict completeness; see
+\cite{BDK} for the finite-dimensional setting. Theorem~\ref{negative}
+shows that the unrestricted density requirement already holds if
+only \emph{pure versus rank two} comparisons are added to pure-state
+tomography. It also gives explicit finite-rank kernels in the
+annihilator of every nondense family. In contrast, the finite-family
+nonuniqueness theorem of Fang and Hou \cite{FH} requires no mixed
+states.
+
+The positive argument builds on the current and Wronskian method
+of Pineau, Ramos and Taylor \cite{PRT} and the scalar
+positive-measure theorem of \cite{PT}. In particular the $r=1$
+case of Theorem~\ref{positive}(1) is already contained in
+\cite[Corollary~2]{PT}. The new issues are the number of spatial
+derivatives accessible from a single moment, the last rank
+constraint at the critical half derivative, and the obstruction
+which makes both orders sharp.
+
+\section{Indistinguishable states of small rank}\label{lower}
+
+Let $u,v$ be the real solutions of
+\[
+ y''+x^2y=0,\qquad
+ (u(0),u'(0))=(1,0),\qquad (v(0),v'(0))=(0,1).
+\]
+They are entire, with $uv'-u'v=1$. Set
+\[
+ D(x,y)=v(x)u(y)-u(x)v(y).
+\]
+For each integer $m\ge2$, define an integral operator $A_m$ with
+kernel
+\begin{equation}\label{kernel}
+ K_m(x,y)=\ii^m D(x,y)^m .
+\end{equation}
+
+\begin{lemma}\label{decay}
+For $y=u,v$ and every integer $j\ge0$,
+$|y^{(j)}(x)|\le C_j(1+|x|)^{j-1/2}$ on the real axis.
+Each $w_k=u^k v^{m-k}$, $0\le k\le m$, belongs to $\HH$ and
+to the domain of $|X_\theta|^{s/2}$ for every $\theta$ and
+$0\le s<m-1$.
+\end{lemma}
+\begin{proof}
+For $x\ge1$ put $y=x^{-1/2}w(t)$, $t=x^2/2$. Then
+$w''+(1+3/(16t^2))w=0$, so $w^2+(w')^2$ is bounded by
+Gr\"onwall's inequality. This proves the first two estimates;
+differentiate the equation for the others and reflect for $x<0$.
+
+Cut $w_k$ into a smooth compact part and smooth dyadic pieces
+$h_R$ on $|x|\asymp R$, $R=2^j\ge1$, with cutoffs whose $l$th
+derivatives are $O_l(R^{-l})$. The estimates give
+\[
+ \norm{h_R}\le C R^{(1-m)/2},\qquad
+ \norm{X_\theta^a h_R}\le C_a R^{a+(1-m)/2}
+ \quad(a=1,2,\ldots).
+\]
+Indeed each word of length $a$ in $Q,P$ costs at most $C_aR^a$
+over the basic pointwise bound $R^{-m/2}$. H\"older's inequality
+for the spectral measure, with $a>s/2$, bounds
+$\norm{|X_\theta|^{s/2}h_R}$ by $C_{a,s}R^{(s+1-m)/2}$.
+The graph norms are summable, proving the claim.
+\end{proof}
+
+\begin{lemma}\label{type}
+For every real $h$ the Fourier transform in $x$ of
+$K_m(x+h/2,x-h/2)$, with kernel $e^{-\ii x\xi}$, vanishes
+for $|\xi|>m|h|$.
+\end{lemma}
+\begin{proof}
+By antisymmetry it suffices to take $h>0$; $h=0$ is immediate.
+For complex $z$ set $Y(t)=D(z+t,z-h/2)$,
+$-h/2\le t\le h/2$. It has initial data $(0,1)$ and solves
+$Y''+z^2Y=-(2zt+t^2)Y$. Thus
+\[
+ Y(t)=\frac{\sin z(t+h/2)}z
+    -\int_{-h/2}^t\frac{\sin z(t-s)}z(2zs+s^2)Y(s)\,ds .
+\]
+For $|z|\ge1$, Gr\"onwall applied to
+$|z|e^{-|\operatorname{Im}z|(t+h/2)}|Y(t)|$ gives a bound
+depending only on $h$. Compactness handles $|z|\le1$. In
+particular
+\[
+ |K_m(z+h/2,z-h/2)|\le
+ C_{h,m}(1+|z|)^{-m}\exp(m|h|\,|\operatorname{Im}z|).
+\]
+For $\xi>m|h|$, move the Fourier contour down by $\ii R$.
+The vertical sides tend to zero at each fixed $R>0$, and the
+shifted integral is bounded by
+$C'_{h,m}e^{-(\xi-m|h|)R}$ since $m\ge2$.
+Sending $R$ to infinity proves vanishing. Shift upward for
+negative $\xi$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{negative}]
+The functions $w_k$ are linearly independent: near zero $u$ is
+nonzero and $v/u$ has nonzero derivative, so a relation would
+give a polynomial vanishing on an interval. The binomial expansion
+of \eqref{kernel} in this family is an anti-diagonal Hermitian
+coefficient matrix with nonzero entries
+$\ii^m(-1)^k\binom mk$ at $(k,m-k)$. Its inertia is also the
+inertia of $A_m$ off its nullspace, by congruence on the span of
+the $w_k$. Each pair $k<m-k$ gives one positive and one negative
+eigenvalue. For $m$ even the central entry is positive. Thus
+$m=2r-1$ gives ranks $r,r$ and $m=2r$ gives ranks $r+1,r$ for
+the positive and negative parts. These parts have the same
+positive trace since $K_m(x,x)=0$ and the expansion is finite.
+Normalize each part by this common trace to get states with
+orthogonal supports. Lemma~\ref{decay} applies to their
+eigenfunctions.
+
+To locate the measured directions, recall the identity
+\[
+ \tr\big(A_m e^{-\ii\xi(Q+tP)}\big)
+   =\int_{\R} e^{-\ii\xi x}K_m(x-t\xi/2,x+t\xi/2)\,dx .
+\]
+Here the sign of the shift corresponds to
+$e^{-\ii\xi(Q+tP)}h(y)=e^{-\ii\xi(y-t\xi/2)}h(y-t\xi)$;
+the identity follows termwise up to interchanging the two kernel
+arguments if the opposite Fourier convention is used.
+Lemma~\ref{type} gives zero for all $|t|<1/m$ and all
+$\xi\ne0$; at zero use the trace. The characteristic functions
+of the two states therefore agree on this time interval.
+
+Rotate the coordinates so that the vertical direction lies in
+an open arc missed by $\overline\ang$. The remaining desired
+quadratures are nonzero multiples of $Q+tP$ for $|t|\le T$,
+for some finite $T$. Under the unitary dilation
+$S_L h(x)=L^{-1/2}h(x/L)$,
+\[
+ S_L^*(Q+tP)S_L=L(Q+tL^{-2}P).
+\]
+Dilate the two states with $L^2>mT$ and rotate back. All ranks,
+orthogonality and finiteness of the asserted moments persist,
+since these transformations take each quadrature to a nonzero
+multiple of another. This proves the theorem.
+\end{proof}
+
+\section{Reduction to free evolution}
+
+A spectral decomposition of a state gives
+$\rho=\sum_j |f_j\rangle\langle f_j|$, with eigenvalues absorbed
+as square roots and $\sum_j\norm{f_j}^2=1$. Collect the components
+as a vector-valued function $f$. Its position density is $\|f(x)\|^2$
+and its momentum density is $\|\widehat f(\xi)\|^2$, using the
+unitary Fourier transform with exponent $-\ii x\xi$. Use $g$ for
+the other state. All inner products below are linear in the
+second variable.
+
+Rotate the angle $\beta$ in Theorem~\ref{positive} to momentum.
+Equality of the law there gives the same moment bound for both
+states. Restrict the remaining directions to a positive-measure
+subset away from the vertical and put $t=\tan\theta$. Since
+$U(t)=\exp(-\ii tP^2/2)$ satisfies $U(t)^*QU(t)=Q+tP$, we have
+\begin{equation}\label{obs}
+ \|u(t,x)\|^2=\|v(t,x)\|^2\quad\text{a.e. on }E\times\R,\qquad
+     u=U(t)f,\qquad v=U(t)g,
+\end{equation}
+where $E$ is bounded, measurable and of positive measure.
+The moment of order $2s$ is exactly the extra integrability
+needed for $f,g\in H^s$ in these rotated coordinates.
+
+We will prove the following two conclusions from \eqref{obs},
+even if $\R$ there is replaced by an open half-line $J$.
+\begin{enumerate}
+\item[(A)] $f$ has $r$ linearly independent scalar components,
+$g$ takes values in $\ell^2$ (possibly with only finitely many
+components), and $s=r-1/2$.
+\item[(B)] Both $f$ and $g$ have $r$ linearly independent scalar
+components and $s=r-1$.
+\end{enumerate}
+In either case the two states coincide. These cases suffice:
+for the unrestricted assertion take the actual rank of $\rho$
+in (A). For the bounded-rank assertion with unequal ranks,
+apply (A) to the smaller rank, at most $r-1$, interchanging
+the states if necessary. For equal ranks use (B) at that rank.
+
+We record two analytic tools from \cite{PT}. First, for every
+compactly supported smooth cutoff $\chi$ and every unit interval
+$L$ in time,
+\begin{equation}\label{regular}
+ \|\chi U(t)h\|_{L^2(L;H^{s+1/2})}\le C_{\chi,s}\|h\|_{H^s},
+ \qquad s\ge0 .
+\end{equation}
+The constant is uniform for spatial translates of $\chi$.
+This is the free argument of \cite[Lemma~3]{PT}: on $\xi>1$
+Plancherel in time in the variable $\xi^2/2$ bounds the squared
+norm, even on the whole time axis, by
+\[
+ C\int_1^\infty \|\widehat h(\xi)\|^2
+       \|\chi(x)e^{\ii x\xi}\|_{H^{s+1/2}}^2\,\frac{d\xi}{\xi}
+ \le C_{\chi,s}\|h\|_{H^s}^2 .
+\]
+Reflect for $\xi<-1$ and use the elementary bounded-frequency
+estimate on $L$ for the remaining part. The calculation applies
+unchanged to Hilbert-valued data.
+
+Second, a scalar holomorphic function $B$ in $\operatorname{Im}z<0$
+vanishes identically if it is bounded on each
+$\operatorname{Im}z\le-y<0$, has
+\begin{equation}\label{hardy}
+ \sup_{0<y<1}\ \sup_{n\in\mathbb Z}
+        \int_n^{n+1}|B(t-\ii y)|\,dt<\infty ,
+\end{equation}
+and has an $L^1_{\loc}$ boundary limit zero on a positive-measure
+set \cite[Lemma~6]{PT}. Indeed, at a nonzero interior value,
+apply the subharmonic mean inequality below the line
+$\operatorname{Im}z=-y$ to $\log(|B|^2+y^2)$. The Poisson weight
+at the chosen point is uniformly bounded by $C/(1+t^2)$ for
+small $y$. The positive logarithm is controlled by $2|B|$,
+while the negative part diverges on a sequence by Fatou's
+lemma on a bounded positive-measure part of the zero set.
+
+\section{Recovering derivative inner products}
+
+Write $u_a=\dd^a u$, $v_a=\dd^a v$ and
+\[
+ M_{ab}=\langle u_a,u_b\rangle-\langle v_a,v_b\rangle .
+\]
+We use local distributions in $x$, with time as a parameter.
+In case (A), every derivative through order $r$ is locally
+square integrable in space-time by \eqref{regular}. In (B)
+the last two orders $r-1,r$ belong locally to $L^2_t\hs_x$
+and $L^2_t H^{-1/2}_x$, respectively. Pair the latter against
+the former after multiplication by a smooth spatial test.
+We do not form $M_{rr}$ in case (B).
+
+\begin{lemma}\label{grams}
+For almost every $t\in E$ all $M_{ab}$ with $0\le a,b\le r$
+vanish on $J$, except that $M_{rr}$ is omitted in case (B).
+\end{lemma}
+
+\begin{proof}
+We give the induction including its endpoint. Whenever the
+displayed products are among those just specified, we have
+\begin{align}
+ \dd M_{ab}&=M_{a+1,b}+M_{a,b+1}, \label{space}\\
+ \partial_t M_{aa}
+     &=\tfrac\ii2\dd(M_{a,a+1}-M_{a+1,a}),\label{time1}\\
+ \partial_t M_{a,a+1}
+     &=\tfrac\ii2\dd(\dd M_{a,a+1}-2M_{a+1,a+1}).
+                 \label{time2}
+\end{align}
+These follow from $\partial_t u=\ii\dd^2u/2$ and similarly
+for $v$. One may first calculate for smooth finite-component
+data and then approximate in $H^s$. All terms converge after
+spatial testing, locally in $L^1$ in time, for the products and
+their spatial derivatives, by \eqref{regular} and duality. Time
+derivatives pass in distributions. In particular the tested
+quantities on the left of \eqref{time1} and \eqref{time2},
+before differentiation, have locally absolutely continuous
+representatives. Where such a quantity vanishes on $E$, its
+derivative vanishes almost everywhere on $E$, by differentiation
+at density points. All statements can be made simultaneous
+using countable dense families of compactly supported tests.
+
+No nonzero spatial constants arise when integrating on $J$.
+Indeed, pair a product with translates of a fixed smooth test
+of integral one going out along the half-line. The pairings
+tend to zero in $L^1$ on bounded time intervals. For smooth
+data in $H^r$ this follows from global spatial $L^2$ bounds on
+each factor and integration in time. The approximation error is
+uniform in translation by \eqref{regular}, also for the critical
+dual pairing. Thus any such product or linear combination that
+is constant in space for almost every time of $E$ vanishes there.
+
+Starting with $M_{00}=0$ on $E$, suppose $M_{aa}=0$.
+By \eqref{time1} the difference of the adjacent products
+vanishes up to a spatial constant, hence vanishes. Their sum
+is zero by \eqref{space}. Now \eqref{time2} gives
+$\dd M_{a+1,a+1}=0$ and hence $M_{a+1,a+1}=0$, stopping before
+this last step if $a=r-1$ in (B). This proves the claim on the
+diagonal and first off-diagonals. For the rest use
+$M_{ab}=\dd M_{a,b-1}-M_{a+1,b-1}$ for $b\ge a+2$ and conjugate
+symmetry.
+\end{proof}
+
+\section{The last rank constraint}
+
+For scalar functions $h_1,\ldots,h_l$ let $\Wt(h_1,\ldots,h_l)$
+be their Wronskian, the determinant with derivative orders
+$0,\ldots,l-1$. Eventually the $h_i$ will be components of the
+forward evolutions, with no complex conjugations in this
+determinant. Write $u^{[j]},v^{[j]}$ for components, reserving
+subscripts for derivatives.
+
+\begin{lemma}\label{frame}
+There are an open bounded interval $I\subset J$ and a measurable
+$E'\subset E$ of positive measure such that for each component $j$
+and almost every $t\in E'$,
+\begin{equation}\label{wrzero}
+  \Wt(u^{[1]},\ldots,u^{[r]},v^{[j]})=0
+             \qquad\text{in }\mathcal D'(I).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In (A) this follows pointwise almost everywhere on $E\times J$:
+the derivative vectors $v_0,\ldots,v_r$ have the same Gram
+matrix as $u_0,\ldots,u_r$, so every linear relation among
+the latter holds among the former. The latter vectors lie in
+$\C^r$ and therefore have a nontrivial relation. The determinant
+is locally integrable, since the first $r-1$ derivative orders
+are locally bounded and the last two factors locally square
+integrable in $x$ at the times in question.
+
+Consider (B). The case $r=1$ follows directly from
+\cite[Lemma~5]{PT}: if $p,q\in\hs_{\loc}$,
+$|p|=|q|$ and $\bar p p'=\bar q q'$ distributionally, then
+$p q'-q p'=0$. We will use the same scalar statement for the
+last direction in general. For clarity, the identity behind
+the result for smooth approximations is
+\[
+ |ad-bc|^2=|\bar a c-\bar b d|^2-(|a|^2-|b|^2)(|c|^2-|d|^2).
+\]
+For mollified $a,b$ at scale $\eps$ and their derivatives $c,d$,
+the current defect has $L^1_{\loc}$ norm $o(1)$, the difference
+of squared moduli has $L^1_{\loc}$ norm $o(\eps)$, and the two
+derivatives have $L^2_{\loc}$ norm $o(\eps^{-1/2})$ by the
+half-derivative commutator estimates in that lemma.
+
+Assume $r\ge2$. On some rectangle $E'\times I$ the first
+$r-1$ columns $u_0,\ldots,u_{r-2}$ are independent. Here is
+a justification that does not require spatial analyticity at
+real times. For $\operatorname{Im}z<0$ write
+$u(z)=\exp(-\ii zP^2/2)f$. At $z=-\ii$ the first $r-1$
+components are entire functions of $x$ and linearly independent,
+by heat smoothing and injectivity. Their Wronskian is not
+identically zero: for linearly independent analytic functions
+one can choose a basis of germs with distinct vanishing orders,
+and the first coefficient of the Wronskian is then a nonzero
+Vandermonde factor. Choose $x_0\in J$ where it does not vanish.
+At this fixed point the Wronskian is bounded holomorphic in
+the lower half-plane and continuous up to the boundary, since
+the derivatives through $r-2$ have uniform $H^1$ bounds.
+By \eqref{hardy} it is nonzero for almost every real time.
+Continuity at a density point of $E$ with nonzero value gives
+the rectangle, shrinking it to keep a positive lower bound on
+this minor. The analogous columns of $v$ have the same Gram
+matrix and are independent by Lemma~\ref{grams}; for these
+continuous columns the identity holds throughout $I$ at almost
+every time in $E'$.
+
+Fix such a time. Put $z_a=(u_a,v_a)$ and equip $\C^{2r}$ with
+the Hermitian form $\jb zw=z^*J_0w$, $J_0=\operatorname{diag}(1_r,-1_r)$.
+Set $A=[z_0,\ldots,z_{r-2}]$. By Lemma~\ref{grams} the columns
+of $A$ are mutually orthogonal for this form, including to
+themselves. Choose a unit vector $e_+$ in the first block
+orthogonal to its $r-1$ columns there, and similarly $e_-$ in
+the second block. They can be chosen in $H^1(I)$ with
+$e_\pm^*e_\pm'=0$: normalize the conjugated cofactor vectors
+and multiply by the unit-modulus phase obtained by integrating
+the purely imaginary connection coefficient with opposite sign.
+The Gram lower bound keeps the normalizing denominators away
+from zero.
+
+The columns of $A,e_+,e_-$ form a basis of the $J_0$-orthogonal
+complement of $A$. Its defining equations and
+Lemma~\ref{grams} give
+\begin{equation}\label{expand}
+ z_{r-1}=A c+p e_++q e_-,
+ \qquad z_r=A d+P_+ e_++P_- e_- .
+\end{equation}
+The first coefficients are locally in $\hs$ and the second
+in $H^{-1/2}$. To see the expansions distributionally, the
+matrix $L=[A,e_+,e_-]$ has a left inverse $(L^*L)^{-1}L^*$ with
+$H^1$ entries. The projection $L(L^*L)^{-1}L^*$ is also
+$1-J_0 A(A^*A)^{-1}A^*J_0$, so it fixes both vectors by the
+orthogonality equations. Locally $H^1$ functions are multipliers
+on $H^{\pm1/2}$ by interpolation between $L^2$ and the $H^1$
+algebra bound, then duality.
+
+Write $c_*$ for the last entry of $c$. Differentiate the first
+expansion and take the ordinary $e_\pm$ coordinates. Since only
+the derivative of the last column of $A$ can contribute and
+the frames are parallel in their own blocks,
+\[
+ P_+=p'+c_*p,\qquad P_-=q'+c_*q .
+\]
+These products of $\hs$ functions are locally in $L^2$.
+The remaining two orthogonality identities of
+Lemma~\ref{grams} give
+\[
+ |p|^2=|q|^2,\qquad
+ 0=\jb{z_{r-1}}{z_r}=\bar p P_+-\bar q P_-
+                   =\bar p p'-\bar q q'.
+\]
+Here and in determinants use the pairing of $H^{-1/2}$ with
+$\hs$ after placing all $H^1$ multipliers on the test side;
+the formulas follow by duality and smooth approximation.
+The scalar commutator lemma yields $p q'-q p'=0$.
+In the alternating product of $z_0,\ldots,z_r$, the terms of
+\eqref{expand} in the range of $A$ drop out, leaving the
+coefficient $pP_--qP_+=p q'-q p'=0$ in front of the product of
+the columns of $A,e_+,e_-$. The coefficient identity may be
+tested against compactly supported $H^1$ functions by the same
+multiplier bound. Thus all minors of size $r+1$ vanish,
+including \eqref{wrzero}.
+\end{proof}
+
+\section{Continuation and recovery of the state}
+
+\begin{proof}[Proof of Theorem~\ref{positive}]
+It remains to show that the identities on $E'\times I$ force
+one constant isometry. We give details of continuation, as
+pointwise determinants of the highest derivatives are not
+available in case (B).
+
+For a fixed component $j$, replace $t$ by $z$ in the determinant
+of \eqref{wrzero} and test in $x$ against $\phi\in\cct(I)$.
+This defines a holomorphic scalar function in the lower half-plane,
+bounded a positive distance below the real line. Both cases have
+at least $H^{r-1}$ data. On each unit time interval $L$,
+at $z=t-\ii y$ the factors of orders $0,\ldots,r-2$ are uniformly
+bounded in $L^\infty(L;H^1)$, and the last two factors are bounded
+locally in space in
+\[
+       L^2(L;\hs),\qquad L^2(L;H^{-1/2})
+\]
+by \eqref{regular} with $s=r-1$. These bounds are independent
+of $L$ and $y>0$, since heat damping does not increase the
+initial norms. The tested determinant consequently obeys
+\eqref{hardy}: pair the last two factors with $\phi$ times the
+lower factors as an $H^1$ multiplier and integrate by
+Cauchy--Schwarz. The same bounds applied to differences and
+convergence of heat damping to the identity in $H^{r-1}$
+give the $L^1_{\loc}$ boundary limit. By Lemma~\ref{frame} it
+vanishes on $E'$. Boundary uniqueness gives zero throughout
+the lower half-plane.
+
+At $z=-\ii$ the determinant hence vanishes on $I$. All heat
+components are entire in space (by the Gaussian Fourier factor),
+so their analytic Wronskian vanishes identically. Since the
+$r$ heat components from $f$ are independent, the analytic
+Wronskian criterion gives a constant linear combination expressing
+the heat component from $g$ in terms of them. Heat injectivity
+gives that same relation on the initial data. Doing this for all
+$j$ gives
+\[
+                         g=Cf
+\]
+with a constant matrix $C$ from $\C^r$ to the component space
+of $g$. Its columns are square summable even with infinitely
+many rows, since the norm squared of each component of $g$
+bounds the squared norm of its coefficients times the positive
+least eigenvalue of the Gram matrix of the initial components
+of $f$.
+
+Finally, the size-$r$ Wronskian of the components of $u$ is
+nonzero on a set of positive measure in $E'\times I$.
+Indeed it is nonzero somewhere on $I$ at heat time, so choose
+a test there with nonzero integral against it. The tested
+function obeys the same boundary argument (only orders through
+$r-1$ occur), and cannot vanish on $E'$. Its real-time
+determinant is locally integrable. At a point of nonvanishing
+where the Gram identities hold, $u_0,\ldots,u_{r-1}$ form a basis
+and $v_a=Cu_a$. Thus $C^*C=1_r$. This is precisely equality
+of the two sums of rank-one operators, as required.
+\end{proof}
+
+\begin{remark}
+The proof used the law at $\beta$ to put both states in the
+same Sobolev class after rotation. For the remaining directions
+it would be enough to compare the densities on a common half-line
+in the corresponding free coordinates. None of the estimates
+provides a stability constant for continuation from an angular
+subset.
+\end{remark}
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{BDK}
+C.\,H. Baldwin, I.\,H. Deutsch and A. Kalev,
+\emph{Informational completeness in bounded-rank quantum-state tomography},
+preprint (2015), \href{https://arxiv.org/abs/1510.02736}{arXiv:1510.02736}.
+\bibitem{PT}
+E. Choudhary,
+\emph{Phase retrieval on a half-line at a positive-measure set
+of times}, preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/1669ecda87c5386166aaaf2fdbd652a9a3e84c91/positive-times/PositiveTimes.pdf}{Manuscript}.
+\bibitem{FH}
+X. Fang and S. Hou,
+\emph{The Pauli problem for finitely many quadratures},
+preprint (2026), \href{https://arxiv.org/abs/2612.01046}{arXiv:2612.01046}.
+\bibitem{KLP}
+J. Kiukas, P. Lahti and J.-P. Pellonp\"a\"a,
+\emph{A proof for the informational completeness of the rotated
+quadrature observables}, J. Phys. A \textbf{41} (2008), 175206.
+\href{https://doi.org/10.1088/1751-8113/41/17/175206}{doi:10.1088/1751-8113/41/17/175206}.
+\bibitem{KS}
+J. Kiukas and J. Schultz,
+\emph{Informationally complete sets of Gaussian measurements},
+J. Phys. A \textbf{46} (2013), 485303.
+\href{https://doi.org/10.1088/1751-8113/46/48/485303}{doi:10.1088/1751-8113/46/48/485303}.
+\bibitem{PRT}
+B. Pineau, J.\,P.\,G. Ramos and M.\,A. Taylor,
+\emph{Phase retrieval for Schr\"odinger evolutions}, preprint
+(2026), \href{https://arxiv.org/abs/2609.30511}{arXiv:2609.30511}.
+\end{thebibliography}
+\end{document}

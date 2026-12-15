@@ -55,6 +55,12 @@ For any finite set of homodyne angles there are orthogonal pure states, related 
 
 [Earlier finite-energy proof (PDF)](finite-energy-pauli/FiniteEnergy.pdf) · [LaTeX](finite-energy-pauli/FiniteEnergy.tex)
 
+## [Sharp moment thresholds for quadrature tomography at bounded rank](rank-moments/)
+
+For any nondense family of directions whose closure has positive measure, the sharp absolute-moment threshold is $2r-2$ for comparing two states of rank at most $r$, and $2r-1$ if the competing state has unrestricted rank. One measured direction with that finite moment suffices. Without such a bound, every nondense family admits an indistinguishable pure state and rank-two state with orthogonal supports.
+
+[Paper (PDF)](rank-moments/RankMoments.pdf) · [LaTeX](rank-moments/RankMoments.tex)
+
 ## [One bit per setting in pure-state tomography](sparse-times/)
 
 One binary observation on a fresh copy at each of a sequence of distinct times tending to zero suffices for almost-sure recovery of every pure state on the line, up to phase. A single moving threshold works, even as it tends to positive infinity. The design is nonadaptive and uses infinitely many copies. The theorem gives no sample complexity bound.

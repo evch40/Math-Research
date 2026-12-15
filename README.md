@@ -29,6 +29,12 @@ A second algorithm runs in **polynomial time for unrestricted budgets** and give
 
 For the distinct problem of minimizing the **largest** pairwise resistance, [a packing and hub algorithm](kirchhoff/diameter.md) gives a factor of 16 in polynomial time with exactly $k$ new links.
 
+## [A two-state code for the complement of the seven-cycle](seven-antihole/)
+
+For the zero-error channel with confusability graph $\overline{C_7}$, two coupled recurrences give $\Theta(\overline{C_7})>2.055934852966$. Joint encoding of two residual symbols improves the growth rate of Mergen’s December 14 one-state construction. This is a lower bound, not a determination of the capacity.
+
+[Paper (PDF)](seven-antihole/ResidualCycles.pdf) · [LaTeX](seven-antihole/ResidualCycles.tex) · [Exact checks](seven-antihole/verify.py) · [Lean: finite patterns](seven-antihole/Lean/)
+
 ## [Four translates of one window for uniform Gabor phase retrieval](four-translates/)
 
 For every cyclic length $n\ge4$, four consecutive translates of one explicit mask determine **every** complex signal up to global phase. One frequency may be omitted from each of any two distinct scans, leaving $4n-2$ intensities. The construction extends to low-rank tomography; the paper also shows why fixed-dimensional stability does not imply bounded distortion as the dimension grows.

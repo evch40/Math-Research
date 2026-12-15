@@ -1,0 +1,259 @@
+% Standalone source. Compile twice with pdfLaTeX.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9.15in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A coupled recurrence for the Shannon capacity of the complement of the seven-cycle},
+ pdfauthor={Evyavan Choudhary},pdfsubject={Zero-error codes and graph products}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\overline{C_7}}
+\newcommand{\pg}[1]{G^{\boxtimes #1}}
+\newcommand{\ttw}[1]{\text{\ttfamily #1}}
+\widowpenalty=8000
+\clubpenalty=5000
+\makeatletter
+\renewcommand{\@settitle}{%
+ \begin{center}\large\bfseries\@title\end{center}}
+\renewcommand{\@setauthors}{%
+ \begin{center}\normalsize\scshape\authors\par
+ \vspace{3pt}\normalfont\small\itshape Georgia Institute of Technology
+ \end{center}}
+\makeatother
+\allowdisplaybreaks[1]
+\begin{document}
+\title[The complement of the seven-cycle]{A coupled recurrence for the Shannon capacity\\
+of the complement of the seven-cycle}
+\author[E. Choudhary]{Evyavan Choudhary}
+\date{December 2026}
+\keywords{Shannon capacity, zero-error communication, odd antiholes, strong product}
+\begin{abstract}
+We construct zero-error codes for the complement of the seven-cycle
+with asymptotic growth rate at least $\rho>2.055934852966$, where
+$\rho(\rho^5-\rho^2-8\rho-13)^2=11+4\rho$ and $\rho>2$.
+The starting point is the five-coordinate construction recorded in
+Mergen's \emph{Agentic Information Theory} project. We replace two of
+its patterns by a common residual graph on seventeen vertices.
+Keeping that graph as a second state allows two residual factors to
+be encoded together with one ordinary letter. The resulting coupled
+recurrence strictly improves the growth rate of the original
+one-state recurrence.
+\end{abstract}
+\maketitle
+
+\section{The bound}
+A zero-error code for a confusability graph is a collection of messages
+in which each pair can be distinguished in at least one channel use.
+For the complement $G=\G$ of the seven-cycle, label the letters by
+$\mathbb Z/7\mathbb Z$, in their cyclic order. Two words $u,v$ of the
+same length \emph{separate} if
+\[
+             u_i-v_i\equiv\pm1\pmod 7\qquad\text{for some }i.
+\]
+Thus a code of length $n$ is a set of pairwise separated words,
+equivalently an independent set in the strong power $\pg n$.
+Write
+\[
+ a_n=\alpha(\pg n),\qquad a_0=1,\qquad
+ \Theta(G)=\sup_{n\ge1} a_n^{1/n}.
+\]
+The supremum equals the limit by concatenation and supermultiplicativity.
+
+A construction in the December 14, 2026 entry of Mergen's project
+\cite{Mergen} gives a code of size $36$ in length five and the recurrence
+\begin{equation}\label{eq:old}
+       a_{n+5}\ge 14a_n+9a_{n+1}+a_{n+2}\qquad(n\ge0).
+\end{equation}
+For background on the length-five question see Tomar
+\cite[Question~10.7]{Tomar}. We consider the asymptotic rate rather
+than the maximum size at length five.
+
+\begin{theorem}\label{thm:main}
+Put $Y(x)=x^5-x^2-8x-13$. There is a unique solution $\rho>2$
+with $Y(\rho)>0$ of
+\begin{equation}\label{eq:poly}
+                  xY(x)^2=11+4x.
+\end{equation}
+For the complement of the seven-cycle,
+\[
+ \Theta(G)\ \ge\ \rho,\qquad
+ 2.055934852966<\rho<2.055934852967 .
+\]
+In particular $\rho$ exceeds the root $\lambda>2$ of
+$\lambda^5=\lambda^2+9\lambda+14$ supplied by \eqref{eq:old}.
+\end{theorem}
+
+The idea is to defer a coding decision. If one fixed word and one
+free letter are set aside in \eqref{eq:old}, the resulting contribution
+is $1+x$ at growth rate $x$. We retain these two possibilities inside
+a larger alphabet $W$. Coding two copies of $W$ and an ordinary letter
+separately would give $x(1+x)^2$; the joint template below gives
+$11+4x$. At $x=\lambda$ the second quantity is larger. A recurrence
+with two states converts this local gain into an improved rate.
+
+\section{A residual alphabet and its joint code}
+A \emph{pattern} is a word in which some coordinates may be free,
+denoted by stars. Two patterns separate if a coordinate with
+\emph{two fixed letters} witnesses separation. We use $W$ to denote
+the following set of two-letter words:
+\begin{equation}\label{eq:alphabet}
+ W=\{\ttw{0}j:0\le j\le6\}\ \cup\
+   \{i\ttw{6}:1\le i\le6\}\ \cup\
+   \{i\ttw{1}:2\le i\le5\}.
+\end{equation}
+Juxtaposition denotes concatenation, not multiplication. Let $R$ be
+the subgraph of $\pg 2$ induced on $W$. Its separation relation is
+inherited from the two ordinary coordinates. In particular,
+$\ttw{16}$ separates from every $\ttw{0}j$, giving the fixed word
+and the free letter just described.
+
+Define a map $E:W\to(\mathbb Z/7\mathbb Z)^5$ by
+\[
+ E(s)=
+ \begin{cases}
+   \ttw{3}s\ttw{61},& s\in\{\ttw{21},\ttw{41}\},\\
+   \ttw{3}s\ttw{16},& \text{otherwise}.
+ \end{cases}
+\]
+The second and third coordinates recover $s$. The other three
+coordinates never separate two images, since $1$ and $6$ are not
+consecutive modulo seven. Thus $E$ preserves and reflects separation.
+
+Let $\A$ consist of the following 22 patterns. These are the mathematical
+data of \cite[Claim~1]{Mergen} with $\ttw{31116}$ and $\ttw{30*16}$
+removed. The images $E(\ttw{0}j)$ recover the free pattern;
+the alternative fixed word $E(\ttw{16})=\ttw{31616}$ plays the role of
+$\ttw{31116}$.
+\begin{center}\ttfamily
+45566 66550 10004 53121 41556 24566 22356\\
+65555 34101 52203 31036 16044 53223\\[3pt]
+1*160 1*602 2*434 4*641 6*065 5*215 4*453 0*422\\[3pt]
+0*3*0
+\end{center}
+For the joint encoding of two residual factors, let $\B$ be
+the following 15 patterns. The first two letters form the first
+$W$-symbol and the next two letters the second; the fifth letter
+is unrestricted by $W$.
+\begin{center}\ttfamily
+0066* 1600* 16*66 0*002\\[3pt]
+36560 46360 21214 04021 02031 00562\\
+05043 66415 03053 21166 51665
+\end{center}
+
+\begin{lemma}\label{lem:finite}
+Within each of $\A$ and $\B$, distinct patterns separate.
+Every $E(s)$ separates from every member of $\A$.
+Every filling of a pattern in $\B$ belongs to
+$W\times W\times\mathbb Z/7\mathbb Z$.
+\end{lemma}
+\begin{proof}
+For the last assertion, the first two starred patterns
+have the star in the final coordinate;
+the other two free pairs are $\ttw{*6}$ and $\ttw{0*}$, contained
+in $W$. The fixed pairs can be read off from \eqref{eq:alphabet}.
+For completeness the following finite calculation specifies all
+comparisons, with letters represented by integers $0,\ldots,6$.
+\begin{quote}\small\ttfamily
+sep(u,v):\\
+\hspace*{1em}for i = 1,...,5:\\
+\hspace*{2em}if u[i] or v[i] is a star: continue\\
+\hspace*{2em}if abs(u[i] - v[i]) in \{1,6\}: return 1\\
+\hspace*{1em}return 0
+\end{quote}
+Summing this test over unordered pairs from $\A$ gives
+$231=\binom{22}{2}$; over unordered pairs from $\B$ it gives
+$105=\binom{15}{2}$. The sum over $(p,s)\in\A\times W$ of
+$\mathrm{sep}(p,E(s))$ is $374=22\cdot17$. The complete
+calculation, including all $11+4\cdot7=39$ legal fillings of $\B$,
+is reproduced in the accompanying verifier.
+\end{proof}
+
+\section{Coupled recurrences}
+Let $b_n=\alpha(R\boxtimes\pg n)$ for $n\ge0$. A word counted by
+$b_n$ has one leading symbol in $W$ followed by $n$ ordinary letters.
+It suffices for two words to separate in either part.
+
+\begin{proposition}\label{prop:recur}
+For all $n\ge0$,
+\begin{align}
+ a_{n+5}&\ge13a_n+8a_{n+1}+a_{n+2}+b_n,\label{eq:a}\\
+ b_{n+6}&\ge13b_{n+1}+8b_{n+2}+b_{n+3}+11a_n+4a_{n+1}.\label{eq:b}
+\end{align}
+\end{proposition}
+\begin{proof}
+In a pattern of $\A$ with $j$ stars, insert the first $j$ letters of
+a length-$(n+j)$ codeword in the stars from left to right and append
+the remaining $n$ letters. The map keeps every input coordinate.
+Taking an optimal code for each pattern gives $13a_n+8a_{n+1}+a_{n+2}$
+words; different groups separate by Lemma~\ref{lem:finite}.
+For an optimal code counted by $b_n$, replace its $W$-symbol by its
+image under $E$ and append the $n$ ordinary letters. This group
+separates internally and from the others, proving \eqref{eq:a}.
+
+For \eqref{eq:b}, carry one leading $W$-symbol unchanged and apply
+the same construction to the following five positions, now with
+$n+1$ ordinary letters left over. For each pattern with $j$ stars use
+an optimal code counted by $b_{n+1+j}$. The residual group, using
+$E$ in the five positions, can transmit any independent set in
+\[
+             R^{\boxtimes2}\boxtimes G\boxtimes\pg n .
+\]
+Indeed the first $R$-symbol is carried unchanged, the second enters
+$E$, and all ordinary letters follow. In the first three factors of
+this display use $\B$: a pattern with $j$ stars receives $j$ letters
+from a code of length $n+j$ and the remaining $n$ letters are appended.
+All fillings are legal. Separation within each group is preserved,
+and separation between groups follows first from $\B$ and then from
+$\A$ against $E(W)$. Thus the residual group supplies at least
+$11a_n+4a_{n+1}$ additional words.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $x\ge2$, $Y$ is strictly increasing and $Y(2)<0$.
+On the branch $Y(x)>0$, equation \eqref{eq:poly} reads
+$Y(x)=\sqrt{4+11/x}$, whose right side is strictly decreasing.
+Substitution of the two rational endpoints in the theorem gives,
+in order, negative and positive values of $xY(x)^2-11-4x$,
+with $Y$ positive at both. The old polynomial
+$x^5-x^2-9x-14$ increases on $[2,\infty)$, is negative at $2$,
+and is positive at $2.055909902828$. These comparisons use only
+integer arithmetic after the denominators are cleared.
+
+Set $y=Y(\rho)>0$. Then
+\begin{align*}
+ \rho^5&=13+8\rho+\rho^2+y,\\
+ y\rho^6&=13y\rho+8y\rho^2+y\rho^3+11+4\rho .
+\end{align*}
+The second identity follows by multiplying the first by $y\rho$
+and using \eqref{eq:poly}. Choose $c>0$ sufficiently small that
+$a_n\ge c\rho^n$ and $b_n\ge cy\rho^n$ for $0\le n\le5$; all
+these initial terms are positive. The two bounds now follow together
+for every $n$ by strong induction, using \eqref{eq:a} and \eqref{eq:b}
+and the displayed identities. Taking $n$th roots in the first bound
+and passing to the limit proves the assertion.
+\end{proof}
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Mergen}
+G.~Mergen, \emph{Agentic Information Theory},
+\href{https://github.com/gokhanmergen/agentic-information-theory/blob/85005a0db7a583c37608e858aaf448c5af6b8004/attempts/shannon-capacity-odd-cycle-complements/2026-12-14-codex-scheduled.md}{Shannon capacity of odd cycle complements},
+entry \texttt{codex-scheduled}, December 14, 2026,
+GitHub commit \texttt{85005a0db7a5}, Claim~1.
+\bibitem{Tomar}
+T.~S.~Tomar, \emph{Euclidean prices for tensors and graphs},
+\href{https://hexagonmath.org/pdf/2612.00226v5}{Hexagon preprint 2612.00226v5},
+2026, Question~10.7.
+\end{thebibliography}
+\end{document}

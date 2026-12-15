@@ -1,0 +1,793 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\od}{\odot}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Span}{\operatorname{span}}
+\title[Arithmetic thresholds for sparse phase retrieval]{Arithmetic thresholds for one-pattern\\
+recovery of sparse phase defects}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We determine the largest number of phase defects on a cyclic array for
+which almost every complex illumination gives uniform identification
+from a single Fourier intensity pattern. For composite length $n=pq$,
+where $p\le q$ are the closest complementary divisors, this number is
+$p+q-3$ with two exceptions: subtract one more if $q/p$ is an odd prime,
+or if $p=2$ and $q$ is prime and at least five. At the threshold the
+inverse is Lipschitz. Above it, ambiguities persist on a nonempty open
+set of illuminations. The proof combines an uncertainty inequality for
+Fourier support subspaces with a reduction on real coordinate lines.
+The two exceptional families arise from different two-coset collisions.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $G=\Z/n\Z$, $n\ge2$, and use the unitary Fourier matrix
+$F_{kj}=n^{-1/2}e^{-2\pi\ii kj/n}$. For a known illumination $w\in\C^n$,
+measure
+\[
+ \calA_w(f)=|F(w\od f)|^2,\qquad
+ f\in\calU_N=\{f\in\T^n:|\supp(f-\1)|\le N\},\qquad
+ \T=\{z\in\C:|z|=1\}.
+\]
+Products and squared absolute values are entrywise. We recover the object
+itself: the known background fixes the phase when $2N<n$. This is the
+phase-defect specialization of the discrete sparse crystallography model
+in \cite[Section~4, Question~4.6]{phasebook}. One pattern means all $n$
+intensities for a single position of the probe.
+
+\begin{theorem}\label{thm:main}
+Suppose $n$ is composite. Let $p$ be its largest divisor at most
+$\sqrt n$, let $q=n/p$, and put
+\begin{equation}\label{eq:threshold}
+ B=p+q-3,\qquad
+ N_*=\begin{cases}
+ B-1 &\text{if $q/p$ is an odd prime, or if $p=2$ and
+ $q\ge5$ is prime},\\
+ B &\text{otherwise}.
+ \end{cases}
+\end{equation}
+For Lebesgue almost every $w\in\C^n$, $\calA_w$ is bi-Lipschitz on
+$\calU_{N_*}$. There is a nonempty Euclidean open set of probes for which
+$\calA_w$ is not injective on $\calU_{N_*+1}$.
+\end{theorem}
+
+Thus $N_*$ is the sharp threshold for almost-everywhere success; the
+second assertion does not claim almost-everywhere failure. The same
+probe in the positive assertion works for every admissible object. No
+analogous assertion is made here for random phase-only illuminations
+or for unrestricted complex object entries.
+
+For example, the thresholds at $n=25,27,30$ are respectively $7,8,8$:
+the closest pairs are $(5,5),(3,9),(5,6)$. At $n=22$ the threshold is
+$9$, not $10$. For odd prime $n$, the threshold is $(n-3)/2$ by
+\cite[Theorem~1]{companion}, and for $n=2$ it is zero by the global
+phase obstruction. The companion paper establishes the square case for
+$p=q\ge7$ and gives a two-position construction in every length whenever
+$2N<n$. Here we handle all composite lengths and identify the exceptional
+drops. The arguments for one generic pattern do not yield a fast inversion
+algorithm.
+
+\subsection*{Outline}
+A collision yields a difference $d$ whose time and Fourier supports,
+of sizes $t,r$, define a complex subspace of dimension $k$.
+One needs to bound the dimension of pairs that share the same two sets
+of coordinate lines. The crude estimate $3k$ works at low sparsity only
+after an arithmetic refinement of Fourier uncertainty. At higher sparsity
+it can fail badly. We instead cut the real space of vectors sharing these
+lines at one coordinate. Parseval's identity makes one deleted line
+recoverable for free. Iterating this reduction leaves a low-support
+problem, and its dimension equalities can be classified. The two
+constructions proving sharpness in the exceptional cases require
+different real Jacobians.
+
+\section{Incidence and coordinate lines}\label{sec:inc}
+All dimensions of semialgebraic sets below are real dimensions. We use
+the fiber dimension rule on constant-dimensional strata, projection
+bounds and finite unions, as in \cite[Section~4]{coste}. Lines in $\C$
+mean unoriented one-dimensional real subspaces; their parameter space
+is the real projective line. All incidence sets used below are
+semialgebraic, for instance by using real and imaginary parts and the
+orthogonal projectors onto these lines.
+
+Fix a pair of nonempty supports $\Delta,\Gamma\subseteq G$ realized by
+a vector $d$ with $\supp d=\Delta$, $\supp Fd=\Gamma$. Write
+\[
+ t=|\Delta|,\qquad r=|\Gamma|,\qquad
+ \calV=\{z:\supp z\subseteq\Delta,\ \supp Fz\subseteq\Gamma\},
+ \qquad k=\dim_\C\calV .
+\]
+For each such $d$ put
+\[
+ P_d=\{\alpha\od d:\alpha\in\R^n\},\qquad
+ Q_d=\{F^*(\beta\od Fd):\beta\in\R^n\},\quad
+ \calE_d=P_d\cap Q_d .
+\]
+A pattern of $t+r$ lines records $\R d_i$ on $\Delta$ and
+$\R(Fd)_j$ on $\Gamma$. The space of vectors respecting the lines and
+the support restrictions, with zeros allowed, is exactly $\calE_d$. Write
+$h=\dim_\R\calE_d$ and let $\calL$ be a nonempty semialgebraic family
+of realizable line patterns with fixed supports and $h$. Define
+\[
+ b=\dim\calL+2h,\qquad g=t+r-b.
+\]
+The set of all realizing vectors has dimension $\dim\calL+h$, since for
+each pattern it is the complement of finitely many proper subspaces in
+$\calE_d$. Thus $b$ is the dimension of the pairs $(d,v)$ with these
+patterns and $v\in\calE_d$. We may always subdivide into finitely many
+strata and use the largest dimension. We have
+\begin{equation}\label{eq:base}
+ 1\le h\le k\le tr/n,\qquad b\le 2k+h\le3k .
+\end{equation}
+Indeed $\calE_d$ is totally real in $\calV$ since $P_d\cap\ii P_d=0$,
+and $F_{\Gamma,\Delta}$ acts isometrically on $\calV$, so its squared
+Frobenius norm $tr/n$ is at least $k$.
+
+\begin{lemma}\label{lem:strict}
+If $k>1$ and $tr/n<k^2$, then $b<3k$.
+\end{lemma}
+\begin{proof}
+Equality requires $h=k$ on a full-dimensional family of realizing vectors
+in $\calV$. Choose $k$ time coordinates giving complex coordinates
+$z_1,\ldots,z_k$ on $\calV$. In them $\calE_d$ must be the product of
+the $k$ real lines $\R z_i(d)$. If any other time or Fourier coordinate
+is $\sum c_i z_i$ with two nonzero coefficients, the corresponding two
+numbers $c_i z_i(d)$ must lie on the same real line, a proper algebraic
+condition. Otherwise the corresponding basis vectors have pairwise
+disjoint time supports and pairwise disjoint Fourier supports. Writing
+their support sizes as $t_i,r_i$ gives $t_i r_i\ge n$ and then
+$tr\ge(\sum_i\sqrt{t_i r_i})^2\ge k^2n$, a contradiction.
+\end{proof}
+
+The next lemma makes the required dimension estimate precise.
+\begin{lemma}\label{lem:target}
+Suppose $N=N_*$ and let $0\le j\le N$ with $t+j\le2N$. Then
+$g\ge j$. Equality is possible only if
+\begin{equation}\label{eq:only}
+ j=N=B,\qquad h=k=1,\qquad \{t,r\}=\{p,q\}.
+\end{equation}
+\end{lemma}
+We prove the lemma in Sections~\ref{sec:unc}--\ref{sec:cut}.
+We first explain how it implies the positive part of Theorem~\ref{thm:main}.
+
+\begin{proof}[From the estimate to generic recovery]
+Exclude probes with zero entries. Let $S,T$ of sizes at most $N$ be
+allowed defect supports for distinct $f,f'$ with equal measurements.
+Write $J=S\cap T$, $j=|J|$ and set
+\[
+ x=w\od f,\quad y=w\od f',\quad d=x-y,\quad u=(x+y)/2 .
+\]
+Then $t+j\le2N$ and $u\perp P_d+Q_d$ for the real inner product, by
+equality of both time and Fourier moduli. For fixed $d$ the space of
+midpoints has dimension $2n-t-r+h$. Given $d,u$, the probe is fixed
+outside $J$; within $J$ its moduli are fixed and at most $j$ real
+parameters remain. Thus the incidence in $(w,d,u)$ has dimension at most
+\begin{equation}\label{eq:inc}
+ (\dim\calL+h)+(2n-t-r+h)+j=2n-g+j .
+\end{equation}
+This is strictly below $2n$ except possibly in \eqref{eq:only}.
+
+In the equality case $S=T=J$ and $tr=n$. As in \cite[Section~4]{companion},
+the matrix $F_{\Gamma,\Delta}$ then has rank one: its squared Frobenius
+norm is one and it acts without norm loss on $d$. In restricted coordinates
+it equals $(Fd)d^*/\|d\|^2$. In particular every vector supported on
+$\Delta$ with entries in $\ii\R d_i$ is orthogonal to $Q_d$ over $\R$.
+Replace $d$ by $\sigma d$, $0<\sigma<1$, leaving $u$ unchanged off
+$\Delta$ and choosing $u_i$ on $\ii\R d_i$ of modulus
+$\sqrt{|w_i|^2-\sigma^2|d_i|^2/4}$ on $\Delta$. The replacement preserves
+both equalities of moduli and gives distinct objects with allowed support
+$J$. The fiber over $w$ has positive dimension. This lowers the dimension
+of the projected bad probes by at least one also in this case.
+
+To exclude a vanishing lower Lipschitz ratio along coalescing pairs,
+fix their supports along a subsequence and pass to limits of
+$d/\|d\|$ and $u$. The limiting difference has norm one, the limiting
+midpoint equals $w$ outside $J$, and the same orthogonality follows by
+dividing the intensity differences by $\|d\|$; multiplication by $w$ is
+invertible. Use the actual limiting supports. Normalizing $d$ saves one
+dimension in \eqref{eq:inc}. Thus such limits are generically impossible.
+The phase class is compact, so any remaining failure of a lower Lipschitz
+bound would give distinct limits with the same data. The upper bound is
+immediate on a bounded class.
+\end{proof}
+
+\section{A support-subspace inequality}\label{sec:unc}
+Here and below $p,q$ need not be prime. We first establish
+\begin{proposition}\label{prop:rank}
+If $p\ge3$ and $p<t,r<q$, then
+\[
+ t+r-3k\ge p+q-3 .
+\]
+For $k>1$ equality can occur only if $n=27$.
+For $k=1$ equality requires $q/p$ to be an odd prime.
+\end{proposition}
+The scalar inequality $t+r\ge p+q$ follows from Meshulam's uncertainty
+principle \cite{meshulam}. We give the version needed here, including
+a restriction on equality, since the same decomposition yields a stronger
+estimate when there are several independent vectors. Results on
+nonsingularity of principal Fourier minors in composite orders
+\cite{loukaki,zhou} concern a different restriction on the row and
+column sets. We need a bound for the joint support space with no
+principal-minor condition.
+
+\subsection{Prime blocks}
+Temporarily consider a cyclic group of order $m=\ell D$ where $\ell$
+is prime. Denote by $t,r,k$ the support sizes and subspace dimension for
+this group. Split the time array into its $\ell$ rows
+$(v_{i+\ell j})_{j\bmod D}$ indexed by $i\bmod\ell$. Apply a length-$D$
+Fourier transform to each row. In each resulting column $b\bmod D$,
+multiply row $i$ by $e^{-2\pi\ii bi/m}$ and transform down the column
+with the length-$\ell$ Fourier matrix. The outputs are at $b+D l$,
+$l\bmod\ell$.
+
+Use only the $a$ active time rows and the $b_0$ active Fourier columns,
+meaning columns with at least one allowed output. Write $r_b$ for the
+number of allowed outputs in an active column. Each such column is
+nonzero for some vector, since the original supports are realized.
+By the nonsingularity of all square minors in prime length
+\cite{tao,haagerup}, its allowed input space on the $a$ rows has
+dimension $a+r_b-\ell\ge1$. Vanishing at any specified active row
+lowers that dimension by one.
+
+Pick a shortest active time row, of support size $u$. On the order-$D$
+group take its allowed time support and the $b_0$ allowed Fourier indices.
+Let $k_0\ge1$ be the dimension of this allowed subspace. The actual
+Fourier support of the row may be smaller. Put
+\begin{equation}\label{eq:extras}
+ T=t-au\ge0,\qquad R=r-(\ell+1-a)b_0\ge0 .
+\end{equation}
+Projection to the chosen row has rank at most $k_0$. In its kernel only
+columns with $r_b>\ell+1-a$ can occur. There are at most $R$ such
+columns, the sum of their excesses is $R$, and they contain at most
+$(\ell+2-a)R$ Fourier positions. The kernel has at most $t-u$ time
+positions. Consequently
+\begin{equation}\label{eq:kernel}
+ k-k_0\le R,\qquad
+ k-k_0\le\frac{(t-u)(\ell+2-a)R}{m},\qquad
+ k\le\frac{t b_0}{D}.
+\end{equation}
+The first bound sums the column dimensions after deletion of the row.
+The second uses the Frobenius bound in \eqref{eq:base}. The third sums
+that bound over the separate length-$D$ rows before the column transform.
+If $a=1$ we also have $k\le k_0$.
+
+\begin{lemma}[Weighted reduction]\label{lem:weighted}
+Let $A,C,m$ be positive integers with $ACm=n$. For nonzero joint
+support subspaces on the cyclic group of order $m$ one has
+\[
+ At+Cr\ge p+q .
+\]
+Equality with both $At,Cr$ strictly between $p$ and $q$ requires $q/p$
+to be an odd prime. If $\max(A,C)\ge5$, one has in addition
+\begin{equation}\label{eq:weighted}
+ At+Cr\ge p+q+3(k-1),
+\end{equation}
+with strict inequality for $k>1$.
+\end{lemma}
+\begin{proof}
+One may first discard unused positions: a generic member of a nonzero
+linear subspace realizes the union of the supports. In the scalar
+assertion we proceed by induction on $m$. At $m=1$ the result follows
+from the closest-divisor choice. For $m>1$ take a prime divisor $\ell$
+and apply induction to the shortest row with weight pairs $(A,C\ell)$
+and $(A\ell,C)$. With $X=Au$, $Y=Cb_0$ this gives
+\[
+ X+\ell Y\ge p+q,\qquad \ell X+Y\ge p+q .
+\]
+Their convex interpolation bounds $aX+(\ell+1-a)Y$, and $At+Cr$ adds
+$AT+CR$ to it. If equality holds then $T=R=0$. For $a=1$ or $a=\ell$,
+the equality assertion follows directly by induction. Otherwise
+$X=Y$ and $(\ell+1)X=p+q$. Since $XY\ge ACD=n/\ell$ we have
+$\sqrt{q/p}+\sqrt{p/q}\ge\sqrt\ell+1/\sqrt\ell$, hence $q/p\ge\ell$.
+
+If instead $q/p>\ell$, then $\ell$ cannot divide $q$ (otherwise
+$q/\ell$ is a divisor strictly between $p$ and $q$), so $\ell$ divides
+$p$. Every divisor $d$ of $n/\ell$ satisfies $d\le p/\ell$ or $d\ge q$:
+indeed if $p/\ell<d\le p$ then $\ell d$ would lie in the forbidden gap.
+The induction giving the scalar bound, applied with total integer
+$n/\ell$ and weights $A,C$ on the order-$D$ row, therefore yields
+\[
+ X+Y\ge p/\ell+q .
+\]
+This is impossible since $2(p+q)/(\ell+1)<p/\ell+q$ when $q/p>\ell$.
+Here the scalar induction is simultaneous for all choices of the
+total integer, with the closest complementary divisors allowed also
+to be $1$ and the total integer itself. Thus $q/p=\ell$; the interior
+condition $1<a<\ell$ makes $\ell$ odd.
+
+For \eqref{eq:weighted}, orient by Fourier duality so that $C\ge5$.
+In the same induction both endpoint pairs retain a weight at least five,
+so the interpolated bound is at least $p+q+3(k_0-1)$, strictly if
+$k_0>1$. The extra $CR\ge5R$ pays for $3(k-k_0)$ by
+\eqref{eq:kernel}, strictly if $R>0$. This proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:rank}]
+For $k=1$ apply Lemma~\ref{lem:weighted}. Suppose $k\ge2$.
+We always have $k\le tr/n<q/p$, so $q>2p$.
+
+\paragraph{Prime $q$.}
+Apply the prime blocks with $\ell=q$, $D=p$. If $b_0=1$ then $t=ap$
+and $k\le a+r-q$ by the column rank. Hence
+$t+r-3k\ge a(p-3)+3q-2r>p+q-3$ since $r<q$.
+If $b_0\ge2$, then $r\ge b_0(q+1-a)$ gives $a>q/2$. As $t<q$, some
+active row has size one and therefore all $p$ columns are active.
+Project onto a column with at most $r/p$ outputs. It has dimension
+at most $a+r/p-q$, and its kernel has dimension at most $t-a$ since
+one Fourier value in each active row must vanish. Thus
+\[
+ t+r-3k\ge3q-2t+(1-3/p)r>p+q-3 .
+\]
+
+\paragraph{Composite $q$.}
+Write $q=\ell c$ for its least prime factor $\ell$. Then
+$\ell\le c\le p$, the upper bound following from the divisor gap. In
+particular $q/p\le\ell$. If $\ell\le3$, only $k=2$ is possible and
+\[
+ t+r-p-q\ge p\big(2\sqrt{2z}-1-z\big),\qquad z=q/p\in(2,3].
+\]
+The bracket is at least $2\sqrt6-4$. By integrality the left side
+is at least three, strictly above three for $p\ge4$. For $p=3$
+the only composite $q$ here with $2p<q$ and $c\le p$ is $9$.
+
+Suppose $\ell\ge5$. Apply the prime blocks with $m=n$ and $D=pc$.
+For brevity write $v=b_0$. The weighted lemma on the shortest row gives
+\begin{equation}\label{eq:row}
+ au+(\ell+1-a)v\ge p+q+3(k_0-1),\qquad u+\ell v\ge p+q ,
+\end{equation}
+with the first strict if $k_0>1$. The first inequality follows by
+interpolation with the other endpoint $\ell u+v$. If $a=1$ or $R=0$,
+then $k\le k_0$ and we are done. Assume $a\ge2$ and $R>0$.
+
+First take $c\ge7$. We use the elementary bound
+\begin{equation}\label{eq:beta}
+ 3(a-1)(\ell+2-a)\le 3(\ell+1)^2/4<\ell c .
+\end{equation}
+For $\ell=5$ this follows from $c\ge7$, and for $\ell\ge7$ from
+$c\ge\ell$. Write $s=t+r-p-q$.
+
+If $v\ge c$, then $r<q$ gives $R<(a-1)c$. Set $x=(u-p)_+$. By
+\eqref{eq:kernel} and \eqref{eq:beta},
+\begin{align}
+ 3(k-k_0)
+ &\le \frac{3\big((a-1)(p+x)+T\big)(\ell+2-a)R}{p\ell c}
+ < R+(a-1)x+T .\label{eq:budget}
+\end{align}
+Indeed the term with $(a-1)p$ is less than $R$, while the coefficient
+of $(a-1)x+T$ is less than one since $p\ge c$. When $u\le p$ combine
+this with \eqref{eq:row}. When $u>p$, set $y=v-c$. Then $k_0\le uv/(pc)$
+and $au\le t<\ell c$, so
+\[
+ 3(k_0-1)\le 3x/p+3uy/(pc)\le x+(\ell+1-a)y .
+\]
+Here $a(\ell+1-a)\ge\ell$ and $p\ge3$.
+Since $s=(a-1)(p-c)+ax+(\ell+1-a)y+T+R$, adding
+\eqref{eq:budget} gives $s>3(k-1)$.
+
+If $v<c$, put $x=u-p\ge\ell(c-v)\ge\ell$ by \eqref{eq:row}.
+Consequently
+\[
+ s\ge(a-1)(1+1/\ell)x+T+R,\qquad
+ k\le\frac{t v}{pc}\le\left(a(1+x/p)+T/p\right)(1-1/p).
+\]
+On subtracting, using $a/(a-1)\le2$, this gives
+\[
+ \frac{s-3(k-1)}{a-1}\ge (1+1/\ell)x-3-\frac6p(x-1-x/p)>0.
+\]
+The expression increases with $x\ge\ell$; at $x=\ell$ it is at least
+$3-24/p+30/p^2>0$ for $p\ge7$, by $\ell\ge5$.
+
+It remains to check $c=5$, so $q=25$. For $p\ge6$,
+$t+r-3k\ge2\sqrt{kn}-3k\ge 2\sqrt{2n}-6>p+q-3$.
+The middle function increases for $2\le k\le q/p$ since $p>3$;
+the last strict inequality follows from
+$2\sqrt{50p}>p+28$ for $6\le p<25/2$.
+For $p=5$, so $n=125$, the same bound suffices if $k\ge3$.
+If $k=2$ and $t+r\le33$, then $T+R\le3$ by \eqref{eq:row};
+also $k_0=1$ or the strict part of \eqref{eq:row} is violated.
+The kernel of projection to the shortest row is nonzero. Each nonzero
+row of a vector in that kernel has at least $25/R\ge25/3$ time entries,
+since it uses at most $R$ Fourier columns. If $u\le5$, every row has
+size at most $u+T\le8$, impossible. If $u>5$ and $v<5$, the lower
+bound $s\ge(a-1)(1+1/5)(u-5)\ge6$ above still applies. If $u>5$ and
+$v\ge5$, then $s\ge a(u-5)+T+R$ forces $u=6$ and $T=0$ since
+$a\ge2$ and $R>0$. Again all rows are too short. This exhausts the cases.
+\end{proof}
+
+\section{The low-support estimate}\label{sec:low}
+Put $N=N_*$. We show that if $t\le N$, then $g\ge N$, with equality
+only when $N=B$, $h=k=1$ and $\{t,r\}=\{p,q\}$.
+
+\subsection{Larger nearest factors}
+Assume $p\ge3$.
+Since $pq-3B=(p-3)(q-3)$, one has $t\le n/3$. For $t<n/3$,
+\begin{equation}\label{eq:tr}
+ g\ge t+r-3k\ge t+r(1-3t/n)\ge t+n/t-3 .
+\end{equation}
+If $t\notin(p,q)$ the last bound is at least $B$, with equality in
+the chain possible only at $t=p$ or $q$ and $tr=n$. If $p<t<q$ and
+$r\notin(p,q)$ then $r\ge q$ by $tr\ge n$, and
+\[
+ g\ge t+q(1-3t/n)=B+(t-p)(1-3/p).
+\]
+Equality requires $p=3$, $r=q$, and $k=tr/n$. When $k>1$ this is
+excluded by Lemma~\ref{lem:strict}, and $k=1$ would force $t=p$.
+If both are interior, apply Proposition~\ref{prop:rank}; its potential
+equalities already have $N=B-1$.
+
+When $t=n/3$ we must have $p=3$ and $t=q$. The bound
+$g\ge t+r-3tr/n=q$ is sharp only if $k=tr/n$, so again
+Lemma~\ref{lem:strict} leaves only $k=1$, $r=3$.
+
+\subsection{Twice an odd prime: dimension bound}
+Assume $p=2$ and $q$ is an odd prime.
+Here $t\le N\le q-1$. We prove $g\ge q-1$, which is strict relative
+to $N$ except possibly for $q=3$. By the Chinese remainder theorem use
+coordinates in $\Z/2\Z\times\Z/q\Z$ and the corresponding dual order.
+Write a vector as $(z_0,z_1)$ and put $z_\pm=z_0\pm z_1$; the two
+Fourier components are the length-$q$ transforms of $z_\pm$ up to
+a common normalization. Suppose $a$ positions modulo $q$ are occupied
+in $\Delta$; $2a-t$ of them are unpaired, meaning that only one of
+the two entries is present. Write $r_+,r_-$ for the sizes of the
+two Fourier supports.
+
+For a pair $(d,v)$ counted by $b$ let $x=d+\ii v$, $y=d-\ii v$.
+This is an invertible real-linear change of variables. Both vectors
+have the prescribed exact supports in both domains, and $|x|=|y|$,
+$|Fx|=|Fy|$ because the multipliers defining $\calE_d$ are real.
+Fix $x$. Each of $y_\pm$ is determined up to finitely many choices and
+a scalar phase by its Fourier moduli and its moduli on the unpaired
+positions, all known from $x$.
+
+To justify the last assertion, use the rank-one argument of
+\cite{haagerup}. On matrices indexed by the $a$ occupied positions take
+the map extracting the diagonal at unpaired positions and the whole
+diagonal after padding by zeros and conjugating by the $q$-point Fourier
+matrix. A nonzero rank-one matrix $z z'^*$ in the kernel would give
+two vectors with disjoint Fourier supports; prime uncertainty would
+force their support sizes to sum to at least $q+2$. On the unpaired
+coordinates they have disjoint supports, so this sum is at most
+$2a-(2a-t)=t$, impossible. Each fiber on the complex algebraic cone of
+rank at most one is therefore bounded, by normalizing a hypothetical
+unbounded sequence. A compact complex affine algebraic set is finite.
+Apply this to the lifted matrix of each sign.
+
+If only one sign is active, $t=2a$ and $k=a+r-q$ by prime Fourier
+minors, so $b\le2k+1$ gives $g\ge2q-r-1\ge q-1$. Equality for $q=3$
+requires $r=q$, $a=1$ as desired. When both signs are active, their
+relative phase has only finitely many choices if $y_+$ and $y_-$ overlap:
+the real part of $y_+\overline{y_-}$ is known entrywise from
+$|y_0|,|y_1|$. Thus $b\le2k+1$ on that part.
+For $r>q$ this gives
+\[
+ g\ge t+r-tr/q-1=q-1+(q-t)(r-q)/q>q-1 .
+\]
+For $r\le q$ project $\calV$ to a sign with fewer Fourier entries.
+This is injective: a kernel vector has the other sign supported on
+the $t-a$ paired positions, and that sign has at most $a-1$ Fourier
+entries since both $r_\pm\ge q+1-a$. Their sum is at most
+$(t-a)+(a-1)=t-1\le q-2$, so this sign vanishes by prime uncertainty. It follows that $k\le a+r/2-q$, whence
+$g\ge t-2a+2q-1>q-1$.
+
+Finally, if both signs are active but $y_+$ and $y_-$ have disjoint
+supports then $t=2a$. For each fixed partition of the positions the
+complex dimension available to $y$ is at most $a+r-2q$ by the two
+prime submatrix bounds. For fixed $y$ the preceding finiteness argument
+allows at most two real dimensions for $x$. Thus
+$g\ge4q-r-2\ge2q-2>q-1$. This finishes the odd prime case.
+
+\subsection{The two remaining lengths}
+If $p=2$ and $q$ is composite, the largest proper divisor of $q$ is
+at most two, so $q=4$. We must treat $n=4$ and $8$.
+For $n=4$, $t\le1$ and \eqref{eq:base} gives $g\ge2>N$.
+For $n=8$, $N=3$ and \eqref{eq:tr} covers $t=1,2$. For $t=3$, use
+$k\le3r/8$. At $r=3$ scalar equality in Lemma~\ref{lem:weighted}
+would require $q/p$ to be an odd prime, which is false.
+For $4\le r\le7$, \eqref{eq:base} gives $g\ge4$ except possibly
+at $r=6,k=2$, where Lemma~\ref{lem:strict} gives the same conclusion.
+
+For $t=3,r=8$ one has $k=3$. If $h=3$, the zero-frequency coordinate,
+which sums all three time entries up to a real factor, forces the
+entries onto a common real line as in Lemma~\ref{lem:strict}. Hence the
+realizing $d$ have dimension at most four and $b\le7$.
+For $h=2$ the realizing $d$ have dimension at most five. To see this,
+translate the three positions to $0,j,l$ and take $d_0=1$,
+$d_j=\varepsilon z_j$, $d_l=\varepsilon z_l$, where the two $z$'s
+are unit complex numbers. In the real-linear equations
+\[
+ \Im\big(\overline{Fd}\od F(\alpha\od d)\big)=0
+\]
+subtract the common scalar $\alpha_0$ and divide the remaining two
+columns by $\varepsilon$. In the limit these columns are proportional to
+the vectors $(\Im(z_m e^{-2\pi\ii km/8}))_k$, $m=j,l$. They can be
+made independent: choose nonzero sine or cosine vectors at distinct
+frequency pairs, or a sine and a cosine at the same pair, using cosine
+at the order-two frequency. Thus the rank drop defining $h\ge2$
+imposes a nontrivial polynomial equation; $b\le5+2=7$ when $h=2$.
+The bound $b\le7$ also holds for $h=1$ by \eqref{eq:base}, so $g\ge4$.
+
+\section{Descent on the coordinate lines}\label{sec:cut}
+\begin{proof}[Proof of Lemma~\ref{lem:target}]
+Section~\ref{sec:low} handles $t\le N$. Now assume $t>N$, hence $j<N$.
+If $h=1$, use
+\[
+ g\ge t+r-2tr/n-1 .
+\]
+For $t\ge n/2$ this is at least $n-t-1>j$ since
+$2N\le n-2$ by \eqref{eq:threshold}. For $t<n/2$ it is at least
+$t+n/t-3\ge B$ if $t\ge q$. Since $N\ge q-1$ unless $p=2$ and $q\ge5$ is prime,
+the only remaining case is $p=2$,
+$N=q-2$, $t=q-1$, where $t+n/t-3=q-2+2/(q-1)>N$.
+
+Suppose $h\ge2$. Choose $i\in\Delta$ and impose $v_i=0$ on
+$\calE_d$. This cuts its dimension by one. Restrict the pattern to the
+time and Fourier positions still active for this smaller space. Denote
+their counts by $t',r'$. These restricted lines are realizable: a generic
+vector in the smaller real space has every remaining entry nonzero.
+Moreover the space realizing the new pattern with zeros allowed is
+exactly the space just cut out. The retained lines therefore have
+dimension parameter $h'=h-1$. Work on strata where the new supports
+are fixed.
+
+One of the lost lines costs no dimension. Indeed, given every original
+line except that at $i$, two full realizations $d,d'$ have real cross
+products $\bar d_m d'_m$ at every $m\ne i$ and real cross products
+everywhere in frequency. Parseval forces $\bar d_i d'_i$ to be real,
+so the line at $i$ agrees as well. For the family $\calL'$ of retained
+patterns this proves
+\[
+ \dim\calL\le\dim\calL'+(t+r-t'-r')-1,\qquad g\ge g'-1 .
+\]
+Since $t'+(j+1)\le t+j\le2N$ and $j+1\le N$, induction gives
+$g'\ge j+1$, proving the required weak bound.
+
+We rule out equality at $t>N$. Fix $h$ time coordinates that give
+independent real coordinates on $\calE_d$, measured along their
+respective lines. For each one of them perform the cuts at the other
+$h-1$ coordinates in some order, until reaching $t'\le N$ or $h'=1$.
+There are finitely many support choices, so on a full-dimensional
+stratum of any equality family all these cut sequences can be taken
+with fixed supports at each step. Every inequality in each sequence
+must be tight, since the final projected family also satisfies the
+weak bound. By the low-support estimate and the strict high-support
+case for $h'=1$, each sequence uses all $h-1$ cuts and ends with
+$j+h-1=N=B$ and support sizes $p,q$ in some order.
+
+Consequently $\calE_d$ has a real basis whose members have these
+minimal product supports, each nonzero at its own pivot and zero at
+all other pivots. For each basis member its two supports determine a
+complex line by \eqref{eq:base}. Join two members when their time
+supports or their Fourier supports intersect, and let $c$ count the
+connected components. Expand $d$ using arbitrary fixed representatives
+of the complex lines, with nonzero complex coefficients. On every edge
+the corresponding terms are real-collinear at a shared entry. Thus
+relative coefficient phases are fixed modulo $\pi$ within each component.
+The family of $d$ has dimension at most $h+c$ and $b\le2h+c$.
+
+A component with $l$ basis members uses at least $p+q+l-1$ positions
+in the two domains together: any one member uses $p+q$ positions and
+the other $l-1$ pivots add time positions. Components have disjoint
+supports in both domains, so $t+r\ge c(p+q)+h-c$. Hence
+\[
+ g-j\ge(c-1)(p+q-2).
+\]
+Equality requires $c=1$ and $t+r=p+q+h-1$. Every member then uses
+the whole Fourier support $\Gamma$ and has the same time support
+size $t_0=n/r\ge2$. Distinct members with this property must have
+disjoint time supports. Indeed, a unit vector with these supports
+attains the coordinate bound $\sqrt{r/n}$ at every occupied position,
+by Cauchy--Schwarz and $t_0r=n$. At a shared position both vectors
+would be proportional to the projection of that coordinate vector
+onto $F^*\C^\Gamma$, contradicting independence at the pivots.
+But $t=h t_0>t_0+h-1$ for $h\ge2$, the final contradiction.
+\end{proof}
+
+\section{Open sets of ambiguous probes}\label{sec:obstruct}
+Let $H=q\Z/n\Z$. Write $U_a=\sum_{i\in a+H}u_i$ for $a\bmod q$.
+In every construction $d$ is constant on cosets of $H$. Its transform
+is supported on multiples of $p$, where the Fourier orthogonality
+$u\perp Q_d$ can be tested on the quotient of order $q$, using the
+transform of $U$ against the transform of the coset values of $d$.
+At a position where $d_i$ is nonzero we use
+\begin{equation}\label{eq:mid}
+ u_i=\ii e^{\ii\theta_i}\sqrt{|w_i|^2-|d_i|^2/4},
+ \qquad d_i\in e^{\ii\theta_i}\R .
+\end{equation}
+The square roots are strictly positive near the specified base points.
+Elsewhere $u_i=w_i$ except for selected positions at which
+$u_i=w_i e^{\ii\phi_i}$ with a free real angle. If Fourier orthogonality
+holds, then $(u+d/2)/w$ and $(u-d/2)/w$ (entrywise) are distinct phase
+objects with the same data. Their defects are confined to the occupied
+cosets of $d$ and the selected positions. We will arrange nonsingular
+real Jacobians, so the implicit function theorem preserves the
+collisions when every entry of the base probe is perturbed.
+
+\subsection{The ordinary threshold}
+When $p=2$ and $N_*=B$, $2(N_*+1)=n$ and the global phase ambiguity
+suffices: take $f$ equal to a fixed nonidentity unit scalar on half the
+sites and one elsewhere, and multiply the whole vector by the inverse
+scalar. For $p\ge3$ we recall the one-coset construction from
+\cite[Section~4]{companion}, noting that three sites per coset suffice.
+Use $d=e^{\ii\theta}\1_H$. Fourier orthogonality says exactly
+\[
+ U_a+e^{2\ii\theta}\overline{U_{-a}}=0 .
+\]
+The equation at zero is automatic. Take all angles zero initially.
+For even $q$, put $U_{q/2}=\ii$, so the self-opposite real equation
+$\Re(e^{-\ii\theta}U_{q/2})=0$ has nonzero $\theta$ derivative. For
+odd $q$, set $U_1=U_{-1}=\ii$ and select one entry of value $1$ in
+coset $1$; the two derivatives at that pair are $2,\ii$. For every
+remaining pair of distinct nonzero cosets prescribe zero sums and
+select two entries of values $1,\ii$ in one coset. Their derivatives
+$\ii,-1$ give independent real directions. All other entries can be
+chosen nonzero to realize the specified sums, including when $p=3$.
+Use $|w_i|>1/2$ on $H$. This gives the required Jacobian, using $q-2$
+selected entries outside $H$ and hence at most $p+q-2=B+1$ defects.
+
+\subsection{An odd prime quotient between the nearest divisors}
+Suppose $q=\ell p$ with $\ell$ an odd prime. Then $p$ is odd, since
+otherwise $q/2$ would be a divisor strictly between $p$ and $q$.
+Use
+\[
+ d=\sigma e^{\ii\theta}(\1_H-\1_{p+H}),\qquad
+ V_a=e^{-\ii\theta}U_a,\qquad L_a=V_a-\overline{V_{p-a}} .
+\]
+In \eqref{eq:mid} use the same $\theta$ on both occupied cosets.
+The Fourier condition is exactly
+\begin{equation}\label{eq:period}
+ L_a=L_{a+p}\quad(a\bmod q).
+\end{equation}
+Indeed the quotient Fourier multiplier after removing the scalar is
+$1-e^{2\pi\ii jp/q}$, so $V_a-V_{a+p}$ must be negative conjugate
+symmetric. Also $L_{p-a}=-\bar L_a$.
+
+Take $\sigma=1$ and all angles zero initially. On the two occupied
+cosets set $|w_i|>1/2$. There $L_0=L_p=\ii D(\sigma)$ where
+\[
+ D(\sigma)=\sum_{i\in H\cup(p+H)}\sqrt{|w_i|^2-\sigma^2/4},
+ \qquad D'(1)\ne0 .
+\]
+On the other $\ell-2$ cosets indexed by multiples of $p$, prescribe
+$U_a=\ii D(1)/2$. Under $a\mapsto p-a$ there is one fixed coset
+among them. Its equation $2\Im V_a=D(\sigma)$ uses the scale derivative.
+For each other pair select two entries of values $1,\ii$ on one side,
+with independent angular derivatives in the complex equation
+$L_a=\ii D(\sigma)$. This uses $\ell-3$ selected positions.
+
+The remaining cycles modulo $p$ are paired by sign. For each
+$b=1,\ldots,(p-1)/2$ impose the $\ell-1$ complex equations
+$L_{b+jp}=L_b$, $1\le j<\ell$. Set all sums in these cycles to zero
+except $U_{1+p}=U_{-1}=1$. For this distinguished comparison the
+$\theta$ derivative is $-2\ii$, and a selected entry of value $\ii$
+in coset $1+p$ supplies the independent derivative $-1$.
+For every other comparison select entries $1,\ii$ in coset $b+jp$.
+No selected angle enters another comparison. As before, all sums can
+be realized with nonzero entries because $p\ge3$. The distinguished
+comparison determines $\theta$ and its angle to first order, the fixed
+coset then determines the scale, and the remaining diagonal blocks
+are invertible. Equations \eqref{eq:period} therefore persist on an
+open set. The number of permitted defects is
+\[
+ 2p+(\ell-3)+(p-1)(\ell-1)-1=p+q-3=B .
+\]
+
+\subsection{Twice an odd prime}
+Let $p=2$ and $q=2m+1\ge5$ be prime. Put the coset values of $d$ equal
+to $A e^{\ii\theta}$ at $0$, $A b e^{\ii\psi}$ at $1$ and zero
+elsewhere, where $A,b>0$. Accordingly write
+$U_0=\ii e^{\ii\theta}\alpha$, $U_1=\ii e^{\ii\psi}\beta$, and
+$D=\beta-b\alpha$, with $\alpha,\beta$ the sums of the square roots
+in \eqref{eq:mid}. The Fourier equations are $E_j=0$ for $1\le j\le m$,
+where
+\begin{align*}
+ E_1&=b e^{-\ii\psi}U_2+e^{\ii\theta}\bar U_{-1}
+           +\ii e^{\ii(\psi-\theta)}D,\\
+ E_j&=e^{-\ii\theta}U_j+b e^{-\ii\psi}U_{j+1}
+        +e^{\ii\theta}\bar U_{-j}+b e^{\ii\psi}\bar U_{1-j},
+       \qquad 2\le j\le m .
+\end{align*}
+These follow by requiring $e^{-\ii\theta}U_j+b e^{-\ii\psi}U_{j+1}$
+to be negative conjugate symmetric. The zero-lag equation is automatic.
+
+At the base point take $A=1$, $b=2$ and all angles zero. Choose the
+probe moduli on cosets $0,1$ so that each square root equals one, hence
+$D=-2$ and $\partial_A D=-1$. Denote the base value of $D$ by $D_0$.
+Set $U_2,\ldots,U_m$ to zero and $U_{-1}=\ii D_0$. For $2\le j<m$
+choose $\bar U_{-j}=-2\bar U_{1-j}$. At $j=m$ the index $m+1$
+equals $-m$; choose $U_{-m}$ by
+\[
+ 2U_{-m}+\bar U_{-m}=-2\bar U_{1-m},
+\]
+an invertible real-linear equation. These prescriptions solve all
+the equations. The sums of negative index are nonzero.
+
+For $3\le j\le m$ select both entries of coset $-j$, choosing noncollinear
+values with the prescribed sum. They give an invertible real derivative
+for $U_{-j}$ and affect only $E_j$ and possibly $E_{j+1}$.
+The final block includes the invertible real map $z\mapsto2z+\bar z$.
+For $E_1,E_2$ the scale derivative occurs only in $\Im E_1$ and is
+nonzero. In the rows $(\Re E_1,\Re E_2,\Im E_2)$ and columns
+$(\theta,\psi,b)$ the Jacobian divided by $D_0$ equals
+\[
+ \begin{cases}
+ \begin{pmatrix}2&-1&0\\2&6&0\\0&0&1\end{pmatrix},
+        &m=2,\\[4pt]
+ \begin{pmatrix}2&-1&0\\-2&2&0\\0&0&-1\end{pmatrix},
+        &m\ge3 .
+ \end{cases}
+\]
+Indeed $U_{-2}=2\ii D_0$ for $m=2$ and $U_{-2}=-2\ii D_0$ otherwise.
+Both matrices are nonsingular, as is the entire block triangular
+Jacobian. All unselected sums can be attained with nonzero entries.
+Thus $4+2(m-2)=q-1=B$ defects suffice for an open set of ambiguities.
+This completes the proof of Theorem~\ref{thm:main}.
+
+\paragraph{Formal verification.}
+The accompanying Lean 4.36.0 file \texttt{CoordinateLines.lean}
+formalizes two algebraic steps of Section~\ref{sec:cut}. For any finite
+real-linear transform of complex arrays, a cut at an occupied time
+position is a realizable line space of dimension one less. For a
+transform satisfying Parseval, the other coordinate lines determine the
+omitted line. The support inequalities, semialgebraic dimension arguments
+and open collision constructions are paper proofs, not Lean claims.
+
+\paragraph{Acknowledgment.}
+ChatGPT 6.3 Astra was used in the development of this research.
+\begin{thebibliography}{9}
+\bibitem{phasebook}
+M. Allain et al., \emph{Phasebook: a survey of selected open problems in
+phase retrieval}, Sampling Theory, Signal Processing, and Data Analysis
+\textbf{23} (2025), article 23.
+\href{https://doi.org/10.1007/s43670-025-00117-0}{doi:10.1007/s43670-025-00117-0}.
+\bibitem{companion}
+E. Choudhary, \emph{One or two probe shifts for sparse phase defects:
+generic thresholds and stable reconstruction}, research manuscript,
+2026. \href{https://github.com/evch40/Math-Research/blob/60b46b9b1f83e0d038ab0eb27bd534ee2e547955/phase-defects/PhaseDefects.pdf}{Archived PDF, revision 60b46b9}.
+\bibitem{meshulam}
+R. Meshulam, \emph{An uncertainty inequality for finite abelian groups}.
+\href{https://arxiv.org/abs/math/0312407}{arXiv:math/0312407}.
+\bibitem{loukaki}
+M. Loukaki, \emph{Chebotarev's theorem for groups of order $pq$ and an
+uncertainty principle}. \href{https://arxiv.org/abs/2412.08600}{arXiv:2412.08600}.
+\bibitem{zhou}
+W. Zhou, \emph{Principal non-singularity of Fourier matrices on
+$\Z_p\times\Z_q$ and $\Z_2^k\times\Z_q$}.
+\href{https://arxiv.org/abs/2505.01189}{arXiv:2505.01189}.
+\bibitem{tao}
+T. Tao, \emph{An uncertainty principle for cyclic groups of prime order}.
+\href{https://arxiv.org/abs/math/0308286}{arXiv:math/0308286}.
+\bibitem{haagerup}
+U. Haagerup, \emph{Cyclic $p$-roots of prime lengths $p$ and related
+complex Hadamard matrices}.
+\href{https://arxiv.org/abs/0803.2629}{arXiv:0803.2629}.
+\bibitem{coste}
+M. Coste, \emph{An introduction to semialgebraic geometry}.
+\href{https://arxiv.org/abs/2611.31550}{arXiv:2611.31550}.
+\end{thebibliography}
+\end{document}

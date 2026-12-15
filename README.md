@@ -65,9 +65,15 @@ With $m=n+5$ links, the [Petersen classification](corank-six-reliability/Peterse
 
 ## [One or two probe shifts for sparse phase defects](phase-defects/)
 
-A signal on a cyclic grid differs in phase from a known unit background at at most $N$ out of $n$ sites. In the model of [Phasebook, Problems 4.6–4.7](https://doi.org/10.1007/s43670-025-00117-0), two shifts of one explicit probe suffice whenever $2N<n$. The paper gives one-shift thresholds for prime and square lengths under precise genericity conditions. The algorithms and numerical examples accompany a mathematical proof.
+A signal on a cyclic grid differs in phase from a known unit background on at most $N$ of its $n$ sites. In the model of [Phasebook, Problems 4.6–4.7](https://doi.org/10.1007/s43670-025-00117-0), two shifts of one explicit probe suffice whenever $2N<n$. The paper gives one-shift thresholds for prime and square lengths under precise genericity conditions. The algorithms and numerical examples accompany a mathematical proof.
 
 [Paper (PDF)](phase-defects/PhaseDefects.pdf) · [LaTeX](phase-defects/PhaseDefects.tex) · [Reconstruction](phase-defects/defects.py) · [Examples](phase-defects/verify.py)
+
+### [Sharp single-pattern thresholds on cyclic arrays](cyclic-threshold/)
+
+For unit-modulus objects, the nearest pair of complementary divisors of the array length determines how many phase defects a single intensity pattern can distinguish, with two arithmetic exceptions. This completes the composite-length classification for almost every complex probe. One defect above the threshold, ambiguity occurs on an open set of probes. Lean checks two steps in the dimension argument.
+
+[Paper (PDF)](cyclic-threshold/CyclicThreshold.pdf) · [LaTeX](cyclic-threshold/CyclicThreshold.tex) · [Threshold calculator](cyclic-threshold/threshold.py) · [Lean](cyclic-threshold/CoordinateLines.lean)
 
 ## [A single positive probe for continuous sparse crystallography](positive-probe/)
 

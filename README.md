@@ -25,6 +25,12 @@ One fixed window and nested grids of intensity measurements recover every comple
 
 For deterministic channel access without feedback, we prove the upper coefficient in [Wong et al., Conjecture 1](https://arxiv.org/pdf/2602.22081v2#page=40) for every fixed number of channels $2\le M\le w$. A matching construction proves the conjectured limit superior for $M\le w\le2M$. The general lower bound is not established in this note.
 
+## [Uniformly most reliable graphs of corank five](corank-five-reliability/)
+
+For networks with $n$ vertices and $n+4$ independently surviving links, a single topology maximizes connectivity probability for every common survival probability at exactly 71 multigraph orders and 67 simple-graph orders. The largest order in either setting is 144. The proof combines a four-core reduction with exact integer certificates.
+
+[Paper (PDF)](corank-five-reliability/UniformReliability.pdf) · [LaTeX](corank-five-reliability/UniformReliability.tex) · [Symbolic checks](corank-five-reliability/verify.py) · [Integer bounds](corank-five-reliability/uniform.cpp)
+
 ## Acknowledgment
 
 ChatGPT 6.3 Astra was used in the development of this research.

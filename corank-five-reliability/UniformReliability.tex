@@ -1,0 +1,535 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\code}[1]{\texttt{#1}}
+\title[Uniformly most reliable graphs of corank five]{An exact classification of uniformly most reliable graphs of corank five}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+An all-terminal network with $n$ vertices and $n+4$ edges has five edges
+beyond a spanning tree. We determine exactly when a single network maximizes
+connectivity probability for every common edge survival probability.
+There are $71$ admissible orders among connected multigraphs, or $67$ for
+simple graphs, and the largest is $144$ in both cases. At each admissible
+order a single weak subdivision of the Wagner graph simultaneously maximizes
+the number of connected spanning subgraphs of every size and is strictly
+better than every nonisomorphic competitor at every interior survival
+probability. At each other order an explicit alternative has more spanning
+trees than the unique high-survival optimum. The proof combines a reduction
+to four cubic cores with exact integer certificates based on log-concavity
+of deletion polynomials.
+\end{abstract}
+\maketitle
+
+\section{Statement and scope}
+
+Let $G$ be a connected undirected multigraph on $n\ge1$ vertices and $m=n+4$
+edges. Loops and parallel edges are allowed unless otherwise stated. Retain
+each edge independently with probability $p$. Write $R_G(p)$ for the
+probability that the resulting spanning subgraph is connected. A graph is
+\emph{uniformly most reliable} if it maximizes $R_G(p)$, among graphs of the
+same order and size, for every $p\in(0,1)$. Extending to $[0,1]$ does not
+change this definition. We identify isomorphic graphs. The corank, also
+called circuit rank or redundancy, is $m-n+1=5$.
+
+Write $c_j(G)$ for the number of $j$-edge sets whose deletion leaves $G$
+connected. In particular $c_5(G)$ counts spanning trees. As at least $n-1$
+edges must survive, setting $z=(1-p)/p$ gives
+\begin{equation}\label{eq:R}
+ p^{-m}R_G(p)=\sum_{j=0}^{5}c_j(G)z^j .
+\end{equation}
+The entries of this coefficient vector count outcomes at each fixed number
+of failed links. Componentwise dominance is therefore stronger than
+reliability dominance at a specified $p$.
+
+\begin{theorem}\label{thm:main}
+Write $m=12q+r$, $0\le r<12$, and set
+\begin{equation}\label{eq:threshold}
+ (t_0,\ldots,t_{11})=(7,6,7,7,13,7,7,6,1,6,5,4).
+\end{equation}
+For $m=n+4\ge5$ there exists a uniformly most reliable multigraph if and
+only if $q<t_r$. In that case the graph $W_m$ specified below maximizes
+all $c_j$ simultaneously, and $R_{W_m}(p)>R_G(p)$ for every
+$0<p<1$ and every $G\not\cong W_m$. For simple graphs exactly the same
+criterion and conclusions hold in every nonempty class, i.e., $m\ge9$.
+\end{theorem}
+
+There are $\sum_{r=0}^{11}t_r-5=71$ admissible multigraph sizes; four do not
+admit simple graphs. Equivalently, the multigraph sizes are all integers
+from $5$ through $78$ except
+\[
+ 20,\ 32,\ 44,\ 56,\ 59,\ 68,\ 70,\ 71,\ 73,
+\]
+together with $88,100,112,124,136,148$. In particular, the largest size
+$148$ gives $144$ vertices. Existence is not monotone in size.
+
+\subsection*{Construction}
+The Wagner graph $W$ has vertices $0,\ldots,7$. Its rails have indices
+$i=0,\ldots,7$ and join $i$ to $i+1\bmod 8$. Its rungs join $i$ to
+$i+4$ for $0\le i<4$ and have indices $8+i$. An edge mask is the sum of
+$2^i$ over the selected indices, and $\chi(X)$ denotes the corresponding
+indicator vector. For $q\ge1$ replace each edge by a path, with length
+vector $q\ones+\chi(X_r)$, where
+\begin{equation}\label{eq:long}
+ (X_0,\ldots,X_{11})=
+ (0,256,1280,1792,3840,3841,3849,3877,3925,3931,3951,3967).
+\end{equation}
+For $5\le m<12$ retain the marked edges of $U_m$ and contract all others,
+where
+\begin{equation}\label{eq:short}
+ (U_5,\ldots,U_{11})=(31,846,367,1006,2014,3951,3967).
+\end{equation}
+This defines $W_m$. For example $W_{148}$ has rails of length $12$ and
+rungs of length $13$.
+
+\subsection*{Relation to prior work}
+Romero and Safe \cite{RS} obtained a nonexistence family for simple graphs.
+Landgren and Steif \cite[Theorems~10.1 and 10.2]{LS} gave multigraph
+results for $m\equiv8,0\pmod{12}$ and posed, among other questions, the
+high-survival uniqueness and finiteness assertions in their Conjecture~1(b,e).
+Romero \cite[Propositions~24 and 32, Theorem~33]{R} identified the
+simple-graph candidate for $n\ge8$ and established finiteness, including
+nonexistence for $n\ge167$; see also \cite{RJ}. Brand et al.\ \cite{B}
+study fixed redundancy more generally. Several of these works use $p$ for
+\emph{failure}, not survival. We make no priority claim for finiteness or the
+large-$p$ candidate. The distinction here is an exact criterion by size,
+including a proof of existence and strict optimality at every admitted size.
+The proof below is computer-assisted using two short programs with integer
+arithmetic. It does not require a conjecture about which graphs are best at
+a single intermediate value of $p$.
+
+\section{A coefficientwise reduction}
+
+Let $H$ be a connected core of excess $|E(H)|-|V(H)|=4$. For each $j$ put
+\begin{equation}\label{eq:F}
+ \D_j(H)=\{D\subseteq E(H): |D|=j,\ H-D\text{ connected}\},
+ \qquad F_{H,j}(x)=\sum_{D\in\D_j(H)}\prod_{e\in D}x_e .
+\end{equation}
+A \emph{weak subdivision} assigns nonnegative integer lengths $x_e$ to
+edges, contracts the zero-length edges, required to form a forest, and
+uses a path of length $x_e$ on each positive-length edge. A loop of
+positive length is treated as a chain with coincident endpoints. In the
+resulting graph $G$ one has $c_j(G)=F_{H,j}(x)$. Indeed, at most one edge
+of a chain can be deleted: two deletions strand the portion between them.
+Deleting one edge contributes $x_e$ choices and leaves all chain fragments
+attached to core vertices. Contracting retained zero-length edges preserves
+the connectivity test. A nonnegative length vector has a valid zero forest
+exactly when $F_{H,5}(x)>0$, since a forest extends to a spanning tree and
+a connected complement of five edges is a spanning tree.
+
+\begin{lemma}\label{lem:cores}
+For any connected $G$ of excess four there are a 3-edge-connected cubic
+graph $H$ on eight vertices and $x\in\Z_{\ge0}^{12}$ with $\sum x_e=m$
+such that $c_j(G)\le F_{H,j}(x)$ for $0\le j\le5$.
+\end{lemma}
+\begin{proof}
+We give the reduction to make explicit the coefficientwise assertion;
+compare \cite[Sections 5--6]{LS}.
+
+\smallskip\noindent
+\emph{Bridges.} Contract a bridge to obtain $J$, and subdivide a nonbridge
+$e$ in $J$ once to obtain $G'$. Such an $e$ exists since the corank is
+positive. Condition on the other edges of $J$. If they connect all
+vertices, the old bridge must survive, whereas the new vertex needs at
+least one of its two incident edges. If $e$ was required for connection,
+the old bridge and $e$ were both required, just as both new edges are.
+In all other disconnected states both networks fail. Hence
+\[
+ R_{G'}(p)-R_G(p)=p(1-p)R_{J-e}(p).
+\]
+Dividing by $p^m$ gives $z$ times the normalized polynomial for $J-e$.
+All coefficients are nonnegative. The number of bridges decreases, so
+we may assume $G$ bridgeless.
+
+\smallskip\noindent
+\emph{Series reductions.} Suppress degree-two vertices, recording positive
+chain lengths. The all-cycle case is impossible at positive excess.
+The resulting core has minimum degree at least three and no bridge.
+If $\{e,f\}$ is a two-edge cut, the endpoints on each side have to remain
+internally connected to their side whenever exactly one of $e,f$ is deleted.
+More precisely, deleting both separates two connected sides. For any set
+of further deletions outside $\{e,f\}$, deleting just $e$ leaves a connected
+graph if and only if both sides stay connected, exactly the test for
+deleting just $f$. Thus each $F_{H,j}$ is unchanged by setting $x_e=0$
+and replacing $x_f$ by $x_f+x_e$. Contract $e$; it is a nonloop. The
+minimum degree condition and absence of bridges persist, and the number
+of vertices falls. Iterate until no such cut remains.
+
+\smallskip\noindent
+\emph{Cubic expansion.} In a graph without cuts of size one or two,
+split a vertex $v$ of degree at least four by moving two incidences to
+a new vertex $w$, inserting $vw$ of length zero. A cut of size at most
+two created by a split must separate $w$ from $v$. If $v$ has a loop,
+move one end together with an incidence from a different edge. Both $vw$
+and the split loop cross. If the second incidence also comes from a loop
+three edges already cross. Otherwise the other endpoint of the moved edge
+must be on the side of $w$. Removing $w$ from that side would then give
+a nonempty old cut of size one, impossible.
+
+If $v$ has no loop, consider shores not containing $v$ of all cuts of
+size three. These shores are laminar. Indeed, if two cross, their intersection,
+the two differences and the exterior are nonempty. By submodularity for
+the shores and for one shore with the other complemented, the intersection
+and exterior have boundary sizes summing to at most six, and so do the
+differences. Each boundary size is therefore three. But the union of
+the intersection with one difference has even boundary, a contradiction.
+The maximal shores are disjoint and none contains all neighbors of $v$,
+since its boundary would then have size at least four. Choose two incidences
+with endpoints on no common shore: take one in a maximal shore and another
+outside it if there is an incident shore; otherwise take any two.
+
+For a putative new small cut with $w$-shore $S\cup\{w\}$, $v,w\notin S$,
+we have $S\ne\varnothing$ by the degree of $w$. If $a$ of the two moved
+incidences lead outside $S$ and $b$ other old edges crossed from $S$,
+then $1+a+b\le2$ while $2-a+b\ge3$. Thus $a=0,b=1$, contrary to our
+choice on the old three-cut at $S$. The split works in all cases.
+
+Each split lowers total degree surplus above three by one. The new
+zero-length edges form a forest, since they can be contracted as nonloops
+in reverse order. The cubic final graph has eight vertices and twelve
+edges by the degree sum. All steps preserve excess.
+\end{proof}
+
+\begin{lemma}\label{lem:list}
+There are four possible cores in Lemma~\ref{lem:cores}, up to isomorphism:
+$W$, the cube, and the two graphs obtained by expanding one vertex of
+$K_{3,3}$ or the triangular prism to a triangle.
+\end{lemma}
+\begin{proof}
+A cubic graph on eight vertices without a cut of size one or two has no
+loop or parallel edges, by considering one- and two-vertex shores.
+If there is a triangle, contract it. The resulting cubic graph on six
+vertices is again 3-edge-connected and simple. Its complement is
+2-regular, hence the graph is $K_{3,3}$ or the triangular prism. Both
+are vertex-transitive, and undoing the contraction has only one outcome
+up to isomorphism for each.
+
+Otherwise fix a vertex and its three mutually nonadjacent neighbors.
+The four remaining vertices induce three edges, so they form either a
+claw or a path. In the claw case its leaves and the three neighbors
+are joined by a 2-regular bipartite graph, necessarily a six-cycle,
+giving the cube. On a path the two internal vertices each require one
+attachment, and these attachments must be different. Each endpoint
+requires two attachments, precisely the pair avoiding the attachment of
+its neighboring internal vertex. This gives $W$: deleting vertex $0$ and
+its neighbors from $W$ leaves such a path. The four cores have no cuts
+of size less than three, as also checked in \code{verify.py}.
+\end{proof}
+
+\section{A necessary candidate and the excluded sizes}
+
+\begin{proposition}\label{prop:high}
+For every $m\ge5$, the graph $W_m$ uniquely maximizes $R_G(p)$ for all
+$p<1$ sufficiently close to $1$, with threshold allowed to depend on $m$.
+\end{proposition}
+\begin{proof}
+For a fixed size there are finitely many multigraphs up to isomorphism.
+By \eqref{eq:R}, it suffices to maximize $(c_0,\ldots,c_5)$
+lexicographically. One has $c_0=1$, and the maximum $c_1=m$ excludes
+bridges. Suppress degree-two vertices in a bridgeless contender and
+record the positive chain lengths. The core has at most eight vertices
+and twelve edges by its minimum degree of three. Pad the lengths with
+zeros to give twelve entries $x_i$.
+
+Deleting two edges of one chain disconnects, so
+\[
+ \binom m2-c_2(G)\ \ge\ \sum_{i=0}^{11}\binom{x_i}{2}.
+\]
+The right side is minimized precisely by lengths differing by at most
+one: transferring a unit from $a$ to $b$ lowers it by $a-b-1$ for
+$a\ge b+2$. The graph $W_m$ achieves equality, since any two distinct
+core edges can be deleted. The validity of the contractions in
+\eqref{eq:short} is verified directly by the program below.
+
+For $m\ge12$ a maximizing contender therefore has twelve positive balanced
+lengths, a cubic core and no two-edge cut in that core (such a cut would
+give additional disconnecting pairs). For smaller $m$, maximal $c_1,c_2$
+exclude cuts of size one or two. Cubic expansion in Lemma~\ref{lem:cores}
+then represents the original graph by contracting a forest; it does not
+merely give an equivalent coefficient vector. We are left with the four
+cores of Lemma~\ref{lem:list} and vectors $x=q\ones+\chi(X)$, with
+$X$ any mask of size $r$.
+
+The exact comparison uses \code{verify.py}. For each core $H$ it lists
+all deletion sets of sizes at most five by testing containment of edge
+boundaries of the $127$ nonempty shores not containing vertex $7$.
+For each of the $4(2^{12}-1)=16{,}380$ core--mask pairs, omitting only
+the full mask, it computes
+\begin{equation}\label{eq:balanced}
+ F_{H,j}(x)=\sum_{D\in\D_j(H)}
+ q^{j-|D\cap X|}(q+1)^{|D\cap X|},\qquad j=3,4,5.
+\end{equation}
+Here $X$ also denotes its set of marked edges.
+For $q\ge1$ the script expands each polynomial in $y=q-1$ by the
+binomial theorem. At $q=1$ it compares the triples of constant terms
+lexicographically. For $q>1$ it checks that at the first differing
+polynomial the winner minus competitor has nonnegative coefficients and
+at least one positive coefficient. In both cases the only ties are the
+dihedral images of \eqref{eq:long}; their counts in increasing $r$ are
+\[
+ 1,\ 4,\ 2,\ 4,\ 1,\ 8,\ 8,\ 8,\ 2,\ 8,\ 8,\ 8 .
+\]
+For $q=0$ the script keeps only masks with $F_{H,5}>0$. It compares
+the triples directly and checks that every tie gives the same multigraph
+as \eqref{eq:short} by minimizing the upper triangular array of edge
+multiplicities, loops included, over all vertex labelings. In increasing
+$m$ the numbers of tying assignments are
+\[
+ 1475,\ 61,\ 129,\ 22,\ 33,\ 11,\ 11 .
+\]
+The canonical arrays have zero diagonal and no entry above one for
+$m=9,10,11$, so those winners are simple, as are the positive-length
+subdivisions for $m\ge12$. This completes the finite comparison.
+\end{proof}
+
+\begin{proposition}\label{prop:exclude}
+If $q\ge t_r$, there is no uniformly most reliable graph.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:high} the only possible winner is $W_m$.
+Use a second subdivision of $W$ with base lengths $q+a$ on rails,
+$q+b$ on rungs and one additional edge on each chain marked by $X$.
+In order $r=0,\ldots,11$, take the following triples $(a,b,X)$:
+\begin{align*}
+ &(-1,1,45),\quad (-1,0,2014),\quad (-1,1,111),\quad (-1,1,127),\\
+ &(-1,2,45),\quad (0,1,256),\quad (0,1,1280),\quad (0,1,292),\\
+ &(0,1,45),\quad (0,1,842),\quad (0,1,363),\quad (0,1,367).
+\end{align*}
+All lengths are positive and sum to $m$. In particular the competitors
+are simple. The final part of \code{verify.py} evaluates \eqref{eq:F}
+for $j=5$ on both length vectors with $q=t_r+u$ symbolically. In each
+case the challenger minus $W_m$ has nonnegative coefficients in $u$
+and strictly positive constant term. These constant terms are
+\[
+ 5480,\ 1351,\ 3900,\ 2316,\ 27649,\ 2316,\ 5364,\ 575,\ 38,\ 2001,\ 480,\ 125 .
+\]
+For example, when $r=0$, the difference is
+$5480+12039u+4478u^2+606u^3+28u^4$. Thus the challenger has more
+spanning trees for every $u\ge0$. In \eqref{eq:R} this gives a strict
+advantage as $z\to\infty$, i.e., as $p$ decreases to zero.
+\end{proof}
+
+\section{Certifying all coefficients at admitted sizes}
+
+For $q<t_r$ we will bound each $F_{H,j}$ separately over all
+nonnegative integer vectors of sum $m$. We even allow the zero-length
+edges to contain cycles, an enlargement harmless for an upper bound.
+Direct enumeration of this simplex is unnecessary.
+
+\begin{lemma}\label{lem:concave}
+For a connected graph $H$ and $1\le j\le |E(H)|-|V(H)|+1$, let
+$F=F_{H,j}$. If $y,z\ge0$ and $F(z)>0$, then
+\begin{equation}\label{eq:tangent}
+ F(y)\le F(z)\exp\!\left(\frac{\nabla F(z)\cdot(y-z)}{F(z)}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The deletions preserving connectivity are exactly the independent sets
+of the cographic matroid: they are the subsets of complements of spanning
+trees. Thus $F$ is the basis polynomial of its rank-$j$ truncation,
+and \eqref{eq:tangent} follows from log-concavity
+\cite[Theorem~4.2]{AOV} and continuity. We include an elementary proof
+for these polynomials.
+
+Work at a positive vector $z$. Ignore inactive coordinates (bridges).
+A deletion leaving a connected graph extends to any allowed larger size
+by keeping a spanning tree. Thus for $j\ge2$ the nonzero off-diagonal
+entries of $M=\nabla^2F(z)$ correspond exactly to the pairs deletable
+together. On nonbridges, equality or forming a two-edge cut is an
+equivalence relation: the symmetric difference of two edge boundaries
+sharing just one of their two edges is another boundary with two edges.
+The graph of the positive entries is therefore complete multipartite and
+connected, with at least two parts.
+
+We show that $M$ has at most one positive eigenvalue. For $j=2$,
+its quadratic form is the square of the coordinate sum minus the sum
+of squares of the sums on the parts. To induct, observe that for any
+homogeneous polynomial $P$ of degree $s\ge2$, positive at $z$, if its
+Hessian $N$ there has at most one positive eigenvalue, then
+\begin{equation}\label{eq:hess}
+ N\preceq \frac{s-1}{sP(z)}\,\nabla P(z)\nabla P(z)^{\mathsf T}.
+\end{equation}
+Here $\preceq$ denotes the positive semidefinite order. Indeed
+$Nz=(s-1)\nabla P(z)$ and $z^{\mathsf T}Nz=s(s-1)P(z)>0$ by homogeneity.
+The form is nonpositive on the $N$-orthogonal complement of $z$;
+subtracting the component along $z$ gives \eqref{eq:hess}.
+
+Suppose $j\ge3$. Each active derivative $F_i=\partial_iF$ is the
+degree-$(j-1)$ deletion polynomial on $H-e_i$, with unused variables
+ignored. Apply \eqref{eq:hess} by induction, reinsert any zero rows and
+columns, multiply by $z_i$ and sum over $i$. Since
+$\sum_i z_i\nabla^2 F_i=(j-2)M$, this gives
+\[
+ M\preceq MDM,\qquad
+ D=\operatorname{diag}\!\left(\frac{z_i}{(j-1)F_i(z)}\right).
+\]
+Now $B=D^{1/2}MD^{1/2}$ satisfies $B\preceq B^2$. It is irreducible
+and nonnegative and has the positive eigenvector $D^{-1/2}z$ with
+eigenvalue one. By Perron--Frobenius, $1$ is its simple largest
+eigenvalue, and $\lambda\le\lambda^2$ excludes eigenvalues in $(0,1)$.
+Hence $B$, and by congruence $M$, have just one positive eigenvalue.
+Applying \eqref{eq:hess} to $F$ proves $\nabla^2\log F\preceq0$.
+The linear case is immediate. Taking the tangent to $\log F$ gives
+\eqref{eq:tangent}; replacing $y,z$ by $y+\varepsilon\ones,z+\varepsilon\ones$
+and passing to the limit handles boundary points.
+\end{proof}
+
+\begin{lemma}\label{lem:branch}
+Fix a box $\ell\le x\le u$ with $\sum_i x_i=m$. Let $Q$ be a positive
+integer and $z$ a vector in the scaled box with $\sum_i z_i=Qm$ and
+$F(z)>0$. Set $g=\nabla F(z)$. For any nonnegative upper bound $\Delta$
+on $g\cdot(Qx-z)$ throughout the box with this sum,
+\begin{equation}\label{eq:bound}
+ 2\Delta\le F(z)\quad\Longrightarrow\quad
+ F(Qx)\le F(z)+2\Delta .
+\end{equation}
+If both sets of indices below are nonempty, take
+\[
+ a\in\arg\max_{z_i<Qu_i}g_i,\qquad
+ b\in\arg\min_{z_i>Q\ell_i}g_i.
+\]
+One may use $\Delta=0$ if either set is empty or if $g_a\le g_b$.
+Otherwise one may use
+\begin{equation}\label{eq:gap}
+ \Delta=\sum_i\min(0,g_i-g_a)(Q\ell_i-z_i).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:tangent} and $e^v\le(1-v)^{-1}\le1+2v$ for
+$0\le v\le1/2$, with $v=\Delta/F(z)$. If either index set is empty
+the sum forces $Qx=z$. Otherwise positive increments have weights at
+most $g_a$ and decrements have weights at least $g_b$, proving the
+zero bound when $g_a\le g_b$. Subtracting $g_a$ from every weight
+does not affect the dot product. A positive resulting weight occurs
+only at a coordinate already at its upper bound. For each negative
+weight use the lower bound on the increment. This proves \eqref{eq:gap}.
+\end{proof}
+
+\begin{proposition}\label{prop:accept}
+For every $m\ge5$ with $q<t_r$, each of the four cores $H$, and
+$j\in\{3,4,5\}$, one has
+\begin{equation}\label{eq:accept}
+ F_{H,j}(x)\le c_j(W_m)
+ \qquad\left(x\in\Z_{\ge0}^{12},\ \sum_i x_i=m\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The companion program \code{uniform.cpp} verifies the finite bounds
+\eqref{eq:accept}. We describe its exhaustive test. It lists the monomials
+of \eqref{eq:F} by enumerating all masks of size $j$ and propagating
+reachability from vertex $0$ through all remaining edges seven times.
+Seven passes suffice because every reachable vertex has a path of length
+at most seven. In order $W$, cube, expanded $K_{3,3}$, expanded prism,
+the counts for degrees $3,4,5$ are
+\[
+ (212,409,392),\quad(212,408,384),\quad(211,399,363),\quad(210,389,336).
+\]
+Use $Q=512$ and target $T=Q^j c_j(W_m)$. By homogeneity it suffices to
+show $F(Qx)\le T$ with $F=F_{H,j}$.
+
+\smallskip\noindent
+\emph{Boxes.} Start with $[0,m]^{12}$. At each node discard an infeasible
+sum, and tighten the $i$th interval by intersecting it with
+$[m-\sum_{h\ne i}u_h,m-\sum_{h\ne i}\ell_h]$. Start at the preceding
+node's scaled test vector, or a constant vector at the root. Clip to the
+scaled intervals and correct the sum one coordinate at a time within
+the bounds. For the resulting integer $z$ use Lemma~\ref{lem:branch}
+to certify this box if $F(z)>0$, $2\Delta\le F(z)$ and
+$F(z)+2\Delta\le T$. No exponential is evaluated.
+
+\smallskip\noindent
+\emph{Optional tangent improvement.} If $g_a>g_b$ the polynomial along
+$z+d(e_a-e_b)$ is exactly
+$F(z)+(g_a-g_b)d-(\partial_a\partial_b F)(z)d^2$ by multiaffinity.
+Choose a nearest feasible nonnegative integer to the maximizing step,
+or the largest feasible step in the linear case. Try at most $45$ updates.
+Failure to find a certificate is never a reason to discard a box. In
+particular no log-tangent is used at $F(z)=0$.
+
+\smallskip\noindent
+\emph{Branching.} If $z/Q$ is integral, test it directly. A singleton
+box is thus settled. Otherwise, or if the box remains unsettled, choose a
+nonfixed coordinate $i$, preferring the most fractional $z_i/Q$. Split at
+$\lfloor z_i/Q\rfloor$ clipped to $[\ell_i,u_i-1]$. The left child ends
+at that integer and the right child starts at its successor. Both children
+are strictly smaller and together cover all integer candidates. This proves
+termination and exhaustive coverage.
+
+\smallskip\noindent
+\emph{Arithmetic and result.} There are fewer than $2^{10}$ monomials of
+degree at most five in each polynomial, and $mQ\le148\cdot512<2^{17}$.
+Values and products in an evaluation are below $2^{95}$, first derivatives
+below $2^{78}$ and mixed derivatives below $2^{61}$. The twelve terms
+of \eqref{eq:gap}, their doubled sum, and the final comparison are below
+$2^{102}$ in magnitude. Signed 128-bit arithmetic therefore suffices.
+Coordinate operations, endpoint sums and indices fit signed 32-bit
+arithmetic. On running the program, all $71\cdot4\cdot3=852$ root
+bounds pass, visiting $205{,}690$ boxes and making $1{,}991{,}019$
+polynomial evaluations inside the searches.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:exclude} gives necessity. Assume $q<t_r$.
+The coefficients $c_0,c_1$ are maximized by $W_m$. For $c_2$ use
+Lemma~\ref{lem:cores}: all pairs are deletable in each core, so
+$F_{H,2}(x)=(m^2-\sum_i x_i^2)/2$, maximized by balanced lengths.
+For $c_3,c_4,c_5$ combine Lemma~\ref{lem:cores} with
+Proposition~\ref{prop:accept}. For every nonisomorphic competitor at
+least one coefficient inequality is strict by Proposition~\ref{prop:high}.
+Since $z>0$ in \eqref{eq:R}, reliability dominance is strict throughout
+$(0,1)$. For simple graphs, $W_m$ and all necessary challengers are
+simple whenever the class is nonempty.
+\end{proof}
+
+\section*{Reproduction}
+Use Python 3.10 or later with assertions enabled and a C++17 compiler
+supporting signed 128-bit integers (for example, GCC on x86-64).
+No data files, external libraries or random inputs are required.
+\begin{verbatim}
+python3 verify.py
+g++ -std=c++17 -O2 uniform.cpp -o uniform
+./uniform
+\end{verbatim}
+The two programs handle complementary portions of the proof, not alternative
+tests of the same claim. The verification is a finite mathematical
+computation, not a proof-assistant formalization.
+
+\medskip
+\noindent\textit{Acknowledgment.} ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{99}
+\bibitem{AOV} N. Anari, S. Oveis Gharan and C. Vinzant,
+\emph{Log-concave polynomials I: Entropy and a deterministic approximation
+algorithm for counting bases of matroids},
+\href{https://arxiv.org/abs/1807.00929}{arXiv:1807.00929}.
+\bibitem{B} R. Brand, R. Cohen, S. Haber and B. Barzel,
+\emph{On the most reliable graphs with fixed redundancy},
+\href{https://arxiv.org/abs/2603.01256}{arXiv:2603.01256}.
+\bibitem{LS} L. F. Landgren and J. E. Steif,
+\emph{A new framework for identifying most reliable graphs and a correction
+to the $K_{3,3}$-theorem},
+\href{https://arxiv.org/abs/2407.20217v2}{arXiv:2407.20217v2}.
+\bibitem{R} P. Romero,
+\emph{There are finitely many uniformly most reliable graphs of corank 5},
+\href{https://arxiv.org/abs/2412.20684}{arXiv:2412.20684}.
+\bibitem{RJ} P. Romero,
+\emph{Most reliable graphs with reduced corank},
+Discrete Applied Mathematics \textbf{379} (2026), 855--871.
+\href{https://doi.org/10.1016/j.dam.2025.10.057}{doi:10.1016/j.dam.2025.10.057}.
+\bibitem{RS} P. Romero and M. D. Safe,
+\emph{Nonexistence of uniformly most reliable graphs of least corank},
+\href{https://arxiv.org/abs/2303.00813}{arXiv:2303.00813}.
+\end{thebibliography}
+\end{document}
+

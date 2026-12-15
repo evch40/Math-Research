@@ -11,6 +11,8 @@ For a fixed number of new unit links, how far can the network chosen by greedy r
 
 Exact two-edge lookahead can also fail by an unbounded factor. [Proof of Balić’s Conjecture 2](kirchhoff/pair.md) for every $k\ge5$ and $d\ge50$ in the specified family.
 
+More generally, after an optimal initial batch of $p$ links and optimal completion to $k$, the worst-case factor is $1$ for $p=k$, of order $n^{1/4}$ for $p=k-1$, and of order $\sqrt n$ for $p\le k-2$, for fixed budgets. [Batch construction](kirchhoff/batches.md) · [One-edge remainder](kirchhoff/remainder.md) · [Matching example](kirchhoff/light.md).
+
 The fraction of the optimal **gain** is different: with all missing edges available, greedy always captures at least $1-e^{-1/30}$ of that gain, for every graph and budget. [Uniform gain bound](kirchhoff/gain.md).
 
 ## [Finite spectrogram inversion in every dimension](spectrogram/)

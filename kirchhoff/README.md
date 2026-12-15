@@ -30,6 +30,14 @@ The upper bound for general budgets follows by slicing an electrical potential i
 
 5. [A uniform guarantee on the reduction in resistance](gain.md). This separate theorem concerns gain rather than final cost: the greedy gain fraction is at least $1-e^{-1/30}$, independently of graph and budget, when all missing edges are candidates.
 
+## Sharp bounds for arbitrary initial batch size
+
+Suppose an initial batch of $p$ distinct missing links minimizes the immediate index, and the remaining $k-p$ links are then chosen optimally. For fixed $1\le p\le k$, the sharp worst-case factor is $1$ for $p=k$, $\Theta_k(n^{1/4})$ when one link remains, and $\Theta_k(\sqrt n)$ when at least two remain. In the last case the same order applies even to arbitrary continuations. The examples work on trees and on subcubic graphs, considered separately. On bounded-degree trees of maximum allowed degree at least three, replace $n$ by $n/\log n$. In particular, exact pair lookahead has a fourth-root gap for three links and a square-root gap from four links onward.
+
+- [Satellite construction for two or more remaining links](batches.md). Concavity confines shortcut positions to finitely many choices, and an unserved direction survives the remaining budget.
+- [Universal upper bound when one link remains](remainder.md). A cut of the reduced network and a stable path comparison bound the final cost. This also gives another proof of the two-link upper bound.
+- [Matching one-link-remainder lower bound](light.md). A light central cluster breaks a tie in the two-tip construction.
+
 These are written proofs with internal mathematical cross-checks, not Lean formalizations. Degree restrictions are on the input graph. All asymptotic statements take the number of added edges to be fixed.
 
 ChatGPT 6.3 Astra was used in the development of this research.

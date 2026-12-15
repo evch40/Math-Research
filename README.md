@@ -79,6 +79,12 @@ For any nondense family of directions whose closure has positive measure, the sh
 
 [Paper (PDF)](rank-moments/RankMoments.pdf) · [LaTeX](rank-moments/RankMoments.tex) · [Lean: signed spectrum](rank-moments/Lean/SignedKernel.lean)
 
+## [Finite-energy homodyne ambiguities at every mixed rank](mixed-light/)
+
+For every integer $q\ge2$, a rank-$q$ state and one classical mixture of coherent states can agree on exactly any prescribed proper closed set of quadrature directions. Both have finite energy, and their tail probabilities in every direction have the critical order $R^{1-2q}$. The rank-$q$ state can be nearly maximally mixed on a subspace that has uniformly small overlap with all pure Gaussian states.
+
+[Paper (PDF)](mixed-light/MixedLight.pdf) · [LaTeX](mixed-light/MixedLight.tex) · [Lean: finite velocity rule](mixed-light/FiniteVelocity.lean)
+
 ## [Pure states indistinguishable from classical light on prescribed quadratures](classical-partners/)
 
 Every proper closed set of homodyne directions is exactly the set on which a pure state and a faithful mixture of coherent states give identical probability laws. One pure state suffices for all closed subsets of a fixed proper arc. It can lie arbitrarily far in trace distance from all mixtures of Gaussian states. The common tails have order $1/R$, and the paper gives a matching necessary lower bound on the interior of an interval of agreement.

@@ -1,0 +1,754 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite-energy homodyne ambiguities at every mixed rank},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T_\pi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\gm}{\mathcal G}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\pr}[1]{|#1\rangle\!\langle #1|}
+\newcommand{\dd}{\,d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\I}{\mathrm{Id}}
+\newcommand{\pa}{\partial}
+\newcommand{\B}{\mathcal B}
+\title[Finite-energy homodyne ambiguities]{Finite-energy homodyne ambiguities\\ at every mixed rank}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+For each integer $q\ge2$, a state of rank exactly $q$ and a
+classical mixture of coherent states can have the same quadrature
+laws on any prescribed proper closed set of directions, and nowhere
+else. Both have finite oscillator energy. The state of rank $q$
+can be nearly maximally mixed on a subspace almost orthogonal to
+every Gaussian-polynomial packet of any fixed degree. All its
+quadrature tails have order $R^{1-2q}$, with an explicit angular
+profile. This is the critical decay on intervals of agreement.
+The proof combines a finite quadrature rule with a two-dimensional
+unitary transport that preserves a frequency gap under differentiation.
+A correction of the classical density then gives exact agreement.
+\end{abstract}
+\maketitle
+
+\section{Statement and significance}
+In one-mode homodyne tomography, denote the law of
+$X_\theta=Q\cos\theta+P\sin\theta$ in a state $\rho$ by
+$\nu_{\rho,\theta}$, where $Q=x$ and $P=-\ii\,d/dx$ on $L^2(\R)$.
+Let
+\[
+ Z(\rho,\sigma)=\{\theta\in\T:\nu_{\rho,\theta}=\nu_{\sigma,\theta}\},
+ \qquad \T=\R/\pi\mathbb Z .
+\]
+A state is a positive operator of trace one. A classical state
+is a probability mixture of phase-space translates of the vacuum
+$\pi^{-1/4}e^{-x^2/2}$. Finite energy means
+$\tr(\rho(Q^2+P^2))<\infty$ in the sense of quadratic forms.
+
+For $m\ge0$ an integer let $\gm_m$ be the trace-norm closed convex
+hull of states given by normalized packets
+\begin{equation}\label{pack}
+ u(x)=s^{-1/2}v((x-b)/s)e^{\ii(\alpha x^2+\gamma x)},
+ \qquad v(y)=p_m(y)e^{-y^2/2},\quad \deg p_m\le m ,
+\end{equation}
+with $s>0$ and $b,\alpha,\gamma$ real. These are the pure states
+of stellar rank at most $m$ \cite{Star,Wave}; $\gm_0$ includes
+all mixtures of pure Gaussian states. Write
+$d(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1$ and
+$T_{\rho,\theta}(R)=\nu_{\rho,\theta}(\{|x|>R\})$.
+
+\begin{theorem}\label{main}
+Let $q\ge2$ be an integer, $A$ a proper closed arc of positive
+length in $\T$, $m\ge0$ an integer and $0<\eta<1$. There is a
+single state $\rho$ of rank $q$, with range projection $\Pi$, such that
+\begin{equation}\label{distant}
+ \|\rho-\Pi/q\|_1<\eta,\qquad
+                \sup_{\tau\in\gm_m}\tr(\Pi\tau)<\eta .
+\end{equation}
+For every closed $E\subseteq A$, including the empty set,
+there is a classical state $\sigma_E$ with
+\[
+ Z(\rho,\sigma_E)=E,\qquad \|\sigma_E\|_{\op}<\eta .
+\]
+Its mixing density is smooth and strictly positive; the state is
+faithful and of infinite rank. In every direction, uniformly in
+$\theta$ as $R\to\infty$,
+\[
+ T_{\rho,\theta}(R)\asymp R^{1-2q},\qquad
+ T_{\sigma_E,\theta}(R)\asymp R^{1-2q}.
+\]
+In particular both have finite energy, with finite absolute
+quadrature moments precisely at orders $0\le p<2q-1$.
+\end{theorem}
+
+Both inequalities in \eqref{distant} refer to the same subspace.
+Every state supported there, not only $\rho$, has distance
+greater than $1-\eta$ from $\gm_m$, by the test $\Pi$.
+Agreement with the classical partner is asserted for $\rho$.
+No upper bound on the energy independent of the parameters is claimed.
+
+\begin{corollary}\label{criterion}
+For any fixed $q\ge2$, a set of directions distinguishes every
+state of rank $q$ and finite energy from every distinct classical
+state of finite energy if and only if the set is dense.
+\end{corollary}
+\begin{proof}
+Density suffices by continuity and Weyl inversion \cite{KS}.
+Every proper closed set lies in some proper closed arc. Apply
+Theorem~\ref{main} to the closure of a nondense set.
+\end{proof}
+
+\subsection*{The change at rank two}
+Individual quadratures can witness nonclassicality or high stellar
+rank for suitable states \cite{Park,Single}. For uniform detection
+the energy condition matters. Although the pure-state construction
+in \cite{CP} attains all proper closed sets, its exact examples have
+infinite energy. A finite-energy pure state is distinguished even
+from arbitrary competitors on a set whose closure has positive
+measure \cite[Theorem 1]{RM}. In contrast a rank-two state of finite
+energy can agree with a single classical source throughout any
+proper closed arc. For comparison, the arbitrary-rank construction
+in \cite{IP} allows orthogonal supports on a prescribed arc but
+does not provide a classical competitor.
+
+The decay in the theorem cannot be replaced by a smaller order
+on an open interval of agreement. Indeed, if $\rho$ has rank $q$,
+the smaller sign count $k$ of the difference with a distinct state
+satisfies $1\le k\le q$. At any interior angle of agreement,
+\cite[Section 6]{CP} gives
+$\liminf R^{2k-1}T_{\rho,\theta}(R)>0$.
+The example attains the exponent $2q-1$ even with strict positivity
+of the classical mixing density everywhere.
+
+\subsection*{Outline}
+A constant displacement slope gives the wrong tail geometry.
+We instead integrate over a continuum of velocities
+$\lambda\sqrt{1+x^2}$ and replace it by $q$ nodes without changing
+the measured Fourier cone. The discrete model has singular support
+in the phase plane. We realize its characteristic function to high
+accuracy by transporting two amplitudes for each pair of opposite
+nodes, with a matrix linear in $x$. The linearity avoids branch
+points and keeps the frequency spread under control. Unlike the
+rank-one argument, the correction must preserve many derivatives
+at the origin. Subtraction of a full Taylor polynomial before an
+angular cutoff gives exactly the decay required for positivity.
+
+\section{Two phase-space models on the same cone}
+Rotate $A$ so that its slopes satisfy $|h|\le B|\xi|$,
+where the quadrature variables are $y=(\xi,h)$. Such a rotation
+is implemented by oscillator evolution. It preserves coherent
+states and each packet class \eqref{pack}: the Gaussian is sent
+to a Gaussian and conjugation sends linear forms in $Q,P$ to
+linear forms. Fix numbers $B_1>B$ and $L>0$ with $LB_1<1$.
+Set
+\[
+ r(x)=\br x=\sqrt{1+x^2},\quad
+ p(x)=c_q r(x)^{-2q},\quad \int_\R p=1,\quad
+ \lambda_j=L\cos\frac{(2j-1)\pi}{2q}\quad(1\le j\le q).
+\]
+For vectors $z$ use $\br z=(1+|z|^2)^{1/2}$. Our Fourier convention
+in any dimension is $\widehat w(y)=\int e^{-\ii y\cdot z}w(z)\dd z$.
+The atomic velocity model is the law of
+$(X,\lambda_J r(X))$, where $X$ has density $p$ and $J$ is
+independent and uniform on $\{1,\ldots,q\}$. Its transform is
+\begin{equation}\label{atoms}
+ W(y)=\int e^{-\ii\xi x}p(x) C_0(x,h)\dd x,\qquad
+ C_0(x,h)=\frac1q\sum_j e^{-\ii h\lambda_j r(x)} .
+\end{equation}
+
+\begin{lemma}\label{model}
+There exists a smooth probability density $w_0$ on $\R^2$ with
+\[
+ \widehat w_0=W\quad\text{on } |h|\le B_1|\xi|,\qquad
+ c\br z^{-2q-2}\le w_0(z)\le C\br z^{-2q-1}.
+\]
+Moreover $w_0(x,b)\ge c\,r(x)^{-2q-1}$ when $|b|\le 2L r(x)/3$.
+\end{lemma}
+\begin{proof}
+The equal-weight quadrature rule on the nodes $\lambda_j$ is
+exact through degree $2q-1$ for the law of $L\cos t$ on
+$t$ uniform in $[0,\pi]$. Indeed each $\cos(kt)$ for
+$1\le k<2q$ has zero node average, by symmetry for odd $k$ and
+a geometric sum for even $k$. Powers of $\cos t$ are combinations
+of these modes and the constant.
+
+Choose an even smooth probability density $\psi$ supported in
+$[-L,L]$, positive in its interior, with those same moments through
+$2q-1$. To see this, cut the arcsine density
+$1/(\pi\sqrt{L^2-u^2})$ off smoothly at the endpoints, keeping it
+positive inside and unchanged on $[-L/2,L/2]$. The even moment
+errors, including mass, can be made arbitrarily small. Correct
+them by linear combinations of $u^{2j}$ times one fixed even
+nonnegative bump positive near zero and supported in
+$(-L/2,L/2)$, $0\le j<q$. The moment matrix is positive definite,
+so the corrections are uniformly small.
+
+Start with the density
+$w_{\rm in}(x,b)=p(x)\psi(b/r(x))/r(x)$.
+For fixed real $h$ the difference
+\[
+ p(x)\left(\int e^{-\ii h u r(x)}\psi(u)\dd u-C_0(x,h)\right)
+\]
+is entire in $x$. Odd powers of $r$ vanish by symmetry and
+even powers below $2q$ cancel by the quadrature rule. For
+$|z|\ge 2$ one can take $\sqrt{1+z^2}=z+O(1/|z|)$ there,
+so the modulus is at most
+$C_h\br z^{-2q}\exp(L|h||\operatorname{Im}z|)$.
+A horizontal contour shift gives zero Fourier transform when
+$|\xi|>L|h|$. This proves cone agreement, including the origin
+by normalization.
+
+To add a positive lower bound everywhere, take a nonnegative
+smooth even function $\theta$ of integral one supported in
+$(-L/3,L/3)$ and put, for a fixed small $a>0$,
+\[
+ d(x,b)=\pa_b^{2q}\int\frac{\theta(t)}{a^2+(b-tx)^2}\dd t .
+\]
+On $|b|\le2Lr(x)/3$ one has $|d|\le C_a r(x)^{-2q-1}$:
+for $|x|\ge1$ move the derivatives to $\theta$ by parts, gaining
+$|x|^{-2q}$, then use the integrability of $(a^2+s^2)^{-1}$.
+On the complementary region,
+$|b-tx|\asymp\br{(x,b)}$ throughout the integral. For $a$ small
+enough the $2q$-th derivative of $(a^2+s^2)^{-1}$ there is
+bounded above and below by positive multiples of $|s|^{-2q-2}$,
+by scaling and the strictly positive derivative at $a=0$.
+Thus $d\in L^1$ and has zero integral by integration in $b$.
+Its Fourier transform is supported in $|\xi|\le L|h|/3$:
+with $b=s+tx$ the partial Fourier transform in $b$ is a scalar
+function of $h$ times $\int e^{-\ii thx}\theta(t)\dd t$.
+The support assertion follows by Fourier transformation in $x$,
+or directly by testing against a Schwartz function. Consequently
+$w_0=w_{\rm in}+\delta d$ for small fixed $\delta>0$ has the
+required properties.
+\end{proof}
+
+\section{A finite vector of wave functions}
+\subsection*{Choice of units}
+As in \cite{CP}, work first with $Q_\eps=x$,
+$P_\eps=-\ii\eps\,d/dx$. Conjugation by
+$f(x)\mapsto\eps^{1/4}f(\sqrt\eps\,x)$ converts them to
+$\sqrt\eps\,Q,\sqrt\eps\,P$ and preserves the form \eqref{pack}.
+For a column $F$ of $q$ functions with $\int F^*F=1$ let
+$\rho[F]=\sum_{j=1}^q\pr{F_j}$. For a probability density $w$
+let $\sigma[w]=\int\pr{g_{a,b}} w(a,b)\dd a\dd b$ with
+\[
+ g_{a,b}(x)=(\pi\eps)^{-1/4}
+  \exp(-(x-a)^2/(2\eps)+\ii b(x-a/2)/\eps).
+\]
+These packets become ordinary coherent states. Denote the Weyl
+characteristic function of a state by
+$\chi_\rho(y)=\tr(\rho e^{-\ii(\xi Q_\eps+hP_\eps)})$. Directly,
+\begin{align}
+ \chi_{\rho[F]}(y)&=\int e^{-\ii\xi x}
+               F(x+\eps h/2)^*F(x-\eps h/2)\dd x,\label{char}\\
+ \chi_{\sigma[w]}(y)&=e^{-\eps |y|^2/4}\widehat w(y).\label{vac}
+\end{align}
+A line restriction gives the transform of the corresponding
+quadrature law. Plancherel in $b$ and integration in $a$ give
+$\int|\ip{u}{g_{a,b}}|^2\dd a\dd b=2\pi\eps\|u\|_2^2$.
+Thus $\|\sigma[w]\|_{\op}\le 2\pi\eps\|w\|_\infty$ and the
+kernel is trivial if $w>0$ almost everywhere.
+
+\subsection*{Amplitude}
+Let $f=\sqrt p\,e^{\ii\phi}$ for a fixed real smooth compactly
+supported phase, chosen in Section~\ref{sec:far}. Write
+$H_t$ for heat convolution with Fourier multiplier
+$e^{-t\xi^2}$. Put $\kappa=(1-LB_1)/2>0$ and take $A_0$ with
+\[
+                   A_0\kappa^2/2>(1+B_1^2)/4 .
+\]
+For $0<\eps\ll1$ take
+\begin{equation}\label{amp}
+ f_\eps=H_{A_0\eps} b_\eps,\qquad
+ b_\eps=f+c_\eps g,\qquad \|f_\eps\|_2=1,\qquad c_\eps=O(\eps)
+\end{equation}
+with $g$ a fixed smooth compactly supported function having
+$\Real\ip{f}{g}>0$. The real scalar $c_\eps$ exists since
+$\|H_{A_0\eps}f-f\|_2=O(\eps)$ and the derivative of the
+squared norm in the scalar variable at zero has positive limit.
+The compact correction leaves the coefficient of $|x|^{-q}$
+unchanged.
+
+\subsection*{Linear matrix transport}
+For each positive node $\lambda$ introduce
+\[
+ A_\lambda(x)=\lambda\begin{pmatrix}x&1\\1&-x\end{pmatrix},
+ \qquad v=2^{-1/2}\binom{1}{\ii},\qquad
+ U_\lambda'=\frac{\ii}{\eps}U_\lambda A_\lambda,\quad
+ U_\lambda(0)=\I .
+\]
+For real $x$ the solution is unitary. Concatenate the two-entry
+columns $\sqrt{2/q}\,U_\lambda(x)v$ over positive nodes, adding
+one scalar $1/\sqrt q$ if zero is a node. Call the resulting
+unit column $V_\eps(x)$ and set
+\[
+             F_\eps=f_\eps V_\eps,\qquad \rho=\rho[F_\eps].
+\]
+This uses exactly $q$ amplitudes. Write
+$C_\eps(x,h)=V_\eps(x+\eps h/2)^* V_\eps(x-\eps h/2)$.
+For a positive node the corresponding contribution is
+$(2/q)v^*T(1)v$ where
+\begin{equation}\label{T}
+ T'=-\ii h T A_\lambda(x+\eps h(1/2-s)),\qquad
+ T(0)=\I,\quad 0\le s\le1.
+\end{equation}
+This follows by evolving $U_\lambda$ along the interval from the
+right endpoint to the left. Setting $\eps=0$ in \eqref{T} indeed
+gives $C_0$ from \eqref{atoms}, since
+$A_\lambda^2=\lambda^2 r^2\I$ and $v^*A_\lambda v=0$.
+
+\begin{lemma}\label{band}
+One has $C_\eps-C_0=\eps h^2 D_\eps$. For either
+$B_\eps=C_\eps$ or $D_\eps$ and each $k\ge0$ there is an expansion
+\[
+ \pa_h^k B_\eps(x,h)=\sum_{a=0}^k x^a B_{ka}(x,h),
+\]
+where for real $h$ the coefficients are entire in $x$ and satisfy
+\[
+ |B_{ka}(z,h)|\le C_k\br h^{M_k}e^{L|h||\operatorname{Im}z|}.
+\]
+In particular their Fourier support in $x$ lies in
+$[-L|h|,L|h|]$ in the sense of distributions.
+\end{lemma}
+\begin{proof}
+On a subinterval of length $\ell$ the propagator of \eqref{T}
+has norm at most $\exp(\ell L |h||\operatorname{Im}z|)$:
+only the imaginary part of the spatial argument contributes to
+norm growth. Entire dependence follows by Picard iteration.
+The difference from the frozen propagator is an integral of the
+two propagators on complementary intervals with one insertion
+$-\ii\eps h^2(1/2-s)A_\lambda'$. Divide out $\eps h^2$ to define
+$D_\eps$ even at zero. For either expression, differentiation in
+$h$ gives ordered integrals of propagators on intervals of total
+length one with inserted derivatives of their generators. Each
+insertion is affine in the center, polynomially bounded in $h$
+in its coefficients, and each differentiation adds at most one
+power of the center. The bound follows. For the support statement
+one may test against inverse Fourier transforms of smooth functions
+compactly supported to one side of the indicated interval and
+shift the contour. Their rapid horizontal decay, with polynomial
+loss in the shift and exponential gain beyond the type, follows
+by integration by parts.
+\end{proof}
+
+\section{Deconvolution on the observation cone}
+The following is the quantitative step. The loss from cutting out
+an angular sector at zero must start only at degree $2q$.
+
+\begin{lemma}\label{adjust}
+Set $E_\eps(y)=e^{\eps |y|^2/4}\chi_\rho(y)-W(y)$.
+There is a polynomial $P_\eps$ of degree at most $2q-1$, with
+coefficients $O(\eps)$ and $P_\eps(0)=0$, such that
+\begin{equation}\label{peano}
+ E_\eps(y)-P_\eps(y)=O(\eps |y|^{2q})\quad (|y|\le1)
+\end{equation}
+in all directions. Moreover on $|h|\le B_1|\xi|$ the function
+$E_\eps$ agrees with $\widehat d_\eps$ for a smooth real function
+of integral zero satisfying
+\begin{equation}\label{adjustbd}
+             |d_\eps(z)|\le C\eps\br z^{-2q-2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textit{Amplitude bounds.}
+Put $t=A_0\eps/2$. Taking the average and half-difference
+of the two independent Gaussian shifts in \eqref{amp} gives
+\begin{align}
+ f_\eps(x-\eps h/2)\overline{f_\eps(x+\eps h/2)}
+   &= H_t[p+\eps R_\eps(\cdot,h)](x),\label{heat}\\
+ \eps R_\eps(x,h)&=\E[b_\eps(x-S)\overline{b_\eps(x+S)}]-p(x),
+ \qquad S=\eps h/2+\sqrt{A_0\eps}\,Z,\nonumber
+\end{align}
+where $Z$ is standard normal. Uniformly in $0<\eps\ll1$,
+\begin{equation}\label{ampbd}
+ |\pa_x^j\pa_h^k R_\eps(x,h)|
+ \le C_{jk}\br h^{M_{jk}}\br x^{-2q-2-j}.
+\end{equation}
+Indeed $b_\eps^{(j)}=O(\br x^{-q-j})$. For
+$G(x,s)=b_\eps(x-s)\overline{b_\eps(x+s)}$, the term
+$G(x,0)-p(x)$ is compactly supported and $O(\eps)$ in every
+smooth norm; $G_s(x,0)$ is uniformly smooth and compactly
+supported since $b_\eps$ is real outside a fixed compact set.
+The product rule gives
+$|\pa_x^j\pa_s^\ell G|\le C\br s^{2q+j+\ell}
+\br x^{-2q-j-\ell}$. At $k=0$ apply Taylor's formula to
+second order using $\E S=\eps h/2$ and
+$\E[|S|^2\br S^M]\le C_M\eps\br h^{M+2}$.
+At $k=1$ use the linear expansion of $G_s$ and the factor
+$\eps/2$; for $k\ge2$ use $(\eps/2)^k\pa_s^k G$ directly.
+
+\textit{A Fourier estimate.}
+Suppose $a=a(x,h)$ satisfies \eqref{ampbd} with $2q+2$
+replaced by $d\in\{2q,2q+2\}$. For $0\le u\le t$ consider
+\[
+ I(y)=\int e^{-\ii\xi x} B_\eps(x,h) (H_u a)(x,h)\dd x ,
+\]
+where $B_\eps$ is as in Lemma~\ref{band}.
+Put $s=|y|$. In the cone $|h|\le B_1|\xi|$, $s>0$, this is
+smooth and each derivative of total order $j$ satisfies, for
+every $N$,
+\begin{equation}\label{sym}
+ |\pa^j I(y)|\le C_{jN}
+ \begin{cases}
+    1 & s\le1,\ j\le d-2,\\
+    1+|\log s| & s\le1,\ j=d-1,\\
+    s^{d-1-j}&s\le1,\ j\ge d,\\
+    s^{-N}\exp(-u\kappa^2\xi^2)&s\ge1 .
+ \end{cases}
+\end{equation}
+The bounds through $d-2$ near zero hold in all directions,
+with continuous derivatives there.
+
+Here are details of localization and differentiation. Heat
+convolution at bounded times preserves the spatial bounds on
+$a$ by $\br{x-v}^{-1}\le\sqrt2\,\br v/\br x$.
+Through $d-2$ derivatives absolute integration therefore suffices.
+For higher derivatives first insert a smooth dyadic partition in
+$x$. By Lemma~\ref{band}, a differentiated term on a piece
+$|x|\asymp M\ge1$ (include the central piece at $M=1$)
+pairs a band-limited coefficient $B_{k\ell}$ against
+$e^{-\ii\xi x} b_M(x)$, where $b_M$ is a cutoff times
+$x^l H_u\pa_h^b a(x,h)$ with $l\le j$.
+The $L^1$ norm of its $n$-th spatial derivative is at most
+$C\br h^{C'} M^{l+1-d-n}$.
+
+Fix a smooth multiplier $m_0$ compactly supported in
+$(\kappa,2)$ and equal to one on a neighborhood of
+$[1-LB_1,1+LB_1]$. In each pairing we can replace
+$\widehat b_M(\eta)$ by $m_0(\eta/\xi)\widehat b_M(\eta)$
+since $|\eta-\xi|\le L|h|$ on the relevant support.
+The inverse multiplier kernel has bounded $L^1$ norm by scaling.
+The same holds with $m_0(v)$ replaced by $m_0(v)/(\ii v)^n$.
+Thus the pairing is bounded by
+\[
+ C_n\br h^{C_n'} M^{l+1-d}(1+sM)^{-n}
+\]
+using also the estimate without localization. This proves local
+uniform convergence of the differentiated series away from zero
+in the cone (which can be slightly enlarged). Summing at
+$s\le1$ gives the first three lines of \eqref{sym}.
+
+For the last line sum the localized amplitudes before estimating.
+Their sum has Fourier transform
+\[
+ m_0(\eta/\xi)\,\ii^l\pa_\eta^l
+       [e^{-u\eta^2}\widehat{\pa_h^b a}(\eta,h)] ,
+\]
+with the hat in $x$ only. This identity holds by distributional
+convergence and the preceding estimates, which give $L^1$
+convergence of the localized pieces. Away from zero the
+amplitude transform and any fixed number of its derivatives
+are rapidly decreasing in $\eta$ with at most polynomial
+loss in $h$: integrate by parts sufficiently often on
+$x^j\pa_h^b a$, whose high spatial derivatives are integrable.
+On the support of $m_0$ we have $|\eta|\ge\kappa|\xi|\asymp s$
+up to fixed constants. After rescaling $\eta=\xi v$, the last
+display and its first two $v$-derivatives are therefore
+$O_N(s^{-N}e^{-u\kappa^2\xi^2})$ for arbitrary $N$.
+This bounds the $L^1$ norm of the inverse transform by the
+same order, by two integrations by parts. The polynomial loss
+from $B_{k\ell}$ is harmless. This proves \eqref{sym}.
+
+\textit{Application to the difference.}
+Write $\mathcal F_y b=\int e^{-\ii\xi x}b(x,h)\dd x$,
+$z_0=\eps |y|^2/4$. By \eqref{char}, \eqref{heat} and
+Lemma~\ref{band},
+\begin{align}
+ E_\eps(y)={}&\eps e^{z_0}\mathcal F_y(C_\eps H_t R_\eps)
+  +\int_0^t\mathcal F_y(C_\eps H_u p'')\dd u\notag\\
+ &+(e^{z_0}-1)\mathcal F_y(C_\eps H_t p)
+           +\eps h^2\mathcal F_y(D_\eps p).\label{terms}
+\end{align}
+The first two terms use $d=2q+2$, the last two $d=2q$,
+now with a factor vanishing quadratically. For $s\ge1$,
+\eqref{sym} and the choice of $A_0$ give $O_N(\eps s^{-N})$
+for every fixed derivative in the cone. In the third term use
+$e^{z_0}-1=z_0\int_0^1 e^{vz_0}\dd v$.
+
+For $s\le1$ subtract Taylor polynomials of degree $d-3$ for
+each $I$ before multiplying by the displayed scalar factors.
+The remainders are $O(s^{d-2})$ in all directions by the
+bounded derivatives through $d-2$. In the cone their
+derivatives of order $j$ are $O(s^{d-2-j})$ for every $j$
+by \eqref{sym} and Taylor's formula. Multiplying back, and
+retaining polynomial terms through degree $2q-1$, gives
+\eqref{peano} and
+\[
+ |\pa^j(E_\eps-P_\eps)|\le C_j\eps s^{2q-j}
+                   \qquad (0<s\le1,\ |h|\le B_1|\xi|).
+\]
+All constants are uniform also for the integral in \eqref{terms}.
+The polynomial satisfies $P_\eps(-y)=\overline{P_\eps(y)}$
+by uniqueness and symmetry, and vanishes at zero since both
+laws have mass one.
+
+\textit{Extension and inversion.}
+Take a real smooth radial cutoff $\beta$ equal to one near zero,
+supported in the unit disk. Use a slightly larger $B_1'$ in the estimates and take
+a real smooth $\zeta$ equal to one on $[-B_1,B_1]$ and
+supported in $(-B_1',B_1')$. This is allowed by
+the strict parameter inequalities. Define
+\[
+ \widehat d_\eps(y)=\beta(y)P_\eps(y)
+       +\zeta(h/\xi)\big(E_\eps(y)-\beta(y)P_\eps(y)\big)
+\]
+with the second term zero on $\xi=0$. The polynomial cutoff
+term inverts to an $O(\eps)$ Schwartz function; the same holds
+away from frequency zero after a smooth cutoff. Near zero
+the second term has $j$-th derivatives $O(\eps s^{2q-j})$.
+Splitting it smoothly into annuli $s\asymp 2^{-n}$ and integrating
+by parts $N>2q+2$ times after rescaling bounds the inverse on
+each annulus by
+\[
+ C_N\eps\,2^{-n(2q+2)}(1+2^{-n}|z|)^{-N}.
+\]
+Summing on either side of $2^n=\br z$ gives \eqref{adjustbd}.
+Reality follows by Hermitian symmetry, smoothness by
+integrability with all frequency weights, and zero integral by
+the value at zero.
+\end{proof}
+
+\section{Rank and distance from Gaussian-polynomial mixtures}\label{sec:far}
+
+\begin{lemma}\label{far}
+The phase $\phi$ can be fixed so that for every sufficiently
+small $\eps$, the state $\rho$ has rank $q$ and satisfies
+\eqref{distant}.
+\end{lemma}
+\begin{proof}
+\textit{Gram matrix.}
+For every fixed phase, as $\eps\downarrow0$,
+\begin{equation}\label{gram}
+             \int F_\eps(x) F_\eps(x)^*\dd x=\I/q+O(\eps).
+\end{equation}
+One may replace $|f_\eps|^2$ by $p$ with $O(\eps)$ error in
+$L^1$. Between distinct blocks $\lambda,\mu$ we need to average
+$U_\lambda D U_\mu^*$ with $D$ a fixed matrix. Include the
+possible zero block with $U_0=1$, $A_0(x)=0$ in the following
+calculation only. Solve
+\[
+ A_\lambda Z-ZA_\mu=D,\qquad
+ Z=\frac{A_\lambda D+D A_\mu}{(\lambda^2-\mu^2)r^2}.
+\]
+In a single nonzero block subtract the scalar part of $vv^*$
+and set $D=vv^*-\I/2$. Since $D$ anticommutes with $A_\lambda$,
+the same commutator equation with $\mu=\lambda$ is solved by
+$Z=A_\lambda D/(2\lambda^2 r^2)$. In either case
+\[
+        (U_\lambda ZU_\mu^*)'
+         =U_\lambda\big(Z'+\ii D/\eps\big)U_\mu^* .
+\]
+Integration against $p$ gives an $O(\eps)$ average for the
+$D$ term, since $Z,Z'$ are bounded. This proves \eqref{gram}.
+Its transpose is the Gram matrix of the amplitudes; its
+eigenvalues give the nonzero state spectrum.
+In particular the first estimate in \eqref{distant} follows.
+
+\textit{Probes of bounded degree.}
+We show that the overlaps of the individual amplitudes with
+\eqref{pack} can be made uniformly small. Replacing $f_\eps$ by
+$f$ again costs $O(\eps)$ in each overlap. By finite dimensionality,
+normalized $v$ in \eqref{pack} have uniformly bounded $L^1$,
+supremum and total variation norms. Thus the contribution from
+$s<s_0$ is at most $C_m\sqrt{s_0}$, and outside $[-R,R]$ the
+bound $\|1_{|x|>R}f\|_2$ holds at every scale.
+Fix $s_0$ small and $R$ large.
+
+For the possible zero block take $\phi(x)=M x^4$ on $[-R,R]$,
+smoothly cut off outside a larger interval. The primitive of
+$e^{\ii(Mx^4-\alpha x^2-\gamma x)}$ on every subinterval is
+$O(M^{-1/4})$ uniformly in the two real parameters. In fact
+remove neighborhoods of radius $M^{-1/4}$ of the real parts of
+the three roots of the derivative. Elsewhere the derivative
+has modulus at least $4M^{1/4}$; split at its turning points
+and integrate by parts. The amplitude has bounded supremum and
+variation for $s\ge s_0$, so this suffices for large $M$.
+Keep $\phi$ fixed henceforth.
+
+For each positive node, put $a(x)=\eps(2\alpha x+\gamma)$.
+Discard the sets where
+$|\pm\lambda r(x)-a(x)|<\delta$, $0<\delta<1$.
+Their total length on $[-R,R]$ is $O_{R,\lambda}(\sqrt\delta)$:
+the absolute second derivative is bounded below, so the part
+where the first derivative is at most $\sqrt\delta$ in modulus
+has this length, and the rest follows by monotonicity.
+On the remaining bounded number of intervals,
+\[
+ (U_\lambda e^{-\ii(\alpha x^2+\gamma x)})'
+       =\frac{\ii}{\eps}U_\lambda e^{-\ii(\alpha x^2+\gamma x)}
+                          (A_\lambda-a\I).
+\]
+The inverse of the last matrix has supremum plus variation
+$O_{R,\lambda}(\delta^{-1})$: use the two smooth spectral
+projections and split the denominators at their turning points.
+Integration by parts now bounds the retained contribution by
+$O_{R,m,\lambda,s_0,\phi}(\eps/\delta)$. Take $\delta$ small
+and then $\eps$ small.
+
+Finally \eqref{gram} gives
+$\|\Pi u\|^2\le 2q\sum_j|\ip{u}{(F_\eps)_j}|^2$.
+The overlaps can be made small enough to bound this uniformly
+by $\eta/2$. Convexity and trace-norm closure prove the second
+inequality in \eqref{distant}.
+\end{proof}
+
+\section{Exact directions and critical tails}
+\subsection*{A partner on the whole arc}
+Let $w_*=w_0+d_\eps$. By Lemmas~\ref{model} and~\ref{adjust},
+it is a smooth probability density with the upper and both
+lower bounds of Lemma~\ref{model}, with modified constants.
+By \eqref{vac} its classical state agrees with $\rho$ throughout
+$A$. Fix $\eps$ so small that Lemma~\ref{far} holds and
+$2\pi\eps(\|w_*\|_\infty+1)<\eta$.
+
+\subsection*{Tails}
+We first work in the scaled units. The angular coefficient for
+$\rho$ is explicit:
+\begin{equation}\label{tails}
+ R^{2q-1}T^{(\eps)}_{\rho,\theta}(R)
+   \longrightarrow \frac{2c_q}{q(2q-1)}
+           \sum_{j=1}^q |\cos\theta+\lambda_j\sin\theta|^{2q-1},
+\end{equation}
+uniformly in $\theta$. Indeed the atomic model \eqref{atoms}
+has this limit. In its projection one may replace $r(X)$ by
+$|X|$ at a bounded additive cost. On the two half-lines this
+gives constant slopes $\cos\theta\pm\lambda_j\sin\theta$;
+integration of $p$ and symmetry of the nodes yield \eqref{tails}.
+The error is uniform even at a vanishing slope, since for
+$0<|b|\le1+L$ the estimate
+\[
+ \int_{R/|b|}^\infty p(x)\dd x
+   =\frac{c_q}{2q-1}(|b|/R)^{2q-1}
+                    +O((|b|/R)^{2q+1})
+\]
+is uniform. A bounded additive change is absorbed by replacing
+$R$ by $R\pm L$.
+
+The characteristic functions of $\rho$ and the atomic model
+differ near zero by a polynomial with no constant term plus
+$O(|y|^{2q})$, by \eqref{peano} after removing the exponential
+factor. To justify this last step, $W$ has bounded derivatives
+through $2q-2$ by its moments, and the factor
+$e^{-\eps|y|^2/4}-1$ vanishes quadratically.
+For any smooth $\gamma$ equal to zero near zero and one outside
+a compact interval, the expectations of $\gamma(X_\theta/R)$
+in the two scaled models differ by $O_\gamma(R^{-2q})$ uniformly
+in angle. Apply Fourier inversion to $1-\gamma$:
+every polynomial term integrates to zero since the function is
+constant near zero, and the remainder bound can be made global
+by increasing its constant. Sandwich the exterior indicator
+between such functions transitioning in the strips of width
+$\delta$ just inside and outside $|x|=1$, and let $\delta\to0$.
+This proves \eqref{tails}. The continuous coefficient is strictly
+positive since the nodes include two distinct slopes.
+
+Any mixing density satisfying the bounds of Lemma~\ref{model}
+has projection tails comparable to $R^{1-2q}$ in all directions.
+The upper bound follows by radial integration. For the lower,
+use the sector $x>0$, $|b|<Lx/2$: for each direction there
+is a subinterval of slopes there on which the absolute projection
+is bounded below by a positive multiple of $x$. A finite cover
+of the direction circle gives uniform constants.
+Convolution with the vacuum Gaussian preserves the two-sided
+bounds by comparison with thresholds $R/2$ and $2R$.
+Converting back to ordinary units replaces $R$ by $\sqrt\eps R$
+and does not change the exponents.
+
+\subsection*{Selecting the closed set}
+Choose a smooth nonnegative function $b_E$ on $\T$ vanishing
+exactly on $E$, for instance by adding nonnegative bumps on a
+countable cover of its complement with coefficients summable
+in every smooth norm. Let $\gamma_1,\gamma_2$ be real smooth
+bumps of the radius supported in two disjoint annuli, taking
+value one at radii $r_1,r_2$ respectively. Add to $\widehat w_*$
+the function
+\[
+       b_E([y])\big(a_1\gamma_1(|y|)+a_2\gamma_2(|y|)\big),
+              \qquad a_1,a_2\in\R ,
+\]
+where $[y]$ denotes the direction modulo $\pi$.
+Its inverse is real, Schwartz and of integral zero. For sufficiently
+small parameters the resulting $w_E$ retains all bounds above,
+with $\|w_E-w_*\|_\infty<1$. Equality on $E$ is unchanged.
+
+For any extra direction $\theta\notin E$ to give agreement,
+both parameters are forced: with $e_\theta=(\cos\theta,\sin\theta)$,
+\[
+ a_j=\frac{\Real\big(e^{\eps r_j^2/4}\chi_\rho(r_j e_\theta)
+                         -\widehat w_*(r_j e_\theta)\big)}
+                   {b_E(\theta)}\qquad (j=1,2).
+\]
+The resulting map from the open complement of $E$ to $\R^2$
+is locally Lipschitz. For $\widehat w_*$ use the first absolute
+moment; for $\chi_\rho$ use \eqref{char} and the fact that
+$xF_\eps,F_\eps'\in L^2$, immediate from \eqref{amp}, the
+transport equation and $q\ge2$. The real parts make the map
+well defined modulo $\pi$. Its image has planar measure zero,
+by covering the open set by countably many compact intervals.
+Choose arbitrarily small parameters outside the image.
+Then $\sigma_E=\sigma[w_E]$ has no extra agreement direction.
+This completes the proof of Theorem~\ref{main}.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Star}
+U. Chabaud, D. Markham and F. Grosshans,
+\emph{Stellar representation of non-Gaussian quantum states},
+\href{https://arxiv.org/abs/1907.11009}{arXiv:1907.11009}.
+\bibitem{Wave}
+S. Cerf, C. Wassner, J. Davis, F. Arzani and U. Chabaud,
+\emph{On the complex zeros of the wavefunction},
+\href{https://arxiv.org/abs/2507.23468}{arXiv:2507.23468}.
+\bibitem{RM}
+E. Choudhary,
+\emph{Sharp moment thresholds for quadrature tomography at bounded rank},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/0fd9f2b3941cd5516e5551c46d8d9c6c89523602/rank-moments/RankMoments.pdf}{Manuscript}.
+\bibitem{CP}
+E. Choudhary,
+\emph{Pure states indistinguishable from classical light on prescribed sets of quadratures},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/1232ff5a392a3e693b79c138bf09573d64f51811/classical-partners/ClassicalPartners.pdf}{Manuscript}.
+\bibitem{IP}
+E. Choudhary,
+\emph{Finite and infinite ranks on prescribed quadrature arcs},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/7bdb431f9481b5e5b5e15ee665a01262af69987c/infinite-partners/InfinitePartner.pdf}{Manuscript}.
+\bibitem{KS}
+J. Kiukas and J. Schultz,
+\emph{Informationally complete sets of Gaussian measurements},
+J. Phys. A \textbf{46} (2013), 485303.
+\href{https://doi.org/10.1088/1751-8113/46/48/485303}{doi:10.1088/1751-8113/46/48/485303}.
+\bibitem{Park}
+J. Park, Y. Lu, J. Lee, Y. Shen, K. Zhang, S. Zhang, M. S. Zubairy,
+K. Kim and H. Nha, \emph{Revealing nonclassicality beyond Gaussian states
+via a single marginal distribution},
+\href{https://arxiv.org/abs/1702.01387}{arXiv:1702.01387}.
+\bibitem{Single}
+C. Wassner, J. Davis, S. Cerf, U. Chabaud and F. Arzani,
+\emph{Detecting quantum non-Gaussianity with a single quadrature},
+\href{https://arxiv.org/abs/2507.23005}{arXiv:2507.23005}.
+\end{thebibliography}
+\end{document}

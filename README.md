@@ -43,6 +43,12 @@ For networks with $n$ vertices and $n+4$ independently surviving links, a single
 
 [Uniform paper (PDF)](corank-five-reliability/UniformReliability.pdf) · [LaTeX](corank-five-reliability/UniformReliability.tex) · [Symbolic checks](corank-five-reliability/verify.py) · [Integer bounds](corank-five-reliability/uniform.cpp)
 
+## [Exact Kløve sensor-array design](klove-arrays/)
+
+For a fixed sensor count, eleven width scores suffice to find all maximum-aperture Kløve arrays. The classical nine-block construction is optimal from 1,355 sensors onward, and every optimum uses nine blocks from 1,447 onward. The paper also treats inverse design and arbitrary limits on the number of unit spacings. These conclusions concern the specified array families, not all sensor layouts.
+
+[Paper (PDF)](klove-arrays/ExactKlove.pdf) · [LaTeX](klove-arrays/ExactKlove.tex) · [Design tool](klove-arrays/klove.py) · [Checks](klove-arrays/verify.py) · [Lean: unrestricted integer optimization](klove-arrays/Lean/)
+
 ## Acknowledgment
 
 ChatGPT 6.3 Astra was used in the development of this research.

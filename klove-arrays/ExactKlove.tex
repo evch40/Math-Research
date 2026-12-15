@@ -1,0 +1,553 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\KA}{\mathrm{KA}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{Z}_{\ge 0}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\opt}{\mathcal{L}}
+\title[Exact Kl{\o}ve array design]{Exact Kl{\o}ve array design with and without\\a unit-spacing constraint}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+How far can a fixed number of sensors be spread in a Kl{\o}ve array while
+retaining a contiguous sum co-array? We solve the integer program of
+Rajam\"aki and Koivunen by comparing at most eleven scores, independent of the
+sensor count. Kl{\o}ve's classical nine-block construction is optimal for
+every count from $1355$ onward, and every optimum uses nine blocks from
+$1447$ onward. Both thresholds are sharp. The inverse problem requires at
+most two consecutive sensor counts. We also give bounded-size candidate
+lists for both directions under an arbitrary cap on the number of
+unit spacings. Under such a cap the optimum need not be monotone: for
+infinitely many counts, adding a sensor strictly reduces the largest
+attainable aperture.
+\end{abstract}
+\maketitle
+
+\section{The problem and what was known}
+A finite sensor set $D\subset\NN$ with minimum zero has aperture
+$L=\max D$. Its sum co-array is $D+D=\{u+v:u,v\in D\}$, with equal
+summands allowed. An array whose sum co-array is the full integer
+interval $[0,2L]$ has $2L+1$ distinct sums. At fixed sensor count
+$N=|D|$, maximizing $L$ therefore minimizes the redundancy of this
+contiguous representation. A second design parameter is
+$S(d)=|\{u\in D:u+d\in D\}|$, especially the unit-spacing count $S(1)$.
+The latter is a geometric proxy for close-pair interactions, not a
+model of mutual coupling itself.
+
+We consider the Kl{\o}ve array of \cite{RK}, with parameters
+$(N_1,N_2,N_3)=(x-1,y,t)$, so $x,y$ are positive integers and $t\ge0$
+is the number of middle blocks. The count and aperture are
+\begin{equation}\label{eq:basic}
+ N=(t+4)x+2y-4,\qquad L=x\big((t+3)y+t(x-1)+3\big)-5 .
+\end{equation}
+Write $\opt(N)$ for the maximum of $L$ at fixed $N\ge2$.
+This is problem (P5) in \cite[Sec.~V-B]{RK}: its displayed objective
+is $L+2$, which has the same maximizers. For a nonnegative integer $C$
+let $\opt_C(N)$ denote the corresponding maximum subject to $S(1)\le C$,
+when feasible.
+
+Kl{\o}ve \cite[pp.~179--180]{K} gave the nine-block construction,
+the parity rounding used below, and the optimal leading coefficient
+among fixed block counts. Rajam\"aki and Koivunen \cite[Theorem~4,
+Proposition~3 and Algorithm~1]{RK} solved the continuous relaxation,
+gave closed-form optima for five counts and used $O(N\log N)$ objective
+evaluations for general $N$. Yan and Zhao \cite[Theorem~1.1]{YZ}
+showed that every maximum-aperture symmetric Kl{\o}ve--Mossige array
+with a contiguous sum co-array is a Kl{\o}ve array as a sensor set.
+Their proof reduces the unrestricted design problem to the same
+integer program. Our contribution is the exact optimization of that
+program and its spacing-constrained variant. By \cite{YZ}, the
+\emph{unconstrained} conclusions transfer to the symmetric
+Kl{\o}ve--Mossige class. We do not assume any such reduction under a
+spacing cap, or for the larger class of all symmetric arrays.
+
+Throughout, a bounded number of arithmetic operations refers to
+computation of the parameters, using integer arithmetic, comparisons,
+division with remainder, and, in the inverse problem, integer square
+roots. The bit lengths grow with the input. Printing the $N$ sensor
+positions still takes linear output size.
+
+\subsection{Geometry of the arrays}
+For completeness define
+\[
+ A=[0,x-2]\ \cup\ \{jx-1:1\le j\le y\}\ \cup\ [yx,yx+x-2],
+ \qquad Q=\{j(x-1):0\le j<x\}.
+\]
+All intervals in sets of integers include their endpoints; a reversed
+interval is empty. Let $M=(y+1)x-2$, $P=M+1+(x-1)^2$, and $u=2M+1$.
+Then
+\begin{equation}\label{eq:D}
+ D=A\ \cup\ \bigcup_{j=0}^{t-1}(u+jP+Q)\ \cup\ (u+tP+A).
+\end{equation}
+These blocks are disjoint. They give \eqref{eq:basic} and
+$D=L-D$ by $A=M-A$, $Q=(x-1)^2-Q$ and $L=3M+1+tP$.
+
+Here is a direct check of contiguity, including the cases $y<x$.
+The first $x$ integers of $A$ added to the progression $jx-1$
+cover $[x-1,M]$, so $A+A=[0,2M]$ by symmetry.
+Also $A+Q=[0,P-1]$. Indeed the first and last runs of $x$ consecutive
+integers of $A$ give $[0,x^2-x]$ and $[yx-1,P-1]$ when added to $Q$.
+Any integer between these intervals has the form $b x-c$ with
+$x\le b\le y$ and $1\le c\le x$, and equals
+\[
+ ((b-c+1)x-1)+(c-1)(x-1)\in A+Q.
+\]
+Consequently $A+D$ covers $[0,L]$. Reflection gives $D+D=[0,2L]$.
+Counting consecutive pairs in \eqref{eq:D} gives \cite[Eq.~(22)]{RK}
+\begin{equation}\label{eq:spacing}
+ S(1)=
+ \begin{cases}
+ t+1&x=y=1,\\
+ 2(y-1)&x=1,\ y\ge2,\\
+ t+4&x=2,\\
+ 4(x-1)&x\ge3 .
+ \end{cases}
+\end{equation}
+
+\section{Eleven scores suffice}
+Set
+\[
+ U(N)=\frac{3(N+3)^2}{23}-2,\qquad x_0=\frac{N+26}{23},
+ \qquad \theta_N(x)=\frac{N+2-5x}{2x}.
+\]
+The key identity, obtained by eliminating $y$ from \eqref{eq:basic}, is
+\begin{equation}\label{eq:loss}
+ \boxed{\quad 184\big(U(N)-L\big)
+    =(23x-N-26)^2+23\big((2t+5)x-N-2\big)^2 .\quad}
+\end{equation}
+Thus the loss from the relaxed optimum is an integer quadratic norm.
+The first term controls the width parameter $x$, while the second
+controls the number of blocks at a given width.
+
+\begin{theorem}\label{thm:11}
+For every $N\ge2$, all maximizing triples are obtained as follows:
+\begin{enumerate}
+\item Use the integers $x$ satisfying
+\[
+ 1\le x\le (N+2)/4,\qquad |23x-N-26|\le115 .
+\]
+\item For each such $x$, round $\theta_N(x)$ to the closest integer $t$
+in
+\[
+ 0\le t\le (N+2)/x-4,\qquad tx\equiv N\pmod2.
+\]
+Omit an empty progression. Keep both nearest points in a tie; they
+have the same score.
+\item Put $y=(N+4-(t+4)x)/2$ and retain the triples with smallest
+right side of \eqref{eq:loss}.
+\end{enumerate}
+At most eleven widths have to be scored.
+\end{theorem}
+\begin{proof}
+The bounds and congruence are exactly the conditions for an integral
+$y\ge1$. For fixed $x$ the rounding step is exact by \eqref{eq:loss}.
+For $N\ge43$, set $t=9$ and choose $x\equiv N\bmod 2$ nearest to
+$(N+3)/23$. This gives $x\ge1$, $13x\le N+2$, and
+\begin{equation}\label{eq:nine}
+ L=U(N)-3-69\left(x-\frac{N+3}{23}\right)^2\ge U(N)-72.
+\end{equation}
+For $2\le N<43$ take $x=1$ and round $(N-3)/2$ to the nearest
+admissible $t$. The second absolute residual in \eqref{eq:loss} is at
+most two, and $(N+3)^2+23\cdot4<184\cdot72$.
+Every optimum therefore has
+$|23x-N-26|\le\floor{\sqrt{184\cdot72}}=115$.
+This interval of widths has length ten.
+\end{proof}
+
+\section{The exact onset of the nine-block law}
+\begin{theorem}\label{thm:onset}
+For $N\ge1355$ let $r$ be a least-absolute-value odd representative
+of $N+3$ modulo $23$, in $[-23,23]$. Then
+\begin{equation}\label{eq:qp}
+ \opt(N)=\frac{3((N+3)^2-r^2)}{23}-5.
+\end{equation}
+All optimal triples $(x,y,t)$ have
+\[
+ x=(N+3-r)/23,\qquad y=(N+4-13x)/2,\qquad t=9,
+\]
+with both choices when $r=\pm23$, except for the additional triple
+$(69,311,8)$ at $N=1446$. At $N=1354$ no nine-block array is optimal.
+Thus $1355$ is the first count from which nine blocks always suffice,
+and $1447$ is the first from which nine blocks are always necessary.
+\end{theorem}
+\begin{proof}
+For fixed $t$, let $p_t=t^2+5t+12$. Completing the square in $x$
+gives
+\begin{align}
+ U(N)-L&=I_t+\frac{p_t}{2}(x-\xi_t)^2,\label{eq:envelope}\\
+ I_t&=\frac{((t-9)(N+26)+276)^2}{184p_t},&
+ \xi_t&=\frac{(t+3)(N+2)+12}{2p_t}.\nonumber
+\end{align}
+For real $t\ge0$ the sign of $I_t'$ is the sign of
+$(t-9)(N+26)+276$: the other numerator factor after differentiation
+is $23((t+3)(N+2)+12)>0$.
+For $N\ge1355$ and $t\le7$ or $t\ge10$, it follows that
+\[
+ I_t\ge\min\left\{\frac{(2N-224)^2}{184\cdot96},
+                 \frac{(N+302)^2}{184\cdot162}\right\}>72.
+\]
+It remains to compare $t=8,9$. For nine blocks the best possible
+loss is $3+3r^2/23$ by \eqref{eq:nine}. Eight blocks require even
+$N$ and incur loss at least $(N-250)^2/21344$.
+This exceeds the nine-block loss if $|r|\le19$; it also does so for
+$|r|=21$ when $N\ge1387$, and for $|r|=23$ when $N\ge1490$.
+The only remaining even counts are $1356$ for $|r|=21$ and
+$1400,1446$ for $|r|=23$. For eight blocks, rounding
+$\xi_8=(11N+34)/232$ to the nearest integer gives respectively
+$64,67,69$. The nine-block aperture minus the eight-block aperture
+is respectively $8,3,0$. At $N=1354$ the triple $(64,295,8)$ has
+aperture $240123$, while the best nine-block aperture is $240115$.
+\end{proof}
+
+The exact aperture is therefore eventually a quadratic quasi-polynomial
+of least period $23$. Indeed the correction $r^2$ is nonconstant and
+$23$ is prime. Any other eventual quasi-polynomial period would also be
+a period of this bounded correction, because a bounded polynomial along
+an infinite arithmetic progression is constant. For $N\ge1447$, there
+are two optimal arrays when $N\equiv20\bmod23$ and just one otherwise.
+In the two-array case the widths differ by two; the smaller width
+has eight fewer unit spacings. The arrays are distinct because for
+$x,y\ge2$ their initial run of consecutive integers has length $x$.
+
+\section{The inverse problem without a cap}
+\begin{theorem}\label{thm:inverse}
+For each $N\ge2$ one has
+\[
+ U(N-1)<\opt(N)\le U(N).
+\]
+Consequently $\opt(N)$ is strictly increasing. Given a positive integer
+target aperture $H$, put
+\[
+ n_0=\ceil{\sqrt{23(H+2)/3}}-3 .
+\]
+The smallest count attaining aperture at least $H$ is $n_0$ if
+$\opt(n_0)\ge H$, and $n_0+1$ otherwise.
+\end{theorem}
+\begin{proof}
+For $N\ge274$ the increment $U(N)-U(N-1)=(6N+15)/23$ exceeds
+$72$, so \eqref{eq:nine} suffices. For smaller counts the following
+short certificate avoids a search. Each entry $(a,x,t)$ prescribes
+the same $x,t$ for counts beginning at $a$, increasing by two and
+ending immediately before the next entry. The last even and odd
+entries end at $294$ and $307$ respectively.
+\begin{align*}
+\text{Even: }&
+ (2,1,0),\ (8,1,4),\ (16,2,3),\ (28,2,6),\\
+& (42,4,4),\ (62,4,6),\ (80,4,9),\ (104,7,6),\\
+& (134,8,7),\ (170,9,8),\ (208,10,9),\ (250,13,8).\\
+\text{Odd: }&
+ (3,1,1),\ (11,1,5),\ (19,1,9),\ (27,3,3),\ (41,3,5),\\
+& (55,3,7),\ (67,5,5),\ (87,5,7),\ (109,5,9),\ (129,9,5),\\
+& (151,7,9),\ (177,7,11),\ (203,11,7),\ (229,13,7),\ (269,15,7).
+\end{align*}
+In every entry $a+4-(t+4)x$ is even and at least two.
+At both endpoints of each interval, substitution into
+\eqref{eq:basic} gives $23L-3(N+2)^2+46\ge5$; these are 54 integer
+checks, reproduced in \texttt{verify.py}. The expression is concave
+in $N$, so it stays positive throughout. This proves the strict lower
+bound. The upper bound follows from \eqref{eq:loss}.
+For the inverse statement $U(n_0-1)<H\le U(n_0)$, hence no smaller
+count suffices and $\opt(n_0+1)>U(n_0)\ge H$.
+\end{proof}
+
+\section{Arbitrary budgets on unit spacings}
+A cap on $S(1)$ changes the problem because $x=1,2$ behave differently
+from the other widths. We treat the two small widths directly. For $x=1$
+consider $y=1$ separately, then round $(N+3)/4$ to the nearest
+$2\le y\le\min(\floor{N/2},1+\floor{C/2})$ and use $t=N-2y$.
+This is exact because $L=(N+3-2y)y-2$.
+For $x=2$ the count must be even; round as in Theorem~\ref{thm:11}
+with the additional restriction $t\le C-4$.
+
+\begin{theorem}\label{thm:cap}
+For every $N\ge2$ and every cap $C\ge0$, all aperture-maximizing
+parameters at that count can be found using a bounded number of
+integer arithmetic operations independent of both inputs. The algorithm
+also detects infeasibility.
+\end{theorem}
+\begin{proof}
+It remains to handle $x\ge3$. For $N\le88$ there are at most
+$22$ widths of any kind; simply apply the fixed-width rounding with
+\eqref{eq:spacing}. For $N\ge89$ let $R$ be the greatest integer at most
+\[
+ \min\{\floor{C/4}+1,\floor{(N+2)/4}\}
+\]
+with $R$ odd if $N$ is odd. If $R<3$ this branch is empty. If
+$R\ge x_0$, the nine-block construction in \eqref{eq:nine} is
+admissible with $3\le x\le R$. Thus the eleven-width restriction
+still applies to this branch, with the cap enforced.
+
+Suppose now $3\le R<x_0$. For any maximizing solution in this branch
+we claim that
+\begin{equation}\label{eq:capwindow}
+ \theta_N(R)-1\ \le t <\theta_N(R)+10 .
+\end{equation}
+In fact for $3\le x\le R$ we have $\theta_N(x)>0$ and the upper
+endpoint $(N+2)/x-4$ equals $2\theta_N(x)+1$. A nearest admissible
+block count therefore differs from $\theta_N(x)$ by at most one,
+provided $x$ is odd when $N$ is odd. In particular the second absolute
+residual in \eqref{eq:loss} is at most $2R$ for the comparison width
+$R$. Set $\lambda=(N+26)/R>23$ and $u=(R-x)/R$. Dropping the second
+square at the maximizing width and comparing with width $R$ gives
+\[
+ u\big(2(\lambda-23)+23u\big)\le4 .
+\]
+Thus $0\le u\le2/\sqrt{23}$ and
+\[
+ \lambda u\le23u+2-\tfrac{23}{2}u^2\le2\sqrt{23}.
+\]
+It follows that
+\[
+ 0\le\theta_N(x)-\theta_N(R)
+ =\frac{(N+2)u}{2R(1-u)}
+ \le\frac{23}{\sqrt{23}-2}<9.
+\]
+This proves \eqref{eq:capwindow}. There are at most eleven integers
+in it. For each nonnegative one, round $\xi_t$ in \eqref{eq:envelope}
+to the nearest integer $x$ in $[3,\min(R,(N+2)/(t+4))]$ such that
+$tx\equiv N\bmod2$. This is a single progression or an empty set.
+Include all rounding ties and compare with the two small widths.
+\end{proof}
+
+\subsection{The inverse design under a cap}
+The preceding argument can be inverted even when the maximum aperture
+is not monotone. Write $H\ge1$ for the required aperture.
+
+\begin{theorem}\label{thm:capinverse}
+The smallest sensor count attaining aperture at least $H$ under
+$S(1)\le C$, or infeasibility, can be found in a bounded number of
+arithmetic operations and integer square roots. In the branch $x\ge3$
+at most $52$ candidate block counts suffice.
+\end{theorem}
+\begin{proof}
+For $x=y=1$ the minimum count is $H+1$ if $C\ge H$, and otherwise
+this case is infeasible. For $x=1$, $y\ge2$, take
+$t=\max(0,\ceil{(H+2)/y}-3)$. It is enough to try the integers
+bracketing $\sqrt{(H+2)/2}$, clipped to $[2,\floor{C/2}+1]$.
+Indeed the count is the ceiling of the maximum of $2y$ and
+$2y+(H+2)/y-3$. If $H+2\ge 9/2$ the latter term dominates up to its
+minimum and both are increasing thereafter. For smaller $H+2$ both are
+increasing on $y\ge2$. Likewise for $x=2$, let $u=t+3$ and $v=y+1$.
+Then $3\le u\le C-1$, $v\ge2$, $2uv\ge H+5$, and $N=2(u+v-2)$.
+Try the integers bracketing $\sqrt{(H+5)/2}$ clipped to the interval
+for $u$, and use the least feasible $v$. The same argument applies:
+when the square root is at least three, $(H+5)/(2u)\ge2$ up to
+the minimum. Empty intervals are ignored.
+
+Now let $x\ge3$. Put $r=\floor{C/4}+1$ and omit this branch if $r<3$.
+For fixed integer $t\ge0$ and $3\le x\le r$ take
+\[
+ y=\max\left(1,\ceil{\frac{H+5-x(t(x-1)+3)}{x(t+3)}}\right).
+\]
+The resulting count is the least integer congruent to $tx$ modulo two
+at least as large as
+\begin{equation}\label{eq:fixedt}
+ \max\left\{(t+4)x-2,\
+ \frac{p_t x+2(H+5)/x-2(t+9)}{t+3}\right\}.
+\end{equation}
+The second term first decreases and then increases, with minimum at
+$x_*=\sqrt{2(H+5)/p_t}$. For $3\le x\le x_*$ the lower bound on the
+real-valued $y$ from the aperture constraint is at least
+$((p_t-2t)x/2+t-3)/(t+3)>1$. Thus on this interval the second term
+dominates. Both terms increase for $x\ge x_*$. It suffices to try
+the two integers bracketing $x_*$ in each relevant progression, clipped
+to $[3,r]$: split by parity if $t$ is odd, and use a single progression
+if $t$ is even.
+
+To bound the required block counts let
+\[
+ \beta=\sqrt{23(H+2)/3}-3,\qquad
+ \alpha=\begin{cases}
+ \beta,&\beta\le23r-26,\\
+ \sqrt{8(H+2)+24(r-1)^2}-r-2,&\beta>23r-26.
+ \end{cases}
+\]
+For a real count $N$, dropping the second square in \eqref{eq:loss}
+and optimizing the first over real $x\le r$ gives the upper envelope
+\[
+ V(N)=
+ \begin{cases}
+ U(N),&N\le23r-26,\\
+ ((N+r+2)^2-24(r-1)^2)/8-2,&N>23r-26 .
+ \end{cases}
+\]
+It is continuous and increasing for $N\ge2$, and $V(\alpha)=H$.
+Thus any feasible count is at least $\alpha$ in this branch.
+
+If $\alpha<89$, the admissible choice $(x,y,t)=(3,22,13)$ has
+$N=91$ and $L=1138>U(89)$, so any minimizing count uses $t\le27$.
+Suppose $\alpha\ge89$. Let
+$s=\floor{\min(r,(\alpha+26)/23)}\ge3$ and round $\theta_\alpha(s)$
+to the nearest integer $t$. At count $\alpha$, the real
+$y=(\alpha+4-(t+4)s)/2$ is at least one, by the same upper-endpoint
+calculation as in Theorem~\ref{thm:cap}. The aperture shortfall
+$\delta=H-L$ satisfies
+\[
+ 0\le\delta\le(23+s^2)/8.
+\]
+Indeed at a binding width cap $s=r$ there is no loss from rounding
+the width. Otherwise that rounding loses at most $23/8$.
+The nearest integer block count loses at most $s^2/8$ in either case.
+Replacing $y$ by $\ceil{y+\delta/(s(t+3))}$ gives a feasible array,
+so the minimum count $N$ in this branch satisfies
+\begin{equation}\label{eq:invsandwich}
+ \alpha\le N<\alpha+2+\frac{23+s^2}{12s}<\alpha+s
+\end{equation}
+because $s\ge3$.
+
+At this minimum count consider an aperture maximizer within the branch.
+If the $R$ of Theorem~\ref{thm:cap} satisfies $R\ge x_0$, it has
+$N\le23x+89$ by Theorem~\ref{thm:11}, so its nearest admissible block
+count is at most $\max(1,\theta_N(x)+1)\le 10+91/(2x)<26$.
+Here a possible upper truncation can only lower the rounded value.
+If instead $R<x_0$, we have $R\in\{r,r-1\}$ since the count bound
+$\floor{(N+2)/4}$, even after a parity adjustment, exceeds $x_0$
+when $N\ge89$. With $h=\floor{\alpha}$, \eqref{eq:invsandwich} gives
+$0\le\theta_N(R)-\theta_h(R)<(s+1)/(2R)\le1$.
+By \eqref{eq:capwindow} the block count is in
+$[\theta_h(R)-1,\theta_h(R)+11)$.
+It suffices to try $0,\ldots,27$ and the nonnegative integers in the
+last interval for $R=r,r-1$ with $R\ge3$. This is at most $28+2\cdot12$
+integers. Minimize the resulting counts together with those from
+$x=1,2$. No binary search in $N$ is needed.
+\end{proof}
+
+\section{Spacing selection and a parity obstruction}
+\subsection{Choosing among aperture ties}
+The regularization in \cite[Eq.~(8)]{RK} minimizes
+$(S(1),S(2),\ldots)$ lexicographically after maximizing aperture. This
+can also be done with bounded arithmetic. In fact one can equivalently
+minimize
+\begin{equation}\label{eq:tie}
+ (S(1),S(2),x,t)
+\end{equation}
+among the aperture ties, with or without a cap.
+
+For $N\ge50$ and $C\ge8$ (or no cap), $x=3$ and a nearest admissible
+$t$ give at least $U(N)-(N-43)^2/184-36/8$. This strictly exceeds
+both $U(N)-(N+3)^2/184$ and $U(N)-(N-20)^2/184$, the upper bounds
+at $x=1,2$. It also exceeds $(N+8)^2/16-5$, the upper bound obtained
+by taking $y=1$ in \eqref{eq:basic}. Hence only $x\ge3$, $y\ge2$
+need be compared. In this range $S(1)$ determines $x$, and
+\[
+ S(d)=4(x-d)\quad(1\le d<x-1),\qquad
+ S(x-1)=4+t(x-1).
+\]
+Indeed only the four end runs of length $x$ and, at distance $x-1$,
+the progressions in the $t$ middle blocks contribute. This proves
+\eqref{eq:tie} in this range.
+
+For $N\ge50$ and $C\le7$, only $x=1,2$ can occur. For $x=1$ one
+has $2\le y\le4$, and for $x=2$ one has $0\le t\le3$. An equal
+unit-spacing count between the two widths requires $(y,t)=(3,0)$
+or $(4,2)$, where $y$ refers to width one and $t$ to width two.
+The second combination cannot tie in aperture, since it would require
+$4N-22=5N-35$, i.e. $N=13$. In the first, the width-one layout has $S(2)=2$ and
+the width-two layout has $S(2)=N-6$. Within either width, $S(1)$
+already determines the triple.
+
+For $2\le N<50$ the small check in \texttt{verify.py} enumerates
+$0\le C\le N-1$, all feasible $x,t$ of Theorem~\ref{thm:11}
+\emph{without} its width or rounding restriction, and computes $y$
+by \eqref{eq:basic}. For each aperture tie it counts all pair
+displacements directly from \eqref{eq:D}, certifying the same
+lexicographic choice as \eqref{eq:tie}. This covers unrestricted
+ties as well. For direct evaluation of $S(2)$, the same run count
+gives, when $x=1$, respectively $t,t+1,2(y-2)$ for $y=1,2,\ge3$.
+For $x\ge2$, the two end blocks contribute $4x-6$ when $y=1$,
+$2(y-1)$ when $y\ge2$ and $x=2$, and $4(x-2)$ otherwise.
+The middle blocks contribute $2t$ exactly for $x=3$, and zero
+otherwise.
+
+\subsection{Why fixed-cap inverse design is different}
+\begin{proposition}\label{prop:parity}
+Fix $C\ge8$ and $r=\floor{C/4}+1$. For all sufficiently large $N$
+the maximizing width is the largest admissible one, namely $r$ unless
+$N$ is odd and $r$ is even, in which case it is $r-1$.
+If $r$ is even and $r\ge14$, then for every sufficiently large integer
+$j$ and
+\[
+ N=r-4+2r(r-1)j
+\]
+one has
+\[
+ \opt_C(N+1)-\opt_C(N)=-\tfrac12(r^2-14r+18)<0 .
+\]
+For every other fixed $r\ge3$ the optimum is eventually strictly increasing.
+\end{proposition}
+\begin{proof}
+The two small widths are excluded for $N\ge50$ as above. At any
+fixed width $x\ge3$ of admissible parity the best aperture satisfies
+\begin{equation}\label{eq:width}
+ 8L=N^2+(2x+4)N-23x^2+52x-36-e_x(N)^2,\qquad
+ e_x(N)=\min_{t}|(2t+5)x-N-2|,
+\end{equation}
+with $t$ feasible at $N,x$. The minimum is at most $2x$ for large
+$N$. Thus the linear coefficient selects the largest admissible width
+among finitely many choices. When $r$ is odd the width stays fixed,
+and when $r$ is even it increases from odd to even counts. In either
+case those increments are eventually positive.
+
+For even $r$ the step from even $N$ to odd $N+1$ instead gives
+\[
+ 8(\opt_C(N+1)-\opt_C(N))
+ =48r-72+e_r(N)^2-e_{r-1}(N+1)^2.
+\]
+This is positive for $4\le r\le12$, since $e_{r-1}(N+1)\le2(r-1)$.
+On the progression in the proposition,
+$N+2\equiv r-2\bmod 2r$, so $e_r(N)=2$. Also
+$N+3\equiv r-1\bmod 4(r-1)$; at the odd width $r-1$ and odd
+count $N+1$ the multiplier $2t+5$ must be $3\bmod4$.
+Hence $e_{r-1}(N+1)=2(r-1)$, proving the formula.
+\end{proof}
+
+Thus eight is the smallest fixed cap permitting quadratic aperture:
+for $C\le7$, \eqref{eq:spacing} forces either $x=1$ with bounded $y$
+or $x=2$ with bounded $t$ at large $N$, so the aperture is at most
+linear. For every fixed $C\ge8$, \eqref{eq:width} gives
+$\opt_C(N)=N^2/8+O_C(N)$, compared with
+$\opt(N)=3N^2/23+O(N)$. In particular a fixed cap of eight retains
+an asymptotic fraction $23/24$ of the unrestricted maximum aperture
+within this class.
+
+\section*{Reproducibility}
+The accompanying \texttt{klove.py} implements the direct and inverse
+formulas with integer arithmetic. The independent enumeration in
+\texttt{verify.py} checks all unrestricted maximizing parameters through
+$N=1500$, all caps through $N=330$, the small spacing comparisons above,
+the interlacing certificate, and inverse and parity examples. In
+particular the unrestricted number of maximizing triples is at most
+four: the finite check up to $1446$ gives four exactly at
+$N=42,94,145$, and Theorem~\ref{thm:onset} handles larger counts.
+The comparisons are mathematical and computational checks, not a
+formalization in a proof assistant.
+
+\medskip
+\noindent\textit{Acknowledgment.} ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{3}
+\bibitem{K}
+T. Kl{\o}ve, \emph{A class of symmetric 2-bases},
+Math. Scand. \textbf{47} (1980), 177--180.
+\href{https://doi.org/10.7146/math.scand.a-11883}{doi:10.7146/math.scand.a-11883}.
+\bibitem{RK}
+R. Rajam\"aki and V. Koivunen, \emph{Sparse symmetric linear arrays
+with low redundancy and a contiguous sum co-array},
+IEEE Trans. Signal Process. \textbf{69} (2021).
+\href{https://doi.org/10.1109/TSP.2021.3057982}{doi:10.1109/TSP.2021.3057982}.
+\bibitem{YZ}
+L. Yan and H. Zhao, \emph{Optimality of Kl{\o}ve arrays within the
+symmetric Kl{\o}ve--Mossige class}, preprint (2026).
+\href{https://arxiv.org/abs/2609.09239}{arXiv:2609.09239}.
+\end{thebibliography}
+\end{document}
+

@@ -11,6 +11,8 @@ For a fixed number of new unit links, how far can the network chosen by greedy r
 
 Exact two-edge lookahead can also fail by an unbounded factor. [Proof of Balić’s Conjecture 2](kirchhoff/pair.md) for every $k\ge5$ and $d\ge50$ in the specified family.
 
+The fraction of the optimal **gain** is different: with all missing edges available, greedy always captures at least $1-e^{-1/30}$ of that gain, for every graph and budget. [Uniform gain bound](kirchhoff/gain.md).
+
 ## Acknowledgment
 
 ChatGPT 6.3 Astra was used in the development of this research.

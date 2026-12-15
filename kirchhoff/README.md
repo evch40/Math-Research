@@ -28,6 +28,8 @@ The upper bound for general budgets follows by slicing an electrical potential i
 
 4. [Exact two-edge lookahead](pair.md). On the original, unbalanced family, every minimizing pair contains a core edge for $k\ge5$, $d\ge50$. This proves Conjecture 2 of the same paper, including the quantifier over ties.
 
+5. [A uniform guarantee on the reduction in resistance](gain.md). This separate theorem concerns gain rather than final cost: the greedy gain fraction is at least $1-e^{-1/30}$, independently of graph and budget, when all missing edges are candidates.
+
 These are written proofs with internal mathematical cross-checks, not Lean formalizations. Degree restrictions are on the input graph. All asymptotic statements take the number of added edges to be fixed.
 
 ChatGPT 6.3 Astra was used in the development of this research.

@@ -41,6 +41,12 @@ A six-coordinate encoder with 27 constant blocks and 19 cyclic blocks proves $\T
 
 [Paper (PDF)](nine-antihole/NineteenCycles.pdf) · [LaTeX](nine-antihole/NineteenCycles.tex) · [Certificate](nine-antihole/words.txt) · [Verifier](nine-antihole/verify.py) · [Lean: encoder and recurrence](nine-antihole/Lean/)
 
+## [Four unitary settings for stable phase retrieval](four-settings/)
+
+Four unitary measurement settings suffice to recover every pure state up to phase with a uniform Lipschitz bound on non-atomic separable complex $L^2$ spaces. This answers the four-setting question of [Liehr, Omer, Pineau and Taylor](https://arxiv.org/pdf/2612.01251#page=3). The theorem concerns arbitrary unitary designs and complete modulus functions. It does not settle three settings.
+
+[Paper (PDF)](four-settings/FourSettings.pdf) · [LaTeX](four-settings/FourSettings.tex) · [Lean: matrix identities](four-settings/TerminalColors.lean)
+
 ## [Schwartz Pauli partners for every finite family of quadratures](finite-energy-pauli/)
 
 For any finite set of homodyne angles there are orthogonal pure states, related by reflection, with identical probability laws in every chosen direction. Their wave functions and all derivatives decay faster than every inverse power. This strengthens the finite-energy result below and addresses both regularity questions in [Fang and Hou, §5.4](https://arxiv.org/pdf/2612.01046#page=12).

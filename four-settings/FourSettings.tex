@@ -1,0 +1,829 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\xx}{\boldsymbol{x}}
+\newcommand{\old}{\mathrm{old}}
+\newcommand{\new}{\mathrm{new}}
+\newcommand{\qf}{\mathfrak q}
+\newcommand{\ph}{\mathsf p}
+\title[Four stable measurement settings]{Four unitary settings for stable phase retrieval\\ on non-atomic spaces}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+On every non-atomic measure space with separable complex $L^2$,
+four unitary measurement settings suffice for uniform Lipschitz
+recovery of all pure states up to phase. This gives an affirmative
+answer to the four-setting question of Liehr, Omer, Pineau and Taylor.
+We construct the settings on a graded Gaussian basis. Each basis
+vector gives independent Gaussian coordinates in three settings and
+a function of earlier coordinates in the fourth. If orthogonal states
+nearly agree in all measurements, a weighted tangent estimate forces
+a rigid recursion for their coefficients. A polynomial identity for
+two-by-two matrices relates different orders of this recursion. Small
+unitary rotations between the corresponding coefficients give a
+contradiction. The argument is infinite-dimensional and does not
+address whether three settings suffice.
+\end{abstract}
+\maketitle
+
+\section{Four settings}
+In a complex Hilbert space use the phase distance
+$d(f,g)=\min_{|\lambda|=1}\|f-\lambda g\|$.
+A measurement setting on $L^2(X,\mu;\C)$ is a complex-linear unitary
+$U$ with readout $|Uf|$. For a unit vector, the square of the readout
+is the probability density of the observation.
+
+\begin{theorem}\label{t:main}
+If $(X,\mu)$ is non-atomic and $L^2(X,\mu;\C)$ is separable, there
+exist four measurement settings $U_1,\ldots,U_4$, with $U_1=I$, and
+a finite constant $C$ such that
+\[
+ d(f,g)\le C\max_{1\le j\le4}\big\||U_j f|-|U_j g|\big\|_2
+ \qquad(f,g\in L^2(X,\mu;\C)).
+\]
+\end{theorem}
+
+Liehr, Omer, Pineau and Taylor \cite{LOPT} proved that two settings
+suffice for uniqueness, that two never suffice for stability in
+infinite dimension, and that five suffice for stability under the
+hypotheses of Theorem~\ref{t:main}. They asked whether three or four
+suffice. In their finite-dimensional probabilistic estimate, one
+constraint per coordinate per setting competes with four real
+parameters per coordinate of a pair of complex vectors. The
+resulting exponent loses its leading term at four settings. We use
+an infinite-dimensional construction instead. The theorem gives
+no dimension-independent bound for four finite orthonormal bases.
+It concerns arbitrary unitaries, not specifically quadratures.
+Stable phase retrieval on subspaces of function spaces is studied,
+for example, in \cite{FOPT}; here each setting separately must map
+onto the full target $L^2$.
+
+\subsection{Reduction}
+It suffices to construct unitaries $V_j$ from a common separable
+infinite-dimensional $\HH$ onto four non-atomic separable probability
+$L^2$ spaces such that
+\begin{equation}\label{e:separate}
+ \inf_{\|f\|=\|g\|=1,\ f\perp g}
+ \max_j \big\||V_j f|^2-|V_jg|^2\big\|_1>0.
+\end{equation}
+Indeed, let $\eta>0$ denote this lower bound. The self-adjoint
+operator $ff^*-gg^*$ has nonzero spectrum contained in
+$\{a,-b\}$ for $a,b\ge0$, with zeros supplied if necessary.
+Write it as $app^*-bqq^*$ with $p,q$ orthonormal. The measured
+density difference in setting $j$ is then
+$a|V_jp|^2-b|V_jq|^2$, as seen by integrating over arbitrary
+measurable sets. Its maximal $L^1$ norm is at least $|a-b|$ and at
+least $(a+b)\eta/2-|a-b|$, hence at least $(a+b)\eta/4$.
+A calculation on the span of $f,g$ gives
+\[
+ a+b=\sqrt{(\|f\|^2+\|g\|^2)^2-4|\la f,g\ra|^2}
+ \ \ge\ d(f,g)\sqrt{\|f\|^2+\|g\|^2}.
+\]
+The density difference in $L^1$ is bounded above by the modulus
+difference in $L^2$ times $\|f\|+\|g\|$. Finally, nonzero separable
+non-atomic $L^2$ spaces admit modulus-preserving unitary
+identifications \cite[Lemma 1]{LOPT}. Use them to identify the four
+targets with the desired space, then compose all four maps on the
+right with the inverse of the first. The zero space is trivial.
+
+\subsection{Idea of the proof}
+Label an orthonormal basis with four colors. In view $j$, each
+coordinate of color different from $j$ supplies an independent
+complex Gaussian. The coordinates of color $j$ fill the orthogonal
+complement with functions of earlier Gaussians. For a pair of vectors
+we cut the basis into an old part and a small tail. In each view
+the Gaussian part of the tail is independent of the old field.
+Near equality of the two moduli constrains the tail to a real
+tangent hyperplane, with normal determined by the old field.
+After normalizing the common two-by-two tail covariance to $I$,
+the sum of the four Gaussian energies is $6$ before perturbation.
+Each tangent estimate allows at most $3/2$, leaving no slack.
+
+The equality case prescribes the remaining coefficients by a
+matrix recursion. Certain paths through the labels give matrix
+products in different orders. Sections~\ref{s:words}--\ref{s:final}
+specify two small rotations that detect the algebraic dependencies
+of these products and force the sum of the Gaussian energies
+strictly above its allowed value. We first prove the needed rigidity
+for general small rotations. This separation of the analytic and
+algebraic parts also explains why the errors in the tangent bound
+itself must be smaller than the rotation size.
+
+\section{A graded Gaussian basis}\label{s:labels}
+Throughout, $z$ denotes a standard circular complex Gaussian with
+$\E|z|^2=1$. For a countable product of such variables we use the
+usual real-valued tensor Hermite basis: normalized real Hermite
+polynomials in the real and imaginary coordinates, including $1$.
+Its completeness follows from polynomial density for the Gaussian
+law and density of the finite-coordinate functions. For instance,
+orthogonality to all polynomials in finite dimension makes all
+derivatives at zero of the entire Laplace transform of the function
+times Gaussian measure vanish. We also use a one-variable basis
+obtained by replacing the two real degree-one elements by $z,\bar z$,
+without changing the higher degrees.
+
+We construct a countable set $\I$ of labels $e$, each with color
+$\col(e)\in\{1,2,3,4\}$ and a positive integer weight $w(e)$.
+Order labels by increasing weight, breaking ties arbitrarily once
+each weight is constructed. Write $\B_j=\{e:\col(e)=j\}$,
+and $\HH=\ell^2(\I;\C)$. In view $j$ the variables $z_e$ for
+$e\notin\B_j$ are independent standard circular Gaussians on their
+product probability space $\Omega_j$. The subscript for the view
+is understood. Define the map $T_j:\HH\to L^2(\Omega_j)$ on the
+basis as follows:
+\begin{enumerate}
+\item Each $e\notin\B_j$ maps to $z_e$.
+\item A single label of color $j$ and weight one maps to $1$.
+\item For $e\notin\B_j$, let $\chi$ be any real tensor Hermite
+basis element on variables with index strictly less than $e$ in
+this view. Let $\psi$ be any nonconstant element of the modified
+one-variable basis, of degree $r$. Supply a label of color $j$
+mapping to
+\begin{equation}\label{e:product}
+ \chi\,\psi(z_e),\qquad
+ w=1+r w(e)+\sum_{v<e} \deg_v(\chi)\,w(v),
+\end{equation}
+except for $\chi=1,\ \psi(z)=z$, already covered by the first rule.
+Here $\deg_v$ is total degree in the two real coordinates.
+\end{enumerate}
+This is an induction on weight: only strictly smaller weights are
+used in the third rule, and there are only finitely many labels at
+each weight. We use exactly these labels, one for each listed
+choice in the second and third rules for each color. The product
+basis organized by its largest nonconstant index shows that each
+$T_j$ is unitary onto $L^2(\Omega_j)$.
+
+Let $P_j$ be coordinate projection onto $\ell^2(\B_j)$. The term
+\emph{Gaussian part} will always refer to the span of $z_e$,
+$e\notin\B_j$, not including $\bar z_e$. Thus it corresponds to
+$I-P_j$. A label in \eqref{e:product} with $\psi(z)=z$ is called
+a child of $e$ in view $j$ with factor $\chi$, and denoted
+$[j,\chi;e]$. Such a child requires $\chi\ne1$. Its parent,
+factor and color are uniquely determined by the label.
+
+\subsection{Perturbations and notation}
+We will use
+\[
+ V_j=T_j R_j,\qquad R_j\ \text{unitary and preserving each weight}.
+\]
+For now consider a sequence indexed by $n\to\infty$, with
+$\|R_j-I\|=O(n^{-1})$. Suppress $n$ from the notation.
+Projection onto any set of weights commutes with all $R_j$.
+For arrays $x=(x_e)$ with entries in $\C^d$, $d=1$ or $2$, write
+\[
+ [x]=\sum_e x_e x_e^*,\qquad
+ \|x\|^2=\tr[x].
+\]
+Operators on the labels act componentwise. For a field $W$ the
+corresponding second-moment matrix is $\E WW^*$, without subtraction
+of the mean. In particular $\E(V_jx)(V_jx)^*=[x]$.
+
+A cut at weight $m$ separates old labels $w<m$ from tail labels
+$w\ge m$. In view $j$, an old field depends only on the old
+variables $z_e$, $w(e)<m$. The Gaussian part of a tail is a
+proper complex Gaussian vector independent of the old variables
+(proper means that its unconjugated second moments are zero).
+We repeatedly use
+\begin{equation}\label{e:count}
+ \sum_{j=1}^4 [(I-P_j)R_j x]=3[x]+O(n^{-1}\|x\|^2),
+\end{equation}
+since every label contributes to three Gaussian parts before
+rotation. Constants implicit in $O(\cdot)$ are independent of
+the cut.
+
+\section{Selecting a tail}\label{s:cut}
+
+\subsection{A small-value estimate}
+We record a device for handling sets where the field itself is
+close to zero. Let $Z=Z_0+tW$ in $\C^d$ in one view, $Z_0$ old,
+$\|W\|_{L^2}\le C$, and let $D$ be a centered Gaussian vector
+independent of the old variables, $\|D\|_{L^4}\le C$. For $R\ge2$
+suppose
+\begin{equation}\label{e:shell}
+ \PP\{t/R\le |Z|\le R^2t\}\le R^{-8}.
+\end{equation}
+On $S=\{|Z_0|\le Rt\}$ one has
+\begin{equation}\label{e:small}
+ \big\|\E\,\id_S W D^*\big\|=O(R^{-1}).
+\end{equation}
+In fact one can replace $W$ by $Z/t$ inside this expectation.
+Where $|Z|<t/R$ the estimate is direct. On the remainder of $S$
+the probability is $O(R^{-4})$, by \eqref{e:shell} and the
+second-moment bound for $W$ on $|Z|>R^2t$. Use
+$|Z|/t\le |W|+R$ there and H\"older's inequality with $D$ in
+$L^4$. This proves \eqref{e:small}.
+
+Here is how such scales will be selected. Write $t_m$ for the norm
+of a tail at weight $m$. If $t_{m+1}/t_m$ stays above a fixed
+positive number while $t_m$ is in a specified range and above
+its lower endpoint, then successive cuts can be chosen with
+$t_m$ decreasing by a factor between $R^4$ and a fixed multiple of
+$R^4$. Indeed take the first crossing of the previous scale divided
+by $R^4$. The intervals $[t_m/R,R^2t_m]$ at those selected cuts are
+disjoint. Among more than $4R^8$ such intervals one satisfies
+\eqref{e:shell} simultaneously for four given fields. This argument
+uses only probabilities, not bounds on the densities of the fields.
+
+\begin{lemma}[Dispersion]\label{l:scalar}
+For any sequence of scalar unit vectors $h\in\HH$ and any
+$a=a_n\downarrow0$,
+\[
+ \liminf_{n\to\infty}\sum_{j=1}^4\PP\{|V_j h|>a\}\ge3.
+\]
+\end{lemma}
+\begin{proof}
+Pass to a subsequence realizing the lower limit. For $t_m$ the
+tail norms of $h$, first suppose there are cuts along a further
+subsequence with $t=t_m\ge\sqrt a$ and $t_{m+1}=o(t)$.
+Condition on the old variables. The contribution through weight
+$m$ is a predictable term plus a Gaussian from weight $m$:
+the color-$j$ labels of weight $m$ use only old variables. In at
+least three views the Gaussian has variance bounded below by a
+fixed positive multiple of $t^2$, passing to a subsequence if
+needed. Indeed the four variances divided by $t^2$ are at most
+one and sum to $3+o(1)$ by \eqref{e:count}. In these views the
+probability of modulus at most $a$ tends to zero, by the uniform
+small-ball bound for a shifted complex Gaussian and the $o(t)$
+remainder in $L^2$. Explicitly, enlarge $a$ by $\gamma t$, use
+Markov's inequality on the remainder and then let $\gamma\downarrow0$.
+
+Otherwise the ratios above are uniformly bounded below while
+$t_m\ge\sqrt a$. Choose $R\to\infty$ sufficiently slowly, for
+example $R=(\log(1/a))^{1/20}$. There are more than $4R^8$
+separated scales between $\sqrt a$ and $1$, so choose a cut with
+$t=t_m$ satisfying \eqref{e:shell} in every view. Put $Z=V_jh$,
+$Z_0$ its old part, $W$ its tail divided by $t$, and $D$ the
+Gaussian part of $W$. Write $g_j=\E|D|^2=\E W\bar D$. Then
+$\|W\|_2=1$ and \eqref{e:small} gives
+\[
+ g_j\le \sqrt{g_j\,\PP(S^c)}+o(1).
+\]
+Here we used the independence of $D$ and $S$. Moreover
+$\PP(S^c)\le\PP\{|Z|>a\}+o(1)$ since $a/t\to0$ and $\|W\|_2=1$.
+Thus $g_j\le\PP\{|Z|>a\}+o(1)$. Sum using \eqref{e:count}.
+\end{proof}
+
+\subsection{Pairs with nearly equal data}
+For the rest of the analytic argument suppose that orthogonal unit
+vectors $f,g\in\HH$ satisfy
+\begin{equation}\label{e:eps}
+ Z_j=\binom{V_j f}{V_j g},\qquad
+ \max_j\E|\qf(Z_j)|\le\eps_n=\exp(-n^{200}),\qquad
+ \qf(z)=z^*Jz,\quad J=\operatorname{diag}(1,-1).
+\end{equation}
+The fast rate is available if \eqref{e:separate} fails. The specific
+exponents simply allow many choices of cut.
+
+\begin{lemma}[No collapse in one view]\label{l:collapse}
+Along such a sequence,
+\[
+ \liminf_n\ \min_{\substack{1\le j\le4\\ |c|=1,\ c\in\C^2}}
+                  \E |c^*Z_j|>0 .
+\]
+\end{lemma}
+\begin{proof}
+Otherwise pass to a subsequence with $j$ fixed and
+$H_j=V_jh=c^*Z_j$ tending to zero in $L^1$. Write $h'$ for
+the orthogonal mate corresponding to a unit $c'\perp c$,
+$H'_k=V_kh'$. The projection of $H_j$ onto the Gaussian part
+tends to zero in $L^2$: its norm is a supremum of pairings
+with standard Gaussians, controlled by the $L^{4/3}$ norm of
+$H_j$, which tends to zero by interpolation. Thus
+$\|P_j h\|\to1$, since $R_j$ tends to $I$.
+
+If also $H'_j\to0$ in $L^1$ along a further subsequence, then
+both $f,g$ concentrate on color $j$ in coefficient norm. In every
+other view their images would be $o(1)$ in $L^2$ from a proper
+Gaussian pair with covariance tending to $I$, contradicting
+\eqref{e:eps}. Thus $\E|H'_j|$ is bounded below. As
+$Z_j=cH_j+c'H'_j$, the inequality $\||Z_{j,1}|-|Z_{j,2}|\|_2^2
+\le\E|\qf(Z_j)|$ implies
+$|c'_1|-|c'_2|\to0$, and likewise for $c$. Choosing the phase of
+$c'$ so that $c^*Jc'\ge0$, we have $c^*Jc'\to1$. Expansion of
+\eqref{e:eps} now gives
+\[
+ \E|\Rea(\overline{H_k}H'_k)|\longrightarrow0
+ \qquad(k\ne j).
+\]
+
+In each such view $H_k$ is $o(1)$ in $L^2$ from a standard Gaussian
+$X$ in the Gaussian part. Write $Y$ for the projection of $H'_k$
+onto this part. Its covariance with $X$ tends to zero, so by
+subtracting an $o(1)$ term we can use a proper Gaussian $Y_0$
+independent of $X$. Put $u=X/|X|$. Then
+$\Rea(\bar u H'_k)\to0$ in probability, hence in $L^{4/3}$ by
+the $L^2$ bound. In the real inner product against $H'_k$ we can
+therefore replace $Y_0$ by $Y_0-u\Rea(\bar uY_0)$ up to $o(1)$.
+The new vector has squared norm $\|Y_0\|_2^2/2$ by independence
+and circularity. Thus
+$\|Y\|_2^2\le\|Y\|_2/\sqrt2+o(1)$, so each $k\ne j$ has Gaussian
+energy at most $1/2+o(1)$ for $h'$. Together with the trivial
+bound of one in view $j$ this contradicts \eqref{e:count}.
+\end{proof}
+
+\begin{lemma}[Cuts for pairs]\label{l:paircut}
+Put $t_m^2=\sum_{w(e)\ge m}(|f_e|^2+|g_e|^2)$. With $R=n^8$
+there is, for all large $n$, a cut $m$ at which
+\begin{equation}\label{e:paircut}
+ e^{-n^{150}}\le t=t_m\le 1/R
+\end{equation}
+and \eqref{e:shell} holds for all $Z_j$.
+\end{lemma}
+\begin{proof}
+We exclude any subsequence with $t_m\ge e^{-n^{150}}$ and
+$t_{m+1}/t_m\to0$. Dropping the part after weight $m$ costs
+$o(t_m)$ in the $L^1$ norm of the signed intensity by
+Cauchy--Schwarz. In at least one view this leaves a field
+$Z_0+t_m Y$, with $Z_0$ measurable in the old variables (including
+in $Z_0$ the color-$j$ part at weight $m$) and $Y$ an independent
+proper Gaussian with covariance $G$ of trace bounded below, by
+\eqref{e:count}. Take the view fixed on a subsequence. We have
+\[
+ \E\big|\qf(Z_0)+2t_m\Rea(Z_0^*JY)+t_m^2\qf(Y)\big|=o(t_m).
+\]
+Write $Y=G^{1/2}\zeta$ in law, with $\zeta$ standard in $\C^2$.
+The $L^1$ norm of a real polynomial of degree at most two in
+$\zeta$ controls every coefficient by finite dimensionality.
+Conditioning on $Z_0$ therefore gives
+\[
+ \E |G^{1/2}JZ_0|+t_m\|G^{1/2}JG^{1/2}\|=o(1).
+\]
+Consequently $\E|G^{1/2}J Z_j|=o(1)$ for the full field. Testing
+along a unit eigenvector for the largest eigenvalue of $G$ now
+contradicts Lemma~\ref{l:collapse}.
+The ratios are thus uniformly bounded below on the indicated range.
+The separated-scale argument before Lemma~\ref{l:scalar} applies,
+since $n^{150}/\log n$ grows faster than $R^8$.
+\end{proof}
+
+\section{A common covariance}\label{s:cov}
+At the selected cut, use the notation
+\[
+ y_e=t^{-1}(f_e,g_e)^{\mathsf T}\id_{\{w(e)\ge m\}},
+ \qquad K=[y],\qquad \tr K=1,\qquad Z_j=Z_{0,j}+tV_jy.
+\]
+Here $Z_{0,j}$ is the old field.
+
+\begin{lemma}\label{l:K}
+The smallest eigenvalue of $K$ is bounded away from zero.
+\end{lemma}
+\begin{proof}
+Otherwise pass to a subsequence with $K\to cc^*$ for a unit column
+$c\in\C^2$. Then $V_jy=cW_j+o_{L^2}(1)$, where
+$W_j=c^*V_jy$ and $\|W_j\|_2\to1$. Write $D_j$ for the Gaussian
+part of $W_j$ and $g_j=\E|D_j|^2$. In particular
+$\sum_j g_j=3+o(1)$. Put $H_{0,j}=c^*JZ_{0,j}$. Write $\E_0$ for conditional
+expectation given the old variables of the view in use. Expanding
+\eqref{e:eps}, the term $\qf(Z_{0,j})$ disappears under $I-\E_0$.
+Using $t\to0$, $\eps_n/t\to0$ and Cauchy--Schwarz for the
+$o_{L^2}(1)$ error gives
+\[
+ \E|\Rea(\overline{H_{0,j}}\,(W_j-\E_0W_j))|=o(1).
+\]
+Take $s\downarrow0$ slowly enough that the last expectation is
+$o(s)$ and $t=o(s)$. On $E_j=\{|H_{0,j}|>s\}$ put
+$u_j=H_{0,j}/|H_{0,j}|$ and set it to zero elsewhere.
+Then $\Rea(\bar u_j(W_j-\E_0W_j))$ tends to zero in $L^1$, hence
+in $L^{4/3}$. As in Lemma~\ref{l:collapse}, we may therefore
+remove $u_j\Rea(\bar u_j D_j)$ when pairing $D_j$ with $W_j$
+in the real inner product: this removed term has conditional
+mean zero, so its pairing with $\E_0 W_j$ vanishes exactly.
+Since $D_j$ is independent of the old variables,
+\[
+ g_j\le \sqrt{g_j(1-\PP(E_j)/2)}+o(1),
+ \qquad g_j\le 1-\PP(E_j)/2+o(1).
+\]
+Apply Lemma~\ref{l:scalar} to the scalar unit vector with images
+$c^*JZ_j$, at threshold $2s$. The difference from $H_{0,j}$ is
+$O(t)$ in $L^2$, so $\sum_j\PP(E_j)\ge3-o(1)$. This gives
+$\sum_jg_j\le5/2+o(1)$, a contradiction.
+\end{proof}
+
+\section{A sharp tangent estimate}\label{s:tangent}
+Normalize the coefficients by
+\[
+ x_e=K^{-1/2}y_e,\quad [x]=I,\quad
+ W_j=V_jx,\quad D_j=T_j(I-P_j)R_jx,\quad
+ G_j=\E D_jD_j^* .
+\]
+Thus $Z_j=Z_{0,j}+tK^{1/2}W_j$, $\E W_jW_j^*=I$,
+$\E W_j D_j^*=G_j$ and $0\le G_j\le I$. In particular
+\eqref{e:count} gives $\sum_j\tr G_j=6+O(n^{-1})$.
+
+We first give the linear algebra behind the estimate. For a random
+unit column $\xi\in\C^2$ choose a deterministic Hermitian matrix
+$\Lambda$ satisfying
+\begin{equation}\label{e:brouwer}
+ \tfrac12 I\le\Lambda\le I,\qquad
+ \Lambda=I-\tfrac12\E
+ \frac{\Lambda^{-1/2}\xi\xi^*\Lambda^{-1/2}}
+      {\xi^*\Lambda^{-1}\xi}.
+\end{equation}
+The right side is a continuous self-map of the compact convex matrix
+interval, so Brouwer's theorem applies. We have $\tr\Lambda=3/2$.
+Write
+\begin{equation}\label{e:MN}
+ u=\frac{\Lambda^{-1}\xi}{\sqrt{\xi^*\Lambda^{-1}\xi}},
+ \quad M=\Lambda^{-1}-\tfrac12uu^*,\quad
+ A=M-I,\quad N=-\tfrac12uu^{\mathsf T}.
+\end{equation}
+Equation \eqref{e:brouwer} gives $\E M=I$, so $\E A=0$.
+All these matrices are uniformly bounded.
+
+In the real inner product with squared norm $|v|_\Lambda^2=v^*\Lambda v$,
+the projection of $\Lambda^{-1}D$ onto the hyperplane
+$\Rea(\xi^*v)=0$ is
+\begin{equation}\label{e:project}
+ L(D)=M D+N\bar D=\Lambda^{-1}D-u\Rea(u^*D).
+\end{equation}
+For a centered proper Gaussian $D$ independent of $\xi$ with
+covariance $G$,
+\begin{equation}\label{e:projenergy}
+ \E|L(D)|_\Lambda^2=\E\Rea(L(D)^*D)=\tr G .
+\end{equation}
+Indeed the term containing $N$ has zero expectation by properness.
+
+\begin{proposition}[Rigidity]\label{p:rigidity}
+In each view there are matrices $A_j,N_j$ as in \eqref{e:MN},
+measurable in the old variables, with
+\begin{align}
+ \tr G_j&\le 3/2+o(n^{-1}),\label{e:sharp}\\
+ \tr G_j&\longrightarrow 3/2,\qquad
+ W_j-D_j=A_jD_j+N_j\overline{D_j}+o_{L^2}(1).\label{e:recur}
+\end{align}
+Moreover the least singular values of all the $A_j$ are bounded
+below uniformly, for large $n$, almost surely.
+\end{proposition}
+\begin{proof}
+Suppress $j$. Take $\xi=K^{1/2}JZ_0/|K^{1/2}JZ_0|$
+whenever defined and any fixed unit column otherwise. On
+$S^c=\{|Z_0|>Rt\}$ the denominator is at least $cRt$ for some
+$c>0$ by Lemma~\ref{l:K}. Apply $I-\E_0$ to the identity
+\[
+ \qf(Z)=\qf(Z_0)+2t\Rea(Z_0^*JK^{1/2}W)+t^2\qf(K^{1/2}W).
+\]
+Since the first term is old and $\|I-\E_0\|_{L^1\to L^1}\le2$,
+\eqref{e:eps} gives
+\begin{equation}\label{e:tan}
+ \E\,\id_{S^c}|\Rea(\xi^*(W-\E_0W))|
+ \ \lesssim\ \frac{\eps_n}{Rt^2}+\frac{1}{R}\E|W|^2
+ \ \lesssim\ R^{-1}.
+\end{equation}
+In \eqref{e:small} the actual tail is $K^{1/2}W$. Multiplying
+by the bounded matrix $K^{-1/2}$ therefore gives
+$\|\E\id_S W D^*\|=O(R^{-1})$.
+Use \eqref{e:project} with $\Lambda$ from \eqref{e:brouwer}.
+In the expectation of
+$\id_{S^c}\Rea(W^*(D-\Lambda L(D)))$, we can replace $W$ by
+$W-\E_0W$ since $D-\Lambda L(D)$ has conditional mean zero.
+The absolute value of the new integrand is bounded by a constant
+times $\id_{S^c}|\Rea(\xi^*(W-\E_0 W))|\,|D|$.
+Its expectation is $O(R^{-1/2})$: split at $|D|=\sqrt R$
+and use \eqref{e:tan} on the first part, Cauchy--Schwarz and the
+uniform fourth moment of $D$ on the second. Thus
+\[
+ \E\,\id_{S^c}\Rea(W^*\Lambda L(D))=\tr G+O(R^{-1/2}).
+\]
+By \eqref{e:projenergy} this is equivalent to
+\begin{equation}\label{e:residual}
+ \E|W-\id_{S^c}L(D)|_\Lambda^2
+       +\E\,\id_S|L(D)|_\Lambda^2
+ =3/2-\tr G+O(R^{-1/2}).
+\end{equation}
+This proves \eqref{e:sharp}, as $R=n^8$. The sum of the traces
+tends to six, so each tends to $3/2$. Both terms on the left of
+\eqref{e:residual} vanish in the limit, proving \eqref{e:recur}.
+
+For the final assertion first note that $\E\xi\xi^*$ is bounded
+below by a positive multiple of $I$. In fact for any unit $v$,
+\[
+ \big(\E|v^*K^{1/2}JZ_0|\big)^2
+ \le (\E|K^{1/2}JZ_0|^2)(\E|v^*\xi|^2).
+\]
+The left side is bounded below by Lemmas~\ref{l:collapse} and
+\ref{l:K}, since $Z_0$ is $o(1)$ in $L^2$ from $Z$. Now
+\eqref{e:brouwer} implies $I-\Lambda\ge c'I$ uniformly, and
+$\tr\Lambda=3/2$ implies $\Lambda\ge(1/2+c')I$.
+Set $B=\Lambda^{-1}-I>0$. Since $u^*\Lambda u=1$,
+\[
+ \tfrac12 u^* B^{-1}u
+ =\tfrac12 u^*\Lambda(I-\Lambda)^{-1}u
+ \ \ge\ \frac{1}{1-2c'}>1 .
+\]
+The determinant lemma applied to $A=B-uu^*/2$ gives a lower
+bound on $|\det A|$. Uniform boundedness of $A$ finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{c:root}
+The matrices $[P_jx]$ are uniformly positive definite for large $n$.
+\end{corollary}
+\begin{proof}
+Since $0\le G_j\le I$ and $\tr G_j\to3/2$, one has
+$G_j\ge (1/2-o(1))I$. By independence and properness,
+\eqref{e:recur} yields
+\[
+ [P_j R_jx]
+ =\E\big(A_jG_jA_j^*+N_j\overline{G_j}N_j^*\big)+o(1).
+\]
+The first term suffices by Proposition~\ref{p:rigidity}.
+Finally $\|R_j-I\|\to0$.
+\end{proof}
+
+\section{Products along paths}\label{s:words}
+The fields $A_j$ have mean zero and depend only on old variables.
+In the real tensor Hermite basis of those variables, write
+\[
+ A_j=\sum_{\chi\ne1} A_{j,\chi}\chi,\qquad
+ \sum_{\chi\ne1}\|A_{j,\chi}\|_{\rm HS}^2=O(1).
+\]
+Use the analogous expansion of $N_j$, including its constant
+term. A factor is old if it uses only variables with weight less
+than $m$. In formulas below the old factors for view $j$ are
+taken in that view's basis.
+
+\begin{lemma}[Recursion on labels]\label{l:coeff}
+In $\ell^2$ norm on the indicated indices one has
+\begin{equation}\label{e:edge}
+ x_{[j,\chi;e]}= A_{j,\chi}x_e+o_{\ell^2}(1)
+ \qquad(w(e)\ge m,\ e\notin\B_j,\ \chi\ne1\text{ old}).
+\end{equation}
+Among all children $[j,\chi;e]$ in the tail, those with parent
+below the cut or factor not old have total squared coefficient
+norm $o(1)$.
+\end{lemma}
+\begin{proof}
+Replacing $R_jx$ by $x$ in \eqref{e:recur} costs $o(1)$ in $L^2$,
+also after multiplication by the bounded matrix fields. The left
+side is now the color-$j$ part. On the right, the part
+$A_j T_j(I-P_j)x$ uses precisely the product labels in
+\eqref{e:edge}, as the largest nonconstant coordinate is the fresh
+$z_e$. The conjugate term has largest-coordinate factor $\bar z_e$,
+orthogonal to every child with leading factor $z_e$.
+Parseval's identity gives both assertions.
+\end{proof}
+
+We describe paths in the full basis, without reference to a cut.
+Start with any root label $e$ of color $1$. A path uses an ordered
+list of slots $(j,\chi)$, each consisting of a color and a
+nonconstant real tensor Hermite factor for that view using
+only variables of weight strictly less than $w(e)$. Apply the
+child operation successively, with the \emph{rightmost} slot used
+first. We require the rightmost color to differ from $1$ and
+successive colors to differ. Then the path is legal and its
+terminal label is uniquely parsed back through any specified
+number of steps. The weight of the terminal label is
+\begin{equation}\label{e:wt}
+ w(e)+\sum_{\rm slots}
+       \left(1+\sum_v \deg_v(\chi)\,w(v)\right).
+\end{equation}
+In particular changing the order of the slots preserves weight.
+
+\begin{lemma}[Path evaluation]\label{l:path}
+Fix a legal word of colors of fixed length. Sum over all roots
+of color $1$ and all allowed factor assignments to its slots.
+For roots in the tail and old factors, the terminal coefficient
+is the product of the matrices $A_{j,\chi}$ in word order applied
+to $x_e$, with an error $o(1)$ in $\ell^2$ norm. All other
+terminal coefficients together have $\ell^2$ norm $o(1)$.
+\end{lemma}
+\begin{proof}
+For a given word and length the map from root and factor list to
+terminal label is injective, by unique parsing. Along the first
+class of paths iterate \eqref{e:edge}. In $\ell^2$ norm a one-step
+multiplication over all possible old factors costs at most
+$(\sum_\chi\|A_{j,\chi}\|_{\rm HS}^2)^{1/2}$, uniformly bounded.
+The accumulated error for fixed length is therefore $o(1)$.
+For the other paths recall that $x$ is zero below the cut.
+A path starting below it and ending in the tail has a first
+crossing edge, whose child coefficient belongs to the negligible
+set in Lemma~\ref{l:coeff}. Likewise any edge in the tail with
+a non-old factor has negligible child coefficients. Use the
+last such exceptional edge on a path, then the same bounded
+multiplication estimate through the remaining steps. The unique
+parsing bounds the squared sum of errors at every fixed step.
+\end{proof}
+
+We will use the following consequence. Take several legal words
+that permute the same list of \emph{named} slots. Assign one
+factor to each named slot, using the same assignment in every
+word. For each word, form its terminal coefficient. For any fixed
+real linear combinations of these coefficients, say $Y$ and $Y'$,
+sum $\Rea(Y^*Y')$ over all roots of color $1$ and allowed factor
+assignments. Up to $o(1)$, this gives
+\begin{equation}\label{e:evaluate}
+ \E\Rea\tr\!\left(\mathcal Y^*\mathcal Y'\,[P_1x]\right),
+\end{equation}
+where $\mathcal Y,\mathcal Y'$ are the same linear combinations
+of matrix words, assigning to each named slot an \emph{independent
+copy} of the random matrix $A_j$ for its color. To see this,
+apply Lemma~\ref{l:path} to each word and use Cauchy--Schwarz.
+For a tail root all old factors are allowed. The resulting sum
+over factors is exactly Parseval's identity on a product with one
+independent coordinate space per named slot: the words use each
+slot once and real basis functions commute with matrices.
+Constant factors give zero coefficients since $\E A_j=0$.
+Summing the remaining root pairings gives \eqref{e:evaluate}.
+Independence here is a way of evaluating sums of tensor
+coefficients, not an assumption on the original measurements.
+
+\section{A rotation from a matrix identity}\label{s:rotation}
+The commutator of two matrices is denoted by $[X,Y]=XY-YX$,
+distinguished by its two arguments from the second moment $[x]$
+of an array. Use a block $X$ of colors $(1,3)$ and a block $Y$
+of colors $(2,3)$. A block denotes the product of the two matrices
+in its slots. Use separate named slots for every named block, even
+for blocks having the same colors. A product of blocks is always
+a legal word: its rightmost color is $3$ and its leftmost color
+is either $1$ or $2$.
+
+We use two polynomials in blocks. The short one, of word length
+four in the individual slots, is
+\[
+ P^{(4)}=XY-YX.
+\]
+For the long one use two $X$-blocks $X_1,X_2$, two $Y$-blocks
+$Y_1,Y_2$, and a further $X$-block $Z$. Set
+\begin{equation}\label{e:pi}
+ C_h=[X_h,Y_h],\qquad
+ P^{(10)}=[C_1 C_2+C_2 C_1,Z].
+\end{equation}
+Each monomial in either polynomial uses every one of its named
+slots exactly once. Split each polynomial as $P=P_1+P_2$ according
+to the leftmost color of the monomial (only here $P_1,P_2$ denote
+polynomial parts, not coordinate projections). For example
+\[
+ P^{(4)}_1=XY,\qquad P^{(4)}_2=-YX,\qquad
+ P^{(10)}_2=(-Y_1X_1 C_2-Y_2X_2 C_1)Z.
+\]
+
+\begin{lemma}\label{l:pi}
+For two-by-two matrices $P^{(10)}=0$. Let the slots of each
+polynomial be independently sampled from three laws of invertible
+two-by-two matrices, one law per color, with compact support
+consisting of invertible matrices. For a positive definite matrix
+$B$ put
+\[
+ \Phi_d=\E\Rea\tr\left((P^{(d)}_1)^*P^{(d)}_2 B\right),
+ \qquad d=4,10 .
+\]
+Then $\Phi_{10}\le0$, and $\Phi_{10}=0$ implies $\Phi_4<0$.
+\end{lemma}
+\begin{proof}
+Each $C_h$ is traceless. A traceless two-by-two matrix has scalar
+square by Cayley--Hamilton. Apply this to $C_1+C_2,C_1,C_2$:
+$C_1 C_2+C_2 C_1$ is scalar, proving the identity. Consequently
+$\Phi_{10}=-\E\|P^{(10)}_2 B^{1/2}\|_{\rm HS}^2$. If this is zero,
+$P^{(10)}_2$ vanishes on the entire product of the slot supports,
+by continuity. In particular we can repeat samples to set
+$X_1=X_2=Z=X$ and $Y_1=Y_2=Y$ for any admissible $X,Y$. Then
+\[
+ 0=-2YX[X,Y]X .
+\]
+Invertibility implies $XY=YX$. Thus
+$\Phi_4=-\E\|XYB^{1/2}\|_{\rm HS}^2<0$.
+\end{proof}
+
+\subsection{The operators}
+Return to the full set of labels. For either polynomial, a
+configuration consists of a color-$1$ root and a choice of allowed
+factors for its named slots, as in Section~\ref{s:words}. Replace
+each monomial by the unit basis vector at its terminal label and
+retain the coefficient of the monomial. Sum separately for
+terminal colors $1,2$, obtaining real finitely supported columns
+$p,q$, respectively. For $d=4,10$ define
+\begin{equation}\label{e:K}
+ \mathcal K_d=\sum_{\text{configurations of }P^{(d)}}(p q^*-q p^*).
+\end{equation}
+These are bounded skew-adjoint operators preserving each weight.
+Indeed \eqref{e:wt} places all terms of one configuration in a
+single weight. For each monomial a terminal label uniquely determines
+its root and all factors by parsing $d$ times. Thus each row and
+column sees only a bounded number of summands and has uniformly
+bounded absolute sum. This argument includes coincidences when
+different monomials give the same terminal label.
+
+For any normalized tail array $x$ as above put
+\[
+ \Psi_d(x)=\sum_{\text{configurations of }P^{(d)}}
+       \Rea\big((p^*x)^*(q^*x)\big),
+ \qquad p^*x=\sum_e\bar p_e x_e\in\C^2.
+\]
+In particular $\Psi_d$ is bounded uniformly on $\|x\|^2=2$.
+Equation \eqref{e:evaluate} gives, under \eqref{e:eps},
+\begin{equation}\label{e:Psi}
+ \Psi_d(x)=\Phi_d+o(1)
+\end{equation}
+with $B=[P_1x]$ (coordinate projection), and the three matrix
+laws of Proposition~\ref{p:rigidity}. Crucially, the operators
+\eqref{e:K} are fixed independently of the cut, the input vectors
+and these laws.
+
+\section{Proof of Theorem~\ref{t:main}}\label{s:final}
+For $0<\tau\le1$ and a positive integer $n$ take
+\begin{equation}\label{e:rot}
+ \mathcal K=\mathcal K_{10}+\tau\mathcal K_4,\qquad
+ R_1=\exp(\mathcal K/n),\quad R_2=\exp(-\mathcal K/n),\quad
+ R_3=R_4=I.
+\end{equation}
+These rotations satisfy the hypotheses of Section~\ref{s:labels}
+uniformly in $\tau$. We show that for some fixed $\tau$ and
+all sufficiently large $n$ the settings $V_j=T_j R_j$ satisfy
+\eqref{e:separate}.
+
+Suppose otherwise. For each fixed $\tau$ we may pass to arbitrarily
+large $n$ with \eqref{e:eps}. Apply the preceding results, in
+particular \eqref{e:sharp}. Since $[x]=I$, we obtain
+\begin{equation}\label{e:firstvariation}
+ \sum_j \|P_jR_j x\|^2-\sum_j\|P_jx\|^2
+       =6-\sum_j\tr G_j\ \ge\ -o(n^{-1}).
+\end{equation}
+On the other hand the left side is
+\[
+ \frac4n\big(\Psi_{10}(x)+\tau\Psi_4(x)\big)+O(n^{-2}).
+\]
+Indeed $p$ has color $1$ and $q$ has color $2$, so the term
+$p q^*$ in the first rotation and $q p^*$ in the second give
+equal real pairings. The norm remainder is uniform since $\mathcal K$
+is bounded. It follows from \eqref{e:Psi} that
+\begin{equation}\label{e:limit}
+ \Phi_{10}+\tau\Phi_4\ \ge\ -o(1).
+\end{equation}
+
+For clarity, take the limits in two steps. First, for each
+$\tau=1/k$ with $k$ a positive integer, extract a limit of the
+three matrix laws and the matrix $B$ as $n\to\infty$ along the
+failing settings. This is possible by uniform boundedness in finite
+dimension, taking weak limits of probability measures on compact
+sets. Products and the expectations in Lemma~\ref{l:pi} pass to
+the limit by continuity. Each limiting triple is supported on
+invertible matrices and has $B$ positive definite, by
+Proposition~\ref{p:rigidity} and Corollary~\ref{c:root}. At this
+first limit,
+\[
+ \Phi_{10}+\tfrac1k\Phi_4\ge0,\qquad
+ \Phi_{10}\le0,\qquad \Phi_4\ge0.
+\]
+Next let $k\to\infty$, extracting a convergent subsequence of
+these limiting data. Its limit still has the same invertibility
+and positivity properties. Indeed select for each $k$ an actual
+instance of \eqref{e:eps} with $n\ge k$ and data within $1/k$
+of its first limit in any metric for weak convergence on the common
+compact set, together with matrix norm for $B$. The analytic
+results apply to this diagonal sequence: the rotations are
+$O(n^{-1})$ uniformly, and the same selected cuts are admissible.
+Thus the singular values and eigenvalues in question are bounded
+away from zero along the diagonal.
+Boundedness of $\Phi_4$ now gives $\Phi_{10}=0$ and $\Phi_4\ge0$
+at the second limit. This contradicts Lemma~\ref{l:pi}, proving
+\eqref{e:separate} and hence Theorem~\ref{t:main}.
+
+\section*{Scope}
+The inverse Lipschitz constant and the parameters in
+\eqref{e:rot} are obtained by compactness. The proof gives neither
+a numerical reconstruction guarantee nor a finite-sample recovery
+algorithm. It establishes the four-setting assertion for complete
+modulus functions on non-atomic spaces. The three-setting question
+remains separate.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{FOPT}
+D. Freeman, T. Oikhberg, B. Pineau and M. A. Taylor,
+\emph{Stable phase retrieval in function spaces},
+\href{https://arxiv.org/abs/2210.05114}{arXiv:2210.05114}.
+\bibitem{LOPT}
+L. Liehr, D. Omer, B. Pineau and M. A. Taylor,
+\emph{Informational completeness for pure quantum states: minimality
+and stability}, preprint (2026),
+\href{https://arxiv.org/abs/2612.01251}{arXiv:2612.01251}.
+\end{thebibliography}
+\end{document}
+

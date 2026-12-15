@@ -51,7 +51,9 @@ supplies the remaining offsets. We attain the coefficient for all
 $M\le w\le 2M$ and for further families obtained from multiplicative
 characters, prime powers and weighted paths. Using published computations
 of finite logarithms, the results include all weights through $195$,
-and all two-channel weights through $390$.
+and all two-channel weights through $390$. For two channels we also
+show that the normalized maximum has an ordinary limit over all
+periods if and only if the weight is at most four.
 \end{abstract}
 \maketitle
 
@@ -159,6 +161,19 @@ structural statement below, Theorem~\ref{thm:equiv}, gives a necessary
 and sufficient packing condition for \eqref{eq:conj}. It isolates the
 part of the general conjecture left open by the sufficient conditions
 above.
+
+The distinction between a limsup and an ordinary limit is essential.
+
+\begin{theorem}\label{thm:limit}
+For $M=2$, the sequence $K(2,L,w)/L$ converges as $L\to\infty$
+if and only if $2\le w\le4$. In these cases its limit is
+$w/(w-1)^2$. More generally, for every fixed $M\ge2$ and all
+sufficiently large $w$, the sequence $\K/L$ does not converge.
+\end{theorem}
+
+Section~\ref{sec:period} proves Theorem~\ref{thm:limit}. In
+particular, the nonconvergence assertion at large weights does
+not require the conjectured value of the limsup.
 
 \section{Bounding the cost of a word}\label{sec:upper}
 
@@ -849,6 +864,395 @@ In both cases $B_i=SL/D+o(L)$ and $P_i=ML/(2TD)+o(L)$.
 Summing $B_i$ gives $SN$, hence $N=ML/D+o(L)$. Apply
 Theorem~\ref{thm:equiv}.
 \end{proof}
+
+\section{Dependence on the period}\label{sec:period}
+
+We now distinguish the limsup in \eqref{eq:conj} from the ordinary
+limit. We first derive a bound that applies even if no construction
+is known to attain $\cm$. We then prove the two-channel classification.
+
+\subsection{Primitive differences and a quantitative loss}
+
+Put
+\[
+ R=\prod_{\ell\le 2w,\ \ell\ {\rm prime}}\ell,\qquad
+ \vartheta=\frac{\varphi(R)}R,\qquad
+ J=R\operatorname{lcm}(1,\ldots,8^w).
+\]
+Throughout this subsection $L$ is a multiple of $J$. A diagonal
+difference is called \emph{primitive} if it is coprime to $R$.
+We count differences in sign pairs $\{x,-x\}$. The possible
+self-inverse difference $L/2$ is not primitive and will not occur
+in any row under consideration.
+
+\begin{lemma}\label{lem:primitive}
+Let $B\subseteq\Z_L$ have $1\le k=\abs B\le w$ and no nonzero
+difference of order at most $8^w$. Write
+\[
+ q=\frac{\abs{B-B}-1}{2}=k-1+\delta.
+\]
+Then $\delta$ is a nonnegative integer and at most $1+3\delta$
+of the $q$ sign pairs are primitive.
+\end{lemma}
+\begin{proof}
+The claim is immediate for $k=1$; assume $k\ge2$. The deletion
+of short orders and \eqref{eq:sumset} give integrality and
+nonnegativity. If $\delta\ge(k-1)/4$, at least $\lceil k/2\rceil$
+elements have the same parity. Their differences yield at least
+$\lceil k/2\rceil-1$ nonprimitive pairs by the proof of
+\eqref{eq:sumset} applied to this subset. The number of primitive
+pairs is then at most $\lfloor k/2\rfloor+\delta\le1+3\delta$.
+
+Suppose $\delta<(k-1)/4$. Translate and multiply by an integer
+$1\le m\le8^w$ as in Lemma~\ref{lem:rectify}, so that the row
+is represented by distinct integers in $(-L/8,L/8)$. Integer
+differences of this image correspond injectively to residues.
+Let $q'$ be the number of positive differences of the image.
+Then $k-1\le q'\le q$, since multiplication can identify pairs
+but cannot create new ones. Translate its minimum to zero and
+divide by the greatest common divisor $a$ of its differences,
+obtaining a set $X\subseteq[0,b]$ of $k$ integers containing
+$0,b$ and of greatest common divisor one.
+
+Let $Y$ be the image of $X$ in $\Z_b$. It generates $\Z_b$,
+contains zero and has size $k-1$. The projection of $X-X$ onto
+$Y-Y$ has at least $k$ elements in excess of one per fiber:
+$-b,0,b$ all map to zero, and for each $x\in X\setminus\{0,b\}$
+the differences $x,x-b$ are distinct lifts of its nonzero class.
+Consequently
+\[
+ \abs{Y-Y}\le 2q'+1-k<\tfrac32(k-1).
+\]
+If $Y-Y$ is proper, its stabilizer $H$ is proper and $Y$ meets
+$r\ge2$ cosets of $H$. Kneser's theorem gives
+$\abs{Y-Y}\ge(2r-1)\abs H\ge3\abs Y/2$, a contradiction.
+Thus $b\le2q'+1-k<2w$.
+
+Since $m\mid L$, all integer representatives after multiplication
+are multiples of $m$, and $m\mid a$. An original difference $z$
+mapping to $\pm aj$ with $1\le j\le b$ satisfies
+\[
+ z\equiv\pm(a/m)j\pmod{L/m}.
+\]
+Here $R\mid L/m$, so a primitive difference can map only to
+the pair for $j=1$. Even allowing all $q-q'$ identifications,
+at most $1+q-q'\le1+\delta$ original pairs are primitive.
+\end{proof}
+
+\begin{proposition}\label{prop:primitive}
+For every multiple $L$ of $J$ one has
+\[
+ \K\le
+ \left(\cm-\frac{M(\vartheta/2-\cm)}{3T-M}\right)L
+       +M\sum_{a=2}^{8^w}\varphi(a).
+\]
+In particular $\K/L$ has no ordinary limit if
+\begin{equation}\label{eq:theta}
+ \vartheta>\frac MT+\frac{6(M-1)}D .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Delete words with short-order diagonal differences as in
+Lemma~\ref{lem:primitive}. Write $C$ for the number of words left
+and $E$ for the sum of the $\delta$ in that lemma over all their
+nonempty rows. Let $V$ count the unused primitive sign pairs over
+all rows. Each $\delta$ contributes directly to the excess in
+\eqref{eq:cost}, and each unused pair leaves one unit of weight
+unused. Therefore
+\[
+ E+V\le \cm T L-TC .
+\]
+Across all rows there are $M\vartheta L/2$ primitive pairs.
+The lemma gives
+\[
+ M\vartheta L/2\le MC+3E+V\le MC+3(\cm T L-TC).
+\]
+Rearrange and restore the bounded deletion to obtain the bound.
+
+The pure words alone in Section~\ref{sec:column} give
+$\limsup_{L\to\infty}\K/L\ge M/(2T)$ for all parameters.
+The coefficient in the bound just proved is strictly less than
+$M/(2T)$ exactly when \eqref{eq:theta} holds.
+\end{proof}
+
+For fixed $M$, condition \eqref{eq:theta} holds for all sufficiently
+large $w$, even by the elementary estimate
+\begin{equation}\label{eq:telescoping}
+ \vartheta\ge\frac12\prod_{j=1}^{w-1}\frac{2j}{2j+1}
+ \ge \frac{1}{2\sqrt{2w-1}} .
+\end{equation}
+The first inequality includes all odd integers, not just primes;
+the second follows by squaring and using
+$(2j)^2\ge(2j-1)(2j+1)$.
+
+\subsection{Two channels at weights at least five}
+
+Suppose first that $M=2$ and $w\ge6$, so $S=T-1\ge4$.
+We exclude attainment of $(T+1)/T^2$ along any sequence of
+multiples of $H=\operatorname{lcm}(1,\ldots,T)\prod_{\ell\mid T!}\ell$,
+where the product is over prime divisors. If this coefficient were
+attained, Theorem~\ref{thm:equiv} would give diagonal packings
+covering all but $o(L)$ sign pairs in both rows together. Write
+$U=L\varphi(H)/H$. For each $1\le j\le T$, the number of available
+sign pairs whose greatest common divisor with $H$ is exactly $j$,
+summed over both rows, is
+\[
+ L\frac{\varphi(H/j)}{H}=\frac Uj ,
+\]
+since $H/j$ still has every prime factor of $H$. Zero and any
+self-inverse residue are outside these classes.
+
+Call a step a unit if it is coprime to $H$. A unit step in a row
+with positive length parameter $k$ uses one sign pair of class
+$j$ for each $1\le j\le k$. A nonunit step cannot use class one.
+Thus the number of positive row incidences of unit steps is
+$U-o(L)$. Setting $A=S-1$, the sum of $\min(k,A)$ over these
+incidences is at most
+\[
+ U\sum_{j=1}^A\frac1j .
+\]
+A pure word or an unbalanced mixed template contributes $A\ge S/2$
+per incidence. A mixed template positive in both rows contributes
+$S$ over its two incidences. Consequently
+$S/2\le\sum_{j=1}^{S-1}1/j$. This fails at $S=4$, since
+$2>11/6$, and the left side then increases faster than the right.
+This contradiction excludes convergence to the upper coefficient
+along any such sequence.
+
+At $w=5$ we give a different finite obstruction. For $L=48t$
+we will show
+\begin{equation}\label{eq:48}
+ K(2,L,5)\le \left(\frac5{16}-\frac1{8352}\right)L
+    +2\sum_{a=2}^{8^5}\varphi(a).
+\end{equation}
+Remove words having a nonzero diagonal difference of order at most
+$8^5$. Give each remaining diagonal sign pair of greatest common
+divisor $g$ with $48$ the weight $174+c_g$, where
+\[
+ \begin{aligned}
+ g&=(1,2,3,4,6,8,12,16,24,48),\\
+ c_g&=(-17,28,-3,-8,0,10,6,-2,-6,6)
+ \end{aligned}
+\]
+in the indicated order. For a step of class $g$, multiplier
+$j$ contributes the adjustment $c_{\gcd(jg,48)}$. In order of $g$,
+the sums of $c_g$ on a pure word, a template with profile $(3,0)$,
+and one with profile $(2,1)$ are respectively
+\[
+ \begin{aligned}
+ &(0,30,0,6,0,0,12,0,0,24),\\
+ &(8,20,-6,8,6,2,6,2,-6,18),\\
+ &(-6,48,-6,-6,6,18,6,-6,-6,18).
+ \end{aligned}
+\]
+Row exchange does not change these sums. Additionally give each
+used residue in position $(1,2)$ weight $45$. We claim the total
+weight consumed per remaining word is at least $696$.
+
+Indeed, with equality in all local sumset bounds, the rows are
+progressions by Lemma~\ref{lem:rectify}. A pure word costs at least
+$4\cdot174=696$; a mixed one at least $3\cdot174-6+4\cdot45=696$.
+Otherwise each sign pair costs at least $157$. A pure word with
+excess uses at least five pairs. A mixed word with excess uses
+either at least four pairs and four cross residues, or at least
+three pairs and five cross residues. Even the last alternative
+costs $3\cdot157+5\cdot45=696$.
+
+For the total available diagonal weight, charge each direction
+half its sign-pair weight, allowing the unused zero and self-inverse
+residue in each row. The two rows together and the cross position
+then have total weight
+\[
+ t\left(48\cdot174+\sum_{g\mid48}\varphi(48/g)c_g+48\cdot45\right)
+    =10436t,
+\]
+since the sum of the adjustments is $-76$. Hence the number of
+remaining words is at most $2609t/174$. Restoring the deleted
+words proves \eqref{eq:48}.
+
+For $5\le w\le390$, Corollary~\ref{cor:range} now implies that
+the ordinary limit does not exist. For $w>390$ we do not need to
+know the limsup exactly: \eqref{eq:theta} for two channels reads
+$\vartheta>5/T$, which follows from \eqref{eq:telescoping}
+since $T^2>100(2T+1)$ for $T\ge390$.
+
+\subsection{Two channels at small weights}
+
+For $w=2$ use all sign pairs of order greater than $2w$ as pure
+steps in each row, together with $L$ mixed templates of zero
+profile. This works at every sufficiently large period. For
+$w=3,4$ let $n=L/2+O_w(1)$ denote the number of sign pairs
+of order greater than $2w$. On these $n$ vertices join distinct
+sign pairs of steps $d,d'$ if their sets of first $T$ signed
+multiples meet. A uniform random ordering and selection of every
+vertex preceding all its neighbors gives an independent set of
+size at least
+\[
+ \sum_d\frac1{b(d)},\qquad b(d)=1+\deg(d).
+\]
+Indeed the displayed sum is the expected size, and adjacent
+vertices cannot both be selected.
+
+For $T=2$ and odd $L$, $b(d)\le3$. For even $L$,
+\[
+ b(d)\le 3+2\,\mathbf{1}_{2\mid d}.
+\]
+To see this, any step in the closed neighborhood satisfies
+$i d=j d'$ up to sign for $1\le i,j\le T$. For $i=j$ there are
+at most two distinct sign pairs, from $d'=d$ or $d+L/2$.
+The pair $(i,j)=(2,1)$ gives one more, and $(1,2)$ gives at most
+two, only when $d$ is even. At even periods half the vertices are
+even up to $O_w(1)$, so the lower bound is at least
+$n(1/6+1/10)+O_w(1)>n/4$ for large $L$.
+
+For $T=3$ put $g_i=\gcd(i,L)$. The three relations with $i=j$
+give at most $g_2+g_3-1$ sign pairs in total, as all include
+$d$ itself. For each of the six choices $i\ne j$, the number is
+at most $g_j\mathbf{1}_{g_j\mid d}$: the integers $i,j$ are coprime,
+and a negative sign can be absorbed by changing the representative
+of $d'$. If $6\nmid L$, then $g_2+g_3-1\le3$ and the mean of
+$b(d)$ is at most $9+O_w(1/n)$. By convexity the independent
+set bound is at least $n/9-O_w(1)$. For $6\mid L$,
+\[
+ b(d)\le6+4\,\mathbf{1}_{2\mid d}+6\,\mathbf{1}_{3\mid d}.
+\]
+Using the proportions of even and divisible-by-three residues,
+the lower bound is at least
+\[
+ n\left(\frac1{18}+\frac1{30}+\frac1{72}+\frac1{96}\right)
+      +O_w(1)=\frac{163}{1440}n+O_w(1)>\frac n9
+\]
+for large $L$.
+
+In either case choose $n/T^2+O_w(1)$ independent vertices for
+pure steps, using the same selection in both rows. This leaves
+$n(1-1/T)+O_w(1)$ vertices in each row: a bounded number of the
+sign pairs consumed might have order at most $2w$. At $T=2$,
+put one unbalanced mixed template on each remaining vertex in
+each row. At $T=3$, put one mixed template of profile $(1,1)$
+on each remaining vertex shared by the two rows. In both cases
+$N=L/T+O_w(1)$ and \eqref{eq:diag}--\eqref{eq:off} hold.
+Theorem~\ref{thm:equiv} proves convergence at every weight
+$2\le w\le4$, completing the classification.
+
+\subsection{A sharper obstruction from two divisors}\label{sec:obstruct}
+
+The preceding arguments use periods with many small divisors.
+A different obstruction can involve only two prime factors.
+In the two-channel case the two initial
+segments of a mixed template are related by a reflection. This
+determines the total use of many sets of residues, irrespective of
+the split of its profile between the two rows.
+
+\begin{theorem}\label{thm:gap}
+Let $M=2$, $T=w-1$. Fix $d>1$ dividing $T$ and an integer $m>1$
+each of whose prime factors divides $d$. Write
+\[
+ g=\gcd(d,m),\qquad
+ \gamma=(T\bmod m)-\frac{Tg}{d},
+ \qquad C_d=\frac{d-1}{\varphi(d)},
+\]
+where the remainder is taken in $\{0,\ldots,m-1\}$. If $\gamma>0$,
+then, for every $L$ divisible by $d$ and $m$,
+\[
+ K(2,L,w)\le
+ \left(\frac{T+1}{T^2}-\frac{\gamma}{m T^2(T^2+1)C_d}\right)L
+       +2\sum_{a=2}^{8^w}\varphi(a).
+\]
+\end{theorem}
+
+\begin{proof}
+Remove words having a diagonal difference of order at most $8^w$
+and let $K_0$ be the number left. The deletion costs at most the last
+term in the asserted bound. The hypotheses $\gamma>0$ and $d\mid T$
+imply $T\ge2$; if $L\le2w$ all words have a nonempty row with at
+least two elements, so the deletion has already removed the code.
+Assume $L>2w$.
+
+For each remaining word $A$ use the scaled cost
+\[
+ c_A=\frac T2 d(A)+\abs{D_A(1,2)}.
+\]
+It is an integer since no diagonal contains a self-inverse residue.
+By \eqref{eq:cost}, $c_A\ge T^2$. Let
+\[
+ E=(T+1)L-T-T^2K_0.
+\]
+This is the sum of all excesses $c_A-T^2$ and the cost of all
+unused resources: the two diagonal positions give $T(L-1)$
+and the single orientation of the cross position gives $L$.
+Discard every word with positive excess. There are at most $E$,
+and the remaining words have common-step progressions by
+Lemma~\ref{lem:rectify}, since equality holds for every nonempty
+row pair. Let $V$ count the unused \emph{directed} nonzero
+diagonal residues across both rows after this further deletion.
+If $e_A=c_A-T^2$, then $d(A)\le 2T+2e_A/T$. Charging
+$2T$ for each deleted word and charging both its remaining
+diagonal cost and the initial unused diagonal cost against $E$,
+we obtain
+\begin{equation}\label{eq:V}
+ V\le 2TE+\frac{2E}{T}.
+\end{equation}
+
+Call a retained step a unit if it is coprime to $d$ and let $J$
+count the words with unit step. For a mixed profile $(k,T-1-k)$,
+replace the second list of positive multipliers
+$j=1,\ldots,T-1-k$ by $T-j$. This preserves divisibility and
+coprimality with $d$ and combines the two lists into
+$1,\ldots,T-1$. A pure word has one extra multiplier $T$, divisible
+by $d$. Thus every unit word uses exactly $2T\varphi(d)/d$
+directed diagonal residues coprime to $d$ and exactly
+$2T(1-1/d)$ not divisible by $d$. Nonunit words never use a
+residue coprime to $d$. Comparing to the $2L\varphi(d)/d$
+available coprime residues gives
+\[
+ 0\le L/T-J\le \frac{Vd}{2T\varphi(d)}.
+\]
+Among the $2L(1-1/d)$ residues not divisible by $d$, the total
+number not occupied by unit words, including unused residues, is
+therefore at most
+\begin{equation}\label{eq:other}
+ 2T(1-1/d)(L/T-J)\le V\,\frac{d-1}{\varphi(d)}.
+\end{equation}
+
+Consider now only residues divisible by $m$ but not by $d$.
+Their capacity across both rows is $2L(1-g/d)/m$. A unit step
+is also coprime to $m$. Each unit word can use at most
+$2\lfloor T/m\rfloor$ of these residues: for a mixed word the
+two floors sum to at most $\lfloor(T-1)/m\rfloor$. Hence, by
+\eqref{eq:other},
+\[
+ \frac{2L}{m}(1-g/d)
+ \le 2\frac LT\left\lfloor\frac Tm\right\rfloor
+      +V C_d .
+\]
+Using \eqref{eq:V} yields
+$2L\gamma/(Tm)\le 2(T+1/T)E C_d$.
+Substitute this lower bound for $E$ in its definition, drop the
+negative constant $-T/T^2$, and restore the first deletion.
+\end{proof}
+
+\begin{corollary}\label{cor:strict}
+If $T$ has two distinct prime divisors, there is an arithmetic
+progression of periods along which $K(2,L,w)/L$ stays strictly
+below $(T+1)/T^2$ in the limit superior. In particular, whenever
+\eqref{eq:conj} holds for such a two-channel parameter, the ordinary
+limit does not exist.
+\end{corollary}
+
+\begin{proof}
+Take $d=T$ and $m>T$ a power of one prime dividing $T$. Then
+$g<T$ and $\gamma=T-g>0$. Use the multiples of
+$\operatorname{lcm}(T,m)$.
+\end{proof}
+
+For example, $w=7$ has $T=6$. Taking $d=6$ and $m=9$ excludes
+the upper coefficient along the multiples of $18$, whereas
+Theorem~\ref{thm:lower}(ii) attains it along all sufficiently rough
+periods. More generally, if $T=q^a s$ with $q$ prime,
+$q\nmid s$ and $s>1$, taking $d=T$ and $m=q^{a+b}$ with $b\ge1$
+gives $\gamma=q^a((s\bmod q^b)-1)$. Thus equality along multiples
+of $Tq^b$ requires $q^b\mid s-1$.
 
 \section{Scope of the result}
 

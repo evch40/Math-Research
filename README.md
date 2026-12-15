@@ -31,9 +31,11 @@ One fixed window and nested grids of intensity measurements recover every comple
 
 ## [Asymptotic capacity of multichannel conflict-avoiding codes](multichannel-codes/)
 
-For deterministic channel access without feedback, we prove the upper coefficient in [Wong et al., Conjecture 1](https://arxiv.org/pdf/2602.22081v2#page=40) for every fixed number of channels $2\le M\le w$. Matching constructions cover $M\le w\le2M$ and further families, including every weight through 195 and two-channel weights through 390 using published logarithm computations. For two channels, every prime power $w-1$ is covered as well. The general lower bound remains open.
+For deterministic channel access without feedback, we prove the upper coefficient in [Wong et al., Conjecture 1](https://arxiv.org/pdf/2602.22081v2#page=40) for every fixed number of channels $2\le M\le w$. Matching constructions cover $M\le w\le2M$ and further families, including every weight through 195 and two-channel weights through 390 using published logarithm computations. For two channels, every prime power $w-1$ is covered as well. The general lower bound for the limit superior remains open.
 
-[Paper (PDF)](multichannel-codes/MultichannelCapacity.pdf) · [LaTeX](multichannel-codes/MultichannelCapacity.tex) · [Lean: finite accounting step](multichannel-codes/Lean/)
+The ordinary limit is a different matter. For two channels, the maximum code size divided by the period converges over all periods exactly when $w\le4$. For every fixed number of channels it fails to converge at all sufficiently large weights.
+
+[Paper (PDF)](multichannel-codes/MultichannelCapacity.pdf) · [LaTeX](multichannel-codes/MultichannelCapacity.tex) · [Lean: finite accounting and modulus-48 certificate](multichannel-codes/Lean/)
 
 ## [All-terminal reliability of networks with five redundant links](corank-five-reliability/)
 

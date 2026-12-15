@@ -3,7 +3,7 @@
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
-[Full paper (PDF)](MultichannelCapacity.pdf) · [LaTeX](MultichannelCapacity.tex) · [Lean: resource accounting](Lean/)
+[Full paper (PDF)](MultichannelCapacity.pdf) · [LaTeX](MultichannelCapacity.tex) · [Lean: resource accounting and modulus-48 certificate](Lean/)
 
 ## Abstract
 
@@ -11,11 +11,19 @@ For fixed numbers of channels and transmissions $2\le M\le w$, we prove the uppe
 
 The [full paper](MultichannelCapacity.pdf) also proves a necessary and sufficient within-channel packing criterion, using a simultaneous dilation for the necessity direction. Additional constructions use multiplicative characters, prime powers and path decompositions. Together with [published computations of finite logarithms](https://arxiv.org/pdf/1006.5812#page=20), these include every weight through 195, and the two-channel case through 390. Independently of these finite computations, §7 proves the two-channel case whenever $w-1$ is a prime power, including powers of two. The proof below presents the basic range; the extensions and their assumptions are in the paper.
 
-The [Lean 4.36.0 proof](Lean/ResourceAccounting.lean) verifies the finite weighted counting and stability bounds from local difference and resource-pool hypotheses. It does not formalize the Kneser argument that gives those inputs or the asymptotic constructions. The three exported checks use only the standard axioms listed [here](Lean/).
+The limit superior cannot generally be replaced by an ordinary limit. Section 9 proves that for two channels, $K(2,L,w)/L$ converges over all periods if and only if $2\le w\le4$. For every fixed $M$, the ordinary limit fails for all sufficiently large $w$. At $M=2,w=5$, for instance, periods divisible by 48 satisfy
+
+$$
+K(2,L,5)\le\left(\frac5{16}-\frac1{8352}\right)L+O(1),
+$$
+
+whereas other periods approach the upper coefficient $5/16$. This addresses the dependence on the period, not a disproof of the conjectured limit superior.
+
+The [Lean 4.36.0 proof](Lean/ResourceAccounting.lean) verifies the finite weighted counting and stability bounds from local difference and resource-pool hypotheses. It does not formalize the Kneser argument that gives those inputs or the asymptotic constructions. A second [Lean certificate](Lean/Mod48.lean) verifies the modulus-48 weight calculation and total bound under the stated local alternatives and pool hypotheses, not the reduction to these hypotheses or the entire limit classification. Both proofs use only [standard axioms](Lean/).
 
 ## Relation to previous work
 
-The application is deterministic access to shared channels without feedback. Wong et al. derive bounds under additional arithmetic conditions in equations (75)–(77) of [their paper](https://arxiv.org/pdf/2602.22081v2#page=39). We use their difference-array framework and Kneser's theorem. The upper bound below discards only a bounded number of exceptional words; the matching construction uses Pippenger's theorem to avoid prescribed cross-channel alignments. The single-channel case is already known and is not at issue.
+The application is deterministic access to shared channels without feedback. See [Wong et al., introduction and related work](https://arxiv.org/pdf/2602.22081v2#page=4) for earlier constructions, including weight three at selected lengths. Wong et al. derive bounds under additional arithmetic conditions in equations (75)–(77) of [their paper](https://arxiv.org/pdf/2602.22081v2#page=39). We use their difference-array framework and Kneser's theorem. The upper bound below discards only a bounded number of exceptional words; the matching construction uses Pippenger's theorem to avoid prescribed cross-channel alignments. The single-channel case is already known and is not at issue.
 
 ## Statement and notation
 

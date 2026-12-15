@@ -1,0 +1,611 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title[Pointwise optimal networks of corank five]{Pointwise optimal networks of corank five:\\ Wagner topology and separate balancing}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We consider connected multigraphs with five edges beyond a spanning tree.
+For every fixed common edge survival probability between zero and one,
+all maximizers of all-terminal reliability are weak subdivisions of the
+Wagner graph. The eight cycle lengths differ by at most one, and so do the
+four opposite-vertex lengths. We prove this by an exact comparison of
+deletion polynomials and a simultaneous integer rounding estimate on the
+two classes of edges. A strictly concave one-variable problem determines
+the optimal total cycle length to within fewer than twenty edges, uniformly
+in the network size and survival probability once the size is at least $132$.
+For large networks in the low-survival regime the mean rung-to-rail ratio
+converges to $\sqrt{10}-2$. These results address parts (a), (c) and (d)
+of Conjecture~1 of Landgren and Steif.
+\end{abstract}
+\maketitle
+
+\section{The pointwise problem}
+
+Let $n\ge1$ and $m=n+4$. We allow loops and parallel edges. A graph is
+$p$-optimal if it maximizes, among connected graphs of this order and
+size, the probability of remaining connected when each edge survives
+independently with probability $p$. We always take $0<p<1$. This is a
+pointwise question: the optimizing graph may depend on $p$.
+
+The Wagner graph $W$ has vertices $0,\ldots,7$, eight \emph{rails}
+$\{i,i+1\bmod 8\}$ indexed by $i=0,\ldots,7$, and four \emph{rungs}
+$\{i,i+4\}$ indexed by $8+i$ for $0\le i<4$. A weak subdivision replaces
+the edges by chains of nonnegative integral lengths, contracting the edges
+of length zero, which must form a forest. We call a list \emph{balanced}
+if its maximum and minimum differ by at most one.
+
+\begin{theorem}\label{thm:main}
+Every $p$-optimal graph is a weak subdivision of $W$. The rail lengths
+are balanced and the rung lengths are balanced. For $m\ge12$ every chain
+is positive. The conclusions also hold in the simple-graph model for every
+nonempty class of this corank.
+\end{theorem}
+
+Theorem~\ref{thm:main} is about topology and the two classes separately:
+it need not be best to balance all twelve lengths together. Section~\ref{sec:limit}
+gives an explicit, continuous description of their relative sizes, with
+an integer error bound. In particular it proves the ratio conjectured
+in \cite[Conjecture~1(d)]{LS}. Together with the companion
+classification \cite{comp}, this addresses all five parts of that
+conjecture on the nonempty domain. It does not assert that the optimizer
+is unique at all intermediate probabilities.
+
+The cubic reduction and the high-survival candidate are closely related
+to \cite{LS,R,RS}; see also \cite{B} for larger redundancies. The new
+issue in this note is excluding every other core and unbalanced class
+at \emph{each} probability, not just near an endpoint. The proof is
+computer-assisted. The two exact programs accompanying this note handle
+its additional finite calculations.
+
+\section{Preliminaries and strategy}
+
+Let $c_k(G)$ count $k$-edge deletions preserving connectivity. For
+$z=(1-p)/p$, maximizing reliability is equivalent to maximizing
+$\sum_{k=0}^5 c_k(G)z^k$. For a core $H$ of excess four define
+\begin{equation}\label{eq:poly}
+ F_{H,k}(x)=\sum_{\substack{D\subseteq E(H),\ |D|=k\\H-D\ \mathrm{connected}}}
+                \prod_{i\in D}x_i .
+\end{equation}
+For a weak subdivision of length vector $x$, $c_k=F_{H,k}(x)$. Write
+$F_k=F_{W,k}$. The following facts, proved in \cite{comp}, specify our
+inputs.
+
+\begin{itemize}
+\item A graph with a bridge cannot be $p$-optimal. Suppress degree-two
+vertices in a bridgeless graph, merge the lengths of two-edge cuts by
+contracting one edge of each such cut successively, then split vertices
+of degree above three by inserting zero-length edges. The resulting
+core is $W$, the cube, or the expansion of a vertex into a triangle in
+$K_{3,3}$ or the triangular prism. All six coefficients are unchanged.
+If all lengths are positive, the original graph was a subdivision of this
+core: any two-cut contraction after suppression creates a vertex of degree
+at least four, which persists under further contractions and requires
+a split.
+\item Write $m=12q+r$, $0\le r<12$. There is a unique optimum $W_m$
+for all sufficiently large $p<1$. For $q\ge1$ its lengths are
+$q\one+\chi(X_r)$, where $\chi(X)$ is the indicator of the bits of $X$,
+least significant first, and
+\[
+ (X_0,\ldots,X_{11})=
+ (0,256,1280,1792,3840,3841,3849,3877,3925,3931,3951,3967).
+\]
+It simultaneously maximizes all six coefficients when $q<t_r$, where
+\[
+ (t_0,\ldots,t_{11})=(7,6,7,7,13,7,7,6,1,6,5,4).
+\]
+This includes
+$5\le m<12$, for which it is a contraction of $W$ with lengths zero
+or one. At all such admitted sizes it is strictly optimal for every
+$p\in(0,1)$. It is simple for $m\ge9$.
+\item Every nonzero polynomial \eqref{eq:poly} is log-concave on the
+positive orthant, also by \cite[Theorem~4.2]{AOV}: it is a basis polynomial
+of a truncated cographic matroid. If $F=F_{H,k}$, $x,y\ge0$ and $F(y)>0$,
+the tangent to $\log F$ yields
+\begin{equation}\label{eq:tangent}
+ F(x)\le F(y)\exp\!\left(\frac{\nabla F(y)\cdot(x-y)}{F(y)}\right).
+\end{equation}
+Boundary points follow by continuity. For $k>0$, applying this to
+$s x$ with $s=kF(y)/(\nabla F(y)\cdot x)$ and using homogeneity gives
+\begin{equation}\label{eq:power}
+ F(x)\le \frac{(\nabla F(y)\cdot x)^k}{k^k F(y)^{k-1}} .
+\end{equation}
+If the dot product is zero, take $s\to\infty$ in \eqref{eq:tangent}
+applied to $sx$.
+\end{itemize}
+
+We can therefore restrict to $q\ge t_r$, hence $m\ge20$. Put
+$C_k=c_k(W_m)$. For all four cores at total length $m$, the first
+coefficients are $1,m$ and $F_{H,2}=(m^2-\sum x_i^2)/2\le C_2$ on
+integer vectors. The last inequality is strict if all twelve lengths
+are not balanced together. We will show that the third coefficient is
+also bounded by $C_3$, and the fourth and fifth are bounded by $C_4,C_5$
+unless a positive $W$-subdivision must be examined. In that last case
+we compare with an integral rounding at fixed rail and rung totals.
+
+\section{The third coefficient}
+
+\begin{lemma}\label{lem:three}
+For $m\ge12$, all four cores $H$ and any $x\in\Z_{\ge0}^{12}$ of
+sum $m$, one has $F_{H,3}(x)\le C_3$.
+\end{lemma}
+\begin{proof}
+Let $e_3$ be the third elementary symmetric function. Every vertex star
+is forbidden as a deletion. For a vertex $v$ write $a_v,b_v,c_v$ for
+the three incident lengths and $s_v=a_v+b_v+c_v$. Thus
+\[
+ F_{H,3}(x)\le e_3(x)-\sum_v a_v b_v c_v.
+\]
+For $W$ this is equality: a nontrivial three-edge cut in a cubic graph
+on eight vertices would have an odd smaller shore of size three,
+inducing a triangle, and $W$ is triangle-free.
+
+First suppose some $s_v\ge m/2$. At fixed sum within its triple and
+within the other nine entries, averaging each group only increases
+$e_3$ weakly: averaging a pair increases its product without changing
+its sum. Moving mass from the larger triple entries to the smaller
+remaining entries until the triple sum is $m/2$ likewise cannot decrease
+$e_3$. Hence
+\begin{equation}\label{eq:large}
+ e_3(x)\le m^3 e_3((1/6)^3,(1/18)^9)
+ =\frac{m^3}{6}\left(1-\frac{3}{9}
+                 +2\left(\frac1{72}+\frac1{648}\right)\right)< C_3 ,
+\end{equation}
+where exponents inside $e_3$ denote repetitions. For the final strict
+comparison, \code{structure.py} expands $C_3$ minus the preceding bound
+in $q-1$ for each residue $r$, checking strict positivity of every
+coefficient.
+
+Now suppose all $s_v\le m/2$. The star upper bound can be written
+\[
+ \frac{m^3}{6}-\sum_v P(a_v,b_v,c_v),\qquad
+ P(a,b,c)=\frac m4(a^2+b^2+c^2)-\frac16(a^3+b^3+c^3)+abc,
+\]
+since each coordinate belongs to two stars. At fixed sum $s\le m/2$ a
+balanced integer triple minimizes $P$. Indeed, when $a\ge c+2$,
+\[
+ P(a,b,c)-P(a-1,b,c+1)=\tfrac12(a-c-1)(m-s-b)\ge0.
+\]
+Let $P_*(s)$ denote this minimum. Its first differences at
+$s=3h,3h+1,3h+2$ are respectively $D_h,D_h+h,D_h+2h+1$, where
+\[
+ D_h=\tfrac m4(2h+1)-\tfrac16(3h^2+3h+1)+h^2 .
+\]
+The jump from the last of these to $D_{h+1}$ is $m/2-h-1\ge0$
+on the relevant range. Hence $P_*$ is discretely convex and
+$\sum_v P_*(s_v)$ is minimized by balancing the eight sums of total
+$2m$. The masks $X_r$ have balanced star sums (checked in
+\code{structure.py}) and balanced individual triples. Thus $W_m$
+attains the bound.
+\end{proof}
+
+\section{Localizing the large-size problem}
+
+For a vector on $W$, let $U$ be the sum of its eight rail lengths and
+$V=m-U$ the sum of its four rung lengths. Write $a=U/8$ and $b=V/4$.
+Let $\bar x=(a\one_8,b\one_4)$. Averaging over the dihedral symmetries
+of $W$ and using log-concavity gives
+\begin{equation}\label{eq:average}
+ F_k(x)\le F_k(\bar x) .
+\end{equation}
+For a boundary vector take limits from positive vectors. We use the
+constants $B_4=408$ and $B_5=389$.
+
+\begin{lemma}\label{lem:localize}
+Let $m\ge132$. For $k=4,5$,
+\[
+ F_{H,k}(x)\le B_k(m/12)^k\le C_k
+\]
+whenever $x\ge0$ has sum $m$ and one of the following holds:
+\begin{enumerate}
+\item $H\ne W$ is one of the three remaining cores;
+\item $H=W$ and some $x_i=0$;
+\item $H=W$, all lengths are positive, and $b/a$ lies outside
+$[4/5,3/2]$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the second inequality, \code{structure.py} considers each residue
+$r$ separately. It expands $C_k-B_k(m/12)^k$ in $q-11$
+and checks nonnegative coefficients.
+
+For the first inequality normalize the total to $12$ by homogeneity.
+In the first two cases use \eqref{eq:power} and the bound
+$\nabla F(y)\cdot x\le12\max_{i\in J}\partial_i F(y)$, where $J$ includes
+every coordinate except a prescribed zero, if any. Up to symmetry the
+two zero coordinates to test on $W$ are $0,8$. The script gives five
+integer test vectors $y$ for each $k$, in the list \code{points}, and
+checks
+\[
+ (12\max_{i\in J}\partial_i F(y))^k\le B_k k^k F(y)^{k-1}.
+\]
+These are tangent points, not length vectors required to sum to $12$.
+For example the cube uses $y=\one$ in both degrees; the triangle
+expansion of $K_{3,3}$ uses six entries $8$, three $5$ and three $9$
+in degree five, in the edge order specified in the script.
+
+For the last case apply \eqref{eq:average}. With total $12$ the
+class means satisfy $2a+b=3$. The values at $b/a=4/5$ and $3/2$
+are at most $B_k$, while at $a=b=1$ they are $409$ and $392$ for
+$k=4,5$ respectively. These rational checks are included in the
+program. Along the line of means, log-concavity precludes a larger
+value outside the interval: either endpoint is a convex combination
+of the corresponding exterior point and $(1,1)$.
+\end{proof}
+
+\section{A simultaneous rounding estimate}\label{sec:round}
+
+We now keep $U,V$ fixed. Write $r'=U\bmod 8$ and $s'=V\bmod4$. Let
+\[
+ E=\left\{v\in\R^{12}:\sum_{i<8}v_i=\sum_{i\ge8}v_i=0\right\},
+ \qquad
+ K=2+\frac{r'(8-r')}{8}+\frac{s'(4-s')}{4}.
+\]
+Every separately balanced vector $y$ with these totals is at squared
+Euclidean distance $K-2$ from $\bar x$. Any other integer vector
+of the same totals has $\norm{x-\bar x}^2\ge K$: a unit transfer
+between two entries differing by at least two in one class lowers
+the squared distance by an even integer of at least two.
+
+\begin{lemma}\label{lem:round}
+If $a\ge9$ and $4/5\le b/a\le3/2$, a single separately balanced
+integral vector $y$ of the prescribed totals satisfies
+$F_k(y)>F_k(x)$ simultaneously for $k=2,3,4,5$ for every nonnegative
+integral vector $x$ of these totals which is not separately balanced.
+\end{lemma}
+\begin{proof}
+Use base lengths $\lfloor a\rfloor,\lfloor b\rfloor$ and add one on
+the edges specified by a mask $X$. In order $r'+8s'=0,\ldots,31$ the
+masks are
+\begin{align*}
+ &0,1,9,37,45,91,111,127,\\
+ &256,258,292,293,358,359,367,383,\\
+ &1280,772,836,838,846,877,1006,1007,\\
+ &1792,1796,1864,1865,1996,1901,2014,2015 .
+\end{align*}
+Put $d=y-\bar x$. The claim for $k=2$ is immediate. For the other
+degrees it suffices to beat $\bar x+v$ on the sphere $v\in E$,
+$\norm v^2=K$. Indeed, for a more distant point with the same totals,
+\eqref{eq:average} gives maximality of the center. Log-concavity along
+the ray from the center then shows that the value at the sphere is at
+least that at the more distant point. This reasoning includes zeros
+by continuity.
+
+\smallskip\noindent
+\emph{Polynomial decomposition.} Set $t=b/a$ and let $u,w\ge0$ satisfy
+$u+w=1$, $t=\tfrac45u+\tfrac32w$. For $k=3,4,5$, expanding at the
+center yields
+\begin{equation}\label{eq:jet}
+ F_k(\bar x+v)-F_k(\bar x)=
+ \sum_{j=0}^{k-2}u^{k-2-j}w^j
+      \sum_{h=2}^k a^{k-h}P_{k,h,j}(v),\qquad v\in E .
+\end{equation}
+The linear term vanishes since the gradient at the center is constant
+on each class. To specify $P_{k,h,j}$, for every monomial $D$ in
+\eqref{eq:poly} choose a subset $I\subseteq D$ of size $h$, and let
+$s$ count rungs in $D\setminus I$. Add to the coefficient of
+$\prod_{i\in I}v_i$ the coefficient of $u^{k-2-j}w^j$ in
+\begin{equation}\label{eq:mixed}
+ (\tfrac45u+\tfrac32w)^s (u+w)^{k-2-s}.
+\end{equation}
+Since $s\le k-h$, this homogenizes all terms to a common degree in
+$u,w$. The routine \code{mixed} returns these monomial coefficients
+multiplied by $10^{k-2}$.
+
+\smallskip\noindent
+\emph{Finite norm inequalities.} For each $k,j$ abbreviate
+$P_h=P_{k,h,j}$. The following certificates, verified in
+\code{structure.py}, hold on $E$:
+\begin{equation}\label{eq:bounds}
+ P_2(v)\le-L\norm v^2,\qquad
+ |P_h(v)|\le A_h\norm v^h\quad (3\le h\le k).
+\end{equation}
+The constants $100L$, grouped in increasing order of $k$ and then $j$,
+are $(369,449)$, $(1135,2909,1822)$ and $(1398,5468,7021,2949)$.
+For each $h\ge3$ the script computes $A_h$ as follows.
+
+For $P_2$, test positive definiteness of the quadratic form
+$-2(P_2(v)+L\norm v^2)$ in the basis $e_i-e_7$ for $i<7$ and
+$e_i-e_{11}$ for $8\le i<11$. After clearing denominators,
+fraction-free symmetric elimination checks the positivity of all
+leading principal minors. Specifically, at pivot $p$ replace the
+trailing block $A$ by $(pA-cc^{\mathsf T})/p_{\rm old}$ where $c$ is
+the trailing pivot column and the initial old pivot is one. This
+is the Schur complement scaled so that successive pivots equal the
+leading principal minors.
+
+For $P_h$, $h\ge3$, form its symmetric tensor $T$ by placing the
+coefficient of each square-free monomial, divided by $h!$, in each
+ordering of its indices. Let $\Pi$ subtract the two class means and
+project $T$ in all slots, writing $\widehat T=\Pi^{\otimes h}T$.
+For $v\in E$ the contraction with $v^{\otimes h}$ is unchanged.
+For $h\ge4$ use the Frobenius norm of $\widehat T$ as an upper bound
+on the ratio in \eqref{eq:bounds} by Cauchy--Schwarz. For $h=3$ unfold
+$\widehat T$ as a $12$-by-$144$ matrix $M$ and use
+\[
+ \frac{|P_3(v)|}{\norm v^3}
+ \le \norm{M}_{\mathrm{op}}
+ \le \left(\max_i\sum_j |(MM^{\mathsf T})_{ij}|\right)^{1/2}\quad(v\ne0).
+\]
+The last inequality bounds the spectral radius by the maximum absolute
+row sum. The code implements the projection by applying $8\Pi$ to each
+slot of the scaled tensor, hence the total denominator is
+$10^{k-2}h!8^h$. Norms are rounded \emph{up} to multiples of $1/1000$
+by integer square roots, giving valid rational $A_h$.
+
+\smallskip\noindent
+\emph{Comparison.} For each $k,j$ and each of the 32 masks, the final
+routine \code{test} checks the strict rational inequality
+\begin{equation}\label{eq:margin}
+ P_2(d)+LK+
+ \sum_{h=3}^k 9^{2-h}\big(P_h(d)-A_h\,\lceil K^{h/2}\rceil_{.001}\big)>0,
+\end{equation}
+where $\lceil\cdot\rceil_{.001}$ rounds up to the next multiple of
+$1/1000$, including equality. The least of the $288$ left sides is
+greater than $3$. The bracketed terms are nonpositive by
+\eqref{eq:bounds} and $\norm d^2=K-2$. Thus \eqref{eq:margin} holds
+also with $a\ge9$ in place of $9$. By \eqref{eq:bounds}, for any
+$\norm v^2=K$ in $E$ we conclude
+\[
+ \sum_{h=2}^k a^{k-h}\big(P_h(d)-P_h(v)\big)>0.
+\]
+The weights $u^{k-2-j}w^j$ in \eqref{eq:jet} are nonnegative and at
+least one is positive. This proves strict improvement for all three
+remaining degrees using the \emph{same} integral vector.
+\end{proof}
+
+\section{Finite comparisons and proof of the structure theorem}
+
+\begin{lemma}\label{lem:finite}
+For $12\le m<132$ with $q\ge t_r$, the following statements hold.
+\begin{enumerate}
+\item For each of the other three cores or a vector on $W$ with
+a zero entry, $F_{H,k}(x)\le C_k$ for $k=3,4,5$ on nonnegative
+integral vectors of total length $m$.
+\item For positive integral vectors on $W$ with fixed totals $U,V$,
+either $F_4(\bar x)\le C_4$ and $F_5(\bar x)\le C_5$, or the balanced
+vector $y$ in Lemma~\ref{lem:round} satisfies $F_k(y)\ge F_k(x)$ for
+$k=3,4,5$ for every $x$ of these totals that is not separately balanced.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The exact program \code{finite.cpp} evaluates the two statements using
+integer boxes. We give the details of the search to specify the
+certificate.
+
+For each $m$ under consideration, the first test uses one sum constraint
+on the twelve entries. It considers all three other cores, and two
+additional boxes on $W$ in which entry $0$ or $8$ vanishes. Symmetry
+covers every other prescribed zero. For the second test use the two
+independent constraints on the rail and rung sums, with $8\le U\le m-4$
+and $V=m-U$. The center check uses $8\bar x=(U\one_8,2V\one_4)$ and
+homogeneity to clear denominators. When the first alternative fails,
+test the four boxes in which a prescribed rail or rung is either below
+the floor or above the ceiling of its class mean. These cover all
+unbalanced vectors up to symmetry. Although the chosen $y$ need not
+be invariant, its comparison value is scalar and the competitor's
+polynomial value is unchanged by dihedral symmetries.
+
+Here is the bounding rule for either sort of test. For an integer box
+$\ell\le x\le u$, scale by $Q=512$. Take a point $z$ with integer
+coordinates satisfying the scaled bounds and scaled group sums.
+Let $F=F_{H,k}$, $g=\nabla F(z)$. In each group choose $i$ of greatest
+$g_i$ among coordinates free to increase and $j$ of least $g_j$ among
+coordinates free to decrease. If either set is empty or $g_i\le g_j$,
+the group contributes at most zero to $g\cdot(Qx-z)$. Otherwise use
+the upper bound
+\[
+ \sum_{h\ \mathrm{in\ group}}\min(0,g_h-g_i)(Q\ell_h-z_h).
+\]
+Indeed, the group increments sum to zero, and any positive coefficient
+after subtracting $g_i$ is already at its upper endpoint. Summing these
+bounds gives $\Delta\ge0$. By \eqref{eq:tangent} and $e^v\le1+2v$ for
+$0\le v\le1/2$, if $0< F(z)$ and $2\Delta\le F(z)$ we have
+$F(Qx)\le F(z)+2\Delta$. Discard a box only if the comparison follows
+from this bound or the group sums are infeasible.
+
+Intervals are tightened by the sums; the initial $z$ is clipped to
+the scaled box and corrected within each group. At most $45$ exchanges
+of a pair within a group are tried to improve the tangent. This step
+uses the exact quadratic in the exchange distance by multiaffinity.
+Neither convergence nor a tangent at a zero of $F$ is assumed.
+An unresolved nonsingleton box is split at an integer in one of its
+nonfixed coordinates, into strictly smaller boxes covering all
+integer possibilities. A singleton is checked directly if not already
+certified. This proves exhaustive coverage. For numerical bounds, there
+are fewer than $2^{10}$ monomials in any one polynomial and scaled
+coordinates are smaller than $2^{17}$. The terms of evaluations, dot
+products and comparisons are below $2^{102}$ in magnitude, well within
+signed 128-bit arithmetic; see also \cite[Proposition~8]{comp}.
+
+There are $58$ sizes and $447$ remaining pairs of totals after the
+center check. The run passes all $58\cdot15+447\cdot12=6234$ roots,
+visiting $59{,}790$ boxes and making $684{,}608$ evaluations inside
+the searches.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The uniform sizes are already settled by \cite{comp}. Otherwise reduce
+a $p$-optimal graph as in Section~2. Lemmas~\ref{lem:three},
+\ref{lem:localize} and~\ref{lem:finite} show that any non-Wagner core,
+and any Wagner vector with a zero, is coefficientwise dominated by $W_m$.
+A tie at an interior probability would require equality in every
+coefficient, forcing isomorphism to $W_m$ by high-survival uniqueness.
+Thus any optimizer is $W_m$ or an actual subdivision of $W$ with
+positive lengths.
+
+For $m\ge132$, a vector with mean ratio outside $[4/5,3/2]$ is again
+dominated by $W_m$. In the remaining range, with $t=b/a$, we have $m=(8+4t)a\le14a$, so
+$a\ge132/14>9$. Lemma~\ref{lem:round} rules out every unbalanced
+class. For $m<132$ use Lemma~\ref{lem:finite}(2) and
+\eqref{eq:average}. In the first alternative $W_m$ dominates, by
+Lemma~\ref{lem:three}; in the second the separately balanced $y$
+dominates. For an unbalanced class the second coefficient improves
+strictly in either case. Because $z>0$, this excludes such a competitor.
+All simple-graph claims follow since the optima just obtained are
+simple for $m\ge9$, and smaller sizes admit no simple graph.
+\end{proof}
+
+\section{A uniform error bound and the limiting ratio}\label{sec:limit}
+
+Normalize the total length to $12$ and set
+\[
+ \lambda=\frac{m(1-p)}{12p},\qquad
+ \alpha=\frac{3U}{2m},\qquad
+ f_k(\alpha)=F_k(\alpha\one_8,(3-2\alpha)\one_4).
+\]
+For positive lengths the actual ratio $b/a$ equals $3/\alpha-2$.
+Grouping the deletions in \eqref{eq:poly} by the number of rungs
+gives the following polynomials:
+\begin{align*}
+ f_2(x)&=-6(2x^2-4x-9),\\
+ f_3(x)&=4(2x^3-30x^2+54x+27),\\
+ f_4(x)&=16x^4-48x^3-288x^2+648x+81,\\
+ f_5(x)&=8x(2x^2-9)^2 .
+\end{align*}
+Write $\Phi_\lambda=\sum_{k=2}^5\lambda^{k-2} f_k$.
+
+\begin{theorem}\label{thm:interval}
+For $\lambda>0$ the polynomial $\Phi_\lambda$ has a unique maximizer
+$\alpha_\lambda$ on $[0,3/2]$. It lies in $(3/\sqrt{10},1)$ and
+decreases strictly from $1$ to $3/\sqrt{10}$ as $\lambda$ increases
+from zero to infinity. For $m\ge132$ every optimum satisfies
+\begin{equation}\label{eq:twenty}
+ \left|U-\frac{2m}{3}\alpha_\lambda\right|<20.
+\end{equation}
+In particular, as $m\to\infty$ with $m(1-p)/p\to\infty$, the mean
+rung length divided by the mean rail length converges to $\sqrt{10}-2$.
+This includes every joint limit $m\to\infty$, $p\to0$ and every fixed
+$p\in(0,1)$ as $m\to\infty$.
+\end{theorem}
+
+\begin{proof}
+The displayed polynomials are strictly concave on $[0,3/2]$ by
+differentiation. At $x=3/\sqrt{10}$ the first three derivatives
+$f'_2,f'_3,f'_4$ are positive and $f'_5=0$; at $x=1$ the first
+two vanish and the last two are negative. For fixed $x$ strictly
+between these endpoints the polynomial $\Phi'_\lambda(x)$ in
+$\lambda$ has positive constant and linear coefficients, a negative
+cubic coefficient, and just one sign change. It thus has one positive
+root and changes from positive to negative there. Strict concavity
+proves the asserted strict decrease. The limits follow by maximizing
+$f_2$ or $f_5$, respectively, using uniform convergence of
+$\Phi_\lambda$ as $\lambda\downarrow0$ or
+$\lambda^{-3}\Phi_\lambda$ as $\lambda\to\infty$.
+
+Let $X=(12/m)x$ be a normalized vector, and let
+$\Psi_\lambda(X)=\sum_{k=2}^5\lambda^{k-2}F_k(X)$. By homogeneity this
+is the objective after discarding the fixed first two terms and dividing
+by $\lambda^2$. By \eqref{eq:average},
+$\Psi_\lambda(X)\le\Phi_\lambda(\alpha)$. Put
+$X_*=(\alpha_\lambda\one_8,(3-2\alpha_\lambda)\one_4)$. The gradient
+of $\Psi_\lambda$ at $X_*$ is constant on each class and
+$\Phi'_\lambda(\alpha_\lambda)=0$ forces the two constants to agree.
+Thus it is orthogonal to every fixed-total displacement.
+
+By the proof of Theorem~\ref{thm:main}, every optimizer for $m\ge132$
+has $4/5\le b/a\le3/2$. Indeed, a possible $W_m$ itself has all
+entries between $q$ and $q+1$ with $q\ge11$, so it too lies in this
+range. Hence $6/7\le\alpha\le15/14$. On this interval the displayed
+polynomials satisfy
+\[
+ -f_k''\ge\mu_k,\qquad
+ (\mu_2,\mu_3,\mu_4,\mu_5)=(24,168,576,800).
+\]
+With $M=\sum_{k=2}^5\lambda^{k-2}\mu_k$ this gives
+\begin{equation}\label{eq:lower}
+ \Phi_\lambda(\alpha_\lambda)-\Psi_\lambda(X)
+ \ \ge\ \tfrac12 M(\alpha-\alpha_\lambda)^2 .
+\end{equation}
+
+Conversely choose the nearest integer to $2m\alpha_\lambda/3$ as the
+rail total, balance lengths within each class, and normalize the vector
+as above to obtain $Y$. All its lengths before normalization are positive.
+The normalized rail mean changes by at most $3/(4m)$ and the rung
+mean by at most $3/(2m)$. The sum of the two within-class squared
+rounding errors before normalization is at most $8/4+4/4=3$.
+The two components of the displacement are orthogonal, giving
+\begin{equation}\label{eq:rounderror}
+ \norm{Y-X_*}^2\le
+ \frac{12^2\cdot3+8(3/4)^2+4(3/2)^2}{m^2}<\frac{446}{m^2}.
+\end{equation}
+All coordinates on the segment are at most
+$3-6/\sqrt{10}+(12+3/2)/132<5/4$. On this segment the absolute row
+sums of $\nabla^2 F_k$ are at most
+\[
+ (k-1)(5/4)^{k-2}\max_i\partial_i F_k(\one)
+ <2\mu_k ,
+\]
+since each monomial containing $i$ contributes $k-1$ second partials,
+and the four maximum incidences are $11,53,137,168$ by
+\eqref{eq:poly}. Taylor's theorem and cancellation of the linear term
+therefore give
+\[
+ \Phi_\lambda(\alpha_\lambda)-\Psi_\lambda(Y)
+ \le M\norm{Y-X_*}^2<446M/m^2.
+\]
+For an optimum $\Psi_\lambda(X)\ge\Psi_\lambda(Y)$. Combining this
+with \eqref{eq:lower} yields
+$|\alpha-\alpha_\lambda|<\sqrt{892}/m<30/m$ and proves
+\eqref{eq:twenty}. The ratio limit follows from $b/a=3/\alpha-2$.
+\end{proof}
+
+For rational $p$, one can locate the interval in \eqref{eq:twenty} by
+binary search using signs of the rational polynomial derivative at
+$x=3U/(2m)$. There are at most $40$ integer totals to consider. For
+each, the number of separately balanced vectors is at most
+$\binom84\binom42=420$. Thus the number of candidate vectors is bounded
+independently of $m$; this does not assert a size-independent bit cost.
+
+\section*{Reproduction}
+The two additional checks use no external data or third-party libraries.
+Use Python 3.10 or later and a C++17 compiler with signed 128-bit
+arithmetic, keeping assertions enabled:
+\begin{verbatim}
+python3 structure.py
+g++ -std=c++17 -O2 finite.cpp -o finite
+./finite
+\end{verbatim}
+The two programs in the companion paper \cite{comp} supply the inputs
+listed in Section~2. These are exact computations, not a Lean
+formalization.
+
+\medskip
+\noindent\textit{Acknowledgment.} ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{99}
+\bibitem{AOV} N. Anari, S. Oveis Gharan and C. Vinzant,
+\emph{Log-concave polynomials I: Entropy and a deterministic approximation
+algorithm for counting bases of matroids},
+\href{https://arxiv.org/abs/1807.00929}{arXiv:1807.00929}.
+\bibitem{B} R. Brand, R. Cohen, S. Haber and B. Barzel,
+\emph{On the most reliable graphs with fixed redundancy},
+\href{https://arxiv.org/abs/2603.01256}{arXiv:2603.01256}.
+\bibitem{comp} E. Choudhary, \emph{An exact classification of uniformly
+most reliable graphs of corank five}, companion manuscript, 2026.
+\bibitem{LS} L. F. Landgren and J. E. Steif,
+\emph{A new framework for identifying most reliable graphs and a correction
+to the $K_{3,3}$-theorem},
+\href{https://arxiv.org/abs/2407.20217v2}{arXiv:2407.20217v2}.
+\bibitem{R} P. Romero,
+\emph{There are finitely many uniformly most reliable graphs of corank 5},
+\href{https://arxiv.org/abs/2412.20684}{arXiv:2412.20684}.
+\bibitem{RS} P. Romero and M. D. Safe,
+\emph{Nonexistence of uniformly most reliable graphs of least corank},
+\href{https://arxiv.org/abs/2303.00813}{arXiv:2303.00813}.
+\end{thebibliography}
+\end{document}
+

@@ -29,11 +29,15 @@ One fixed window and nested grids of intensity measurements recover every comple
 
 For deterministic channel access without feedback, we prove the upper coefficient in [Wong et al., Conjecture 1](https://arxiv.org/pdf/2602.22081v2#page=40) for every fixed number of channels $2\le M\le w$. A matching construction proves the conjectured limit superior for $M\le w\le2M$. The general lower bound is not established in this note.
 
-## [Uniformly most reliable graphs of corank five](corank-five-reliability/)
+## [All-terminal reliability of networks with five redundant links](corank-five-reliability/)
+
+At each fixed survival probability $0<p<1$, every optimizer is a weak subdivision of the Wagner graph with its rail and rung lengths balanced separately. A strictly concave one-variable objective identifies a bounded list of candidates independently of graph size. Together the two papers address [Landgren and Steif’s Conjecture 1](https://arxiv.org/pdf/2407.20217v2#page=40) on the nonempty domain.
+
+[Pointwise paper (PDF)](corank-five-reliability/PointwiseReliability.pdf) · [LaTeX](corank-five-reliability/PointwiseReliability.tex) · [Exact optimizer](corank-five-reliability/optimizer.py)
 
 For networks with $n$ vertices and $n+4$ independently surviving links, a single topology maximizes connectivity probability for every common survival probability at exactly 71 multigraph orders and 67 simple-graph orders. The largest order in either setting is 144. The proof combines a four-core reduction with exact integer certificates.
 
-[Paper (PDF)](corank-five-reliability/UniformReliability.pdf) · [LaTeX](corank-five-reliability/UniformReliability.tex) · [Symbolic checks](corank-five-reliability/verify.py) · [Integer bounds](corank-five-reliability/uniform.cpp)
+[Uniform paper (PDF)](corank-five-reliability/UniformReliability.pdf) · [LaTeX](corank-five-reliability/UniformReliability.tex) · [Symbolic checks](corank-five-reliability/verify.py) · [Integer bounds](corank-five-reliability/uniform.cpp)
 
 ## Acknowledgment
 

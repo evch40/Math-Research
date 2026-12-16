@@ -73,6 +73,12 @@ For any finite set of homodyne angles there are orthogonal pure states, related 
 
 [Earlier finite-energy proof (PDF)](finite-energy-pauli/FiniteEnergy.pdf) · [LaTeX](finite-energy-pauli/FiniteEnergy.tex)
 
+## [Coordinate stars in multimode homodyne tomography](coordinate-star/)
+
+After varying one local angle at a time and recording the full joint laws, a short extra sweep separates every finite-rank state from every distinct Gaussian-polynomial mixture. For positive linear phase speeds and packet degree at most $m$, the exact criterion is uniqueness of all sums of at most $m$ speeds, with repetitions allowed. One-bit tests of classicality and packet degree are pointwise consistent.
+
+[Paper (PDF)](coordinate-star/CoordinateStar.pdf) · [LaTeX](coordinate-star/CoordinateStar.tex) · [Lean: Taylor pivots](coordinate-star/StarPivots.lean) · [Lean: scan frequencies](coordinate-star/ScanFrequencies.lean)
+
 ## [Optimal angular dimension in multimode homodyne tomography](angular-dimension/)
 
 For joint measurements in $d$ modes, the smallest possible Hausdorff and packing dimensions of a closed angular set are $\min(d,\lfloor\log_3(2r-1)\rfloor)$ for comparing states of rank at most $r$, and $\min(d,\lfloor\log_3(2r+1)\rfloor)$ against arbitrary competing states. No moment or separability assumptions are required. The paper also gives a one-bit-per-copy consistency theorem and a connected phase path for pure-state certification.

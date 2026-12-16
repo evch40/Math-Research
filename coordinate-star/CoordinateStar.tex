@@ -1,0 +1,1178 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Coordinate stars in multimode homodyne tomography},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T_\pi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\gm}{\mathcal G}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\pr}[1]{|#1\rangle\!\langle #1|}
+\newcommand{\dd}{\,d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\I}{\mathrm{Id}}
+\newcommand{\pa}{\partial}
+\newcommand{\B}{\mathcal B}
+\newcommand{\sig}{\mathcal S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ppk}{\mathcal P}
+\newcommand{\reg}{\mathcal E}
+\newcommand{\RR}{\mathfrak R}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\proj}[1]{\pi_{#1}}
+\title[Coordinate stars in homodyne tomography]{Coordinate stars in multimode homodyne tomography}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Suppose two states give the same joint quadrature laws while
+one local phase at a time runs through a full circle. If the
+first state has finite rank $r$ and the second is a mixture of
+individually exponentially localized vectors in position and
+momentum, the second has rank at most $r^d$ in $d$ modes. The
+bound is sharp. We classify the possible sets of further agreement:
+real multihomogeneous zero sets for Gaussian-polynomial mixtures,
+but only finite unions of coordinate flats for coherent mixtures.
+For Gaussian mixtures, an extra analytic scan suffices precisely
+when no coordinate is constant and no pair of directions is tied
+by an orientation-reversing projectivity, in two or more modes.
+For bounded packet degree and positive linear phase speeds the
+criterion is a distinct-sums condition on the speeds. One smooth scan, independent of
+rank and arbitrarily close to the minimum possible total local
+phase travel, separates every finite-rank state from every distinct
+mixture in these classes. One bit per copy at distinct settings
+on the scan suffices for pointwise consistent tests of classicality
+and every fixed packet degree.
+\end{abstract}
+\maketitle
+
+\section{Results and context}
+In $\HH=L^2(\R^d;\C)$, write $Q_j=x_j$, $P_j=-\ii\partial_j$,
+$\T=\R/\pi\mathbb Z$, and $e_\theta=(\cos\theta,\sin\theta)$.
+At $\theta\in\T^d$ measure the \emph{joint} distribution of
+\[
+              X_{j,\theta_j}=Q_j\cos\theta_j+P_j\sin\theta_j,
+              \qquad 1\le j\le d .
+\]
+Use common angle representatives for both states; a change by
+$\pi$ just reflects one outcome. For states (positive trace-one
+operators) $\rho,\sigma$ write $Z(\rho,\sigma)$ for the closed
+set of settings giving identical laws. Put
+\[
+ \sig_J=\{\theta:\theta_j=0\text{ for }j\notin J\},\qquad
+ \sig=\bigcup_{j=1}^d\sig_{\{j\}}.
+\]
+The horizontal axes in this \emph{coordinate star} are a choice of
+reference frame. The unvaried coordinates are still observed, not
+traced out. We consider three nested classes:
+\begin{enumerate}
+\item $\cl$: classical states, probability mixtures of coherent states
+\[
+ g_{a,b}(x)=\pi^{-d/4}
+       \exp(-|x-a|^2/2+\ii b\cdot(x-a/2)),\qquad a,b\in\R^d .
+\]
+\item $\ppk$: probability mixtures of unit packets
+\begin{equation}\label{packet}
+          p(x)\exp(-x^{\mathsf T}Ax/2+b^{\mathsf T}x),
+       \qquad A=A^{\mathsf T}\in\C^{d\times d},\quad
+                 \Real A>0,\quad b\in\C^d ,
+\end{equation}
+where $p$ is a complex polynomial. Write $\ppk_m$ for the case
+of total degree at most $m$. In $\ppk$ the degrees need not be
+bounded across the mixture.
+\item $\reg$: probability mixtures of unit vectors $f$ for which
+some $c=c(f)>0$ satisfies
+\begin{equation}\label{tails}
+   \int_{\R^d} e^{c|x|}\big(|f(x)|^2+|\widehat f(x)|^2\big)\dd x<\infty
+\end{equation}
+with the unitary Fourier convention.
+\end{enumerate}
+A mixture is a Borel probability integral of $\pr f$ on the
+unit sphere, not necessarily a countable sum. No uniform bound on
+its parameters, oscillator energy or moments is imposed. The
+inclusions $\cl\subset\ppk_0\subset\ppk\subset\reg$ follow by
+Gaussian integration. In particular, $\ppk_0$ allows mixtures of
+entangled pure Gaussian states. All ranks without qualification are
+operator ranks, unrelated to polynomial degree.
+
+Call a set of angles \emph{algebraic} if it is the zero set of a
+real polynomial $H(e_{\theta_1},\ldots,e_{\theta_d})$ homogeneous
+in each pair of variables separately, with degrees allowed to
+differ. A \emph{coordinate flat} fixes one or more of the angles
+to specified values and leaves the others unrestricted.
+
+\begin{theorem}[Classification]\label{thm:main}
+Let $\rank\rho=r<\infty$, $\sigma\in\reg$ and
+$\sig\subseteq Z(\rho,\sigma)$. Then $\rank\sigma\le r^d$,
+sharply. If $r=1$ the states coincide.
+For distinct states, allowing $r$ to vary, the possibilities for
+$Z(\rho,\sigma)$ are exactly:
+\begin{enumerate}
+\item the proper algebraic sets containing $\sig$, both for
+$\sigma\in\reg$ and for $\sigma\in\ppk$;
+\item the proper finite unions of coordinate flats containing
+$\sig$ for $\sigma\in\cl$. Every such union is realizable even
+with $\rho\notin\ppk$.
+\end{enumerate}
+If $\sigma\in\ppk$, both ranges lie in a common finite span
+of packets \eqref{packet}.
+\end{theorem}
+
+For example, in two or more modes the union of the star and the
+diagonal is algebraic but is not covered by finitely many coordinate
+flats. Thus adding a common sweep of all local phases solves the
+classical comparison problem but not the packet problem.
+
+\begin{corollary}[One scan for all ranks]\label{thm:scan}
+For every $\eta>0$ a closed $C^\infty$ path of total local phase
+variation at most $d\pi+\eta$ distinguishes each finite-rank state
+from every distinct member of $\reg$. Even for comparison with
+$\cl$ at rank two, $d\pi$ is a lower bound on this variation,
+and dimension one is necessary for a closed set of settings.
+\end{corollary}
+
+Here and below, the comparison problem is not full tomography
+of all finite-rank states. We also give an exact test for the star plus a single analytic scan
+in Section~\ref{sec:gauss}. A common sweep works for entangled
+Gaussian mixtures but fails already at packet degree one.
+The path in Corollary~\ref{thm:scan} works without knowing a
+rank, degree or energy bound. Section~\ref{sec:tests} gives a
+statistical consequence: for an unknown finite-rank state we can
+decide membership in $\cl$ and estimate the least $m$ with
+membership in $\ppk_m$ using distinct settings, one bit per
+independent copy. This is pointwise consistency, not a uniform
+noise or sample-complexity bound.
+
+\subsection*{Background}
+Kiukas and Schultz \cite{KS} give an informational completeness
+criterion for Gaussian measurements; local quadratures for all
+states require density of the angular set. Photon-number cutoffs
+lead to different finite-dimensional questions \cite{Sych}.
+For unrestricted competitors and a rank bound on the subject,
+the dimension in \cite[Theorem 1]{AD} increases with the rank.
+The single-mode results \cite{CP,ML} show the need to cover
+individual angle circles even for classical competitors.
+The present question asks what further \emph{joint} variation
+is needed when the competitor admits a special ensemble.
+
+The projective moment principle is classical: compare the
+Cram\'er--Wold results of Cuesta-Albertos, Fraiman and Ransford
+\cite[Theorems 3.1 and 3.5]{CFR}. Here neither mixture tails
+nor moments of the subject are assumed. The step enabling such an
+argument is a rank estimate from conditional sections. The reverse
+construction uses finite Hermite matrices, not arbitrary signed
+laws. For coherent mixtures the more restrictive geometry comes
+from collisions of complex exponential frequencies.
+We use the multimode stellar hierarchy of Chabaud and Mehraban
+\cite{CM} in discussing degree, and distinguish our comparison
+tests from one-marginal witnesses such as \cite{Park,Single}.
+
+\section{Conditional ranks and projection inequalities}\label{sec:rank}
+For $y=(u,v)\in\R^d\times\R^d$ put
+\[
+       W(y)=\exp(-\ii(u\cdot Q+v\cdot P)),\qquad
+       \chi_K(y)=\tr(KW(y)).
+\]
+The Fourier transform of the law for $\theta$ is $\chi_K$ restricted
+to the product of the lines $(u_j,v_j)=t_j e_{\theta_j}$,
+$t\in\R^d$. Continuity follows from strong continuity and trace
+approximation. All angles together determine the state: for a dyad
+$\lvert f\rangle\langle g\rvert$ the transform is
+\begin{equation}\label{weyl}
+       \int e^{-\ii u\cdot(x-v/2)}\overline{g(x)}f(x-v)\dd x .
+\end{equation}
+Fourier inversion, or Plancherel and Hilbert--Schmidt approximation,
+recovers the kernel.
+
+Let $J\subseteq\{1,\ldots,d\}$ be nonempty. For almost every
+inactive position $y=x_{J^c}$ the conditional operator of an
+ensemble $\mu$ is
+\begin{equation}\label{cond}
+    K_J(y)=\int\pr{f(\,\cdot\,,y)}\dd\mu(f)
+       \quad\text{on } L^2(\R^J).
+\end{equation}
+This positive operator is not normalized; its trace integrates
+to one. Jointly measurable representatives exist, for instance
+by approximating the identity on $L^2$ by finite basis projections
+in $L^2(\mu\times\dd x)$ and passing to an almost everywhere
+convergent subsequence. Formula \eqref{cond} follows by testing
+against bounded functions of $y$ and Weyl operators on the active
+modes. Thus equality on $\sig_J$ gives equality of the conditional
+operators almost everywhere: use a countable dense family of active
+Weyl parameters and then continuity and \eqref{weyl}.
+In particular this definition is independent of the ensemble.
+A state of rank $r$ has conditional ranks at most $r$, by its
+spectral decomposition. Write $r_J$ for the essential supremum of
+the conditional ranks of $\sigma$.
+
+\begin{theorem}[Sharp rank estimate]\label{thm:rank}
+Suppose $\sigma$ admits an ensemble of real analytic functions,
+and a family $\mathcal A$ of nonempty $J$ covers all modes with
+$r_J<\infty$. Then
+\begin{equation}\label{proj}
+ \rank\sigma\le
+ \max\big\{|E|:E\subset\N^d,\ |\proj J E|\le r_J\ (J\in\mathcal A)\big\}
+ \ \le\ \prod_{J\in\mathcal A} r_J^{w_J},
+\end{equation}
+where $\proj J$ denotes coordinate projection and $w_J\ge0$ with
+$\sum_{J\ni j}w_J\ge1$ for each $j$. Every finite nonempty
+$E$ in this formula is realized by an ensemble in $\cl$ of rank
+$|E|$ with conditional ranks exactly $|\proj J E|$.
+\end{theorem}
+\begin{proof}
+The closed span of the ensemble, ignoring null sets, is the
+support space of $\sigma$, by positivity. For any finite
+$N\le\rank\sigma$ we can select $N$ independent analytic ensemble
+members $f_i$ whose sections span at most $r_J$ dimensions for
+almost every $y$, simultaneously for $J\in\mathcal A$. Indeed
+for fixed $y$ the integrand vectors in \eqref{cond} almost surely
+lie in the closed range space of $K_J(y)$, by testing a countable
+orthonormal basis of its kernel. Equivalently the section rank
+constraint on an $N$-tuple is a measurable Gram matrix condition
+which holds almost surely for each such $y$. Apply Fubini, and
+observe that $N$ independent draws have a positive probability of
+linear independence by successive conditioning on proper spans.
+
+Order the Taylor monomials at the origin by total degree and then
+lexicographically. Row reduce the chosen functions so their first
+nonzero exponents are distinct; the germs are independent by
+analyticity on a connected domain. Let $E$ be this set of $N$
+exponents. To show $|\proj J E|\le r_J$, take one row for each
+distinct projected exponent and label its full leading exponent
+$(\alpha_i,\beta_i)$ in active and inactive coordinates.
+Consider the analytic matrix
+\[
+       M_{ij}(y)=[x_J^{\alpha_j}] f_i(x_J,y),
+\]
+now using the reduced functions. The coefficient of
+$y^{\sum_i\beta_i}$ in $\det M$ is the product of the leading
+coefficients. Indeed a determinant term uses every active
+exponent once. Any choice of a nonleading term in even one row
+would strictly increase the total full exponent in our additive
+order, whereas both the active and inactive totals are prescribed.
+So only the diagonal leading choice contributes. This nonzero
+minor gives independent sections on a nonempty open set, proving
+the projection bound. The maximum is finite since the cover bounds
+every singleton projection, so the estimate for all $N$ suffices.
+
+For completeness, the fractional cover inequality
+\cite{MT} follows by taking a uniform random $X$ in $E$. By the
+entropy chain rule, $H(X_J)$ is at least the sum over $j\in J$
+of $H(X_j\mid X_1,\ldots,X_{j-1})$, since removing conditions
+does not decrease entropy. Multiply by $w_J$ and sum, obtaining
+$\log|E|\le\sum_J w_J\log|\proj J E|$.
+Finally mix $g_{0,b}$ uniformly over $b\in E$. Distinct modulation
+vectors give independent functions by exponential independence,
+also after projection, and all inactive scalar factors are nonzero.
+\end{proof}
+
+For $\sigma\in\reg$, \eqref{tails} implies real analyticity by
+Fourier inversion and Cauchy--Schwarz. Thus agreement on the star
+with a rank-$r$ state gives rank at most $r^d$. Agreement on all
+$\sig_J$ with $|J|=k$ gives $r^{d/k}$ by equal weights.
+For $r=1$, both states are pure. Write their vectors as $f$ and
+$g$ with $g$ analytic, hence nonzero almost everywhere. At the
+base $|f|=|g|$ almost everywhere. The rank-one conditional
+identities say $f/g$ is almost everywhere independent of each
+coordinate separately. Taking successive averages in a product
+Gaussian probability measure shows that this ratio is constant.
+
+The exponent is sharp even for comparison of two classical states.
+For the star, mix the $r$ momentum labels $(a,\ldots,a)$,
+$0\le a<r$, uniformly, and compare with the uniform mixture on
+the full $r^d$ grid. Inactive position densities are independent
+of the labels. For general $k$, let $p\ge d$ be prime and mix
+the $p^k$ words obtained by evaluating polynomials of degree
+$<k$ over $\mathbb F_p$ at $d$ fixed distinct points, using
+integer representatives for momentum labels. Interpolation makes
+each $k$-coordinate marginal uniform, as on the full grid of
+size $p^d$. Every setting with more than $k$ nonzero angles
+distinguishes these two mixtures: active labels are recovered
+in law by dividing out the nonvanishing vacuum characteristic
+function and rescaling by the nonzero sines. The full grid then
+has strictly larger projected support.
+
+\section{Algebraic coincidence sets}\label{sec:alg}
+Take $\sigma\in\reg$ as in Theorem~\ref{thm:main}. Since its
+rank is finite, its range is spanned by finitely many good
+ensemble vectors, by positivity and the selection argument
+above. Thus every vector in the range satisfies \eqref{tails},
+with a common exponent. In particular every one-mode position
+and momentum distribution has an exponential moment. The star
+gives the same marginal distributions for $\rho$; positivity
+then gives those exponential moments for every eigenvector of
+$\rho$ with positive eigenvalue. By H\"older applied to the joint
+position law, and separately to the joint momentum law, these
+vectors too satisfy \eqref{tails}. No joint measurement of all
+momenta is needed here.
+
+Consequently $\chi_\rho-\chi_\sigma$ is real analytic everywhere.
+In \eqref{weyl}, after extracting a scalar phase, $e^{-\ii u\cdot x}
+\overline{g(x)}$ and the translation $f(\cdot-v)$ extend as
+$L^2$-valued holomorphic functions of $u,v$ in small complex tubes;
+for the latter use Fourier multiplication. Pair them bilinearly.
+Now group the Taylor expansion at zero by degree in each pair
+$(u_j,v_j)$. On a product of lines, each coefficient of
+$t_1^{m_1}\cdots t_d^{m_d}$ is a multihomogeneous polynomial
+in the $e_{\theta_j}$. All must vanish for equality, and this
+suffices by real analyticity. Taking real and imaginary parts,
+the Hilbert basis theorem reduces the common zero condition to
+a finite subfamily. Square those polynomials, multiply by powers
+of $u_j^2+v_j^2$ to equalize the multidegrees, and sum. This
+produces the asserted single polynomial, nonzero if $\rho\ne\sigma$.
+
+Conversely let $H$ be a nonzero multihomogeneous real polynomial
+of total degree $D>0$. Let $\tau=\pr{g_{0,0}}$ be the vacuum.
+On finite Hermite matrices put
+\[
+       K=H\big((\ii\,\ad_{P_j},-\ii\,\ad_{Q_j})_{j=1}^d\big)\tau,
+              \qquad \ad_A T=AT-TA .
+\]
+The operations preserve this matrix class, commute because the
+canonical commutators are scalar, and with the indicated factors
+preserve self-adjointness. Since $[Q_j,W]=v_j W$ and
+$[P_j,W]=-u_j W$, cyclicity on the Schwartz vectors gives
+\[
+             \chi_K(y)=\ii^D H(y)e^{-|y|^2/4}.
+\]
+In particular $K$ is nonzero and traceless. On a finite span of
+Hermite basis vectors supporting $K$ take $\sigma$ maximally mixed
+and $\rho=\sigma+\delta K$ with $\delta>0$ small. Both are packet
+mixtures, and their equality set is exactly the given one. This
+construction does not require the set to contain the star.
+
+\subsection*{Unbounded degree after conditioning}
+If $\sigma\in\ppk$, choose a basis of packets from its ensemble.
+In fact $\sigma$ lies in some $\ppk_m$: by independence of
+polynomials times distinct quadratic exponentials, every packet
+in this span uses one of the basis exponents and has degree at
+most the largest basis degree. Equivalently one can apply
+\eqref{cond} using a finite packet mixture: in a finite-dimensional
+space the barycenter lies in the convex hull of the ensemble
+values on any set of full measure. To see this, take the closed
+convex hull. A supporting hyperplane through the barycenter, if
+proper, carries almost the whole measure by positivity of the
+defining affine functional. Descend in dimension until the
+barycenter is in the relative interior, which is in the original
+convex hull by approximation of a surrounding simplex.
+The next section proves the corresponding finite-span conclusion
+for the unrestricted state.
+
+\section{Rigidity in both directions}\label{sec:matched-rows}
+
+The packet conclusion extends to the initially unrestricted state.
+The key is that the cross coefficient of two variables must agree
+when read from either family of one-dimensional sections. No
+factorization of the Gaussian across modes is assumed.
+
+\begin{proposition}\label{prop:matched-rows}
+For each $1\le j\le d$ fix a finite list $\mathcal R_j$ of distinct
+rows $(a,b)\in\mathbb C^d\times\mathbb C$, with integer degree
+bounds $N_j(a,b)\ge0$. Suppose that for each $j$ and almost every
+choice of the other coordinates, a measurable complex function $f$
+on $\mathbb R^d$, as a function of $t=x_j$, belongs almost everywhere
+to the span of
+\begin{equation}\label{eq:section-rows}
+ t^k\exp\left(-a_jt^2/2+
+       \left(b-\sum_{\ell\ne j}a_\ell x_\ell\right)t\right),
+ \qquad (a,b)\in\mathcal R_j,\quad 0\le k\le N_j(a,b).
+\end{equation}
+Then $f$ agrees almost everywhere with a finite sum of
+\[
+             p(x)\exp(-x^{\mathsf T}Ax/2+b^{\mathsf T}x)
+\]
+where $A$ is symmetric, $(A_{j\bullet},b_j)\in\mathcal R_j$ and
+$\deg_{x_j}p\le N_j(A_{j\bullet},b_j)$ for every $j$.
+If $f\in L^2$, only terms with $\operatorname{Re}A>0$ are needed.
+\end{proposition}
+\begin{proof}
+We first omit integrability and argue by induction, the case $d=1$
+being immediate. Recall that exponentials of distinct quadratic
+and linear parts in one real variable are independent over
+polynomials. Indeed an identity holds on the complex plane by
+analyticity; on a generic complex ray the real quadratic and
+linear coefficients are lexicographically ordered without ties.
+The leading exponential cannot cancel. The multivariate version
+follows by restriction to generic lines.
+
+Set $t=x_1$ and expand as in \eqref{eq:section-rows}, with
+coefficients $c_{ik}(x_2,\ldots,x_d)$ for row $i$ and power $k$.
+These are unique and measurable almost everywhere. In fact distinct
+exponents in this expansion can coincide only on exceptional affine
+sets of the remaining variables. Obtain the coefficients by inverting the Gram matrix on
+$-1\le t\le1$: the sections there are almost everywhere locally
+bounded up to null sets by the assumed form, the functions are
+independent and the defining integrals are measurable. We will
+also use that for independent analytic functions a square evaluation
+matrix at generic sample points is invertible: its determinant is
+analytic and not identically zero since the evaluation vectors span.
+
+Fix $j>1$, write $y=x_j$, and fix generic values of the other
+$d-2$ coordinates. In this slice write the expansion as
+\begin{equation}\label{eq:horizontal}
+ f(t,y)=\sum_i e^{Q_i(t)-u_i t y}\sum_k t^k c_{ik}(y),
+\end{equation}
+where $u_i$ is the $j$-th entry of row $i$. The pairs $(Q_i,u_i)$
+are distinct: here $Q_i$ has zero constant term, and the fixed
+coordinates avoid accidental coincidences of the remaining affine
+parameters. In the other direction the permitted functions of $y$,
+for almost every $t$, are
+\[
+                 e^{-vty}h_{v,l}(y),\qquad 1\le l\le n_v .
+\]
+We have grouped the list for coordinate $j$ by its first entry $v$;
+within each group the $h_{v,l}$ are independent exponential
+polynomials given by \eqref{eq:section-rows} with $t=0$ in the
+other coordinates. All these assertions hold off null sets.
+
+Take $1+\sum_v n_v$ generic real points $y_s$. Form the square
+matrix whose columns are the values there of the permitted functions
+and the last column $f(t,y_s)$. Its determinant vanishes for almost
+every $t$ by Fubini. Insert \eqref{eq:horizontal} in the last
+column. For a fixed summand $i,k$, group all columns by slope,
+placing the last column in the group of slope $u_i$ (adjoin an empty
+group if necessary). Expand by assigning to each group a set of
+evaluation rows of the requisite size. If $v_s$ is the slope
+assigned to row $s$, the factor depending on $t$ is
+\[
+                 t^k\exp\left(Q_i(t)-t\sum_s v_s y_s\right).
+\]
+The remaining coefficient, up to sign, is the product of the
+evaluation determinants of the groups, with the extra function
+$c_{ik}$ in the $u_i$ group. Distinct assignments of slopes give
+distinct exponentials for generic $y_s$, even across different $i$:
+a difference in any $v_s$ excludes at most a proper affine set.
+For identical assignments the multiplicities identify $u_i$,
+so equality of the $Q_i$ identifies $i$ as well. Polynomial
+independence in $t$ now makes each coefficient vanish separately.
+
+The other groups' determinants are nonzero at almost every choice
+of their sample points. The augmented determinant of the $u_i$
+group must therefore vanish for almost every tuple of its arguments.
+Fixing $n_{u_i}$ generic points with invertible ordinary evaluation
+matrix and varying the last point proves that $c_{ik}$ is in the
+span of the $h_{u_i,l}$ almost everywhere. If that group was empty,
+$c_{ik}=0$ almost everywhere. This works for each $j>1$:
+the remaining row lists for $c_{ik}$ are restricted to those whose
+first entry matches the corresponding entry of row $i$, with that
+first entry then deleted. The induction hypothesis applied to each
+$c_{ik}$ gives the desired sum. The matching entries make the
+assembled matrix symmetric, and no coordinate degree bound increases.
+
+Finally combine terms with identical $(A,b)$ and discard zero
+polynomials. Suppose a remaining term has a real unit direction
+$w$ with $w^{\mathsf T}\operatorname{Re}(A)w\le0$.
+On almost every parallel line $x=x'+tw$, $x'\perp w$, group
+exponents with the same quadratic and linear coefficients of $t$.
+These groups are fixed for generic $x'$ and their polynomial
+coefficients are nonzero there: otherwise the corresponding
+analytic subsum would vanish identically, contrary to multivariate
+independence. On one of the two half-lines the largest real
+quadratic and linear growth pair $(a_*,b_*)$ is lexicographically
+at least $(0,0)$. Orient this half-line by $t>0$ and take the
+highest remaining polynomial degree $k$ among the leading terms.
+Divide by $t^k\exp(a_*t^2+b_*t)$ on $[R,2R]$. If the restriction
+were square integrable, the mean square would tend to zero.
+Instead it tends to the positive sum of squared moduli of the
+leading coefficients: cross terms have distinct imaginary
+quadratic or linear phases, whose averages tend to zero by
+integration by parts. This contradicts Fubini.
+\end{proof}
+
+Apply Proposition~\ref{prop:matched-rows} to each eigenfunction
+of $\rho$ with nonzero eigenvalue, taking the row lists and the
+largest corresponding coordinate degrees from the packets of
+$\sigma$. Indeed, for a fixed coordinate and almost every value
+of the other positions, the conditional positive operator for
+$\rho$ is the sum of the rank-one operators of its weighted
+eigenfunction sections. Equality with the conditional operator for
+$\sigma$ puts each of these sections in the finite span
+\eqref{eq:section-rows}. Thus the range of $\rho$, too, is contained
+in a finite span of Gaussian-polynomial packets. The description
+allows compatible rows from different templates; it does not assert
+that $\rho$ itself is a mixture of the original packets.
+
+\section{Coherent competitors}\label{sec:coherent}
+Assume $\sigma\in\cl$. We may take a finite coherent ensemble
+as above. In mode $j$ let $A_j$ be its set of local labels $(a,b)$.
+The conditional operator in that mode has range equal to the span
+of the corresponding coherent states, since the remaining factors
+are nowhere zero. Distinct coherent states are independent, by
+division by the vacuum and independence of exponentials; hence
+$|A_j|\le r$. The reduced density operator in each mode is the
+same for $\rho$ and $\sigma$, by the star. Thus both are supported
+on the tensor product of these local spans: the projection onto
+any local orthogonal complement has expectation zero. In the
+resulting independent grid the coefficients of a dyadic expansion
+are unique, even though the grid is not orthogonal.
+
+For one local dyad $\lvert g_{a,b}\rangle\langle g_{c,d'}\rvert$,
+\eqref{weyl} gives the vacuum factor $e^{-(u^2+v^2)/4}$ times
+its nonzero trace times the exponential of
+\[
+       \ell_{(a,b),(c,d')}(u,v)=
+       \tfrac12\big((b-d')-\ii(a+c)\big)u+
+       \tfrac12\big((c-a)-\ii(b+d')\big)v .
+\]
+Distinct ordered pairs give distinct complex forms. For a product
+dyad the exponent on a setting is $\sum_j t_j\ell_j(e_{\theta_j})$.
+Expand $K=\rho-\sigma$ using only nonzero coefficients, absorbing
+the nonzero traces. By independence of exponential functions on
+$\R^d$, agreement means these terms can be partitioned into
+zero-sum blocks, with all exponents in each block equal. For each
+partition, each coordinate imposes only equalities of two forms
+on its direction. A nontrivial equality permits at most one
+direction modulo $\pi$. The resulting set is therefore a finite
+union of coordinate flats unless the states coincide.
+
+There is also a bound for known $r$. Fix any one nonzero term.
+For cancellation it must agree with another term's exponent
+vector, differing in its ordered pair on at least one coordinate.
+So $Z(\rho,\sigma)$ lies in the union of at most
+$\sum_j (|A_j|^2-1)\le d(r^2-1)$ single-coordinate level sets.
+Thus $d(r^2-1)+1$ extra settings with pairwise distinct angles in
+each coordinate suffice. With access to the exact star laws, even
+one adaptively chosen extra setting suffices. The coherent label
+sets are recovered from the reduced transforms by dividing by the
+vacuum factor and using Fourier uniqueness of the displacement
+measures. In applications to a putative coherent explanation, if
+these are not positive measures on at most $r$ points, there is
+already no such explanation. Otherwise choose angles avoiding all
+the finitely many local collisions between ordered pairs.
+
+\subsection*{Converse with a non-packet state}
+Take a nonempty union of $m$ proper coordinate flats. For flat
+$k$, choose $v_k\in\R^{2d}$ whose pair in each fixed mode is
+nonzero and perpendicular to the specified direction, and whose
+other pairs are zero. Set
+\[
+                 B(y)=\prod_{k=1}^m(1-e^{v_k\cdot y}).
+\]
+Every real exponential $e^{v\cdot y}$ times the vacuum factor is
+the transform of a coherent dyad with opposite labels, divided
+by its trace: take $(a_j,b_j)=(-v_{j,2},v_{j,1})$ in the first
+vector. Thus some finite sum $T$ of such dyads has transform
+$B(y)e^{-|y|^2/4}$. Taking the Hermitian part $K$ of $\ii^m T$
+gives
+\[
+         \chi_K(y)=\tfrac12\ii^m
+             \left(1+e^{-\sum_k v_k\cdot y}\right)
+                     B(y)e^{-|y|^2/4}.
+\]
+It vanishes on the product of lines of a setting if and only if
+one linear form $v_k\cdot y$ vanishes there identically: a vector
+space cannot be the finite union of proper linear subspaces.
+This is precisely the prescribed union. In particular $K$ is
+nonzero, traceless and Hermitian. Take $\sigma$ the uniform mixture
+of the distinct coherent vectors used, including their opposites.
+It is strictly positive on their span. Then $\rho=\sigma+\delta K$
+is a state for sufficiently small $\delta>0$.
+
+A packet in this span is proportional to a single one of these
+coherent vectors by exponential-polynomial independence. If
+$\rho$ were in $\ppk$, positivity would put almost all its
+components in the span, giving only diagonal dyadic coefficients.
+But $K$ must have a nonzero off-diagonal coefficient: the only
+possible diagonal term in its construction is the vacuum, and $K$
+is traceless and nonzero. This proves the converse and completes
+Theorem~\ref{thm:main}.
+
+\section{The scan criterion and its length}
+Suppose an angular design contains $\sig$. Uniformly over all
+finite ranks, it distinguishes the subject $\rho$ from every
+distinct competitor in $\reg$ (equivalently, in $\ppk$ for this
+criterion) exactly when no proper algebraic set contains the
+design. For $\cl$ the criterion is that no finite union of
+single-coordinate level sets covers it. Indeed such a union of
+proper flats is proper, and conversely every proper flat lies in
+such a level set. These statements follow in both directions
+from Theorem~\ref{thm:main}.
+
+For the algebraic criterion it suffices to add an arbitrarily
+short arc
+\[
+          (t\alpha_1,\ldots,t\alpha_d)\pmod\pi,\qquad 0\le t\le h ,
+\]
+where $h>0$ and the speeds $\alpha_j$ are linearly independent
+over $\mathbb Q$. A multihomogeneous polynomial on the product
+of circles is a finite trigonometric sum. On this arc distinct
+frequency vectors yield distinct real frequencies; vanishing
+on the arc forces the whole sum to vanish. By homogeneity the
+polynomial itself is then zero. Even a sequence of positive
+$t$ tending to zero works by analyticity. For $\cl$, arbitrary
+nonzero speeds suffice by the coordinate-flat criterion.
+
+Traverse each circle of the star once, then go out and back on
+the extra arc. Parametrize each piece by a smooth increasing
+map flat at its ends. This makes a smooth closed path with
+sum of local phase variations $d\pi+2h\sum_j|\alpha_j|$,
+giving the upper bound in Corollary~\ref{thm:scan}. Conversely,
+if a closed design omits a direction in some coordinate
+projection, that compact projection lies in a proper closed
+arc of positive length. Apply \cite[Theorem 1]{ML} at rank two
+on this arc and tensor both states with vacua in the remaining
+modes. Even a finite-energy rank-two state and a distinct classical
+state then agree on the design. Thus each coordinate must project
+onto the circle, forcing Hausdorff and packing dimension at least
+one, and variation at least $\pi$ in each coordinate for a path.
+This proves the corollary.
+
+\section{An additional analytic scan: the exact bounded-degree test}\label{sec:gauss}
+
+For $d\ge2$ add to $\sig$ a real analytic map
+$\theta:I\to\T^d$ on a nonempty open interval $I$. Regard
+each angle as a real projective point. Two coordinates are
+\emph{related} if a fixed real projective transformation takes
+one to the other throughout $I$. The sign of the determinant of
+its representing matrix distinguishes preserving from reversing
+transformations. Let $\mathcal L$ be the union of the products
+of lines of this additional scan, in the variables $(u,v)$ of
+\eqref{weyl}. We say that the scan works for a class if, together
+with $\sig$, it separates any finite-rank state from every
+distinct member of that class.
+
+\begin{theorem}\label{thm:analytic}
+The scan works for $\ppk_0$ if and only if no coordinate is
+constant and no pair has a reversing relation. For $\ppk_1$
+the criterion is that no coordinate is constant and no pair
+is related in \emph{either} orientation.
+
+More generally, to work for $\ppk_m$ one needs exactly the
+$\ppk_0$ criterion and the following condition. For every pair
+of complex symmetric matrices $F,G$ with strictly positive real
+parts, put $H=F+G$, $D=(F-G)/2$ and
+\begin{equation}\label{bidegree}
+        z_\pm=H^{-1}(Dv-\ii u)\ \pm\ v/2.
+\end{equation}
+No nonzero complex polynomial of degree at most $m$ in $z_-$
+and at most $m$ in $z_+$ vanishes on $\mathcal L$.
+\end{theorem}
+
+In particular even a short common sweep
+$(t,\ldots,t)$ works for arbitrary mixtures of entangled pure
+Gaussians, but fails at degree one. For $\cl$ only nonconstancy
+of each coordinate is required, by Section~\ref{sec:coherent}:
+a nonconstant analytic coordinate hits a given angle only on a
+discrete set. A constant coordinate on the extra scan, together
+with the star, is covered by finitely many proper flats.
+
+\subsection*{Controlling degree after assembling rows}
+Suppose the star laws of $\rho$ agree with those of a member
+$\sigma$ of $\ppk_m$. By Section~\ref{sec:matched-rows}, the
+eigenvectors of $\rho$ are finite sums of packets. Each packet
+in these sums can in fact be taken of \emph{total} degree at
+most $m$. To see this, group identical exponentials and include
+square roots of the eigenvalues in the vectors. If the maximal
+degree $h$ exceeds $m$, compare the degree-$2h$ terms in the
+position density, grouping by quadratic and linear exponents.
+In every such group the degree-$2h$ polynomial must vanish,
+by exponential-polynomial independence, since $\sigma$ has no
+terms of this degree. Reassembling just these polynomial parts
+times their corresponding exponentials gives the identically
+zero sum of squared moduli of the original vectors with each
+polynomial replaced by its degree-$h$ homogeneous part. This is
+impossible by the same independence.
+
+Moreover the number of distinct Gaussian templates needed for
+\emph{both} states is at most $r^d$. In each coordinate the list
+of distinct rows from a finite packet ensemble for $\sigma$ has
+size at most $r$: choose one member per row, so that generic
+sections have distinct exponents and nonzero polynomial factors,
+and use the conditional rank bound. Every assembled exponent
+uses those same lists.
+
+\subsection*{Identifying dyad exponents}
+Write the two Gaussian factors of a dyad, up to constants, as
+$f(x)=\exp(-x^{\mathsf T}F x/2+p^{\mathsf T}x)$ and
+$\overline{g(x)}=\exp(-x^{\mathsf T}Gx/2+q^{\mathsf T}x)$.
+Put $w=p+q$. By \eqref{weyl} and Gaussian integration, its trace
+is nonzero and its transform divided by this trace is the
+exponential of
+\begin{equation}\label{dyad}
+ \tfrac12(w+Dv-\ii u)^{\mathsf T}H^{-1}(w+Dv-\ii u)
+ -\tfrac12 w^{\mathsf T}H^{-1}w
+ -\tfrac18 v^{\mathsf T}Hv+\tfrac12(q-p)^{\mathsf T}v .
+\end{equation}
+On $(u,v)=(t\cos\alpha,t\sin\alpha)$, $t\in\R^d$, each
+nonconstant coefficient in $t$ is homogeneous of degree one
+or two in $e_\alpha$. Agreement of exponents at three distinct
+common angles implies agreement at all common angles. The pure
+$u$ terms recover $H,w$. The mixed term then gives
+$H^{-1}\Delta D+\Delta D H^{-1}=0$ for the difference of
+the two $D$ matrices. Since $H^{-1}$ has positive definite
+Hermitian part, $\exp(-sH^{-1})\Delta D\exp(-sH^{-1})$ is
+constant in $s$ and tends to zero as $s\to+\infty$. Thus $D$
+too is recovered, and the $v$-linear term recovers $q-p$.
+This identifies both Gaussian rays.
+
+Assume now that the scan has no constant coordinate and no
+reversing relation. Group the coordinates by projective relation.
+Within each class use independent preserving transformations
+to make the angle functions identical. This is a legitimate
+change of frame for comparing \eqref{dyad} on $\mathcal L$.
+Indeed a preserving transformation has a representative in
+$\mathrm{SL}(2,\R)$, implemented on Weyl operators by a local
+metaplectic unitary, as in \cite{CHST}. These maps preserve
+Gaussian rays: one can use the generators Fourier transformation,
+dilation and multiplication by a quadratic phase, or \cite{CM}.
+The reference star need not be preserved, as it has already
+served to restrict the templates.
+
+If a difference of two transformed exponents vanishes on these
+products of lines, its terms involving just one coordinate
+vanish identically by nonconstancy. A cross term is a bilinear
+form on two direction vectors. Between distinct classes that form
+must be identically zero: otherwise take a nonzero real or imaginary
+part. Rank one would force a constant angle by analyticity;
+rank two expresses one projective point as a fixed projectivity
+of the other, by taking the line orthogonal to the matrix image.
+Within a class the form vanishes on equal angles and hence on
+\emph{all} equal angles. The difference therefore vanishes on
+the entire common sweep. By \eqref{dyad} the ordered templates
+were identical. Thus except at a discrete set in $I$, any
+given finite list of distinct ordered pairs has distinct restricted
+exponents. Here and below, restriction means as polynomials in the
+$d$ independent line parameters at that setting.
+
+\subsection*{The polynomial part}
+Allow polynomial multipliers on the two factors, each of degree
+at most $m$. Differentiating the unnormalized Gaussian transform
+in $p,q$ shows that for each ordered template pair the possible
+linear combinations are exactly \eqref{dyad} exponentiated times
+the polynomials in \eqref{bidegree} of the stated bidegree.
+In fact the respective derivatives of the logarithm are
+$H^{-1}w+z_-$ and $H^{-1}w+z_+$. Further derivatives of those
+affine functions are constant, so the polynomial map is triangular
+with invertible leading map, and a contraction never increases
+either degree. The complex linear substitution $(u,v)\mapsto
+(z_-,z_+)$ is invertible.
+
+For a difference invisible on the scan, independence of
+exponentials over polynomials at each nonexceptional setting
+now makes each polynomial factor vanish separately on its
+product of lines. Continuity gives the same conclusion on
+$\mathcal L$. The polynomial condition implies that the
+difference vanishes identically, proving sufficiency. At
+$m=0$ the condition is automatic. At $m=1$ no nonzero
+polynomial of total degree at most two can vanish if no
+coordinate is constant and no two are related, by the same
+single-coordinate and bilinear argument.
+
+\subsection*{Necessity and sharp examples}
+We can impose invisibility on the star after constructing a nonzero
+Hermitian operator invisible on the extra scan. Use
+\[
+         K\longmapsto (\I-\mathcal D_1)(\I-\mathcal D_2)K,
+ \qquad \mathcal D_jK=e^{\ii Q_j}K e^{-\ii Q_j}.
+\]
+This multiplies the transform by
+$(1-e^{-\ii v_1})(1-e^{-\ii v_2})$, hence preserves nonzeroness
+by continuity and imposes trace zero. For a difference of two
+packet projectors this gives a signed sum of equally many
+projectors on either side, still of the same degree. Normalize
+the two sums to produce states.
+
+If a pair has a reversing relation, use local preserving
+transformations to make their angles $\alpha,-\alpha$. In
+these two modes take the difference of the pure Gaussian
+projectors with wavefunctions
+\[
+       \pi^{-1/2} e^{-(x_1^2+x_2^2)/2}\,e^{\pm\ii c x_1x_2},
+                        \qquad c\in\R\setminus\{0\},
+\]
+and tensor with vacua in all other modes. By \eqref{dyad}
+the transforms differ only in the sign of an exponent term
+proportional to $u_1v_2+u_2v_1$, which vanishes at opposite
+angles. Undo the transformations, then impose the star as
+above. For a preserving relation make the two angles identical.
+Use instead the one-photon vectors
+$(|10\rangle\pm\ii|01\rangle)/\sqrt2$. Under local oscillator
+rotations each number vector of number $n$ acquires the factor
+$e^{-\ii n\alpha}$ up to a common phase, so the two position
+densities agree at equal rotations. The local changes preserve
+degree one, also evident from the three generators above. This
+proves necessity for the first two assertions, including all
+orientations.
+
+Finally if the polynomial condition fails, the triangular map
+gives a nonzero finite linear combination of packet dyads
+invisible on the scan. Use its Hermitian or skew-Hermitian
+part, multiplying by $\ii$ in the latter case, to obtain a
+nonzero Hermitian operator still invisible there. Impose
+the star by the displayed operation. The resulting nonzero
+traceless operator $K$ is supported on the finite span of
+the packets used and their displaced copies. Take $\sigma$
+a positive mixture of all these normalized packets and
+$\rho=\sigma+\delta K$ for sufficiently small $\delta>0$.
+No claim that the eigenvectors of $K$ are themselves single
+packets is needed. This proves Theorem~\ref{thm:analytic}.
+
+\begin{corollary}[Finitely many extra settings]\label{finite}
+For a working analytic scan and fixed $r,m$, finitely many
+settings on the scan in addition to the star suffice for
+$\rank\rho\le r$, $\sigma\in\ppk_m$. For $\ppk_0$ on the
+common sweep, any $2(r^{2d}-1)+1$ distinct common angles suffice.
+\end{corollary}
+\begin{proof}
+In analytic angle lifts, let $l$ be the dimension of the complex
+space of restrictions to the interval of polynomials of total
+degree at most $\max(2,2m)$ in the direction vectors. Choose
+$r^{2d}(l-1)+1$ points so that every $l$ of them give injective
+evaluation, using nonzero analytic minors. Thus any nonzero
+function in this space vanishes at most $l-1$ times on the list.
+In a nonzero dyadic expansion grouped by ordered templates,
+fix a term with nonzero polynomial. One of its restricted
+polynomial coefficients is nonzero as a function on the scan.
+For each other term some coefficient of the exponent difference
+is nonzero there. Thus at most $r^{2d}(l-1)$ settings can annul
+the chosen polynomial or provide a competing exponent for it.
+The stated improvement for degree zero follows from the absence
+of polynomial zeros and the bound of two exceptions per
+comparison in \eqref{dyad}.
+\end{proof}
+
+\section{Positive speeds and additive codes}\label{sec:sidon}
+
+For a linear sweep we can often eliminate the optimization over
+Gaussian matrices in \eqref{bidegree}. Write $|a|=\sum_j a_j$
+for a nonnegative multi-index, and $k=k^+-k^-$ for the
+disjoint positive and negative parts of an integer vector.
+
+\begin{theorem}[Frequency criterion]\label{thm:sidon}
+Let $d\ge2$ and $\theta_j(t)=\alpha_j t$ on any nonempty open
+interval, with all $\alpha_j>0$. This scan works for $\ppk_m$
+if and only if all numbers
+\begin{equation}\label{sidon}
+              \alpha\cdot a,\qquad a\in\N^d,\quad |a|\le m
+\end{equation}
+are distinct. Equivalently, the least failing degree is
+\[
+ \min_{0\ne k\in\mathbb Z^d,\ \alpha\cdot k=0}
+                 \max\{|k^+|,|k^-|\},
+\]
+where an empty minimum means infinity.
+\end{theorem}
+\begin{proof}
+All local phases vary in the same orientation, so the criterion
+for $\ppk_0$ holds. Use the variables $z=u+\ii v$,
+$w=u-\ii v$, treated algebraically as independent complex vectors.
+On the product of lines at time $t$ they become
+$z_j=s_j e^{\ii\alpha_j t}$, $w_j=s_j e^{-\ii\alpha_j t}$
+for real $s_j$. A resonance $k$ gives the invisible polynomial
+\begin{equation}\label{bin}
+               z^{k^+}w^{k^-}-z^{k^-}w^{k^+}.
+\end{equation}
+For $F=G=I$ the two variables in \eqref{bidegree} are just
+scalar multiples of $w,z$, so \eqref{bin} gives failure at
+the displayed degree. A collision in \eqref{sidon} is equivalent
+to such a resonance with both sizes at most $m$, by subtraction.
+
+Conversely, suppose that some admissible $F,G$ give a nonzero
+invisible polynomial of the indicated bidegree. Take any nonzero
+homogeneous part $W$ of total degree $D$, which is still invisible
+by scaling. Expand $W=\sum c_{ab} z^a w^b$. Within each group
+with fixed $(a+b,\alpha\cdot(a-b))$ the coefficients sum to
+zero, by independence of the monomials in $s$ and the distinct
+exponential frequencies in $t$.
+
+Consider terms of \emph{lowest} frequency $\alpha\cdot(a-b)$
+among all nonzero coefficients. Each has $|a|\le m$. Indeed,
+otherwise $|b|<D-m$. In the variables \eqref{bidegree} every term
+has degree at least $D-m$ in $z_-$. Thus the derivative
+$\partial_w^b W$ vanishes on the complex plane $z_-=0$, that is,
+\[
+      u=\ii Gv,\qquad w=(G-I)(G+I)^{-1}z .
+\]
+After substitution, the coefficient of $z^a$ in that derivative
+is $b!\,c_{ab}$. Any other contribution from $z^{a'}w^{b'}$
+would require $b'\ge b$ and $a'\le a$ coordinatewise, with
+at least one strict inequality, giving a strictly lower frequency
+by positivity of every $\alpha_j$. This contradiction proves the
+claim, without requiring diagonal $F,G$.
+
+Choose one group of lowest frequency. It must contain two terms
+with distinct $a,a'$; equality of the group labels gives
+$\alpha\cdot a=\alpha\cdot a'$. Both sizes are at most $m$,
+as required.
+\end{proof}
+
+\begin{corollary}[Integer windings]\label{wind}
+For positive integer speeds and $m\ge1$, the least possible largest
+speed in a working sweep has order $d^m$ for fixed $m$, and order
+$m^{d-1}$ for fixed $d\ge2$.
+\end{corollary}
+\begin{proof}
+If the largest speed is $L$, counting \eqref{sidon} gives
+$\binom{d+m}m\le mL+1$. For fixed $d$ use place values
+$1,m+1,\ldots,(m+1)^{d-1}$. For fixed $m$ the problem is
+precisely the construction of a $B_m$ set containing zero
+(pad sums with zero). For $m=1$ use $1,\ldots,d$.
+For $m\ge2$ use the Bose--Chowla construction \cite{BC}.
+Take a power of two $q$ with $d+1\le q<2(d+1)$, a primitive
+element $\beta$ of $\mathbb F_{q^m}$, and the exponents modulo
+$q^m-1$ of $\beta+x$ to base $\beta$, $x\in\mathbb F_q$.
+Two equal $m$-sums would give two monic degree-$m$ products
+of linear factors agreeing at $\beta$. Their difference has
+degree less than $m$, so is zero. Factorization recovers
+the multiset. Translate the exponents so one is zero and use
+$d$ other least positive residues as the speeds.
+\end{proof}
+
+For contrast, in two modes the counter-rotating sweep $(a t,-b t)$
+with distinct coprime positive integers $a,b$ first fails at degree
+$a+b$, not $\max(a,b)$. There is no projective relation: if one
+held it would extend by real analyticity to all $t$, forcing the
+same group of periods in both coordinates. In $z,w$ every
+invisible polynomial is divisible by $z_1^b z_2^a-w_1^b w_2^a$.
+Indeed within each group in the preceding proof, differences
+of exponents in $z$ are integer multiples of $(b,a)$ and those in
+$w$ are their negatives. Every difference of monomials in the
+group is therefore divisible by this binomial. On the graph
+$w=(G-I)(G+I)^{-1}z$ the binomial is not identically zero:
+the matrix is a strict contraction by $\Real G>0$, and an
+identity would force both rows to be scalar multiples of coordinate
+forms by polynomial factorization, with the product of their
+scalar moduli to powers $b,a$ equal to one. Thus in the variables
+\eqref{bidegree} its degree in $z_+$ is exactly $a+b$.
+That degree cannot decrease on multiplication by a nonzero
+polynomial. Conversely the vacuum choice realizes this degree.
+This explains the role of orientation in the frequency argument.
+
+\section{Statistical tests on the same path}\label{sec:tests}
+We give a consequence for mixed-state optical witnesses. We use
+the convention that the degree of a mixture is the least $m$ for
+which an ensemble of packets of total degree $\le m$ exists, and
+is $+\infty$ if there is no such $m$. For finite operator rank
+this is the stellar-rank cutoff in the maximum-over-components
+convex roof convention of \cite{CM}. Here is the identification:
+up to normalization the Bargmann kernel is
+\[
+      \exp(-x^{\mathsf T}x/2+\sqrt2 z^{\mathsf T}x-z^{\mathsf T}z/2).
+\]
+Integration against \eqref{packet} gives a polynomial of the
+same degree times a Gaussian, since the highest homogeneous part
+is evaluated on the invertible linear substitution
+$\sqrt2(I+A)^{-1}z$. Conversely a normalizable Gaussian in this
+representation with quadratic part $z^{\mathsf T}Bz/2$ has
+$B=B^{\mathsf T}$ with $\|B\|<1$ by Gaussian integrability
+(diagonalize by unitary congruence). It arises by the inverse
+Cayley transform $A=(I-B)(I+B)^{-1}$ with $\Real A>0$,
+the linear coefficient being unrestricted. The polynomial map
+at fixed Gaussian is triangular by degree with invertible diagonal.
+This also shows why operators of small rank need not have small
+packet degree. At finite operator rank a probability ensemble
+can be reduced to a finite one as above.
+
+\begin{lemma}\label{closed}
+The classes $\cl$ and $\ppk_m$ for fixed $m$ are closed in
+trace norm and convex.
+\end{lemma}
+\begin{proof}
+For the pure components this is immediate for coherent states
+from their overlap formula, and for bounded packet degree it is
+\cite[Theorem 5]{CM} under the preceding identification.
+For the mixtures, suppose $\sigma_n\to\sigma$ in trace norm and
+let $\mu_n$ be the distributions of their pure projectors.
+These measures are tight on the pure projectors in trace norm.
+Indeed for each $\delta>0$ choose increasing finite-rank
+orthogonal projections $P_k$ with
+$\sup_n\tr((I-P_k)\sigma_n)\le\delta 2^{-2k}$ for $k\ge1$,
+using trace-norm compactness of the convergent sequence.
+With probability at least $1-\delta$ a pure projector $\tau$
+satisfies $\tr((I-P_k)\tau)\le2^{-k}$ for all $k$, by Markov's
+inequality. This closed set is compact: truncation to $P_k$
+has trace-norm error at most $2\cdot 2^{-k/2}$, by the dyadic
+formula. The pure projectors form a closed separable complete
+metric space, since purity $\tr(\tau^2)=1$ is closed on states.
+A weakly convergent subsequence of the measures therefore exists
+by Prokhorov's theorem. Its limit remains supported on the
+permitted pure set and has barycenter $\sigma$, by testing
+bounded operators. Pure projectors lift measurably to vectors
+by applying each to the first non-annihilated basis vector and
+normalizing. Convexity is immediate.
+\end{proof}
+
+\begin{theorem}\label{stat}
+On the path of Corollary~\ref{thm:scan}, for each finite-rank
+state outside $\cl$ or outside a fixed $\ppk_m$ there is a strict
+linear witness against that class using finitely many probabilities
+of boxes. There is also a single nonadaptive sequence of
+\emph{distinct} path settings, with one bit per independent copy,
+such that for every unknown finite-rank state the following hold
+almost surely:
+\begin{enumerate}
+\item a test of classicality is eventually correct;
+\item an estimate of the least packet degree is eventually
+correct if finite, and tends to infinity otherwise.
+\end{enumerate}
+The sequence and rules do not require the operator rank.
+\end{theorem}
+\begin{proof}
+Choose a countable dense list of path settings including the
+all-position setting and each single momentum setting. At each,
+list every bounded box with rational endpoints, and enumerate
+the resulting tests $(\theta_l,B_l)$ together. Write $p_l(\rho)$
+for the test probabilities. Use local angle lifts when testing
+near a setting. Probabilities of a fixed box are continuous in
+these lifts by strong continuity of oscillator rotations, and
+uniformly Lipschitz in the state in trace norm.
+
+We need the following compactness fact. Suppose $\tau_n$ are
+states, and for each fixed $l$ the \emph{average} probability
+of $B_l$ over a nonempty finite list of settings tending uniformly
+to $\theta_l$ converges to $p_l(\rho)$. Then $\tau_n$ has a
+trace-norm convergent subsequence. Indeed, for each $\delta>0$
+choose a common large cube $[-R,R]^d$ of rational radius, having
+probability $>1-\delta$ for $\rho$ at the indicated position
+and momentum settings. For all large $n$ choose one nearby
+setting from each list giving probability $>1-2\delta$ for $\tau_n$.
+Thus for each mode $j$ we have interval projections
+$A_{jn},D_{jn}$ of its local quadratures at angles tending to
+$0,\pi/2$ respectively, each with failure probability at most
+$2\delta$. Let $M_n=\prod_j A_{jn}D_{jn}$. Then
+\[
+ \|(I-M_n)\tau_n^{1/2}\|_{\rm HS}\le 2d\sqrt{2\delta}
+\]
+by telescoping and contraction. Also $M_n$ converges in operator
+norm to the compact product at the limiting angles. To check this
+in one mode, between the two interval restrictions the relative
+oscillator rotation through $\beta$ has kernel, up to a continuous
+phase of modulus one near $\pi/2$,
+\[
+ (2\pi|\sin\beta|)^{-1/2}
+  \exp\left(\ii\,\frac{(x^2+y^2)\cos\beta-2xy}{2\sin\beta}\right).
+\]
+This is the usual fractional Fourier formula (also obtained by
+chirp multiplication, Fourier transformation and dilation).
+Restriction to the bounded square gives Hilbert--Schmidt
+continuity. The outer rotations are strongly continuous with
+strongly continuous adjoints, hence norm continuous when multiplied
+against a fixed compact operator. Finite tensor products preserve
+this conclusion.
+
+Consequently, for an appropriate fixed finite-rank projection
+$P$, $\|(I-P)\tau_n^{1/2}\|_{\rm HS}$ is arbitrarily small
+for all large $n$, by first choosing $\delta$ and approximating
+the limiting compact product. The trace-norm distance to
+$P\tau_n P$ is at most twice this norm by the Hilbert--Schmidt
+product inequality. This proves precompactness. Every limit
+matches the original countable tests by continuity, hence all
+path laws.
+
+Apply this fact first to fixed settings. For a class
+$D=\cl$ or $\ppk_m$ not containing the finite-rank $\rho$,
+some finite initial probability vector of $\rho$ is outside
+the closure of the corresponding vectors from $D$. Otherwise
+take successive approximate fits; the compactness fact and
+Lemma~\ref{closed} yield a member of $D$ with the same path
+laws, contradicting Corollary~\ref{thm:scan}. Finite-dimensional
+strict separation from this bounded closed convex set gives the
+linear witness.
+
+Finally at stage $n$ allocate $n^4$ independent copies to each
+$l\le n$, testing membership in $B_l$ at different settings
+within $1/n$ of $\theta_l$ on the path. Choose all settings
+distinct across all stages, possible since there are no isolated
+points. Call a class accepted if some member predicts the empirical
+means, each within $2/n$, using its own \emph{average} probabilities
+at the actual settings of that stage. This existence rule is
+measurable since the stage data take finitely many values. By
+Hoeffding's inequality and Borel--Cantelli the true state fits
+within $1/n$ in every test at all sufficiently late stages.
+Conversely any fixed class not containing $\rho$ is eventually
+rejected: a subsequence of fits would contradict the moving-setting
+compactness argument. Test $\cl$ and report the least accepted
+$m\le n$, or $n+1$ if none. Countable intersection gives both
+assertions.
+\end{proof}
+
+The result concerns the set of allowed settings, not the travel
+of the statistical sequence, which can revisit neighborhoods.
+It gives neither efficient optimization over mixture classes nor
+a uniform rate over all finite-rank states.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{99}
+\bibitem{BC}
+R. C. Bose and S. Chowla, \emph{Theorems in the additive theory
+of numbers}, Comment. Math. Helv. \textbf{37} (1962/63), 141--147.
+See also M. B. Nathanson, \emph{The Bose--Chowla argument
+for Sidon sets}, \href{https://arxiv.org/abs/2104.12711}{arXiv:2104.12711}.
+\bibitem{CHST}
+C. Carmeli, T. Heinosaari, J. Schultz and A. Toigo,
+\emph{Nonuniqueness of phase retrieval for three fractional Fourier transforms},
+\href{https://arxiv.org/abs/1411.6874}{arXiv:1411.6874}.
+\bibitem{CM}
+U. Chabaud and S. Mehraban,
+\emph{Holomorphic representation of quantum computations},
+Quantum \textbf{6} (2022), 831.
+\href{https://doi.org/10.22331/q-2022-10-06-831}{doi:10.22331/q-2022-10-06-831}.
+\bibitem{CP}
+E. Choudhary,
+\emph{Pure states indistinguishable from classical light on prescribed sets of quadratures},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/1232ff5a392a3e693b79c138bf09573d64f51811/classical-partners/ClassicalPartners.pdf}{Manuscript}.
+\bibitem{ML}
+E. Choudhary, \emph{Finite-energy homodyne ambiguities at every mixed rank},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/c703fe27fc654e68b73c3fbbaf08ae85c6a9307d/mixed-light/MixedLight.pdf}{Manuscript}.
+\bibitem{AD}
+E. Choudhary,
+\emph{Optimal angular dimension in multimode homodyne tomography},
+preprint (2026).
+\href{https://github.com/evch40/Math-Research/blob/2fc4167597303cc16d37fbee0a523c53131481b3/angular-dimension/AngularDimension.pdf}{Manuscript}.
+\bibitem{CFR}
+J. A. Cuesta-Albertos, R. Fraiman and T. Ransford,
+\emph{A sharp form of the Cram\'er--Wold theorem},
+J. Theoret. Probab. \textbf{20} (2007), 201--209.
+\href{https://doi.org/10.1007/s10959-007-0060-7}{doi:10.1007/s10959-007-0060-7}.
+\bibitem{KS}
+J. Kiukas and J. Schultz,
+\emph{Informationally complete sets of Gaussian measurements},
+J. Phys. A \textbf{46} (2013), 485303.
+\href{https://doi.org/10.1088/1751-8113/46/48/485303}{doi:10.1088/1751-8113/46/48/485303}.
+\bibitem{MT}
+M. Madiman and P. Tetali, \emph{Information inequalities for joint
+distributions, with interpretations and applications},
+\href{https://arxiv.org/abs/0901.0044}{arXiv:0901.0044}.
+\bibitem{Sych}
+D. Sych, J. \v Reh\'a\v cek, Z. Hradil, G. Leuchs and
+L. L. S\'anchez-Soto,
+\emph{Informational completeness of continuous-variable measurements},
+\href{https://arxiv.org/abs/1211.4967}{arXiv:1211.4967}.
+\bibitem{Park}
+J. Park, Y. Lu, J. Lee, Y. Shen, K. Zhang, S. Zhang, M. S. Zubairy,
+K. Kim and H. Nha, \emph{Revealing nonclassicality beyond Gaussian states
+via a single marginal distribution},
+\href{https://arxiv.org/abs/1702.01387}{arXiv:1702.01387}.
+\bibitem{Single}
+C. Wassner, J. Davis, S. Cerf, U. Chabaud and F. Arzani,
+\emph{Detecting quantum non-Gaussianity with a single quadrature},
+\href{https://arxiv.org/abs/2507.23005}{arXiv:2507.23005}.
+\end{thebibliography}
+\end{document}

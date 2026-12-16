@@ -15,6 +15,14 @@ is a counterexample. For every bounded interval of positive length, the Fourier 
 
 The paper also gives a positive example belonging to every finite $L^p$ for $p\ge 1$, and a bounded complex example with explicit inverse-frequency bounds for all intervals of length at least 16. The half-derivative obstruction in the last theorem concerns locally uniform lower bounds, not mere nonvanishing. The separate conjecture on finite Hermite expansions, item (iv), is not addressed.
 
+## A sharp regularity threshold
+
+[Companion paper (PDF)](HalfDerivative.pdf) · [LaTeX](HalfDerivative.tex)
+
+If $0\ne f\in H^{1/2}(\mathbb R)$, then for each $N$ at least $N$ distinct intervals have zero Fourier integral at the same frequency, except on a set of frequencies of asymptotic density zero. The interval lengths may vary. For nonnegative signals one may instead prescribe any length $L>0$ and find a cancelling translate in every sufficiently high frequency band of fixed positive relative width.
+
+Both statements hold under the weaker condition $\lVert f(\cdot+h)-f\rVert_2^2=o(|h|)$. Both fail at every Sobolev order $s<1/2$. The fixed-length theorem does not cover arbitrary complex signals. The companion paper is an analytic proof, separate from the Lean proof of the counterexample.
+
 ## Formal proof
 
 `IntervalWindows.lean` proves the first theorem and its interval-window consequence. The declaration `IntervalWindows.interval_counterexample` states square-integrability of the signal and the indicator of any nondegenerate closed interval and nonvanishing of both full-line integral transforms at every real time-frequency pair. The functions are real-valued and the transforms are complex-valued. Endpoint conventions are immaterial for Lebesgue integrals.

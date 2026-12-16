@@ -99,6 +99,8 @@ The same square-integrable signal $f(t)=|t|^{-5/11}e^{-|t|}$ has nonvanishing sh
 
 [Paper (PDF)](interval-windows/IntervalWindows.pdf) · [Lean proof](interval-windows/IntervalWindows.lean) · [Scope and verification](interval-windows/README.md)
 
+[The half-derivative threshold (PDF)](interval-windows/HalfDerivative.pdf) · For every nonzero $H^{1/2}$ signal, arbitrarily many intervals have zero integral at the same frequency outside a set of asymptotic density zero. For nonnegative signals, even a prescribed length works when one may vary the frequency in a high band of fixed relative width. Both thresholds are sharp.
+
 ## [Zeros of Hermite-window spectrograms and higher Landau levels](hermite-windows/)
 
 Every nonzero square-integrable signal on the line has a short-time Fourier zero for every Hermite window of positive index. Equivalently, every square-integrable eigenfunction in a higher planar Landau level has a zero. For finite Hermite sums the paper also covers two arbitrary quadratics and separated clusters of Bargmann roots. The general [Gröchenig–Jaming–Malinnikova conjecture](https://doi.org/10.1007/s13163-019-00335-w) remains open.

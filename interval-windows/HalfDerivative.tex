@@ -1,0 +1,457 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The half-derivative threshold for zeros with interval windows},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\title[The half-derivative threshold for interval windows]{The half-derivative threshold for zeros\\ with interval windows}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+One positive square-integrable signal can have a zero-free short-time Fourier
+transform with every rectangular window. We prove that at half a derivative
+this is impossible. For arbitrary complex signals there are arbitrarily many
+cancelling intervals at almost all high frequencies, in the sense of
+asymptotic density. For nonnegative signals one may prescribe the interval
+length: every sufficiently high band of fixed positive relative width
+contains a zero for a translate of the prescribed interval. Both results
+hold under the weaker little-Besov difference condition and fail in every
+Sobolev space below the endpoint. The proofs use maximal Fourier estimates,
+crossings of a circular annulus, and the horizontal and vertical variation
+of a continuous lift of the Fourier phase.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Write
+\[
+ T_{a,b}(\omega)=\int_a^b f(t)e^{-\ii\omega t}\,dt,\qquad a<b,
+\]
+where $f\in L^2(\R)$ need not be integrable on the whole line.
+A zero with $b-a=L$ is exactly a zero of the short-time Fourier
+transform with an interval window of length $L$, up to a frequency
+normalization and translation of the window. The same is true for
+the cross-Wigner distribution, by a linear change in the two parameters
+and multiplication by a nowhere vanishing factor.
+
+Gr\"ochenig, Jaming and Malinnikova \cite[Introduction, item~(v)]{GJM}
+asked about the existence of such zeros. The counterexamples of
+\cite{IW} include a single positive signal working simultaneously with
+\emph{all} interval windows, and a bounded complex example working
+with every interval of length at least sixteen. A common feature is
+the failure of
+\begin{equation}\label{little}
+ \|f(\cdot+h)-f\|_2^2=o(|h|)\qquad (h\to0).
+\end{equation}
+This is the little-Besov condition at $B^{1/2}_{2,\infty}$.
+It holds for every $f\in H^{1/2}(\R)$ by Plancherel and dominated
+convergence. In \cite{IW} the condition obstructed a quantitative
+lower estimate. Here we prove the existence of actual zeros.
+
+\begin{theorem}[Variable length]\label{all}
+Let $0\ne f\in L^2(\R;\C)$ satisfy \eqref{little}.
+There is a compact interval $K$ such that for each $N\ge1$,
+except for a set of frequencies of asymptotic density zero,
+at least $N$ distinct intervals $[a,b]\subset K$ satisfy
+$T_{a,b}(\omega)=0$. If $f\in H^{1/2}$ the exceptional set in
+$|\omega|\ge1$ has finite logarithmic measure.
+\end{theorem}
+Here density zero means $o(R)$ exceptional frequencies in $[-R,R]$,
+in Lebesgue measure. Logarithmic measure is computed with
+$d\omega/|\omega|$.
+
+\begin{theorem}[Prescribed length]\label{fixed}
+Let $0\ne f\in L^2(\R)$ be nonnegative and satisfy \eqref{little}.
+For each $L>0$ there is a compact interval $J$ such that, for every
+$\eta>0$ and every sufficiently large $R$, there are $x\in J$ and
+$\omega\in[R,(1+\eta)R]$ with $T_{x,x+L}(\omega)=0$.
+\end{theorem}
+
+The distinction between the two statements matters:
+Theorem~\ref{all} allows complex signals and gives many intervals
+at the \emph{same} frequency. Theorem~\ref{fixed} fixes the length
+and allows the frequency to vary. It does not require strict
+positivity or exclude common zeros of $f(t)$ and $f(t+L)$.
+We give a fixed-length result for complex signals under an additional
+local hypothesis in Section~\ref{sec:local}.
+
+Both Sobolev thresholds are sharp. The example
+$f(t)=e^{-t}$, $f(-t)=100e^{-t}\log(1+1/t)$ for $t>0$ from
+\cite[Theorem~2]{IW} lies in $H^s$ for every $s<1/2$:
+for $0<h<1/4$ the squared difference norm is
+$O(h\log^2(1/h))$. Indeed on $|t|\le2h$ integrate the squared
+logarithm; elsewhere use the derivative bound
+$C e^{-|t|/2}(1+1/|t|)$ and integrate. The fractional difference
+criterion gives the assertion. The same example has no zero for
+\emph{any} interval at any frequency.
+
+\section{Moving endpoint estimates}
+For $R\ge1$ let $p_R=f*\phi_{1/R}$ with a smooth nonnegative
+mollifier supported on $[-1,1]$ of integral one, scaled in the
+usual way. Put $q_R=f-p_R$ and
+\[
+ D_R=R\|q_R\|_2^2+R^{-1}\|p_R'\|_2^2.
+\]
+By averaging differences, using $\int\phi'=0$ for the second term,
+\begin{equation}\label{slow}
+ D_R=o(1),\qquad
+ |p_R(t)-p_R(s)|\le (R D_R |t-s|)^{1/2}.
+\end{equation}
+The second estimate is Cauchy--Schwarz. If $f\in H^{1/2}$ then
+$\sum_{j\ge0}D_{2^j}<\infty$: the Fourier multiplier in $D_R$
+is bounded by $C\min(R,|\lambda|^2/R)$ at frequency $\lambda$,
+whose dyadic sum is bounded by $C'|\lambda|$.
+
+For endpoints in a fixed compact interval $K$ put
+\[
+ E_R(a,b,\omega)=\ii\omega T_{a,b}(\omega)
+        -p_R(a)e^{-\ii\omega a}+p_R(b)e^{-\ii\omega b}.
+\]
+Use oriented integrals to include $a\ge b$.
+For fixed $0<\alpha<\beta$ and $h>0$, all but
+\begin{equation}\label{cost}
+ C_{\alpha,\beta} R D_R/h^2
+\end{equation}
+in measure of $\alpha R\le|\omega|\le\beta R$ satisfy
+$\sup_{a,b\in K}|E_R(a,b,\omega)|\le h$.
+Indeed, integration by parts gives
+\[
+ E_R=\int_a^b p_R'(t)e^{-\ii\omega t}\,dt+
+   \ii\omega\int_a^b q_R(t)e^{-\ii\omega t}\,dt.
+\]
+Apply the real-line Carleson weak $(2,2)$ maximal inequality
+\cite[(1.3)--(1.5)]{Lacey} to each integrand, restricted to
+$K$, on the frequency side of Fourier inversion. A finite
+interval integral is a difference of two one-sided partial integrals.
+The same estimate holds for $\sup_{a,b\in K}|\partial_\omega E_R|$,
+with a constant depending also on $K$, since differentiation
+only inserts $-\ii t$ or differentiates $\ii\omega$.
+
+In particular, partition $[\alpha R,\beta R]$ into blocks of
+any fixed length $H>0$, discarding at most two incomplete blocks.
+Except for $o(R)$ blocks,
+\begin{equation}\label{good}
+  \sup_{\omega\ \text{in the block}}\sup_{a,b\in K}
+          |E_R(a,b,\omega)|=o(1)
+\end{equation}
+uniformly. In fact integrating the weak bounds, truncated by the
+length of the band, gives $O(R\sqrt{D_R})$ for the $L^1$ norms of
+both suprema. On each block the maximum is bounded by the mean
+plus the integral of the derivative supremum. We may for instance
+use the threshold $D_R^{1/4}+R^{-1}$.
+
+\section{Many intervals at one frequency}
+\begin{proof}[Proof of Theorem~\ref{all}]
+Choose Lebesgue points $a_0<b_0<c_0$ and $r>0$ with
+$|f(a_0)|,|f(c_0)|<r/4$ and $|f(b_0)|>4r$.
+These exist since $0\ne f\in L^2$. Set $K=[a_0,c_0]$.
+For $R\le|\omega|\le2R$ outside the exception in \eqref{cost}
+with $h=r/100$, the continuous curve
+\[
+ Z(t)=p_R(a_0)e^{-\ii\omega a_0}-\ii\omega T_{a_0,t}(\omega)
+\]
+lies within $r/100$ of $e^{-\ii\omega t}p_R(t)$ uniformly on $K$.
+For large $R$ it crosses the annulus $r\le|z|\le 2r$ first
+outwards before $b_0$ and then inwards after $b_0$.
+Take a closed parameter interval for each crossing with its interior
+mapped into the open annulus (use the last visit to the starting
+circle before the first visit to the other).
+
+Each crossing takes time $\ell$ with $R\ell\to\infty$ uniformly,
+by the radial change and \eqref{slow}. On any piece of length
+at most $1/|\omega|$ the demodulated curve
+$e^{\ii\omega t}Z(t)$ stays within $r/100+o(1)$ of a fixed complex
+number of modulus at least $99r/100$. Its argument therefore changes
+by less than $1/4$. Subdividing into $\lceil|\omega|\ell\rceil$
+such pieces shows that the net argument change of each crossing
+in chronological order has sign $-\operatorname{sgn}\omega$ and
+diverges in magnitude uniformly.
+
+Orient both crossings from the inner to the outer circle and write
+them as $r_j(s)e^{\ii\theta_j(s)}$, $s\in[0,1]$, $j=1,2$, with
+continuous arguments. For each integer $k$ with $2\pi k$ strictly
+between $\theta_1(0)-\theta_2(0)$ and $\theta_1(1)-\theta_2(1)$,
+consider on $[0,1]^2$ the map
+\[
+ (s,t)\longmapsto
+ \big(r_1(s)-r_2(t),\ \theta_1(s)-\theta_2(t)-2\pi k\big).
+\]
+Its first coordinate is strictly positive on the boundary route
+from $(0,0)$ to $(1,1)$ along bottom and right edges, excluding
+the two ends; it is negative on the other route. The second
+coordinates at the two ends have opposite signs. Thus the boundary
+winds once up to sign about zero and the map has a zero in the square.
+Distinct $k$ give distinct pairs of parameter values, hence distinct
+intervals with cancelling integral. The number of such $k$ tends to
+infinity as one crossing was reversed.
+
+The exceptional proportion on each dyadic band is $O_r(D_R)$, which
+tends to zero and is summable on dyadic scales for $H^{1/2}$.
+This proves both assertions.
+\end{proof}
+
+If $f$ is continuous, the two crossing times above are bounded below
+by a positive constant, by uniform continuity on $K$. Thus the
+number of intervals is at least $c_f|\omega|$ on the good frequencies.
+If $f$ is locally absolutely continuous, integration by parts
+and uniform Riemann--Lebesgue on all subintervals of $K$ give the
+same conclusion for \emph{every} sufficiently large $|\omega|$:
+approximate $f'$ in $L^1(K)$ by step functions.
+
+\section{Vertical phase variation}
+Write
+\[
+ G_x(\omega)=T_{x,x+L}(\omega),\qquad H_x(\omega)=\ii\omega G_x(\omega),
+\]
+with $L>0$ fixed. The next estimate includes arbitrary complex inputs.
+An argument change is always the net change of a continuous lift.
+
+\begin{lemma}\label{vertical}
+Let $x,x+L$ be Lebesgue points of $f$ with $|f(x)|\ne|f(x+L)|$.
+In a band $[R,(1+\eta)R]$ with fixed $\eta>0$, take $\omega_1,\omega_2$
+in the first and last good blocks of \eqref{good}, respectively.
+Suppose $H_x$ has no zero between them. Then
+\[
+ \arg H_x(\omega_2)-\arg H_x(\omega_1)
+ =-\ell_x(\omega_2-\omega_1)+o(R),\qquad
+ \ell_x=\begin{cases}
+ x& |f(x)|>|f(x+L)|,\\
+ x+L& |f(x)|<|f(x+L)|.
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+At each good frequency $e^{\ii\omega\ell_x}H_x(\omega)$ lies in
+one fixed open half-plane with modulus bounded below, since the
+mollified values converge at the two endpoints and one strictly
+dominates. Each consecutive run of good blocks thus costs at most
+$\pi$ in demodulated argument variation. There are $o(R)$ runs.
+
+We give details to bound the aggregate variation on bad blocks,
+where no lower estimate is available. Define
+\[
+ M(t)=1+\sup_{u\in\R}\frac{|H_x(u)|}{(1+|u-t|)^3}.
+\]
+For any separated finite set $\mathcal T\subset [R,(1+\eta)R]$
+with fixed separation, we have
+\begin{equation}\label{sample}
+ \sum_{t\in\mathcal T} M(t)=O_x(R).
+\end{equation}
+Indeed, $H_x$ is a Fourier transform of a compactly supported
+distribution. Choose a Schwartz reproducing kernel $\psi$ whose
+Fourier transform is smooth compactly supported and one on a
+neighborhood of that support after reflection. From $H_x=H_x*\psi$,
+\[
+ M(t)\le 1+C\int_{\R}|H_x(s)|(1+|s-t|)^{-3}\,ds.
+\]
+In the enlarged band $[R/2,2(1+\eta)R]$ the integral of $|H_x|$
+is $O_x(R)$ by the endpoint formula, \eqref{cost} and boundedness
+of the two mollified values; sum the separated weights there.
+Outside, use $|H_x(s)|\le C_x|s|$ and integrate for each $t$.
+This proves \eqref{sample}.
+
+Starting at $t$ with $|H_x(t)|\ge c>0$, over any interval of length
+$d$ free of zeros the change of argument is
+\begin{equation}\label{jensen}
+ O_{x,c}(1+d+\log M(t)).
+\end{equation}
+Indeed the same reproducing identity extends to complex arguments.
+By integration by parts in the compact Fourier support of $\psi$,
+$|\psi(z)|\le C e^{C|\im z|}(1+|\re z|)^{-6}$. Hence
+$|H_x(z)|\le C M(t)e^{C(1+d)}$ for $|z-t|\le 2(1+d)$.
+Rotate $H_x$ by a constant to be positive at $t$, and take the
+entire extension of its real part on the line by averaging it with
+its Schwarz reflection. Jensen's formula bounds its number of
+real zeros in the interval by the expression in \eqref{jensen}.
+Between successive such zeros the net variation is at most $\pi$.
+
+Apply \eqref{jensen} at the beginning of each gap of bad blocks.
+The total length and number are $o(R)$, and the sum of the logarithms
+is $o(R)$ by \eqref{sample} and Cauchy--Schwarz using
+$\log M\le C\sqrt M$. Demodulation costs only $o(R)$ on the gaps.
+This proves the lemma.
+\end{proof}
+
+\section{A prescribed interval length}
+We prove Theorem~\ref{fixed} in a slightly more general form:
+$f(t)=e^{\ii(\gamma t+\varphi(t))}|f(t)|$ almost everywhere,
+where $\gamma$ is real and $\varphi$ is constant on each piece
+of a locally finite partition of the line into intervals.
+Modulation translates frequency and does not affect \eqref{little};
+it suffices to take $\gamma=0$. This includes arbitrary constant
+phase and locally finitely many sign changes.
+
+\begin{proof}[Proof of Theorem~\ref{fixed} and the extension]
+Fix $L>0$. Since $\int (|f(x)|^2-|f(x+L)|^2)\,dx=0$ and a
+nonzero $L^2$ function cannot have periodic modulus, choose a compact
+interval $J$ in whose interior both strict comparisons hold on sets
+of positive measure. Suppose for some $\eta>0$ and a sequence
+$R\to\infty$ that $G_x$ is nowhere zero on the entire rectangle
+$J\times[R,(1+\eta)R]$. Choose a continuous argument $\Theta_R$
+of $H_x$ there.
+
+Subdivide $J$ into finitely many intervals on each of which
+the phases at $x,x+L$ are fixed, say $\alpha,\beta$.
+Choose a single angle $\theta$ modulo $2\pi$ with
+$\theta\ne\beta-\alpha$ for all these pieces.
+Use blocks of length $4\pi/L$ and choose $\omega_1,\omega_2$
+as in Lemma~\ref{vertical}, with $\omega_j L\equiv\theta$
+modulo $2\pi$. Then $D=\omega_2-\omega_1\sim\eta R$.
+
+For $\omega=\omega_1,\omega_2$ we have almost everywhere
+\[
+ \partial_x G_x(\omega)=e^{-\ii\omega x}
+        (e^{-\ii\theta}f(x+L)-f(x)).
+\]
+The expression in parentheses takes values in a closed sector
+of width strictly less than $\pi$ on each piece. Consequently
+on subintervals within that piece of length at most $c/\omega$,
+with $c>0$ small and fixed, the absolutely continuous curve $G_x$
+has monotone projection on some line. Its net argument variation
+there is at most $2\pi$: split at the crossing of the perpendicular
+line through zero, using one half-plane on each side. Since there
+are only finitely many pieces,
+\begin{equation}\label{horizontal}
+ |\Theta_R(y,\omega)-\Theta_R(x,\omega)|
+ \le C(1+\omega|y-x|)\qquad(x,y\in J).
+\end{equation}
+Define
+\[
+ u_R(x)=-\frac{\Theta_R(x,\omega_2)-\Theta_R(x,\omega_1)}D.
+\]
+These functions have modulus of continuity bounded by
+$C_\eta(R^{-1}+|y-x|)$ and are bounded at a fixed strict-comparison
+point by Lemma~\ref{vertical}. After passing to a subsequence they
+converge uniformly to a Lipschitz function $u$. At every strict
+comparison of Lebesgue points we have
+\begin{equation}\label{pins}
+ u(x)-x=0\quad\text{or}\quad L,
+\end{equation}
+respectively, in the order in Lemma~\ref{vertical}.
+
+We next claim
+\begin{equation}\label{der}
+ u'(x)=1\quad\text{a.e. where } |f(x)|+|f(x+L)|>0.
+\end{equation}
+Set
+$A_{j,R}(x)=-\Theta_R(x,\omega_j)/\omega_j$,
+subtracting a constant to anchor at the left endpoint of $J$.
+By \eqref{horizontal} take a further subsequence with Lipschitz
+limits $A_j$. At any pair of Lebesgue points in the indicated set,
+away from partition endpoints, $f(x)-e^{-\ii\theta}f(x+L)\ne0$.
+Uniformly for $x\le t\le x+1/\omega_j$, we have
+\[
+ e^{\ii\omega_j t} H_t(\omega_j)
+    = f(x)-e^{-\ii\theta}f(x+L)+o(1)
+\]
+by \eqref{slow}, \eqref{good} with $K\supset J\cup(J+L)$, and
+convergence of mollifiers. The forward difference quotient of
+$A_{j,R}$ at step $1/\omega_j$ tends to one there. These quotients
+are uniformly bounded everywhere in the interior where defined, by
+\eqref{horizontal}; their distributional limit is $A_j'$ by
+a change of variables against a smooth test function. On compact
+subintervals the convergence is therefore weak star in $L^\infty$,
+by density. Dominated convergence on the indicated measurable set
+gives $A_j'=1$ almost everywhere on it. Taking the linear combination
+defining $u_R$ gives \eqref{der}.
+
+On the other hand, on every open interval $I\subset J$ where
+$|f(x)|=|f(x+L)|$ almost everywhere, $u$ is constant.
+To see this it suffices to work within a single phase piece.
+At frequencies $\nu L\equiv\beta-\alpha$ modulo $2\pi$, $G_x(\nu)$
+is constant throughout the piece of $I$ by the derivative formula
+with $\theta$ replaced by $\nu L$. The lifted argument is then
+also constant there. For $j=1,2$ choose such $\nu_j$ in the same
+good block as $\omega_j$. At each pair of Lebesgue points with
+positive common modulus, $|H_x(\omega_j)|$ is bounded below for
+large $R$. Hence the change to $\nu_j$ costs $O_x(\log R)$ in
+argument by \eqref{jensen} and $M(\omega_j)=O_x(R)$.
+Thus $u$ takes only one value at all these positive points.
+By \eqref{der} that set has measure zero, since a Lipschitz
+function has derivative zero almost everywhere on each level set.
+It follows that $f(x)=f(x+L)=0$ almost everywhere on $I$.
+In particular $G_x(\omega)$, hence also $u$, is constant there.
+
+Finally $u(x)-x$ is continuous and takes both values in \eqref{pins}.
+Between a visit to one and a visit to the other, select a subinterval
+on whose interior it lies strictly between them, with the two values
+at the endpoints. On that interior equality of the moduli holds
+almost everywhere by \eqref{pins}. Therefore $u$ is constant there
+and $f$ vanishes there almost everywhere. The length is exactly $L$,
+giving a zero window and a contradiction.
+\end{proof}
+
+\section{A local criterion for complex signals}\label{sec:local}
+\begin{proposition}
+Suppose $f$ satisfies \eqref{little} and is continuous on
+$J\cup(J+L)$, where $J=[a,b]$ and $L>0$.
+Suppose $f(x)$ and $f(x+L)$ have no common zero for $x\in J$,
+and $|f(x)|-|f(x+L)|$ has opposite strict signs at $a,b$.
+Then for some $H<\infty$, all but $o(R)$ of the disjoint
+frequency blocks of length $H$ in $[R,2R]$ contain a zero of
+$G_x$ for some $x\in J$.
+\end{proposition}
+\begin{proof}
+Here continuity may be taken on neighborhoods of the two intervals;
+alternatively shorten $J$ slightly while retaining the strict signs.
+On the compact equal-modulus set choose a continuous real lift
+$\theta(x)$ of the phase of $-f(x+L)/f(x)$ and extend to $J$.
+Such a lift exists by extending the circle-valued map over gaps
+by shorter arcs and lifting on the interval.
+Thus $d(x)=f(x)-e^{-\ii\theta(x)} f(x+L)$ is bounded away from zero.
+For each sufficiently long good block, choose an integer $n$ so that
+both graphs
+\[
+ \omega_j(x)=\big(2\pi(n+j)+\theta(x)\big)/L,\qquad j=0,1,
+\]
+lie in it. On these graphs $e^{\ii\omega_j(x)x}H_x(\omega_j(x))$
+is uniformly $d(x)+o(1)$ by \eqref{good} and uniform mollification.
+On the vertical edges at $a,b$ the same approximation is by
+$f(x)-e^{-\ii\omega L}f(x+L)$, uniformly separated from zero.
+This latter comparison function on the whole boundary has winding
+number $\pm1$: the graph paths coincide with opposite orientations
+and exactly one of the two circles on the vertical edges encloses zero.
+The actual boundary has the same winding, forcing a zero inside.
+\end{proof}
+
+For example, any continuous $f$ satisfying \eqref{little} which is
+nonzero throughout an interval component of $\{f\ne0\}$ of length
+greater than $L$ admits such a $J$. At a finite endpoint use continuity
+and the strictly positive modulus at distance $L$ inside the component.
+At an infinite endpoint the required strict comparison follows from
+square-integrability, by iterating a putative opposite weak inequality.
+This criterion does not settle arbitrary complex signals at a fixed
+length when all changes of dominance pass through common zeros.
+
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{IW}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/eb2752a8bd73b220804ea2366fd3cd4aebbec8e9/interval-windows/IntervalWindows.pdf}{\emph{Zero-free short-time Fourier transforms with interval windows}},
+preprint (2026).
+\bibitem{GJM}
+K. Gr\"ochenig, P. Jaming and E. Malinnikova,
+\href{https://doi.org/10.1007/s13163-019-00335-w}{\emph{Zeros of the Wigner distribution and the short-time Fourier transform}},
+Rev. Mat. Complut. \textbf{33} (2020), 723--744.
+\bibitem{Lacey}
+M. T. Lacey, \href{https://arxiv.org/abs/math/0307008}{\emph{Carleson's theorem: proof, complements, variations}},
+extended version (2005).
+\end{thebibliography}
+\end{document}
+

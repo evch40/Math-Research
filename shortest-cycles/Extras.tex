@@ -1,0 +1,372 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9.05in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A divisibility criterion for alternating shortest odd cycles in Kneser graphs},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\KG}{\mathrm{KG}}
+\newcommand{\SG}{\mathrm{SG}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\oddg}{\operatorname{og}}
+\title[A divisibility criterion]{A divisibility criterion for alternating shortest odd cycles in Kneser graphs}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For positive integers $k>d$, the Kneser graph $\KG(2k+d,k)$
+admits an orientation making every shortest odd cycle alternating
+if and only if $d$ divides $k$. This gives a complete classification
+for Kneser graphs, since the bipartite and triangle cases are
+immediate. The necessity proof converts the directions at each
+vertex into a sign with a highly intersecting family of exceptions.
+It follows that a vertex two-coloring would have exactly one
+monochromatic edge on every shortest odd cycle. Exchanging a single
+ground element then forces a smaller nonbipartite Kneser graph to be
+bipartite. At the boundary $k=2d-1$, a separate propagation argument
+on five-cycles supplies the local intersection property.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Write $\KG(n,k)$ for the graph on the $k$-subsets of $[n]$ in
+which disjoint sets are adjacent. A \emph{defect} of an oriented
+cycle is a vertex with one incident cycle edge pointing in and
+the other pointing out. An odd cycle is \emph{alternating} if it
+has exactly one defect. Call an orientation of a graph \emph{good}
+if every shortest odd cycle is alternating. This property, asked
+about for Kneser graphs by Alm\'asi and Simonyi
+\cite[Section~5, Question~2]{AS}, concerns the shortest odd cycles,
+not the absence of alternating odd cycles of any length.
+
+\begin{theorem}\label{all}
+For positive integers $k>d$, the graph $\KG(2k+d,k)$ has a good
+orientation if and only if $d\mid k$.
+\end{theorem}
+
+The positive implication is due to Alm\'asi and Simonyi
+\cite[Theorem~19]{AS}. Our earlier obstruction for $k=td+1$,
+$d\ge3$ \cite{short}, forced a directed three-edge path on a
+shortest odd cycle. Here the obstruction is to alternation itself:
+we do not require the defects to be consecutive. For completeness,
+when $n\le 2k$ the graph has no odd cycle, and when $n\ge 3k$ it
+has triangles, all of which can be oriented transitively by a
+total order.
+
+Two vertices $A,D$ can be joined in $\KG(2k+d,k)$ by a walk
+of length $2a$ exactly when $|A\setminus D|\le ad$. Indeed two
+steps can replace at most $d$ elements, and any such replacement
+can be made in two steps using a common disjoint neighbor. Split
+the required changes into $a$ batches, allowing empty batches.
+Consequently the odd girth is $2\lceil k/d\rceil+1$: deleting an
+edge of an odd cycle gives an even walk joining disjoint sets, and
+conversely a shortest such even walk closes by an edge. A closed
+odd walk of minimum odd length is simple, since a repeated vertex
+would yield a shorter odd closed walk.
+
+If $k=td$, every symbol occurs at most $t$ times on a shortest
+odd cycle, and the count $(2t+1)k=t(2k+d)$ forces equality for
+every symbol. Directing all edges at vertices containing a fixed
+symbol outwards therefore produces $t$ sources on every such cycle.
+There are equally many sinks, proving the positive implication.
+For the rest of the paper put
+\[
+   k=td+r,\quad t\ge1,\quad 1\le r<d,\qquad
+   \eps=d-r,\quad v=k+d=(t+2)d-\eps,\quad g=2t+3.
+\]
+Thus $g$ is the odd girth. We will also use the odd-walk criterion
+\[
+ A,D\text{ are joined by a walk of length }2a+1
+                    \quad\Longleftrightarrow\quad |A\cap D|\le ad.
+\]
+Indeed the minimum of $|X\setminus D|$ over neighbors $X$ of $A$
+is $|A\cap D|$, obtained by including all of $D\setminus A$ in $X$.
+
+\section{Ambiguity in a neighborhood}
+Suppose that a good orientation exists. Fix a vertex $W$ and let
+$V=[2k+d]\setminus W$, so $|V|=v$. Its neighbors are
+$A_T=V\setminus T$, indexed by $T\in\binom Vd$. Define $f(T)=+$
+if $A_T\to W$, and $f(T)=-$ otherwise. When $f(T)$ and $f(U)$
+are opposite, $W$ must be the sole defect on any cycle of length
+$g$ through the path $A_T,W,A_U$. Thus the source or sink type
+of $A_T$, and hence the direction of every edge of the return path,
+is fixed by $f(T)$ and parity.
+
+\begin{lemma}\label{upper}
+Suppose $t\ge2$. Call a $(d+1)$-subset of $V$ ambiguous if its
+$d$-subsets have both signs. Two ambiguous sets meet in at least
+$\eps+1$ elements.
+\end{lemma}
+\begin{proof}
+Suppose ambiguous $H,H'$ meet in at most $\eps$ elements. Partition
+$V=P\sqcup Q$ with $|P|=k-d$, $|Q|=2d$, $H\subseteq Q$ and
+$H'\setminus H\subseteq P$; indeed $k-d\ge d+1$. Choose disjoint
+$W_1,W_2\subseteq W$ of sizes $d,k-2d$, respectively. The two
+vertices
+\[
+                  X=P\cup W_1,\qquad Z=Q\cup W_2
+\]
+are adjacent. For every $T\in\binom Hd$ and $U\in\binom{H'}d$,
+\[
+ |A_T\setminus X|=d,\qquad
+ |A_U\setminus Z|=k-2d+|U\cap Q|
+       \le k-2d+\eps=(t-1)d.
+\]
+Join $A_T$ to $X$ in two steps, use the edge $XZ$, and join $Z$
+to $A_U$ in $2(t-1)$ steps. With the two edges at $W$ this is a
+closed walk of length $g$, hence a shortest odd cycle. If $f(T)=+$
+and $f(U)=-$, then $A_T$ and $X$ are sources, forcing $X\to Z$.
+The opposite choices force $Z\to X$. Both choices are available,
+a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lower}
+Suppose $t=1$ and $\eps\ge2$. Call a $(d-1)$-subset of $V$
+ambiguous if its one-element extensions have both signs. Two
+ambiguous sets meet in at least $\eps-1$ elements.
+\end{lemma}
+\begin{proof}
+If ambiguous $B,B'$ have intersection of size at most $\eps-2$,
+then $|B\cup B'|\ge 2d-\eps=k$. Choose disjoint $P\subseteq B$,
+$Q\subseteq B'$ with $|P|+|Q|=k$ and partition $W=W_1\sqcup W_2$
+with $|W_1|=|Q|$, $|W_2|=|P|$. For all one-element extensions
+$T$ of $B$ and $U$ of $B'$ we have a five-cycle
+\[
+        W,\ A_T,\ X=P\cup W_1,\ Z=Q\cup W_2,\ A_U,\ W .
+\]
+For $f(T)=+$ and $f(U)=-$, $A_T$ is a source, so $X$ is a sink
+and $Z\to X$. The opposite choices reverse this fixed edge,
+a contradiction.
+\end{proof}
+
+\section{Transport at the five-cycle boundary}\label{boundary}
+In this section $t=\eps=1$, so $k=2d-1$, $d\ge2$, $v=3d-1$
+and the ground set $\Omega$ has size $5d-2$. Here two
+$(d-1)$-sets cannot have union of size $k$, so the construction
+of Lemma~\ref{lower} is unavailable. Write $f_W$ for the function
+$f$ at $W$ and abbreviate disjoint union by $+$, identifying
+singletons with their elements.
+
+\begin{lemma}\label{switch}
+Fix $W$ and distinct $i,j\in V$. The $(d-1)$-sets
+$P\subseteq V\setminus\{i,j\}$ such that
+$f_W(P+i)\ne f_W(P+j)$ are pairwise intersecting.
+\end{lemma}
+\begin{proof}
+Suppose two such sets $P,Q$ are disjoint. Write
+\[
+           \Omega=W+P+Q+R+i+j,\qquad |P|=|Q|=|R|=d-1 .
+\]
+On the pair $\{i,j\}$ put $F(z)=f_W(P+z)$ and
+$G(z)=f_W(Q+z)$. Both functions change sign. Denote the other
+element of the pair by $\bar z$.
+
+\smallskip
+\noindent\emph{Transport.}
+Partition $W=K+E$ with $|K|=d$ and $|E|=d-1$, and set
+$X=K+P$. We claim
+\begin{equation}\label{copy}
+          f_X(E+z)=F(z),\qquad f_X(R+z)=G(z)
+                            \quad(z=i,j).
+\end{equation}
+Indeed, for $F(z)\ne G(u)$ consider the five-cycle
+\[
+ W,\quad Q+R+\bar z,\quad X,\quad E+Q+u,\quad P+R+\bar u,\quad W .
+\]
+The sole defect must be $W$. If $F(z)=+$ then the second vertex
+is a source and $X$ a sink; if $F(z)=-$ the directions reverse.
+Thus $f_X(E+z)=F(z)$ and $f_X(R+\bar u)=F(z)=-G(u)=G(\bar u)$.
+As $z$ takes both values, so does $u$, proving \eqref{copy}.
+
+\smallskip
+\noindent\emph{Propagation.}
+The move in \eqref{copy} replaces $P$ by a disjoint block $E$
+and exchanges the roles of $Q$ and $R$, keeping the two functions
+$F,G$. Pick two disjoint $(d-1)$-sets $E_1,E_2$ inside $W$.
+Make three such moves, replacing the first block successively by
+$E_1,E_2,P$. Every replacement is allowed, and we return to the
+initial $W$ with $Q,R$ exchanged. Thus $f_W(R+z)=G(z)$.
+Starting instead with $Q,P$ gives $f_W(R+z)=F(z)$. All three
+blocks therefore carry the same pair of signs.
+
+The same argument after each move shows that replacing any one
+of the three blocks by any $(d-1)$-subset of the current $W$
+preserves the common pair of signs. These moves reach every
+ordered triple of disjoint $(d-1)$-sets outside $\{i,j\}$. Indeed,
+to exchange one element of a block with one of $W$, first replace
+the block by a spare $(d-1)$-set in $W$ avoiding the incoming
+element, then insert the desired block. Exchanges between two
+blocks can be effected through a spare element of $W$.
+Consequently, at every vertex avoiding $i,j$, the directions of
+all edges to neighbors containing just $i$ out of $\{i,j\}$ are
+the same, and those to neighbors containing just $j$ are the
+opposite. These directions are independent of the vertex.
+To see this, use the block $P$ for the omitted elements other
+than $i$ or $j$, splitting the rest of the complement into $Q,R$.
+
+\smallskip
+\noindent\emph{Two opposite choices.}
+Let $H$ be any vertex containing both $i,j$. Take neighbors $A,B$
+of $H$ with $|A\cap B|=d-1$. Then $A\cup B=\Omega\setminus H$.
+Partition $H\setminus\{i,j\}=D+D'$ with $|D|=d-2$,
+$|D'|=d-1$. Set
+\[
+              X_z=(B\setminus A)+D+z,\qquad
+              Z=(A\setminus B)+D'.
+\]
+We obtain two five-cycles $H,A,X_z,Z,B,H$ for $z=i,j$.
+The vertex $X_z$ is a source on one and a sink on the other,
+by propagation. It follows that
+\begin{equation}\label{HS}
+                    H\to A \iff H\to B \iff Z\to B .
+\end{equation}
+Indeed if $H\to B$, the cycle with $X_z$ a source forces
+$H\to A$: its second source cannot be $A,Z$ or $B$. The cycle
+with $X_z$ a sink forces $Z\to B$, as $B$ is the only possible
+second sink. If $B\to H$, reverse these arguments.
+
+The neighbors $A,B$ used here correspond to disjoint omitted
+$d$-sets in a $(3d-1)$-set. This disjointness graph is connected:
+any two $d$-sets differing by one exchange have a common disjoint
+$d$-set, since $3d-1\ge2d+1$. Hence each $H$ is a source or
+a sink. Their types agree as well. To see this, let
+$H,H'$ containing $i,j$ differ by one exchange. Choose $B$ disjoint
+from both, and choose $D$ of size $d-2$ in
+$(H\cap H')\setminus\{i,j\}$, which has size $2d-4$.
+Now $Z=\Omega\setminus(B+D+i+j)$ is common to both constructions:
+for each of $H,H'$ take $A$ to be all elements outside that vertex
+and $B$, together with any $d-1$ elements of $B$.
+Thus $H\to B$ if and only if $Z\to B$ if and only if $H'\to B$.
+Single exchanges connect all vertices containing $i,j$.
+
+Finally $Z,B$ in \eqref{HS} are disjoint and both avoid $i,j$.
+The same construction with the roles of $B,Z$ interchanged is
+available by permuting the ground set while fixing $i,j$. We
+permute only the sets in the construction, not the orientation.
+Since the type of $H$ is fixed, \eqref{HS} now prescribes both
+directions of the same edge. This contradiction proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{avoid}
+In the setting of this section, if $B$ is any ambiguous
+$(d-1)$-set, all $d$-sets in $V\setminus B$ have the same sign.
+\end{corollary}
+\begin{proof}
+Color each $i\in V\setminus B$ by $f_W(B+i)$; both colors occur.
+For elements $i,j$ of different colors, Lemma~\ref{switch}
+says that transposing $i,j$ preserves the sign of every $d$-set
+disjoint from $B$. Indeed a change would give a second changing
+base, disjoint from $B$. These transpositions generate every
+permutation of $V\setminus B$: a transposition within one color
+is a product of three using an element of the other color. This
+proves the assertion.
+\end{proof}
+
+\section{From local ambiguity to intersecting families}
+A family is $m$-intersecting if each two members have at least
+$m$ elements in common. For $D\subseteq V$ and $a\ge0$ write
+\[
+              \mathcal C(D,a)=
+       \left\{S\in\binom Vd: |S\cap D|\le a\right\}.
+\]
+Whenever $|V\setminus D|\ge d$, every set in this family can be
+moved by single-element exchanges to one avoiding $D$, decreasing
+$|S\cap D|$ at each step. All sets avoiding $D$ are likewise
+connected by exchanges outside $D$. We will use these paths with
+\emph{no exchanges at constant positive intersection}.
+
+\begin{proposition}\label{exception}
+There is a sign $\sigma(W)$ for which
+\[
+     \mathcal E_W=\left\{T\in\binom Vd:f(T)\ne\sigma(W)\right\}
+\]
+is $(\eps+1)$-intersecting.
+\end{proposition}
+\begin{proof}
+The assertion is immediate if $f$ is constant. Otherwise a single
+exchange changes the sign somewhere, so an ambiguous set exists
+in the sense applicable to $t$.
+
+For $t\ge2$ fix any ambiguous $H$ as in Lemma~\ref{upper}.
+All signs on $\mathcal C(H,\eps)$ agree: the union at each step of
+the exchange paths meets $H$ in at most $\eps$ elements and so is
+not ambiguous. All these families have the same sign $\sigma(W)$,
+since any two such sets $H,H'$ have union of size at most $2d$
+by Lemma~\ref{upper} and $v\ge3d+1$. An exception $T$ therefore
+meets every ambiguous $H$ in at least $\eps+1$ elements.
+It follows by the same exchange argument that
+$\mathcal C(T,\eps)$ has constant sign. It contains a $d$-set
+avoiding both $T$ and a fixed $H$, so its sign is $\sigma(W)$.
+
+For $t=1$ fix an ambiguous $B$ as in Lemma~\ref{lower}. All signs
+on $\mathcal C(B,\eps-1)$ agree. For $\eps=1$ this is
+Corollary~\ref{avoid}. For $\eps\ge2$, the intersection of
+the two sets at each exchange step meets $B$ in at most $\eps-2$
+elements, since we remove an element of $B$ whenever possible.
+This intersection is therefore not ambiguous. Again there is one
+common sign $\sigma(W)$: at least $d-\eps+2$ elements lie outside
+the union of any two $(d-1)$-sets, so by adding at most $\max(0,\eps-2)$
+further elements we find a $d$-set in both families. Each exception
+$T$ meets every ambiguous $B$ in at least $\eps$ elements. Hence
+$\mathcal C(T,\eps)$ has constant sign by the exchange argument,
+since successive intersections meet $T$ in at most $\eps-1$
+elements. At least $d-\eps+1$ elements lie outside $T\cup B$, so
+this constant sign is again $\sigma(W)$.
+
+In both cases $\mathcal C(T,\eps)$ contains no exception whenever
+$T$ is exceptional, as claimed.
+\end{proof}
+
+\section{A forced two-coloring}
+\begin{proof}[Completion of the proof of Theorem~\ref{all}]
+Color each vertex by the sign $\sigma(W)$ from
+Proposition~\ref{exception}. We claim that every shortest odd
+cycle has exactly one monochromatic edge. Indeed, let $A_T,A_U$
+be the two cycle neighbors of $W$. The rest of the cycle joins
+them in $2t+1$ steps, so
+\[
+       k-d+|T\cap U|=|A_T\cap A_U|\le td,\qquad
+                            |T\cap U|\le\eps.
+\]
+Hence the two incidences at $W$ cannot both be exceptional.
+Unless $W$ is the defect, the signs at these incidences are the
+same, and so neither is exceptional. At the defect exactly one
+is exceptional. Since each edge has opposite incidence signs
+at its ends, the edge of this sole exceptional incidence is the
+unique monochromatic one.
+
+If $\sigma$ is nonconstant there are two vertices $W,W'$ of
+different colors differing by one exchange. Set
+$L=\Omega\setminus(W\cup W')$, where $\Omega=[2k+d]$,
+so $|L|=k+d-1$. For any disjoint $(d-1)$-sets $P,Q$ in $L$, put
+$A=L\setminus P$, $B=L\setminus Q$. We have
+\[
+                         |A\cap B|=k-d+1\le td .
+\]
+Thus there is a walk of length $2t+1$ from $A$ to $B$, which
+closes to a shortest odd cycle through either $W$ or $W'$.
+If $A,B$ had the same color, one of these cycles would have
+two monochromatic edges. Hence $P\mapsto\sigma(L\setminus P)$
+properly two-colors $\KG(k+d-1,d-1)$. This is impossible, since
+$k+d-1>2(d-1)$ and the odd-girth argument in Section~1 gives
+an odd cycle. The only alternative, a constant $\sigma$, also
+contradicts the one-monochromatic-edge property.
+\end{proof}
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{AS} N. Alm\'asi and G. Simonyi,
+\emph{Alternating odd cycles and orientations of Kneser-like graphs},
+\href{https://arxiv.org/abs/2508.18487}{arXiv:2508.18487} (2025).
+\bibitem{short} E. Choudhary,
+\emph{Nonalternating shortest odd cycles in Kneser and Schrijver
+graphs}, research note, 2026.
+\end{thebibliography}
+\end{document}

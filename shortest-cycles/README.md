@@ -5,7 +5,17 @@ Georgia Institute of Technology
 
 An oriented odd cycle is alternating when exactly one vertex has both an incoming and an outgoing edge on the cycle. The problem here asks for **all shortest odd cycles** to be alternating. This differs from the [symmetric shift problem](../kneser-shifts/), which asks whether **every** alternating odd cycle can be avoided.
 
-## Kneser and Schrijver graphs
+## The Kneser classification
+
+[Divisibility criterion (PDF)](Extras.pdf) · [LaTeX](Extras.tex)
+
+For $0<d<k$, every shortest odd cycle in $\mathrm{KG}(2k+d,k)$ can be made alternating in a single orientation **if and only if $d\mid k$**. This classifies the nontrivial range of [Almási and Simonyi, §5 Question 2](https://arxiv.org/pdf/2508.18487#page=20). When $n\le 2k$ there is no odd cycle. When $n\ge 3k$ the shortest odd cycles are triangles, handled by a total order.
+
+Almási and Simonyi proved sufficiency in Theorem 19. The paper proves the converse. If divisibility fails, it derives a local sign at every vertex whose exceptional incidences form a highly intersecting family. The signs would give exactly one monochromatic edge on each shortest odd cycle. Exchanging one ground element then forces a smaller nonbipartite Kneser graph to be bipartite. The boundary $k=2d-1$ uses a separate propagation argument on pentagons.
+
+This classification is a written proof. The earlier Lean result below proves a stronger obstruction for one subfamily: three consecutive edges must point along a shortest odd cycle.
+
+## Kneser and Schrijver families
 
 [Paper (PDF)](Shortest.pdf) · [LaTeX](Shortest.tex) · [Lean proof of the Kneser result](Lean/KShortest.lean)
 
@@ -17,7 +27,7 @@ For every fixed $t\ge1$, the same obstruction occurs even in the cyclically stab
 
 ### Verification
 
-[Shortest.directed_shortest](Lean/KShortest.lean) proves the entire Kneser theorem in Lean, including the coloring bound, the closure of the path, and minimality and simplicity of the cycle. `Shortest.kg_eleven` specializes it to the explicit negative instance. The Schrijver theorem is a paper proof only.
+[Shortest.directed_shortest](Lean/KShortest.lean) proves the earlier Kneser family theorem in Lean, including the coloring bound, the closure of the path, and minimality and simplicity of the cycle. `Shortest.kg_eleven` specializes it to the explicit negative instance. The Schrijver theorem is a paper proof only.
 
 The five Kneser modules use the [signed-chain lemma](../kneser-shifts/Lean/FanParity.lean) and its four dependencies from the preceding project. Independent fresh builds with Lean 4.36.0 and the pinned Mathlib revision passed with warnings as errors. The printed declarations use the standard axioms only. Keep the repository layout and run:
 

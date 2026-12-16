@@ -1,0 +1,392 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Empty spectra with normal complex linear part},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\title[Empty spectra with normal complex linear part]{Empty spectra with normal complex linear part}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+A real linear map $x\mapsto Ax+B\bar x$ can have no complex
+eigenvalues even when $A$ is normal and $B$ is symmetric. We give
+two exact families. In dimension six the criterion is noncollinearity
+of three points, and in dimension eight with a fixed conjugation
+it is failure of four points to lie on a circle or line.
+Both criteria hold at every positive coupling strength. The dimensions
+are sharp when the distinct eigenvalues of $A$ are separated by more
+than twice the norm of $B$. We also construct examples with a fixed
+conjugation and normal $A$ in every even dimension at least eight.
+\end{abstract}
+\maketitle
+
+\section{Linear normality and the eigenvalue convention}
+Let $\tau x=\bar x$ on $\C^n$ and put
+\[
+ \sigma_{\R}(A+B\tau)
+ =\{z\in\C:\ Ax+B\bar x=zx \text{ for some }x\ne0\}.
+\]
+Thus $zI-A-B\tau$ is tested for invertibility as a \emph{real}
+linear map, with $z$ acting by ordinary complex scalar multiplication.
+We always use the Euclidean operator norm. Here normality refers only to
+$AA^*=A^*A$; we do not assume simultaneous unitary reduction of
+$A+B\tau$ into one-dimensional real linear maps.
+
+Huhtanen and von Pfaler \cite[Remark 4]{HP} conjectured nonemptiness
+when $B$ is condiagonalizable. Huhtanen and Nevanlinna
+\cite[p.~237]{HN} asked about the symmetric case $B=B^{\mathsf T}$.
+The counterexample and similarity classification in \cite{ES}
+allow arbitrary complex similarities of the linear part.
+These need not preserve normality. We impose normality here, while
+retaining a symmetric $B$. In particular, we allow $B=I$:
+any conjugation, that is, an antiunitary involution, becomes
+$\tau$ in a unitary basis. Indeed its fixed vectors form a real
+Euclidean space whose complexification is the whole space.
+An orthonormal basis there gives the asserted coordinates.
+
+\begin{theorem}\label{t:main}
+Let $A$ be normal and let $B=B^{\mathsf T}$.
+\begin{enumerate}
+\item If the eigenvalues of $A$ lie on a line, the real linear spectrum
+is nonempty. If $B$ is a positive scalar times a unitary, the same
+holds for a circle.
+\item In dimension six there is a fixed real symmetric matrix $B_6$
+of rank four such that, for $A$ diagonal with the three entries
+$a_1,a_2,a_3$ listed in two identical halves, and every $\epsilon>0$,
+\[
+ \sigma_{\R}(A+\epsilon B_6\tau)=\varnothing
+ \quad\Longleftrightarrow\quad
+ a_1,a_2,a_3\text{ are not collinear}.
+\]
+\item In dimension eight there is a fixed real symmetric orthogonal
+matrix $B_8$ such that, for a diagonal $A$ with the four entries
+$a_1,\ldots,a_4$ listed in two identical halves, and every $\epsilon>0$,
+\[
+ \sigma_{\R}(A+\epsilon B_8\tau)=\varnothing
+ \quad\Longleftrightarrow\quad
+ a_1,\ldots,a_4\text{ lie on no circle or line}.
+\]
+\item In the regime $\min_{a\ne b\in\sigma(A)}|a-b|>2\|B\|$,
+the least dimensions for an empty spectrum are six for symmetric $B$
+and eight for $B=I$.
+\end{enumerate}
+\end{theorem}
+
+The dimension statement is conditional on separation; it does not
+exclude smaller examples at stronger coupling. By a unitary change
+of basis in part (3) one may prescribe $B=I$, keeping $A$ normal.
+Likewise the six-dimensional example can be made invertible in its
+antilinear coefficient by a sufficiently small symmetric perturbation:
+the least real singular value of $zI-A-\epsilon B_6\tau$ is continuous,
+tends to infinity at infinity, and has positive minimum. This last
+perturbation need not work uniformly in $\epsilon$.
+
+\section{Lines, circles and isolated clusters}
+If $A=aI+rH$ with $H$ Hermitian and $r\ne0$, then
+$H+r^{-1}B\tau$ is self-adjoint for the real Euclidean inner product.
+A real eigenvalue gives a point of the required spectrum after scaling
+and translation. The spectral theorem supplies such a representation
+in the collinear case.
+
+For the circle case use a unitary basis and a positive scaling to
+reduce $B$ to $I$. After subtracting a scalar from $A$, write
+$A=rU$ with $r>0$ and $U$ unitary. With $R=(1+r^2)^{1/2}$,
+$t=r/R$, $V=U^{\mathsf T}$, and $|\zeta|=1$, set
+$D=R\zeta^{-1}I-rU$. We want $Dx=\bar x$. This is equivalent
+to singularity of $\bar D D-I$: a nonzero fixed vector of
+$(\tau D)^2$ gives one of $\tau D$ by adding its image, or, if
+the sum vanishes, by multiplying the vector by $\ii$.
+Multiplication on the left by $-\zeta V/(rR)$ gives
+\begin{align*}
+ I-t\zeta(V+U)+\zeta^2 VU
+ &=(I-t\zeta V)(I-L(\zeta)),\\
+ L(\zeta)&=\zeta(tI-\zeta V)(I-t\zeta V)^{-1}U .
+\end{align*}
+This is a unitary loop $L$ with determinant winding $2n$:
+each eigenvalue $v$ of $V$ contributes a scalar factor
+$\zeta(t-\zeta v)/(1-t\zeta v)$ of winding two.
+If $L$ never had eigenvalue one it would have a continuous
+matrix logarithm by the argument cut at the positive ray, a contradiction.
+
+Finally, suppose a circle isolates an eigenvalue $a$ of $A$
+of multiplicity $m$ and stays farther than $\|B\|$ from all
+eigenvalues on the circumference. There
+$zI-A-sB\tau$ stays invertible for $0\le s\le1$, since $A$ is
+normal. If the spectrum were empty, the boundary loop for $s=1$
+would extend invertibly to the disk. The loop for $s=0$
+is homotopic to one simultaneous full rotation in each of $m$
+real coordinate planes by diagonalization.
+This loop is not null if $m$ is odd: the real positive-determinant
+group retracts onto the special orthogonal group, and a full
+plane rotation generates its fundamental group $\mathbb Z/2$
+in real dimension at least three (in dimension two use integer
+winding). This is the local form of the parity obstruction in
+\cite{ES}. In the stated separated regime take isolating circles of
+radius just greater than $\|B\|$; thus all multiplicities must be
+even. At least three distinct eigenvalues are needed to escape a
+line and at least four to escape a circle or line. Scaling the
+centres in parts (2) and (3) will realize both minima.
+
+\section{Two paired constructions}
+For a real skew-symmetric $m\times m$ matrix $K$, take
+\[
+ B=\begin{pmatrix}0&K\\-K&0\end{pmatrix},\qquad
+ A=\diag(a_1,\ldots,a_m,a_1,\ldots,a_m).
+\]
+Write $d_j=z-a_j$ and $D=\diag(d_1,\ldots,d_m)$. An eigenvector
+$(u,\bar v)$ for $A+\epsilon B\tau$ is exactly a nonzero solution
+of
+\begin{equation}\label{e:q}
+ Du=\epsilon Kv,\qquad \bar Dv=-\epsilon Ku .
+\end{equation}
+This complex system admits the symmetry $(u,v)\mapsto(-\bar v,\bar u)$,
+whose square is minus the identity. In particular a nontrivial
+kernel has complex dimension at least two.
+
+Use, for $B_6$ and $B_8$ respectively, the matrices
+\[
+ K=\begin{pmatrix}
+ 0&1&1\\-1&0&1\\-1&-1&0
+ \end{pmatrix},\qquad
+ K=\frac1{\sqrt3}
+ \begin{pmatrix}
+ 0&1&1&1\\-1&0&1&-1\\-1&-1&0&1\\-1&1&-1&0
+ \end{pmatrix}.
+\]
+The first has rank two; the second is orthogonal. In either case
+all off-diagonal entries are nonzero. Write $w_i=u_i v_i$.
+The skew symmetry in \eqref{e:q} gives
+\[
+ \sum_i d_i w_i=0,\qquad \sum_i\bar d_i w_i=0 .
+\]
+For $m=4$, pairing the equations by the complex bilinear dot
+product and using $K^{\mathsf T}K=I$ also gives
+\[
+ \sum_i(|d_i|^2+\epsilon^2) w_i=0.
+\]
+
+Assume that the centres are noncollinear if $m=3$, and lie
+on no circle or line if $m=4$. They are distinct. The coefficient
+matrix of these $m-1$ equations becomes invertible upon adding
+a row of ones. Indeed the rows then span the same space as
+$1,\operatorname{Re}a,\operatorname{Im}a$ and, for $m=4$,
+$|a|^2$, interpreted entrywise. A real dependence of these rows
+would put the centres on a line or, if the quadratic coefficient
+is nonzero, a circle. Since the rows are real, complex
+independence follows as well.
+
+Choose a column $p$ whose deletion leaves an invertible
+$(m-1)$-rowed minor of the original equations. If
+\eqref{e:q} had a nonzero solution, the kernel dimension
+would permit one with $u_p=0$. Thus $w_p=0$ and the moment
+equations force all $w_i=0$. This makes the supports of $u,v$
+disjoint. Neither can be empty: otherwise the other vector,
+supported on at most one index by distinctness of the $d_i$,
+would have to be killed by $K$.
+
+A support of size two is impossible. On that support the other
+vector vanishes and the corresponding principal block of $K$
+is invertible. As $m\le4$, some support must consequently be
+a singleton; by the kernel symmetry suppose it is $\{i\}$
+for $u$. Then $\bar Dv=-\epsilon Ku$ forces $v_j\ne0$ for
+every $j\ne i$. This gives the excluded size two when $m=3$.
+If $m=4$, then $K^2=-I$, so the first equation gives
+$v=-d_i Ku/\epsilon$. The second now requires
+$\bar d_j d_i=\epsilon^2$ for all $j\ne i$, contradicting
+distinctness. This proves both empty-spectrum assertions.
+The line and circle obstructions give the converses and complete
+the proof of Theorem~\ref{t:main}.
+
+\section{Arbitrarily many pairs}
+We next allow unequal entries within a pair. This gives an
+existence result in all even dimensions at least eight, including
+dimensions not divisible by four.
+
+\begin{theorem}\label{t:extend}
+Let $m\ge4$. There is a fixed real symmetric orthogonal matrix
+$B$ of order $2m$ such that, for generic distinct complex numbers
+$a_1,\ldots,a_m$ and every sufficiently small $\epsilon>0$,
+a diagonal matrix $A_\epsilon$ with two entries
+$a_i+O(\epsilon^2)$ at each centre satisfies
+$\sigma_{\R}(A_\epsilon+\epsilon B\tau)=\varnothing$.
+Here generic excludes a proper real algebraic subset.
+For even $m$, one may instead take \emph{any} distinct centres
+lying on no circle or line, allowing $B$ to depend on the
+centres and repeating each $a_i$ exactly, independently of
+$\epsilon$.
+\end{theorem}
+By scaling and a unitary change of coordinates, the theorem
+provides a normal linear part for the fixed conjugation $\tau$
+in each of these dimensions.
+
+\begin{proof}
+Take a real orthogonal $m\times m$ matrix $H$ with diagonal zero,
+to be chosen below, and set
+\[
+ B=\begin{pmatrix}0&H\\ H^{\mathsf T}&0\end{pmatrix}.
+\]
+Define
+\[
+ c_i=\sum_{j\ne i}\frac{H_{ij}^2}{\bar a_i-\bar a_j},
+ \quad
+ c_i'=\sum_{j\ne i}\frac{H_{ji}^2}{\bar a_i-\bar a_j},
+ \quad
+ b_i=\sum_{j,k\ne i}\frac{H_{ij}H_{kj}H_{ki}}
+ {(\bar a_i-\bar a_j)(a_i-a_k)} .
+\]
+Use diagonal entries $a_i-\epsilon^2c_i$ in the first half,
+$a_i-\epsilon^2c_i'$ in the second.
+We claim that it is sufficient to arrange
+\begin{equation}\label{e:crit}
+ \im b_i\ne0\qquad (1\le i\le m).
+\end{equation}
+
+Indeed, the eigenproblem in variables $(u,\bar v)$ becomes
+\begin{equation}\label{e:pair}
+ (z-a_i+\epsilon^2c_i)u_i=\epsilon\sum_j H_{ij}v_j,\qquad
+ (\bar z-\bar a_i+\epsilon^2\bar c_i')v_i
+                 =\epsilon\sum_j H_{ji}u_j .
+\end{equation}
+A candidate $z$ lies within $\epsilon$ of the diagonal spectrum
+by the norm bound. Fix a nearby centre $a_i$.
+Eliminate the other coordinates: their coefficient matrix is a
+uniformly invertible diagonal matrix plus an $O(\epsilon)$
+perturbation. Since $H_{ii}=0$, this first gives
+$|z-a_i|=O(\epsilon^2)$ by comparison with the Euclidean norm
+of $(u_i,v_i)$, which must be nonzero.
+For $j\ne i$, substitution now gives, up to an error bounded by
+$C\epsilon^3\|(u_i,v_i)\|$,
+\[
+ v_j=\frac{\epsilon H_{ij}u_i}{\bar a_i-\bar a_j}
+      +\epsilon^2\sum_{k\ne i}
+         \frac{H_{kj}H_{ki}v_i}{(\bar a_i-\bar a_j)(a_i-a_k)} .
+\]
+The formula for $u_j$ interchanges $u,v$, transposes $H$ and
+conjugates the denominators. Inserting these in \eqref{e:pair}
+cancels the prescribed second-order shifts and gives
+\[
+ \begin{pmatrix} z-a_i&-\epsilon^3 b_i\\
+     -\epsilon^3 b_i&\bar z-\bar a_i\end{pmatrix}
+ \binom{u_i}{v_i}
+   =O(\epsilon^4)\|(u_i,v_i)\|.
+\]
+Here the lower coefficient is again $b_i$, not $\bar b_i$,
+by exchanging $j,k$. Therefore $|z-a_i|=O(\epsilon^3)$;
+division by $\epsilon^3$ would give a singular limiting matrix
+along a sequence $\epsilon\downarrow0$, with determinant
+$|w|^2-b_i^2$ for some $w\in\C$. This is impossible under
+\eqref{e:crit}.
+
+For fixed $H$, it suffices that for every $i$ there are
+$j,k\ne i$ with
+\begin{equation}\label{e:asym}
+ H_{ij}H_{kj}H_{ki}\ne H_{ik}H_{jk}H_{ji}.
+\end{equation}
+Then $\im b_i$ is a nonzero real rational function of the
+centres: send all other centres to infinity and choose
+$a_i,a_j,a_k$ noncollinear. The simultaneous generic claim follows.
+
+For even $m$, use a real orthogonal skew matrix $H$ with no
+zero off the diagonal. Such matrices exist by conjugating
+the standard block complex structure by elements of $\mathrm{SO}(m)$:
+each off-diagonal entry is real analytic, and each is nonzero
+for some conjugate. Finitely many nonvanishing conditions thus
+hold on a dense open set by connectedness.
+They give \eqref{e:asym}. In this skew case $c_i=c_i'$;
+one can omit \emph{both} shifts. Indeed the final two diagonal
+entries become $z-a_i-\epsilon^2c_i$ and its conjugate,
+leaving the determinant argument unchanged.
+
+For prescribed distinct centres on no common circle or line,
+every $a_i$ belongs to a quartet on no circle or line:
+choose two other points, then one outside the circle or line
+through the three. Use the four-centre skew matrix above
+on those indices and pair off the others arbitrarily.
+For this $i$, $b_i$ is a nonzero purely imaginary number.
+In fact, up to a nonzero real factor and sign, its imaginary
+part is the signed area of the triangle with vertices
+$1/(a_i-a_j)$ at the other three indices, by expansion of
+the six terms. This area is nonzero since inversion sends
+a circle or line through $a_i$ to a line in these coordinates.
+The sign of the Pfaffian of $H$ can be adjusted, if needed, by
+flipping one coordinate, which leaves every triple product
+unchanged. Thus for every $i$ there is such a witness in the
+same $\mathrm{SO}(m)$ conjugacy class: an orthonormal basis in
+successive complex pairs puts any orthogonal skew matrix into
+the standard form, with the orientation fixed by the Pfaffian.
+The same finite nonvanishing argument gives \eqref{e:crit}
+for all $i$ at once.
+
+Finally let $m\ge5$ be odd, indexing cyclically modulo $m$.
+Let $\Pi$ denote orthogonal projection onto the constants and put
+\[
+ J_{ij}=\frac2m\sum_{\ell=1}^{(m-1)/2}
+       \sin\frac{2\pi\ell(j-i)}m,\qquad
+ H=\Pi-\frac{I-\Pi}{m-1}
+       +\sqrt{1-\frac1{(m-1)^2}}\,J .
+\]
+The discrete Fourier basis gives $J^{\mathsf T}=-J$, $J\Pi=0$,
+$J^2=-(I-\Pi)$. Thus $H$ is real orthogonal with zero diagonal.
+Write $H_{ij}=h_{j-i}$. For $j=i+1$, $k=i+2$ the difference
+in \eqref{e:asym} is
+$h_1h_{-1}(h_{-2}-h_2)$. It is nonzero: summing the geometric
+series gives
+\[
+ J_{0,1}=m^{-1}\cot\frac{\pi}{2m},\qquad
+ J_{0,2}=-m^{-1}\tan\frac{\pi}{m},
+\]
+and $\cot(\pi/(2m))>\sqrt{m/(m-2)}$ for $m\ge5$.
+This proves the remaining case.
+\end{proof}
+
+\section*{Scope and acknowledgement}
+The exact paired examples require neither a limiting argument
+nor a numerical search. The extension in Theorem~\ref{t:extend}
+is perturbative. In particular for odd $m$ it uses the freedom
+to vary the two diagonal entries within a pair, not merely the
+coupling strength. The cases of dimension four with symmetric
+antilinear coefficient and dimensions four and six with a fixed
+conjugation, without spectral separation and still with normal
+complex linear part, are not decided here.
+
+The companion \texttt{NormalPairs.lean} proves both
+empty-spectrum implications of Section~3 for the displayed
+matrices with arbitrary nonzero real coupling. It uses the
+affine independence conditions in complex coordinates as its
+geometric hypotheses. The converse obstructions and
+Theorem~\ref{t:extend} are paper arguments.
+
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{ES}
+E. Choudhary,
+\emph{Empty spectra of real linear maps with prescribed antilinear part},
+\href{https://github.com/evch40/Math-Research/blob/21c267d9714eaf4d5fb9d806cba8614e97bd68c1/empty-spectrum/EmptySpectrum.pdf}{research note} (2026).
+\bibitem{HN}
+M. Huhtanen and O. Nevanlinna,
+\href{https://jot.theta.ro/jot/archive/2007-058-002/2007-058-002-001.pdf\#page=9}{\emph{The real linear resolvent and cosolvent operators}},
+J. Operator Theory \textbf{58} (2007), no.~2, 229--250.
+\bibitem{HP}
+M. Huhtanen and J. von Pfaler,
+\href{https://math.aalto.fi/reports/a463.pdf\#page=20}{\emph{The real linear eigenvalue problem in $\C^n$}},
+Helsinki University of Technology, Institute of Mathematics Research
+Reports A463, Espoo, 2003.
+\end{thebibliography}
+\end{document}

@@ -89,6 +89,12 @@ A $4\times4$ example with $B=I$ and no eigenvalue for $x\mapsto Ax+B\bar x$ disp
 
 [Paper (PDF)](empty-spectrum/EmptySpectrum.pdf) · [LaTeX](empty-spectrum/EmptySpectrum.tex) · [Lean counterexamples](empty-spectrum/EmptySpectrum.lean)
 
+## [Empty spectra with normal complex linear part](normal-parts/)
+
+Even a normal $A$ can give $Ax+B\bar x$ no complex eigenvalues when $B$ is symmetric. In two explicit paired families the exact criteria are noncollinearity of three points and failure of four points to lie on a circle or line. Dimensions six and eight are minimal **under a spectral separation hypothesis**, for symmetric $B$ and $B=I$ respectively.
+
+[Paper (PDF)](normal-parts/NormalParts.pdf) · [LaTeX](normal-parts/NormalParts.tex) · [Lean: six- and eight-dimensional families](normal-parts/NormalPairs.lean)
+
 ## [A symplectic obstruction for three Gaussian spin measurements](symplectic-transfer/)
 
 Three settings can fail even when their Gaussian outputs are strongly correlated. A metric fixed point gives orthonormal pairs with arbitrarily close measured magnitudes for a class of relative channels that includes translations between independent Gaussian layers. The earlier spectral test does not detect these examples. This does not rule out all triples.

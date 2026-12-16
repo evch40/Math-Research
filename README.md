@@ -77,6 +77,12 @@ When all modes rotate through the same angle, a jointly continuous wavefunction 
 
 [Paper (PDF)](synchronous-zeros/SynchronousZeros.pdf) · [LaTeX](synchronous-zeros/SynchronousZeros.tex) · [Lean: opposing rays](synchronous-zeros/OpposingRays.lean)
 
+## [A symplectic obstruction for three Gaussian spin measurements](symplectic-transfer/)
+
+Three settings can fail even when their Gaussian outputs are strongly correlated. A metric fixed point gives orthonormal pairs with arbitrarily close measured magnitudes for a class of relative channels that includes translations between independent Gaussian layers. The earlier spectral test does not detect these examples. This does not rule out all triples.
+
+[Paper (PDF)](symplectic-transfer/SymplecticTransfer.pdf) · [LaTeX](symplectic-transfer/SymplecticTransfer.tex) · [Lean: stationary graph](symplectic-transfer/StationaryGraph.lean)
+
 ## [A robust Gaussian obstruction to stable phase retrieval](gaussian-obstruction/)
 
 An essential-spectrum condition rules out uniform stability for a whole neighborhood of Gaussian three-setting designs, without requiring perturbations to respect symmetries. At four settings, compact perturbations of the orthogonal Gaussian model still fail. The criterion does not exclude every triple.

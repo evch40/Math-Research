@@ -1,0 +1,652 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.045in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The pentagon threshold for three nine-letter channels},
+ pdfauthor={Evyavan Choudhary},pdfsubject={Zero-error coding and homomorphisms}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ZZ}{\Z/9\Z}
+\newcommand{\B}{\overline C}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\Nn}{\mathcal N}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\wh}{\widehat}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\nearg}{\mathcal H}
+\allowdisplaybreaks[1]
+\title[The pentagon threshold]{The pentagon threshold for three nine-letter channels}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\keywords{Zero-error codes, strong product, graph homomorphism, odd girth, antihole}
+\subjclass[2020]{05C69, 05C76, 05C60, 94B65}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We determine how much an auxiliary channel can add to three uses of
+the complement of the nine-cycle when the auxiliary channel alone has
+zero-error code size two. Seventeen messages are possible if and only
+if the auxiliary distinguishability graph contains a pentagon.
+Eighteen are possible if and only if one of twelve explicit,
+pairwise incomparable graph cores maps to that graph; more are
+impossible. The proof uses two finite enumerations. It gives sharp
+restrictions on every two-coordinate projection of a five-use code.
+In particular, thirty-three words cannot be obtained by doubling
+sixteen arbitrary three-letter projections and adding a singleton,
+even when the two new letters in each copy are unconstrained.
+\end{abstract}
+\maketitle
+
+\section{The auxiliary channel}
+
+A distinguishability graph joins letters that can be told apart
+without error. Its complement is the confusability graph. Channels
+used in parallel distinguish a pair of messages if any one of the
+channels does. We study the case of three nine-letter channels with
+distinguishability graph $C_9$, followed by a channel with an arbitrary
+distinguishability graph $G$. Thus the maximum number of messages is
+\[
+ b(G)=\alpha\bigl(\B_9^{\boxtimes 3}\boxtimes\overline G\bigr),
+\]
+where $\boxtimes$ is the strong graph product. Graphs here are finite and
+simple, with at least one vertex; edges need not exist. Write $F\to G$ when a vertex map carries every
+edge of $F$ to an edge of $G$.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be triangle-free. If $G$ is edgeless, $b(G)=8$. Otherwise
+\[
+ b(G)=
+ \begin{cases}
+ 16 &\text{if $G$ contains no pentagon},\\
+ 17 &\text{if $G$ contains a pentagon but $F\not\to G$ for every $F\in\FF$},\\
+ 18 &\text{if $F\to G$ for some $F\in\FF$}.
+ \end{cases}
+\]
+The twelve graphs in $\FF$, specified in Section~\ref{sec:eighteen},
+have eighteen vertices each. They are triangle-free cores and no
+one of them maps to another. The classification is computer-assisted.
+\end{theorem}
+
+Thus the jump from sixteen to seventeen is controlled by one ordinary
+subgraph test, independent of the order, degrees or chromatic number
+of the auxiliary graph. The next jump depends on finer structure.
+For instance $b(C_5)=17$, whereas $b(F)=18$ for each $F\in\FF$.
+Every endomorphism of a finite core is an automorphism. In particular
+none of the twelve tests in the last case can be removed, as seen by
+taking $G$ to be that test graph itself.
+
+\subsection{Relation to odd antiholes}
+For four identical odd antiholes Tomar \cite[Theorem~9.2]{Tomar}
+obtained independence number seventeen at length seven and sixteen
+at all odd lengths at least nine. The mixed four-factor classification
+in \cite[Theorem~1.1]{Mixed} includes $b(C_q)=16$ for every odd
+$q\ge7$. Those results do not by themselves bound $b(G)$ for a
+triangle-free graph with no pentagon that need not map to $C_7$.
+Here we make no assumption that $G$ maps to any cycle.
+The proof is independent of the cited finite upper bounds. We use
+Zhu's construction \cite[Proposition~2.6]{Zhu} for the lower bound
+at the pentagon.
+
+A motivation is the question of thirty-three messages in five uses
+of $\B_9$ \cite[Question~10.7]{Tomar}. Two of those uses can play
+the role of the auxiliary channel once the allowed pairs of letters
+are specified. The unrestricted auxiliary graph then has triangles,
+so Theorem~\ref{thm:main} does not directly decide the question.
+It instead gives the projection and multiplicity restrictions in
+Sections~\ref{sec:plane} and~\ref{sec:double}.
+
+\subsection{Near graphs}
+Say two rows with entries in $\ZZ$ \emph{separate} in some columns
+if they differ by $\pm1$ in at least one of those columns; call such
+a difference a \emph{contact}. Otherwise the rows are \emph{near}
+in those columns. For a list $X$ of words in $(\ZZ)^d$ let $\nearg(X)$
+be the graph on its row indices joining distinct near rows.
+In particular repeated words yield edges, not identified vertices.
+The basic equivalence is
+\begin{equation}\label{eq:maps}
+ b(G)\ge n\quad\Longleftrightarrow\quad
+ \text{some list $X$ of $n$ triples satisfies $\nearg(X)\to G$}.
+\end{equation}
+The map simply assigns the auxiliary letter to each row. A
+homomorphism preserves the length of closed walks; every odd closed
+walk contains an odd cycle of at most its length. Thus, when $G$
+has no triangle, $\nearg(X)$ has no triangle either. A pentagon in
+$\nearg(X)$ then forces a pentagon in $G$.
+
+\section{Windows and the bound of eighteen}\label{sec:windows}
+All subscripts below are read modulo nine. The sets
+\[
+ W_i=\{i,i+2,i+4,i+6\}\quad(0\le i<9),\qquad
+ T_i=\{i,i+3,i+6\}\quad(0\le i<3)
+\]
+are independent in $C_9$. Each letter belongs to four $W_i$ and
+one $T_i$. Moreover $W_{t+1}$ and $W_{t+2}$ are disjoint and cover
+every letter except $t$. Within the inverse image of any of the
+twelve sets in one column, suppressing that column does not change
+the near graph.
+
+A pairwise separated list has size at most two in one column.
+If the bound in $d-1$ columns is $a$, counting the nine windows in
+the last column gives a bound $\lfloor9a/4\rfloor$ in $d$.
+This gives four in two columns and nine in three. We need the
+slight improvement from nine to eight in three columns:
+if nine rows separate, the four-row window bounds are tight and
+every letter occurs once in each column. The columns then supply
+only $3\cdot9$ contacts, fewer than $\binom92$ pairs. The binary
+cube attains eight.
+
+\begin{lemma}\label{lem:panel}
+For lists with triangle-free near graph the bounds in one, two and
+three columns are respectively four, eight and eighteen. At equality
+in three columns every letter occurs twice in each column.
+\end{lemma}
+\begin{proof}
+In one column $W_i$ can hold only two rows, giving at most four
+in total. In two columns the window bound is nine; equality forces
+each letter to occur once in each column as above. The resulting
+triangle-free near graph would have minimum degree at least four,
+since every row separates from at most four others.
+
+Such a graph on nine vertices must be bipartite. Indeed, a shortest
+odd cycle of length $m\ge5$ would be induced, and each outside
+vertex could meet it at most twice. Otherwise the neighbors split
+the cycle into at least three arcs of length at least two, including
+an odd arc of length at most $m-4$; that arc and the outside vertex
+give a shorter odd cycle. The degree sum on the cycle is now at most
+$2m+2(9-m)=18$, less than $4m$. But one part of a bipartition has
+at least five pairwise separated rows in two columns, impossible.
+This proves the bound eight.
+
+In three columns the window bound is thus eighteen. At equality
+each window contains eight rows, leaving two for each omitted letter.
+Doubling the binary cubes attains the first two bounds; the last
+will be attained by the examples of Section~\ref{sec:eighteen}.
+\end{proof}
+
+\begin{corollary}\label{cor:longer}
+If the three ordinary cycles have odd lengths at least nine and
+$G$ is triangle-free, the upper bound eighteen still holds. If one
+of those lengths is at least eleven, the bound is seventeen. If
+one is at least nineteen, the bound is sixteen.
+\end{corollary}
+\begin{proof}
+Map the letters of $C_{q+2}$ to $C_q$ in cyclic order by
+$0,1,\ldots,q-1,0,1$. Folding in this way preserves every contact.
+We may therefore reduce to length nine throughout for the first
+bound. For the second reduce to $(9,9,11)$. Each rotation of the
+fold $C_{11}\to C_9$ in the last column would have to give exactly
+two occurrences per image letter on eighteen rows. Every source
+letter can be made a singleton fiber, so all eleven would have to
+occur twice.
+
+Finally reduce to $(9,9,q)$ with $q\ge19$. Excluding any one
+letter in the $q$-cycle leaves a path, which splits into two
+independent sets. Each accounts for at most eight rows by
+Lemma~\ref{lem:panel}. Thus on seventeen rows every one of the
+$q$ letters would have to occur, a contradiction.
+\end{proof}
+
+\section{Seventeen rows force a short odd cycle}\label{sec:seventeen}
+
+\begin{proposition}\label{prop:17}
+For any seventeen triples in $(\ZZ)^3$, the near graph contains a
+triangle or a pentagon.
+\end{proposition}
+
+We prove the proposition by an exact finite exclusion. The central
+reduction is to partitioning the edges that remain after specifying
+two columns. There is no need to enumerate all possible auxiliary
+graphs or even all possible third columns.
+
+\subsection{Profiles and planes}
+Suppose there is a counterexample, with columns $x,y,z$. Among all
+counterexamples choose one that maximizes the number of unordered
+row pairs separated in $x,y$, counting each pair at most once.
+For any column let $n_t$ be the number of occurrences of $t$ and set
+\[
+ d_i=8-\sum_{t\in W_i} n_t.
+\]
+Lemma~\ref{lem:panel} implies $d_i\ge0$; window counting and the
+complement identity give
+\begin{equation}\label{eq:def}
+ \sum_i d_i=4,\qquad n_t=1+d_{t+1}+d_{t+2}.
+\end{equation}
+Thus $1\le n_t\le5$ and there is at least one singleton letter.
+We generate all nonnegative $d$ summing to four, require
+$\sum_{t\in T_i}n_t\le8$ for all $i$, and take the lexicographically
+least rotation or reflected rotation of each profile. This gives
+thirty-five possible profiles; the list in \texttt{Threshold17.cpp}
+is independently regenerated by \texttt{verify.py}. The enumeration
+uses every unordered pair of profiles, including equal ones, for
+$x,y$; swapping the two columns preserves our maximality criterion.
+
+For each such pair we enumerate the $9$-by-$9$ multiplicity matrices
+$M$ with those margins. Every rectangle formed from two of the
+twelve independent sets has total at most four, by the one-column
+case of Lemma~\ref{lem:panel} applied to $z$. The generator adds
+one matrix row at a time, requiring nonnegative entries with the
+prescribed sum, enough unused column capacity, and compliance with
+all rectangle bounds. A single cell is contained in such a rectangle,
+so no entry exceeds four. At full depth the prescribed total enforces
+all column sums.
+
+For clarity, the implementation orders the matrix rows by a cyclic
+step of $2$ or $-2$ giving the lexicographically largest sequence of
+row sums. Within this order it keeps a lexicographically least
+matrix under independent dihedral permutations stabilizing the two
+margins. Early comparison stops on meeting an unassigned row in
+either matrix. Comparisons at full depth impose the full symmetry
+test. This is only a reduction by isometries. Counts over the twelve
+sets are packed in four-bit fields: adding three marks a total of at
+least five by the high bit. The partial total and increment are each
+at most four, so no carry occurs. Subtracting a prospective matrix
+row from the remaining capacities after adding eight in each field
+likewise tests nonnegativity without a borrow between fields.
+
+Finally consider relocating one of the seventeen rows to any other
+site of the plane. If the new site preserves all contacts in the
+sense of keeping every previously separated pair separated in the
+plane, while adding one new such pair, the matrix is discarded.
+Indeed $z$ could be left fixed and the full near graph could only
+lose edges. This contradicts maximality, regardless of whether the
+new margins are the same. When the old site has multiplicity greater
+than one, its other occupants are retained in this test.
+
+\subsection{Two panels and a singleton}
+Let $H$ denote the near graph in $x,y$ alone. By
+\eqref{eq:def} a letter in $z$ occurs just once. Translate it to
+zero, on row $u$. The remaining labels split into
+$W_1=\{1,3,5,7\}$ and $W_2=\{2,4,6,8\}$. The corresponding row sets
+$A,B$ each have eight elements, and neither $H[A]$ nor $H[B]$
+contains a triangle or a pentagon.
+
+To enumerate these eight-row sets, called panels, we insert indices
+in increasing order. If $j$ is added to a valid partial set $D$, put
+\[
+ P=N_H(j)\cap D,\qquad Q=N_H(P)\cap D,
+ \quad N_H(P)=\bigcup_{v\in P}N_H(v).
+\]
+Reject an edge within $P$ or within $Q$. Such an edge gives a closed
+odd walk of length three or five through $j$; conversely a new
+triangle or pentagon must be detected in this way. Future indices
+completing a triangle with $j$ and an old neighbor are also removed.
+For every unordered disjoint pair of panels take $u$ to be the
+remaining index. There is no need to distinguish their two orders,
+by the reflection $z\mapsto-z$.
+
+\subsection{Partitioning the uncovered edges}
+Any completion partitions $E(H)$ into two graphs $Z$ and $R$:
+$Z$ comprises the pairs separated by $z$, and $R$ the near pairs
+in all three columns. In particular
+\[
+ Z\to C_9,\qquad R\ \text{has no triangle or pentagon}.
+\]
+Edges of $H$ internal to a panel belong to $R$. In $Z$ the vertex
+$u$ must have a neighbor on \emph{each} side, as required by
+\texttt{trial} and \texttt{checkZ}. Otherwise $R$ on that
+side together with $u$ would contain the entire near graph in two
+columns on nine rows, which contains a triangle by
+Lemma~\ref{lem:panel}.
+
+The branching test starts with just the internal edges assigned.
+It applies the following implications to the assigned portions of
+$Z,R$, branching on either color of one remaining edge whenever
+needed.
+\begin{enumerate}
+\item If a side has no $Z$-neighbor of $u$ and only one possible
+edge left, force that edge into $Z$. If no edge is left, reject.
+\item Reject a closed walk of length three or five in $R$. A free
+edge whose endpoints are joined by an $R$-walk of length two or
+four must go into $Z$.
+\item From $u$ walk along assigned $Z$-edges, starting in $A$ and
+alternating between $A$ and $B$ thereafter. Let $L_i$ be the set of
+endpoints after $i$ steps, allowing shorter walks of the same parity,
+with $L_0=\{u\}$. Define $L'_i$ by starting in $B$. For this test the
+positive-length walks do not revisit $u$; it is enough to use any
+such walks. For $i=0,\ldots,6$, a free edge joining $L_i$ to
+$L'_{6-i}$ must go into $R$, since otherwise there is an odd closed
+walk in $Z$ of length at most seven. The implementation also rejects
+an assigned $Z$-edge from $L_3$ to $L'_3$ directly.
+\end{enumerate}
+All implications are necessary. In particular a return along a
+previous edge in a walk causes no difficulty. It is not necessary
+that the tests suffice to reconstruct $z$. The two branches on any
+free edge cover every surviving completion. The program reports
+failure if even one fully assigned partition survives.
+
+\subsection{Finite checks}
+In two runs with first-profile index ranges $[0,14)$ and $[14,35)$,
+the counts of matrices after the rectangle and symmetry tests were
+$102\,170\,959$ and $101\,342\,267$. Of their union
+$17\,490\,436$ passed the single-row relocation test.
+We obtained $838\,447\,561$ panels and $104\,862\,364$ disjoint
+panel pairs. The binary partition searches visited $1\,827\,327\,026$
+nodes in total and no partition survived. This proves
+Proposition~\ref{prop:17}.
+
+\subsection{Sharpness}
+For any graph $G$ containing an edge, the binary cube in three
+columns and the two ends of the edge give sixteen words.
+By \eqref{eq:maps} and Proposition~\ref{prop:17}, seventeen are
+impossible in the absence of both a triangle and a pentagon.
+For the converse here is an explicit list, with the pentagon letter
+\emph{first} and the other letters modulo nine:
+\begin{verbatim}
+  1424 1443 1348 1367   3212 3231 3136 3155
+  2848 2867 2761 2780   4636 4655 4551 4570   0000
+\end{verbatim}
+The $136$ pairs can be checked directly. The list comes from
+\cite[Proposition~2.6]{Zhu}: start with the one-letter rows $1,2$;
+remove a chosen entry $x$ and append $(x,2x)$ or $(x+2,2x-1)$,
+retaining both options in each row. Use the first, second and
+second positions successively. The resulting cycle lengths are
+$(5,9,9,13)$. Append the zero word and fold the last coordinate by
+$0,1,\ldots,8,0,1,0,1$. This supplies the list above, which works on
+any pentagon in $G$.
+
+\section{The twelve tests for eighteen}\label{sec:eighteen}
+In each of the following strings, consecutive blocks of three digits
+form a list $X$ of eighteen triples. Define $\FF$ to consist of the
+twelve near graphs $\nearg(X)$:
+\begin{verbatim}
+000012127130265277313345471483528531646658706784852864
+000012127130265277313345471483528531658664706784846852
+000012127130265277331345471483508513658664726784846852
+000012127130265277331345471483513526646658708784852864
+000012127130265277331345471483513526658664708784846852
+000012127130265277331345471483513528646658706784852864
+000012127130265277331345471483513528658664706784846852
+000012127130265277333345471483508511658664726784846852
+000012127130265277333345471483511526658664708784846852
+000012127130277283313345465471508531658664726784846852
+000012127130277283313345465478508531651664726784846852
+000012130145277283327333465471508511646658726784852864
+\end{verbatim}
+
+\begin{proposition}\label{prop:18}
+Every triangle-free near graph on eighteen triples is isomorphic to
+a member of $\FF$. Each member is triangle-free and is a core, and
+there are no homomorphisms between distinct members.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:panel}, every letter occurs twice in each column.
+The separate enumerator \texttt{Templates18.cpp} uses no relocation
+test; it must preserve every realization.
+
+\smallskip
+\noindent\emph{The plane.}
+Within each pair of rows with the same $x$, examine the circular
+distance between their $y$ entries. Translate $x$ to place a minimum
+at $x=0$. Translate and reflect $y$ so that this pair of entries is
+$0,\delta$, for some $0\le\delta\le4$. For each $\delta$ enumerate
+the two $y$ entries at every $x$ in nondecreasing order, imposing
+the minimum distance, the column sums two, and the same twelve by
+twelve rectangle tests as before. No $z$ values have yet been
+specified.
+
+\smallskip
+\noindent\emph{Reconstructing a balanced third column.}
+Here a panel is any eight-row set in which the two-column near
+graph has no triangle; pentagons are allowed. Enumerate these sets
+in increasing index order, removing candidates that would complete
+a triangle with two previously chosen rows. Form the graph on
+panels joining disjoint sets. For a valid column $z$ the panels
+$P_i=z^{-1}(W_i)$ give a closed nine-step walk in this graph.
+
+There is no odd cycle of length $2k+1<9$ in the panel graph:
+a given row occurs at most $k$ times on the cycle, whereas
+$8(2k+1)\le18k$ would require $k\ge4$. The nine-step walk is
+consequently a simple cycle. Distances on the cycle are geodesic:
+a shorter path between two vertices, combined with one of the
+two arcs, would give a shorter odd closed walk. Enumerate from
+the least-index panel of a cycle in the subgraph on panels of
+at least that index. Require distance $\min(i,9-i)$ from the
+start at step $i$, and take the orientation with the second
+panel indexed lower than the last. These normalizations only
+rotate and reflect the window indices. By the complement identity
+\[
+ z^{-1}(t)=\{1,\ldots,18\}\setminus(P_{t+1}\cup P_{t+2}).
+\]
+A dihedral reindexing of the panels therefore gives a dihedral
+relabeling of $z$. Check that the nine pairs form a partition and
+test the resulting full near graph for triangles directly.
+
+\smallskip
+\noindent\emph{Classification.}
+The counts are $293\,578$ planes, $19\,425\,128$ panels and
+$113\,230$ nine-cycles. The final test leaves $1\,304$ lists before
+the last symmetry reduction. Take the least sorted list of triples
+under all column permutations, translations and independent sign
+changes. A least list starts with $000$, so trying all translations
+that send one of the rows to the origin suffices. This leaves exactly
+the twelve displayed strings.
+
+Finally \texttt{verify.py} reconstructs all twelve graphs and
+checks triangle-freeness. For each ordered pair $(F,F')$ it searches
+for a homomorphism, requiring a noninjective map if $F=F'$. Start
+each vertex with all possible images, choose a vertex having fewest
+remaining images, and try each one. For each yet unassigned neighbor
+intersect its domain with the neighborhood of the chosen image,
+backtracking on an empty domain. Test noninjectivity, when required,
+on the complete assignment. None of the $144$ searches succeeds.
+An injective endomorphism of a finite simple graph permutes its
+edges and is therefore an automorphism.
+\end{proof}
+
+If $G$ is triangle-free, the forward implication at eighteen now
+follows from \eqref{eq:maps} and Proposition~\ref{prop:18}. The converse
+is immediate from the displayed lists and a homomorphism into $G$.
+This completes Theorem~\ref{thm:main}. In particular no member of
+$\FF$ maps to $C_5$: each contains a pentagon by
+Proposition~\ref{prop:17}, and composing a map to $C_5$ with the
+inclusion of that pentagon would give a noninjective endomorphism.
+
+\section{Sharp projections in five uses}\label{sec:plane}
+Let $\PP$ be the graph on $(\ZZ)^2$ joining pairs that separate in
+at least one column. For a code of length five, choose any two of
+the columns and join row indices whose projections in those columns
+are adjacent in $\PP$.
+
+\begin{theorem}\label{thm:projections}
+Every seventeen rows induce a triangle or a pentagon in this graph.
+Every eighteen rows induce a triangle. Both thresholds are sharp.
+\end{theorem}
+\begin{proof}
+Any near pair in the other three columns must separate in the
+specified two. Thus Proposition~\ref{prop:17} proves the first
+assertion.
+
+If the projected graph on eighteen rows has no triangle, the
+near graph on the other three columns is some $F\in\FF$.
+The images in the plane must separate every edge of $F$.
+Moreover, distinct endpoints of any length-two path in $F$ must be
+near in the plane: otherwise that path would complete a triangle.
+For each template \texttt{verify.py} checks that even these necessary
+conditions admit no map. Fix one edge. By translations, reflections
+and interchanging the coordinates, its images may be taken to be
+$(0,0),(1,t)$ with $0\le t\le4$. As in the homomorphism search, try
+each remaining image in a smallest domain, imposing contact on
+edges and noncontact at distance two. No injectivity is required.
+The search fails for all twelve graphs, proving the second assertion.
+
+For sharpness, in the selected columns take only two adjacent sites
+and in the other three use the full binary cube. This gives sixteen
+rows whose projections have a bipartite separation graph. For
+seventeen use the pentagon construction with its first letter replaced
+by the corresponding plane site in the cyclic list
+\[
+ (0,0),\ (0,1),\ (0,2),\ (2,3),\ (3,8).
+\]
+These sites induce a pentagon in $\PP$, so the resulting projected
+separation graph is triangle-free.
+\end{proof}
+
+\section{A restriction on repeated triples}\label{sec:double}
+
+Now retain three arbitrary columns of a five-use code and group the
+rows by their retained triple. The remaining two letters in any one
+group form a clique of $\PP$, so every multiplicity is at most
+four. Denote the numbers of groups of sizes one through four by
+$s,d,a,q$, respectively. For a collection $B$ of singleton groups,
+let $N_a(B)$ be the collection of size-three groups whose retained
+triple is near the retained triple of at least one member of $B$.
+
+\begin{proposition}\label{prop:weights}
+Suppose the plane sites of members of $B$ have pairwise circular
+distances in $\{0,2,4\}$ in \emph{both} coordinates. Then
+\begin{equation}\label{eq:weight}
+ 2q+2a+d+\card{B}-\card{N_a(B)}\le16.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first record elementary finite facts about the plane graph.
+Let $\DD$ have as its vertices the $1\,296$ unordered edges of
+$\PP$, joining two of them if every one of the four cross pairs is
+an edge of $\PP$. Call a plane site $p$ linked to a vertex of $\DD$
+if $p$ is adjacent in $\PP$ to both its endpoints. For $S\subseteq
+V(\DD)$ write $D(S)$ for the union of the neighborhoods of its
+members in $\DD$, and let $U_p$ be the set of vertices linked to
+$p$. The following facts are checked in \texttt{verify.py}:
+\begin{enumerate}
+\item $\DD$ has no odd closed walk of length less than nine.
+For a single site $p$, $U_p\cap D^3(U_p)=\varnothing$.
+\item If $p,r$ have coordinate distances in $\{0,2,4\}$, then
+$U_p\cap U_r$ and $D(U_p)\cap U_r$ cannot both be nonempty.
+If both distances are at most two under this condition, then
+$D(U_p)\cap U_r=\varnothing$.
+\item Two common neighbors in $\PP$ of a triangle have both
+coordinate distances in $\{0,2\}$.
+\end{enumerate}
+Here $D^j$ denotes $j$ successive applications. To reproduce the
+first test it suffices to start with each edge
+$\{(0,0),(1,t)\}$, $0\le t\le4$, and check nonreturn after
+$1,3,5,7$ neighborhood steps. For the single-site and two-site
+tests take $p=(0,0)$ and $r\in\{0,2,4\}^2$ by symmetry.
+For the third test intersect the three plane neighborhoods for
+every triangle and check every pair in the intersection.
+
+Form a list of retained triples as follows. Take two copies from
+each group of size four, and two from each group of size three
+except that only one is taken if it belongs to $N_a(B)$. Take one
+from each group of size two and each singleton in $B$. No other
+singletons are used. We show that the near graph of this list has
+neither a triangle nor a pentagon.
+
+Whenever two distinct groups are near in the retained projection,
+their plane sites together form a clique. Thus the group sizes sum
+to at most four. In particular each doubled triple in the new list
+forms an isolated edge: it came from a size-four group or a
+size-three group with no selected singleton neighbor.
+The representatives of the size-two groups have a near graph
+mapping into $\DD$. A singleton can be their neighbor only via
+the link relation above. No two selected singletons are neighbors,
+by the stipulated distances.
+
+Among these size-two representatives and selected singletons a short
+odd cycle is impossible. With no singleton use the first test; with
+one singleton at $p$ a pentagon would require
+$U_p\cap D^3(U_p)\ne\varnothing$, and a triangle would require
+$U_p\cap D(U_p)\ne\varnothing$, excluded by the second test with
+$r=p$. With two singletons a pentagon would require paths of both
+length two and length three between the two sites through size-two
+representatives, excluded by the second test. Three singletons
+cannot lie on such a cycle.
+
+A remaining size-three representative can be adjacent only to
+selected singletons. Two such representatives cannot share a
+triangle or pentagon, since on a pentagon one of the intervening
+arcs would need consecutive singleton neighbors. For a single
+size-three representative, its two cycle neighbors would be
+singleton sites $p,r$ that contact all vertices of the same plane
+triangle. They are not adjacent, and the third and second tests
+rule out a path of length three through two size-two representatives.
+This excludes the last possible pentagon. The list therefore has
+at most sixteen entries by Proposition~\ref{prop:17}, giving
+\eqref{eq:weight}.
+\end{proof}
+
+\begin{corollary}\label{cor:33}
+No thirty-three-word code consists of sixteen doubled retained
+triples and a singleton. More generally, if a thirty-three-word code
+has $m$ distinct retained triples, then $m+q\ge17$. If $m=17$ and
+$q=0$, there are at least three size-three groups.
+\end{corollary}
+\begin{proof}
+For the first statement take the lone singleton as $B$ in
+\eqref{eq:weight}. In general, taking $B$ empty gives
+$33-m-q=2q+2a+d\le16$.
+
+Now suppose $m=17$ and $q=0$. Then $s=a+1$ and every eligible
+$B$ must satisfy $\card{B}\le\card{N_a(B)}$. In the bipartite
+incidence graph of singleton and size-three groups joined when near
+in the retained columns, some connected component has more
+singletons than size-three groups. If there are at most two
+size-three groups in all, any two singletons in that component are
+joined by a simple path through at most two such groups. At each
+step from one singleton to the next their plane sites differ by
+$0$ or $\pm2$ in each letter, by the third test in the proof of
+Proposition~\ref{prop:weights}. Two steps give a difference in
+$\{0,\pm2,\pm4\}$. Thus the entire singleton side of this component
+is an eligible $B$ violating the required inequality.
+\end{proof}
+
+The restriction concerns arbitrary repeated triples, not just those
+arising from a folded four-use construction. It does not exclude
+thirty-three words with a different distribution of multiplicities.
+
+\section{Reproducibility}
+The following commands use GCC's bit operations and unsigned
+128-bit integers, standard Python 3.10 or later with assertions
+enabled, and Lean $4.36.0$.
+\begin{verbatim}
+g++ -O3 -std=c++17 -march=native Threshold17.cpp -o threshold
+./threshold 0 14
+./threshold 14 35
+g++ -O3 -std=c++17 Templates18.cpp -o templates
+./templates > regenerated.txt
+cmp regenerated.txt templates.txt
+python3 verify.py
+lean -DwarningAsError=true Ancillary.lean
+\end{verbatim}
+The first two runs together equal \texttt{./threshold} without
+arguments (about twenty CPU minutes here). No sampling is used.
+\texttt{verify.py} checks the profiles, witness, plane relations,
+templates and homomorphism tests, not the C++ enumerations.
+
+Lean checks the sixteen- and seventeen-word constructions, injectivity
+of the pentagon map in triangle-free targets, and template coordinate
+ranges. The homomorphism reductions assume the corresponding finite
+exclusion and census; the window upper bound assumes the panel bound.
+The C++ and Python searches are not formalized. These finite-product
+results do not determine asymptotic Shannon capacity.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Mixed}
+E.~Choudhary, \emph{Seventeen words in a product of four odd antiholes},
+2026, \href{https://github.com/evch40/Math-Research/blob/331f2d09376d62f4830d2bf53bc7238203960d15/odd-products/MixedAntiholes.pdf}{research manuscript and accompanying computations}.
+
+\bibitem{Tomar}
+T.~S. Tomar, \emph{Euclidean prices for tensors and graphs},
+preprint, 2026, \href{https://hexagonmath.org/pdf/2612.00226v5}{Hexagon
+2612.00226v5}.
+
+\bibitem{Zhu}
+D.~G. Zhu, \emph{An improved lower bound on the Shannon capacities of
+complements of odd cycles}, preprint, 2025 revision,
+\href{https://arxiv.org/abs/2402.10025v3}{arXiv:2402.10025v3}.
+\end{thebibliography}
+\end{document}
+

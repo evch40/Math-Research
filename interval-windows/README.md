@@ -23,6 +23,14 @@ If $0\ne f\in H^{1/2}(\mathbb R)$, then for each $N$ at least $N$ distinct inter
 
 Both statements hold under the weaker condition $\lVert f(\cdot+h)-f\rVert_2^2=o(|h|)$. Both fail at every Sobolev order $s<1/2$. The fixed-length theorem does not cover arbitrary complex signals. The companion paper is an analytic proof, separate from the Lean proof of the counterexample.
 
+## Fixed length for complex signals
+
+[Phase drift at equal endpoints (PDF)](PhaseDrift.pdf) · [LaTeX](PhaseDrift.tex)
+
+For a prescribed length $L$, a nonzero continuous $H^{1/2}$ signal has a cancelling translate at some frequency in each high band $[2^j,2^{j+1}]$, except for a set of indices $j$ with summable reciprocals, provided its phase has one-sided limits at both endpoints whenever the two endpoint values vanish simultaneously. For $H^s$, $s>1/2$, no high bands need be omitted under the same phase hypothesis.
+
+The proof follows complex zeros near resonant frequencies through intervals of equal endpoint modulus. It also establishes necessary ordering and sign oscillation for any potential signed-real exception. This is a written proof, not a result about unrestricted complex phase at simultaneous zeros.
+
 ## Formal proof
 
 `IntervalWindows.lean` proves the first theorem and its interval-window consequence. The declaration `IntervalWindows.interval_counterexample` states square-integrability of the signal and the indicator of any nondegenerate closed interval and nonvanishing of both full-line integral transforms at every real time-frequency pair. The functions are real-valued and the transforms are complex-valued. Endpoint conventions are immaterial for Lebesgue integrals.

@@ -1,0 +1,594 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Phase drift at equal endpoints of sliding Fourier integrals},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hsp}{H^{1/2}}
+\title[Phase drift at equal endpoints]{Phase drift at equal endpoints\\ of sliding Fourier integrals}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We study zeros of the short-time Fourier transform with a fixed rectangular
+window of length $L$. On intervals where the endpoint moduli are equal and
+positive, the leading Fourier approximation has a zero in every period and
+cannot decide which side of the real axis the actual zeros lie on.
+We prove a weak transport law for these zeros at Sobolev order one half.
+It pins the limiting phase variation to one endpoint, according to the
+direction of drift of the relative phase. A nonmonotone or locally constant
+phase forces real zeros. As a consequence, a nonzero continuous signal in
+$H^{1/2}$ with one-sided phase limits at simultaneous endpoint zeros has
+cancellation at arbitrarily high frequencies for the prescribed length.
+We also give a necessary ordering and concentration law for real signals
+with a zero-free high-frequency tail.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $L>0$ and write
+\[
+ G_x(z)=\int_x^{x+L}f(t)e^{-\ii zt}\,dt,\qquad
+ p(x)=f(x),\quad q(x)=f(x+L).
+\]
+A real zero is precisely cancellation in the short-time Fourier transform
+with an interval indicator, in angular frequency. In connection with
+Gr\"ochenig, Jaming and Malinnikova \cite[Introduction, item~(v)]{GJM},
+\cite{IW} gives a nonzero signal working without zeros simultaneously
+for every $L$, even in $\bigcap_{s<1/2}H^s(\R)$. On the other hand
+\cite{HD} proves cancellation at half a derivative for complex signals
+if the length can vary, and at any fixed length for nonnegative signals
+or locally piecewise constant phase, up to modulation.
+For a complex signal the difficulty is not only possible simultaneous
+zeros of the endpoints. Entire intervals of equal positive endpoint
+moduli can separate the two different strict comparisons.
+
+Call a set $\mathcal E$ of positive integers \emph{thin} if
+$\sum_{j\in\mathcal E}1/j<\infty$. Throughout, $R=2^j$ in statements
+about dyadic bands.
+\begin{theorem}[Phase drift]\label{thm:drift}
+Suppose $f\in C(\R)\cap\hsp(\R;\C)$ and
+$|p|=|q|>0$ on an open interval $I$. Lift $q/p=e^{\ii\theta}$
+continuously there, with $\theta$ real. There is a thin exceptional
+set of $j$ with the following properties as $j\to\infty$ off that set.
+\begin{enumerate}
+\item If $\theta$ is neither strictly increasing nor strictly decreasing,
+some compact interval $J\subset I$ and $H<\infty$ have the following
+property. All but $o(R)$ of the disjoint blocks of length $H$ in
+$[R,2R]$ contain a frequency $\omega$ with $G_x(\omega)=0$ for some
+$x\in J$.
+\item If $\theta$ is strictly monotone, fix a compact interval
+$J\subset I$ of positive length. Along any subsequence of these bands
+on which $G$ does not vanish on $J\times[R,2R]$, at every fixed
+$x\in J$ the net change of its argument from $R$ to $2R$ is
+\[
+ \Delta\arg G_x=-R
+ \begin{cases}
+   (x+L),& \theta\text{ strictly increasing},\\
+   x,&\theta\text{ strictly decreasing}
+ \end{cases}
+ +o(R).
+\]
+\end{enumerate}
+If $f\in H^s$, $s>1/2$, the exceptional set may be taken empty.
+\end{theorem}
+
+Statements on disjoint blocks concern a partition, ignoring at most two
+end pieces. The assertion with a thin exception also allows a single
+exceptional set for countably many intervals; see Lemma~\ref{lem:res}.
+
+\begin{theorem}[Fixed length]\label{thm:fixed}
+Let $0\ne f\in C(\R)\cap\hsp(\R;\C)$. At every $c$ where
+$f(c)=f(c+L)=0$ assume that $f/|f|$ has limits from each side at
+both $c$ and $c+L$, through the nonzero set whenever it accumulates
+from that side. For some compact $J$, every $[2^j,2^{j+1}]$
+except for a thin set of $j$ contains a frequency $\omega$ with
+$G_x(\omega)=0$ for some $x\in J$. For $H^s$, $s>1/2$, all sufficiently
+high such bands work.
+\end{theorem}
+For example, the theorem allows arbitrary continuous phase and arbitrary
+closed sets of simultaneous zeros compatible with a nonzero signal,
+including sets of positive measure. There is no global assumption on
+phase variation. We give a weaker local sector hypothesis in the proof.
+The fixed-length question with unrestricted phase at common zeros
+remains open here.
+
+\section{Fourier estimates on a frequency lattice}
+Use $\widehat u(\xi)=\int u(x)e^{-\ii x\xi}\,dx$ and
+$\Omega=2\pi n/L$, $n\in\mathbb N$. Put
+\[
+ K(x,z)=\ii z e^{\ii zx}G_x(z),\qquad
+ E(x,z)= K(x,z)-p(x)+e^{-\ii Lz}q(x).
+\]
+For any fixed disk $|\gamma|\le A$ and compact interval of $x$, as
+$R\to\infty$, all but $o(R)$ lattice points $\Omega\in[R,2R]$ satisfy
+\begin{equation}\label{eq:sup}
+ \sup_{x,\,|\gamma|\le A}|E(x,\Omega+\gamma)|=o(1).
+\end{equation}
+This follows from \cite[Section~2]{HD}. Indeed at the lattice frequency
+the two integral remainders there, using the mollification at scale
+$1/R$, are uniformly small on all subintervals outside $o(R)$ lattice
+points. The weak maximal estimate and the same estimate for one
+frequency derivative give this for each remainder separately, by
+bounding the maxima on blocks by the means plus the derivative integrals.
+Multiplying the integrands by $e^{-\ii\gamma t}$ preserves the conclusion
+by integration by parts against their primitives. The endpoint
+mollifications converge uniformly on compact sets by continuity.
+Cauchy estimates give the same conclusion for any fixed number of
+$z$-derivatives, by enlarging the disk.
+
+For fixed $x$ we also use the following two vertical phase estimates
+from \cite[Section~4]{HD}. If $G_x$ has no zero on $[R,2R]$, and
+$|p|\ne |q|$, its argument change is $-Rx+o(R)$ when $|p|>|q|$
+and $-R(x+L)+o(R)$ otherwise. In this estimate one may go all the
+way to the band edges: from the first and last good blocks the
+remaining distances are $o(R)$, and Jensen's bound below applies
+in either direction. Second, $o(R)$ gaps with total length $o(R)$
+cost $o(R)$ in aggregate argument, provided the chosen starts are
+separated by a fixed positive distance and satisfy $|K(x,t)|\ge c>0$.
+Indeed putting
+\[
+ M_x(t)=1+\sup_{s\in\R}|K(x,s)|/(1+|s-t|)^3
+\]
+one has $\sum_t M_x(t)=O_x(R)$ on any such separated set of starts,
+and over a zero-free interval of length $d$ from such a start the
+argument of $G_x$ changes by $O_{x,c}(1+d+\log M_x(t))$.
+Thus the stated gaps cost $o(R)$ by Cauchy--Schwarz.
+
+To control oscillations invisible in the uniform approximation we
+use the shifted energies
+\[
+ B_\nu(u)=\int_{\R}\frac{\xi^2}{1+|\xi-\nu|}
+                |\widehat u(\xi)|^2\,d\xi.
+\]
+\begin{lemma}\label{lem:res}
+For $u\in\hsp$ there is a thin exceptional set of $j$ such that off
+it, for all but $o(R)$ of the lattice points in $[R,2R]$,
+\begin{equation}\label{eq:B}
+ B_\Omega(u)+\sum_{m\ge1}2^{-m}B_{-m\Omega}(u)=o(1).
+\end{equation}
+One exceptional set works for any given countable list of such $u$.
+If all are in $H^s$ for a fixed $s>1/2$, none need be excluded.
+\end{lemma}
+\begin{proof}
+Average over the lattice points. For $\nu=\pm m\Omega$,
+$m\ge1$, the part outside $mR/2\le|\xi|\le4mR$ is bounded by
+$C\int|\xi|\min(1,|\xi|/R)|\widehat u|^2=o(1)$, uniformly in $m$.
+On the remaining shell the average of $(1+|\xi-\nu|)^{-1}$ is
+$O_L((1+m^{-1}\log R)/R)$ by separation. Hence the averaged shell
+contribution is bounded by
+\[
+ C_L(m+j)\int_{mR/2\le|\xi|\le4mR}|\xi||\widehat u|^2 .
+\]
+After weighting and summing, the averaged bound is $o(1)+C_L j a_j$,
+where $a_j\ge0$ and $\sum_j a_j\le C\|u\|_{\hsp}^2$ by bounded
+overlap for each $m$. For a list take a positively weighted sum with
+summable weighted squared norms. There are numbers $b_j\uparrow\infty$
+with $\sum b_j a_j<\infty$ by grouping the tails; discard the thin
+set where $j b_j a_j>1$. Off it apply Markov's inequality.
+In the higher order case each shell integral is $O(R^{1-2s})$,
+so no thinning is needed.
+\end{proof}
+
+The multiplier for $E$ follows first for smooth $f$ from
+$E(x,z)=\int_0^L f'(x+t)e^{-\ii zt}\,dt$ and then by density.
+Thus for $|\gamma|\le A$,
+\begin{equation}\label{eq:shift}
+ \|e^{-\ii\Omega x} E_z(\cdot,\Omega+\gamma)\|_{\hsp}^2
+ \le C_{A,L}B_\Omega(f)
+\end{equation}
+since $\big|\xi\int_0^L t e^{\ii(\xi-\Omega-\gamma)t}\,dt\big|
+\le C_{A,L}|\xi|/(1+|\xi-\Omega|)$.
+The same bound holds for $E$.
+
+\section{A transport law for the moving complex zero}
+On a closed subinterval of $I$ in Theorem~\ref{thm:drift} put
+$a=\theta/L$. Then $p,q,a$ are continuous and locally $\hsp$.
+Indeed the fractional difference seminorm
+\[
+ [u]^2_{1/2}=\iint\frac{|u(x)-u(y)|^2}{|x-y|^2}\,dx\,dy
+\]
+gives the composition assertion, locally using smooth branches of the
+logarithm away from zero and a partition of unity. The same holds at
+every order $s\in(1/2,1)$ available for $f$. In what follows local
+estimates mean on any smaller closed interval; take smooth cutoffs in
+a slightly larger interval for norms on the line. Use Lemma~\ref{lem:res}
+for $f$ and cutoff extensions of $a$ on a countable exhaustion of $I$,
+and \eqref{eq:sup} on disks large enough for each fixed calculation.
+Call such lattice points good. Each finite list of these estimates holds
+simultaneously outside $o(R)$ lattice points on the retained bands.
+
+The model $p-e^{-\ii Lz}q$ has a simple zero at $\Omega+a(x)$.
+By \eqref{eq:sup} and Rouch\'e's theorem there is a unique nearby
+zero $Z(x)$ of $K$ with
+\[
+ D=Z-\Omega-a=o(1)
+\]
+uniformly, with nonvanishing $K_z$. This branch is $C^1$ in $x$:
+$K$ is differentiable in $x$ with continuous derivative
+\begin{equation}\label{eq:transport}
+ K_x=\ii z(K+e^{-\ii Lz}q-p).
+\end{equation}
+The labeling by the continuous $a$ makes the simple local branches
+agree. The next lemma is the main point.
+
+\begin{lemma}\label{lem:motion}
+Along good lattice points on which $\im Z$ is of one strict sign
+throughout an interval, one has locally on that interval
+\[
+ \ii\Omega D \longrightarrow a'
+     \qquad\text{in distributions}.
+\]
+\end{lemma}
+\begin{proof}
+Put
+\[
+ r=\frac{e^{\ii LZ}K_z(x,Z)}{\ii L q}
+      =1+\frac{e^{\ii LZ}E_z(x,Z)}{\ii L q}=1+o(1).
+\]
+Differentiating the zero by \eqref{eq:transport} gives
+\begin{equation}\label{eq:Z}
+ Z'=\frac{Z(e^{\ii LD}-1)}{Lr}
+    =\frac{\ii Z D}{r}+O(\Omega|D|^2).
+\end{equation}
+
+\smallskip\noindent
+\emph{The one-sign estimate.}
+We first prove
+\begin{equation}\label{eq:small}
+ \Omega\|D\|_2^2=o(1),\qquad \|D\|_{\hsp}=o(1)
+ \quad\text{locally}.
+\end{equation}
+For $0\le h\le 2\pi/\Omega$ compare $D(x+h)$ with
+$e^{\ii\Omega h}D(x)$ in the integral equation from \eqref{eq:Z}.
+Their difference is bounded by
+\[
+ |a(x+h)-a(x)|
+ +\int_0^h\Omega|D(x+s)-e^{\ii\Omega s}D(x)|\,ds
+ +o(1)\int_0^h\Omega|D(x+s)|\,ds .
+\]
+Using $|D(x+s)|\le |D(x)|+
+|D(x+s)-e^{\ii\Omega s}D(x)|$ and Gronwall, the mean square
+difference over $h$ is at most $o(1)|D(x)|^2$ plus a constant
+times the mean square of $a(x+h)-a(x)$. But the imaginary part
+of the rotating comparison has the wrong sign and magnitude at
+least $|D(x)|/2$ for a fixed fraction of the period. Absorb the
+$o(1)$ term and integrate in $x$. The squared translation norm of
+a cutoff extension of $a$ is $o(h)$ by Plancherel, proving the first
+claim. For the second, \eqref{eq:Z} gives
+$\|Z'\|_2=o(\sqrt\Omega)$. For a cutoff times $D$, frequencies up to
+$\Omega$ are handled by the first claim; above $\Omega$ split it as
+the cutoff times $Z-\Omega$ minus the cutoff times $a$. The first
+part has squared first-derivative norm $o(\Omega)$, and the second
+has vanishing $\hsp$ tail. This proves \eqref{eq:small}.
+
+\smallskip\noindent
+\emph{The shifted factor.}
+For any local cutoff $\chi$ we have
+\begin{equation}\label{eq:e}
+ e=\chi e^{-\ii\Omega x}(r-1)\longrightarrow0
+        \quad\text{in }L^\infty\cap\hsp.
+\end{equation}
+To see this, evaluate $E_z$ at $Z$ by Cauchy's formula on a fixed
+circle about $\Omega$ containing the graph at distance at least one
+from its boundary. After demodulation the integrands are small
+in these two norms by \eqref{eq:sup} and \eqref{eq:shift}. The
+remaining factors, including the Cauchy denominator inverse
+$(\gamma-(Z-\Omega))^{-1}$ and $e^{\ii LZ}/q$, are bounded locally
+in both norms by \eqref{eq:small}. Use the product estimate from
+the fractional difference seminorm.
+
+Define the holomorphic function $F(r)=r\log r/(r-1)$ near one,
+$F(1)=1$. We will use
+\begin{align}
+ (F(r)-1)a'&\longrightarrow0\quad\text{in distributions},
+ \label{eq:pair}\\
+ rF'(r)D&\longrightarrow0\quad\text{in }\hsp\ \text{locally}.
+ \label{eq:chain}
+\end{align}
+For \eqref{eq:pair} choose $\chi=1$ on the support of a smooth test
+$\varphi$, and take a cutoff extension of $a$ agreeing there. In
+the Taylor series of $F-1$ the term with $(r-1)^m$ is tested via
+\[
+ |\langle a',e^{\ii m\Omega x}\varphi e^m\rangle|
+ \le C B_{-m\Omega}(a)^{1/2}\|\varphi e^m\|_{\hsp}.
+\]
+Here the pairing is bilinear, so the sign of the shifted energy is
+negative. The right side is at most
+$C_\varphi 2^{m/2}m\|e\|_\infty^{m-1}\|e\|_{\hsp}$ by \eqref{eq:B}.
+This is summable even with the Taylor coefficients, and tends to
+zero in sum. For \eqref{eq:chain} use \eqref{eq:small} and
+\eqref{eq:e} in the difference seminorm. The additional oscillating
+term in the product estimate is bounded in squared norm by
+\[
+ C\|e\|_\infty^2\|D\|_2^2
+      \int_{\R}|e^{\ii\Omega h}-1|^2 h^{-2}\,dh
+ \le C'\Omega\|e\|_\infty^2\|D\|_2^2=o(1).
+\]
+
+\smallskip\noindent
+\emph{Removing the resonance.}
+Differentiating $q r=e^{\ii LZ} K_z(x,Z)/(\ii L)$
+using \eqref{eq:transport} gives
+\[
+ r'=\ii Z(r-1)-r(\log q)' + O(|D|)+o(1)Z'.
+\]
+Indeed the coefficient of $Z'$ outside the logarithmic derivative
+is $e^{\ii LZ}(K_z+K_{zz}/(\ii L))/q=o(1)$; the leading terms
+from $-e^{-\ii Lz}q$ cancel. Use local branches of $\log q$.
+Identities with derivatives of continuous $\hsp$ functions here
+are identities after integration against a smooth test, pairing each
+derivative with its entire coefficient by $\hsp$ duality. They follow
+by smooth approximation in both the uniform and $\hsp$ norms:
+products and smooth compositions on compact ranges converge in these
+norms by the difference estimate and the integral mean-value formula.
+Equivalently, one may apply the chain rule to $r=(qr)/q$ with the
+numerator $C^1$.
+
+Now
+\[
+ (r-1)F'(r)+F(r)/r=1 .
+\]
+Combining the differentiated identities yields
+\[
+ (F(r)D)'=\ii ZD-F(r)a'-rF'(r)D(\log q)'
+                    +O(\Omega|D|^2+|D|).
+\]
+The left side tends to zero, the error tends to zero by \eqref{eq:small},
+and $Z$ can be replaced by $\Omega$ in the first term. Apply
+\eqref{eq:pair}--\eqref{eq:chain} to conclude.
+\end{proof}
+
+\section{Vertical variation in the equality case}
+\begin{proof}[Proof of Theorem~\ref{thm:drift}]
+On a fixed compact subinterval it suffices to consider a block
+$[\Omega-A,\Omega+A]$, with $A$ fixed and large enough to contain
+the graph $\Omega+a$ and a full period on each side.
+If the rectangle over this block has no real zero, $\im Z$ is of
+one strict sign. Along any sequence of such good blocks with a fixed
+sign, Lemma~\ref{lem:motion} gives
+\[
+ a'=\lim(-\Omega\,\im Z)
+\]
+in the interior, hence the derivative has the opposite weak sign.
+If $\theta$ is not monotone, take a compact interval witnessing both
+an increase and a decrease. No sequence of good zero-free blocks
+there is possible.
+
+If $\theta$ is constant on a subinterval, then for
+$\nu=\Omega+a$ one has $\partial_x G_x(\nu)=0$ there.
+At the nearby frequency $\nu+\pi/L$,
+$K(x,\nu+\pi/L)=2p(x)+o(1)$ uniformly. Thus over a fixed closed
+subinterval $[b,c]$ of positive length the net argument of $G$ in
+$x$ changes by $-(\nu+\pi/L)(c-b)+O(1)$ at that frequency and by
+zero at $\nu$. At both fixed endpoints Jensen's bound gives
+$O(\log R)$ change between the two frequencies, starting at the
+nonresonant one, since $M_x(t)=O_x(1+|t|)$. A zero-free rectangle
+would have a continuous argument, a contradiction. This proves
+the first part on the good blocks. Every block of length
+$2A+4\pi/L$ in the band contains such a centered block, except
+for $o(R)$ possible failures.
+
+For the second part, on a zero-free band all the good branches
+for sufficiently large $R$ have $\im Z<0$ for increasing $\theta$
+and $\im Z>0$ for decreasing $\theta$. Otherwise pass to a contrary
+subsequence and use the derivative sign on a smaller interval.
+Fix $x$ and take one period of length $2\pi/L$ centered at
+$\Omega+a(x)$. Over this period $K(x,\omega)$ changes argument
+by $-2\pi+o(1)$ if $\im Z<0$, and $o(1)$ if $\im Z>0$.
+Indeed compare with
+\[
+ p(x)\big(1-e^{-\ii L(\omega-Z(x))}\big).
+\]
+The quotient tends uniformly to one: away from the zero use
+\eqref{eq:sup}, and near it divide both functions by their common
+simple factor, using uniform derivative convergence. The model
+circle is clockwise and its radius divided by the modulus of its
+center is $e^{-L\im Z}$. Period endpoints are uniformly separated
+from zero in modulus. Summing the good periods and using the
+aggregate gap estimate of Section~2 gives the result, after
+subtracting $Rx$ for the demodulation. The two unfinished end
+pieces can be covered from the nearest good endpoints in either
+direction.
+\end{proof}
+
+\section{Joining the local phase slopes}
+A sufficient replacement for the phase assumption in
+Theorem~\ref{thm:fixed} is the following. At each simultaneous zero
+on each side there is a one-sided neighborhood and an angle $\beta$
+such that
+\begin{equation}\label{eq:sector}
+ p-e^{-\ii\beta}q
+ \ \text{lies in a fixed closed sector of aperture less than }\pi
+\end{equation}
+and is nonzero whenever $|p|+|q|>0$. One-sided limits suffice by
+choosing $\beta$ to align the limiting directions of $p$ and
+$-e^{-\ii\beta}q$. Away from simultaneous zeros the same property
+is automatic locally by continuity.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+As $\int (|p|^2-|q|^2)=0$ and the modulus is not periodic, choose
+a compact interval $J$ with both strict comparisons in its interior.
+By a finite cover, partition it into finitely many pieces with
+\eqref{eq:sector}, allowing different $\beta$ on different pieces.
+On the open set
+\[
+ \operatorname{int}\{x\in J: |p(x)|=|q(x)|>0\},
+\]
+take all closed subintervals of positive length with rational
+endpoints. Use the common thin exception from Theorem~\ref{thm:drift}
+for this countable list. Suppose that on a sequence of retained bands
+$G$ does not vanish throughout the rectangle over $J$, and take
+a continuous argument $\Theta(x,\omega)$ there.
+
+Choose two intervals of a fixed length $H>4\pi/L$, one within $o(R)$
+of each band edge, on which all the real-frequency estimates
+\eqref{eq:sup} hold uniformly on $J$. We can also require that
+at every partition point the net change of $\Theta$ on any
+subinterval of either chosen interval is $o(R)$.
+Indeed at each of these finitely many points $c$, $G_c$ is a fixed
+nonzero entire function of exponential type. Rotate by a constant
+phase so its real part on the line is not identically zero.
+The entire extension of this real part has $O_c(R)$ zeros in
+$[R,2R]$ by Jensen's formula about a fixed nonzero value.
+Only $O_c(\sqrt R)$ disjoint intervals of length $H$ can contain
+more than $\sqrt R$ such zeros, and within each remaining interval
+the net variation is $O(\sqrt R)$ by half-planes. The choice follows
+since only $o(R)$ intervals need be discarded.
+
+On each piece choose $\omega_1,\omega_2$ in the two chosen intervals
+with $L\omega_j\equiv\beta$ modulo $2\pi$ and put
+\[
+ u_R(x)=-\frac{\Theta(x,\omega_2)-\Theta(x,\omega_1)}{R}.
+\]
+The definitions from either side agree up to $o(1)$ at partition
+points. Within a piece,
+\[
+ |\Theta(y,\omega_j)-\Theta(x,\omega_j)|
+      \le C(1+\omega_j|x-y|).
+\]
+Indeed $\partial_xG_x(\omega_j)=-e^{-\ii\omega_jx}
+(p-e^{-\ii\beta}q)$ has a monotone projection after integration on
+each subinterval of length $c/\omega_j$ with $c>0$ small. Such a
+curve changes argument by at most $2\pi$, splitting at the crossing
+of the perpendicular line through zero. Thus $u_R$ has modulus of
+continuity bounded by $C|x-y|+o(1)$, including the finitely many
+cuts.
+
+At a fixed interior point in a piece with $|p|+|q|>0$, $K$ is bounded
+away from zero at the chosen frequencies by \eqref{eq:sector}
+and \eqref{eq:sup}. Hence replacing them by the full band edges
+costs $o(1)$ in $u_R$ by the vertical Jensen estimate.
+At strict comparisons $u_R$ therefore tends to $x$ or $x+L$
+according as $|p|>|q|$ or $|p|<|q|$. In particular it is bounded
+at an anchor. Passing to a subsequence yields uniform convergence
+to a Lipschitz function $u$ on $J$ (or first use compactness on
+each closed piece and then glue). At every occupied interior point
+of an equal-modulus interval away from cuts, Theorem~\ref{thm:drift}
+likewise forces $u=x$ or $x+L$: the first alternative of that
+theorem is impossible. By continuity and approximation by strict
+comparisons or such equality intervals, we have
+\[
+ u(x)-x\in\{0,L\}\quad\text{wherever } |p(x)|+|q(x)|>0.
+\]
+But $u(x)-x$ takes both values. Between a visit to one value and
+a visit to the other select an open interval where it stays strictly
+between them with these endpoint values. On this interval $p=q=0$,
+so $G_x(\omega)$ is independent of $x$ there at every frequency.
+Accordingly $u$ is constant, first piecewise and then throughout by
+continuity. The interval has length $L$ and $f$ vanishes there,
+contradicting the assumed absence of a zero.
+\end{proof}
+
+\section{An ordering constraint without phase regularity}
+For signed real signals no sector hypothesis is needed to obtain the
+following necessary condition for failure at a fixed length.
+\begin{proposition}\label{prop:signed}
+Let $0\ne f\in L^2(\R;\R)$ satisfy
+$\|f(\cdot+h)-f\|_2^2=o(|h|)$. Suppose $G_x(\omega)\ne0$ for
+all $x$ and all sufficiently large positive $\omega$.
+Then every strict comparison $|p|<|q|$ at paired Lebesgue points
+lies to the left of every such comparison $|p|>|q|$. Denote the
+supremum of the former set by $a$ and the infimum of the latter by
+$b$. For every $c\in[a,b]$ and almost every $0<t<L$,
+\[
+ |f(c+t)|\ge |f(c+t+kL)|\quad(k\in\mathbb Z).
+\]
+If $f$ is continuous, then $a\le b<a+L$ and $p=q=0$ on $[a,b]$.
+Moreover either $f$ takes both strict signs in every right neighborhood
+of $b$, or it takes both strict signs in every left neighborhood of
+$a+L$.
+\end{proposition}
+
+\begin{proof}
+Lift the argument $\Psi(x,\omega)$ of
+$Y(x,\omega)=e^{\ii\omega x}G_x(\omega)$ continuously on the
+zero-free half-strip. At a strict comparison at paired Lebesgue
+points,
+\[
+ \lim_{\omega\to+\infty}\frac{\Psi(x,\omega)}{\omega}
+ =
+ \begin{cases}
+   -L,&|p|<|q|,\\
+   0,&|p|>|q|.
+ \end{cases}
+\]
+Indeed the strict-comparison estimate of Section~2, valid at
+Lebesgue points under the stated translation hypothesis by \cite{HD},
+holds on $[R,2R]$ for arbitrary large $R$. Sum it over successive
+halvings starting at $\omega$, stopping in a fixed compact frequency
+interval above the threshold; the sum of the errors is $o(\omega)$.
+
+At $\omega=n\pi/L$, the identity
+\[
+ \partial_x Y=\ii\omega Y+(-1)^n q-p
+\]
+holds almost everywhere. Thus $\im Y$ is continuously differentiable
+with derivative $\omega\re Y$. Every visit to the real axis is
+a strictly positive crossing in argument, so
+$\Psi(y,\omega)-\Psi(x,\omega)\ge-\pi$ for $x<y$.
+This proves the ordering. Both strict sets are nonempty by the
+integral of $|p|^2-|q|^2$ and square-integrability, so $a,b$ are
+finite. Iterating the weak comparisons on successive translates
+gives the displayed dominance.
+
+Suppose now $f$ is continuous. An interval of equal endpoint moduli
+cannot contain a nonzero point: on a smaller interval the signs
+would be fixed and $q/p$ constant, which is impossible by the
+constant-phase proof of Theorem~\ref{thm:drift}. That proof only used
+\eqref{eq:sup} and Jensen, available under the present difference
+condition by \cite{HD}. Thus if $a<b$, both values vanish on
+$[a,b]$, whose length is strictly less than $L$. If $a=b$ and the
+common modulus there were positive, the opposite strict comparisons
+arbitrarily close on either side would force zeros by the local
+criterion of \cite[Section~6]{HD}.
+
+Finally take strict points $x<a$ and $y>b$ arbitrarily close to
+the respective endpoints. The increase of $\Psi$ between them at
+$\omega=n\pi/L$ equals $L\omega+o(\omega)$. On $[a,b]$ it equals
+$(b-a)\omega$ exactly since $G$ is constant in $x$. On the left
+$(-1)^n q-p$ has the weak sign of $(-1)^n q$, on the right it
+has the weak sign of $-p$. If both $q$ on the left and $p$ on
+the right were of fixed weak sign sufficiently close to the
+endpoints, the short-interval monotone projection argument of
+Section~5 would bound the remaining variation by
+$C(1+\omega(a-x+y-b))$ with an absolute $C$. Letting $n\to\infty$
+and then shrinking the neighborhoods is impossible, since $b-a<L$.
+\end{proof}
+
+Thus even for signed signals a zero-free tail would demand a specific
+ordering of the endpoint magnitudes, and for continuous signals it
+would also demand unbounded sign oscillation at a simultaneous zero.
+The argument does not rule out this latter concentration mechanism.
+
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{HD}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/50aeb6c371162af179a6daa519a15ec3c3a637f8/interval-windows/HalfDerivative.pdf}{\emph{The half-derivative threshold for zeros with interval windows}},
+preprint (2026).
+\bibitem{IW}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/eb2752a8bd73b220804ea2366fd3cd4aebbec8e9/interval-windows/IntervalWindows.pdf}{\emph{Zero-free short-time Fourier transforms with interval windows}},
+preprint (2026).
+\bibitem{GJM}
+K. Gr\"ochenig, P. Jaming and E. Malinnikova,
+\href{https://doi.org/10.1007/s13163-019-00335-w}{\emph{Zeros of the Wigner distribution and the short-time Fourier transform}},
+Rev. Mat. Complut. \textbf{33} (2020), 723--744.
+\end{thebibliography}
+\end{document}
+

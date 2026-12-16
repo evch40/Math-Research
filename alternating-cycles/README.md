@@ -3,6 +3,8 @@
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
+[Lean proof for every odd length](Lean/Capacity.lean)
+
 ## Theorem
 
 Write $D_r$ for the alternating orientation of the cycle of length $2r+1$. Label its vertices $0,\dots,2r$ so that the arcs are
@@ -60,5 +62,29 @@ Every expanded word is marked: an old 1 supplies the marked singleton $A_1$, and
 If an ordered code has $M$ words of length $d$, concatenate $k$ blocks and group the resulting words by the sum of their indices in the list, starting at 0. One class has at least $M^k/(k(M-1)+1)$ words. Distinct index vectors in it differ in both directions, so their concatenations point to one another. Taking $(kd)$-th roots and passing to the limit proves the lower bound also with the symmetric-clique convention for Sperner capacity.
 
 The proof is constructive and uses no enumeration or solver. The lengths $1,2,6,42,1806,\dots$ are sufficient, not claimed optimal. In particular, the [separate nine-cycle construction](../sperner-nine/) uses only 14 coordinates and has a stronger quantitative bound at that length. This argument concerns oriented cycles and does not determine the shortest code beating the binary count for undirected cycle complements.
+
+## Lean verification
+
+The [Lean proof](Lean/Capacity.lean) verifies the theorem for every $r\ge1$, from the explicit directed arcs to the real Sperner-capacity lower bound in the transitive-clique convention.
+
+1. [OddBase.lean](Lean/OddBase.lean) defines words, arcs, marked codes and the substitution requirements.
+2. [FormKit.lean](Lean/FormKit.lean) constructs a substitution satisfying all those requirements.
+3. [Substitute.lean](Lean/Substitute.lean) checks the products, induction and prepended zero word. The theorem `OddCycle.all_odd` gives the claimed finite code.
+4. [Capacity.lean](Lean/Capacity.lean) proves the alphabet bound and then `OddCycle.capacity_lower` and `OddCycle.capacity_gt_two` for the real supremum over all positive lengths.
+
+For convenience the formalization puts the distinguished coordinate first and orders the ordinary boxes accordingly. Instead of counting the masks individually, it tracks the sum of $t^k$ over words with $k$ even letters. The invariant is $(1+t)^d$; substitution replaces $t$ by $(1+t)^{d+1}-1$. Setting $t=1$ gives the required count. The equivalence with the symmetric-clique convention and the comparison with nonalternating orientations are separate paper arguments.
+
+With Lean 4.36.0 and the pinned Mathlib revision, run from the [Lean directory](Lean/):
+
+~~~sh
+lake update
+lake exe cache get
+lake build
+for f in OddBase FormKit Substitute Capacity; do
+  lake env lean -DwarningAsError=true "$f.lean" || exit 1
+done
+~~~
+
+The first three modules use only the Lean standard library. Independent strict replays of the four modules reported only the standard Lean axioms. No external solver is used.
 
 ChatGPT 6.3 Astra was used in the development of this research.

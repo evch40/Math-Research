@@ -1,0 +1,874 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.0in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Winding and zeros for cubic Hermite pairs and separated root clusters},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[Winding and zeros for cubic Hermite pairs]{Winding and zeros for cubic Hermite pairs\\ and separated root clusters}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We study the zero problem for cross-Wigner distributions of finite
+Hermite sums. For two monic cubic Bargmann polynomials we prove
+existence of a zero if their root centroids agree or if they have
+a common quadratic factor. The winding argument is uniform in
+the complex size of the difference, allowing perturbations off
+both loci. In arbitrary fixed degree it suffices that the roots of
+one polynomial split into well-separated groups of at most two;
+the other polynomial is unrestricted. We deduce a compact reduction
+of the remaining cubic problem. Part of the proof uses a finite
+integer certificate for paths in real polynomial sign regions.
+\end{abstract}
+\maketitle
+
+\section{The finite Hermite problem}
+Gr\"ochenig, Jaming and Malinnikova
+\cite[\S1(iv), \S6]{GJM} asked whether two nonzero finite Hermite
+sums can have a nowhere-vanishing cross-Wigner distribution
+unless both lie in the ground state. A zero means that the signal
+is orthogonal to some translated and modulated copy of the
+reflected window. The same question for arbitrary square-integrable
+inputs has a different answer: non-Gaussian zero-free pairs exist
+\cite{GJM}.
+
+For complex polynomials define
+\begin{equation}\label{eq:cross}
+ C(P,Q)(z)=\sum_{j\ge0}\frac{(-1)^j}{j!}P^{(j)}(z)
+       \overline{Q^{(j)}(z)},\qquad W_P=C(P,P).
+\end{equation}
+To specify the convention, let $h_j$ be the real normalized
+Hermite functions of $-\partial_s^2+s^2$, with positive leading
+coefficients, $h_0(s)=\pi^{-1/4}e^{-s^2/2}$, and write
+$\mathcal B h_j=z^j/\sqrt{j!}$. For $Ig(s)=g(-s)$ put
+\[
+ V_g f(X,\Xi)=\int_{\mathbb R} f(s)\overline{g(s-X)}
+                  e^{-\mathrm i\Xi s}\,ds.
+\]
+With $z=x+\mathrm i y$ one has
+\begin{equation}\label{eq:stft}
+ e^{-\mathrm ixy} V_g f(\sqrt2 x,-\sqrt2 y)
+   =e^{-|z|^2/2}C(\mathcal B f,\mathcal B(Ig))(z).
+\end{equation}
+For the cross-Wigner distribution take $\mathcal B g$ in the
+second slot, with the corresponding phase-space rescaling.
+For example, \eqref{eq:stft} follows by applying
+$(\bar z-\partial_z)^j/\sqrt{j!}$ to the first Bargmann polynomial
+for the second input $Ig=h_j$, then expanding the binomial;
+the Hermite transform identity is derived in \cite{HW}.
+
+Unequal degrees are immediate from winding at infinity. For equal
+degrees we scale the two polynomials separately to be monic.
+The earlier results in \cite{GJM,HW} include degrees one and two,
+and in every degree a separation theorem requiring each root
+group of one input to have sufficiently small diameter.
+Here multiplicities always count, and distances are measured
+in the Bargmann variable.
+
+Our first results treat equal degree three. Replacing a single
+root admits a direct proof by directional concavity
+(Theorem~\ref{thm:cubic}). When the root centroids agree, the
+difference is constant or linear. We use a fiber average in the
+constant case (Theorem~\ref{thm:constant}) and an exterior
+argument with a finite verification in the linear case
+(Theorem~\ref{thm:linear}). A key point is to retain a transverse
+imaginary component even when the replacement size goes to zero.
+This also gives a strengthened local theorem in degree two
+(Theorem~\ref{thm:two}), and hence a separation theorem allowing
+arbitrary distances within groups of size at most two
+(Theorem~\ref{thm:clusters}). The last result,
+Corollary~\ref{cor:compact}, locates any remaining cubic
+counterexamples in a bounded family after translation. We do
+not settle the general finite Hermite conjecture.
+
+Say that a continuous complex-valued function on the plane has a
+\emph{winding witness} if it is nonzero on some closed curve and
+its winding along the curve is nonzero. This implies existence of
+a zero, and persists under sufficiently small perturbations uniform
+on that curve. We use the coefficient topology in fixed degrees.
+Translations and rotations of the variable in both polynomials
+act by the same change of variable in \eqref{eq:cross}.
+
+\section{Cubic pairs near replacement of a single root}\label{sec:cubic}
+
+\begin{theorem}\label{thm:cubic}
+If two cubic polynomials share a quadratic factor, their cross
+polynomial $C$ has a zero. If the cubics are not proportional it
+has a winding witness. More strongly, for any monic quadratic $R$
+and any $a\in\mathbb C$, the pair $((z-a)R,R)$ has a neighborhood
+$\mathcal N$ among monic cubic--quadratic pairs such that
+\[
+ C(P,P+\lambda S)\ \text{has a winding witness}
+ \qquad ((P,S)\in\mathcal N,\ 0\ne\lambda\in\mathbb C).
+\]
+Thus the perturbations need not preserve any common root, and the
+neighborhood works for \emph{all} complex replacement distances.
+\end{theorem}
+
+\begin{proof}
+For $t\ge0$ and $|\omega|=1$ consider the continuous family
+\[
+ \Phi(P,S,t,\omega)=W_P+t\operatorname{Re}\big(\bar\omega C(P,S)\big)
+        +\mathrm i\operatorname{Im}\big(\bar\omega C(P,S)\big).
+\]
+For $t>0$ this just rescales the imaginary part of
+$C(P,P+t\omega S)$ by $1/t$. We prove the winding assertion for
+$\Phi$ at $P=(z-a)R$, $S=R$, \emph{including} $t=0$.
+
+Translate to the midpoint of the two roots of $R$ and rotate by
+$\omega$, writing the original variable as $z_0+\omega z$.
+The transformed monic polynomials are
+\[
+ R_0(z)=z^2-\gamma,\qquad
+ P_0(z)=(z-M-d)R_0(z),\qquad
+ P_0(z)+tR_0(z)=(z-M+d)R_0(z)
+\]
+with $d=t/2$, $M=(a-z_0)/\omega-d$.
+Indeed $W_P$ transforms to $W_{P_0}$ and
+$\bar\omega C(P,R)$ to $C(P_0,R_0)$.
+Let
+\[
+ W=W_{R_0},\qquad f=e^{-|z-M|^2}W,\qquad
+ g=(\Delta-4d^2)f,\qquad h=f_y,\qquad z=x+\mathrm i y .
+\]
+The identities $C(zP,Q)=(z-\partial_{\bar z})C(P,Q)$ and
+$C(P,zQ)=(\bar z-\partial_z)C(P,Q)$ give
+\[
+ e^{-|z-M|^2} C(P_0,P_0+tR_0)
+   =(\partial_z-d)(\partial_{\bar z}+d)f
+   =g/4-\mathrm i d h.
+\]
+Also $e^{-|z-M|^2}C(P_0,R_0)=-\partial_{\bar z} f-d f$.
+Consequently the desired winding witness is equivalent, up to
+orientation, to one for $g+\mathrm i h$, even at $t=0$.
+
+Write $c=|\gamma|$. In orthogonal coordinates $X,Y$, with the
+$X$-axis along the roots of $R_0$ when distinct, put $r=X^2+Y^2$.
+Then
+\begin{equation}\label{eq:quartic}
+ \begin{split}
+ W&=r^2-4r-2c(X^2-Y^2)+c^2+2\\
+  &=(r-2+c)^2-4cX^2-(2-4c)\\
+  &=(r-2-c)^2+4cY^2-(2+4c).
+ \end{split}
+\end{equation}
+Reflections in our choices of axes are harmless: reversing $y$
+reverses the sign of $h$ but does not affect the assertion.
+Choose
+\[
+ x=\alpha X+\beta Y,\qquad y=\beta X-\alpha Y,\qquad
+ \alpha,\beta\ge0,\quad\alpha^2+\beta^2=1,\quad M_x\le0 ,
+\]
+where $M_x$ is the $x$-coordinate of $M$. On $W=0$, $h=0$ is
+equivalent to $W_y=0$, and at such a point
+\begin{equation}\label{eq:contact}
+ \tfrac1{16} e^{|z-M|^2}g=-N(r)+M_x W_x/4,\qquad
+ N(r)=\tfrac12(r^2-2r-c^2).
+\end{equation}
+Indeed $\Delta W=16(r-1)$ and
+$(xW_x+yW_y)/4=(r^2-c^2-2)/2$ on $W=0$.
+
+We will use the following elementary observation. A compact graph
+$y=b(x)$ on which $h=0$, $h_y\ne0$ and whose endpoints have
+opposite strict signs of $g$ gives a winding witness. On the
+boundary of a sufficiently thin vertical strip around the graph,
+$h$ has opposite strict signs on the long sides and $g$ opposite
+strict signs on the ends. Linear homotopy in strip coordinates to
+a signed pair of coordinate functions proves the assertion.
+
+\smallskip\noindent
+\emph{The central region, $0\le c<1/2$.}
+The region $2-c-r>\sqrt{4cX^2+2-4c}$ is bounded, strictly convex,
+contains the origin, and has $W>0$.
+There $\log f$ is strictly concave with negative definite Hessian.
+To see this, write $W$ as the product
+\[
+ (2-c-r-2\sqrt c\,X)(2-c-r+2\sqrt c\,X)-(2-4c).
+\]
+The two parenthesized factors are positive concave functions.
+The sum $u$ of their logarithms is concave, and
+$u\mapsto\log(e^u-(2-4c))$ is increasing and concave on the
+relevant interval. The Gaussian gives strict Hessian negativity.
+At the leftmost point of the boundary $W_y=0$ and $W_x>0$
+(inward normal); at the rightmost point $W_x<0$. Use the
+rightmost point. There $r<2$, so \eqref{eq:contact} gives $g>0$.
+At this point $W_{yy}<0$: the defining function
+$2-c-r-\sqrt{4cX^2+2-4c}$ has negative definite Hessian, and its
+other factor in $W$ is positive. The unique maximum of $f$ on
+each open vertical section is a graph with $f_{yy}<0$ and tends
+to that endpoint as $x$ tends to its rightmost value.
+At the global maximum in the region $g<0$, since $f_{yy}<0$.
+The strip observation applies.
+
+\smallskip\noindent
+\emph{The positive-$X$ lobe, $c\ge1/2$.}
+Put $s=r-2-c$, $L=\sqrt{2+4c}$, and let
+$\Omega=\{X>0,\ W<0\}$. Its closure is a disk with coordinates
+$(s,2\sqrt c\,Y)$ of radius $L$; explicitly, on the interior
+\[
+ X=\sqrt{2+c+s-Y^2}>0
+\]
+by $4cX^2>(s+2c)^2+4c-2$. This gives a continuous inverse
+on the closed disk using the nonnegative square root.
+When $c=1/2$ the boundary may have $X=0$; at these points
+$\nabla W=0$, $r=3/2$, and $g>0$.
+
+At any regular boundary contact $W_y=0$ the vector
+\[
+ \tfrac14\nabla_{X,Y}W=(sX,(s+2c)Y)
+\]
+is parallel to $(\alpha,\beta)$. There is exactly one outer
+contact ($s>0$), with the convention $s=0$, $Y>0$ for
+$\alpha=0$. There $W_x>0$, $N(r)>0$, hence $g<0$. It is a
+transverse zero of $h$ on the boundary, since
+\[
+ W_{yy}/4=s+2y^2+2c\alpha^2>0 .
+\]
+For $\alpha\beta>0$ uniqueness follows from
+\begin{equation}\label{eq:contactratio}
+ \frac{\alpha^2}{\beta^2}=
+ \frac{s^2}{L^2-s^2}\left(1+\frac{4c-2}{(s+2c)^2}\right),
+\end{equation}
+strictly increasing from zero to infinity on $0<s<L$
+by expanding the two terms; $Y>0$ is required.
+For $\beta=0$ the outer contact is $s=L$, $Y=0$.
+For $\alpha=0$ both regular contacts have $s=0$, and the
+positive-$Y$ one is the stated outer contact.
+
+Every other regular contact has $W_x<0$ and $s\le0$.
+If all such points have $r<T:=1+\sqrt{1+c^2}$, then by
+\eqref{eq:contact} they have $g>0$. Thus along $\partial\Omega$
+the map $g+\mathrm i h$ crosses the negative real ray transversely
+exactly once and avoids zero, giving a winding witness.
+
+Otherwise an inner contact has $r\ge T$. This forces
+\begin{equation}\label{eq:smallalpha}
+ \alpha^2<1/8 .
+\end{equation}
+Indeed $\beta=0$ is impossible: its inner contacts have
+$s=-L$ or $s=-2c$, both giving $r<T$.
+The case $\alpha=0$ is immediate. In the remaining case
+$0<-s\le 2+c-T=1-u$ with $u=\sqrt{1+c^2}-c$ in $(0,1)$.
+The right side of \eqref{eq:contactratio} increases with $-s$
+there, since $1-u<2c$. Its value at $-s=1-u$ is
+\[
+ \frac{1-u^2-2u^3}{1+2/u-u^2}<\frac17 .
+\]
+This inequality is $1-3u+3u^3+7u^4>0$, clear for $u<1/7$
+and otherwise from $(1+u)(1-2u)^2+u^3(7u-1)$.
+
+\smallskip\noindent
+\emph{Directional concavity.}
+We show $\partial_{yy}\log(-f)<0$ throughout $\Omega$ under
+\eqref{eq:smallalpha}. Put $w=-W=4cX^2-v^2-(4c-2)$,
+$v=r-2+c$. Direct differentiation gives
+\[
+ -\frac w4\partial_{yy}\log w
+ =2y^2+v-2c\beta^2+\frac{4(2c\beta X-vy)^2}{w}.
+\]
+Since $4cX^2>v^2$ and $w\le 4cX^2-v^2$, the last term is at
+least $4(c\beta^2-y^2)$, by
+$(a-bd)^2\ge(1-b^2)(a^2-d^2)$ with
+$b=v/(2\sqrt c\,X)$. For $v\ge0$ this lower bound suffices if
+$y^2\le c\beta^2$, and otherwise just discard the last term.
+
+Suppose $v=-l<0$, so $r=2-c-l$. For $y<0$ we have
+$y^2\le\alpha^2 r$ and
+\[
+ l<2\sqrt c\,X\le 2(\alpha/\beta)\sqrt{cr}
+ <(2-l)/\sqrt7 .
+\]
+Thus $l<2/3$ and the expression is at least
+$2c\beta^2-l-2y^2\ge2c-l-2\alpha^2(2-l)>0$.
+For $y\ge0$, use $w\le4cX^2$ to bound the expression below by
+$2c\beta^2-l+4\beta l y/X$. This suffices for $l\le2c\beta^2$.
+If $l>2c\beta^2\ge7/8$, then
+\[
+ \frac yX\ge\beta-\frac{2\alpha\sqrt{cr}}{l}
+ \ge\beta\left(1-\frac{2-l}{\sqrt7\,l}\right)>\beta/2 ,
+\]
+which also suffices. In all cases the Gaussian makes the desired
+inequality strict.
+
+At the outer contact $f_{yy}>0$, $f_x>0$. The implicit graph of
+$h=0$ therefore enters $\Omega$ as $x$ decreases, and continues
+with $f_{yy}>0$ while there by directional concavity. On its
+maximal interval in $\Omega$ the graph has a negative minimum of
+$f$: it is bounded, and any limit point at the other endpoint is
+on $\partial\Omega$ by the implicit function theorem. At the
+minimum, the second derivative along the graph is
+$f_{xx}-f_{xy}^2/f_{yy}\ge0$, so $g>0$. The strip observation
+again proves the winding assertion.
+
+\smallskip\noindent
+\emph{Uniformity.}
+For the base pair $((z-a)R,R)$ we have proved the winding result
+for $\Phi$ for every finite $t\ge0$ and every unit $\omega$.
+A large circle witnesses winding one for $C((z-a)R,R)$ by its
+leading term $z^3\bar z^2$. Hence it also works for
+$C(P,P+t\omega S)/(t\bar\omega)$ for all sufficiently large
+$t$, uniformly on a neighborhood of the base pair and for all
+$\omega$. Compactness in the remaining parameters and persistence
+of each witness give the asserted neighborhood. The case of
+proportional cubics follows by letting $t$ decrease to zero; the
+leading term $|z|^6$ keeps all the resulting zeros bounded.
+Scaling either polynomial by a nonzero constant has no effect
+on existence or on the winding.
+\end{proof}
+
+\section{Cubic pairs near a constant difference}\label{sec:constant}
+\begin{theorem}\label{thm:constant}
+Monic cubics differing by a nonzero constant have a winding witness
+for their cross polynomial. In fact, for every monic cubic $P_0$
+there is a neighborhood of $(P_0,1)$ among pairs $(P,S)$ with $P$
+monic cubic and $\deg S\le2$ such that $C(P,P+\lambda S)$ has
+a winding witness for every nonzero complex $\lambda$.
+\end{theorem}
+
+\begin{proof}
+As in Theorem~\ref{thm:cubic}, at $S=1$ it suffices to obtain a
+winding witness for
+\[
+ W_P+t\operatorname{Re}(\bar\omega P)
+       +\mathrm i\operatorname{Im}(\bar\omega P),
+ \qquad 0\le t<\infty,\quad |\omega|=1.
+\]
+Here $P=P_0$ initially. The large-$t$ limiting cross polynomial
+$C(P_0,1)=P_0$ has winding three on a large circle, so the same
+compactness argument will give the stated neighborhood. Translate
+and rotate the variable, replacing $P$ by $\bar\omega P$ in the new
+variable and taking a cube root of $\omega$ for the rotation.
+Thus $P=z^3+pz+a$ is still monic and $\omega=1$.
+Write $g=W_P+t\operatorname{Re}P$ and $h=\operatorname{Im}P$.
+
+We first find a point on $h=0$ at which $g<0$. On the fiber
+$P(z)=w$ for $w$ real,
+\[
+ g(z)=w^2+tw-R(z),\qquad R(z)=|3z^2+p|^2-18|z|^2+6.
+\]
+Writing $\alpha\beta=-p/3$, $\alpha^3+\beta^3=w-a$, the three roots
+are $\alpha\zeta+\beta/\zeta$ for $\zeta^3=1$, with multiplicity.
+With $A=|\alpha|$, $B=|\beta|$, averaging over this fiber gives
+\[
+ \operatorname{mean} R
+ =9(A^4+B^4+A^2B^2)-18(A^2+B^2)+6
+ \ \ge\ 18|w-a|-66.
+\]
+Indeed $|w-a|\le A^3+B^3$ and
+\[
+ A^4+B^4+A^2B^2-2(A^3+B^3+A^2+B^2)+8\ge0.
+\]
+The left side tends to infinity at infinity; at $B=0$ it is
+$(A-2)^2(A^2+2A+2)$, and similarly at $A=0$.
+Interior stationary points satisfy $2A^2+B^2=3A+2$ and its
+interchange. Hence $A=B$ or $A+B=3$. The latter is impossible
+since it gives $3A^2-9A+7=0$. The former gives $A<3/2$ and
+value $6-11A/3>0$. Now average over both fibers $w=\pm8$.
+Since $|8-a|+|8+a|\ge16$, the mean of $g$ is at most
+$64+66-18\cdot8=-14$.
+
+A negative point may be taken regular on $h=0$, by continuity
+and the local structure at a critical point. Continue its inverse
+branch of $P$ along the real axis in both directions, up to infinity
+or a critical point. If a positive value of $g$ is reached on a
+regular arc, a thin strip in the local coordinates
+$(\operatorname{Re}P,h)$ gives the required winding witness.
+In the contrary case neither end can go to infinity, where $g>0$,
+so the two endpoints are distinct critical points, exhausting them
+both since their real values differ. At each endpoint $g$ must
+vanish: a strictly negative value would also give nearby regular
+negative points on the outward incident arc, along which $P$ can
+be continued to infinity without another critical value.
+
+Thus there are two distinct critical points, both with $P$ real
+and $g=0$. They are $\pm u$ with $p=-3u^2$ and $a\pm 2u^3$ real.
+After negating $u$ and rotating by a cube root of unity if necessary,
+$u>0$ and $a$ is real. The equations at these endpoints are
+\[
+ (a\pm2u^3)^2+t(a\pm2u^3)+18u^2-6=0,
+\]
+so $a=-t/2$ and $t^2/4=4u^6+18u^2-6$. On the real axis with
+$X=x^2-u^2$ this yields
+\[
+ g(x)=X\{X(X-3u^2-9)+18\}.
+\]
+At $X=9/2$ this is strictly negative. Taking $x>u$ gives a regular
+arc to positive infinity after all.
+\end{proof}
+
+\section{Cubics with the same root centroid}\label{sec:linear}
+We next treat a class requiring no shared roots. The proof includes
+a finite integer verification; details and replay instructions are
+given below.
+
+\begin{theorem}\label{thm:linear}
+Suppose $P,Q$ are distinct monic cubics with the same quadratic
+coefficient. Then $C(P,Q)$ has a winding witness. More generally, for
+each monic cubic $P_0$ and each nonzero $S_0$ of degree at most one,
+some neighborhood of $(P_0,S_0)$ among monic cubics and polynomials
+of degree at most two has the following property:
+$C(P,P+\lambda S)$ has a winding witness throughout that neighborhood
+for every $\lambda\in\mathbb C\setminus\{0\}$.
+\end{theorem}
+
+\begin{proof}
+The constant-difference case is Theorem~\ref{thm:constant}. For
+a linear difference we again use $\Phi$ from Theorem~\ref{thm:cubic},
+including its zero-distance limit. Translate to the root of $S_0$
+and absorb its leading coefficient into the replacement size and
+the unit phase, rescaling the imaginary part by a positive number.
+Write the two polynomials as $M-d\omega z,M+d\omega z$ with $M$
+a monic cubic, $d\ge0$, $|\omega|=1$. Expanding gives the map
+$g+\mathrm i h$ to be tested, where
+\[
+ H(z)=\bar z M(z)-M'(z),\qquad
+ g(z)=W_M(z)-d^2(|z|^2-1),\qquad h(z)=\operatorname{Im}(\bar\omega H(z)).
+\]
+In particular $g$ is strictly positive near infinity.
+
+\smallskip\noindent
+\emph{Exterior sectors.}
+Take $\rho$ the largest modulus of a zero of $H$, which exists
+since $H$ winds twice on sufficiently large circles.
+On $z=R\zeta$, $|\zeta|=1$, put
+\[
+ L_R(\zeta)=\zeta H(R\zeta)
+   =\sum_{j=0}^3 M_j R^{j-1}(R^2-j)\zeta^j,\qquad
+ M(z)=\sum_{j=0}^3 M_j z^j.
+\]
+For $R>\rho$ the polynomial $L_R$ has three zeros inside the
+unit disk, counted with multiplicity, by the argument principle.
+In particular $\rho\ge\sqrt3$. If $\rho=\sqrt3$ then $M=z^3$:
+all coefficients tend to zero as $R\downarrow\rho$, since
+the leading one does and the three roots remain bounded.
+
+For $R>\rho$, the angular argument of $H$ increases strictly
+with strictly positive derivative. Indeed each root $b$ of $L_R$
+contributes $\operatorname{Re}(\zeta/(\zeta-b))>1/2$ and we
+subtract one for the factor $\zeta$. Thus $h$ has four simple
+zeros in angle, spaced by four alternating sign sectors.
+Every point of $h\ne0$ in this exterior reaches arbitrarily
+large circles within its sign sector: continue a fixed argument
+of $H$ by the implicit function theorem, using compactness on
+closed radial subintervals of $(\rho,\infty)$.
+
+Consequently, we need only exhibit a path in $g<0$ between
+opposite strict signs of $h$, each endpoint of which can reach
+the exterior along a path avoiding $\{h=0,\ g\le0\}$.
+Indeed each connecting path can then be extended to a common
+large circle while avoiding that same set, perturbing its
+exterior endpoint within $g>0$ if $h=0$. Close the curve on
+that circle. The part in the open left half-plane joins opposite
+sides of the cut along the negative real axis, and the remaining
+part misses the cut. The winding is therefore $\pm1$.
+
+For $M=z^3$, $W_M=-6$ on $|z|=\sqrt3$; a short arc about
+a zero of $h$ on a slightly larger circle suffices.
+Otherwise $\rho>\sqrt3$. Rotate the variable and restore the
+monic normalization so that $H(\rho)=0$, absorbing any phase
+in $\omega$. If $g(\rho)<0$, the same short-arc argument applies:
+some angular zero of $h$ on $|z|=R$ approaches $\rho$ as
+$R\downarrow\rho$. To see this, on the unit circle multiply
+$h(R\zeta)$ by $\zeta^2$ to obtain a polynomial of degree four
+with nonvanishing leading coefficient even at $R=\rho$.
+At $R=\rho$ it has root $1$ and for $R>\rho$ all four roots
+are on the unit circle. Now use continuity of roots.
+
+\smallskip\noindent
+\emph{Compact normalization.}
+It remains to handle $g(\rho)\ge0$. Write $t=1/\rho$, $B=M''(\rho)/2$.
+Since $M'(\rho)=\rho M(\rho)$,
+\[
+ W_M(\rho)=(1-\rho^2)|M(\rho)|^2+2|B|^2-6
+\]
+so $B\ne0$. For $z=\rho+w$, set
+\[
+ P_*(w)=M(\rho+w)/B=tC+Cw+w^2+Dw^3,\quad
+ C=M'(\rho)/B,\quad D=1/B,\quad \sigma=d^2\rho^2/|B|^2 .
+\]
+In these coordinates define
+\[
+ H_*=(1+t\bar w)P_*-tP_*',\quad W=W_{P_*},\quad
+ S=|1+tw|^2-t^2,\quad g_*=W-\sigma S .
+\]
+Thus $H=\rho B H_*$, $g=|B|^2g_*$ and $h$ is a nonzero real
+linear functional of $H_*$. The exterior is $2\operatorname{Re}w+
+t|w|^2>0$. Our parameter bounds include
+\begin{equation}\label{eq:radbox}
+ 0<t<1/\sqrt3,\quad
+ 0\le (1-t^2)\sigma\le 2-(1-t^2)|C|^2-6|D|^2 .
+\end{equation}
+By simultaneous conjugation assume $\operatorname{Im}C\ge0$.
+
+Further constraints come from the same disk condition on $L_R$.
+On the circle $|1+tw|=1$ we have
+$1+t\bar w=(1+tw)^{-1}$. Hence the relevant polynomial,
+proportional to $L_\rho(1+tw)$, is
+\[
+ P_*-t(1+tw)P_*'=w(N+Jw+Kw^2),
+\]
+where $N=(1-t^2)C-2t$, $J=1-2t^2-3tD$, $K=(1-3t^2)D$.
+Both roots $w$ of the quadratic satisfy $|1+tw|\le1$.
+Their sum therefore has nonpositive real part, giving
+\begin{equation}\label{eq:radreal}
+ (1-2t^2)\operatorname{Re}D\ge3t|D|^2 .
+\end{equation}
+For a nonzero root $w$, $\operatorname{Re}(1/w+t/2)\le0$.
+The reciprocal and shift give a polynomial $Nz^2+Ez+G/4$
+with $E=J-tN$, $G=4K-2tJ+t^2N$. In particular
+\begin{equation}\label{eq:radschur}
+ U=\operatorname{Re}(E\bar N)\ge0,\qquad
+ V=\operatorname{Re}(E\bar G)\ge0,\qquad
+ 4UV\ge\operatorname{Im}(N\bar G)^2 .
+\end{equation}
+Indeed for roots $-u,-v$ with $\operatorname{Re}u,\operatorname{Re}v\ge0$,
+one has $U/|N|^2=\operatorname{Re}(u+v)$,
+$V/(4|N|^2)=|u|^2\operatorname{Re}v+|v|^2\operatorname{Re}u$,
+and the last inequality follows from Cauchy--Schwarz applied
+to $\operatorname{Im}(uv)$.
+The case of a zero $w$ follows by continuity, perturbing the
+two roots in the closed disk with leading coefficient fixed.
+Finally
+\begin{equation}\label{eq:radjac}
+ |C-2t|^2\ge t^4|C|^2 .
+\end{equation}
+This says that the real Jacobian of $H_*$ at $0$ is nonnegative.
+If the angular derivative vanishes, so does the Jacobian.
+Otherwise the root $1$ of $L_\rho$ is simple. Its continuation
+$b(R)$ satisfies $\operatorname{Re}b'(\rho)\le0$, since $|b(R)|<1$
+to the right. In radius and angle the two derivative columns of
+$H$ at this root are $-b'(\rho)L_\rho'(1)$ and
+$\mathrm i L_\rho'(1)$, giving the asserted sign.
+
+\smallskip\noindent
+\emph{Application of the finite verification.}
+The integer check below establishes the following statement for
+every parameter in \eqref{eq:radbox}--\eqref{eq:radjac}.
+For every nonzero real linear functional applied to $H_*$ there
+is a connected polygonal path in $W<0$, $S>0$ between opposite
+strict signs, each endpoint joining the exterior by segments
+on which either the functional has strict sign or $g_*>0$.
+This supplies precisely the winding witness needed above.
+
+For the neighborhood assertion note that $C(P_0,S_0)$ has
+winding two on a large circle when $S_0$ is linear, by its
+leading term. The compactness argument of Theorem~\ref{thm:cubic}
+now applies, using the witnesses just obtained for every finite
+replacement size including zero.
+\end{proof}
+
+\subsection*{Verification of the polygonal paths}
+The accompanying \texttt{radcheck.cpp} uses only integer arithmetic
+for the test. It uses GNU's 128-bit signed integer and
+libstdc++'s complex arithmetic with integer components. In its
+directory run
+\begin{verbatim}
+g++ -std=c++20 -O3 -fsanitize=undefined \
+  -fno-sanitize-recover radcheck.cpp -o radcheck
+./radcheck
+\end{verbatim}
+There are $353445$ nodes in a binary subdivision tree. Of its leaves,
+$75580$ are excluded by parameter bounds, and $15632$, $58114$,
+$27397$ are certified on the successive grids; no unresolved leaf
+remains. Here are details to audit the reduction to finite tests.
+
+\smallskip\noindent
+\emph{Subdivision.}
+The coordinates in order are $t,\operatorname{Re}C,\operatorname{Im}C,
+\operatorname{Re}D,\operatorname{Im}D$. Their initial box is
+$[0,1]\times[-2,2]\times[0,2]\times[0,1]\times[-1,1]$,
+by \eqref{eq:radbox}, \eqref{eq:radreal}. Centers and half widths
+are stored in units of $1/1024$. The method \texttt{possible}
+uses outward intervals on the finer mesh $2^{-24}$ to discard boxes
+violating one of \eqref{eq:radbox}--\eqref{eq:radjac}; at this
+stage only nonnegativity of the right-hand side is required for
+the $\sigma$ bound. Products use the four endpoint products,
+enlarging by one unit less than the denominator before division
+toward zero. The largest weighted half width still splittable
+is bisected, with weights $4,2,2,6,6$, first index breaking ties.
+The three grids are attempted starting at depths $14,22,32$,
+respectively. The grid of denominator $q$ consists of
+$w=(j+\mathrm i k)/q$ with integer ranges
+\[
+ (q;\ j;\ k)=(2;-1\ldots3;-3\ldots4),\
+ (4;-2\ldots7;-6\ldots9),\
+ (8;-5\ldots15;-14\ldots19).
+\]
+In particular $S>0$ throughout since $\operatorname{Re}w\ge-5/8$
+and $1-5t/8>t$.
+
+\smallskip\noindent
+\emph{Edges.}
+Adjacent horizontal or vertical vertices are joined only with
+certified signs on the whole edge. On the affine parameter of
+the segment we use the Bernstein basis of degree six for $W,S$
+and four for $H_*$. The function \texttt{Poly} forms its $k$th
+coefficient on the monomial $w^i\bar w^j$ by expanding in the
+two endpoints, multiplying by the missing power of the sum of
+the barycentric coordinates, then dividing by $\binom Nk$ for
+degree $N$. Common positive factors $60q^6$ and $12q^4$ respectively
+clear denominators. The endpoints themselves are already checked
+at the vertices. Bernstein coefficients also of degree two in
+$t$ on $[l,h]$ are found by replacing $(t,t^2)$ by
+$(l,l^2),((l+h)/2,lh),(h,h^2)$.
+Strict signs of all coefficients suffice by convexity.
+
+With $r=|w|^2$, the formulas used are
+\begin{align*}
+ H_*&=w^2+t(r-2)w+(w+tr+t^2\bar w)C
+                    +(w^3+t(r-3)w^2)D,\\
+ W&=r^2-4r+2+(r-1+2t\operatorname{Re}w+t^2)|C|^2
+                         +(r^3-9r^2+18r-6)|D|^2\\
+ &\quad+2\operatorname{Re}\big[
+      ((r-2)w+tw^2)\bar C+(r^2-6r+6)wD
+                 +((r-3)w^2+tw^3)\bar C D\big].
+\end{align*}
+For each $W$ coefficient write the resulting quadratic as
+$A+B|C|^2+D_0|D|^2+2\operatorname{Re}(X\bar C+Y D+Z\bar C D)$.
+At the box center add or subtract the sum of absolute linearized
+terms times the corresponding half widths. For half widths
+$a,b,c,d$ in the four real coordinates the mixed remainder is at
+most
+\[
+ 2|\operatorname{Re} Z|(ac+bd)+2|\operatorname{Im} Z|(bc+ad).
+\]
+For the unmixed terms add the positive parts of $B,D_0$ times
+$a^2+b^2,c^2+d^2$ for an upper bound; use their negative parts
+for a lower bound. For $W<0$ the middle $t$ coefficient is not
+needed since each spatial coefficient is convex in $t$.
+For $g_*>0$ subtract the nonnegative part of the corresponding
+$S$ coefficient times the upper bound for $\sigma$ obtained
+from \eqref{eq:radbox} by taking the highest $t$ and lowest
+$|C|,|D|$ in the box. The check requires $W>0$ as well.
+These operations are implemented in \texttt{Wpoly::check}.
+
+\smallskip\noindent
+\emph{All phases.}
+After positive rescaling, every real functional is dot product
+with a unit direction. Subdivide the first octant by rays of slope
+$j/8$ for $0\le j\le8$ and extend by reflection and quarter turns.
+For each $H_*$ coefficient enclose its values in an axis-parallel
+rectangle by linear interval bounds in $C,D$. Test its four corners
+for strict positivity of the functional on each of the 64 closed
+sectors. For a nonzero corner in sector $n$ the admissible indices
+are $n-15$ through $n+15$ cyclically; omit the last if the corner
+is on the starting ray of sector $n$. This follows by rotating
+the corner by $\pm90$ degrees to locate the orthogonal rays.
+A zero corner certifies no direction. The bit mask in
+\texttt{Hpoly::signs} intersects these tests.
+
+\smallskip\noindent
+\emph{Connecting paths.}
+First compute components along edges with $W<0$. In each, collect
+the direction masks from exterior vertices, using the lowest $t$
+to certify exteriority (also $\operatorname{Re}w=0,\ w\ne0$
+always works). A direction and its opposite in that union give
+both required signs. Different directions may use different
+components. If this does not cover all directions, the verifier
+also marks vertices connected to the exterior along edges with
+$g_*>0$. Starting with all marked and exterior vertices, propagate
+each direction along edges where its strict positive sign is
+certified, including both endpoints, until the masks stop changing.
+Repeat the component test with all directions so reached.
+The opposite index is always a shift by 32; hence covering the
+first 32 indices in this paired test suffices. This describes
+\texttt{Grid::check} and finishes the verification.
+
+
+\section{The two-root local problem}\label{sec:two}
+For applications to separated roots one needs a winding statement
+even as the normalized polynomials approach each other.
+In the following theorem $\Phi$ is the map in the proof of
+Theorem~\ref{thm:cubic}; at $t=0$ it retains the transverse
+imaginary component, and is \emph{not} the real-valued $W_P$.
+
+\begin{theorem}\label{thm:two}
+If $P$ is monic of degree $m=1$ or $2$ and $0\ne S$ has degree less
+than $m$, then $\Phi(P,S,t,\omega)$ has a winding witness for every
+$t\ge0$ and $|\omega|=1$.
+\end{theorem}
+
+\begin{proof}
+For $S$ constant normalize as in Theorem~\ref{thm:constant}
+and translate so $P=z$ or $P=z^2+c$ with $c\in\mathbb C$.
+On $\operatorname{Im}P=0$, write $P=w$.
+For $m=1$ the real part at $w=0$ is $-1$.
+For $m=2$ the real part is $w^2+tw-4|w-c|+2$;
+its average at $w=\pm2$ is at most $-2$.
+A regular negative point can be continued in at least one
+direction along the real axis to a regular positive point, since
+there is at most one critical point. The strip argument applies.
+
+Suppose $m=2$, $\deg S=1$. Use the midpoint form and symbols $M,H,g,h,\rho,L_R$ of Theorem~\ref{thm:linear},
+now with $M$ monic quadratic. Here $H$ winds once on large circles,
+both roots of $L_R$ lie in the unit disk for $R>\rho$, and
+$\rho\ge\sqrt2$. The angular argument derivative of $H$ is
+strictly positive there by the same sum of two terms greater than
+$1/2$, less one. Thus $h$ has two simple zeros on each such
+circle, and the same exterior-sector argument applies.
+Equality $\rho=\sqrt2$ forces $M=z^2$ as before; then $W_M=-2$
+on that circle and a short arc on a slightly larger circle suffices.
+
+Suppose $\rho>\sqrt2$ and some zero of $H$ on that circle has
+$g<0$. Unless $h$ vanishes identically on the circle, that point
+is approached by zeros of $h$ on larger circles. Indeed,
+$\zeta h(R\zeta)$ is a polynomial of degree at most two, with
+two roots on the unit circle for $R>\rho$; the nonzero limit
+still has degree two since the roots stay bounded.
+Again a short arc suffices.
+
+There is a degeneracy peculiar to degree two. If $h$ vanishes
+identically at radius $\rho$, rotate by $\omega$ and restore the
+monic normalization, so $\omega=1$. For $M=z^2+a z+c$ we have
+$H=(r-2)z+(r-1)a+c\bar z$, $r=|z|^2$.
+Consequently $a$ is real, $c=\rho^2-2>0$ and
+\[
+ h=(r-\rho^2)y,\qquad
+ g\big|_{r=\rho^2}=c(2x+a)^2+a^2-4c-2-d^2(1+c).
+\]
+We are in the case with a negative point on this circle. If $g$
+is negative at a real endpoint $x=\pm\rho$, the short exterior
+arc still works there. If $g$ is positive at either endpoint,
+a compact arc on the open upper semicircle then contains points
+of both signs, since the displayed formula is independent of the
+sign of $y$. On that arc $h$ has nonzero normal derivative,
+so use the strip argument. In the remaining case both endpoint
+values are zero, hence $a=0$, $d^2=4c-2/(1+c)$. Now
+\[
+ g=(r+c)^2-4cy^2-4r+2-d^2(r-1).
+\]
+At $(r,y)=(\rho^2,0)$ the $r$ derivative is $2/(1+c)>0$.
+The local graph $g=0$ near $x=\rho$ therefore satisfies
+$r>\rho^2$ for small nonzero $y$. Along it $h$ has opposite
+strict signs for the two signs of $y$. The strip argument with
+the roles of the two components exchanged proves the assertion.
+
+It remains to treat a zero of $H$ at radius $\rho$ with $g\ge0$.
+Rotate it to $\rho$, and use the compact normalization of
+Theorem~\ref{thm:linear} with $B=1$, $D=0$. In this paragraph
+$t=1/\rho$, as in that normalization. In place of
+\eqref{eq:radreal}--\eqref{eq:radschur} the disk condition
+for $w(N+Jw)$ is simply
+\[
+ N=(1-t^2)C-2t,\qquad J=1-2t^2>0,\qquad
+ 2J\operatorname{Re}N\ge t|N|^2 .
+\]
+It gives $\operatorname{Re} C\ge 2t/(1-t^2)$. Together with
+$(1-t^2)|C|^2\le2$ from $g\ge0$ this gives $t^2\le1/3$.
+Thus \eqref{eq:radbox} holds with the upper endpoint included.
+The Jacobian condition \eqref{eq:radjac} is unchanged.
+The same polygonal-path verification as in Section~\ref{sec:linear}
+applies. Compile with the additional flag \texttt{-DQUADRATIC};
+the initial box is $[0,1]\times[0,2]^2\times\{0\}^2$, starting
+the depth counter at nine. A zero fourth half width selects the
+linear disk condition above. Of $455$ nodes, $122$ leaves are
+excluded by parameter bounds and $86,20,0$ are certified on
+the successive grids. This completes the proof.
+\end{proof}
+
+\clearpage
+\section{Separated pairs and the remaining cubic region}
+\begin{theorem}\label{thm:clusters}
+For each $n\ge1$ there is a finite $L_n>0$ with the following
+property. Let $P,Q$ be monic polynomials of degree $n$. Suppose the
+roots of $P$, counted with multiplicity, can be grouped into sets
+of size at most two, with distinct groups at distance at least $L_n$.
+Then $C(P,Q)$ has a zero, and has a winding witness if $P\ne Q$.
+There is no restriction on the distances within groups or on the
+roots of $Q$.
+\end{theorem}
+
+\begin{proof}
+We adapt the partial fraction argument of \cite{HW}, using
+Theorem~\ref{thm:two} instead of a small-diameter assumption.
+Suppose there is a sequence with $P\ne Q$, all distances between
+groups tending to infinity and no winding witness. Label the roots
+and take a subsequence along which all pairwise distances converge
+in $[0,\infty]$. Refine the partition by grouping roots whose
+distances stay bounded. These new groups still have size at most two,
+and distinct groups still separate. Suppress the sequence index.
+Choose a root $a_i$ in each group and write
+\[
+ P(z)=\prod_i P_i(z-a_i),\qquad
+ \frac{Q-P}{P}=\sum_i\frac{B_i(z-a_i)}{P_i(z-a_i)}
+\]
+with $P_i$ monic of degree $m_i$, $\deg B_i<m_i$.
+This decomposition uses only coprimality between groups.
+Let $T>0$ be the largest absolute coefficient among all $B_i$.
+Pass to a subsequence on which $T\to t\in[0,\infty]$, all
+$P_i$ and $B_i/T$ converge coefficientwise, and, for one fixed
+index $i$, the limits $p,b$ of $P_i,B_i/T$ satisfy $b\ne0$.
+
+Put $A_i=\prod_{j\ne i}P_j(a_i-a_j)$. In coordinate $u=z-a_i$,
+\[
+ p_*=\frac{P(a_i+u)}{A_i}\longrightarrow p,\qquad
+ b_*=\frac{(Q-P)(a_i+u)}{T A_i}\longrightarrow b .
+\]
+Indeed $P_j(a_i-a_j+u)/P_j(a_i-a_j)\to1$ on bounded disks.
+For $j\ne i$ the normalized fractions $(B_j/T)/P_j$ there
+are $O(|a_i-a_j|^{-1})$ by the degree drop. Local uniform
+convergence suffices for coefficient convergence in bounded degree.
+The cross polynomial divided by $|A_i|^2$ is
+$W_{p_*}+T C(p_*,b_*)$. If $t$ is finite, divide its imaginary
+part by $T$: the resulting maps converge locally uniformly to
+$\Phi(p,b,t,1)$, which has a winding witness by
+Theorem~\ref{thm:two}. This positive real-linear rescaling preserves
+winding. If $t=\infty$, divide both parts by $T$ and use the
+winding $m_i-\deg b>0$ of $C(p,b)$ on a sufficiently large
+circle. Either conclusion contradicts the choice of sequence.
+For $P=Q$ approximate $Q$ by $P+\epsilon$ with $\epsilon\to0$
+nonzero. The leading term $|z|^{2n}$ bounds the zeros uniformly.
+\end{proof}
+
+\begin{corollary}\label{cor:compact}
+Consider pairs of distinct monic cubics for which $C(P,Q)$ has
+no winding witness. Translate simultaneously to center the roots
+of $P$ at mean zero. Then
+\[
+ Q=P+\lambda S,\qquad \lambda\ne0,\qquad S\ \text{monic quadratic},
+\]
+and the resulting triples $(P,S,\lambda)$ are contained in
+a compact set disjoint from the locus $S\mid P$. The compact
+set may include points with $\lambda=0$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:linear} gives the representation. Join two roots
+by an edge if their distance is less than $L_3$. The graph on the
+three roots must be connected, by Theorem~\ref{thm:clusters};
+thus their diameter is at most $2L_3$. The same holds for $Q$
+by conjugate symmetry. This bounds all coefficients of $P$.
+If the roots of $Q$ escape along a subsequence they must all
+escape; $Q/Q(0)$ then tends locally uniformly to $1$. Passing
+to a limit of $P$ gives winding three on a large circle, a
+contradiction. Thus $Q$ and $\lambda$ are bounded too.
+If $S$ were unbounded, divide by its largest absolute coefficient,
+absorbing that factor into $\lambda$. A subsequential limit of
+the normalized direction would be nonzero of degree at most one,
+contrary to the uniform neighborhood in Theorem~\ref{thm:linear}.
+Finally Theorem~\ref{thm:cubic} excludes every limit point with
+$S\mid P$.
+\end{proof}
+
+This is a compact reduction, not an effective bound on $L_n$ or
+a proof for every cubic pair. In particular the remaining quadratic
+directions need not share any root with $P$.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{HW}
+E. Choudhary, \emph{Zeros of Hermite-window spectrograms and
+higher Landau levels}, 2026,
+\href{https://github.com/evch40/Math-Research/blob/main/hermite-windows/HermiteWindows.pdf}{research manuscript and companion results}.
+\bibitem{GJM}
+K. Gr\"ochenig, P. Jaming and E. Malinnikova,
+\emph{Zeros of the Wigner distribution and the short-time Fourier
+transform}, Rev. Mat. Complut. \textbf{33} (2020), 723--744.
+\href{https://doi.org/10.1007/s13163-019-00335-w}{doi:10.1007/s13163-019-00335-w}.
+\end{thebibliography}
+\end{document}

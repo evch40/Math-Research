@@ -107,6 +107,8 @@ Every nonzero square-integrable signal on the line has a short-time Fourier zero
 
 [Paper (PDF)](hermite-windows/HermiteWindows.pdf) · [LaTeX](hermite-windows/HermiteWindows.tex) · [Lean: magnetic current and covariance estimates](hermite-windows/MagneticCurrent.lean)
 
+[Winding for cubic Hermite pairs (PDF)](cubic-windows/CubicWindows.pdf) · [Integer certificate and scope](cubic-windows/). A cross-Wigner zero is forced for cubic Bargmann polynomials sharing their root centroid or a quadratic factor, and in neighborhoods of those pairs. In any fixed degree it suffices that the roots of one input split into well-separated groups of at most two, with no restriction on distances inside a group. The general cubic case remains open.
+
 ## [Two binary homodyne settings for quantum non-Gaussianity](two-bins/)
 
 Every finite-energy non-Gaussian pure state of finitely many modes admits a strict witness against all Gaussian mixtures, with no energy bound on the alternatives. Two target-dependent conjugate settings suffice, with one deterministic bit per joint outcome. One setting cannot give a positive margin, and no fixed conjugate pair works for all inputs.

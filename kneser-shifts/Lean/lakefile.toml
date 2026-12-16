@@ -1,0 +1,77 @@
+name = "KneserShifts"
+version = "1.0.0"
+defaultTargets = ["Kneser"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "FanBase"
+
+[[lean_lib]]
+name = "FanChains"
+
+[[lean_lib]]
+name = "FanBoundary"
+
+[[lean_lib]]
+name = "FanAlternation"
+
+[[lean_lib]]
+name = "FanParity"
+
+[[lean_lib]]
+name = "Shore"
+
+[[lean_lib]]
+name = "ShoreSum"
+
+[[lean_lib]]
+name = "ShoreSwap"
+
+[[lean_lib]]
+name = "CrownBase"
+
+[[lean_lib]]
+name = "CrownFour"
+
+[[lean_lib]]
+name = "CrownSymm"
+
+[[lean_lib]]
+name = "CrownLocal"
+
+[[lean_lib]]
+name = "CrownBalanced"
+
+[[lean_lib]]
+name = "CrownIdentity"
+
+[[lean_lib]]
+name = "KneserEven"
+
+[[lean_lib]]
+name = "ShiftThreshold"
+
+[[lean_lib]]
+name = "KLabel"
+
+[[lean_lib]]
+name = "KTail"
+
+[[lean_lib]]
+name = "KSegment"
+
+[[lean_lib]]
+name = "Interlace"
+
+[[lean_lib]]
+name = "KFrame"
+
+[[lean_lib]]
+name = "OddCrown"
+
+[[lean_lib]]
+name = "Kneser"

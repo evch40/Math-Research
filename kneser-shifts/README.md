@@ -3,7 +3,7 @@
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
-[Paper (PDF)](Crowns.pdf) · [LaTeX source](Crowns.tex)
+[Paper (PDF)](Crowns.pdf) · [LaTeX source](Crowns.tex) · [Complete Lean proof](Lean/Kneser.lean)
 
 ## Result
 
@@ -18,6 +18,25 @@ Vertices of the Kneser graph are the $k$-subsets of $[n]$. Disjoint subsets are 
 The obstruction is parity. Extend two disjoint $(k-1)$-sets by one of the four remaining elements. These eight vertices form a crown: each vertex on the first shore is adjacent to all but its matching vertex on the second. A signed-chain count forces an odd number of alternating color configurations in such crowns, even though the palette is not bounded in advance.
 
 The shift rule forces each contributing crown to have a distinguished shore whose possible first labels, over **all** one-element extensions, are restricted to two values. Counting from that shore instead gives even parity.
+
+## Formal verification
+
+The [Lean project](Lean/) proves both the nonexistence theorem and the sharp threshold, including the case $k=1$. The proof includes the signed-chain parity theorem itself. There is no external search certificate or unproved coloring lemma.
+
+- [Definitions](Lean/ShiftThreshold.lean): vertices are actual subsets of size $k$ and actual pairs of distinct letters. A map must preserve every disjoint pair.
+- [Fan parity](Lean/FanParity.lean) and [the odd count](Lean/OddCrown.lean): antipodal signed faces, their chain boundaries and the four final increments.
+- [Local identity](Lean/CrownIdentity.lean) and [the even count](Lean/KneserEven.lean): the rectangle decomposition and cancellation on the two shores.
+- [Kneser.lean](Lean/Kneser.lean): `KneserShift.kg_no_shift` rules out every target alphabet at $n=2k+2$; `KneserShift.kg_iff` gives the full criterion. The formal version also includes the empty-vertex cases $n<k$.
+
+The 23 proof modules were checked from source in dependency order with Lean 4.36.0 and [Mathlib at the pinned revision](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). The five final declarations depend only on `propext`, `Classical.choice` and `Quot.sound`. To replay with elan installed:
+
+```sh
+cd Lean
+lake update
+lake exe cache get
+lake build Kneser
+lake env lean -DwarningAsError=true Kneser.lean
+```
 
 ## Consequences and scope
 

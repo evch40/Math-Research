@@ -33,7 +33,7 @@ For the distinct problem of minimizing the **largest** pairwise resistance, [a p
 
 The Kneser graph $\mathrm{KG}(n,k)$ maps into some symmetric shift graph exactly when $n\le 2k+1$. This answers [Almási and Simonyi, Question 1](https://arxiv.org/pdf/2508.18487#page=11), including $\mathrm{KG}(8,3)$. In particular every orientation of a four-chromatic Kneser graph contains an alternating odd cycle.
 
-[Paper (PDF)](kneser-shifts/Crowns.pdf) · [Proof outline](kneser-shifts/README.md) · [LaTeX](kneser-shifts/Crowns.tex)
+[Paper (PDF)](kneser-shifts/Crowns.pdf) · [Complete Lean proof](kneser-shifts/Lean/Kneser.lean) · [Proof outline](kneser-shifts/README.md) · [LaTeX](kneser-shifts/Crowns.tex)
 
 ## [Alternating odd cycles and the threshold two for Sperner capacity](alternating-cycles/)
 

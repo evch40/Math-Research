@@ -77,6 +77,12 @@ When all modes rotate through the same angle, a jointly continuous wavefunction 
 
 [Paper (PDF)](synchronous-zeros/SynchronousZeros.pdf) · [LaTeX](synchronous-zeros/SynchronousZeros.tex) · [Lean: opposing rays](synchronous-zeros/OpposingRays.lean)
 
+## [Empty spectra of real linear maps](empty-spectrum/)
+
+A $4\times4$ example with $B=I$ and no eigenvalue for $x\mapsto Ax+B\bar x$ disproves the [2003 conjecture of Huhtanen and von Pfaler](https://math.aalto.fi/reports/a463.pdf#page=20) and answers a [2007 question of Huhtanen and Nevanlinna](https://jot.theta.ro/jot/archive/2007-058-002/2007-058-002-001.pdf#page=9). The paper classifies all prescribed antilinear coefficients, finds the least rank of $A$, and determines which complex similarity classes can work. Lean proves the explicit counterexamples, not the general classification.
+
+[Paper (PDF)](empty-spectrum/EmptySpectrum.pdf) · [LaTeX](empty-spectrum/EmptySpectrum.tex) · [Lean counterexamples](empty-spectrum/EmptySpectrum.lean)
+
 ## [A symplectic obstruction for three Gaussian spin measurements](symplectic-transfer/)
 
 Three settings can fail even when their Gaussian outputs are strongly correlated. A metric fixed point gives orthonormal pairs with arbitrarily close measured magnitudes for a class of relative channels that includes translations between independent Gaussian layers. The earlier spectral test does not detect these examples. This does not rule out all triples.

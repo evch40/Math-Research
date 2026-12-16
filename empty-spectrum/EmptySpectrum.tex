@@ -1,0 +1,846 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Empty spectra of real linear maps with prescribed antilinear part},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\tr}{\operatorname{tr}}
+\title[Empty spectra of real linear maps]{Empty spectra of real linear maps\\ with prescribed antilinear part}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For a fixed complex matrix $B$, when can $x\mapsto Ax+B\bar x$
+have no complex eigenvalue? In even dimension at least four this is
+possible exactly when $\rank B\ge2$. In particular it is possible
+for $B=I$, contrary to a conjecture of Huhtanen and von Pfaler.
+We give a four-dimensional example and determine the least possible
+rank of $A$ in every dimension. It is the least even integer at least
+half the maximum real eigenspace dimension of the antilinear part
+at a nonnegative real scalar. A nilpotent matrix of least rank
+and least possible nilpotency index attains the bound.
+The parity restriction follows from a loop of invertible real maps.
+The constructions use completions of partially defined antilinear
+maps and a scaling of paired chains. We also determine precisely
+which complex similarity classes contain such an $A$. In the
+rank-one case a sharp rational matrix bound yields a spectral
+threshold involving the two longest Jordan blocks at each pole.
+\end{abstract}
+\maketitle
+
+\section{The problem and a counterexample}
+On $\C^n$, $n\ge1$, write $\tau x=\bar x$. Every real linear
+operator has a unique expression $T=A+S$ with $A$ complex linear
+and $S=B\tau$ antilinear. We study
+\[
+ \sigma(T)=\{\lambda\in\C:\ \lambda I-T
+                  \text{ is not invertible over }\R\}.
+\]
+Equivalently, $Tx=\lambda x$ for some nonzero $x$.
+Here multiplication by $\lambda$ uses the given complex structure.
+This is not the ordinary complex spectrum of a $2n$-dimensional real
+matrix after complexification.
+
+Huhtanen and von Pfaler \cite[Remark 4, p.~18]{HP} conjectured
+that $\sigma(T)$ is nonempty whenever $B$ is condiagonalizable,
+that is, $P^{-1}B\bar P$ is diagonal for some $P\in\GL_n(\C)$.
+Huhtanen and Nevanlinna \cite[p.~237]{HN} asked if a nonnormal
+map with symmetric $B$ can have empty spectrum and proved
+nonemptiness in dimensions one and two for symmetric $B$. Here their term
+\emph{normal} means unitarily diagonalizable into scalar real
+linear maps (circlets), as in \cite[Definition 2.1]{HN}.
+The following example answers their question affirmatively
+and disproves the conjecture.
+
+\begin{proposition}\label{prop:example}
+Put
+\[
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ A=\begin{pmatrix}J&J\\-J&-J\end{pmatrix},\qquad
+ B=\begin{pmatrix}I_2&0\\0&-I_2\end{pmatrix}.
+\]
+Then $A^2=0$, $T=A+B\tau$ is nonnormal, and $\sigma(T)=\varnothing$.
+The same conclusion holds for
+\[
+ C=\begin{pmatrix}J&\ii J\\\ii J&-J\end{pmatrix},
+ \qquad T'=C+\tau .
+\]
+\end{proposition}
+\begin{proof}
+For $x,y\in\C^2$ set $p=x+y$, $v=x-y$. The eigenvector
+equations become
+\[
+ \lambda p=\bar v,\qquad \lambda v=2Jp+\bar p,\qquad
+ (|\lambda|^2-1)\bar p=2Jp .
+\]
+Since $p^{\mathsf T}Jp=0$, the last equation forces $p=0$:
+if $|\lambda|=1$, use invertibility of $J$. Hence $v=0$ as well.
+In the unitary coordinates $(p,v)/\sqrt2$ the map sends
+$(a,b)$ to $(\bar b,2Ja+\bar a)$. On a unit vector $(a,0)$
+its norm is $\sqrt5$ and the norm of its real adjoint is $1$.
+Thus $T$ is not normal in the ordinary real-adjoint sense.
+It is also nonnormal in the sense of \cite{HN}, since its linear
+part $A$ is nonzero with $A^2=0$, hence not diagonalizable.
+Finally, conjugation of $T$ by the unitary
+$D=\diag(I_2,\ii I_2)$ gives $D^{-1}TD=C+\tau$.
+\end{proof}
+
+\section{The rank formula}
+Ranks of complex matrices are taken over $\C$. For $\rho\ge0$ define
+\[
+ h_\rho=\dim_{\R}\ker(\rho I-S),\qquad
+ h=\max_{\rho\ge0} h_\rho,\qquad
+ r_* = 2\left\lceil\frac{h}{4}\right\rceil .
+\]
+Explicitly,
+\begin{equation}\label{eq:h}
+ h_0=2(n-\rank B),\qquad
+ h_\rho=\dim_\C\ker(B\bar B-\rho^2 I)\quad(\rho>0).
+\end{equation}
+Indeed, $S/\rho$ is an antilinear involution on the latter
+eigenspace, which is the complexification of its real fixed space:
+write any $u$ there as $(u+Su/\rho)/2+\ii(u-Su/\rho)/(2\ii)$.
+Only finitely many radii have $h_\rho>0$. A nonzero solution of
+$Sx=\lambda x$ will be called a con-eigenvector. Multiplying it
+by a phase makes its eigenvalue $|\lambda|$. Thus $h=0$ exactly
+when $\sigma(S)$ is empty.
+
+\begin{theorem}\label{thm:rank}
+There exists $A$ with $\sigma(A+S)=\varnothing$ if and only if
+$n$ is even and $r_*<n$. When this holds:
+\begin{enumerate}
+\item The attainable ranks of $A$ are precisely $r_*,r_*+1,\ldots,n$.
+In fact $\rank(A-zI)\ge r_*$ for every $z\in\C$.
+\item The minimum rank is attained by a nilpotent matrix of index
+$\lceil n/(n-r_*)\rceil$. No smaller index is possible for
+any nilpotent choice of $A$ with empty spectrum of $A+S$.
+\end{enumerate}
+\end{theorem}
+
+In particular, if $n\ge4$ is even, the criterion is just
+$\rank B\ge2$. Indeed $h_\rho\le n\le 2(n-2)$ for $\rho>0$,
+and $h_0\le 2(n-2)$ exactly under this rank condition.
+For $n=2$ one must have $h=0$. If $B=I$ in even dimension at
+least four then $r_*=2\lceil n/4\rceil$; the optimal nilpotency
+index is two for $4\mid n$ and three otherwise.
+If $\rank B=2$ in these dimensions then $r_*=n-2$ and the
+optimal index is $n/2$.
+
+\subsection{A loop obstruction}
+We recall a basic topological fact. In $\GL_N(\R)$ a loop rotating
+$r$ independent coordinate planes once each and fixing the remaining
+coordinates can be contractible only if $r$ is even. Multiplication
+on either side by a fixed invertible matrix does not affect
+contractibility. To see the assertion, use polar retraction and
+work in $\SO(N)$. For $N=2$ use winding; in $\SO(3)$ a single
+turn lifts to a path from $1$ to $-1$ under the double cover by
+unit quaternions. For $N\ge4$ the fibration
+$\SO(N-1)\to\SO(N)\to S^{N-1}$ induces an isomorphism on
+fundamental groups since the first two homotopy groups of the base
+vanish. The class of a product of the plane rotations is the sum
+of their classes.
+
+\begin{lemma}\label{lem:lower}
+If $\sigma(A+S)=\varnothing$, then $n$ is even and
+$\rank(A-zI)\ge r_*$ for every $z\in\C$.
+\end{lemma}
+\begin{proof}
+The loop $R e^{\ii\theta} I-(A+S)$ extends over the disk through
+invertible real matrices. For $R>\|A+S\|$ we can shrink $A+S$
+to zero on its boundary. The loop obstruction gives even $n$.
+This parity condition is also a consequence of the classical
+nonsingular matrix space bound \cite{ALP}, applied to the real
+span of $I,\ii I,A+S$.
+
+It suffices to prove the rank bound at $z=0$, since complex
+translation preserves emptiness. Set $r=\rank A$.
+For every $\rho\ge0$ and every $\theta$, the real matrix
+\[
+ F_\theta=\rho I-S-e^{-\ii\theta}A
+\]
+is invertible: substitute $x=e^{-\ii\theta/2}u$ in the
+eigenvector equation at $\rho e^{\ii\theta}$. Its loop is
+contractible, by increasing $\rho$ beyond $\|A\|+\|S\|$ and
+then shrinking the bounded terms. Write $L=\rho I-S$.
+Since $A$ is injective on $\ker L$, we have $h_\rho\le 2r$.
+
+Suppose $r>0$ and $h_\rho\ge 2r-1$. Put $U=\ran A$ and
+$W=L^{-1}U$, considered as real spaces. The induced quotient
+map of $L$ onto $\C^n/U$ is surjective since $F_0$ is invertible.
+Thus $\dim_\R W=2r$ and $\rank_\R(L|_W)\le1$.
+Use fixed splittings with $W$ first in the domain and $U$ first in
+the target. The lower diagonal block of $F_\theta$ is constant
+invertible and the upper off-diagonal block can be shrunk to zero.
+On the first diagonal block consider the normalized determinant
+\[
+ \det\nolimits_\R\big(e^{\ii\theta}L|_W-A|_W\big)
+       = d+p\cos\theta+q\sin\theta .
+\]
+The form on the right follows by multilinearity: terms using two
+columns from the rotated map vanish by its rank. Nonvanishing
+implies $|d|>\sqrt{p^2+q^2}$, so $L|_W$ can be shrunk to zero
+inside this block without losing invertibility. Undoing the
+normalization, the original loop now acts by $-e^{-\ii\theta}A|_W$
+on the first block. Hence $r$ is even. We conclude that for odd
+$r$ all $h_\rho\le 2r-2$. Together with $h_\rho\le 2r$ for even
+$r$, this says exactly $r\ge r_*$.
+\end{proof}
+
+Taking $z$ to be an ordinary eigenvalue of $A$ gives $r_*<n$.
+For nilpotent $A$ there are $n-\rank A\le n-r_*$ Jordan blocks,
+giving the asserted lower bound for the index.
+We use freely that empty spectrum is an open condition: the
+minimum of $\|Tx-\lambda x\|$ on unit vectors and
+$|\lambda|\le\|T\|+1$ is positive and larger shifts cannot cause
+trouble under a perturbation of norm less than one.
+
+
+\section{Paired chains}
+Here and below a choice of basis for the fixed $S$ is only a
+coordinate convention. After constructing a linear matrix in those
+coordinates we transport it back by ordinary complex similarity,
+so $B$ in the original question stays fixed.
+Write $J_k=\diag(J,\ldots,J)$ on an even number $k$ of coordinates.
+
+\begin{lemma}\label{lem:chains}
+Let $n$ and $k$ be even, $2\le k\le \min(n/2,\rank B)$.
+For every complex matrix $M$ whose eigenspaces all have dimension
+at most $k$, there is a matrix $A$ similar over $\C$ to $M$
+such that $\sigma(A+S)=\varnothing$.
+\end{lemma}
+\begin{proof}
+Choose $k$ chain lengths $d_i$ summing to $n$, differing by at
+most one. They are at least two, and the number of occurrences of
+each length is even. Arrange them in equal pairs.
+
+First we construct a basis of truncated Krylov chains
+$M^jv_i$, $0\le j<d_i$. To start, group the Jordan blocks of $M$
+into $k$ lists, with at most one block per eigenvalue in each list,
+allowing empty lists. Each nonempty list is cyclic, by coprimality
+of the powers of distinct linear factors. This gives a basis for
+some lengths $a_i$; use $v_i=0$ in empty lists. If
+$a_i\ge a_l+2$, shorten $i$ and lengthen $l$ by one, replacing
+\[
+ v_l\ \longmapsto\ v_l+c M^{a_i-a_l-1}v_i .
+\]
+The first $a_l$ columns on this chain change only by combinations
+of the retained columns of chain $i$. The new last column has
+a freely adjustable multiple of the lost basis vector, so some
+$c$ gives a basis. The sum of squared lengths decreases, proving
+the claim by iteration. Reverse each chain. In this basis $M$ has
+matrix $M'=N+R$, where $N$ shifts each vector to its predecessor
+and kills the first, and $R$ is supported in the first columns of
+the chains.
+
+Independently choose $u_1,\ldots,u_k$ such that the $2k$ vectors
+$u_i,Su_i$ are complex linearly independent. A maximal column
+minor of $[U,BV]$ is a nonzero polynomial for a suitable choice
+of minor, with $U,V$ independent $n$-by-$k$ matrices. It stays
+nonzero as a polynomial in real coordinates on setting $V=\bar U$:
+the substitution $U=X+\ii Y$, $V=X-\ii Y$ is invertible over
+$\C$, and real tuples are Zariski dense. Use these $u_i$ as first
+vectors of a new basis indexed by the same chains. For each pair
+$i,i+1$ choose last vectors $Su_{i+1},-Su_i$ and fill the remaining
+places arbitrarily to a basis. In these coordinates the block of
+$S$ from first to last vectors is $J_k\tau$.
+
+For $t>1$ use diagonal matrices $D_t,E_t$ whose entries at
+position $j=0,\ldots,d_i-1$ on chain $i$ are respectively
+$t^{1-j/(d_i-1)}$ and $t^j$. Set
+\[
+ A_t=D_t E_t^{-1}M'E_tD_t^{-1}.
+\]
+Then
+\[
+ t^{-1}D_t^{-1}(A_t+S)D_t
+   =t^{-1}E_t^{-1}M'E_t+t^{-1}D_t^{-1}S D_t
+   \ \longrightarrow\ N+S_0 .
+\]
+Indeed, the first-column remainder vanishes in the limit, and only
+the block $J_k\tau$ from first to last survives in $S_0$.
+On paired chains of length $d$, any eigenvector must have initial
+pair $a$ satisfying $\lambda^d a=J\bar a$. Applying $J\tau$ twice
+gives $-a=|\lambda|^{2d}a$, so both chains vanish. The limit has
+empty spectrum. Openness and the invariance of emptiness under
+similarity and nonzero real scaling finish the proof.
+\end{proof}
+
+In particular, for even $n\ge4$ and $\rank B\ge2$, every monic
+polynomial of degree $n$ occurs as the ordinary characteristic
+polynomial of some $A$ with $\sigma(A+S)=\varnothing$: take
+$k=2$ and a cyclic matrix. This prescription concerns $A$, not
+the real linear operator.
+
+\section{A partial antilinear map and its completion}
+The other construction handles small ranks. It matters here that
+the vectors on which the antilinear action is not prescribed may
+be assigned new images.
+
+\begin{lemma}\label{lem:completion}
+Let $X$ be a complex space of even finite dimension and $W\subset X$
+a complex subspace. Suppose the antilinear map $T:W\to X$ has
+no con-eigenvector in $W$. It has an antilinear extension $T'$ to
+$X$ with empty spectrum.
+\end{lemma}
+\begin{proof}
+Let $W_0=X$, $W_1=W$, $W_{j+1}=W\cap T^{-1}W_j$ for $j\ge1$.
+This descending sequence stabilizes at the largest invariant
+subspace $I$ contained in $W$. The restriction to $I$ has empty
+spectrum, so $\dim I$ is even by Lemma~\ref{lem:lower} (or is zero).
+For $j\ge1$ the induced map
+\[
+ W_j/W_{j+1}\ \longrightarrow\ W_{j-1}/W_j
+\]
+is antilinear and injective. Starting with the deepest nonzero
+quotient choose bases of the successive quotients in descending
+order of $j$, at each step including the images of the preceding
+basis. For representatives use the actual images under $T$ and
+extend by arbitrary representatives for the extra basis vectors.
+Thus on $X/I$ we obtain disjoint chains, each arrow already
+prescribed except the image of each terminal vector. The terminal
+vectors represent a basis modulo $W$.
+
+When $X/I\ne0$, join each terminal vector to the start of the
+next chain; send the last to the negative of the first. The induced
+antilinear map on the quotient has $\dim(X/I)$-th power $-I_{X/I}$.
+As this dimension is even it has no con-eigenvector. More generally,
+a closing multiplier $-a^{\dim(X/I)}$, $a>0$, gives the same
+conclusion. Lift the chosen images arbitrarily to $X$, keeping
+$T$ on $W$. Any con-eigenvector would lie in $I$, a contradiction.
+If $I=X$ no completion is needed.
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+Let $n,s$ be even, $0<s\le n/2$ and $s\ge r_*$.
+There is a splitting $\C^n=L\oplus X\oplus Z$ of dimensions
+$s,n-2s,s$ in which $S$ has the form
+\begin{equation}\label{eq:split}
+ S=\begin{pmatrix}
+ B_{11}&B_{12}&B_{13}\\
+ B_{21}&B_{22}&B_{23}\\
+ J_s&0&B_{33}
+ \end{pmatrix}\tau,\qquad
+ \sigma(B_{22}\tau)=\varnothing .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take a generic complex $s$-by-$n$ matrix $P$ and put
+$K=\ker P$, $X=K\cap S^{-1}K$. We claim that $K$ contains no
+con-eigenvector and $\dim X=n-2s$.
+In fact $P$ can be injective on the complex space $\ker S$ by
+\eqref{eq:h}. For each relevant $\rho>0$ a real basis of
+$\ker(\rho I-S)$ is complex independent and has size at most
+$2s$. We can therefore prescribe its images to be real independent
+in $\C^s$. The relevant injectivity conditions are finitely many
+nonvanishings of real minors. It remains to require
+\[
+ \rank\begin{pmatrix} P\\ \bar P\bar B\end{pmatrix}=2s.
+\]
+This also holds generically: before specialization the two
+occurrences of $P,\bar P$ can be treated independently, as in
+Lemma~\ref{lem:chains}, and $\rank B\ge n-s\ge s$.
+The finitely many nonempty polynomial open conditions hold
+simultaneously. Phase rotation now proves the claim.
+
+Choose $K=X\oplus E$ and write $S|_X=(D,H)$ in this splitting.
+For $W=\ker H\subset X$ the map $T=D|_W$ agrees with $S$ there.
+Obtain $T'$ from Lemma~\ref{lem:completion}.
+Since $D-T'$ vanishes on $\ker H$, write $D-T'=YH$ for a
+\emph{complex linear} map $Y:E\to X$; the two antilinearities
+cancel in the factorization. Set $L=\{Ye+e:e\in E\}$.
+This is a complement of $X$ in $K$ and the compression of $S|_X$
+along $L$ is $T'$. Finally the induced antilinear map of $L$
+into $\C^n/K$ is bijective by the definition of $X$. Choosing
+a complement $Z$ and its basis gives the block $J_s$ as asserted.
+\end{proof}
+
+\begin{lemma}\label{lem:large}
+In the splitting \eqref{eq:split} let $N$ have the single
+nonzero block $N_{13}=I_s$, and let $A_0$ be complex linear with
+$(A_0)_{31}=(A_0)_{32}=0$. If
+$\sigma((A_0)_{22}+B_{22}\tau)=\varnothing$, then
+$\sigma(tN+A_0+S)=\varnothing$ for all sufficiently large $t$.
+\end{lemma}
+\begin{proof}
+Otherwise take a sequence $t\to\infty$ with eigenvalues $\lambda$
+and unit eigenvectors $(l,x,y)$ in the displayed coordinates.
+The equations give
+\[
+ \lambda l=t y+O(1),\qquad
+ \lambda x=((A_0)_{22}+B_{22}\tau)x+O(\|l\|+\|y\|),\qquad
+ \lambda y=J_s\bar l+O(\|y\|).
+\]
+For bounded $\lambda$ pass to a convergent subsequence. First
+$y\to0$, then $l\to0$, and the limit in the middle equation is
+impossible. For $|\lambda|\to\infty$ we have $x,y\to0$ and
+$\|l\|\to1$, but
+\[
+ \lambda^2 l-tJ_s\bar l=O(t\|y\|+|\lambda|)=o(t+|\lambda|^2).
+\]
+The left side has norm $\sqrt{|\lambda|^4+t^2}\,\|l\|$ by
+skew symmetry, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+Necessity and the lower bounds were proved in
+Lemma~\ref{lem:lower} and its consequences. Assume $n$ even and
+$r_*<n$. For $r_*=0$ take $A=0$. For $0<r_*\le n/2$ use
+Lemmas~\ref{lem:split} and \ref{lem:large} with $s=r_*$,
+$A_0=0$. Then $tN$ has rank $r_*$ and square zero.
+For $r_*>n/2$ set $k=n-r_*$. This is even, $2\le k\le\rank B$
+by \eqref{eq:h}. Apply Lemma~\ref{lem:chains} to a nilpotent
+matrix with $k$ balanced blocks. Its rank is $r_*$ and its index
+is $\lceil n/k\rceil$. Finally, any matrix of rank $r_*$
+can be perturbed arbitrarily little to each higher rank, so
+openness gives all the remaining ranks.
+\end{proof}
+
+
+\section{Prescribing a similarity class}\label{sec:prescribed}
+A more restrictive problem is to prescribe the entire complex
+similarity class of $A$, not just its rank or its characteristic
+polynomial. Given $M\in\C^{n\times n}$ write
+\[
+ k=\max_{z\in\C}\dim_\C\ker(M-zI),\qquad
+ r=n-k=\min_{z\in\C}\rank(M-zI).
+\]
+We call $r$ the deficit. Fix $z$ giving the minimum and write
+$M_0=M-zI$. This choice need not be unique.
+
+\begin{theorem}\label{thm:similarity}
+There exists a complex matrix $A$ similar to $M$ with
+$\sigma(A+S)=\varnothing$ if and
+only if $n$ is even, $r\ge r_*$, and neither of the following
+exceptions occurs:
+\begin{enumerate}
+\item $r=1$ and $|\tr M_0|\ge\Gamma(S)$, with $\Gamma$ given by
+\eqref{eq:Gammaone} below.
+\item $3\le r\le n/2$ is odd, $S^2=-aI$ with $a>0$,
+and $M_0=cP$ with $P^2=P$ and $|c|\ge 2\sqrt a$.
+\end{enumerate}
+\end{theorem}
+In the first exception $r\ge r_*$ implies $r_*=0$, so
+$\sigma(S)=\varnothing$ and the formula for $\Gamma$ applies.
+The exceptional alternatives are independent of ties: at
+$r=n/2$ an idempotent with the indicated two equal multiplicities
+is replaced on switching the shift by its complementary idempotent
+with opposite coefficient.
+
+The first two necessary conditions follow from
+Lemma~\ref{lem:lower}. Assume both throughout the proof, which
+is divided into the next three cases. When $k\ge n/2$ we may
+replace $M$ by $M_0$, still writing $M$, since we can undo
+the shift at the end.
+
+\begin{proposition}\label{prop:even}
+If $r>n/2$ or $r$ is even, some $A$ similar to $M$ satisfies
+$\sigma(A+S)=\varnothing$.
+\end{proposition}
+\begin{proof}
+If $r>n/2$, round $k$ up to the nearest even integer $k'$.
+We have $k'\le n/2$ since $k<n/2$, and
+$k'\le n-r_*\le\rank B$ since $n-r_*$ is even.
+Apply Lemma~\ref{lem:chains}. For $r=0$ we have $r_*=0$
+and $M$ is scalar, so the result is immediate.
+
+Suppose next $0<r\le n/2$ is even. For the shifted matrix
+choose an $r$-plane $V$ complementary to $\ker M$ and disjoint
+from $\ran M$. Each demand is a nonempty open minor condition
+on a basis matrix of $V$, so we may impose both.
+In the splitting $\ran M\oplus Y\oplus V$, with $Y$ any
+complement of $\ran M+V$, the only nonzero blocks are in the
+top row. Use bases making the $(1,3)$ block the identity.
+Identify the splitting with that of Lemma~\ref{lem:split} for
+$s=r$. Scaling the last basis block by $t$ gives a similar
+matrix of the form $tN+A_0$ in Lemma~\ref{lem:large}, with
+$(A_0)_{22}=0$. This proves the assertion.
+\end{proof}
+
+\section{Prescribed linear part: odd deficit at least three}\label{sec:odddeficit}
+
+Suppose $n$ is even, $3\le r\le n/2$ is odd, and $r\ge r_*$.
+Subtract a scalar from $M$ so that $\rank M=r$; adding the scalar back
+only translates the spectrum. Put $s=r-1$. Since $r_*$ is even,
+$s\ge r_*$, and $n-2s\ge2$.
+
+\begin{proposition}\label{prop:odddeficit}
+Under these assumptions a complex matrix similar to $M$ can be
+combined with $S$ to have empty spectrum, except precisely when
+\[
+ S^2=-aI\quad (a>0),\qquad M=cP,\quad P^2=P,\qquad
+ |c|\ge 2\sqrt a .
+\]
+Here $M$ denotes the shifted matrix.
+\end{proposition}
+
+\begin{proof}
+We first describe the freedom in the middle block of the large
+parameter construction. Write $D=\operatorname{im}M$. Choose an
+$r$-plane $V$ complementary to $\ker M$ and disjoint from $D$:
+both conditions are nonempty open minor conditions since $2r\le n$,
+so a generic plane works. Write $M|_V:V\to D$ as an isomorphism.
+Choose $e\in D$ and a linear functional $\ell$ on $D$ with $\ell e=1$.
+Set
+\[
+ D_0=\ker\ell,\qquad V_0=(M|_V)^{-1}D_0,\qquad
+ v=(M|_V)^{-1}e.
+\]
+Choose $Y$ complementary to $D+V$. In the decomposition
+\[
+  D_0\ \oplus\ X_0\ \oplus\ V_0,\qquad
+  X_0=\C e\oplus\C v\oplus Y ,
+\]
+the last block row of $M$ vanishes, its $(1,3)$ block is an
+isomorphism, its $(2,3)$ block vanishes and its middle diagonal block is
+\[
+                      C_0=e\,\ell M|_{X_0}.
+\]
+Identify the three summands with the spaces $L,X,Z$ of
+Lemma~\ref{lem:split}, making the $(1,3)$ block the identity and
+allowing an arbitrary isomorphism $X_0\to X$. Scaling the last basis
+block by $t$ gives a representative $tN+A_0$ of the prescribed
+similarity type with $A_0$ independent of $t$. By
+Lemma~\ref{lem:large} we need only arrange that the sum of $T'=B_{22}\tau$ and
+some matrix similar to $C_0$ has empty spectrum.
+
+Unless $M|_D=cI$ with $c\ne0$, we can take $\ell Me=0$.
+Indeed, for a nonscalar restriction choose $e,Me$ independent.
+Now $C_0^2=0$, so by similarity we can make its norm arbitrarily
+small. Since $T'$ has empty spectrum and this property is open in
+finite dimensions, this settles the case. Otherwise $M^2=cM$ and
+$C_0$ is $c$ times a rank-one projection.
+
+Suppose first $S^2$ is not scalar. We claim the generic $K$ in
+Lemma~\ref{lem:split} may be taken so that
+$X=K\cap S^{-1}K$ is not $S$-invariant. Write $R=S^*$ for the real
+adjoint, antilinear, and let $U$ be a matrix of $s$ columns spanning
+$K^\perp$. Then $X^\perp$ is spanned by $[U,RU]$. Thus it suffices that
+\[
+                       \rank [U,RU,R^2U]>2s .
+\]
+To see that some such minor is not identically zero, treat $U$ and
+$\bar U$ as independent complex variables; this is an invertible
+linear change from the complexified real and imaginary parts.
+For generic $U$, the span of $U,R^2U$ contains a space $D_1$ of
+dimension $s+1$ containing $\operatorname{im}U$, because $R^2$ is
+nonscalar. Indeed, preserving every $s$-plane would force
+preservation of each line by intersecting the $s$-planes through
+that line. The projection of $\operatorname{im}R$ modulo
+$\operatorname{im}U$ has dimension
+$\min(\rank B,n-s)\ge s+2$: indeed $\dim_{\C}\ker B=h_0/2\le s$.
+Passing to the quotient by $D_1$ loses at most one more dimension.
+The columns of $RU$ can now be chosen independently in
+$\operatorname{im}R$ by varying the second set of variables,
+proving the claim.
+
+Consequently the domain $W$ of the partial antilinear map in
+Lemma~\ref{lem:completion} is proper in $X$. Modulo its largest
+invariant subspace $I$, the completion can be made a single
+negacyclic shift of positive even length $d$ with closing coefficient
+$-b^d$. In a diagonally rescaled basis this is $b$ times an antilinear
+isometry with empty spectrum. Its uniform lower bound for
+$\|(\lambda-T')x\|$ on the quotient unit sphere, minimized over
+$\lambda\in\C$, is therefore $b$ times a strictly positive constant
+depending only on $d$. Take $b$ sufficiently large. Represent $C_0$
+on $X$ by $c$ times a coordinate projection onto one of these
+quotient basis vectors, using any lifts and setting the projection
+zero on $I$. The quotient still has empty spectrum by the lower
+bound, and the restriction to $I$ is unchanged. This proves
+sufficiency in the nonscalar case.
+
+If $S^2$ is scalar, it must be real since $S$ is antilinear and
+nonzero. The case $S^2=0$ contradicts $\rank B\ge n-s>n/2$.
+For $S^2=aI$, $a>0$, the fixed real space of $S/\sqrt a$ is a real
+form of $\C^n$, so $h_{\sqrt a}=n>2s$, also impossible.
+It remains to take $S^2=-aI$ with $a>0$. Then $X$ is $S$-invariant
+and $T'=S|_X$. In a suitable complex basis this restriction is a
+sum of antilinear pairs
+$(u,v)\mapsto\sqrt a(\bar v,-\bar u)$: choose pairs successively,
+working in the quotient by the previous pairs. Put $c$ on just the
+first coordinate of the first pair. The eigenvalue equations there
+would give $|\lambda|^2+a=c\bar\lambda$, which is impossible if
+$|c|<2\sqrt a$.
+
+Finally, let $A$ be any representative of $cP$ and write
+$A=cUV$ with $VU=I_r$. Since
+$(\lambda-S)^{-1}=(\bar\lambda+S)/(|\lambda|^2+a)$, the real
+Schur complement with factors $U$ and $cV$ shows that $\lambda-A-S$ is singular exactly when
+\[
+ (|\lambda|^2+a-c\bar\lambda)I_r-cVSU
+\]
+is singular. The antilinear operator $cVSU$ in odd complex dimension
+has a real eigenvalue $\nu\ge0$: the real determinant at zero is
+nonpositive and the determinant is positive for large positive
+argument. With $\lambda=tc/|c|$, $t\ge0$, the scalar
+$t^2+a-|c|t$ attains every nonnegative value when $|c|\ge2\sqrt a$.
+This supplies the required eigenvalue for every representative.
+\end{proof}
+
+\section{Prescribed linear part: the rank-one threshold}\label{sec:rankonethreshold}
+
+When $r=1$, the rank obstruction forces $S$ itself to have empty
+spectrum. Thus $D=S^2=B\bar B$ has no eigenvalue in $[0,\infty)$:
+an eigenvector of $D$ for $a^2>0$ produces a nonzero vector fixed
+by $S/a$ by taking a suitable real or imaginary part relative to this
+involution, while a zero eigenvalue makes $S$ singular.
+For $\lambda\in\sigma(D)$, denote the two largest Jordan block
+sizes there by $d_1(\lambda),d_2(\lambda)$, inserting a zero when
+necessary. Define
+\begin{equation}\label{eq:Gammaone}
+ \Gamma(S)=\sum_{\lambda\in\sigma(D)}
+      \operatorname{Im}\sqrt{\lambda}\,
+        \bigl(d_1(\lambda)+d_2(\lambda)\bigr),
+ \qquad \operatorname{Im}\sqrt{\lambda}>0 ,
+\end{equation}
+summing over distinct eigenvalues, including both members of a
+nonreal conjugate pair.
+
+\begin{theorem}\label{thm:rankone}
+Suppose $S$ has empty spectrum and, after scalar translation,
+$\rank M=1$. Write $c=\operatorname{tr}M$. A matrix similar to $M$
+can be combined with $S$ to have empty spectrum if and only if
+$|c|<\Gamma(S)$.
+\end{theorem}
+
+The proof uses a real rational matrix estimate. For a matrix $L$
+let $\|L\|_1$ denote its trace norm, and $\|L\|$ its Euclidean
+operator norm. In the next lemma, real rational means that all
+entries are rational functions with real coefficients. For scalar
+functions the bound follows from the real-line rational Bernstein
+inequality of Borwein and Erd\'elyi \cite[Theorem 4]{BE}: multiply
+the derivative estimate by $x^2$ and pass to infinity. We need a
+trace norm estimate counting the dimensions of matrix principal
+parts, so we include a proof.
+
+\begin{lemma}\label{lem:realrational}
+Let $R(z)$ be a square real rational matrix without real poles and
+$R(z)=R_\infty/z+O(z^{-2})$ at infinity. At each upper half-plane
+pole $\eta$, let $m_\eta$ be the complex dimension of the space of
+principal parts of $R(z)h(z)$ as $h$ ranges over vector germs
+holomorphic at $\eta$. Then
+\[
+ \|R_\infty\|_1\le
+ 2\left(\sum_{\operatorname{Im}\eta>0}m_\eta\operatorname{Im}\eta\right)
+                  \sup_{x\in\R}\|R(x)\|.
+\]
+\end{lemma}
+\begin{proof}
+Cancel upper half-plane poles by elementary left factors. At any
+remaining pole $\eta$, the principal-part space contains a vector
+$v/(z-\eta)$ with $v\ne0$, by multiplication by a power of $z-\eta$.
+For the orthogonal rank-one projection $P$ onto $\C v$, left
+multiplication by
+\[
+                      I-P+\frac{z-\eta}{z-\bar\eta}P
+\]
+lowers the dimension by at least one: it induces a surjection of
+principal-part spaces killing that vector. At other upper half-plane
+points the factor is holomorphic and invertible. Hence a finite
+product $\Theta$ gives $F=\Theta R$ holomorphic in the upper
+half-plane. The matrix $\Theta$ is contractive there, unitary on
+the real axis, and
+\[
+ \Theta=I-\frac{2\ii}{z}D_0+O(z^{-2}),\qquad
+ D_0\ge0,\qquad \operatorname{tr}D_0\le
+                    \sum_\eta m_\eta\operatorname{Im}\eta .
+\]
+Put $W=\Theta\Theta^{\mathsf T}$. This symmetric contraction cannot
+have eigenvalue $-1$ at an interior point, since testing on the
+corresponding unit vector would contradict the scalar maximum
+principle and $W(\infty)=I$. Thus
+\[
+       Z=\ii(I-W)(I+W)^{-1},\qquad H=(I+W)^{-1}F
+\]
+are holomorphic in the upper half-plane. On the real axis
+$\bar W=W^{-1}$ and $F=W\bar F$, so $Z$ and $H$ are real rational
+matrices with no poles off the real axis. The symmetric matrix $Z$
+has positive semidefinite imaginary part in the upper half-plane,
+by congruence with $I-W^*W$. Hence all poles of $Z$ are simple
+with residues $-D_t$, $D_t\ge0$: apply the sign condition to the
+leading Laurent term of each real quadratic form on upper semicircles
+about a pole. The expansion at infinity gives
+\[
+                   \sum_t D_t=D_0+D_0^{\mathsf T}.
+\]
+Since $H=(I-\ii Z)F/2$ and $F$ has no real poles,
+$R_\infty/2$ is the sum of the residues $\ii D_t F(t)/2$ of $H$.
+Use $\|D_t F(t)\|_1\le\operatorname{tr}(D_t)\|R(t)\|$ to conclude.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rankone}]
+When $c=0$, the square-zero matrix $M$ can be made arbitrarily
+small by similarity. For $c\ne0$, the similarity class consists of
+all $c\,e\ell$ with $e\in\C^n$, $\ell$ complex linear and $\ell e=1$.
+Regard $e$ as the map $u\mapsto eu$ on one complex coordinate.
+For $x\in\R$ set
+\[
+               R(x)=\ell(xI-S)^{-1}e
+\]
+as a real two-by-two matrix. For $\lambda=xe^{\ii\theta}$ a phase
+change of the unknown converts the eigenvalue equation into
+$(xI-S)y=e^{-\ii\theta}c\,e\ell y$.
+Thus an eigenvalue exists for some phase at radius $|x|$ exactly
+when some unit vector $u$ of the real plane satisfies
+$|c|\,|R(x)u|=1$: the phase can take $cR(x)u$ back to $u$.
+Since $\|R(x)\|\to0$ as $|x|\to\infty$, absence of all eigenvalues is
+equivalent to
+\begin{equation}\label{eq:r1crit}
+                         |c|\sup_{x\in\R}\|R(x)\|<1.
+\end{equation}
+
+Complexify the real matrices in this transfer to define the rational
+matrix $R(z)$. The complexification of $S$ is represented in doubled
+coordinates by
+$\left(\begin{smallmatrix}0&B\\\bar B&0\end{smallmatrix}\right)$.
+Its square is $\operatorname{diag}(D,\bar D)$ with $D,\bar D$
+similar, and the operator is similar to its negative. Since $D$ is
+invertible and squaring preserves Jordan sizes away from zero, the
+Jordan sizes at $\eta=\sqrt\lambda$ are exactly those of $D$ at
+$\lambda$.
+
+We have $m_\eta\le d_1(\lambda)+d_2(\lambda)$. Indeed, project the
+two complexified input columns onto the generalized eigenspace at
+$\eta$ and let $L$ be the span of their iterates under the nilpotent
+part $N$ there. The principal parts come from applying the resolvent
+to $L$ and then the output matrix, because multiplying a resolvent
+by $z-\eta$ acts on its principal part as $N$ on the input.
+With $b=d_2(\lambda)$, the quotient $L/N^bL$ has dimension at
+most $2b$, while $\dim N^bL\le d_1(\lambda)-b$ by the Jordan
+sizes on the whole generalized eigenspace. Lemma~\ref{lem:realrational}
+and $R_\infty=I_2$ give $\sup_x\|R(x)\|\ge1/\Gamma(S)$.
+
+To attain this bound, choose a $D$-invariant space $U$ such that
+$\C^n=U\oplus SU$. For each nonreal eigenvalue pair, $S$
+interchanges the generalized eigenspaces and carries Jordan chains
+to conjugate chains. From each matched pair of chains select one
+for $U$, taking the longest at $\lambda$ and the second longest,
+if present, at $\bar\lambda$, with the rest at $\lambda$.
+At a negative real eigenvalue $\lambda$, all chain sizes occur
+in pairs. Indeed $J=S(-D)^{-1/2}$ on this primary space is
+antilinear, commutes with $N=D-\lambda I$, and $J^2=-I$; the
+inverse square root uses a finite Taylor expansion with real
+coefficients. Choose bases in pairs $v,Jv$ on
+\[
+       \ker N^j\big/\bigl(\ker N^{j-1}+N\ker N^{j+1}\bigr)
+\]
+and lift them in pairs. These are the standard Jordan chain
+generators of exact length $j$. Taking the first chain of each
+pair gives the required summand because $S=J(-D)^{1/2}$.
+Here paired bases exist by successively choosing a nonzero vector
+and its $J$-image modulo the previously chosen pairs.
+
+Let $q$ be the monic minimal polynomial of $D|_U$, of degree $d$.
+Its roots $\rho$, now repeated with their multiplicities in $q$,
+satisfy $2\sum_\rho\operatorname{Im}\sqrt\rho=\Gamma(S)$ by the
+choice of orientations. On the real line the polynomial
+\[
+        G(x)=\prod_\rho (x-\sqrt\rho)(x+\overline{\sqrt\rho})
+\]
+has modulus $|q(x^2)|$ and imaginary part $-\Gamma(S)x p(x^2)$
+with $p$ real monic of degree $d-1$, since $G(-x)=\overline{G(x)}$
+and the coefficient of $x^{2d-1}$ is $-\ii\Gamma(S)$.
+Choose $e\in U$ with minimal
+polynomial $q$ and a complex linear functional $\ell$, zero on
+$SU$, such that
+\[
+                     \ell(zI-D)^{-1}e=\frac{p(z)}{q(z)} .
+\]
+This is possible by prescribing the first $d$ Laurent coefficients
+at infinity on the independent vectors $e,De,\ldots,D^{d-1}e$;
+the fraction has denominator dividing $q$ and $\ell e=1$.
+For real $x$, the identity
+$(xI-S)^{-1}=(xI+S)(x^2 I-D)^{-1}$
+now gives $R(x)$ as complex multiplication by $x p(x^2)/q(x^2)$.
+Its norm is at most $1/\Gamma(S)$, so \eqref{eq:r1crit} proves
+the assertion.
+\end{proof}
+
+
+This completes the last case of Theorem~\ref{thm:similarity}.
+In particular, for $S^2=-aI$ with $a>0$ the two largest Jordan
+blocks at $-a$ both have size one. Thus $\Gamma(S)=2\sqrt a$,
+in agreement with the threshold in Proposition~\ref{prop:odddeficit}
+for larger odd deficits.
+
+\section{The symmetric and condiagonalizable cases}
+We return to the hypotheses that motivated the problem. For a
+symmetric $B$, let $m_0$ be its nullity and $m_+$ the largest
+multiplicity of a positive singular value (zero if none).
+For a condiagonalizable $B$ use instead the number of zeros
+and the largest multiplicity of a positive modulus among
+the diagonal entries of $P^{-1}B\bar P$.
+
+\begin{corollary}
+Under either hypothesis put
+\[
+ b=2\left\lceil \frac{\max(2m_0,m_+)}{4}\right\rceil.
+\]
+For an arbitrary complex similarity class there is a representative
+$A$ with $\sigma(A+B\tau)=\varnothing$ if and only if $n$ is even
+and each ordinary eigenspace of the class has dimension at most
+$n-b$.
+\end{corollary}
+\begin{proof}
+For symmetric $B$ we have $B\bar B=BB^*$; for condiagonalizable
+$B$ the square $B\bar B$ is similar to the diagonal of squared
+moduli. Thus \eqref{eq:h} gives $r_*=b$, and $b\ge2$.
+Neither exception in Theorem~\ref{thm:similarity} applies.
+\end{proof}
+
+For example, take $B=I$ and even $n\ge4$. Then the largest
+allowed eigenspace has dimension $2\lfloor n/4\rfloor$.
+For an invertible symmetric matrix with distinct singular values
+the bound is instead $n-2$, and a square-zero linear part of
+rank two already suffices.
+
+\section*{Verification and disclosure}
+The companion \texttt{EmptySpectrum.lean} gives a separate proof
+for the two concrete examples in Proposition~\ref{prop:example}.
+It proves the diagonal and symmetry identities for $B$, the
+non-diagonalizability and square-zero identity for $A$, and that
+every shifted real linear
+map in the first example is bijective. It transfers the empty
+spectrum conclusion to the identity coefficient by the phase
+change. The separate real-adjoint calculation and the general
+classification are paper arguments, not part of that formalization.
+
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{ALP}
+J.~F. Adams, P.~D. Lax and R.~S. Phillips,
+\href{https://doi.org/10.1090/S0002-9939-1965-0179183-6}{\emph{On matrices whose real linear combinations are nonsingular}},
+Proc. Amer. Math. Soc. \textbf{16} (1965), 318--322;
+\href{https://doi.org/10.1090/S0002-9939-1966-0201460-1}{correction},
+\textbf{17} (1966), 945--947.
+\bibitem{BE}
+P. Borwein and T. Erd\'elyi,
+\href{https://doi.org/10.1112/S0025579300011876}{\emph{Sharp extensions of Bernstein's inequality to rational spaces}},
+Mathematika \textbf{43} (1996), 413--423.
+\bibitem{HN}
+M. Huhtanen and O. Nevanlinna,
+\href{https://jot.theta.ro/jot/archive/2007-058-002/2007-058-002-001.pdf\#page=9}{\emph{The real linear resolvent and cosolvent operators}},
+J. Operator Theory \textbf{58} (2007), no.~2, 229--250.
+\bibitem{HP}
+M. Huhtanen and J. von Pfaler,
+\href{https://math.aalto.fi/reports/a463.pdf\#page=20}{\emph{The real linear eigenvalue problem in $\C^n$}},
+Helsinki University of Technology, Institute of Mathematics Research
+Reports A463, Espoo, 2003.
+\end{thebibliography}
+\end{document}

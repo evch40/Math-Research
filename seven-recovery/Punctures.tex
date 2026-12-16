@@ -1,0 +1,603 @@
+% Standalone source. Compile twice with pdfLaTeX.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.23in,textheight=9.25in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two-coordinate recovery in zero-error codes for the seven-cycle complement},
+ pdfauthor={Evyavan Choudhary},pdfsubject={Zero-error coding and erasure recovery}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z/7\mathbb Z}
+\newcommand{\Y}{\overline{C_7}}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\sz}[1]{\lvert #1\rvert}
+\widowpenalty=8000
+\clubpenalty=5000
+\makeatletter
+\renewcommand{\@settitle}{%
+ \begin{center}\large\bfseries\@title\end{center}}
+\renewcommand{\@setauthors}{%
+ \begin{center}\normalsize\scshape\authors\par
+ \vspace{3pt}\normalfont\small\itshape Georgia Institute of Technology
+ \end{center}}
+\makeatother
+\begin{document}
+\title[Two-coordinate recovery]{Two-coordinate recovery in zero-error codes\\ for the seven-cycle complement}
+\author[E. Choudhary]{Evyavan Choudhary}
+\date{December 2026}
+\keywords{zero-error coding, puncturing, odd antihole, strong power, erasures}
+\begin{abstract}
+We study zero-error codes for the complement of the seven-cycle under
+the additional requirement that every two raw symbols determine the
+message. In four coordinates the unrestricted optimum of $17$ is still
+attainable, in exactly seven isometry classes. In five coordinates the
+restricted maximum is exactly $28$: four parallel affine lines
+attain it, and a combination of nested window and path-cover
+arguments excludes $29$. Thus the extra requirement costs at
+least eight messages relative to unrestricted codes. We also obtain
+a local constraint without the extra requirement.
+Every putative $39$-word code in five coordinates has at least $25$
+full four-coordinate sections, and at most one of them can have
+two-coordinate recovery. The proofs use finite enumerations, including
+a path obstruction for disjoint sections and an alignment test for
+sections on different axes.
+\end{abstract}
+\maketitle
+
+\section{Codes, erasures and maximal sections}
+Write $Y=\Y$ and identify its vertices with $F=\Z$. Two words in
+$F^d$ \emph{separate} if they differ by $1$ or $-1$ in at least one
+coordinate. A \emph{code} is a set of pairwise separating words, or
+equivalently an independent set in $Y^{\boxtimes d}$. Put
+$\alpha_d=\alpha(Y^{\boxtimes d})$. We require, in addition, that
+any two positions recover the original message: no two words agree
+in two or more coordinates. We call this property
+\emph{pair-injectivity} and denote the largest size of such a code
+by $M_d$ for $d\ge 2$. It is the Hamming distance requirement
+$d_{\rm min}\ge d-1$. Recovery here is from two unerased \emph{input}
+symbols; we do not require that the two symbols also separate the
+messages in the channel.
+
+We use the known values
+$(\alpha_1,\ldots,\alpha_4)=(2,4,8,17)$; see
+\cite[Section~9]{Tomar}. In particular, $\alpha_4\le17$ uses
+Tomar's computer-assisted exclusion of $18$ \cite[Theorem~9.2]{Tomar};
+the window count alone would only give $18$. Our enumeration
+supplies the matching construction and excludes $18$ independently
+in the pair-injective case. Thus the restricted optima below
+use only $\alpha_3=8$, for which an elementary proof and formal
+certificate appear in \cite{Three}. The fifth power has
+$36\le\alpha_5\le39$, with a construction in
+\cite[Claim~1]{Mergen}; see also \cite[Question~10.7(b)]{Tomar}
+for the lower-bound problem. We ask whether messages can be encoded
+at comparable sizes with erasure recovery, and how often this can
+happen locally at the unrestricted upper endpoint.
+
+\begin{theorem}\label{t:main}
+We have $M_4=17$ and $M_5=28$. Up to coordinate permutations
+and independent dihedral isometries of the seven letters, there are
+exactly seven pair-injective four-coordinate codes of size $17$.
+Five have trivial stabilizer; the other two have cyclic stabilizer of
+order eight, acting with orbit lengths $1,8,8$.
+\end{theorem}
+
+Select an axis, called the \emph{pivot}, and three letters
+$\{a,a+2,a+4\}$. Restrict the code to these letters on the pivot,
+then drop that coordinate. The resulting \emph{section} has no
+repeated rows and is a code, as none of the three letters separates
+from either of the other two. A four-coordinate section of size
+$17$ is \emph{full}. We count sections by their defining pivot and
+triple, not by the resulting unlabelled set.
+\begin{theorem}\label{t:local}
+Every $39$-word code in $F^5$ has at least $25$ full sections.
+At most one of its full sections is pair-injective.
+\end{theorem}
+Consequently at least $24$ full sections must each contain two
+words agreeing on two of their four coordinates. The pairs need not
+be distinct from section to section. Separately, by
+Theorem~\ref{t:main}, after deleting any ten messages from a code
+of size $39$, some two of the remaining messages still agree on
+two coordinates. Neither theorem decides the value of $\alpha_5$.
+
+\subsection{The window count}
+It helps to use \emph{indices} on the pivot: index $i$ denotes the
+actual letter $2i$ modulo $7$, so pivot separation means an index
+difference of $\pm3$. Let $C_i$ be the set of suffixes at index
+$i$, $n_i=\sz{C_i}$ and $N=\sum_i n_i$. When we write
+\[
+ (C_0,C_1,\ldots,C_6)=(A,B,C,D,E,F',H),
+\]
+the prime on $F'$ distinguishes this class from the alphabet.
+Use cyclic indices throughout. The seven sections are precisely the
+windows $W_i=C_i\cup C_{i+1}\cup C_{i+2}$, each a disjoint union.
+For any upper bound $t$ on their sizes, the deficits
+$d_i=t-\sz{W_i}$ obey
+\begin{equation}\label{eq:count}
+ \sum_i d_i=7t-3N,\qquad n_i=N-2t+d_{i+1}+d_{i+4}.
+\end{equation}
+The second equality follows by covering every index except $i$
+with two disjoint windows. In particular $3\alpha_d\le
+7\alpha_{d-1}$. At $(N,t)=(39,17)$ every frequency is between $5$
+and $7$ and at least five windows per pivot are full. At
+$(17,8)$ every frequency is between $1$ and $6$ and at least two
+windows are full.
+
+\section{The atlas in four coordinates}\label{s:atlas}
+All computations use integers and finite sets. Here and below,
+the code files supply reproducible exhaustive checks; the proofs
+explain the coverage of the searches. Coordinates in printed words
+are actual letters, not indices.
+
+\subsection{Anchors}
+We first enumerate pair-injective codes of size $6$, $7$ or $8$ in
+$F^3$. Translate a member to $000$, and build increasing lists by
+adjoining at each step any greater word which separates from, and
+agrees in at most one position with, every word already chosen.
+Retain a prefix only if its sorted list is least among its images
+under translations, sign changes and permutations. It is enough
+to try translations taking a member to zero. This pruning is safe:
+if a prefix of the least image could be decreased, the corresponding
+number of smallest words in the transformed full set would be no
+greater than the decreased prefix. The three inventories have
+$27\,095$, $25\,253$ and $6\,223$ representatives, respectively.
+
+\subsection{Extension and isometry}
+In a $17$-word code in $F^4$, fix a leading coordinate and take a
+full three-coordinate section with the actual leading letters
+$0,2,4$. Among the dihedral relabellings for which those letters
+give a full section, retain a lexicographically largest frequency
+vector in actual letter order. Equation~\eqref{eq:count} gives
+$38$ possibilities after this normalization: the counts range from
+$1$ to $6$, sum to $17$, and the seven window sums are at most $8$.
+The eight suffixes form one of the size-eight anchors, up to suffix
+isometry. Assign the leading letters to them in every way respecting
+pair-injectivity: within a fixed leading letter no suffix position
+can agree. There are $377\,442$ assignments and $868\,416$ matching
+assignment--profile pairs.
+
+For each remaining leading letter $1,3,5,6$, maintain the set of
+suffixes consistent with the selected words. The rule for suffixes
+$u,v$ at actual letters $a,b$ is
+\begin{equation}\label{eq:rule}
+ \#\{j:u_j=v_j\}+\mathbf1_{a=b}\le1,\qquad
+ u,v\text{ separate or } a-b=\pm1 \pmod 7.
+\end{equation}
+Choose a nonempty quota with a smallest candidate pool, try each
+possible next suffix, and intersect the pools with its compatibility
+sets. Choose in increasing order within each letter. If a pool
+contains fewer words than needed, that branch ends. This leaves
+$25$ completions before isometry reduction.
+
+Canonicalization as above, now on four coordinates, gives the
+following entire atlas. Each line is one code.
+\begin{center}
+\scriptsize
+\begin{verbatim}
+  1   0000 0111 0236 0362 1056 1335 1604 2150 2301 2426 3041 3123 4460 5210 6255 6542 6616
+  2   0000 0112 0236 1344 1422 1503 1651 2046 2133 2624 3363 3441 4015 4643 5210 6554 6632
+  3   0000 0112 0236 1344 1422 1503 1651 2046 2153 2624 3363 3441 4015 4643 5210 6554 6632
+  4   0000 0112 0236 1344 1422 1505 1651 2046 2133 2624 3363 3441 4015 4643 5210 6554 6632
+  5   0000 0112 0236 1344 1422 1505 1651 2046 2153 2624 3363 3441 4015 4643 5210 6554 6632
+  6   0000 0112 0264 0625 1044 1405 1550 1662 2124 2206 3056 3604 4331 5065 5613 6463 6545
+  7   0000 0122 0246 1424 1541 1665 2143 2260 2312 3510 3634 4351 4436 5031 5653 6455 6502
+\end{verbatim}
+\end{center}
+For each representative, count all signed permutations followed
+by a translation sending a member to zero which preserve the
+set. The first five counts are one; in each of the remaining cases
+the count is eight and some such map acts by two eight-cycles
+and a fixed point. Thus the group is cyclic in those cases, and
+the number of labelled sets is
+$14^4\cdot4!\,(5+2/8)=4\,840\,416$. To exclude $18$ without Tomar's fourth-power computation, delete
+one word of a putative pair-injective example and map the remaining
+seventeen to a listed representative. For each of the seven lists
+we check all $7^4$ possible extra words against the list; none
+can be adjoined. This proves the four-coordinate assertions.
+
+\section{The fifth power with recovery}
+Take the words
+\[
+ r+u(0,1,1,2,3),\qquad u\in F,\quad
+ r\in\{00000,11630,25210,63420\}.
+\]
+All $\binom{28}{2}=378$ pairs separate and have at most one
+agreement, as checked directly in the accompanying code and Lean
+certificate. The companion paper \cite[Theorem~1.1]{Heavy}
+gives a structural verification and proves uniqueness among
+translation-periodic examples of this size.
+
+For the upper bound it suffices, by heredity, to exclude $29$ words.
+Choose a largest window over all axes. By \eqref{eq:count} it has
+size $t\ge13$. Deleting one coordinate preserves pair-injectivity,
+so $t\le M_4=17$. We first treat $14\le t\le17$. By relabelling
+we can take it to be $W_0$. Within this section choose another axis
+and window, again of largest possible size $k$. Then
+$\lceil 3t/7\rceil\le k\le8$. Use the actual letters $0,2,4$ on this
+second axis for the inner window, with the same lexicographic
+frequency convention as in Section~\ref{s:atlas}.
+
+\subsection{A grid with no repeated cells}
+The $t$ words occupy a grid of three rows (first-axis labels) and
+seven columns (second-axis letters). Each cell contains at most
+one word by pair-injectivity, and its last three letters form its
+\emph{payload}. The $k$ occupied cells of columns $0,2,4$ have
+pairwise separating payloads, also pair-injective. Hence we may
+place one of the three-dimensional anchors in these cells.
+Enumerate all such occupied subsets of the $3$-by-$3$ inner grid
+and all assignments of anchor words. The three row names can be
+withheld until the grid is finished: their letters never separate
+from one another. Sort their inner occupancy masks in decreasing
+order, breaking ties of nonempty masks by increasing payload in
+the first common occupied column.
+
+The other twelve cells receive $t-k$ words. Enumerate occupied
+subsets with the prescribed column convention and with row sums
+at least $29-2t$ by \eqref{eq:count}. A pair of payloads may agree
+in at most one position, or none if their rows or columns agree;
+they must separate unless the columns already separate. Fill the
+selected cells, always branching on a smallest remaining pool of
+compatible payloads. Check that no payload coordinate has a
+larger window than $k$. For $(t,k)=(14,6)$, each window on each
+payload coordinate must already be full since $3t=7k$, so every
+symbol occurs exactly twice on that coordinate. We may impose
+this cap during extension.
+
+In the order
+\[
+ (17,8),\ (16,8),\ (16,7),\ (15,8),\ (15,7),\
+ (14,8),\ (14,7),\ (14,6)
+\]
+the counts of accepted grid assignments, before the outer extension,
+are respectively
+\[
+ 0,\quad 5,\quad 0,\quad 1\,764,\quad 4\,917,\quad
+ 337\,362,\quad 4\,808\,085,\quad 80\,778.
+\]
+These are search counts, not isometry-class counts.
+
+\subsection{Completing the pivot}
+Try all assignments of the three rows to $A,B,C$, up to reversal
+of the pivot fixing index $1$. Assign quotas in $\{0,\ldots,7\}$
+to $D,E,F',H$, summing to $29-t$, and retain only those for
+which every pivot window has size at most $t$. The cap seven
+holds because the first two symbols determine the word. Each new
+suffix must agree in at most one position with each grid suffix.
+The classes from which it must also separate in the suffix are
+\[
+ D:B,C;\qquad E:C;\qquad F':A;\qquad H:A,B.
+\]
+These are just the cross pairs whose index difference is not
+$\pm3$. Among the four new classes, suffix separation is required
+except between $D$ and $H$; within any class no agreement is
+permitted. Use \eqref{eq:rule} to update the pools, choosing an
+unfilled class of smallest slack (pool size minus quota) and
+branching in increasing order within it. No assignment completes.
+
+\subsection{The balanced case \texorpdfstring{$t=13$}{t=13}}
+By \cite[Theorem~1.2]{Heavy}, no letter occurs six or seven times
+in a single coordinate. Every frequency is at least three by
+\eqref{eq:count}, and some letter on each axis occurs five times
+since $29>7\cdot4$. For this subsection only, use the convention
+of \cite{Heavy}: write the seven suffix classes in \emph{actual
+letter order}, from $0$ to $6$, as
+\[
+ S,\ P,\ A,\ B,\ C,\ D,\ Q.
+\]
+We may translate and reflect the pivot to achieve $\sz S=5$ and
+one of these five size patterns for $A,B,C,D$:
+\begin{equation}\label{eq:five}
+ 4444,\qquad4434,\qquad4543,\qquad5533,\qquad5433.
+\end{equation}
+For an explicit enumeration, let $\delta_i$ be the deficit from
+$13$ on letters $i,i+2,i+4$. Write $m_i$ for the actual frequency.
+Loop over $\delta\in\{0,1,2\}^7$ of sum four, forming
+$m_i=3+\delta_{i+1}+\delta_{i+2}$. Skip a vector if some
+$m_i>5$. In each remaining vector some $m_i=5$ has a sign
+$\varepsilon=\pm1$ for which the four entries
+$m_{i+j\varepsilon}$, $j=2,3,4,5$, appear in \eqref{eq:five}.
+This is the same coverage test verified in \texttt{WindowProfiles.lean}.
+
+\subsection{Five-row anchors}
+Each of the four suffix columns of $S$ is injective on its five
+rows. Translate and reflect its two missing letters to $\{0,h\}$
+for $h\in\{1,2,3\}$. The remaining symmetry of the column is
+$x\mapsto h-x$. Hence the ordered column has $3\cdot5!/2=180$
+forms. We keep actual columns, not just their graphs of separated
+pairs: when $h=3$, the two disjoint paths have independent
+reversals as abstract graphs, but only their simultaneous reversal
+is induced by this dihedral stabilizer.
+
+Generate nondecreasing lists of four such columns, with repetition
+allowed. Retain lists whose four separation graphs cover all ten
+pairs of rows. For canonicalization, permute the five rows in
+all $120$ ways, minimize each column under its reflection, and
+sort the columns. Keep a list only when least in its orbit.
+The same pruning applies to prefixes by the argument in
+Section~\ref{s:atlas}. The result is $22\,951$ anchors.
+
+\subsection{Two extensions in opposite directions}
+Call two suffixes \emph{weakly compatible} if they have at most
+one agreement. For \emph{strong compatibility} require in addition
+that they separate. Within a single class we require separation
+and no agreements. The classes $A,B,C,D$ all lie in the common
+strong neighborhood of $S$, containing at most $278$ rows.
+Among distinct classes in this group the only strong requirements
+are $AC,AD,BD$; all remaining cross pairs must be weakly
+compatible.
+
+Enumerate $A$ in increasing order, of size $a\in\{4,5\}$. The
+common strong neighborhood of $S$ and a prefix of $A$ of size
+$j$ contains all unassigned rows of $A,C,D$, hence at least
+$11-j$ rows. When $A$ is complete, call this neighborhood $X$.
+Each potential member of $C\cup D$ needs at least $10-a$ weak
+neighbors there and two within-class neighbors, since
+$\sz C+\sz D\ge11-a$ and each size is at least three.
+Delete vertices failing either test; when $a=4$ we need also at
+least four surviving vertices with at least three within-class
+neighbors before or at their tests. These deletions cannot affect
+a feasible assignment.
+
+In $X$, choose an internally valid set $U$ of size $8-a$ and
+then an internally valid triple $V$ weakly compatible with $U$.
+For $a=5$ take $D=U,C=V$ and try $B$ of size four and five.
+For $a=4$ use the following possibilities:
+\begin{itemize}
+\item $D=U,\ C=V,\ \sz B=4$;
+\item $D=V,\ C=U,\ \sz B=5$;
+\item $D=U,\ C=V\cup\{x\},\ \sz B=4$, where $x$ is smaller
+than all members of $V$.
+\end{itemize}
+In the last case $x\in X$ must also be weakly compatible with $U$
+and internally compatible with $V$. These are precisely the
+choices required by \eqref{eq:five}. Use the specified strong,
+weak and within-class rules for $B$.
+
+This leaves $178\,218$ ordered quadruples. The pools for $P,Q$
+must be weakly compatible with $S$ and with $A,D$, respectively,
+and strongly compatible with every other filled class.
+Reject when either has size less than three or their union has
+fewer than $24-\sz A-\sz B-\sz C-\sz D$ elements.
+This leaves $1\,543$ tests. Within each pool enforce the
+within-class rule and between them enforce strong compatibility.
+As in \cite{Heavy}, branch on inclusion or exclusion of a member
+of the smaller nonempty pool, requiring only the combined number
+of further rows. This search uses $9\,266$ recursion calls and finds no
+extension, even without the other
+quota constraints. This completes the proof of Theorem~\ref{t:main}.
+
+\section{Two full windows on one pivot}\label{s:two}
+For the remainder assume $N=39$. We no longer impose recovery on
+the whole code. For a set $U$ of suffixes write $\nn(U)$ for all
+suffixes separating from every member of $U$.
+
+\begin{lemma}\label{l:twins}
+On a fixed pivot at most two suffixes occur more than once.
+Each such suffix occurs exactly twice and separates from every
+other distinct suffix.
+\end{lemma}
+\begin{proof}
+The pivot letters of identical suffixes must be adjacent on the
+cycle, so have no common neighbor. In particular no third copy
+is possible, and every other suffix must separate from the
+repeated one. Delete both copies of all $p$ repeated suffixes.
+Each window on the remaining rows can have the $p$ suffixes
+adjoined, and hence has size at most $17-p$. Summing gives
+$3(39-2p)\le7(17-p)$.
+\end{proof}
+
+Suppose that two full sections on this pivot are pair-injective.
+After rotating and possibly reversing it, write them as $S=W_0$
+and $T=W_j$ with $j=1,2,3$. Fix $S$ in atlas position. Enumerate
+$T$ as an arbitrary isometric image of any atlas entry. For a
+signed permutation $g$ of a representative $T_0$, the intersection
+size after translation by $b$ is the multiplicity of $b$ in
+$\{u-gv:u\in S,v\in T_0\}$, taken as a multiset. This permits a
+quick filter and deduplication of positions for $j=1,2$.
+
+\subsection{The quota test}
+Several steps below require a separating subset $R$ of a given
+pool, with $\sz R=r$ and lower quotas
+$\sz{R\cap U_h}\ge b_h$. In particular each suffix symbol at each
+position needs enough further occurrences to reach five, counting
+the known rows \emph{with multiplicity}. Some additional quotas
+may overlap, so they are only necessary tests, not a reconstruction
+of the missing classes.
+
+Reject if the pool is too small for the remaining size or for any
+quota, or if the sum of the positive remaining digit quotas on
+one coordinate exceeds the remaining size. Choose an unmet quota
+with fewest available hits, or the whole pool if none remains.
+Branch on the earliest word selected from the chosen set, removing
+earlier hits of \emph{that set only}. Retain all other candidates
+separating from the chosen word and decrement every quota it hits.
+This covers every feasible subset: one of its members must be the
+first hit in the chosen set. No rule requires that a word meeting
+several quotas be assigned to just one of them.
+
+\subsection{Offset one}
+Here $S=ABC$ and $T=BCD$, with concatenation denoting unions
+of classes. Write $J=S\cap T$, $m=\sz J$ and $P=A\cap D$.
+Then $J=B\cup C\cup P$, disjointly, and
+\[
+ a=\sz A=\sz D=17-m+\sz P,\qquad
+ \sz{EF'H}=22-a.
+\]
+In particular $m\ge10$. The last window separates from $P$ by
+Lemma~\ref{l:twins}, so $22-a+\sz P\le17$, giving $m\le12$.
+For each position in this range choose $P\subseteq J$ of size at
+most two, and partition the rest of $J$ into $B,C$, imposing the
+frequency bounds. The other classes at hand are determined by
+$A=(S\setminus J)\cup P$, $D=(T\setminus J)\cup P$.
+
+The suffixes of $E,F',H$ belong respectively to
+\[
+ X=\nn(CD),\qquad Y'=\nn(AD),\qquad Z=\nn(AB).
+\]
+The window $R=EF'H$ of size $r=22-a$ needs five hits in each
+of these sets. Moreover $\sz H\le\sz C$ and $\sz E\le\sz B$
+by comparing $HAB$ and $CDE$ to the full windows. Thus we impose
+\[
+ \sz{R\cap(X\cup Y')}\ge r-\sz C,\quad
+ \sz{R\cap(Y'\cup Z)}\ge r-\sz B,\quad
+ \sz{R\cap(X\cup Z)}\ge10.
+\]
+There are $70$ positions and $750\,456$ partition tests. The
+quota search reaches depth ten but not eleven; $r\ge15$.
+
+\subsection{Offset two}
+Now $S=ABC$ and $T=CDE$. Their common part is $J=C\cup P$,
+where $P$ consists of suffixes repeated between the two sides
+outside $C$. Hence $5\le m=\sz J\le9$. Put
+\[
+ U=S\setminus J,\quad V=T\setminus J,\quad
+ B_0=B\setminus J,\quad D_0=D\setminus J.
+\]
+The sets $B_0,D_0$ separate completely from one another. For each
+choice of these two subsets and $P\subseteq J$ with $\sz P\le2$,
+require $5\le c=m-\sz P\le7$ and require
+$B_0,U\setminus B_0,D_0,V\setminus D_0$ to have sizes between
+$5-\sz P$ and $7$. The remaining window fragment $F'H$ is a
+separating set of size $5+c$ and needs at least five members
+in each of
+\[
+ \nn((U\setminus B_0)\cup V\cup P),\qquad
+ \nn(U\cup(V\setminus D_0)\cup P).
+\]
+Indeed $F'$ requires suffix separation from $A,D,E$ and $H$
+from $A,B,E$, and repeated suffixes in $P$ force separation
+regardless of their allocation. For frequency quotas the known
+rows are precisely the multiset sum of $S,V,P$. From $2\,383$
+placements the size and pool filters give $15\,197\,144$ quota
+tests, none reaching depth four.
+
+\subsection{Offset three: a path obstruction}
+Here $S=ABC$ and $T=DEF'$, and $\sz H=5$. Make a bipartite graph
+on the two lists, joining rows that do \emph{not} separate in the
+suffix. Such a pair must separate on the pivot, so every edge
+runs between consecutive classes of the following path:
+\[
+ C\ \text{---}\ F'\ \text{---}\ B\ \text{---}\
+ E\ \text{---}\ A\ \text{---}\ D .
+\]
+In particular each pair in $C\times D$ is \emph{far}: not joined
+by any walk of length one or three. This remains true for the
+bipartite lists even if a suffix occurs on both sides.
+
+For each placement enumerate every subset $L_0\subseteq S$ of
+size $5$, $6$ or $7$. Let $R$ be all rows of $T$ far from every
+member of $L_0$. Whenever $\sz R\ge5$, let $L$ be the rows of
+$S$ far from every member of $R$. Deduplicate by $R$ within the
+placement. The choice $L_0=C$ ensures $C\subseteq L$ and
+$D\subseteq R$. As $H$ must separate in the suffix from $A,B,E,F'$,
+a necessary condition for some such rectangle is
+\begin{equation}\label{eq:far}
+ \sz{\nn\big((S\setminus L)\cup(T\setminus R)\big)}\ge5.
+\end{equation}
+
+This time all $7^2\cdot 2^4\cdot4!\cdot7^4=45\,177\,216$
+placements, including multiplicities, are counted. Reject if any
+suffix symbol already occurs more than seven times in a position,
+or if the total deficit to five there exceeds five. Enforcing also
+$\sz{S\cap T}\le2$ leaves $27\,940\,151$ placements. They give
+$72\,913$ distinct-rectangle tests with multiplicities across
+placements; not one passes \eqref{eq:far}. This excludes the
+last same-pivot offset.
+
+\section{Full sections on different pivots}
+Let the pivots be $x,y$, both in index notation, and take
+$\{0,1,2\}$ for both windows. The full section $S$ for $x$
+records $(y,z)$, and that for $y$, denoted $T$, records $(x,z)$,
+where $z\in F^3$ uses actual letters. Each section is in the
+atlas up to isometry. Pair-injectivity within each section makes
+the payload $z$ alone unique there. Thus both lists must agree
+exactly on the set of payloads of their \emph{inner} rows, those
+with both pivot indices in $\{0,1,2\}$.
+
+\subsection{Alignment}
+For each representative choose which of the four coordinates is
+the recorded pivot, and a cyclic origin $a$, then replace its
+actual letter $b$ by index $4(b-a)\bmod 7$. A reversed choice of
+orientation can be absorbed by reflecting that pivot globally
+about index $1$, preserving the inner window. This does not
+change the other section's recorded data: there the same pivot is
+the deleted coordinate. Thus we can do this independently on
+the two pivots. There are $196$ templates, each with
+$5\le k\le8$ inner rows, by direct count.
+
+Use the payload frame of the first template and order the two
+template choices by swapping pivots if needed. To align the second,
+try all $48$ signed permutations of its payload axes and all
+translations taking its first inner payload to one of the first
+template's inner payloads. Retain only exact matches of inner
+sets and remove identical aligned second lists for each first
+template. The $399$ resulting placements specify the $k$ inner
+rows completely: both pivot letters are read off by payload.
+
+\subsection{Restoring the missing symbols}
+Every other row of $S$ needs $x\in\{0,1,2\}$, and every other
+row of $T$ needs $y\in\{0,1,2\}$. Within either list separation
+is automatic. Across the two outer lists a pair with nonseparating
+payloads must have index difference $\pm3$ on at least one pivot.
+Try all assignments by branching on a smallest remaining domain,
+updating the opposite domains by this rule. For each inner pivot
+symbol require that its eventual frequency can be between five
+and seven: count both positions forced to use it and positions
+still able to use it.
+
+There are $r=39-(34-k)=5+k$ further rows. Before assignment,
+apply the suffix frequency cap seven and total deficit bound
+$r$ to the payload counts already known. During assignment
+intersect the pool of $4\cdot4\cdot343$ possible further rows,
+with both indices outside $\{0,1,2\}$, with the sets separating
+from each known row. At completion run the quota test on this
+pool for $r$ pairwise separating rows. Require all active symbol
+counts to reach five and remove candidates using any symbol whose
+count has reached seven. The $12\,672\,752$ complete assignments
+give no branch reaching depth seven, whereas $r\ge10$. Together
+with Section~\ref{s:two} this proves Theorem~\ref{t:local}.
+
+\section*{Computational scope}
+The standalone file \texttt{Punctures.cpp} checks the $28$ words,
+generates the four-coordinate atlas, computes the stabilizers and
+performs all four two-section tests. The independent executable
+\texttt{LargeWindows.cpp} generates its own three-coordinate anchors
+and excludes $29$ words with recovery for $t\ge14$.
+For $t=13$, \texttt{HeavyLetter.cpp} from \cite{Heavy} handles
+the frequencies six and seven; \texttt{FiveLetters.cpp} handles
+the remaining cases. All enumerate using
+integer masks and bit sets with no optimization oracle or
+floating-point decisions. The counts in this paper are replay
+checkpoints, not substitutes for the exhaustive tests. These
+searches are not formally verified. In Lean, \texttt{AtlasMaximal.lean}
+checks the seven representatives and excludes all single-row
+extensions of each. The conclusion for all pair-injective
+four-coordinate codes is conditional on coverage by the atlas.
+The companion files \texttt{Recovery.lean} and
+\texttt{WindowProfiles.lean} verify the construction and the
+finite frequency reductions, respectively.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Heavy}
+E.~Choudhary, \emph{Translation periods and heavy letters in
+two-symbol recovery}, companion paper and verification files, 2026.
+\bibitem{Three}
+E.~Choudhary, \emph{The third power of the seven-cycle complement},
+\href{https://github.com/evch40/Math-Research/blob/6c74d5bddde0a9fb78c486ea1efd9e3a268fa30c/seven-symmetry/Lean/ThirdPower.lean}{Lean certificate \texttt{ThirdPower.lean}},
+theorem \texttt{three\_uses\_exact}, 2026.
+\bibitem{Mergen}
+G.~Mergen, \emph{Agentic Information Theory},
+\href{https://github.com/gokhanmergen/agentic-information-theory/blob/85005a0db7a583c37608e858aaf448c5af6b8004/attempts/shannon-capacity-odd-cycle-complements/2026-12-14-codex-scheduled.md}{Shannon capacity of odd cycle complements},
+December 14, 2026, GitHub commit \texttt{85005a0db7a5}, Claim~1.
+\bibitem{Tomar}
+T.~S.~Tomar, \emph{Euclidean prices for tensors and graphs},
+\href{https://hexagonmath.org/pdf/2612.00226v5}{Hexagon preprint 2612.00226v5},
+2026, Section~9 and Question~10.7.
+\end{thebibliography}
+\end{document}

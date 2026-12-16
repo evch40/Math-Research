@@ -1,0 +1,282 @@
+% Compile twice with pdfLaTeX. Companions: HeavyLetter.cpp, Recovery.lean and WindowProfiles.lean.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.23in,textheight=9.25in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Translation periods and heavy letters in two-symbol recovery},
+pdfauthor={Evyavan Choudhary},pdfsubject={Zero-error coding and the complement of the seven-cycle}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Y}{\overline{C_7}}
+\newcommand{\sz}[1]{\lvert #1\rvert}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\F}{\mathbb Z/7\mathbb Z}
+\newcommand{\un}{\mathbin{\dot\cup}}
+\widowpenalty=8000
+\clubpenalty=5000
+\makeatletter
+\renewcommand{\@settitle}{\begin{center}\large\bfseries\@title\end{center}}
+\renewcommand{\@setauthors}{\begin{center}\normalsize\scshape\authors\par
+\vspace{3pt}\normalfont\small\itshape Georgia Institute of Technology\end{center}}
+\makeatother
+\begin{document}
+\title[Translation periods and heavy letters]{Translation periods and heavy letters\\ in two-symbol recovery}
+\author[E. Choudhary]{Evyavan Choudhary}
+\date{December 2026}
+\keywords{zero-error coding, erasure recovery, translations, cycle complements}
+\begin{abstract}
+We construct a five-use zero-error code for the complement of the
+seven-cycle with $28$ messages, each determined by any two input
+symbols. Up to isometry it is the only code with these properties,
+at least $28$ messages and a nonzero translation period.
+We also obtain a restriction without assuming any symmetry. In a
+$29$-word code with two-symbol recovery and at most $13$ words in
+each three-letter window, no letter can occur six times in a
+coordinate. The latter result uses a finite search over edge covers
+by Hamiltonian paths and cycles.
+\end{abstract}
+\maketitle
+
+\section{Two structural results}
+Work in $F=\F$ throughout. Two words \emph{separate} when their
+difference has a coordinate equal to $1$ or $-1$. A zero-error
+code for $\Y$ in five uses is a set in $F^5$ whose members
+pairwise separate; this is independence in the fifth strong
+power of $\Y$. We impose the additional requirement of
+\emph{two-symbol recovery}: knowing any two of the five input
+symbols determines the message. Equivalently, two distinct words
+agree in at most one coordinate. We call such codes
+\emph{pair-injective}.
+
+The unrestricted five-use question is studied in
+\cite[Sections~9--10]{Tomar}; for an unrestricted code with
+$36$ words see \cite{Mergen}. We consider the smaller class with
+recovery. Isometries here are translations, coordinate permutations
+and independent changes of sign. A translation period of a code
+$C$ is a vector $g$ such that $C+g=C$.
+
+\begin{theorem}\label{t:period}
+The four cosets of $\langle 01123\rangle$ with representatives
+\begin{equation}\label{eq:four}
+ 00000,\qquad 25210,\qquad 63420,\qquad 11630
+\end{equation}
+form a pair-injective code of size $28$. Up to isometry this is the
+only pair-injective code of size at least $28$ with a nonzero
+translation period.
+\end{theorem}
+
+For $u\in F$ a \emph{window} retains every word whose letter on one
+specified axis lies in $I_u=\{u,u+2,u+4\}$. Write $t$ for the largest
+window over all axes and choices of $u$. Since each word belongs to
+three of the seven windows on an axis, $29$ words require $t\ge13$.
+
+\begin{theorem}\label{t:heavy}
+In any pair-injective code with $29$ words and $t=13$, every
+letter frequency on every axis is between three and five.
+\end{theorem}
+
+Theorem~\ref{t:heavy} treats the cases of a heavy letter in the
+minimum possible window regime. It does not address larger $t$ or
+exclude a code whose frequencies are all between three and five.
+Both results concern two-symbol recovery; neither is an upper bound
+of $28$ for unrestricted zero-error messages.
+
+\section{Proof of Theorem~\ref{t:period}}
+Fix a nonzero period $g$. The code is a union of full affine lines
+parallel to $g$, each containing seven words. To have recovery on
+one line, $g$ has at most one zero entry. To separate all pairs on
+that line, the nonzero entries must represent all three classes
+of $F^\times/\{\pm1\}$. Conversely these conditions suffice on one
+line. Multiplication by a common nonzero scalar does not change the
+line direction and cyclically permutes the three classes. Thus up to
+isometry we need only treat
+\[
+ g=(1,1,r,2,3),\quad r=1,2,\qquad\hbox{or}\qquad
+ g=(0,1,1,2,3).
+\]
+For example, with no zero and multiplicities $2,2,1$ make the
+singleton class the class of $3$.
+
+Choose representatives with fifth entry zero. If their difference
+is $v=(a,b,c,d,0)$, the differences between words on the two lines
+are precisely $v+\lambda g$ for $\lambda\in F$. For each nonzero
+slope $g_i$, write $p_i=-v_i/g_i$. Its coordinate vanishes at
+$\lambda=p_i$ and supplies a separation at
+$\lambda=p_i\pm g_i^{-1}$. Consequently the centers $p_i$ must be
+distinct. If no fixed coordinate supplies separation, the indicated
+pairs of points must cover $F$.
+
+\subsection{All slopes nonzero}
+The fourth entries of representatives cannot agree, since their
+fifth entries agree already. We claim they cannot differ by $\pm3$.
+Reverse the pair if necessary so $d=3$. The last two centers are
+$2$ and $0$, and their pairs cover $\{2,5,6\}$. It remains to cover
+$\{0,1,3,4\}$.
+
+A unit slope with center outside $\{0,2\}$ covers at most one of
+the four remaining points and cannot cover $1$. Thus $r=2$ and
+the third center must cover $1$ and a second remaining point. The
+possible centers for $1$ are $4$ and $5$, supplying $\{0,1\}$ and
+$\{1,2\}$, respectively. Only $4$ qualifies. But then no remaining
+unit slope can cover $3$, since centers $2,4$ have both been used.
+This proves the claim. The fourth entries now form an independent
+set in the seven-cycle with step $3$, so there are at most three
+lines.
+
+\subsection{One slope zero}
+For $g=(0,1,1,2,3)$ distinct lines have distinct first letters,
+since both contain a representative ending in zero.
+If $a\ne\pm1$, separation cannot use the first coordinate. We
+claim that in this case the exact allowed middle differences are
+\begin{equation}\label{eq:step}
+ (b,c,d)=(2,-2,\pm1)\quad\hbox{or}\quad(-2,2,\pm1).
+\end{equation}
+Indeed the fifth coordinate has center $0$ and covers $\{2,5\}$.
+Let $s=-d/2$ be the fourth center. It is nonzero, and by negating
+all differences we can assume $s=1,2,3$. Its pair is $s\pm3$.
+If $s=1$, the remaining points are $0,1,3,6$. To cover $1$ a
+unit slope must have center $2$; the other unit slope cannot cover
+both $0$ and $6$. If $s=2$, both possible unit centers for $1$ are
+already occupied. If $s=3$, the remaining points are $1,3,4$;
+the centers must be $2$ and $5$, and they work. This gives
+\eqref{eq:step}, including its converse.
+
+On the selected first letters join nonadjacent pairs of the ordinary
+seven-cycle. This graph embeds in the cycle of step $2$ by the map
+to the second entry of the representative: the map is injective
+by recovery using positions two and five, and \eqref{eq:step}
+preserves edges. Thus the graph has neither a triangle nor a
+four-cycle. Five first letters would contain three pairwise
+nonadjacent ones, since the graph induced by any five letters in the cycle is a
+union of paths. Four letters must be consecutive: otherwise they
+contain such a triple, or induce two disjoint edges whose complement
+is a four-cycle.
+
+Normalize these four letters to $6,0,1,2$. Their nonadjacency
+path is $0,2,6,1$. Along that path both the second and fourth
+entries must progress without backtracking, since each list has
+distinct entries. Their increments are therefore fixed signs of $2$
+and $1$, respectively; the third increment is the negative of the
+second. Swap the second and third coordinates or negate all four
+nonconstant coordinates to choose increments $-2,2,1$. These
+operations preserve the line direction. Translate the first
+representative to zero. The resulting list is \eqref{eq:four}.
+
+Finally, for any two representatives in this order, the middle
+differences are $(-2j,2j,j)$ for a nonzero index difference $j$.
+Their four nonconstant centers $2j,-2j,-j/2,0$ are distinct.
+Along the path \eqref{eq:step} gives separation, and every
+nonedge of the path separates in the first letter. The one-line
+conditions hold as well, proving existence and uniqueness.
+
+\section{Proof of Theorem~\ref{t:heavy}}
+Let $n_i$ be a letter frequency on one axis and put
+$\delta_i=13-n_i-n_{i+2}-n_{i+4}$. Then
+\begin{equation}\label{eq:freq}
+ \sum_i\delta_i=4,\qquad n_i=3+\delta_{i+1}+\delta_{i+2},
+\end{equation}
+since $I_{i+1}$ and $I_{i+2}$ partition $F\setminus\{i\}$. Every
+frequency is therefore between three and seven. Suppose one is
+$m\in\{6,7\}$, and make its axis the pivot and letter zero.
+Write
+\[
+ S,\ P,\ A,\ B,\ C,\ D,\ Q
+\]
+for the sets of four-coordinate suffixes at actual pivot letters
+$0,1,2,3,4,5,6$, respectively. Two rows from distinct classes
+agree in at most one suffix position and must separate in the
+suffix unless their pivot letters differ by $\pm1$. Within a
+class no agreement is allowed and suffix separation is required.
+In particular no suffix occurs twice anywhere.
+
+When $m=7$, we have $\delta_1+\delta_2=4$ and all other deficits vanish. Thus
+$(|A|,|B|,|C|,|D|)=(3,3,3,3)$. When $m=6$, exactly one unit of
+deficit lies outside those two indices. Placing it at $0,3,4,5$
+or $6$ shows, up to reflection of the pivot, that the complete list
+is contained in
+\[
+ (4,3,3,3),\quad(4,4,3,3),\quad
+ (3,4,3,3),\quad(3,4,4,3).
+\]
+The search includes the redundant third pattern to use a common
+branching rule for three- and four-element classes.
+
+\subsection{Anchors from Hamiltonian covers}
+Order the $m$ rows of $S$. Each suffix coordinate takes distinct
+values on these rows. For $m=6$, translate the unused letter to
+$6$ in each coordinate. Consequently the pairs separated by one
+coordinate form a Hamiltonian path on six vertices or, when
+$m=7$, a Hamiltonian cycle on seven. The four edge sets must cover
+$K_m$. Moreover each such path or cycle determines its column up
+to an allowed isometry: reverse the path, or rotate or reverse the
+cycle.
+
+There are $360$ possibilities for one edge set in either dimension.
+Generate them from all permutations of the letters in use and
+retain one ordering per edge set. Fix the first ordering to the
+identity by permuting rows. Try all nondecreasing triples of
+edge-set indices for the other columns, allowing repetitions, and
+test coverage. To identify equivalent covers, choose each of the
+four columns in turn to become the identity, using both path
+orientations or all fourteen cyclic orientations. Relabel the other
+edge sets by that row permutation, sort all four indices, and take
+the least resulting list. This covers all row and column permutations.
+It yields $712$ anchors from $37\,362$ covering lists for $m=7$,
+and $14\,516$ from $115\,456$ for $m=6$.
+
+\subsection{Extension}
+From $F^4$ retain the suffixes agreeing in at most one position
+with each row of $S$. This is the initial pool for $P,Q$. For
+$A,B,C,D$ impose suffix separation from every row of $S$ as
+well. This second pool has at most $48$ elements for $m=7$ and
+$121$ for $m=6$. Within each of $A,B,C,D$ enumerate increasing
+cliques under the no-agreement and separation rule. Across classes
+always impose at most one agreement, and also separation for the
+pairs $AC,AD,BD$. For the size patterns $3333$ and $3443$ use
+reflection to order the two $A,D$ masks or the two $B,C$ masks,
+respectively. This leaves $50$ ordered quadruples for $m=7$ and
+$627\,812$ for $m=6$.
+
+Update both remaining pools by compatibility with these four
+classes: the only cross pairs which do not require separation in
+the suffix are $PA$ and $QD$. Reject if either pool has fewer than
+three members or the union has fewer than $29-m-|A|-|B|-|C|-|D|$.
+There remain $12$ and $27\,805$ tests, respectively.
+Branch on including or excluding one candidate from the smaller
+pool. Inclusion requires separation with no agreements in its own
+pool, and separation with at most one agreement in the other.
+When only one pool remains, enumerate an increasing clique in it.
+This last step need not enforce the full frequency restrictions:
+even the relaxed search never reaches the required total. The
+two searches visit $92$ and $218\,673$ recursive calls.
+The file \texttt{HeavyLetter.cpp} implements this exhaustive
+integer check, proving Theorem~\ref{t:heavy}.
+
+\section*{Verification scope}
+The file \texttt{Recovery.lean} verifies the $28$-word construction
+in the Lean kernel. It also checks the fourth-difference obstruction
+and the local equivalence \eqref{eq:step}. The normalization and path
+arguments are proved above, not formalized. The file
+\texttt{WindowProfiles.lean} verifies the possible pivot frequencies
+at $29$ words subject to the seven window bounds in a coordinate.
+The heavy-letter exclusion uses the separate computer-assisted
+search, not a Lean proof.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Mergen}
+G.~Mergen, \emph{Agentic Information Theory},
+\href{https://github.com/gokhanmergen/agentic-information-theory/blob/85005a0db7a583c37608e858aaf448c5af6b8004/attempts/shannon-capacity-odd-cycle-complements/2026-12-14-codex-scheduled.md}{Shannon capacity of odd cycle complements},
+December 14, 2026, GitHub commit \texttt{85005a0db7a5}, Claim~1.
+\bibitem{Tomar}
+T.~S.~Tomar, \emph{Euclidean prices for tensors and graphs},
+\href{https://hexagonmath.org/pdf/2612.00226v5}{Hexagon preprint 2612.00226v5},
+2026, Section~9.
+\end{thebibliography}
+\end{document}
+

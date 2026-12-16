@@ -29,6 +29,12 @@ A second algorithm runs in **polynomial time for unrestricted budgets** and give
 
 For the distinct problem of minimizing the **largest** pairwise resistance, [a packing and hub algorithm](kirchhoff/diameter.md) gives a factor of 16 in polynomial time with exactly $k$ new links.
 
+## [Two-symbol recovery for the seven-cycle complement](seven-recovery/)
+
+If the input word must be recoverable from any two of its symbols in known positions, the exact zero-error maximum is **17 in four uses and 28 in five**. A five-use construction uses four parallel affine lines. Lean checks the construction and selected reductions; the upper bounds use exhaustive integer searches. The unrestricted five-use maximum is still between 36 and 39.
+
+[Main paper (PDF)](seven-recovery/Punctures.pdf) · [Translation periods and heavy letters (PDF)](seven-recovery/HeavyLetter.pdf) · [Lean](seven-recovery/Lean/) · [Verifiers](seven-recovery/)
+
 ## [Symmetry at the five-use bound for the complement of the seven-cycle](seven-symmetry/)
 
 A code attaining the known upper bound of 39 words would have to be completely asymmetric. Among codes with a nontrivial odd-order symmetry, the exact maximum is 36, with 297 inequivalent maximizers. The unrestricted maximum remains between 36 and 39. Five finite searches support the classification; Lean checks the elementary three-use theorem and a 36-word example.

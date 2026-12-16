@@ -1,0 +1,293 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Rectangular-window zeros for signed signals at half a derivative},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hsp}{H^{1/2}}
+\title[Rectangular-window zeros for signed signals]{Rectangular-window zeros for signed signals\\ at half a derivative}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For every nonzero continuous real signal in $H^{1/2}(\R)$ and
+every prescribed interval length, the short-time Fourier transform
+with that interval window has zeros at arbitrarily large positive
+frequencies and bounded translations. No hypothesis on the sign
+changes is needed, including at pairs of simultaneous endpoint zeros.
+The proof tracks a ray in the complex plane through bad frequencies
+and transfers a bound on phase crossings by one window length.
+The result holds under a little-Besov condition and allows certain
+complex phase factors.
+\end{abstract}
+\maketitle
+
+\section{The fixed-length statement}
+For $0<L<\infty$, set
+\[
+ G_x(\omega)=\int_x^{x+L}f(t)e^{-\ii\omega t}\,dt .
+\]
+Thus $G_x(2\pi\xi)$ is the short-time Fourier transform at $(x,\xi)$
+with window $\mathbf 1_{[0,L]}$. Consider the condition
+\begin{equation}\label{eq:little}
+ \|f(\cdot+t)-f\|_2^2=o(|t|)\quad(t\to0).
+\end{equation}
+It holds in $H^{1/2}(\R)$ by Plancherel and dominated convergence.
+
+\begin{theorem}\label{thm:main}
+Let $0\ne f\in C(\R)\cap L^2(\R)$ satisfy \eqref{eq:little}
+and be real. For each $L>0$ there is a compact interval $J$
+and a sequence $(x_j,\omega_j)$ with $x_j\in J$,
+$\omega_j\to+\infty$ and $G_{x_j}(\omega_j)=0$.
+
+For a given $L$ the same holds for complex $f$ satisfying
+the other assumptions and of the form $f=e^{\ii\varphi}h$,
+$h$ real, where $\varphi$ is continuous and, for constants
+$\alpha,C\in\R$,
+\begin{equation}\label{eq:phase}
+ \varphi(t+L)=\varphi(t)+\alpha,\qquad
+ \varphi(t)-Ct\ \text{is nonincreasing}.
+\end{equation}
+\end{theorem}
+
+The existence question in Gr\"ochenig, Jaming and Malinnikova
+\cite[Introduction, item~(v)]{GJM} does not have a universal
+affirmative answer: \cite{IW} gives positive signals in every
+$H^s$, $s<1/2$, working simultaneously without zeros for all lengths.
+That example is not continuous. At half a derivative, \cite{HD}
+proves cancellation for nonnegative signals at any prescribed length,
+and for complex signals when the length may vary.
+The complex fixed-length result of \cite{PD} assumes one-sided phase
+limits at simultaneous endpoint zeros, or local sector conditions.
+In particular it does not settle the case of a continuous real
+signal with arbitrary sign changes accumulating at such zeros.
+
+The issue for signed signals can be isolated as follows. Suppose
+there are no high-frequency zeros on a fixed strip.
+At a point with $|f(x)|>|f(x+L)|$, an argument of
+$e^{\ii\omega x}G_x(\omega)$ is $o(\omega)$ by \cite{HD,PD}.
+This need not, on its face, prevent an increasing number of
+phase crossings between two such points. We first improve this
+error to $O(1)$, by an argument valid also for complex signals.
+We make no assertion here about unrestricted complex phases or
+a density of the zeros in Theorem~\ref{thm:main}.
+
+\section{Tracking a forbidden ray}
+Write
+\[
+ d(x,\omega)=f(x)-e^{-\ii L\omega}f(x+L),\qquad
+ K(x,\omega)=\ii\omega e^{\ii\omega x}G_x(\omega),
+ \qquad E=K-d .
+\]
+For every compact interval $I$, and $0<a<b$ fixed,
+\begin{equation}\label{eq:avg}
+ \int_{aR}^{bR}\sup_{x\in I}
+   (|E(x,\omega)|+|\partial_\omega E(x,\omega)|)\,d\omega=o(R).
+\end{equation}
+This is the moving endpoint estimate of \cite[Section~2]{HD}.
+Indeed for the mollification $p=f*\phi_{1/R}$, with a smooth
+compactly supported mollifier of integral one,
+$R\|f-p\|_2^2+R^{-1}\|p'\|_2^2=o(1)$ by \eqref{eq:little}.
+Integrating $p$ by parts leaves partial Fourier integrals of $p'$
+and $\ii\omega(f-p)$, on a fixed compact set.
+The weak $(2,2)$ Carleson estimate \cite[(1.3)--(1.5)]{Lacey}
+bounds their endpoint suprema in weak $L^2$ on this band by
+$o(\sqrt R)$; the same holds after one frequency derivative,
+since the spatial factors are bounded. Integration on the band,
+and uniform convergence $p\to f$ on the compact set, give
+\eqref{eq:avg}. In particular, except on $o(R)$ blocks of any
+fixed length, $\sup_{x\in I}|E|=o(1)$ uniformly on the block,
+by the mean plus the integral of the derivative.
+
+\begin{lemma}[Bounded phase error]\label{lem:ray}
+Let $f\in C(\R)\cap L^2(\R;\C)$ satisfy \eqref{eq:little}.
+Suppose $G$ has no zero on $I\times[\omega_0,\infty)$,
+where $I$ is a compact interval, and fix a continuous argument
+$\Psi$ of $e^{\ii\omega x}G_x(\omega)$ there.
+At every interior point $x_0$ with $|f(x_0)|\ne |f(x_0+L)|$,
+\[
+ \Psi(x_0,\omega)=
+ \begin{cases}
+ O(1),& |f(x_0)|>|f(x_0+L)|,\\
+ -\omega L+O(1),& |f(x_0)|<|f(x_0+L)|.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Put $d_0=d(x_0,\omega)$, so $|d_0|\ge c>0$ uniformly.
+In a closed neighborhood $I_0$ of $x_0$ in $I$ we have
+$|d/d_0-1|<1/4$ uniformly. Set $W=K/d_0$.
+Since $\partial_x K=\ii\omega(K-d)$, whenever $W$ is negative
+real and $\omega>0$,
+\[
+ \partial_x\im W=\omega\re(W-d/d_0)
+ \le -\omega(3/4+|W|).
+\]
+Each visit to this ray therefore continues as a graph $x=x(\omega)$,
+with
+\begin{equation}\label{eq:speed}
+ |x'(\omega)|\le \frac{C_0}{\omega}
+ \left(1+\sup_{x\in I_0}|\partial_\omega E(x,\omega)|\right).
+\end{equation}
+Here differentiating $1/d_0$ contributes $O(|W|)$ to
+$|\partial_\omega W|$. The denominator $1+|W|$ in the implicit
+derivative absorbs this term even when $K$ is large.
+
+Suppose $W(x_0,R)$ is negative real at some large $R$.
+Follow the graph forward in $[R,2R]$. It can exist only for
+$\omega$ with $\sup_{I_0}|E|\ge c/2$. By \eqref{eq:avg}
+these have measure $o(R)$, and by \eqref{eq:speed}
+the total travel is $o(1)$. In particular the graph cannot
+reach the edge of $I_0$. If it ends before $2R$, it has a
+limit point by the speed bound, still on the negative ray since
+$K\ne0$; the implicit function theorem continues it. Existence
+through $2R$ contradicts the measure bound. Thus $W(x_0,\omega)$
+eventually avoids the negative ray, so has bounded continuous
+argument on the tail. Adding an argument of $d_0$ gives the result.
+\end{proof}
+
+\section{Transporting the crossing count}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write $f=e^{\ii\varphi}h$ as in \eqref{eq:phase}, taking
+$\varphi=0$ for a real signal. Suppose to the contrary that on
+each compact interval of shifts all sufficiently large frequencies
+are zero-free. For any finite collection of intervals below, we
+may take a single closed interval containing them in its interior
+and work above its threshold. Use the lift from Lemma~\ref{lem:ray}
+on that strip and put
+\[
+ U=e^{\ii\gamma}G_x(\omega),\quad
+ \gamma=\omega x-\varphi(x),\qquad \Phi=\Psi-\varphi(x).
+\]
+Thus $\Phi$ is an argument of $U$. At the resonances
+$\omega L=\alpha+n\pi$, $n$ a large positive integer, we have as
+measures in $x$
+\begin{equation}\label{eq:cross}
+ dU=\ii U\,d\gamma+\big((-1)^n h(x+L)-h(x)\big)\,dx.
+\end{equation}
+Indeed $\gamma$ is continuous and strictly increasing, and
+the bounded-variation product and chain rules apply.
+As $d\im U=(\re U)\,d\gamma$, every crossing of the real
+axis is a strictly positive crossing in argument. In particular
+\begin{equation}\label{eq:ordered}
+ \Phi(v,\omega)-\Phi(u,\omega)\ge-\pi\quad(u<v).
+\end{equation}
+
+Call a shift \emph{left} if $|h(x)|<|h(x+L)|$ and \emph{right}
+if $|h(x)|>|h(x+L)|$. Both kinds exist since the moduli squared
+have the same integral and a nonzero $L^2$ modulus cannot be
+periodic. By \eqref{eq:ordered} and Lemma~\ref{lem:ray},
+every left shift precedes every right shift. Write $a$ for the
+supremum of left shifts and $b$ for the infimum of right shifts.
+
+We recall why any open interval of equal moduli must have both
+values zero (the constant-phase argument of \cite{PD}).
+Otherwise on a smaller closed interval $[u,v]$ of positive length
+we have $h(x+L)=\pm h(x)$ with fixed sign and $|h|$ bounded below.
+At resonances of matching parity, say $\nu$, $G_x(\nu)$ is
+constant there. At the adjacent resonance $\omega=\nu+\pi/L$,
+we have $K(x,\omega)=2f(x)+o(1)$ uniformly for arbitrarily
+large such pairs by \eqref{eq:avg}. The argument of $G$ in $x$
+therefore changes by $-\omega(v-u)+O(1)$ at $\omega$ and by zero
+at $\nu$. At either fixed endpoint the change in frequency between
+them is $O(\log\omega)$: rotate $K$ by a constant phase so its
+real part at $\omega$ is bounded below by a positive constant,
+and extend this real part to an entire function by reflection.
+On the disk about $\omega$ of radius $2\pi/L$ the modulus is
+$O(1+\omega)$ by the integral formula. Jensen's formula bounds
+the number of real-part zeros by $O(\log\omega)$ on the
+half-radius disk, and each intervening half-plane costs at
+most $\pi$ in argument. Passing from $K$ to $G$ adds $O(1)$.
+This contradicts existence of a lift on the rectangle.
+
+Hence if $a<b$, both $h(x)$ and $h(x+L)$ vanish on $[a,b]$.
+In particular $b-a<L$, since an interval of zeros of length
+$L$ is excluded. This strict inequality also holds if $a=b$.
+
+We now claim that $h$ cannot have both signs arbitrarily close
+to $b$ on the right. Otherwise translate these sign changes
+\emph{backward} by $L$. In a small neighborhood of $b-L<a$
+we have $|h(x)|\le |h(x+L)|$, and every open subinterval where
+$h(x+L)$ is nonzero contains a left shift by the equal-modulus
+argument. We can therefore choose two fixed left shifts $u<v$
+surrounding arbitrarily long alternating lists of left shifts
+between them, with the signs taken from $h(x+L)$.
+Here one may choose $u$ anywhere to the left of $b-L$ provided
+it is a left shift: such shifts exist since a left half-line
+of equal moduli would be zero. Choose $v$ just to the right of
+$b-L$ and use the alternations nearer that point.
+
+For all high resonances the increase of $\Phi$ from $u$ to $v$
+is bounded above by a constant independent of the frequency, by
+Lemma~\ref{lem:ray}. But fix any finite alternating list, and
+take arbitrarily large even resonances good in \eqref{eq:avg}.
+At a point $x$ of the list,
+\[
+ \ii\omega U=h(x)-h(x+L)+o(1),
+\]
+so the signs of $\im U$ alternate. Each alternation requires a
+crossing of an integer multiple of $\pi$ by $\Phi$, and these
+crossings are all positive. Thus a list with $m$ alternations
+forces an increase of at least $(m-1)\pi$, a contradiction.
+The reflected argument, translating \emph{forward} by $L$
+to the right shifts near $a+L>b$, shows that $h(x+L)$ cannot
+have both signs arbitrarily close to $a$ on the left.
+
+Choose a left shift $u<a$ and a right shift $v>b$ arbitrarily
+close to $a,b$, respectively. On $[u,a]$ and $[b,v]$ separately
+the real forcing $(-1)^nh(x+L)-h(x)$ in \eqref{eq:cross}
+has a fixed weak sign by dominance and the preceding paragraph.
+On each such interval $[s,t]$ the net variation of $\Phi$
+is bounded in absolute value by
+\[
+ C_1\bigl(1+\gamma(t)-\gamma(s)\bigr)
+\]
+for an absolute constant $C_1$. Indeed on each subinterval
+where $\gamma$ increases by at most $\pi/2$ the derivative of
+$G$ has a fixed weak sign in some projection. Its argument
+changes by at most $2\pi$, by splitting into two half-planes,
+and the rotation by $\gamma$ adds at most $\pi/2$.
+On $[a,b]$, $G$ is constant in $x$, so the increase is exactly
+$\gamma(b)-\gamma(a)$. But Lemma~\ref{lem:ray} gives an increase
+of $L\omega+O_{u,v}(1)$ from $u$ to $v$. Divide by $\omega$,
+let the resonance tend to infinity, and then let $u\uparrow a$,
+$v\downarrow b$. This gives $L\le b-a$, the final contradiction.
+\end{proof}
+
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{HD}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/50aeb6c371162af179a6daa519a15ec3c3a637f8/interval-windows/HalfDerivative.pdf}{\emph{The half-derivative threshold for zeros with interval windows}},
+preprint (2026).
+\bibitem{PD}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/4c29bdfd744da9c309442676326fedc0788755b5/interval-windows/PhaseDrift.pdf}{\emph{Phase drift at equal endpoints of sliding Fourier integrals}},
+preprint (2026).
+\bibitem{IW}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/eb2752a8bd73b220804ea2366fd3cd4aebbec8e9/interval-windows/IntervalWindows.pdf}{\emph{Zero-free short-time Fourier transforms with interval windows}},
+preprint (2026).
+\bibitem{GJM}
+K. Gr\"ochenig, P. Jaming and E. Malinnikova,
+\href{https://doi.org/10.1007/s13163-019-00335-w}{\emph{Zeros of the Wigner distribution and the short-time Fourier transform}},
+Rev. Mat. Complut. \textbf{33} (2020), 723--744.
+\bibitem{Lacey}
+M. T. Lacey, \href{https://arxiv.org/abs/math/0307008}{\emph{Carleson's theorem: proof, complements, variations}},
+extended version (2005).
+\end{thebibliography}
+\end{document}
+

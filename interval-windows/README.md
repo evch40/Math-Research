@@ -31,6 +31,14 @@ For a prescribed length $L$, a nonzero continuous $H^{1/2}$ signal has a cancell
 
 The proof follows complex zeros near resonant frequencies through intervals of equal endpoint modulus. It also establishes necessary ordering and sign oscillation for any potential signed-real exception. This is a written proof, not a result about unrestricted complex phase at simultaneous zeros.
 
+## Fixed length for signed signals
+
+[Signed signals at half a derivative (PDF)](SignedSignals.pdf) · [LaTeX](SignedSignals.tex)
+
+For every nonzero continuous real signal in $H^{1/2}$, and for every prescribed interval length, the Fourier integral vanishes at arbitrarily large positive frequencies and bounded shifts. This holds under the same weaker difference condition as above. No control of the sign changes is needed, even where both endpoint values vanish together.
+
+The proof follows a forbidden ray through the exceptional frequencies, then transfers a phase-crossing bound by one window length. It also treats real signals multiplied by certain complex phases periodic up to a linear term. This is an analytic proof; it does not settle the unrestricted complex case.
+
 ## Formal proof
 
 `IntervalWindows.lean` proves the first theorem and its interval-window consequence. The declaration `IntervalWindows.interval_counterexample` states square-integrability of the signal and the indicator of any nondegenerate closed interval and nonvanishing of both full-line integral transforms at every real time-frequency pair. The functions are real-valued and the transforms are complex-valued. Endpoint conventions are immaterial for Lebesgue integrals.

@@ -109,6 +109,8 @@ The same square-integrable signal $f(t)=|t|^{-5/11}e^{-|t|}$ has nonvanishing sh
 
 [Phase drift at equal endpoints (PDF)](interval-windows/PhaseDrift.pdf) · A prescribed window length also forces cancellation for continuous complex $H^{1/2}$ signals with one-sided phase limits wherever both endpoints vanish. The unrestricted fixed-length complex case remains open.
 
+[Signed signals at half a derivative (PDF)](interval-windows/SignedSignals.pdf) · Every nonzero continuous real $H^{1/2}$ signal admits cancellations at arbitrarily high frequencies and bounded shifts for any prescribed length, without assumptions on its sign changes.
+
 ## [Zeros of Hermite-window spectrograms and higher Landau levels](hermite-windows/)
 
 Every nonzero square-integrable signal on the line has a short-time Fourier zero for every Hermite window of positive index. Equivalently, every square-integrable eigenfunction in a higher planar Landau level has a zero. For finite Hermite sums the paper also covers two arbitrary quadratics and separated clusters of Bargmann roots. The general [Gröchenig–Jaming–Malinnikova conjecture](https://doi.org/10.1007/s13163-019-00335-w) remains open.

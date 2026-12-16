@@ -49,9 +49,9 @@ The earlier transitive clique of $2^{14}+1$ words in the directed OR-power gives
 
 ## [Two-symbol recovery for the seven-cycle complement](seven-recovery/)
 
-If the input word must be recoverable from any two of its symbols in known positions, the exact zero-error maximum is **17 in four uses and 28 in five**. A five-use construction uses four parallel affine lines. Lean checks the construction and selected reductions; the upper bounds use exhaustive integer searches. The unrestricted five-use maximum is still between 36 and 39.
+If the input word must be recoverable from any two of its symbols in known positions, the exact zero-error maximum is **17 in four uses and 28 in five**. A five-use construction uses four parallel affine lines. Lean checks the construction and selected reductions; the upper bounds use exhaustive integer searches. The unrestricted five-use maximum is still between 36 and 39. At 39, none of the full four-use sections could have the recovery property.
 
-[Main paper (PDF)](seven-recovery/Punctures.pdf) · [Translation periods and heavy letters (PDF)](seven-recovery/HeavyLetter.pdf) · [Lean](seven-recovery/Lean/) · [Verifiers](seven-recovery/)
+[Main paper (PDF)](seven-recovery/Punctures.pdf) · [Translation periods and heavy letters (PDF)](seven-recovery/HeavyLetter.pdf) · [Local obstruction (PDF)](seven-recovery/SingleSection.pdf) · [Lean](seven-recovery/Lean/) · [Verifiers](seven-recovery/)
 
 ## [Symmetry at the five-use bound for the complement of the seven-cycle](seven-symmetry/)
 

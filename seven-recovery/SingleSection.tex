@@ -1,0 +1,360 @@
+% Compile twice with pdfLaTeX. Companion: SingleSection.cpp.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.23in,textheight=9.25in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A local obstruction to two-symbol recovery at the five-use bound},
+pdfauthor={Evyavan Choudhary},pdfsubject={Zero-error coding and the complement of the seven-cycle}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Y}{\overline{C_7}}
+\newcommand{\sz}[1]{\lvert #1\rvert}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\F}{\mathbb Z/7\mathbb Z}
+\newcommand{\un}{\mathbin{\dot\cup}}
+\widowpenalty=8000
+\clubpenalty=5000
+\makeatletter
+\renewcommand{\@settitle}{\begin{center}\large\bfseries\@title\end{center}}
+\renewcommand{\@setauthors}{\begin{center}\normalsize\scshape\authors\par
+\vspace{3pt}\normalfont\small\itshape Georgia Institute of Technology\end{center}}
+\makeatother
+\begin{document}
+\title[A local obstruction to two-symbol recovery]{A local obstruction to two-symbol recovery\\ at the five-use bound}
+\author[E. Choudhary]{Evyavan Choudhary}
+\date{December 2026}
+\keywords{Shannon capacity, zero-error code, strong product, antihole, puncturing}
+
+\begin{abstract}
+The complement of the seven-cycle admits optimal four-use zero-error
+codes of size $17$ in which any two input symbols recover the message.
+We prove that none can occur as a full section of a five-use code
+of size $39$. This excludes even a single locally recoverable section
+at the upper bound, without assuming any symmetry or global erasure
+condition. The proof reduces an extension of a fixed section to a
+clique search with simultaneous quotas. A deficit identity transfers
+information across the five choices of deleted coordinate, without
+having to classify the other sections.
+\end{abstract}
+\maketitle
+
+\section{The extension problem}
+Write $F=\F$. Words \emph{separate} if some coordinate difference is
+$\pm1$ in $F$. A code is a set of pairwise separating words, that is,
+an independent set in the corresponding strong power of $\Y$. Write
+$\alpha_j$ for the largest code size in $F^j$. We use
+\[
+ \alpha_3=8,\qquad \alpha_4=17
+\]
+from \cite[Section~9]{Tomar}. In particular the second upper bound
+requires more than counting from $\alpha_3$. A construction of size
+$36$ is known in five coordinates \cite{Mergen}; the upper bound is $39$.
+
+Fix a coordinate, the \emph{pivot}. For $t\in F$, restrict its letter
+to $I_t=\{t,t+2,t+4\}$, then delete the pivot. The resulting
+\emph{section} is a code of the same size as the selected subfamily:
+the three permitted letters never separate from one another. In five
+coordinates a section is \emph{full} when it has size $17$.
+We call a code \emph{pair-injective} if no two words agree in two
+positions. Equivalently, any two input positions recover the message.
+
+\begin{theorem}\label{thm:main}
+If a code in $F^5$ has $39$ words, every full section contains two
+words agreeing in at least two of its four coordinates.
+\end{theorem}
+
+Thus each of at least $25$ full sections must fail pair-injectivity.
+The pairs that witness this failure need not be different.
+The companion paper \cite{Punctures} classifies pair-injective
+four-coordinate codes of size $17$ into seven isometry classes and
+excludes two full pair-injective sections coexisting at size $39$.
+We use the classification but not the two-section exclusion. We rule
+out extending even a single such section, allowing all the other
+sections to be arbitrary. This does not decide whether $\alpha_5=39$.
+
+\subsection{Window deficits}
+In any one coordinate let $n_t$ be the frequency of letter $t$ in a
+code of size $N$. If sections have size at most $k$, put
+$\delta_t=k-n_t-n_{t+2}-n_{t+4}$. Then
+\begin{equation}\label{eq:deficit}
+ \sum_t\delta_t=7k-3N,\qquad
+ n_t=N-2k+\delta_{t+1}+\delta_{t+2}.
+\end{equation}
+Indeed $I_{t+1}$ and $I_{t+2}$ partition $F\setminus\{t\}$.
+For $(N,k)=(39,17)$ the deficits sum to two, so every frequency
+is between five and seven and at least five sections per pivot are
+full. For $(N,k)=(17,8)$ every letter occurs in every coordinate.
+
+\section{A three-case normalization}
+Suppose a counterexample exists. Translate the pivot so its
+pair-injective full section is at $I_0$. Let
+\[
+ A,\ B,\ C,\ D,\ E,\ F',\ H
+ \qquad\text{stand for the suffix sets at letters}\qquad
+ 0,\ 2,\ 4,\ 6,\ 1,\ 3,\ 5,
+\]
+respectively. A suffix is the four-coordinate word after deletion.
+Three cyclically consecutive classes form a code by disjoint union;
+the only separations supplied by the pivot occur three steps apart
+in this list. Write $a,b,c,d,e,f,h$ for their sizes. Define
+\[
+ S=A\un B\un C,\quad P=B\un C,\quad
+ T=E\un F'\un H,\qquad \sz T=22-d .
+\]
+For a suffix family $U$ let $\NN(U)$ be the set of suffixes
+separating from every member of $U$. Write $\MM(v)=S\setminus\NN(\{v\})$
+and $\MM(U)=\bigcup_{v\in U}\MM(v)$; these are the conflicts in $S$.
+A suffix conflicts with itself. No suffix meets all of $S$ in the
+separation relation, since $\alpha_4=17$.
+
+\begin{lemma}\label{lem:modes}
+It suffices to test the following cases in order, labelled by the
+ordered pair $(a,d)$. In all of them $D$ lies outside $S$,
+$D\subseteq\NN(P)$ and $\MM(D)=A$.
+\begin{enumerate}
+\item[$55$.] $a=d=5$, $b+c=12$, $e\le b$ and $h\le c$.
+\item[$66$.] $(a,b,c)=(6,5,6)$, $d=6$, $e=5$ and $f+h=11$.
+\item[$65$.] $(a,b,c)=(6,5,6)$, $d=h=5$ and $e=f=6$.
+\end{enumerate}
+In the last two cases no suffix from $S$ recurs elsewhere, and
+$\MM(H)=C$. Each member of $E$ conflicts with a member of $A$ and a member of $B$, and
+each member of $F'$ conflicts with $C$. In case $65$ each member
+of $F'$ also conflicts with $B$.
+\end{lemma}
+\begin{proof}
+Here $\delta_0=0$. Equation~\eqref{eq:deficit} gives
+$d=5+\delta_1\le a$ and $h=5+\delta_6\le c$.
+Reflection of the pivot by $t\mapsto4-t$ swaps $A,C$ and $D,H$
+and $E,F'$. If either endpoint $A,C$ has size five, make it $A$.
+Then $d=5$, and $e=5+\delta_2+\delta_3\le b$ since
+$\delta_1=\delta_2=0$. This is case $55$.
+
+Two equal suffixes have adjacent pivot letters. No pivot letter is
+adjacent to both, so there is no third copy and every other suffix
+separates from this one. In $55$, $D$ cannot repeat an $A$ suffix:
+it would separate from the entire $17$-code $T$. Since $D$ separates
+from $P$ and $P\un D$ has size $17$, each member of $A$ conflicts
+with some member of $D$.
+
+Otherwise $(a,b,c)=(6,5,6)$, and $d+e=f+h=11$ by
+\eqref{eq:deficit}. If a member of $A$ has no conflict in $D$,
+move it to $B$: the only newly required separations are from $D$.
+This preserves $S$ and gives case $55$. By reflection the analogous
+move holds for $C,H$. Having excluded $55$, we may therefore
+impose $\MM(D)=A$ and $\MM(H)=C$. Also, any repeated suffix can
+be reassigned to any adjacent pivot pair. A repeat involving $A$
+or $C$ can be put at $B,E$ to give $55$ while preserving $S$.
+A repeat involving $B$ could be put at $A,E$, contradicting $b\ge5$
+for the resulting code. This proves the stated nonrepetition.
+
+If $d=6$ or $h=6$, orient so $d=6$, giving $66$; otherwise we have
+$65$. Both $A\un F'\un H$ and $C\un D\un E$ have size $17$.
+Each $E$ member separates from $F',H$ and hence must conflict with
+$A$; similarly each $F'$ member must conflict with $C$. In $66$,
+$P\un D$ is full, so each $E$ member conflicts with $B$ because it
+separates from $C,D$. In $65$, an $E$ member separating from $B$
+could move to $D$, giving $66$; apply reflection for $F'$.
+\end{proof}
+
+\section{The last three classes as one clique}
+Keep $S,A,D$ fixed, regarding the division $P=B\un C$ as unknown.
+For a solution let
+\[
+ X=T\setminus\NN(A),\qquad
+ Y=T\setminus\NN(D),\qquad
+ Z=T\cap\NN(A)\cap\NN(D).
+\]
+We have $X\subseteq E$ because $F',H$ separate from $A$, and
+$Y\subseteq H$ because $E,F'$ separate from $D$. Thus $X,Y,Z$
+partition $T$ and $F'\subseteq Z$. In particular
+\begin{equation}\label{eq:roles}
+ \MM(X)\cap P\subseteq B,\qquad \MM(Y)\cap P\subseteq C.
+\end{equation}
+
+\begin{lemma}\label{lem:clique}
+For $x=\sz X$, $y=\sz Y$, $z=\sz Z$, the following are necessary:
+\begin{enumerate}
+\item[$55$.] $5\le x,y,z\le7$ and
+\begin{equation}\label{eq:forced}
+ \max\{5,x,\sz{\MM(X)\cap P}\}+
+ \max\{5,y,\sz{\MM(Y)\cap P}\}\le12.
+\end{equation}
+\item[$66$.] $x=5$, $5\le y,z\le6$. Every $Z$ member
+conflicts with some member of $C$. Each member of $P$ conflicts
+with some member of $Y\cup Z$.
+\item[$65$.] $(x,y,z)=(6,5,6)$, and every $Z$ member conflicts with
+both classes $B$ and $C$.
+\end{enumerate}
+In $55$ and $65$, each member of $A$ conflicts with some member of
+$X$, and each member of $D$ with some member of $Y$.
+\end{lemma}
+\begin{proof}
+The two codes $A\un Y\un Z$ and $D\un X\un Z$ have size at most $17$,
+so $x\ge5+a-d$ and $y\ge5$; also $z\ge f\ge5$.
+In $55$, $x\le e\le b$ and $y\le h\le c$, yielding
+\eqref{eq:forced}. In $66$ and $65$, Lemma~\ref{lem:modes} gives
+$X=E$, so $Y\un Z=F'\un H$. In $66$, all members of $F'$ 
+conflict with $C$, as do all members of $H$ since they separate
+from $A,B$ and cannot be adjoined to $S$. Further,
+$A\un Y\un Z$ has size $17$, so no member of $P$ can be adjoined.
+In $65$, $y\ge5=h$, so $Y=H$ and $Z=F'$. The last assertion of
+the lemma follows because $T$ has size $17$ when $d=5$.
+\end{proof}
+
+\subsection{Quotas from other coordinates}
+Take one of the four suffix coordinates. Count $S$ and $D$ together
+in that coordinate, writing $u_t$ for the frequency of $t$ and
+$r_t=u_t+u_{t+2}+u_{t+4}$ for the population of $I_t$. Define
+\[
+ g_t=\max(0,9-r_t),\qquad
+ \epsilon=2-\sum_t g_t,\qquad
+ v_t=5-u_t+g_{t+1}+g_{t+2}.
+\]
+For any set $L$ of suffixes let $n_L(t)$ be its frequency of $t$
+in this coordinate.
+\begin{proposition}\label{prop:quotas}
+In each suffix coordinate $\epsilon\ge0$ and
+\begin{equation}\label{eq:range}
+ v_t\le n_T(t)\le v_t+\epsilon.
+\end{equation}
+In $66$ and $65$, at most $\epsilon$ of the triples with $g_t=0$
+can miss $B$ or $C$, counting each such triple only once. Moreover
+\[
+ n_X(t)\le n_A(t)+v_t+\epsilon-1
+\]
+in these two cases, and
+$n_Y(t)\le n_D(t)+v_t+\epsilon-1$ in $65$.
+\end{proposition}
+\begin{proof}
+The code $T$ contributes at most eight words to any such triple,
+since restricting and deleting the coordinate gives a
+three-coordinate code. The deficit of $I_t$ in the entire
+five-coordinate code is therefore at least $g_t$. These deficits
+sum to two. Subtract $u_t$ in \eqref{eq:deficit} to obtain
+\eqref{eq:range}. If the new section misses $B$ or $C$, it cannot
+be full: a full four-coordinate code uses every pivot letter.
+When $g_t=0$ this charges at least one unit of $\epsilon$.
+Finally $A\un Y\un Z$ in $66,65$ and $D\un X\un Z$ in $65$ use
+every suffix letter because each has size $17$. Subtract the
+corresponding counts from those in $T$ to get the upper bounds.
+\end{proof}
+
+\section{Exhaustive exclusion}
+We describe the finite computation in \texttt{SingleSection.cpp}.
+It uses integers and bit sets; no numerical relaxation or
+external optimization package enters the exclusion.
+
+\subsection{Starting configurations}
+By \cite[Section~2]{Punctures} it suffices to take each of the seven
+displayed representatives $S$, in the order given there. The
+program includes the literal words and checks the separation and
+pair-injectivity of each list. Signed coordinate permutations and
+translations preserving $S$ are found by trying each signed
+permutation and sending a member to the zero word. This covers the
+stabilizer because $0\in S$. Its sizes are $1$ on the first five
+representatives and $8$ on the last two.
+
+For each case take all $a$-subsets $A$ of $S$ up to this stabilizer.
+Enumerate $D$ as an increasing $d$-clique in
+$\NN(P)\setminus S$, always intersecting with the separation
+neighborhood of the newly selected word. Keep only sets with
+$\MM(D)=A$ and $\epsilon\ge0$ in every coordinate.
+In $65$ one further orientation choice is available. For each
+six-set $U$ let $s(U)$ count the possible $D$ just described with
+$A=U$ and $d=5$. The score is constant on the stabilizer orbits.
+Both $s(A)$ and $s(C)$ are positive in a solution by reflecting the
+pivot and exchanging $D,H$. Thus we need only consider
+$s(A)\le s(C)$, including ties.
+
+\subsection{Simultaneous partitions}
+For $66,65$ retain a bit set for the $\binom{11}{6}=462$ possible
+choices of $C$ in $P$, with $B=P\setminus C$. Initially discard
+choices violating the score order or the missing-triple test
+in Proposition~\ref{prop:quotas}. As each member of $T$ is added,
+intersect the bit set with all choices satisfying
+\eqref{eq:roles} and the required $Z$ conflicts.
+The three candidate pools are disjoint. In $66$ and $65$, all
+candidates must lie outside $S$, and must conflict with some member of $P$: for $X$
+this follows from Lemma~\ref{lem:modes}, and for $Y,Z$ from
+separation from $A$ and maximality of $S$.
+
+Several unions of necessary neighborhoods are precomputed. For
+example, if $B_*$ is the set of vertices forced into $B$ by the
+current $X$ choices, a further $X$ candidate must lie in
+\[
+ \bigcup_{B_*\subseteq J\subseteq P,\ \sz J=5}\NN(P\setminus J).
+\]
+The analogous six-set union applies to $Y$. A $Z$ candidate
+must conflict with $P\setminus B_*$, and in $65$ also with
+$P\setminus C_*$ for the analogous forced set $C_*$. These tests
+only remove candidates impossible under every surviving partition.
+In $55$ one may omit the partition bit set: require disjoint
+forced sets, \eqref{eq:forced}, and separation of future $X,Y$
+members from $C_*,B_*$ respectively. A forced set of size seven
+fixes that class completely.
+
+\subsection{Search and checks}
+Search for a single separating set of $22-d$ members in the
+remaining pools. Impose the role counts and conflict requirements
+of Lemma~\ref{lem:clique}, together with the frequencies in
+Proposition~\ref{prop:quotas}; when $d=5$, every suffix letter
+must occur in $T$. Every lower quota has the form
+$\sz{T\cap L}\ge b_L$. A member can satisfy several quotas at once.
+
+Remove candidates that would violate an upper quota. Reject a
+branch if there are too few remaining candidates in total or for
+any lower quota, or if the sum of the remaining positive letter
+requirements in one coordinate exceeds the remaining size.
+For a positive lower quota with the fewest available witnesses,
+branch on its earliest selected witness in word order; count the
+total size as a quota as well. In each branch remove earlier
+witnesses of that quota only and intersect the pool with the
+chosen word's separation neighborhood. Every possible completion
+survives in the branch of its earliest witness. A surviving set
+of the required size stops the checker with failure, whether or
+not all the relaxed conditions suffice to reconstruct a code.
+
+The complete run, summing over the seven representatives, gives
+the following reproducibility checks. In order $55,66,65$ the
+counts of roots $(A,D)$ before filtering the possible partitions
+are
+\[
+  228\,747,\qquad 6\,307\,253,\qquad 28\,412\,495.
+\]
+The corresponding numbers retained for the final search are
+\[
+  228\,747,\qquad 6\,139\,787,\qquad 24\,368\,712.
+\]
+Counting the root at depth zero, the searches visit respectively
+$377\,850\,572$, $2\,774\,181\,436$ and $3\,042\,038\,149$ nodes.
+The largest depths reached are $10,9,9$, strictly below the
+required $17,16,17$. The seven cases can be checked separately:
+compile the program in GNU C++20 mode and run it once with each
+representative number from $1$ to $7$ as argument.
+
+Thus no starting configuration passes all the necessary extension tests. The cases in
+Lemma~\ref{lem:modes} exhaust the possibilities; this proves
+Theorem~\ref{thm:main}.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Punctures}
+E.~Choudhary, \emph{Two-coordinate recovery in zero-error codes for
+the seven-cycle complement}, companion manuscript, December 2026,
+Section~2.
+\bibitem{Mergen}
+G.~Mergen, \emph{Agentic Information Theory},
+\href{https://github.com/gokhanmergen/agentic-information-theory/blob/85005a0db7a583c37608e858aaf448c5af6b8004/attempts/shannon-capacity-odd-cycle-complements/2026-12-14-codex-scheduled.md}{Shannon capacity of odd cycle complements},
+December 14, 2026, GitHub commit \texttt{85005a0db7a5}, Claim~1.
+\bibitem{Tomar}
+T.~S.~Tomar, \emph{Euclidean prices for tensors and graphs},
+\href{https://hexagonmath.org/pdf/2612.00226v5}{Hexagon preprint 2612.00226v5},
+2026, Section~9.
+\end{thebibliography}
+\end{document}
+

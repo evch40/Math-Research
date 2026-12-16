@@ -11,6 +11,7 @@ The 28-word construction is a union of four parallel affine lines. It is unique 
 
 - [Two-coordinate recovery in zero-error codes for the seven-cycle complement](Punctures.pdf) ([source](Punctures.tex)). Four-coordinate classification and exact five-coordinate bound via nested windows, Hamiltonian covers and completion tests.
 - [Translation periods and heavy letters in two-symbol recovery](HeavyLetter.pdf) ([source](HeavyLetter.tex)). Classification of periodic examples and the high-frequency obstruction used in the five-coordinate proof.
+- [A local obstruction to two-symbol recovery at the five-use bound](SingleSection.pdf) ([source](SingleSection.tex)). Rules out even one full pair-injective section in a 39-word code, without any symmetry or recovery hypothesis on the rest of the code.
 
 ## Model and construction
 
@@ -22,7 +23,7 @@ Take the four base words
 ```
 and add every multiple of 01123 modulo 7. Each base word gives seven messages. The construction and all 378 pair checks are verified in both C++ and Lean.
 
-For the unrestricted five-use problem, the first paper also proves a section constraint. A 39-word code would have at least 25 full sections of size 17, obtained by restricting one coordinate to three alternating letters and deleting it. At most one could have the two-symbol recovery property. This result does not determine the unrestricted maximum or the asymptotic Shannon capacity.
+For the unrestricted five-use problem, the first paper also proves a section constraint. A 39-word code would have at least 25 full sections of size 17, obtained by restricting one coordinate to three alternating letters and deleting it. The first paper excludes two such sections with the two-symbol recovery property. The supplementary paper excludes even **one**: in each full section two words must agree in at least two surviving positions. This result does not determine the unrestricted maximum or the asymptotic Shannon capacity.
 
 ## Replaying the finite searches
 
@@ -40,6 +41,15 @@ done
 - [LargeWindows.cpp](LargeWindows.cpp): excludes 29 words when the largest three-letter window has at least 14 words. Of the completed assignments for windows of size 14, the three inner sizes 8, 7 and 6 give 337,362, 4,808,085 and 80,778 accepted grids, respectively. The final output is `no extension`.
 - [HeavyLetter.cpp](HeavyLetter.cpp): for largest window size 13, rules out a letter occurring seven or six times. The verifier constructs 712 and 14,516 anchors, respectively.
 - [FiveLetters.cpp](FiveLetters.cpp): completes the balanced case from 22,951 canonical five-row anchors and 178,218 candidate quadruples. The largest common strong neighborhood has 278 members.
+
+The separate [SingleSection.cpp](SingleSection.cpp) check of the stronger local obstruction uses the same compiler flags. It takes longer than the first four searches and can be partitioned into seven independent runs:
+
+```sh
+g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror -ftrapv SingleSection.cpp -o SingleSection
+for i in 1 2 3 4 5 6 7; do ./SingleSection "$i" || exit 1; done
+```
+
+The deepest levels reached in cases 55, 66 and 65 are 10, 9 and 9, short of the respective targets 17, 16 and 17. Section 4 of the supplement gives the exact aggregate counts.
 
 All upper-bound enumeration steps use integer operations, not numerical relaxation. See the papers for complete branching rules, symmetry arguments and intermediate checks.
 

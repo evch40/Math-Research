@@ -83,6 +83,12 @@ For four complements of odd cycles of lengths at least seven, a seventeenth zero
 
 [Paper (PDF)](odd-products/MixedAntiholes.pdf) · [LaTeX](odd-products/MixedAntiholes.tex) · [Exact checks](odd-products/#verification) · [Lean](odd-products/MixedAntiholes.lean)
 
+## [Zero-free transforms with interval windows](interval-windows/)
+
+The same square-integrable signal $f(t)=|t|^{-5/11}e^{-|t|}$ has nonvanishing short-time Fourier and cross-Wigner transforms with every nondegenerate bounded interval indicator. This disproves [Gröchenig, Jaming and Malinnikova, Introduction (v)](https://arxiv.org/pdf/1811.03937#page=2). Lean verifies the full counterexample. The paper also establishes bounded examples for fixed window lengths and a sharp regularity obstruction for the quantitative lower bound.
+
+[Paper (PDF)](interval-windows/IntervalWindows.pdf) · [Lean proof](interval-windows/IntervalWindows.lean) · [Scope and verification](interval-windows/README.md)
+
 ## [Zeros of Hermite-window spectrograms and higher Landau levels](hermite-windows/)
 
 Every nonzero square-integrable signal on the line has a short-time Fourier zero for every Hermite window of positive index. Equivalently, every square-integrable eigenfunction in a higher planar Landau level has a zero. For finite Hermite sums the paper also covers two arbitrary quadratics and separated clusters of Bargmann roots. The general [Gröchenig–Jaming–Malinnikova conjecture](https://doi.org/10.1007/s13163-019-00335-w) remains open.

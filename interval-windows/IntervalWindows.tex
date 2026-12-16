@@ -1,0 +1,395 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Zero-free short-time Fourier transforms with interval windows},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\title[Zero-free transforms with interval windows]{Zero-free short-time Fourier transforms\\ with interval windows}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Gr\"ochenig, Jaming and Malinnikova conjectured that the cross-Wigner
+distribution of an arbitrary square-integrable signal and the indicator
+of an interval must have a zero. We disprove this by a positive even
+signal whose Fourier integral over \emph{every} bounded interval of
+positive length is nonzero at every real frequency. A second positive
+signal belongs to every finite $L^p$, $p\ge1$. A bounded complex signal
+works simultaneously for every interval of length at least sixteen,
+with a two-sided estimate of order inverse frequency and explicit
+spatial decay. Its critical half-derivative Besov regularity is sharp
+for the lower estimate.
+\end{abstract}
+\maketitle
+
+\section{The interval conjecture}
+For a bounded interval $I$ of positive length write
+\[
+ T_I f(\omega)=\int_I f(t)e^{-\ii\omega t}\,dt.
+\]
+If $g=\mathbf1_J$, the short-time Fourier transform and the cross-Wigner
+distribution, in the conventions of \cite{GJM}, are
+\[
+ V_g f(x,\xi)=T_{x+J}f(2\pi\xi),\qquad
+ W(f,g)(x,\xi)=2e^{4\pi\ii x\xi}T_{2x-J}f(4\pi\xi).
+\]
+The second formula follows by setting $t=x+s/2$ in the Wigner
+integral. Endpoints and isolated point values do not matter.
+
+In \cite[Introduction, item~(v)]{GJM}, Gr\"ochenig, Jaming and
+Malinnikova conjecture that $W(f,g)$ must have a zero for every
+$f\in L^2(\R)$. Their Section~7 establishes such a conclusion for
+a particular family of step functions and exhibits a bounded
+example outside $L^2$ without zeros. The next theorem answers the
+general question negatively. It does not address item~(iv) on finite
+Hermite expansions.
+
+\begin{theorem}\label{t:direct}
+For $f(t)=|t|^{-5/11}e^{-|t|}$ and every bounded interval $I$ of
+positive length, $T_I f$ has no real zero.
+\end{theorem}
+\begin{proof}
+The signal is square-integrable since $10/11<1$. On one side of
+zero it suffices, by reflection, to consider $I=[a,a+b]$ with
+$a\ge0$, $b>0$. For $\omega>0$,
+\[
+ -\im\big(e^{\ii\omega a}T_I f(\omega)\big)
+   =\int_0^b f(a+t)\sin(\omega t)\,dt>0.
+\]
+Indeed, pair successive half-periods. Strict decrease gives a
+positive contribution for each pair, including a pair truncated
+in either half. The argument applies to any strictly decreasing
+positive integrable weight on $(0,b)$.
+
+For intervals crossing zero we use the positivity
+\begin{equation}\label{eq:cos}
+ C(s)=\int_0^s u^{-5/11}\cos u\,du>0\qquad(s>0).
+\end{equation}
+Successive local minima starting at $3\pi/2$ increase by pairing
+a positive lobe with the following negative one. For the first
+minimum take $b=7/5<\sqrt2<\pi/2$. The first positive lobe
+contributes at least
+\[
+ \int_0^b u^{-5/11}(1-u^2/b^2)\,du
+ = b^{6/11}\frac{2\cdot121}{168}
+ >2b^{-5/11},
+\]
+since $\cos u\ge1-u^2/2$ and $7\cdot121>5\cdot168$.
+The negative lobe costs at most $2b^{-5/11}$, proving
+\eqref{eq:cos}. Integration by parts against $e^{-u/\omega}$
+preserves strict positivity. On rescaling $u=\omega t$, each side
+of the interval therefore contributes positive real part. The case
+$\omega<0$ follows by conjugation and $\omega=0$ by positivity.
+\end{proof}
+
+\section{A simultaneous example in all finite \texorpdfstring{$L^p$}{Lp} spaces}
+\begin{theorem}\label{t:log}
+Define
+\[
+ f(t)=e^{-t}\quad(t>0),\qquad
+ f(-t)=100e^{-t}\log(1+1/t)\quad(t>0).
+\]
+Then $f\in\bigcap_{1\le p<\infty} L^p(\R)$ and $T_I f(\omega)\ne0$
+for every $I$ and every real $\omega$.
+\end{theorem}
+\begin{proof}
+The integrability follows from the logarithmic singularity and the
+exponential tails. By the half-period argument it remains only to
+consider $I=[-a,b]$ with $a,b,\omega>0$. Write
+\[
+ A=\frac{1-e^{-(1+\ii\omega)b}}{1+\ii\omega},\qquad
+ B=\int_0^a g(t)e^{-\ii\omega t}\,dt,\qquad
+ g(t)=e^{-t}\log(1+1/t).
+\]
+The alleged cancellation is $A=-100\bar B$. Set $d=\min(1,1/\omega)$.
+
+If $a\ge d$, the first positive sine lobe, with at most the
+following negative lobe subtracted, gives
+\[
+ -\im B\ge d\int_{1/2}^1\big(g(ds)-g(ds+\pi/\omega)\big)
+                 \sin(\omega d s)\,ds
+ >\tfrac1{40}\omega d^2.
+\]
+Indeed the difference is at least $e^{-1}\log(3/2)$:
+use $\pi/\omega\ge\pi d$ and
+\[
+ \frac{1+1/(ds)}{1+1/(d(s+\pi))}
+ =1+\frac{\pi}{s(1+d(s+\pi))}>\frac32 .
+\]
+Also $\sin(\omega d s)\ge\omega d\sin(1/2)$ and both
+$\log(3/2)$ and $\sin(1/2)$ exceed $2/5$.
+But $|\im A|\le\min(\omega,2/\omega)\le2\omega d^2$, by
+$|\sin(\omega t)|\le\omega t$ and the displayed formula for $A$.
+
+If $a<d$, write $B=|B|e^{-\ii\psi}$ with $0\le\psi\le\omega a<1$.
+Here $\re B\ge a\cos(1)g(1)>a/10$. On the other hand
+$|1-(1+\ii\omega)A|\le1$ implies, under the alleged cancellation,
+\[
+ |A|\le \frac{2(-\cos\psi+\omega\sin\psi)}{1+\omega^2}
+      \le 2a.
+\]
+Again this is incompatible with $|A|=100|B|$.
+\end{proof}
+
+\section{A bounded example with a two-sided estimate}
+A phase singularity instead of an amplitude singularity gives a
+bounded counterexample for every prescribed interval length, after
+a dilation. Here the frequency estimate is uniform down to the
+transition where an endpoint passes through the singularity.
+
+\begin{theorem}\label{t:bounded}
+Let $f(t)=e^{-|t|}|t|^{\ii/2}$ for $t\ne0$. For every bounded interval
+$I$ of length at least $16$ and every real $\omega$,
+\begin{equation}\label{eq:bounds}
+ \frac{e^{-\dist(0,I)}}{300\sqrt{1+\omega^2}}
+ \le |T_I f(\omega)|\le
+ \frac{5e^{-\dist(0,I)}}{\sqrt{1+\omega^2}}.
+\end{equation}
+In particular $t\mapsto f(16t)$ works with every window of length
+at least one.
+\end{theorem}
+\noindent
+We use real logarithms for positive bases and principal logarithms
+in the right half-plane. For $|\theta|<\pi/2$ take
+$q=e^{\ii\theta}$, $c=\cos\theta$, $s=1+\ii/2$, and set
+\[
+ D_\theta(x)=\int_x^\infty u^{\ii/2}e^{-qu}\,du\quad(x\ge0),
+ \qquad H_\theta=D_\theta(0)+D_{-\theta}(0).
+\]
+All terminating decimals below denote exact rational bounds.
+\begin{lemma}\label{l:tail}
+For $x\ge0$ one has
+\[
+ .05\,e^{-xc}\le |D_\theta(x)|\le 2.2\,e^{-xc}.
+\]
+For $x>0$ the upper constant $2.2$ can be replaced by $1+.6/x$,
+and for $\theta\le0$ it can be replaced by $1$.
+\end{lemma}
+\begin{proof}
+Rotate the ray from $x>0$ through angle $-\theta$ in the integral,
+which is justified by exponential decay on the connecting arc for
+each fixed $\theta$. This gives
+\[
+ D_\theta(x)=e^{-qx}x^{\ii/2}q^{-1}
+     \int_0^\infty e^{-v}\left(1+\frac{v}{qx}\right)^{\ii/2}dv.
+\]
+The power in the integrand has modulus in $[1,e^{\pi/4}]$ if
+$\theta\ge0$ and in $[e^{-\pi/4},1]$ otherwise.
+On $1/10\le v\le3$ its phase varies by at most
+$\tfrac12\log 30<1.8$, since $|1+v/(qx)|$ is increasing
+and its ratio at the endpoints is at most $30$.
+Project onto the midpoint direction of this phase interval.
+The $e^{-v}\,dv$ mass of the interval exceeds $.85$; on it
+the cosine is at least $1-.9^2/2>.59$. The ratio of the global
+upper and lower modulus bounds for fixed sign is less than $2.2$.
+Thus the integral has modulus at least
+$e^{-\pi/4}(.85\cdot .59-.15\cdot 2.2)>.05$.
+For the refined upper bound use
+\[
+ \left|\left(1+\frac v{qx}\right)^{\ii/2}\right|
+ \le e^{\frac12\arctan(v/x)}\le 1+.6\,v/x.
+\]
+Indeed the derivative of $e^{\frac12\arctan y}$ on $[0,\infty)$
+is maximal at $1/4$, where it is less than $e^{1/8}/2<.6$.
+Integrate and use continuity for the bounds at $x=0$.
+\end{proof}
+
+\begin{lemma}\label{l:middle}
+For all $x\ge0$ and $|\theta|<\pi/2$,
+\[
+ |H_\theta-D_\theta(x)|>.005 .
+\]
+\end{lemma}
+\begin{proof}
+The elementary gamma integral gives
+$D_\theta(0)=\Gamma(s)e^{-\ii s\theta}$. We record
+\begin{equation}\label{eq:gamma}
+ .82<A:=|\Gamma(s)|\le1,\qquad
+ -.5<\phi:=\arg\Gamma(s)<-.16 .
+\end{equation}
+Indeed $A^2=(\pi/2)/\sinh(\pi/2)$, and with Euler's constant
+$\gamma_{\mathrm E}$ the product formula gives
+\[
+ \phi=-\frac{\gamma_{\mathrm E}}2+
+   \sum_{k\ge1}\left(\frac1{2k}-\arctan\frac1{2k}\right).
+\]
+See \cite[5.4.3, 5.8.2]{DLMF}.
+Use $1/2<\gamma_{\mathrm E}<1$ and bound the sum by
+$\sum_{k\ge1} k^{-3}/24<1/12$. The lower bound on
+$\gamma_{\mathrm E}$ also follows from
+$\sum_{k=1}^6 k^{-1}-\log7>1/2$.
+
+We first note two bounds for the complete integral:
+\begin{equation}\label{eq:whole}
+ |H_\theta|=2 A\sqrt{c^2+\sinh^2(\theta/2)}>1.08,\qquad
+ e^{1.6c}|H_\theta|>1.4.
+\end{equation}
+For the first, the radicand is at least
+$c^2+(1-c)/2\ge7/16$, since $c\ge1-\theta^2/2$.
+For the second use the first if $c\ge.2$. Otherwise
+\[
+ \sinh(|\theta|/2)\ge\sinh(\pi/4)-(\pi/4)\cosh(\pi/4)c
+                    >.86-1.05c
+\]
+by $\pi/2-|\theta|\le\pi c/2$. The assertion follows from
+$(1+1.6c)(1.41-1.73c)>1.4$ on $[0,.2]$, by concavity and the
+endpoint values.
+
+For $x\ge1.6$ Lemma~\ref{l:tail} and \eqref{eq:whole} give
+\[
+ |H_\theta-D_\theta(x)|>(1.4-1.375)e^{-1.6c}>.005 .
+\]
+If $\theta\le0$ or $xc\ge.8$, then $|D_\theta(x)|\le1$ by
+Lemma~\ref{l:tail}, since $2.2e^{-.8}<1$.
+It remains to consider $0<\theta<\pi/2$, $xc<.8$ and $x<1.6$.
+Write
+\[
+ H_\theta-D_\theta(x)=D_{-\theta}(0)+I,\qquad
+ I=\int_0^x u^{\ii/2} e^{-qu}\,du.
+\]
+The first term has modulus at least $A e^{-\pi/4}>.37$.
+For $x\le.3$ use $|I|\le x$.
+
+Finally suppose $.3\le x\le1.6$. Expand $e^{-qx(v-1/2)}$
+to first order after setting $u=xv$. This gives
+\begin{equation}\label{eq:mid}
+ I=\frac{x^{s} e^{-qx/2}}s\left(1-qx\,\frac{1+4\ii}{34}+E\right),
+ \qquad |E|\le\frac{|s|e^{xc/2}x^2}{24}<.18 .
+\end{equation}
+Indeed $s/(s+1)-1/2=(1+4\ii)/34$ and
+$\int_0^1 (v-1/2)^2\,dv=1/12$.
+The factor in parentheses has real part at least
+$1-.8/34-.18>.79$ and imaginary part of modulus at most
+$(1.6+4\cdot .8)/34+.18$. Its argument $\eta$ therefore satisfies
+$|\eta|<.41$. The angle of $I$ relative to $D_{-\theta}(0)$ is
+\[
+ \tfrac12(\log x-x\sin\theta)-\arctan(1/2)-\theta-\phi+\eta .
+\]
+On this interval $-.76<(\log x-x)/2$ by concavity and endpoint
+evaluation. Hence the relative angle is greater than
+$-.76-.5-1.58+.16-.41=-3.09$ and less than $1.2$.
+It stays at least $.05$ away from opposition modulo $2\pi$.
+The sum has modulus at least $.37\sin(.05)>.005$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:bounded}]
+Put $r=\sqrt{1+\omega^2}$, $\theta=\arctan\omega$, so $rc=1$.
+After $u=rt$, integration over a positive half-line from $a$
+gives $r^{-s}D_\theta(ra)$, and reflection changes $\theta$ to
+$-\theta$. If the interval lies on one side of zero, subtract
+the two tails. With $d=\dist(0,I)$ the modulus times $r$ lies
+between $(.05-2.2e^{-16})e^{-d}$ and $(2.2+2.2e^{-16})e^{-d}$.
+
+For a crossing interval take $a$ to be the distance to the nearer
+endpoint and $b$ to the farther one, $b\ge8$. After reflection if
+necessary the integral times $r^s$ equals
+$H_\theta-D_\theta(ra)-D_{-\theta}(rb)$.
+By the two lemmas its modulus exceeds $.005-2.2e^{-8}>1/300$.
+For the upper bound use
+$|H_\theta|\le 2\cosh(\pi/4)<2.66$ and Lemma~\ref{l:tail}.
+\end{proof}
+
+\section{The critical translation estimate}
+For $f\in L^2(\R)$, write $\Delta_h f(t)=f(t+h)-f(t)$.
+The condition $\|\Delta_h f\|_2^2=O(|h|)$ as $h\to0$ is
+the first-difference description of $B^{1/2}_{2,\infty}$.
+It holds for the signal in Theorem~\ref{t:bounded}: on
+$|t|\le2|h|$ use boundedness, and off this set use
+$|f'(t)|\le e^{-|t|}(1+1/(2|t|))$ on each half-line.
+In particular $f\in H^\sigma(\R)$ for every $\sigma<1/2$,
+by the fractional difference integral. We show that the big-$O$
+estimate cannot be improved to little-$o$ if the inverse-frequency
+lower bound is required locally uniformly in the interval position.
+
+\begin{theorem}\label{t:sharp}
+Let $f\in L^2(\R)$ and $L>0$. Suppose that on each compact interval
+$J$ there exist $c_J>0$ and $R_J>0$ such that
+\begin{equation}\label{eq:floor}
+ |\omega T_{[x,x+L]} f(\omega)|\ge c_J\qquad
+      (x\in J,\ \omega\ge R_J).
+\end{equation}
+Then $\|\Delta_h f\|_2^2\ne o(|h|)$ as $h\to0$.
+In particular $f\notin H^{1/2}(\R)$.
+\end{theorem}
+\begin{proof}
+Assume $\|\Delta_h f\|_2^2=o(|h|)$. With angular frequency
+variable $\lambda$, Plancherel at $h=1/R$ gives
+\[
+ \int_{R\le|\lambda|\le 2R}|\widehat f(\lambda)|^2\,d\lambda=o(1/R),
+\]
+since $|e^{\ii h\lambda}-1|$ is bounded below there.
+Define the endpoint error
+\[
+ E(x,\omega)=\ii\omega e^{\ii\omega x}T_{[x,x+L]}f(\omega)
+               -f(x)+e^{-\ii\omega L}f(x+L).
+\]
+Its Fourier multiplier in $x$ is
+$\lambda(1-e^{-\ii(\omega-\lambda)L})/(\omega-\lambda)$
+with continuous interpretation at equality. We claim
+\begin{equation}\label{eq:avg}
+ \frac1R\int_R^{2R}\|E(\cdot,\omega)\|_2^2\,d\omega=o(1).
+\end{equation}
+For $|\lambda|\le R/2$ use dominated convergence with multiplier
+bounded by $4|\lambda|/R$. For $|\lambda|\ge4R$ it is bounded by
+$4$, and the $L^2$ tail tends to zero. On the remaining frequencies
+the average squared multiplier is at most $C_L R$ since
+$|(1-e^{-\ii yL})/y|^2$ is integrable.
+The dyadic estimate above on three bands proves \eqref{eq:avg}.
+
+On $J$, the endpoint term $f(x)-e^{-\ii\omega L} f(x+L)$ must
+have modulus at least $c_J$ for almost every $x$ and \emph{every}
+$\omega$. Indeed the squared positive part of $c_J$ minus that
+modulus is bounded by $|E|^2$ for large $\omega$, while its
+frequency average tends to its period mean. Integrate on $J$ and
+use \eqref{eq:avg} and continuity in $\omega$. Thus
+\[
+ \big||f(x)|-|f(x+L)|\big|\ge c_J\quad\text{a.e. on }J.
+\]
+Let $v(x)=|f(x)|-|f(x+L)|$ and $b=\operatorname{sgn} v$.
+On any compact interval $J'$ inside $J$ we now have
+\[
+ \int_{J'}|\Delta_h b|
+ \le (2c_J^2)^{-1}\|\Delta_h v\|_2^2
+ \le 2c_J^{-2}\|\Delta_h f\|_2^2=o(|h|).
+\]
+Consequently $b'=0$ distributionally, so $b$ is constant
+almost everywhere. This contradicts translation invariance of
+$\int |f|^2$ and strict inequality of the two moduli.
+Finally $H^{1/2}$ implies the little-$o$ condition by dominated
+convergence in Plancherel, using
+$|e^{\ii h\lambda}-1|^2/|h|\le4|\lambda|$.
+\end{proof}
+
+Theorem~\ref{t:sharp} concerns a quantitative lower bound.
+It is not a nonvanishing criterion for arbitrary $H^{1/2}$ signals.
+
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{GJM}
+K. Gr\"ochenig, P. Jaming and E. Malinnikova,
+\href{https://doi.org/10.1007/s13163-019-00335-w}{\emph{Zeros of the
+Wigner distribution and the short-time Fourier transform}},
+Rev. Mat. Complut. \textbf{33} (2020), 723--744.
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/5.4.E3}{\S5.4.3} and
+\href{https://dlmf.nist.gov/5.8.E2}{\S5.8.2},
+Gamma Function.
+\end{thebibliography}
+\end{document}
+

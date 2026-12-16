@@ -1,0 +1,458 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9.05in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Four-chromatic Kneser graphs do not map to symmetric shift graphs},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\KG}{\mathrm{KG}}
+\newcommand{\SG}{\mathrm{SG}}
+\newcommand{\pal}{\mathcal P}
+\newcommand{\bits}{\mathbb F_2}
+\newcommand{\Alt}{\operatorname{alt}}
+\newcommand{\crs}{\mathsf{b}}
+\newcommand{\lab}{\lambda}
+\newcommand{\head}{\eta}
+\newcommand{\dis}{\mathbin{\dot\cup}}
+\title[Four-chromatic Kneser graphs and symmetric shifts]{Four-chromatic Kneser graphs do not map to symmetric shift graphs}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For every $k\ge 2$ and every $m$, there is no graph homomorphism
+$\KG(2k+2,k)\to S_m$ to the symmetric shift graph. This answers
+Question~1 of Alm\'asi and Simonyi. Equivalently, every orientation
+of the four-chromatic Kneser graph contains an alternating odd cycle,
+and its minimum directed local chromatic number is three.
+Our proof counts alternating squares inside copies of the crown
+$K_{4,4}$ minus a perfect matching. A parity argument of Ky Fan type
+forces an odd count, even when arbitrarily many colors are used.
+The shift adjacency rule forces any contributing crown to have a
+unique shore on which the coloring is globally restricted to two
+colors. A second count at that shore gives even parity.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For $1\le k\le n$, the vertices of $\KG(n,k)$ are the $k$-subsets of
+$[n]=\{1,\ldots,n\}$, with disjoint sets adjacent. The symmetric
+shift graph $S_m$ has as vertices the ordered pairs $(a,b)$ of distinct
+elements of $[m]$, and
+\[
+       (a,b)\sim(c,d)\quad\Longleftrightarrow\quad b=c\ \text{or}\ d=a .
+\]
+We call $a$ the tail and $b$ the head. Both projections give proper
+vertex colorings of $S_m$.
+
+Alm\'asi and Simonyi \cite[Theorem~7]{AS} showed that for $k\ge2$ the
+Schrijver graph $\SG(2k+2,k)$, induced on the cyclically stable $k$-sets,
+maps to $S_4$, whereas the full Kneser graph does not. They further
+excluded every $S_m$ for $\KG(6,2)$ \cite[Corollary~10]{AS}. Does a
+larger shift graph work for $\KG(8,3)$, or for any of the remaining
+four-chromatic Kneser graphs?
+
+\begin{theorem}\label{main}
+For every integer $k\ge2$ and every positive integer $m$,
+\[
+                 \KG(2k+2,k)\not\longrightarrow S_m .
+\]
+\end{theorem}
+This gives a negative answer to both parts of \cite[Question~1]{AS}.
+The contrast with the Schrijver subgraph persists regardless of how
+large the target alphabet is.
+
+\begin{corollary}\label{sharp}
+For $1\le k\le n$ there is a homomorphism $\KG(n,k)\to S_m$ for some
+$m$ if and only if $n\le 2k+1$.
+\end{corollary}
+\begin{proof}
+If $n\le2k+1$, color a set by the least of $1,2$ it contains, or $3$
+if it contains neither. This is a proper coloring, and $S_3$ contains
+the triangle $(1,2),(2,3),(3,1)$. For $n\ge2k+2$, restrict to
+$[2k+2]$ and use Theorem~\ref{main}. When $k=1$, a clique of order
+four is already impossible in $S_m$: all four tails must be distinct,
+so each of the four heads can account for at most one of the six edges.
+\end{proof}
+
+The proof adapts the signed-chain method of Chang, Liu and Zhu
+\cite{CLZ} for Chen's alternative Kneser coloring lemma \cite{Chen}.
+The number of colors here need not equal the chromatic number.
+Instead of tracking all colors in a particular crown, we count
+alternating pairs of two-element palettes. We first derive the
+parity forced by the Kneser graph, then show why the shift graph
+cannot realize it. All counts denoted by bits take values in
+$\bits$.
+
+\section{Squares and crowns}
+Fix $r=k-1\ge1$ and $n=2r+4$. Suppose a homomorphism exists, and
+write $f(A)=(c(A),\head(A))$ for the label of a $k$-set. For a
+ground set $P\subseteq[n]$ let
+$\pal(P)=\{c(A): A\subseteq P,\ |A|=k\}$.
+
+\begin{lemma}[Square rigidity]\label{square}
+Consider two families of vertices such that every vertex on one
+side is adjacent to every vertex on the other. If each side has at
+least two distinct tails, the labels on the two sides are exactly
+\[
+            (a,b),(c,d) \qquad\text{and}\qquad (b,c),(d,a)
+\]
+for some four distinct symbols $a,b,c,d$.
+\end{lemma}
+\begin{proof}
+Select two different tails per side. All four are distinct by properness
+across the sides. Each selected head can account for at most one
+of the four edges by equaling an opposing tail. Consequently each
+vertex accounts for exactly one edge, each edge is covered once,
+and the resulting orientation of the square is a directed cycle.
+This gives the displayed labels. The only common neighbors of
+$(b,c)$ and $(d,a)$ in $S_m$ are $(a,b)$ and $(c,d)$, and conversely.
+\end{proof}
+
+Let $I,J$ be disjoint $r$-sets, $T=[n]\setminus(I\cup J)$, and
+write $I+i=I\cup\{i\}$. The labels
+\[
+        X_i=(x_i,h_i)=f(I+i),\qquad Y_i=(y_i,g_i)=f(J+i)
+        \qquad(i\in T)
+\]
+satisfy $X_i\sim Y_j$ whenever $i\ne j$. These cross edges form a
+\emph{crown}: a $K_{4,4}$ with a perfect matching deleted.
+For two pairs of numbers put
+\[
+  \crs(a,c;b,d)=
+  \begin{cases}
+   1,&\min(a,c)<\min(b,d)<\max(a,c)<\max(b,d),\\
+   0,&\text{otherwise}.
+  \end{cases}
+\]
+The bit is unchanged under reordering within either pair. Define
+\begin{equation}\label{F}
+ F(I,J)=\sum_{\{i,j\}\in\binom{T}{2}}\crs(x_i,x_j;y_\ell,y_s),
+       \qquad \{\ell,s\}=T\setminus\{i,j\}.
+\end{equation}
+A square in this sum is called rainbow if both tail pairs have
+distinct entries. It then has four distinct tails.
+
+\begin{lemma}\label{sym}
+$F(I,J)=F(J,I)$.
+\end{lemma}
+\begin{proof}
+If $\{a,c\}$ and $\{b,d\}$ are disjoint, then
+$\crs(a,c;b,d)+\crs(b,d;a,c)$ is the parity of the four comparisons
+of an entry of $(a,c)$ being smaller than an entry of $(b,d)$.
+Indeed a repeated entry gives even parity, and with four distinct
+entries only the two interlacing patterns give odd parity.
+After pairing each choice in \eqref{F} with its complement for the
+reversed crown, each comparison $x_i<y_j$, $i\ne j$, occurs twice.
+\end{proof}
+
+\section{The odd count}
+We use the following parity form of Ky Fan's lemma \cite{Fan}. We
+include the argument to specify precisely how the labels are ordered.
+
+\begin{lemma}[Signed-chain parity]\label{ky}
+Let the nonempty signed subsets of $[N]$, $N\ge1$, be the pairs
+$(P,Q)$ of disjoint sets with $P\cup Q\ne\varnothing$, ordered by
+inclusion in both components. Give each pair a nonzero integer
+label such that interchanging the shores negates it and no two
+comparable pairs have opposite labels. There are oddly many
+maximal chains whose labels, sorted by increasing absolute value,
+have distinct magnitudes and signs $+,-,+,-,\ldots$.
+\end{lemma}
+\begin{proof}
+Call such a list positive alternating. For $N=1$ the assertion follows
+by antipodality. For $N>1$, restrict to the hemisphere in which $N$
+is never in the negative shore $Q$. Count incidences of maximal
+chains in this hemisphere with their positive alternating subchains
+of length $N-1$.
+
+A chain of length $N-1$ omits exactly one support size in
+$\{1,\ldots,N\}$. If it misses an intermediate size, including size
+one, the two missing increments can be ordered either way. If it
+misses size $N$ and already contains the element $N$, either sign
+of the last element is possible. Otherwise the missing element is $N$
+and only its positive sign is possible. Thus modulo two the count
+is the count on $[N-1]$, which is odd by induction.
+
+For a fixed maximal chain, sort by magnitude. Repeated magnitudes
+have the same sign, so if any repetition occurs the number of
+successful deletions is zero or two. With distinct magnitudes, an
+alternating list of either initial sign gives exactly one successful
+deletion, at an end. In a nonalternating list, a successful deletion
+must remove one member of a unique adjacent equal-sign pair, and
+then either member works. Thus the incidence parity counts alternating
+maximal chains of either initial sign in the hemisphere. Each
+antipodal pair of alternating maximal chains has exactly one member
+there, and exactly one positive alternating member in the whole
+poset.
+\end{proof}
+
+Say $I,J$ alternate when the increasing list of $I\cup J$ visits
+their shores alternately, in either initial order. In the next sum,
+the pairs are unordered.
+\begin{proposition}\label{odd}
+\[
+        \sum_{\substack{\{I,J\}\text{ alternating}\\
+                |I|=|J|=r,\ I\cap J=\varnothing}} F(I,J)=1 .
+\]
+\end{proposition}
+\begin{proof}
+Use the signed subsets of $[n]$. If both shores have size at most
+$r$, give the pair the magnitude $|P|+|Q|$ and the sign of the
+shore containing the largest ground element, positive for $P$.
+Call these labels small. Otherwise use the large magnitude
+\[
+                        2r+\max\bigl(\pal(P)\cup\pal(Q)\bigr)
+\]
+and the sign of the shore attaining that maximum. The two palettes
+are disjoint by properness. This labeling is antipodal and the
+magnitudes are nondecreasing along chains. An unchanged large
+maximum stays on the same shore. Thus Lemma~\ref{ky} applies.
+In any positive alternating maximal chain, the magnitudes
+strictly increase in chain order. Each new large maximum
+must be on the shore receiving the new element.
+
+Consider a positive alternating maximal chain. Five or more large
+labels would give at least two distinct tails on one final shore and
+at least three on the other. This contradicts Lemma~\ref{square}
+applied to the $k$-sets in the two final shores. There are at most
+$2r$ small labels, so there are exactly $2r$ small and four large
+ones. The small faces form the initial segment, with support sizes
+$1,\ldots,2r$. Each new element in that segment must be a new
+ground maximum, for otherwise the sign would be unchanged.
+Consequently the segment is uniquely specified by its last face
+$(I,J)$, an alternating pair of $r$-sets with the least element in
+$I$.
+
+Write the final shores as $P,Q$. The large labels have two distinct
+colors on each side, so both final shores have size at least $k+1$.
+Hence both have size exactly $k+1$. For a fixed prefix this leaves
+six choices
+\[
+                 P=I\cup S,\qquad Q=J\cup(T\setminus S),
+                 \qquad |S|=2 .
+\]
+The last four insertions have to be on the positive, negative,
+positive and negative shores, in that order. Choose the first
+element $i\in S$ to be added to $I$ and the first element
+$j\in T\setminus S$ to be added to $J$. This determines a unique
+chain. Conversely, the chain is positive alternating exactly when
+\[
+             x_i < y_j < \max\pal(P) < \max\pal(Q),
+\]
+since these are the four successive new maxima required.
+
+If either final palette has size one, no chain here contributes.
+Otherwise both palettes have size two by Lemma~\ref{square}. The
+number of $i\in S$ giving $x_i\ne\max\pal(P)$ is odd exactly
+when the two values of $x$ on $S$ are distinct, and the same holds
+for $j$ on the opposite shore. This remains true when a maximum
+comes from a $k$-set omitting an element of the prefix. Whenever
+both choices differ from the respective maxima, the displayed
+inequalities test exactly the interlacing of the two full palettes. Thus the parity for this
+$S$ is precisely its summand in \eqref{F}. Summing and using
+Lemma~\ref{sym} to forget the prefix orientation proves the claim.
+\end{proof}
+
+\section{The structure of an odd crown}
+Call an $r$-set $I$ binary if
+\[
+           \bigl|\{c(I+t):t\in[n]\setminus I\}\bigr|=2 .
+\]
+This condition concerns all extensions of $I$, not only those from
+one crown.
+
+\begin{lemma}\label{rigid}
+If $F(I,J)=1$, exactly one of $I,J$ is binary. On the binary shore
+each of its two tails occurs twice within the crown.
+\end{lemma}
+\begin{proof}
+On $T$ place an edge $\{i,j\}$ when the corresponding square in
+\eqref{F} is rainbow. Every vertex has degree at most two.
+Indeed, if $i$ had three partners, the three $Y$-tails on
+$T\setminus\{i\}$ would be distinct. By Lemma~\ref{square}, $h_i$
+would have to belong to every pair of these three tails.
+
+If all $X$-tails coincide there are no edges. If one is exceptional
+and three coincide, all edges must pass through the exceptional
+index. The other three $Y$-tails cannot all be different by the
+degree bound. Hence either there is no contribution or two identical
+contributions cancel. By symmetry these cases are excluded also on
+the $Y$-shore.
+
+Suppose both shores have at least three distinct tails. Each shore
+then rules out at most one of the six squares by a repeated tail.
+The degree bound forces exactly four edges. The two absent pairs
+must be disjoint, so, after renumbering,
+\[
+                      x_1=x_2=a,\qquad y_1=y_2=b,
+\]
+with no further repetitions on either side. The squares on
+$\{1,3\}$ and $\{1,4\}$ force $h_1=b$; the same squares
+contain $Y_2$ and force $g_2=a$.
+Thus $X_1=(a,b)$ and $Y_2=(b,a)$ account for their common edge
+twice in a rainbow square, contrary to Lemma~\ref{square}.
+
+If both sides have two tails occurring twice each, every rainbow
+square contributes the same bit and complementary choices occur
+in pairs. We are left, after interchanging shores if necessary,
+with $x_i=a$ on a two-set $A$, $x_j=c$ on a two-set $C$, and at
+least three distinct $Y$-tails. Write $i^*$ for the other index in
+the same class as $i$. For $i\in A$, $j\in C$ the square on
+$X_i,X_j,Y_{i^*},Y_{j^*}$ is rainbow with at most one exception.
+These rainbow pairs form a connected bipartite graph on $A,C$.
+For every edge, the corresponding $Y$-heads are $a,c$ in some
+order. Connectivity therefore fixes one head on each class.
+
+If the heads on $Y_A,Y_C$ were respectively $a,c$, then each
+rainbow edge would impose $y_{i^*}=h_j$ and $y_{j^*}=h_i$.
+Connectivity would make each class of $Y$-tails constant. This
+is impossible, so instead
+\begin{equation}\label{mate}
+             Y_{i^*}=(h_i,c)\quad (i\in A),\qquad
+             Y_{j^*}=(h_j,a)\quad (j\in C).
+\end{equation}
+Every index occurs on an edge, so these formulas hold throughout.
+We obtain
+\begin{equation}\label{headsum}
+                 F(I,J)=\sum_{i\in A,\ j\in C}\crs(a,c;h_i,h_j).
+\end{equation}
+In particular the two heads in each class differ, since a repetition
+would cancel the sum. There are at least three heads altogether by
+\eqref{mate}.
+
+Finally, any three distinct extensions of $I$ have a common neighbor:
+take the complement of their union of size $r+3=k+2$. The three
+labels cannot have pairwise distinct tails and pairwise distinct
+heads simultaneously. A common neighbor could cover at most one
+of them by its head and at most one by its tail. If another extension
+of $I$ had a new tail and head $h$, choose a head different from $h$
+in each of $A,C$, with the two chosen heads distinct. This is possible
+because both classes have two heads and their union has at least
+three. We obtain a forbidden triple. Thus $I$ is binary, whereas
+$J$ already has at least three tails on this crown.
+\end{proof}
+
+\begin{lemma}\label{all}
+If $I$ is binary with tails $a,c$, then for any disjoint $r$-set
+$J$ the bit $F(I,J)$ vanishes unless each tail occurs twice on $T$.
+If they do occur twice, \eqref{headsum} holds with $A,C$ the two
+classes, without any hypothesis on the $Y$-tails.
+\end{lemma}
+\begin{proof}
+The vanishing follows from Lemma~\ref{rigid}. In the balanced
+case, if two heads coincide within a class then the right side of
+\eqref{headsum} vanishes, and the proof of Lemma~\ref{rigid}
+shows that the left side cannot be one. Otherwise $Y_{i^*}$,
+$i\in A$, faces both $X$-labels of tail $c$, which have different
+heads. It must therefore have head $c$. Its adjacency to $X_i$
+now forces its tail to be $h_i$. The argument for $j\in C$ is
+identical. This proves \eqref{mate} and hence \eqref{headsum}.
+\end{proof}
+
+\section{The even count}
+For fixed binary $I$ take any $(r-1)$-set $J_0$ disjoint from $I$.
+The set $U=[n]\setminus(I\cup J_0)$ has five elements. We claim
+\begin{equation}\label{cancel}
+                   \sum_{t\in U} F(I,J_0+t)=0 .
+\end{equation}
+By Lemma~\ref{all}, only deletions leaving two indices of each tail
+in $U\setminus\{t\}$ matter. Thus the labels on $U$ must split
+three and two, and the deleted index must come from the larger
+class. Each pair of indices from different classes then occurs in
+\eqref{headsum} for exactly two deletions. Its summand is the same
+in both because it depends only on the extensions of $I$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemmas~\ref{sym} and~\ref{rigid} each nonzero term of
+Proposition~\ref{odd} can be counted with the binary shore first,
+exactly once. For a fixed binary $I$, sum \eqref{cancel} over
+all $J_0$ of size $r-1$ such that the increasing list of $I\cup J_0$
+alternates, beginning and ending in $I$. A given $J$ of size $r$
+occurs an odd number of times exactly when $I,J$ alternate:
+a successful deletion of a $J$-element at an end is then unique;
+an interior deletion is possible only when two consecutive
+$J$-elements occupy one gap, and either can be deleted. This also
+holds for $r=1$, with $J_0$ empty. Thus the contribution of each
+binary $I$ is zero. This contradicts the odd count.
+\end{proof}
+
+\section{Orientations}
+An alternating odd cycle is an orientation of an odd cycle in
+which exactly one vertex has both an incoming and an outgoing
+edge. The directed local chromatic number of a digraph is the
+least, over proper colorings of the underlying graph, of one plus
+the maximum number of colors on an outneighborhood. Write
+$\psi_{d,\min}(G)$ for its minimum over all orientations of $G$.
+The following consequence uses the shift-graph interpretation
+in \cite{AS} and the alternating-cycle characterization of
+Simonyi and Tardos \cite{ST}. We recall the short arguments.
+
+\begin{corollary}
+For every $k\ge 2$,
+\[
+                 \psi_{d,\min}(\KG(2k+2,k))=3.
+\]
+Every orientation of $\KG(2k+2,k)$ contains an alternating odd
+cycle as a subgraph.
+\end{corollary}
+\begin{proof}
+A proper coloring in which each outneighborhood has at most one
+color gives a homomorphism to a symmetric shift graph: label each
+vertex by its own color and the color seen on its outneighborhood,
+using a fresh second color for sinks. Conversely, given a shift
+homomorphism, orient each edge from a vertex whose head matches the
+other's tail, breaking double matches arbitrarily. Coloring by tails
+has the required property. Thus Theorem~\ref{main} excludes value
+two. A proper four-coloring is obtained by using the least of
+$1,2,3$ present in a set, and $4$ if none is present. Orient the
+edges according to a tournament on the colors of maximum outdegree
+two, for instance a directed four-cycle with its two diagonals
+oriented arbitrarily. This gives the upper bound three.
+
+For any fixed orientation, form an auxiliary undirected graph
+by joining vertices with a common predecessor. A coloring of
+the type excluded above must be constant on each component of
+this auxiliary graph, and distinct colors per component suffice
+if no original edge is internal to a component. Hence there is an
+arc $u\to v$ with endpoints at finite auxiliary distance. Choose
+one of minimum such distance $s$, take a shortest auxiliary path
+$v=z_0,\ldots,z_s=u$, and choose common predecessors $p_i$ of
+$z_{i-1},z_i$. These predecessors are distinct since a repetition
+shortens the path. None equals a $z_j$, since an arc from that
+$z_j$ to one of $z_{i-1},z_i$ would have smaller auxiliary
+distance. Therefore
+\[
+              u\to v=z_0\leftarrow p_1\to z_1
+                   \leftarrow\cdots\leftarrow p_s\to z_s=u
+\]
+is the required alternating odd cycle.
+\end{proof}
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{AS} N. Alm\'asi and G. Simonyi,
+\emph{Alternating odd cycles and orientations of Kneser-like graphs},
+\href{https://arxiv.org/abs/2508.18487}{arXiv:2508.18487} (2025).
+\bibitem{CLZ} G. J. Chang, D. F. Liu and X. Zhu,
+\emph{A short proof for Chen's alternative Kneser coloring lemma},
+J. Combin. Theory Ser. A \textbf{120} (2013), 159--163.
+\bibitem{Chen} P.-A. Chen,
+\emph{A new coloring theorem of Kneser graphs},
+J. Combin. Theory Ser. A \textbf{118} (2011), 1062--1071.
+\bibitem{Fan} K. Fan,
+\emph{A generalization of Tucker's combinatorial lemma with
+topological applications}, Ann. of Math. (2) \textbf{56} (1952),
+431--437.
+\bibitem{ST} G. Simonyi and G. Tardos,
+\emph{On directed local chromatic number, shift graphs, and
+Borsuk-like graphs}, J. Graph Theory \textbf{66} (2011), 65--82.
+\end{thebibliography}
+\end{document}
+

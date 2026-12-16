@@ -29,6 +29,12 @@ A second algorithm runs in **polynomial time for unrestricted budgets** and give
 
 For the distinct problem of minimizing the **largest** pairwise resistance, [a packing and hub algorithm](kirchhoff/diameter.md) gives a factor of 16 in polynomial time with exactly $k$ new links.
 
+## [Kneser graphs and symmetric shifts](kneser-shifts/)
+
+The Kneser graph $\mathrm{KG}(n,k)$ maps into some symmetric shift graph exactly when $n\le 2k+1$. This answers [Almási and Simonyi, Question 1](https://arxiv.org/pdf/2508.18487#page=11), including $\mathrm{KG}(8,3)$. In particular every orientation of a four-chromatic Kneser graph contains an alternating odd cycle.
+
+[Paper (PDF)](kneser-shifts/Crowns.pdf) · [Proof outline](kneser-shifts/README.md) · [LaTeX](kneser-shifts/Crowns.tex)
+
 ## [Alternating odd cycles and the threshold two for Sperner capacity](alternating-cycles/)
 
 A finite nonempty loopless digraph has nonlogarithmic Sperner capacity greater than two exactly when it contains an alternating odd cycle. For a given digraph the decision takes linear time. The result answers [Csonka and Simonyi, §4.2](https://www.renyi.hu/~simonyi/shanlovmycsubm.pdf#page=25) for every odd length. A construction using $8\cdot3^{r-4}$ coordinates works for all cycle lengths $2r+1\ge9$. At nine this gives 257 words in eight uses and capacity $>2.000974897633077$.

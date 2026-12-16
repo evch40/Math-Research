@@ -1,6 +1,6 @@
 name = "ShortestCycles"
 version = "1.0.0"
-defaultTargets = ["KShortest", "TargetTheorem", "Mycielski", "KDivision"]
+defaultTargets = ["KShortest", "TargetTheorem", "Mycielski", "KDivision", "SGCycles"]
 
 [[require]]
 name = "mathlib"
@@ -97,3 +97,9 @@ name = "KPositive"
 
 [[lean_lib]]
 name = "KDivision"
+
+[[lean_lib]]
+name = "SGPositive"
+
+[[lean_lib]]
+name = "SGCycles"

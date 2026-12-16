@@ -31,9 +31,9 @@ For the distinct problem of minimizing the **largest** pairwise resistance, [a p
 
 ## [Alternating orientations of shortest odd cycles](shortest-cycles/)
 
-For $0<d<k$, the Kneser graph $\mathrm{KG}(2k+d,k)$ admits an orientation making every shortest odd cycle alternating **if and only if $d$ divides $k$**. This resolves [Almási and Simonyi, §5 Question 2](https://arxiv.org/pdf/2508.18487#page=20): their Theorem 19 supplies sufficiency, and the divisibility paper proves necessity. A separate result gives negative Schrijver families, without a full classification.
+For $0<d<k$, the Kneser graph $\mathrm{KG}(2k+d,k)$ admits an orientation making every shortest odd cycle alternating **if and only if $d$ divides $k$**. This resolves [Almási and Simonyi, §5 Question 2](https://arxiv.org/pdf/2508.18487#page=20): their Theorem 19 supplies sufficiency, and the divisibility paper proves necessity. For the five-chromatic Schrijver graphs $\mathrm{SG}(2k+3,k)$ with $k>3$, the corresponding criterion is $k\not\equiv1\pmod 3$. The general Schrijver classification remains open.
 
-[Divisibility criterion (PDF)](shortest-cycles/Extras.pdf) · [Full classification in Lean](shortest-cycles/Lean/KDivision.lean) · [Kneser and Schrijver families (PDF)](shortest-cycles/Shortest.pdf) · [Earlier Kneser family in Lean](shortest-cycles/Lean/KShortest.lean)
+[Divisibility criterion (PDF)](shortest-cycles/Extras.pdf) · [Full classification in Lean](shortest-cycles/Lean/KDivision.lean) · [Five-chromatic Schrijver classification (PDF)](shortest-cycles/Schrijver.pdf) · [Earlier Kneser and Schrijver families (PDF)](shortest-cycles/Shortest.pdf) · [Earlier Kneser family in Lean](shortest-cycles/Lean/KShortest.lean)
 
 Every generalized Mycielskian of an odd cycle admits an orientation making all its shortest odd cycles alternating (§5 Question 4). For general graphs, an explicit family of finite homomorphism targets characterizes the property (§5 Question 5). Recognition is NP-complete at each fixed odd girth $g\ge5$, even on connected graphs of bounded degree with every edge on a $g$-cycle.
 

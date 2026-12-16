@@ -19,7 +19,17 @@ To replay the classification after the setup below, run `lake build KDivision` a
 
 The earlier Lean result below proves a stronger obstruction for one subfamily: three consecutive edges must point along a shortest odd cycle.
 
-## Kneser and Schrijver families
+## Schrijver graphs
+
+[Five-chromatic classification (PDF)](Schrijver.pdf) · [LaTeX](Schrijver.tex) · [Finite verification](Three.py)
+
+In the stable subgraph $\mathrm{SG}(2k+3,k)$ with $k>3$, one orientation works on every shortest odd cycle **if and only if $k\not\equiv1\pmod3$**. This settles the five-chromatic case of [§5 Question 3](https://arxiv.org/abs/2508.18487). For arbitrary $d>0$, a pair of consecutive ground points gives the required orientation when $\lceil k/d\rceil d-k\le1$. The general negative direction for $d\ge4$ is not claimed here.
+
+[Pivot orientation](Lean/SGPositive.lean) · [Odd girth and positive theorem](Lean/SGCycles.lean)
+
+The two Lean modules prove the odd girth for every $k,d>0$ and the paired-pivot result. Run `lake build SGCycles` in the Lean directory after the setup below. The negative direction for $d=3$ uses a separate computer-assisted proof. `python3 Three.py` checks the two small instances and the parameterized strip using exact integers. The three searches have 897, 465 and 19 nodes respectively. In the strip, the checks at parameters 3 and 4 certify affine inequalities and parity for the entire remaining range.
+
+## Earlier Kneser and Schrijver families
 
 [Paper (PDF)](Shortest.pdf) · [LaTeX](Shortest.tex) · [Lean proof of the Kneser result](Lean/KShortest.lean)
 
@@ -31,7 +41,7 @@ For every fixed $t\ge1$, the same obstruction occurs even in the cyclically stab
 
 ### Verification
 
-[Shortest.directed_shortest](Lean/KShortest.lean) proves the earlier Kneser family theorem in Lean, including the coloring bound, the closure of the path, and minimality and simplicity of the cycle. `Shortest.kg_eleven` specializes it to the explicit negative instance. The Schrijver theorem is a paper proof only.
+[Shortest.directed_shortest](Lean/KShortest.lean) proves the earlier Kneser family theorem in Lean, including the coloring bound, the closure of the path, and minimality and simplicity of the cycle. `Shortest.kg_eleven` specializes it to the explicit negative instance. The earlier asymptotic Schrijver theorem in this section is a paper proof only.
 
 The five Kneser modules use the [signed-chain lemma](../kneser-shifts/Lean/FanParity.lean) and its four dependencies from the preceding project. Independent fresh builds with Lean 4.36.0 and the pinned Mathlib revision passed with warnings as errors. The printed declarations use the standard axioms only. Keep the repository layout and run:
 

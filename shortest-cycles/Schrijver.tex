@@ -1,0 +1,259 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6in,textheight=9.05in,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Alternating shortest odd cycles in five-chromatic Schrijver graphs},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\SG}{\operatorname{SG}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\title[Alternation in Schrijver graphs]{Alternating shortest odd cycles\\in five-chromatic Schrijver graphs}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We determine which five-chromatic Schrijver graphs admit an orientation
+alternating on every shortest odd cycle. For $\mathrm{SG}(2k+3,k)$
+with $k>3$ this holds precisely when $k\not\equiv 1\pmod 3$.
+More generally a pair of consecutive ground points yields the desired
+orientation whenever $\lceil k/d\rceil d-k\le1$ for
+$\mathrm{SG}(2k+d,k)$. The obstruction uses a representation by
+vacant pairs on a circle. A finite family of local constraints forces
+alternation around an odd orbit; its verification works simultaneously
+for all sufficiently large parameters by affine inequalities.
+\end{abstract}
+\maketitle
+
+\section{The paired pivot}
+In $\SG(n,k)$ the vertices are the $k$-subsets of $\Z/n\Z$
+containing no cyclically consecutive points; disjoint sets are adjacent.
+An oriented odd cycle is \emph{alternating} if exactly one vertex
+has both an incoming and an outgoing cycle edge. Call an orientation
+\emph{good} if all shortest odd cycles are alternating.
+Alm\'asi and Simonyi~\cite[Theorems 19--20 and \S5, Question 3]{AS}
+gave good orientations when $d=n-2k$ divides $k$ or $1\le d\le2$,
+and asked for a classification at chromatic number $d+2\ge5$.
+We give the following family and the complete first case.
+
+\begin{theorem}\label{thm:main}
+Let $k,d$ be positive integers, $n=2k+d$, $r=\lceil k/d\rceil$
+and $\eps=rd-k$.
+\begin{enumerate}
+\item A good orientation of $\SG(n,k)$ exists when $k\le d$
+or $\eps\le1$.
+\item If $d=3$, a good orientation exists exactly when
+$k=1$ or $k\not\equiv1\pmod 3$.
+\end{enumerate}
+\end{theorem}
+
+For clarity, the odd girth is $g=2r+1$. Indeed in any cycle of length
+$2s+1$, each ground point occurs at most $s$ times, so that
+$(2s+1)k\le sn$, or $k\le sd$. To attain the bound, form $g$ rows
+on a block of $g$ ground positions:
+\[
+   R_i=\{i+2a\bmod g:0\le a<r\},\qquad i\in\Z/g\Z .
+\]
+Each row is stable, and consecutive rows are disjoint.
+A short block of length $g-2$ is obtained by erasing the largest
+representative in each row (representatives start at zero).
+The remaining entries are at most $g-3$, by stability. If the original
+row contained zero, then its largest representative was at most $g-2$,
+so the remaining entries are at most $g-4$. Thus at any junction of
+full and short blocks, two boundary positions cannot both lie in one row.
+Concatenating $d-\eps$ full and $\eps$ short blocks gives $n$ positions
+and rows of size $k$. This closed walk is a cycle, since a repeated
+vertex would give a shorter closed odd walk, contrary to the same bound.
+
+If $k\le d$, a linear order gives transitive triangles.
+For $\eps\le1$, orient all edges at sets containing $0$ outwards and
+all at sets containing $1$ inwards. These prescriptions are compatible:
+no set contains both points, and like sets are nonadjacent.
+Orient the rest arbitrarily. In a shortest odd cycle the total deficit
+from $r$ appearances per ground point is
+\[
+           rn-(2r+1)k=\eps.
+\]
+At least one of the two chosen points therefore has $r$ appearances.
+The cycle has $r$ sources or $r$ sinks, hence $r$ of both, proving
+the positive result. This argument needs only a single forbidden pair
+and the indicated cycle length, not all the stability constraints.
+
+\section{Vacant pairs and bridges}
+It remains to exclude $k=3t+1$ with $t\ge1$ and $d=3$.
+Here $n=6t+5$ and $g=2t+3$. A vertex leaves three vacant pairs:
+these are the indices $p$ with neither $p$ nor $p+1$ in the set.
+Indeed the pairs hit by each of the $k$ occupied points are distinct.
+Successive vacant pairs have odd cyclic spacings, since the sites
+between them alternate. Conversely for increasing integral lifts
+\[
+            p_0<p_1<p_2<p_3=p_0+n,\qquad p_{i+3}=p_i+n
+\]
+with odd gaps, put
+\[
+   B(P)=\bigcup_{i=0}^2 \{p_i+2,p_i+4,\ldots,p_{i+1}-1\}
+         \pmod n .
+\]
+A unit gap contributes nothing. This gives exactly the stable
+$k$-set with the given vacant pairs.
+
+\begin{lemma}[Bridges]\label{lem:walk}
+Either of the following tests suffices for a walk of length $h$
+from $B(P)$ to $B(Q)$.
+\begin{enumerate}
+\item For some $j\in\Z$, $|q_{i+j}-p_i|\le h$ and
+$q_{i+j}-p_i\equiv h\bmod 2$ for all $i$.
+\item Choose one remaining center on each side and denote the spacings
+of the other two, on the arc avoiding the remaining center, by $a,b$
+respectively. Suppose $a+b\le 2h$. The displacement $\Delta$
+between lifts of the two remaining centers satisfies
+\[
+           |\Delta|\le 3h-a-b,\qquad \Delta\equiv h\pmod 2 .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Moving each center one step in either direction while preserving the
+order gives a disjoint set. Indeed the new $i$th part lies in
+$\{p_i+1,p_i+3,\ldots,p_{i+1}\}$ and so misses the old set.
+For the first test move the $i$th center through the positions
+\[
+      \min(p_i+s,q_{i+j}+h-s),\qquad s=0,\ldots,h .
+\]
+These positions are periodic up to translation by $n$, preserve strict
+order, have odd spacings and change by one at each step.
+
+For the second test move the selected pair inwards for $(a-1)/2$ steps
+on the first side, and $(b-1)/2$ steps backwards from the other.
+The remaining center may step either way throughout: the two outer gaps
+cannot shrink. A row with two consecutive centers $x,x+1$ and a third
+center $z$ is contained in the maximum stable row with only vacant pair
+$z$: add $x+1$ to the set to get that row.
+Maximum stable rows whose centers differ by one are disjoint.
+Thus in joining two such contracted ends one may reset the consecutive
+pair freely if the remaining center changes by one.
+
+There are $1+s$ intervening steps, where $s=h-(a+b)/2$.
+On the first $s$ one may advance the remaining center by
+$\pm1$ or $\pm3$. For instance, from $z$ go to the row with centers
+$z+1,z+2,z+3$; this is an allowed step using $z+1$ as remaining
+center, and the same row can now use $z+3$ instead.
+Reflection gives the negative increments. On the final step move by
+one to the prescribed contracted row. The $h-s$ unit increments and
+$s$ increments from $\{-3,-1,1,3\}$ realize every integer of parity
+$h$ between $-(h+2s)$ and $h+2s$. This proves the second test.
+\end{proof}
+
+\section{A finite strip forcing odd alternation}
+The following necessary condition uses just three directed edges.
+Suppose the undirected edges $uv,vw,ab$ are present and $w$ joins $a$,
+$b$ joins $u$ by walks of nonnegative even lengths totaling $2t$.
+Then the three orientations
+\begin{equation}\label{eq:gate}
+                    u\to v,\quad v\to w,\quad a\to b
+\end{equation}
+cannot occur simultaneously, and neither can their reversals.
+Indeed the closed walk so formed has length $g$, hence is simple.
+Its unique defect would have to be $v$. Then $w$ and, by even
+distance along the cycle, $a$ would be sinks, a contradiction.
+
+Assume first $t\ge3$. For a type $X$ in $\{A,B,C,D\}$ and $x\in\Z$
+use vertices $X_x=B(P)$ with
+\[
+ p_i=(i+1-x)(2t+2)-1+a_X(i),\quad 0\le i\le2,\qquad
+ p_{i+3}=p_i+n,
+\]
+where the offset triples are
+\[
+ a_A=(2,3,-2),\quad a_B=(0,3,-2),\quad
+ a_C=(0,1,-2),\quad a_D=(0,-1,-2).
+\]
+The gaps are odd and at least $2t-3$. In the notation $XYj(x)$
+the reference edge goes from $X_x$ to $Y_{x+j}$. Use the types
+\[
+  AA3,\ BB3,\ CC3,\ DD3,\ DD1,\ BA3,\ CA3,\ CB3,\ DC1,\ DC3 .
+\]
+They are edges by the direct bridge test with $h=1$.
+We need only the 110 reference edges starting at $0\le x\le10$.
+
+\begin{lemma}[Finite verification]\label{lem:finite}
+In a good orientation the reference edges $DD1(2)$ and $DD1(3)$
+have opposite signs relative to the reference direction.
+For $t=1,2$ a good orientation is impossible.
+\end{lemma}
+\begin{proof}
+We describe the complete reproducible verification in \texttt{Three.py},
+which uses only Python integer arithmetic.
+A signed literal describes a reference edge read forwards or
+backwards. For each directed pair with matching middle vertex and
+each third directed edge, test the two bridges in~\eqref{eq:gate}.
+Only lengths $(h,2t-h)$ and their reversals for $h=0,2,4,6$
+are tried. In testing from $X_x$ to $Y_y$, try direct shifts
+$j=y-x-3,\ldots,y-x+3$. For the other test try every pair
+of remaining indices $i,j=0,1,2$ and the displacement
+$q_{j+3l}-p_i$ with $l$ within two of
+$\lfloor(y-x+i-j)/3\rfloor$. These finite choices need not find
+every walk. Each success is valid for every $t\ge3$: a required
+nonnegative affine expression has value at $4$ at least its value
+at $3$, which is nonnegative. The two evaluations also certify parity.
+For the collapse bound $3h-a-b$ has the same parity as $h$.
+Add the corresponding signed triple, requiring that its three
+literals not all agree. It is harmless if two different names refer
+to the same vertex or edge: every actual good orientation would still
+induce signs satisfying all these requirements.
+
+For $t=1,2$ use the actual graph. Generate the stable sets as
+increasing tuples. A gap word lists the cyclic spacings of successive
+occupied sites, reduced by two. Keep the edges with both ends among
+vertices whose gap words are rotations of one of the following:
+\[
+ \begin{array}{ll}
+ t=1:& 0003,\quad0102,\quad0111;\\
+ t=2:& 0001002,\quad0010002,\quad0010011,\quad0010101 .
+ \end{array}
+\]
+For bridge tests use the full graph: from a singleton take iterated
+neighborhoods in pairs of steps. For each split $2j+2(t-j)$
+include every resulting triple as before.
+
+In each test normalize a triple up to permutation and simultaneous
+negation. For $t\ge3$ assume the two specified signs positive;
+for $t=1,2$ fix the first edge positive. This loses nothing by
+global orientation reversal. Whenever two literals are true,
+force the third false, also using the negated triple. If a contradiction
+has not appeared, branch on both signs of an unassigned variable.
+The script raises an error on any unresolved leaf. For $t=1,2$ and
+the affine test respectively there are $1485,4182,1264$ distinct
+triples and $897,465,19$ recursive calls, including the roots.
+All branches contradict a constraint.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+Increasing every strip index by one translates the ground set by
+$-(2t+2)$, preserving all the comparisons used in the proof.
+Thus every pair $DD1(x),DD1(x+1)$ must have opposite signs.
+But the reference edges repeat after $n=6t+5$ increments, an odd
+number. This is impossible. Together with the two finite cases this
+proves the theorem.
+\end{proof}
+
+\section*{Verification scope}
+The Lean modules \texttt{SGPositive} and \texttt{SGCycles} prove the
+odd girth and the positive result for $\eps\le1$, using the previously
+formalized three-arc criterion. The negative result for $d=3$ uses
+the separate finite verification above and is not asserted in Lean.
+The argument does not classify all cases $d\ge4$.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{AS} N. Alm\'asi and G. Simonyi,
+\emph{Alternating odd cycles and orientations of Kneser-like graphs},
+\href{https://arxiv.org/abs/2508.18487}{arXiv:2508.18487} (2025).
+\end{thebibliography}
+\end{document}

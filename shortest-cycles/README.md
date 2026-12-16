@@ -21,9 +21,19 @@ The earlier Lean result below proves a stronger obstruction for one subfamily: t
 
 ## Schrijver graphs
 
+[Alternating shortest odd cycles in Schrijver graphs (PDF)](StableCycles.pdf) · [LaTeX](StableCycles.tex) · [Exact symbolic certificate](Laurent.py)
+
+For $0<d<k$, one orientation of $\mathrm{SG}(2k+d,k)$ makes all its shortest odd cycles alternating **if and only if $d$ divides $k$ or $k+1$**. This answers [Almási and Simonyi, §5 Question 3](https://arxiv.org/abs/2508.18487). Their affirmative cases include $d\mid k$. Stability gives an extra residue class: two consecutive ground points, one marking sources and the other marking sinks, cannot occur in the same vertex. As in the Kneser case, when $n\ge3k$ the shortest odd cycles are triangles, and an acyclic orientation suffices.
+
+The obstruction is stronger than failure of an orientation. In every negative case, if an integer score on ordered two-edge walks sums to the same integer $q$ on all shortest odd cycles in both directions, their length $g=2\lceil k/d\rceil+1$ must divide $q$. A good orientation would give $q=1$ by counting defects. The proof constructs signed families of cycles whose projected triples cancel modulo $g$. Twenty templates suffice for all odd $g\ge7$, and fifteen cover $g=5$.
+
+Run `python3 Laurent.py` with Python 3.10 or later and assertions enabled. This checks symbolic identities for the whole parameter range, not just sample values. The direct checks at $g=5,7,9$ give group counts $(14,5,5),(18,6,13),(19,10,16)$ in U/L/C order. For $g\ge11$ the checker verifies 65, 79 and 271 affine domains. The paper supplies the reduction, the proof that the templates are legal cycles and the justification of the checker. The computer-assisted argument has been independently replayed internally; this is not a claim of external peer review or a complete Lean proof.
+
+### Earlier five-chromatic result
+
 [Five-chromatic classification (PDF)](Schrijver.pdf) · [LaTeX](Schrijver.tex) · [Finite verification](Three.py)
 
-In the stable subgraph $\mathrm{SG}(2k+3,k)$ with $k>3$, one orientation works on every shortest odd cycle **if and only if $k\not\equiv1\pmod3$**. This settles the five-chromatic case of [§5 Question 3](https://arxiv.org/abs/2508.18487). For arbitrary $d>0$, a pair of consecutive ground points gives the required orientation when $\lceil k/d\rceil d-k\le1$. The general negative direction for $d\ge4$ is not claimed here.
+In the stable subgraph $\mathrm{SG}(2k+3,k)$ with $k>3$, one orientation works on every shortest odd cycle **if and only if $k\not\equiv1\pmod3$**. This settles the five-chromatic case of [§5 Question 3](https://arxiv.org/abs/2508.18487). For arbitrary $d>0$, a pair of consecutive ground points gives the required orientation when $\lceil k/d\rceil d-k\le1$. The earlier proof uses a different obstruction from the full classification above.
 
 [Pivot orientation](Lean/SGPositive.lean) · [Odd girth and positive theorem](Lean/SGCycles.lean)
 

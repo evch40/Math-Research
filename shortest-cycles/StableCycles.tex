@@ -1,0 +1,639 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.2in,textheight=9.05in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Alternating shortest odd cycles in Schrijver graphs},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\KG}{\mathrm{KG}}
+\newcommand{\SG}{\mathrm{SG}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\dd}{\mathrm D}
+\newcommand{\ii}{\mathbf{1}}
+\newcommand{\HH}{\mathcal H}
+\title[Alternating cycles in Schrijver graphs]{Alternating shortest odd cycles in Schrijver graphs}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For positive integers $k>d$, the Schrijver graph $\SG(2k+d,k)$
+can be oriented so that all its shortest odd cycles are alternating
+if and only if $k$ is congruent to $0$ or $-1$ modulo $d$.
+This answers a question of Alm\'asi and Simonyi.
+In every negative case an integer-valued function on ordered walks
+of length two has the same sum on all shortest odd cycles only if
+that sum is divisible by the odd girth. The obstruction is a signed
+family of cycles whose projected triples cancel modulo the odd girth.
+A computer-assisted proof verifies the cancellation symbolically,
+using twenty templates for all odd girths at least seven and fifteen
+for girth five.
+\end{abstract}
+\maketitle
+
+\section{The classification}
+
+A vertex of $\SG(n,k)$ is a $k$-subset of $\Z/n\Z$ containing no
+two cyclically consecutive points. Two vertices are adjacent if their
+sets are disjoint. An orientation of an odd cycle is
+\emph{alternating} if exactly one vertex has one edge directed in
+and one out on the cycle. Call such a vertex a \emph{defect}.
+An orientation of a graph is \emph{good} if every shortest odd cycle
+is alternating. We use the convention that this condition is
+vacuous for bipartite graphs.
+
+Alm\'asi and Simonyi \cite[Section 3.3, Question 2; Section 5, item 3]{AS}
+ask which Schrijver graphs of chromatic number at least five admit
+good orientations. They prove the affirmative result up to chromatic
+number four and also when $n-2k$ divides $k$
+\cite[Theorems 19 and 20]{AS}. Earlier work \cite{short} gives
+negative examples for large parameters, and \cite{five} handles $d=3$. Unlike the corresponding
+classification for unrestricted Kneser graphs \cite{div}, the
+classification here includes an extra positive residue class.
+For example, both $\SG(11,4)$ and $\SG(13,5)$ have odd girth five,
+but only the latter admits a good orientation.
+
+\begin{theorem}\label{thm}
+Let $n=2k+d$, $k,d\ge1$, and put
+\[
+ h=\lceil k/d\rceil,\qquad g=2h+1,\qquad \eps=hd-k.
+\]
+Then $\SG(n,k)$ has odd girth $g$ and admits a good orientation
+if and only if $h=1$ or $\eps\le1$.
+\end{theorem}
+
+For $d=0$ the graph is bipartite; for $h=1$ the shortest odd
+cycles are triangles and any acyclic orientation is good.
+For $h\ge2$ the positive cases are precisely $k\equiv0,-1\pmod d$,
+since $0\le\eps<d$.
+
+\begin{theorem}\label{wedge}
+For the graph in Theorem~\ref{thm}, let $\HH$ be the subgroup of
+integers $q$ for which some integer-valued function $w$ on ordered
+walks of length two satisfies
+\begin{equation}\label{sum}
+ \sum_{i\in\Z/g\Z}w(V_{i-1},V_i,V_{i+1})=q
+\end{equation}
+on every cyclically ordered shortest odd cycle, in both directions.
+Then $\HH=\Z$ if $h=1$ or $\eps\le1$, and $\HH=g\Z$ otherwise.
+\end{theorem}
+
+Indeed, a good orientation gives $q=1$ by taking the defect indicator.
+Conversely the constant function $1$ always gives $q=g$.
+Thus the substantive obstruction is that every admissible $q$
+is a multiple of $g$ when $h\ge2$ and $\eps\ge2$.
+This rules out even local integer rules that need not arise from
+orientations.
+
+\subsection{Odd girth and reduction}
+In a closed odd walk of length $2s+1$, any ground point can occur
+in at most $s$ of the sets, counted with multiplicity. Consequently
+$(2s+1)k\le sn$, or $k\le sd$. For $k=hd$ and $n=gd$ a closed
+$g$-walk exists: let row $i$ comprise the points whose residue modulo
+$g$ is one of $i,i+2,\ldots,i+2h-2$. Each row is stable and consecutive
+rows are disjoint.
+
+For $k>1$ there is a homomorphism
+\[
+ \SG(n,k)\longrightarrow \SG(n-2,k-1).
+\]
+Remove the last two points $n-2,n-1$. If a set uses one of them, it
+loses that point, and one of $0,n-3$ is absent by stability.
+If it uses neither, delete $0$ if present, and otherwise its least
+element. This preserves stability at the new join and cannot create
+an intersection. Starting at $(gd,hd)$ and making $\eps$ deletions
+produces a closed $g$-walk at $(n,k)$; the bound above shows it is a
+simple cycle, since a repeated vertex would split off a shorter odd
+closed walk. This also proves the odd-girth formula.
+
+Within the interval $0\le\eps<d$ a homomorphism of this type sends
+each shortest odd cycle to a shortest odd cycle. Hence any rule
+satisfying \eqref{sum} pulls back with the same total. For the
+negative direction it therefore suffices to prove divisibility at
+\begin{equation}\label{base}
+ h\ge2,\qquad d\ge3,\qquad n=gd-4,\qquad k=hd-2.
+\end{equation}
+
+\subsection{The good orientations}
+Orient vertices containing $0$ as sources and vertices containing
+$1$ as sinks; orient any remaining edges arbitrarily. The two
+families are disjoint independent sets by stability and the
+definition of adjacency. On a shortest odd cycle let $a_x$ be the
+number of occurrences of a ground point $x$. Then
+\[
+ 0\le h-a_x,\qquad \sum_x(h-a_x)=nh-gk=\eps.
+\]
+When $\eps\le1$, either $a_0=h$ or $a_1=h$. A set of $h$ mutually
+nonconsecutive positions on a $(2h+1)$-cycle leaves just one gap with
+two unselected vertices; all other gaps have one. If the selected
+vertices are sources, every one-vertex gap is a sink and the edge in
+the longer gap leaves exactly one defect. Reversal handles sinks.
+This proves the positive direction of both theorems.
+
+\section{A signed obstruction from cyclic words}
+
+Assume \eqref{base} and index the rows by $\Z/g\Z$. A column is a
+subset of these row indices. A cyclic word $W$ of $n$ columns is
+\emph{legal} when each column is stable, consecutive columns are
+disjoint, and each row occurs $k$ times. Such a word specifies a
+shortest odd cycle: each row gives the set of ground positions in
+which it appears. The two stability conditions give adjacency and
+stability, respectively, and the odd-girth bound gives simplicity.
+
+The \emph{projection} at row $j$ is the cyclic word of triples of
+bits in rows $j-1,j,j+1$. Two projections are identified if one is
+obtained from the other by any combination of rotating the ground
+positions, reflecting the ground positions, and swapping the first
+and third bits throughout. We count projections with multiplicity.
+
+\begin{lemma}\label{obstruct}
+Suppose an integer-weighted family of legal words has total weight
+$-1$ modulo $g$, whereas the total weight of the projections in
+each equivalence class is zero modulo $g$. Then $g\mid q$ for
+every $q$ in \eqref{sum}.
+\end{lemma}
+\begin{proof}
+For any ordered triple $(A,B,C)$ of successive vertices average
+without division:
+\[
+ \widetilde w(A,B,C)=
+ \sum_{\sigma\in\dd_n}
+ \bigl(w(\sigma A,\sigma B,\sigma C)+w(\sigma C,\sigma B,\sigma A)\bigr),
+\]
+where $\dd_n$ is the dihedral group of order $2n$ acting on ground
+points. This is a function of the projection class. Its sum over
+one legal word is $4nq$. Summing the weighted family and regrouping
+by classes gives $-4nq\equiv0\bmod g$. But $(4n,g)=(16,g)=1$.
+\end{proof}
+
+\subsection{Two periods and a seam invariant}
+Set $N=d-2$. We use sums of the forms
+\[
+ T_N(X,A,Y,C)=\sum_{m=0}^N[X^m A Y^{N-m}C],
+ \qquad S_N(X,A)=[X^N A],
+\]
+where brackets denote a word, multiplication denotes concatenation,
+and both periods $X,Y$ have length $g$. We use these notations also
+after projection, where brackets denote the projection class.
+
+For a projected word $W=w_0\cdots w_{a-1}$ write
+$p_W(z)=\sum_{i=0}^{a-1}w_i z^i$, a vector of three polynomials over
+$\Z$. Define its seam expression and the two signatures by
+\begin{align*}
+ L(X,A,Y)&=-p_X+(1-z^g)p_A+z^{|A|}p_Y,\\
+ \Phi(X,A,Y,C)&=(L(X,A,Y),\,z^{|A|}L(Y,C,X)),\\
+ \Phi(X,A)&=L(X,A,X).
+\end{align*}
+
+\begin{lemma}\label{seam}
+Consider two projected expressions of the same type and with the
+same $N$, of total word length $n$ and with $k$ ones in each bit
+coordinate. Suppose their signatures agree up to multiplication by
+one common monomial $z^b$, $b\in\Z$. Then the expressions agree in
+the free abelian group of projection classes.
+\end{lemma}
+\begin{proof}
+In the Laurent ring modulo $z^n-1$, concatenation gives
+\[
+ (1-z^g)p_{X^m A Y^{N-m} C}
+ =z^{mg} L(X,A,Y)+z^{Ng+|A|}L(Y,C,X).
+\]
+For $X^N A$ the right side becomes $z^{Ng}L(X,A,X)$.
+Thus, after a common cyclic shift, the difference of the two
+coefficient vectors at each corresponding $m$ lies in the kernel of
+$1-z^g$. Such a vector is constant since $(n,g)=1$. Its coordinate
+sums vanish, so it is zero.
+\end{proof}
+
+Before comparing we may swap the outer bits and reverse cyclic words.
+Reversal replaces $(X,A,Y,C)$ by
+$(X^*,C^*,Y^*,A^*)$, where $*$ reverses a string, or $(X,A)$ by
+$(X^*,A^*)$. Interchanging $(X,A)$ and $(Y,C)$ in a two-period
+sum is also allowed by $m\leftrightarrow N-m$. For computation we
+multiply the signatures by $1-z^2$, which cancels in the ordinary
+Laurent ring \emph{before} reducing modulo $z^n-1$. This makes the
+signature sparse independently of $g$.
+
+Some cancellations occur only after a term at one end of a sum is
+removed. We use the two identities
+\begin{align}
+ T_N(X,A,Y,C)&=T_{N-1}(X,XA,Y,C)+S_N(Y,CA),\tag{+}\label{plus}\\
+ T_N(X,A,Y,C)&=T_{N-1}(X,A,Y,YC)+S_N(X,AC).\tag{$-$}\label{minus}
+\end{align}
+They separate $m=0$ or $m=N$, respectively, using cyclic rotation.
+Only one split per projection will be needed. Every word after a
+split still has length $n$.
+
+\section{The templates}
+
+All column subscripts are read modulo $g$. Put
+\[
+ I_j=\{j,j+2,\ldots,j+2h-2\},\qquad
+ U_j=I_j\setminus\{j\},\quad D_j=I_j\setminus\{j,j+2\}.
+\]
+Let $F(a,b)$ concatenate the columns $I_a,\ldots,I_b$ in ascending
+order, and $B(a,b)$ in descending order, with both endpoints included
+and the indices running over integers before reduction. In particular
+$P=F(0,g-1)$ and $Q_r=B(r,r-g+1)$. Abbreviate
+\[
+ \TT_r(A,C)=T_N(P,A,Q_r,C),\qquad
+ \SSS(A)=S_N(P,A),\qquad J=U_{-2},\quad H=B(g-2,5).
+\]
+Each expression below gives a weighted family of legal words,
+with its coefficient included.
+
+\subsection{The twenty terms for \texorpdfstring{$g\ge7$}{g at least 7}}
+Label the terms $\mathsf A,\ldots,\mathsf T$ in order. The first
+eight are
+\begin{align*}
+ \mathsf A&=\TT_{-1}\bigl(F(0,h-2)U_{h-1}F(h+2,g-2),\,
+              B(g-1,h+1)U_{h-2}B(h-3,-1)\bigr),\\
+ \mathsf B&=\TT_{-3}\bigl(F(0,h-3)U_{h-2}F(h+1,g-2),\,
+              B(g-1,h+2)U_{h-1}B(h-2,-1)\bigr),\\
+ \mathsf C&=-\TT_{h+1}\bigl(U_0 F(3,h),\,F(h+1,g-1)U_0F(3,g-1)\bigr),\\
+ \mathsf D&=-\TT_{-3}\bigl(U_0 F(3,g-2),\,B(g-1,h+2)U_{h-1}B(h-2,-1)\bigr),\\
+ \mathsf E&=\TT_{-3}\bigl(J,\,B(g-3,-1)U_{-4} B(g-5,1)\bigr),\\
+ \mathsf F&=-h\TT_{h+2}\bigl(U_0 F(3,h+1),\,F(h+2,g)U_1F(4,g-1)\bigr),\\
+ \mathsf G&=h\TT_{h+1}\bigl(U_0 F(3,h),\,F(h+1,g-2)U_{-1}F(2,g-1)\bigr),\\
+ \mathsf H&=-\TT_{-3}\bigl(J,\,B(g-3,h+2-g)U_{h-1}B(h-2,1)\bigr).
+\end{align*}
+The next five are
+\begin{align*}
+ \mathsf I&=(1-h)\SSS\bigl(D_0F(5,2g-1)\bigr),\\
+ \mathsf J&=-2\TT_{-3}\bigl(J,\,B(g-3,0)U_1 F(4,g-1)\bigr),\\
+ \mathsf K&=2\TT_{-3}\bigl(J,\,B(g-3,4)U_1 F(0,g-1)\bigr),\\
+ \mathsf L&=\TT_{-3}\bigl(J,\,B(g-3,1)U_0 F(3,g-1)\bigr),\\
+ \mathsf M&=-\TT_{-3}\bigl(J,\,B(g-3,3)U_0 F(1,g-1)\bigr).
+\end{align*}
+Write $R=(I_0\setminus\{2\})(I_5\setminus\{0\})$ for a word of
+two columns. The remaining terms are
+\begin{align*}
+ \mathsf N&=-\SSS\bigl(H D_0 F(-1,g-1)\bigr),\\
+ \mathsf O&=\SSS\bigl(H U_2 U_{-1} F(0,g-1)\bigr),\\
+ \mathsf P&=-\SSS\bigl(B(g-2,4)D_{-1} F(0,g-1)\bigr),\\
+ \mathsf Q&=-h\SSS\bigl(U_0 U_3 F(6,2g-1)\bigr),\\
+ \mathsf R&=-2\SSS\bigl(R F(6,2g-1)\bigr),\\
+ \mathsf S&=-3\SSS\bigl(J F(1,g-2)B(g-3,h+1)U_{h-2}B(h-3,-1)\bigr),\\
+ \mathsf T&=3\SSS\bigl(J F(1,g-2) U_{-5} B(g-6,-1)\bigr).
+\end{align*}
+The sum of the coefficients on the $\TT$ terms is $0$ and on the
+$\SSS$ terms it is $-g-1$. The total weight is $-1$ modulo $g$
+independently of $N$.
+
+\subsection{The fifteen terms for \texorpdfstring{$g=5$}{g=5}}
+Here a digit $j$ denotes $I_j$, the letters $\mathtt{a},\ldots,\mathtt{e}$
+are the singleton columns $\{0\},\ldots,\{4\}$, and a dash is the empty
+column. The twelve two-period terms, labelled $\mathsf A$ to
+$\mathsf L$ from left to right, row by row, are
+\begin{align*}
+ &\TT_0(\mathtt{04d},\mathtt{23b}),&
+ &4\TT_1(\mathtt{043c},\mathtt{1e}),&
+ &4\TT_4(\mathtt{04c3},\mathtt{e1}),\\
+ &\TT_4(\mathtt{04c3},\mathtt{4d}),&
+ &4\TT_0(\mathtt{01e},\mathtt{01e}),&
+ &3\TT_0(\mathtt{04d},\mathtt{0e1}),\\
+ &\TT_2(\mathtt{01a},\mathtt{21e}),&
+ &2\TT_1(\mathtt{012a},\mathtt{1e}),&
+ &\TT_4(\mathtt{01c},\mathtt{43e}),\\
+ &3\TT_4(\mathtt{012a},\mathtt{4d}),&
+ &4\TT_1(\mathtt{0123e},\mathtt{b}),&
+ &2\TT_0(\mathtt{0123b},\mathtt{e}).
+\end{align*}
+The final three terms are
+$4\SSS(\mathtt{01234\text{-}})$,
+$\SSS(\mathtt{0123be})$ and $4\SSS(\mathtt{0123eb})$.
+The two sums of coefficients are $30$ and $9$, respectively, again
+giving total weight $-1$ modulo $g$.
+
+\paragraph{Legality of the templates.}
+For $g\ge7$, temporarily expand each $U_i$ to $F(i,i+2)$,
+and each $D_i$ to $F(i,i+4)$, in either direction.
+This adds one, respectively two, occurrences of every row:
+$I_i+I_{i+1}=\mathbf 1-\mathbf 1_{\{i-1\}}$ as incidence vectors.
+Moreover the unexpanded column is contained in both extreme columns.
+In template 18 ($\mathsf R$) expand the initial pair
+$(I_0\setminus\{2\},I_5\setminus\{0\})$ to $F(0,5)$.
+Here $I_0\cap I_5=\{0,2\}$, so the original pair is disjoint;
+the inserted columns $I_1,\ldots,I_4$ supply two copies of all
+rows except for one missing copy each at $0,2$, restored at the ends.
+
+To check the expansions, omit the periods and read $AC$ (or $A$
+for a singleton). Choosing the expansion directions to follow the
+indicated runs gives the following strings, using positions $1$ through $20$ for the labels and taking indices modulo $g$:
+\[
+\begin{aligned}
+1,2,4 &: F(0,g-2)B(g-1,-1),\\
+3,6,7,9,17,18 &: F(0,2g-1),\\
+5,8 &: B(0,1-2g),\\
+10,13 &: B(0,-g)F(1,g-1),\\
+11,12 &: B(0,1-g)F(0,g-1),\\
+14 &: B(g-2,0)F(-1,g-1),\\
+15,16 &: B(g-2,-1)F(0,g-1),\\
+19,20 &: F(-2,g-2)B(g-3,-1).
+\end{aligned}
+\]
+Each uses every phase exactly twice. Consecutive phases differ by
+$\pm1$, cyclically, also after reinstating the periods: the outer
+cut has last phase $\pm1$ and first phase $0$ or $-2$ (the latter
+only after $-1$); at the inner cut the last phase of $A$ is $r\pm1$
+and the first of $C$ is $r$ or $r+2$, while $Q_r$ starts at $r$ and
+ends at $r+1$. Thus consecutive columns are disjoint, also after
+recompressing. The recompression loses exactly four columns and two
+occurrences of each row. The resulting length is $gd-4$ and all row
+sizes are $hd-2$. Each column is itself independent on the row cycle,
+which proves legality.
+
+For $g=5$ the same conditions can be checked directly on the fifteen
+short strings: $AC$ or $A$ has length six and each row occurs twice.
+For the joins it suffices to insert zero or one copy of each period,
+since each period is already cyclically legal and adds two occurrences
+per row.
+
+\section{Symbolic cancellation}
+
+\begin{proposition}\label{prop}
+For the weighted family just given, every projection class has
+total weight divisible by $g$.
+\end{proposition}
+
+\begin{proof}
+We give a finite symbolic verification. The accompanying
+\texttt{Laurent.py} is part of the proof; the data and rules for the
+verification are also specified below. No search over orientations
+or assumption of rotational symmetry in an orientation is involved.
+
+\subsection*{Splitting the projections}
+For each term and row index $0\le j<g$, project its words to that
+row and its two neighbours. For a $\TT$ term we may leave the
+resulting sum intact (type U) or split it once by \eqref{plus} or
+\eqref{minus}. The latter gives one type L sum with $N-1$ in place
+of $N$, and one type C singleton. The original $\SSS$ terms also give
+type C singletons. Each piece carries the original coefficient.
+
+When $g=5$, write $\mathsf B1$ for the projection of term $\mathsf B$
+at $j=1$, and similarly for the others. Use the positive split on
+\[
+ \mathsf{B1\ B2\ G1\ I2\ J2}
+\]
+and the negative split on
+\[
+ \mathsf{A1\ A2\ C1\ D1\ E0\ G3\ H1\ H3\ I4\ J0\ J1\ K1\ K2\
+ K3\ K4\ L1\ L2\ L3\ L4}.
+\]
+Leave all remaining two-period projections intact.
+
+For $g\ge7$ let
+\[
+ a=[0,h-3]\cup\{g-1\},\qquad b=[h-1,g-4],
+\]
+where intervals refer to integers. Apply these splits and no others:
+\begin{itemize}
+\item $\mathsf A$ takes $-$ on $a$ and $+$ on $b$;
+      $\mathsf B,\mathsf D$ take $+$ on $a$;
+      $\mathsf E$ takes $+$ on $a\cup b$.
+\item $\mathsf C,\mathsf F,\mathsf G$ take $-$ on
+      $[1,g-3],[2,g-2],[0,g-2]$, respectively.
+      $\mathsf H$ takes $+$ on $[0,g-4]\cup\{g-1\}$.
+\item $\mathsf J,\mathsf K$ take $+$ on $[2,g-4]\setminus\{h-1\}$,
+      and $\mathsf L,\mathsf M$ on $[1,g-4]\setminus\{h-1\}$.
+      In addition $\mathsf K$ takes $-$ at $g-1$.
+\end{itemize}
+
+For $g=5,7,9$ compute the multiplied signatures $(1-z^2)\Phi$
+directly. For each allowed symmetry subtract the smallest exponent
+of the entire signature from every exponent, sort the nonzero entries
+by component, bit and exponent, and use the lexicographically least
+result over these symmetries. Within each type group equal results.
+The counts of groups for types $(\mathrm U,\mathrm L,\mathrm C)$ are
+$(14,5,5)$ for $g=5$, $(18,6,13)$ for $g=7$ and $(19,10,16)$
+for $g=9$. In every group the sum of the coefficients is $0$ modulo
+$g$. The function \texttt{direct} checks these cases for arbitrary
+$N$: it only compares periods and intervening strings, not expanded
+words of a particular length.
+
+\subsection*{The packets for \texorpdfstring{$h\ge5$}{h at least 5}}
+For the uniform check we group the terms into the packets listed in
+Appendix~\ref{packets}. There are three properties to check:
+\begin{enumerate}
+\item Every projected piece occurs exactly once, of the right type.
+\item The weight in each packet is $0$ modulo $2h+1$.
+\item The signatures in a packet agree up to the transformations
+      in Lemma~\ref{seam} and the stated symmetries.
+\end{enumerate}
+For example, one unchanged packet pairs $\mathsf B$ with $\mathsf D$
+at the same index $h-1\le j\le g-2$. The two initial strings in
+the $\TT$ terms both arise from $F(0,g-2)$ by compressing
+$I_i I_{i+1} I_{i+2}$ to $U_i$, once at $i=h-2$ and once at $i=0$.
+In the resulting strings the changed rows all lie in $[0,h-3]$:
+at interior positions use $I_p-I_{p+2}=\ii_{\{p\}}-\ii_{\{p-1\}}$
+as incidence vectors. The projections therefore coincide, and the
+weights $1,-1$ cancel.
+
+To check coverage, replace each run of indices $j=l,\ldots,r$
+for a term by signed endpoints $[l]-[r+1]$. The endpoints are
+affine functions of $h$. Each varying index in a packet is traversed
+with slope $1$ or $-1$. For each two-period term, U and L together
+give $[0]-[g]$ and C agrees with L. For each original singleton,
+C gives $[0]-[g]$ and U and L are empty. These endpoint identities
+imply the multiplicity assertions by taking partial sums.
+The choice of split is checked on each occurrence by the rules above.
+The weight per packet is an integer polynomial in $h$ of degree
+at most two. Substitution of $h=-1/2$ gives zero in every packet.
+This suffices since $2$ is invertible modulo $2h+1$.
+These checks are \texttt{cover} and the type tests in
+\texttt{signature}.
+
+\subsection*{Comparing signatures uniformly}
+Here are the arithmetic details of the last check. They ensure that
+the computation for all $h$ and all row indices is finite.
+Use affine exponents
+\[
+ [c,p,q]=c+p x+q y,\qquad x,y\in\Z_{\ge0}.
+\]
+These triples are formal: terms are collected only when their
+exponents agree identically. A common monomial shift is normalized
+by subtracting the least exponent triple in lexicographic order.
+This is a translation-invariant order. It need not give the least
+numerical exponent at every specialization; an identity of the
+normalized triples still yields the required equality after
+specialization.
+
+Each run $I_l,\ldots,I_r$ in ascending or descending order is
+projected one bit at a time. For the bit belonging to row
+$v=j+\delta$, $\delta\in\{-1,0,1\}$, the indices of the columns
+containing that bit are
+\[
+ q=v+ag-2u,\qquad 0\le u<h,\qquad l\le q\le r.
+\]
+It suffices to use $-2\le a\le3$, because $-1\le v\le g$,
+$-g\le l\le r\le 2g-1$ in these strings, taking period starts modulo
+$g$. For each $a$ clip the progression to the run and convert its
+endpoints to positions in the word, reversing for a descending
+run. If the positions go from $s$ to $t$ in steps of two,
+their contribution after multiplication by $1-z^2$ is simply
+$z^s-z^{t+2}$. An empty overlap contributes nothing, including
+when rounding to the desired parity gives $s=t+2$.
+For deleted incidences subtract the corresponding
+$z^s-z^{s+2}$. This is the function \texttt{project}.
+
+Concatenation adds the shifted contribution of the second string.
+For reversal of a string of length $b$, replace
+$F(z)=(1-z^2)p(z)$ by $-z^{b+1}F(z^{-1})$. Now compute the seam
+expressions and normalize as in the direct cases. All these
+operations use sparse lists of exponent triples with integer
+coefficients. The weights of the three bits are never combined.
+
+For clarity, the following describes the full domain decomposition
+in \texttt{cones} and \texttt{check}. A packet either has fixed
+indices depending on $h$, or an index $i$ ranging from $a(h)$
+to $a(h)+h+c$, with $c\ge-5$. In the fixed case use $h=5+x$.
+In the varying case first take $i=a(h)+j$ for $0\le j<c+5$
+with $h=5+x$, then use
+\[
+ h=5+x+y,\qquad i=a(h)+c+5+x.
+\]
+These cover every allowed pair $(h,i)$. Replace each free variable
+by twice a free variable plus either $0$ or $1$, so all parities
+are fixed. To test an inequality on a cone, form the difference
+of its two sides. A nonnegative constant and nonnegative slopes
+certify nonnegativity; a negative constant and nonpositive slopes
+certify negativity. If neither test works, choose a variable with
+nonzero slope and subdivide into that variable being zero or being
+one plus a new nonnegative integer. Both children are checked.
+There is no discarded undecided case.
+
+The resulting checks end in $65$ symbolic domains for U, $79$ for L
+and $271$ for C. On each, all the required normalized signatures
+agree. For the two packets with ranges pooled into a single group,
+each member is compared to the same fixed member of its group.
+This verifies the three properties and proves the proposition by
+Lemma~\ref{seam}.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorems~\ref{thm} and~\ref{wedge}]
+Under \eqref{base} the templates have total weight $-1$ modulo $g$.
+Proposition~\ref{prop} and Lemma~\ref{obstruct} give $g\mid q$.
+The deletion homomorphisms extend the obstruction to every $\eps\ge2$
+with $h\ge2$. The orientations in Section~1 give the other direction.
+\end{proof}
+
+\appendix
+\section{Cancellation packets for \texorpdfstring{$h\ge5$}{h at least 5}}\label{packets}
+
+The following is the data in \texttt{packets}. Concatenation denotes
+multiset union and a comma between expressions separates packets.
+A subscript applies to every letter in its block:
+$\mathsf{AB}_{j,k}$ stands for the four projections
+$\mathsf A_j,\mathsf B_j,\mathsf A_k,\mathsf B_k$ of the indicated
+type. Indices are taken modulo $g$, and a varying subscript $i$
+gives one packet for each allowed $i$ unless explicitly pooled.
+Write
+\[
+ \mathcal J_i=\mathsf{JKLM}_{i+2,g-5-i}\quad(i\ge0),\qquad
+ \mathcal J_{-1}=\mathsf{JK}_{-4}\mathsf{LM}_{1,-4}.
+\]
+\paragraph{Type U.}
+Take $\mathsf{BD}_i$ for $h-1\le i\le g-2$, and the following
+fourteen packets:
+\[
+\begin{gathered}
+ \mathsf A_{h-2}\mathsf C_{-1},\quad
+ \mathsf A_{-3,-2}\mathsf J_{-1},\quad
+ \mathsf B_{h-2}\mathsf C_0,\quad
+ \mathsf C_{-2}\mathsf E_{h-2},\quad
+ \mathsf D_{h-2}\mathsf F_{1,-1},\\
+ \mathsf{EH}_{-3},\quad\mathsf{EH}_{-2},\quad
+ \mathsf F_0\mathsf G_{-1},\quad
+ \mathsf{JK}_0,\quad\mathsf{JK}_1,\quad\mathsf{JKLM}_{h-1},\\
+ \mathsf{JK}_{-3}\mathsf{LM}_{0,-3},\quad
+ \mathsf J_{-2}\mathsf L_{-2,-1},\quad
+ \mathsf K_{-2}\mathsf M_{-2,-1}.
+\end{gathered}
+\]
+\paragraph{Type L.}
+Take the three families
+\begin{align*}
+ &\mathsf A_{i,g-5-i}\mathsf{CG}_{h-3-i,h+2+i}
+ \mathsf{EH}_{i+1}\mathsf F_{h-2-i,h+3+i}
+      &&(-1\le i\le h-4),\\
+ &\mathsf B_i\mathsf H_{g-5-i}\mathcal J_i
+      &&(-1\le i\le h-4),\\
+ &\mathsf D_i\mathsf E_{g-5-i} &&(-1\le i\le h-3),
+\end{align*}
+and the three packets
+\[
+ \mathsf A_{h-3,h-1}\mathsf G_{0,-2}\mathsf H_{h-2},\quad
+ \mathsf B_{h-3}\mathsf H_{h-1},\quad
+ \mathsf{CG}_{h-1,h}\mathsf{EH}_{-1}\mathsf F_{h,h+1}\mathsf K_{-1}.
+\]
+\paragraph{Type C.}
+For $0\le i\le h-4$ take the family
+\[
+ \mathsf A_{i,g-5-i}\mathsf B_i\mathsf D_{i+1}
+ \mathsf{NOP}_{g-5-i}\mathsf{NOP}_{i+2}
+ \mathsf S_{i,g-6-i}\mathsf T_{i,g-7-i}\mathcal J_i,
+\]
+except that for $i=0$ omit $\mathsf{NO}_2$.
+Add the packets
+\[
+\begin{gathered}
+ \mathsf A_{h-3,h-1}\mathsf B_{h-3}\mathsf E_{-5}
+ \mathsf G_{0,-2}\mathsf H_{h-2}\mathsf I_{0,1}\mathsf Q_{0,2}
+ \mathsf S_{h-3,h-2},\\
+ \mathsf A_{-4,-1}\mathsf B_{-1}\mathsf{NOP}_{-4}
+ \mathsf O_0\mathsf S_{-5,-1}\mathsf T_{-1}\mathcal J_{-1},\\
+ \mathsf{DN}_0\mathsf P_1\mathsf T_{-6},\quad
+ \mathsf{DN}_{-1}\mathsf P_0\mathsf T_{-5},\quad
+ \mathsf E_{-4}\mathsf H_{h-1}\mathsf I_{2,-1}
+ \mathsf Q_{3,-1}\mathsf R_{0,2},\\
+ \mathsf K_{-1}\mathsf{NOP}_{-3}\mathsf N_{-2},\quad
+ \mathsf{NO}_1,\quad\mathsf{NO}_2,\quad
+ \mathsf{NOP}_{h-1}\mathsf R_1\mathsf T_{h-3},\\
+ \mathsf{OP}_{-2},\quad\mathsf{OP}_{-1},\quad
+ \mathsf{ST}_{-4},\quad\mathsf{ST}_{-3},\quad\mathsf{ST}_{-2}.
+\end{gathered}
+\]
+Finally take two pooled packets, with $a:b$ in a subscript denoting
+\emph{all} indices from $a$ to $b$ included in the same packet:
+\[
+\begin{gathered}
+ \mathsf Q_1\mathsf{EH}_{-1}\mathsf{CG}_{1:g-3}
+ \mathsf{EH}_{0:h-3}\mathsf E_{h-1:g-6}\mathsf F_{2:g-2},\\
+ \mathsf H_{h:g-4}\mathsf I_{3:g-2}\mathsf Q_{4:g-2}\mathsf R_{3:g-1}.
+\end{gathered}
+\]
+Their weights are $-g$ and $-g(g-4)$. The checker compares each
+member to $\mathsf Q_1$ and $\mathsf I_3$, respectively, splitting
+long index ranges at $h$ for the domain decomposition.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 Laurent.py} with Python 3.10 or later and
+assertions enabled. No external package or data file is needed. The
+four lines report the three direct group counts and the uniform
+domain counts in the proof of Proposition~\ref{prop}.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{AS} N. Alm\'asi and G. Simonyi,
+\emph{Alternating odd cycles and orientations of Kneser-like graphs},
+\href{https://arxiv.org/abs/2508.18487}{arXiv:2508.18487} (2025).
+\bibitem{short} E. Choudhary,
+\href{https://github.com/evch40/Math-Research/blob/38690018daf328e16efab386145a0b3296be877a/shortest-cycles/Shortest.pdf}{\emph{Nonalternating shortest odd cycles in Kneser and Schrijver graphs}},
+research note, 2026.
+\bibitem{div} E. Choudhary,
+\href{https://github.com/evch40/Math-Research/blob/38690018daf328e16efab386145a0b3296be877a/shortest-cycles/Extras.pdf}{\emph{A divisibility criterion for alternating shortest odd cycles in Kneser graphs}},
+research note, 2026.
+\bibitem{five} E. Choudhary,
+\href{https://github.com/evch40/Math-Research/blob/38690018daf328e16efab386145a0b3296be877a/shortest-cycles/Schrijver.pdf}{\emph{Alternating shortest odd cycles in five-chromatic Schrijver graphs}},
+research note, 2026.
+\end{thebibliography}
+\end{document}

@@ -47,6 +47,12 @@ For four complements of odd cycles of lengths at least seven, a seventeenth zero
 
 [Paper (PDF)](odd-products/MixedAntiholes.pdf) · [LaTeX](odd-products/MixedAntiholes.tex) · [Exact checks](odd-products/#verification) · [Lean](odd-products/MixedAntiholes.lean)
 
+## [Real zeros of rotated wavefunctions](real-zeros/)
+
+Every non-Gaussian pure state of a single bosonic mode with finite mean photon number has a zero at some real outcome of a suitable quadrature. This resolves the existence conjecture of [Wassner et al.](https://arxiv.org/pdf/2507.23005v3#page=6). For widely separated initial zeros at fixed stellar rank $r$, the largest finite full-rotation count is $6r-4$, not $2r$. The individual-trajectory conjecture without separation is distinct.
+
+[Paper (PDF)](real-zeros/RealZeros.pdf) · [LaTeX](real-zeros/RealZeros.tex)
+
 ## [A robust Gaussian obstruction to stable phase retrieval](gaussian-obstruction/)
 
 An essential-spectrum condition rules out uniform stability for a whole neighborhood of Gaussian three-setting designs, without requiring perturbations to respect symmetries. At four settings, compact perturbations of the orthogonal Gaussian model still fail. The criterion does not exclude every triple.

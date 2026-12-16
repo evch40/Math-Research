@@ -1,0 +1,439 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.0in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Real zeros of rotated wavefunctions},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\pa}{\partial}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\w}{\operatorname{wind}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\pos}{\operatorname{Re}}
+\title[Real zeros of rotated wavefunctions]{Real zeros of rotated wavefunctions}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Every non-Gaussian pure state of a single bosonic mode with finite
+mean photon number has a real zero in some quadrature. This proves
+a conjecture of Wassner, Davis, Cerf, Chabaud and Arzani. More generally,
+joint continuity suffices. Infinite stellar rank is characterized
+by zeros at unbounded quadrature outcomes. For finite rank $r$, the
+integer phase winding at every sufficiently large outcome is $r$.
+We also disprove a proposed exact count of $2r$ real crossings for
+widely separated zeros. For each fixed $r\ge1$ the sharp upper bound
+at sufficiently large separation is $6r-4$, apart from a permanently
+real zero. Every allowable transverse count from $2r$ to $6r-4$
+in steps of four occurs at arbitrarily large separation.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A quadrature records the distribution of one real linear combination of
+position and momentum. A Gaussian state has a strictly positive Gaussian
+density in each quadrature. The same positivity persists under classical
+mixing, even when the density is no longer Gaussian. Can one always detect
+a non-Gaussian \emph{pure} state by a zero of a suitably chosen density?
+
+Wassner et al.\ \cite[Discussion]{W} conjecture this for states of bounded
+energy and develop an operational test conditional on a zero. Their
+companion paper by Cerf et al.\ \cite[Theorems 7 and 8]{C} proves
+existence under separation or imbalance assumptions on the complex zeros
+at finite stellar rank. Section~\ref{main} below removes both restrictions
+and treats infinite stellar rank as well. It requires no holomorphic
+continuation in position of the physical input. Instead, the disk
+variable is the phase rotation, and large real positions probe the
+ordinary Bargmann transform at a shrinking radius in that disk.
+
+There are two further questions in \cite[pp.~5--6]{C}. The first asks
+whether \emph{each} complex zero at finite stellar rank becomes real
+under rotation. Existence of a real zero is logically weaker. We do not
+claim the general individual-trajectory statement here. The second asks
+whether sufficiently large initial separation gives exactly $2r$ real
+zeros in one full rotation. Sections~\ref{count}--\ref{sharp} give a sharp
+replacement. Even two well-separated simple roots can have eight
+transverse crossings between them. The reason is that a root close to
+the origin may follow an almost real oscillation. A much smaller higher
+harmonic then controls every crossing of that root.
+
+\section{One zero and the tails of the zero set}\label{main}
+
+Take $Q=x$, $P=-\ii\pa_x$, and $N=(Q^2+P^2-1)/2$. Let
+$U_\theta=\exp(-\ii\theta N)$; the quadrature $Q\cos\theta+P\sin\theta$
+of a unit vector $f$ has density $|(U_\theta f)(x)|^2$.
+Use the orthonormal Hermite functions
+\[
+ h_n(x)=\pi^{-1/4}e^{-x^2/2}\frac{H_n(x)}{\sqrt{2^n n!}},
+ \qquad e^{2xs-s^2}=\sum_{n\ge0}H_n(x)\frac{s^n}{n!}.
+\]
+Thus $U_\theta h_n=e^{-\ii n\theta} h_n$. For $f=\sum c_n h_n$,
+the stellar rank is the number of zeros, with multiplicity and possibly
+infinite, of
+$\B f(t)=\sum c_n t^n/\sqrt{n!}$. A pure Gaussian means
+$C\exp(-a x^2/2+b x)$ with $\pos a>0$.
+
+\begin{theorem}\label{wind}
+Suppose $(x,\theta)\mapsto(U_\theta f)(x)$ has a jointly continuous
+representative. This holds, in particular, if $\sum n|c_n|^2<\infty$.
+At any $x$ where the loop has no zero, set
+\[
+ W_f(x)=\w_{\theta\in[0,2\pi]}(U_{-\theta}f)(x)
+\]
+about the origin. Then:
+\begin{enumerate}
+\item A real quadrature zero exists if and only if $f$ is not Gaussian.
+\item At finite stellar rank $r$, for every sufficiently large $|x|$
+the loop avoids zero and $W_f(x)=r$.
+\item At infinite stellar rank, real zeros occur for arbitrarily large
+positive and negative outcomes $x$. Also $W_f(x)\to+\infty$ as
+$|x|\to\infty$ wherever it is defined, in the sense of eventual
+lower bounds.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Finite mean photon number gives uniform convergence of the Hermite
+partial sums, after any phase rotation, in the form norm
+$\big(\sum(1+n)|c_n|^2\big)^{1/2}$. This controls $H^1(\R)$,
+hence the uniform norm. For general joint continuity the continuous
+angular Fourier coefficients agree pointwise with $c_n h_n(x)$ at
+frequencies $n\ge0$ for $U_{-\theta}$, and vanish at negative
+frequencies: first integrate against compactly supported tests in $x$
+and use the spectral expansion. Consequently
+\[
+ F(x,z)=\sum_{n\ge0} c_n H_n(x)\frac{z^n}{\sqrt{2^n n!}},\qquad |z|<1,
+\]
+extends continuously to the circle with values
+$(U_{-\theta}f)(x)/h_0(x)$ for $z=e^{\ii\theta}$, by the Poisson
+integral. At each zero-free boundary loop the argument principle
+(on circles tending to the boundary) identifies $W_f(x)$ with the
+number of zeros in the disk. The winding is constant on any interval
+of such $x$.
+
+The key scaling limit is
+\begin{equation}\label{sc}
+ F(x,t/x)\longrightarrow \B f(\sqrt2\,t)
+ \quad (|x|\to\infty)
+\end{equation}
+locally uniformly in $t\in\C$. Indeed each polynomial contributes its
+leading coefficient. The squared norm of the evaluation vector is,
+by the diagonal Mehler formula with $s=|t/x|^2<1$,
+\[
+ \sum_{n\ge0}\frac{H_n(x)^2 s^n}{2^n n!}
+ =(1-s^2)^{-1/2}\exp\left(\frac{2s x^2}{1+s}\right),
+\]
+uniformly bounded for $|t|\le R,\ |x|\ge2R+1$. Cauchy--Schwarz
+therefore controls the tails by the $\ell^2$ tail of the coefficients.
+If $\B f$ has infinitely many zeros, take any desired finite number
+inside a circle free of zeros on its circumference. Equation~\eqref{sc}
+and Rouch\'e's theorem force at least this many zeros inside the
+unit disk for every sufficiently large $|x|$. A zero-free half-line
+of outcomes would give constant winding there, a contradiction.
+
+For the finite case we recall why the stellar description is equivalent
+to a Gaussian times a polynomial of the same degree
+\cite{Star,C}. The bound $|\B f(t)|\le e^{|t|^2/2}$ and Hadamard
+factorization give $\B f(t)=P_r(t)e^{\alpha t^2/2+\beta t+\gamma}$.
+Integrability in $e^{-|t|^2}d^2t$ forces $|\alpha|<1$, including
+exclusion of equality by integrating along the flat direction.
+The Gaussian integral for the Bargmann kernel
+$\pi^{-1/4}\exp(-x^2/2+\sqrt2 xt-t^2/2)$ gives
+$\alpha=(1-a)/(1+a)$ and $\beta=\sqrt2 b/(1+a)$ on a Gaussian of
+parameters $a,b$. Multiplication by powers of $x$ differentiates
+this formula in $b$, an invertible triangular correspondence on
+polynomials of each bounded degree.
+
+By a real translation, modulation, dilation and quadratic phase,
+any such vector reduces to a polynomial times $h_0$ of degree $r$.
+These operations biject the quadrature parameter pairs $(\theta,x)$:
+their conjugations take $(Q,P)$ to $S(Q,P)+d$ with $S$ real
+symplectic, so a unit row $e_\theta=(\cos\theta,\sin\theta)$ goes
+to $s e_\phi=e_\theta S$ with $s>0$, and outcome $x$ becomes
+$(x-e_\theta d)/s$. This change is smooth and real affine in $x$.
+In particular reality of zeros is preserved. For a reduced state
+$F(x,z)$ is a polynomial of degree at most $r$ in $z$. For $|x|$
+large its top term dominates on the unit circle and the winding is
+$r$. If $r>0$, at any real root of $H_r$ the degree is at most
+$r-1$. Either that loop already has a zero or the winding must change
+between it and the tail. Rank zero gives exactly the zero-free Gaussians.
+
+Finally deform the four Gaussian operations continuously from the
+identity to their prescribed values. Over this compact deformation the
+outcome changes have uniformly bounded scale and translation. All real
+zeros thus stay in a common bounded interval. At either tail the winding
+is invariant in this homotopy, which is jointly continuous by continuity
+in the form norm for these polynomial-Gaussian vectors.
+\end{proof}
+
+\begin{remark}
+The finite polynomial step also has a proof without winding.
+Put $G(x,z)=z^rF(x,1/z)$, filled in at $z=0$. Its minimum modulus on
+the closed unit disk is positive for large $x$ by domination, but
+zero at a root of $H_r$. It cannot pass between those alternatives
+without a boundary zero: when positive, it equals the boundary minimum
+by the maximum principle applied to $1/G$.
+\end{remark}
+
+\begin{corollary}\label{witness}
+For fixed $E<\infty$ and $\delta>0$ there is a \emph{finite} list of
+angle--interval tests such that every pure state of mean photon number
+at most $E$ at $L^2$ distance at least $\delta$ from all unit pure
+Gaussians violates one of the lower probability bounds for mixtures of
+pure Gaussians of mean energy at most $E$. The violations have a common
+positive margin if the target family is nonempty.
+\end{corollary}
+\begin{proof}
+For clarity the energy constraint on a mixture need hold only on average.
+At least half its weight lies at component energy at most $2E$.
+Put $M=4E+1$. For each such component the measured mean has absolute
+value at most $\sqrt M$ and the variance belongs to $[1/(4M),M]$,
+by the energy identity and the uncertainty inequality. Thus on
+$[-R,R]$ every mixture has density at least
+\[
+ b_{E,R}=\frac{\exp(-2M(R+\sqrt M)^2)}{2\sqrt{2\pi M}}.
+\]
+This interval bound extends by continuity when taking trace-norm
+limits of mixtures under the same energy constraint. A zero from
+Theorem~\ref{wind} gives a small interval $I\subset[-R,R]$ at
+one angle on which the target probability is strictly less than
+$b_{E,R}|I|$. This is open in the input vector, even with half the
+strict margin reserved. The target family is compact in $L^2$ by the
+uniform coefficient tail bound $E/(n+1)$ beyond level $n$ and closedness.
+A finite subcover proves the assertion.
+\end{proof}
+This strengthens the single-target implication of \cite{W} to a finite
+menu away from the Gaussian locus. It gives no efficient list size or
+useful lower bound on the margin.
+
+\section{The count for separated roots}\label{count}
+
+For a polynomial-Gaussian vector, first reduce its Gaussian envelope
+to $h_0$ as above, using positive dilation and removing the phase and
+center. Thus if its Gaussian factor is $\exp(-a x^2/2+b x)$ the
+mutual distances of the position roots are multiplied by
+$\sqrt{\pos a}$. Write $d$ for the minimum of these normalized
+distances, taking $d=\infty$ for one root. We count pairs
+$(\theta,x)$ with $0\le\theta<2\pi$, $x$ real and
+$(U_\theta f)(x)=0$. In particular $(\theta+\pi,-x)$ is counted
+separately, and distinct $x$ at the same angle are separate. This
+convention is the full rotation in the $2r$ question of \cite{C}.
+
+\begin{theorem}\label{sep}
+For each fixed $r\ge1$ and all sufficiently large $d$ at stellar
+rank $r$, every zero is simple at every angle. The zeros follow
+$r$ periodic analytic trajectories, each of which either meets the
+real line at least twice or remains on it. Apart from the latter case
+the number of real zeros is between $2r$ and $6r-4$, inclusive, even
+if isolated contacts are counted with their orders in angle. At most
+one trajectory can remain real. For transverse intersections the
+possible numbers are exactly
+\[
+                     2r,\ 2r+4,\ \ldots,\ 6r-4 .
+\]
+Every number in this list is attained at arbitrarily large separation.
+\end{theorem}
+
+It suffices to prove the theorem in the reduced coordinates. Indeed
+the changes used above transport not only real zeros but complex ones:
+at each angle the rotated wavefunctions are related by real affine
+substitution and multiplication by a nowhere-zero Gaussian factor
+(including a quadratic phase). To see this directly, the relative
+unitary after undoing the reparametrized rotation sends $Q$ to
+$sQ+c$ and $P$ to $P/s+b'Q+c'$. Such a transformation is implemented
+by affine substitution, modulation and a quadratic phase, uniquely up
+to a scalar since operators commuting with translations and modulations
+are scalar. The entire polynomial-Gaussian formulas extend this identity
+off the real line. The angle reparametrization is a diffeomorphism, so
+orders of contact are unchanged.
+
+Define the polynomial heat operator
+$\HH_w=\exp(-w\pa_x^2/4)$, a finite sum on polynomials. Since
+$\HH_1 x^n=2^{-n}H_n(x)$, every reduced vector of rank $r$ is,
+up to scaling, $(\HH_1 P)h_0$ with $P$ monic of degree $r$. Its
+rotated polynomial factor is
+\begin{equation}\label{H}
+ (\HH_w P)(e^{-\ii\theta} x),\qquad w=e^{-2\ii\theta}.
+\end{equation}
+
+\begin{lemma}\label{near}
+As $d\to\infty$ at fixed $r$, the roots $a_j$ of $P$ become mutually
+separated by distances tending to infinity. The roots of $\HH_w P$
+can be labeled holomorphically as $u_j(w)$ on $|w|<3$, with
+$u_j(0)=a_j$ and $u_j(w)=a_j+o(1)$ uniformly on $|w|\le2$.
+More precisely,
+\[
+ \frac{(\HH_w P)(a_j+v)}{P'(a_j)}\longrightarrow v
+\]
+locally uniformly in $(w,v)$, with all fixed derivatives.
+\end{lemma}
+\begin{proof}
+For a monic polynomial $L$ with widely separated roots and a root $a$,
+\[
+ L(a+v)/L'(a)=v\prod_{b\ne a}(1+v/(a-b))\longrightarrow v
+\]
+coefficientwise. The assertion survives application of $\HH_w$ for
+bounded $w$, since this operator fixes $v$. Apply it first to
+$L=\HH_1P$ with $w=-1$ and use Rouch\'e on small circles around
+its roots. This gives the separation for $P$. Repeating with $L=P$
+gives a unique simple root in each small disk for $|w|\le3$, hence
+holomorphic labels by the implicit function theorem.
+\end{proof}
+
+\begin{proof}[Proof of the bounds in Theorem~\ref{sep}]
+The roots in position are
+$\lambda_j(\theta)=e^{\ii\theta}u_j(e^{-2\ii\theta})$, so
+$\lambda_j(\theta+\pi)=-\lambda_j(\theta)$. This gives the lower
+bound and, for transverse zeros, an odd number per half rotation
+for each trajectory, taking the endpoints away from zeros.
+
+Consider any sequence of inputs with $d\to\infty$. Passing to a
+subsequence and relabeling, all but at most one $|a_j|$ tend to
+infinity, and any exceptional $a=a_j$ stays bounded. On each
+escaping trajectory the imaginary part divided by $|a_j|$ approaches
+a sinusoid in $C^1$ (pass to convergent arguments). It thus has
+exactly two simple zeros. The same argument works when $a_j$ has
+a nonzero finite limit.
+
+For the remaining bounded root, subtract the real oscillation
+$e^{\ii\theta}(a+\bar a w)$. Put
+\begin{equation}\label{B}
+ B(w)=\frac{(\HH_w P)(a+\bar a w)}{w P'(a)}.
+\end{equation}
+The numerator vanishes at zero and has degree at most $r$ in $w$.
+Hence $B$ is a polynomial of degree at most $r-1$. The divided
+difference $D(w)$ of $(\HH_w P)/P'(a)$ between $u_j(w)$ and
+$a+\bar a w$ tends to 1 uniformly on $|w|\le2$ by Lemma~\ref{near};
+it is holomorphic there, with the derivative used at coincidences.
+Exactly,
+\begin{equation}\label{imag}
+ \Im\lambda_j(\theta)
+ =-\Im\left(e^{-\ii\theta} B(e^{-2\ii\theta})/D(e^{-2\ii\theta})\right).
+\end{equation}
+If $B=0$ the branch is permanently real. Otherwise divide $B$ by
+its largest absolute coefficient. On a subsequence the normalized
+polynomials converge to a nonzero $B_*$ of degree at most $r-1$.
+The corresponding normalized right side converges on a common complex
+strip about the real axis to
+\[
+               -\Im\left(e^{-\ii\theta}B_*(e^{-2\ii\theta})\right),
+\]
+where imaginary parts on the real line are continued by
+$(g(\theta)-\overline{g(\bar\theta)})/(2\ii)$. Only strictly
+negative frequencies occur before taking the imaginary part. Thus
+the limit is a nonzero real trigonometric polynomial of degree at
+most $2r-1$, with at most $4r-2$ zeros per period counted with
+multiplicity. Small disjoint complex circles around its real zeros,
+Rouch\'e's theorem and uniform convergence off these neighborhoods
+give the same upper bound for all sufficiently late terms.
+Consequently the total bound is $2(r-1)+4r-2=6r-4$. Applying this
+subsequence argument to any putative sequence of exceptions proves
+the uniform eventual assertion for fixed $r$.
+\end{proof}
+
+\section{Sharpness}\label{sharp}
+
+Already at $r=2$ one may take $P(x)=(x-A)^2-B^2$ with $B>1$ real
+and $A=B-1/(4B)$. Formula~\eqref{H} gives the two roots
+\[
+ A e^{\ii\theta}\ \pm\
+ B e^{\ii\theta}\sqrt{1+e^{-2\ii\theta}/(2B^2)} .
+\]
+The minus root equals
+$-\cos\theta/(2B)+e^{-3\ii\theta}/(32B^3)+O(B^{-5})$
+in $C^1$, hence has six transverse real crossings for large $B$.
+The plus root has two. Their gap tends uniformly to infinity.
+
+For sharpness in every degree define monic polynomials $R_j$ by
+\[
+ \exp\big(2z(1-\sqrt{1-s})\big)
+              =\sum_{j\ge0} R_j(z)\frac{s^j}{j!}.
+\]
+All calculations below can be made in formal power series.
+For $j\ge1$, $R_j=z\Theta_{j-1}$ with
+\[
+ \sum_{n\ge0}\Theta_n(z)\frac{s^n}{n!}
+      =(1-s)^{-1/2}\exp\big(2z(1-\sqrt{1-s})\big).
+\]
+The latter identity follows by differentiation in $s$. In
+particular $\Theta_n(0)>0$. Direct differentiation of this generating
+series gives
+\[
+ z\Theta_n''-(4z+2n)\Theta_n'+4n\Theta_n=0.
+\]
+Thus every root of $R_j$ is simple: a repeated nonzero root would
+force a nonzero solution of a regular second-order equation to vanish
+identically. Put $T=\pa_z-\pa_z^2/4$. Since $u=2(1-\sqrt{1-s})$
+satisfies $u-u^2/4=s$, the first generating series gives
+$TR_j=jR_{j-1}$ and
+\begin{equation}\label{dual}
+                     (e^{tT}R_j)(0)=t^j.
+\end{equation}
+
+\begin{proof}[Proof of attainment in Theorem~\ref{sep}]
+Fix $1\le k\le r$. Take $R=R_r$ if $k=r$, and otherwise
+$R=R_r+\delta R_k$ with a sufficiently small nonzero real constant
+$\delta$ so that its roots are still simple. In both cases $0$ is
+a root. For $a>0$ tending to zero put
+\[
+                  P_a(x)=a^{-r}R(a(x-a)).
+\]
+The root $a$ stays near zero and the others escape, mutually separated.
+Lemma~\ref{near}'s product argument applied to $P_a$ itself shows
+that the initial position roots (those of $\HH_1 P_a$) are widely
+separated as well. The numerator in \eqref{B} is
+\[
+ (\HH_w P_a)(a+a w)=a^{-r}(e^{a^2 w T}R)(0)
+   =a^{-r}\begin{cases}
+     (a^2 w)^r,& k=r,\\
+     (a^2 w)^r+\delta(a^2 w)^k,& k<r.
+     \end{cases}
+\]
+Indeed translation and the heat operator commute. Since
+$P_a'(a)=a^{1-r}R'(0)$, the polynomial $B$ divided by $a^{2k-1}$
+converges to a nonzero real multiple of $w^{k-1}$. By \eqref{imag}
+the corresponding imaginary part, with the same scaling, converges
+in $C^1$ to a nonzero multiple of $\sin((2k-1)\theta)$.
+There are exactly $4k-2$ simple crossings on this branch and
+$2(r-1)$ on the others. After normalization these are physical
+states. A preliminary rotation can avoid every real initial root
+without sacrificing large separation.
+\end{proof}
+
+For comparison $r=1$ gives two isolated crossings except for a
+permanently real root. An odd reduced polynomial always gives such
+a permanent root at zero. Neither this exception nor a multiple
+root is needed for the failure of the proposed exact $2r$ count.
+
+\section*{Disclosure}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{C}
+S. Cerf, C. Wassner, J. Davis, F. Arzani and U. Chabaud,
+\emph{On the complex zeros of the wavefunction},
+\href{https://arxiv.org/abs/2507.23468v2}{arXiv:2507.23468v2}.
+\bibitem{Star}
+U. Chabaud, D. Markham and F. Grosshans,
+\emph{Stellar representation of non-Gaussian quantum states},
+\href{https://arxiv.org/abs/1907.11009}{arXiv:1907.11009}.
+\bibitem{W}
+C. Wassner, J. Davis, S. Cerf, U. Chabaud and F. Arzani,
+\emph{Detecting quantum non-Gaussianity with a single quadrature},
+\href{https://arxiv.org/abs/2507.23005v3}{arXiv:2507.23005v3}.
+\end{thebibliography}
+\end{document}

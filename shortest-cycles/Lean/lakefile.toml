@@ -1,6 +1,6 @@
 name = "ShortestCycles"
 version = "1.0.0"
-defaultTargets = ["KShortest"]
+defaultTargets = ["KShortest", "TargetTheorem", "Mycielski"]
 
 [[require]]
 name = "mathlib"
@@ -25,3 +25,27 @@ name = "KWalk"
 
 [[lean_lib]]
 name = "KShortest"
+
+[[lean_lib]]
+name = "CycleWord"
+
+[[lean_lib]]
+name = "TargetBase"
+
+[[lean_lib]]
+name = "TargetWalk"
+
+[[lean_lib]]
+name = "Profile"
+
+[[lean_lib]]
+name = "TargetTheorem"
+
+[[lean_lib]]
+name = "MycBase"
+
+[[lean_lib]]
+name = "MycPhase"
+
+[[lean_lib]]
+name = "Mycielski"

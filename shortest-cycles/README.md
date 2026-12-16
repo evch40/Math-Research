@@ -19,7 +19,7 @@ For every fixed $t\ge1$, the same obstruction occurs even in the cyclically stab
 
 [Shortest.directed_shortest](Lean/KShortest.lean) proves the entire Kneser theorem in Lean, including the coloring bound, the closure of the path, and minimality and simplicity of the cycle. `Shortest.kg_eleven` specializes it to the explicit negative instance. The Schrijver theorem is a paper proof only.
 
-The five local modules use the [signed-chain lemma](../kneser-shifts/Lean/FanParity.lean) and its four dependencies from the preceding project. Independent fresh builds with Lean 4.36.0 and the pinned Mathlib revision passed with warnings as errors. The printed declarations use the standard axioms only. Keep the repository layout and run:
+The five Kneser modules use the [signed-chain lemma](../kneser-shifts/Lean/FanParity.lean) and its four dependencies from the preceding project. Independent fresh builds with Lean 4.36.0 and the pinned Mathlib revision passed with warnings as errors. The printed declarations use the standard axioms only. Keep the repository layout and run:
 
 ```sh
 cd Lean
@@ -35,7 +35,7 @@ lake env lean -DwarningAsError=true KShortest.lean
 
 The answer to **§5 Question 4** is **yes** for every $M_r(C_{2k+1})$, $r,k\ge1$. The construction propagates a sign from the even-numbered vertices of the base along ascending paths. At the critical height $r=k$ there are exactly $2(2k+1)2^{2k}$ qualifying orientations on the labeled graph.
 
-The paper proves both results for all parameters. As a separate check, `python3 verify.py` (Python 3.10 or later, standard library) tests the construction for all $1\le k,r\le4$ and enumerates the critical cases with fixed bottom orientation.
+[Lean proof](Lean/Mycielski.lean) · `Mycielski.odd_girth` proves the exact odd girth, and `Mycielski.lower_endpoint` and `Mycielski.all_heights` verify the construction at all heights and the unique mixed vertex on every shortest odd cycle. The critical-height count is proved on paper. As a separate check, `python3 verify.py` (Python 3.10 or later, standard library) tests the construction for all $1\le k,r\le4$ and enumerates the critical cases with fixed bottom orientation.
 
 ## Universal graphs and complexity
 
@@ -44,5 +44,22 @@ The paper proves both results for all parameters. As a separate check, `python3 
 For **§5 Question 5**, the paper gives an explicit homomorphism characterization. Fix $g=2r+1$. A graph of odd girth at least $g$ admits the required orientation of all $g$-cycles if and only if it maps into one of a family of finite graphs $\mathcal U_{g,m}$. The targets track colors along walks with three specified directed edges. For bounded maximum degree, a single finite target suffices.
 
 For every fixed odd $g\ge5$, recognition is NP-complete even for connected graphs of ordinary girth $g$ with bounded maximum degree and every edge on a $g$-cycle. The reduction supplies a proper four-coloring for $g=5$ and a proper three-coloring for $g\ge7$. These color counts are sharp.
+
+### Formal scope and replay
+
+[Profiles and cardinality](Lean/Profile.lean) · [Universal target theorem](Lean/TargetTheorem.lean)
+
+The structural result, including the bounded-degree clause, is proved in Lean. `Targets.profile_iff` is the exact equivalence for a fixed color budget, and `Targets.card_profile` bounds the number of target vertices by $(r+1)^{5m}$. The final two statements, `Targets.graph_theorem` and `Targets.degree_theorem`, use simple cycles and include the odd-girth condition. The NP-completeness reductions and their coloring refinements are paper proofs.
+
+After the setup above, run the following in the same directory:
+
+```sh
+lake build Mycielski TargetTheorem
+lake env lean -DwarningAsError=true Mycielski.lean
+lake env lean -DwarningAsError=true Profile.lean
+lake env lean -DwarningAsError=true TargetTheorem.lean
+```
+
+The three Mycielski modules require only Lean 4.36.0 and its standard library. The target modules use the pinned Mathlib revision and share `KPathBase` and `KWalk` with the Kneser result. Independent strict builds passed. The printed theorems use no axioms outside `propext`, `Classical.choice`, and `Quot.sound`.
 
 ChatGPT 6.3 Astra was used in the development of this research.

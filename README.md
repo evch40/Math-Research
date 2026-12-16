@@ -37,7 +37,7 @@ Every orientation of $\mathrm{KG}(11,4)$ has a nonalternating shortest odd cycle
 
 Every generalized Mycielskian of an odd cycle admits an orientation making all its shortest odd cycles alternating (§5 Question 4). For general graphs, an explicit family of finite homomorphism targets characterizes the property (§5 Question 5). Recognition is NP-complete at each fixed odd girth $g\ge5$, even on connected graphs of bounded degree with every edge on a $g$-cycle.
 
-[Mycielskians (PDF)](shortest-cycles/Mycielski.pdf) · [Universal graphs and complexity (PDF)](shortest-cycles/ShortestTargets.pdf)
+[Mycielskians (PDF)](shortest-cycles/Mycielski.pdf) · [All heights in Lean](shortest-cycles/Lean/Mycielski.lean) · [Universal graphs and complexity (PDF)](shortest-cycles/ShortestTargets.pdf) · [Structural theorem in Lean](shortest-cycles/Lean/TargetTheorem.lean)
 
 ## [Kneser graphs and symmetric shifts](kneser-shifts/)
 

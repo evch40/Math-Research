@@ -29,6 +29,12 @@ A second algorithm runs in **polynomial time for unrestricted budgets** and give
 
 For the distinct problem of minimizing the **largest** pairwise resistance, [a packing and hub algorithm](kirchhoff/diameter.md) gives a factor of 16 in polynomial time with exactly $k$ new links.
 
+## [Sperner capacity of the alternating nine-cycle exceeds two](sperner-nine/)
+
+A transitive clique of $2^{22}+1$ words in the directed OR-power gives $C_{\rm Sp}(D)\ge (2^{22}+1)^{1/22}>2$ for the alternating orientation of the nine-cycle. This answers the nine-cycle case discussed by [Csonka and Simonyi, Section 4.2](https://www.renyi.hu/~simonyi/shanlovmycsubm.pdf#page=25). The construction is for the directed graph; it is distinct from the undirected five-use question.
+
+[Proof](sperner-nine/README.md) · [Finite certificate and verifier](sperner-nine/verify.py)
+
 ## [Two-symbol recovery for the seven-cycle complement](seven-recovery/)
 
 If the input word must be recoverable from any two of its symbols in known positions, the exact zero-error maximum is **17 in four uses and 28 in five**. A five-use construction uses four parallel affine lines. Lean checks the construction and selected reductions; the upper bounds use exhaustive integer searches. The unrestricted five-use maximum is still between 36 and 39.

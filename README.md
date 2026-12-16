@@ -51,7 +51,7 @@ For four complements of odd cycles of lengths at least seven, a seventeenth zero
 
 Every non-Gaussian pure state of a single bosonic mode with finite mean photon number has a zero at some real outcome of a suitable quadrature. This resolves the existence conjecture of [Wassner et al.](https://arxiv.org/pdf/2507.23005v3#page=6). For widely separated initial zeros at fixed stellar rank $r$, the largest finite full-rotation count is $6r-4$, not $2r$. The individual-trajectory conjecture without separation is distinct.
 
-[Paper (PDF)](real-zeros/RealZeros.pdf) · [LaTeX](real-zeros/RealZeros.tex)
+[Paper (PDF)](real-zeros/RealZeros.pdf) · [LaTeX](real-zeros/RealZeros.tex) · [Lean: finite Hermite theorem](real-zeros/RotationZeros.lean)
 
 ## [A robust Gaussian obstruction to stable phase retrieval](gaussian-obstruction/)
 

@@ -27,6 +27,20 @@ The assertion that *every individual* complex zero passes through the real line 
 
 ## Verification
 
-The six-page proof received independent internal mathematical checks. This is a research preprint, not an external peer review.
+[RotationZeros.lean](RotationZeros.lean) proves the finite Hermite theorem in a form with real outcome and real rotation angle. For every $r\ge1$ and arbitrary complex coefficients with $c_r\ne0$, there exist $x,\theta\in\mathbb R$ such that
+
+$\sum_{j=0}^r c_j\,2^{-j}H_j(x)e^{-ij\theta}=0,$
+
+with the physicists' Hermite polynomials. The normalization factors are absorbed into the coefficients. The proof homogenizes the recurrence, proves a real zero of the top coefficient, and applies the maximum modulus principle to a reciprocal polynomial. No assumption on root spacing or multiplicity enters.
+
+The file was independently replayed with Lean 4.36.0 and the pinned Mathlib revision. Its six axiom reports use only propext, Classical.choice and Quot.sound. From this directory with the pinned toolchain installed:
+
+```sh
+lake update
+lake exe cache get
+lake env lean -DwarningAsError=true RotationZeros.lean
+```
+
+The physical basis identification, Gaussian reduction, infinite stellar rank case, winding limit and sharp crossing counts are paper arguments. The six-page proof received independent internal mathematical checks. This is a research preprint, not an external peer review.
 
 ChatGPT 6.3 Astra was used in the development of this research.

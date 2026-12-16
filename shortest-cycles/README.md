@@ -29,4 +29,20 @@ lake build KShortest
 lake env lean -DwarningAsError=true KShortest.lean
 ```
 
+## Generalized Mycielskians
+
+[Paper (PDF)](Mycielski.pdf) · [LaTeX](Mycielski.tex) · [Finite checks](verify.py)
+
+The answer to **§5 Question 4** is **yes** for every $M_r(C_{2k+1})$, $r,k\ge1$. The construction propagates a sign from the even-numbered vertices of the base along ascending paths. At the critical height $r=k$ there are exactly $2(2k+1)2^{2k}$ qualifying orientations on the labeled graph.
+
+The paper proves both results for all parameters. As a separate check, `python3 verify.py` (Python 3.10 or later, standard library) tests the construction for all $1\le k,r\le4$ and enumerates the critical cases with fixed bottom orientation.
+
+## Universal graphs and complexity
+
+[Paper (PDF)](ShortestTargets.pdf) · [LaTeX](ShortestTargets.tex)
+
+For **§5 Question 5**, the paper gives an explicit homomorphism characterization. Fix $g=2r+1$. A graph of odd girth at least $g$ admits the required orientation of all $g$-cycles if and only if it maps into one of a family of finite graphs $\mathcal U_{g,m}$. The targets track colors along walks with three specified directed edges. For bounded maximum degree, a single finite target suffices.
+
+For every fixed odd $g\ge5$, recognition is NP-complete even for connected graphs of ordinary girth $g$ with bounded maximum degree and every edge on a $g$-cycle. The reduction supplies a proper four-coloring for $g=5$ and a proper three-coloring for $g\ge7$. These color counts are sharp.
+
 ChatGPT 6.3 Astra was used in the development of this research.

@@ -1,0 +1,450 @@
+% Compile with pdfLaTeX twice.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.24in,textheight=9.22in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Orienting the shortest odd cycles: universal graphs and complexity},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\og}{\operatorname{og}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\cmp}[1]{\mathrel{\overset{#1}{\sim}}}
+\newcommand{\ea}{\varepsilon}
+\newcommand{\NAE}{\mathrm{NAE}}
+\widowpenalty=8000
+\clubpenalty=5000
+\makeatletter
+\renewcommand{\@settitle}{\begin{center}\large\bfseries\@title\end{center}}
+\renewcommand{\@setauthors}{\begin{center}\normalsize\scshape\authors\par
+\vspace{3pt}\normalfont\small\itshape Georgia Institute of Technology\end{center}}
+\makeatother
+\title[Orienting the shortest odd cycles]{Orienting the shortest odd cycles:\\ universal graphs and complexity}
+\author[E.~Choudhary]{Evyavan Choudhary}
+\date{December 2026}
+\keywords{Alternating odd cycles, graph homomorphisms, graph orientation, NP-completeness}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+An oriented odd cycle is alternating if exactly one vertex has both
+an incoming and an outgoing edge on the cycle. For each odd $g$
+we construct an explicit family of finite graphs characterizing,
+by homomorphisms, the graphs of odd girth at least $g$ that can be
+oriented so that every $g$-cycle is alternating. The construction
+uses a three-edge obstruction, and gives a single universal target
+when the maximum degree is bounded. Recognition is NP-complete
+for every fixed odd girth $g\ge5$, even on connected bounded-degree
+graphs of ordinary girth $g$ in which every edge belongs to a
+$g$-cycle. A proper coloring can be supplied using just four colors
+for $g=5$ and three for all larger odd $g$. Both color thresholds
+are best possible.
+\end{abstract}
+\maketitle
+
+\section{The orientation problem}
+All graphs are finite and simple. An orientation selects exactly one
+direction on each edge. A vertex of an oriented cycle is \emph{mixed}
+if one of the two cycle edges enters the vertex and the other leaves.
+An odd cycle is \emph{alternating} if it has a unique mixed vertex.
+The odd girth $\og(G)$ is the length of a shortest odd cycle, with
+value $\infty$ for bipartite graphs.
+
+Alm\'asi and Simonyi \cite[Section~5, Question~5]{AS} ask for a
+characterization of the graphs admitting an orientation that makes
+all shortest odd cycles alternating. The contrasting problem of
+\emph{avoiding} alternating odd cycles has a homomorphism
+characterization by symmetric shift graphs. We give a homomorphism
+criterion for the question posed, and determine its computational
+complexity.
+
+Let $g=2r+1$ with $r\ge1$. Write $G\in\Acal_g$ if $\og(G)\ge g$
+and $G$ has an orientation making every $g$-cycle alternating.
+It suffices to take $g=\og(G)$ when the latter is finite. In fact
+our targets record an extra parameter: how many colors suffice to
+separate the endpoints of a short list of walk types.
+
+\begin{theorem}\label{th:universal}
+For each $r,m\ge1$ there is an explicit graph $\UU_{2r+1,m}$ on at
+most $(r+1)^{5m}$ vertices such that
+\[
+ G\in\Acal_{2r+1}\quad\Longleftrightarrow\quad
+ G\longrightarrow \UU_{2r+1,m}\quad\text{for some }m\ge1 .
+\]
+For graphs of maximum degree at most $\Delta$ a single target
+suffices, with $m=1+\sum_{i=1}^{2r+1}\Delta^i$.
+\end{theorem}
+
+\begin{theorem}\label{th:hard}
+For each fixed odd $g\ge5$ it is NP-complete to decide whether all
+shortest odd cycles can simultaneously be made alternating, even
+under the following restrictions:
+\begin{itemize}
+\item the input is connected, of girth $g$, and every edge lies
+on a $g$-cycle;
+\item the maximum degree is bounded by a constant depending only on $g$;
+\item the input includes a proper coloring with four colors when
+$g=5$, or three colors when $g\ge7$.
+\end{itemize}
+For $g=5$ the hard instances can all have chromatic number exactly four.
+\end{theorem}
+
+When $g=3$ any acyclic orientation works. A graph of odd girth five
+with a proper three-coloring also has the required orientation:
+orient toward the larger color. This forbids directed paths of
+three edges, whereas a nonalternating pentagon has at most two
+changes of direction, hence three successive edges with the same
+direction. At larger odd girths a graph containing a $g$-cycle
+already needs at least three colors. These observations explain the
+sharp color counts in Theorem~\ref{th:hard}.
+
+\section{Three edges and a universal target}
+
+For an orientation $D$ of $G$, write $x\cmp{t}y$ if $G$ has a walk
+of length exactly $t$ from $x$ to $y$, without regard to the
+orientation. Length zero is allowed.
+
+\begin{lemma}\label{lem:three}
+Suppose $\og(G)\ge g$. An orientation $D$ makes every $g$-cycle
+alternating if and only if there is no closed walk of the form
+\begin{equation}\label{eq:bad}
+ p\longrightarrow q\cmp{2a} x\longrightarrow y\longrightarrow z
+ \cmp{2b}p,\qquad a,b\ge0,\quad a+b=r-1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every closed odd walk of length $g$ is a simple cycle, since at a
+repeated vertex it would split into two shorter closed walks, one
+odd. Traverse a cycle and give edge $i$ the sign $+$ if traversed
+forward and $-$ otherwise. A mixed vertex is a consecutive equality
+of signs, counted cyclically. There is at least one such equality
+by odd length. A configuration in \eqref{eq:bad} forces consecutive
+$+$ signs and a third $+$ an even number of places after the first
+of those two, so the cycle is not alternating.
+
+Conversely suppose there is no such configuration, allowing either
+direction of traversal. Start at a consecutive equality and traverse
+so the first two signs, at positions $0,1$, are $+$. All signs at
+positions $2,4,\ldots,2r$ must be $-$. Every intervening odd position
+is $+$, since otherwise three consecutive $-$ signs give the forbidden
+configuration in reverse. Thus the original equality is unique.
+\end{proof}
+
+Replace the final $p$ in \eqref{eq:bad} by a possibly different $p'$.
+Define $\Gamma_g(D)$ on $V(G)$ by joining the endpoints of every
+such walk, as well as the endpoints of every undirected walk of
+length $2r-1$. Loops are retained, and a loop precludes a proper
+coloring. The latter walks detect every odd cycle shorter than $g$,
+by padding with backtracks. Thus $G\in\Acal_g$ if and only if
+$\Gamma_g(D)$ is loopless for some $D$.
+
+The restriction concerning walks of length $2r-1$ alone is the
+usual wide coloring condition; see, for example, \cite{GS}. To
+include the directed condition we use three lists of sets.
+A vertex of $\UU_{g,m}$ consists of
+\[
+ (X_0,\ldots,X_{2r-1};\ Y_0,\ldots,Y_{2r-2};\ Z_0,\ldots,Z_{r-1})
+\]
+of subsets of $[m]$, with $X_0$ a singleton and
+$X_0\cap X_{2r-1}=\varnothing$. The even and odd subsequences of
+$X$ and $Y$, and the entire list $Z$, are each nondecreasing under
+inclusion. Every color therefore specifies a first appearance
+or absence on each of five lists of length at most $r$. This gives
+the stated size bound, even without using the singleton restriction.
+
+Use $u,v$ as arguments to distinguish two profiles. Join them if
+the following test succeeds in at least one of the two orders.
+The test in order $(u,v)$ is:
+\begin{enumerate}
+\item $X_i(u)\subseteq X_{i+1}(v)$ and $X_i(v)\subseteq X_{i+1}(u)$
+for every available pair of consecutive indices, and likewise for $Y$;
+\item $X_0(u)\subseteq Y_0(v)$;
+\item for $0\le b\le r-1$,
+\[
+ X_{2b}(v)\subseteq Z_b(u),\qquad
+ Y_{2(r-1-b)}(u)\cap Z_b(v)=\varnothing.
+\]
+\end{enumerate}
+There are no loops by the first test and the separation of
+$X_0$ from $X_{2r-1}$.
+
+\begin{proposition}\label{prop:color}
+$G\to\UU_{g,m}$ if and only if $\Gamma_g(D)$ has a proper coloring
+with at most $m$ colors for some orientation $D$ of $G$.
+\end{proposition}
+\begin{proof}
+Given a homomorphism, orient each edge in an order passing the test
+on its images, breaking ties arbitrarily. Give each vertex the color
+in its $X_0$. Condition~1 propagates this color into $X_t$ at the
+end of any walk of length $t$ in range. Hence endpoints of walks
+of length $2r-1$ differ in color. On a walk as in \eqref{eq:bad}
+from $p$ to $p'$, condition~2 puts the color of $p$ into $Y_0(q)$;
+condition~1 propagates it into $Y_{2a}(x)$. The color of $p'$ belongs
+to $X_{2b}(z)$, thus to $Z_b(y)$ by the arc $y\to z$. The arc
+$x\to y$ forces the two colors to differ by condition~3.
+
+Conversely, let $c$ be a proper $m$-coloring of $\Gamma_g(D)$.
+At a vertex $v$ set
+\begin{align*}
+ X_i(v)&=\{c(u):u\cmp{i}v\},\\
+ Y_i(v)&=\{c(u):u\to w\cmp{i}v\text{ for some }w\},\\
+ Z_b(v)&=\{c(u):v\to w\cmp{2b}u\text{ for some }w\}.
+\end{align*}
+On isolated vertices include $c(v)$ in every even $X$-set.
+The monotonicities follow by adding backtracks. Properness gives
+the separation within the $X$ list. Conditions~1 and 2 and the
+inclusion in condition~3 follow by extending walks. An element
+of the forbidden intersection in condition~3 would exhibit the
+same color at both ends of one of the specified walks.
+\end{proof}
+
+Taking distinct colors proves Theorem~\ref{th:universal} in general.
+For maximum degree $\Delta$, every pair joined in $\Gamma_g(D)$ is at
+distance at most $g$ in $G$, so greedy coloring gives the stated bound.
+The walk condition also makes a proposed orientation checkable in
+polynomial time when $g$ is part of the input: length-indexed
+reachability suffices, and finite odd girth is at most the order of
+the graph.
+
+\section{The pentagon case}
+
+The basic operation is to close a path of three edges. We first
+recall an elementary way to obtain the starting graphs for a reduction.
+
+\begin{lemma}\label{lem:hardstart}
+For any fixed $h\ge3$, three-colorability is NP-hard on graphs of
+girth greater than $h$, minimum degree at least two and bounded
+maximum degree, even with a proper four-coloring supplied.
+\end{lemma}
+\begin{proof}
+Fix an edge-minimal non-three-colorable graph $J$ of girth greater
+than $h$, without isolated vertices. Existence follows from
+Erd\H{o}s's high-girth construction \cite{Erdos}. Every vertex has
+degree at least three, and deleting an edge $a b$ gives a
+three-colorable graph $J^-$ in which every three-coloring gives
+$a,b$ the same color. The two terminals have distance at least $h$
+and a prescribed common color is possible. Moreover any proper
+assignment of colors from a four-color palette to the two terminals
+extends: if their colors differ, use a three-coloring omitting the
+color requested at $b$, then recolor only $b$.
+
+Start with an instance of graph three-colorability \cite{GJS}.
+One may delete vertices of degree at most one successively, as
+the removed vertices can be colored in reverse order. An empty
+remainder can be replaced by an even cycle. Make a separate copy
+of each vertex for each incident edge, so the old edges become a
+matching. Link the copies of each vertex in a chain by fresh copies
+of $J^-$, identifying just their terminals with consecutive copies
+of that vertex. Three-colorability is preserved in both directions.
+A four-coloring follows by first two-coloring the matching and then
+extending within each copy of $J^-$. Every vertex lies in at least
+one and at most two copies of $J^-$, so the degree bounds hold.
+A cycle either lies in one such copy or traverses at least one
+between terminals and uses at least one further edge. In either
+case its length exceeds $h$.
+\end{proof}
+
+Given a graph $H$ as in Lemma~\ref{lem:hardstart} for $h=7$,
+join the endpoints of every three-edge path, counted up to reversal,
+by a private path of length two. Call the resulting graph $G$.
+Every old edge is on one of these paths of three edges: extend both
+ends, using minimum degree and the absence of triangles.
+
+The only cycles of length at most five in $G$ are the intended
+pentagons. A cycle using exactly one new path must return along the
+prescribed three-edge path, by girth. Two new paths cannot have
+the same endpoints, since that would give distinct three-edge
+paths in $H$ between the same endpoints. Two new paths and one
+old edge would yield a closed walk of length seven in $H$ after
+the replacements are undone. Three new paths are too long.
+
+An orientation of $H$ extends if and only if it has no directed
+path of three edges. Necessity follows from the two mixed vertices
+of such a path. Conversely, if the first three signs on a pentagon
+are not constant, they either have one equality, in which case we
+alternate around the rest, or have none, in which case we introduce
+one equality on the return. The new paths are private.
+
+This condition on $H$ is equivalent to three-colorability. Orient
+by increasing color in one direction. In the other, there is no
+directed cycle by the girth condition and the forbidden path. Color
+a vertex by the length of a longest directed path ending there.
+This gives colors in $\{0,1,2\}$, strictly increasing on each arc.
+The degree stays bounded, and the supplied four-coloring extends
+immediately to the new vertices.
+
+For exact chromatic number four, take a fixed four-chromatic graph
+of girth greater than five (such as $J$ above) and add a private
+path of length four between the ends of every edge. It retains
+chromatic number four, and every edge is on a pentagon. Those
+pentagons are the only cycles of length at most five and can be
+oriented as desired, starting with any directions on the old edges.
+Include this graph as an extra component. Here and below one can
+connect components in a chain by identifying one vertex of each
+with a vertex of the next. Use distinct attachment vertices on a
+component with two neighbors. This preserves all cycles, at most
+doubles the degree bound and permits color permutations to agree
+at attachments. This proves the hardness assertion for $g=5$.
+
+\section{Hardness with three colors}
+
+Fix an odd $g\ge7$. A \emph{port} is a distinguished edge with an
+ordered pair of endpoints, its sign recording whether it is oriented
+in that order. Select three edges on a $g$-cycle in traversal order,
+using their traversal directions as reference. Suppose their successive
+cyclic index differences are
+\[
+                       1,\quad 3,\quad g-4.
+\]
+They are all odd. The intervening unselected paths have lengths
+$0,2,g-5$. An assignment of signs to the three selected edges extends
+to an alternating cycle exactly when the signs are not all equal.
+Indeed each equal pair of successive prescribed signs requires an
+equality in its odd gap. For nonconstant signs there is just one
+such gap; alternate on the other two and place a single equality
+in that gap.
+
+\begin{lemma}[Distant ports]\label{lem:wire}
+There is a fixed graph of girth $g$, every edge on a $g$-cycle, with
+two disjoint ports at distance greater than $g$ and the following
+properties.
+\begin{enumerate}
+\item The possible sign pairs in orientations making all $g$-cycles
+alternating are exactly $(+,+)$ and $(-,-)$.
+\item Any proper three-color assignment to the port endpoints
+extends to the graph.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take a simple graph $J$ of girth greater than $g+1$ on $N$ vertices
+with more than $2g^2N$ edges. Such a graph exists by \cite{Erdos}:
+take chromatic number greater than $4g^2+1$ and pass to a minimal
+subgraph of that chromatic number, hence of minimum degree greater
+than $4g^2$. All constructions here have fixed size for fixed $g$.
+
+Use a disjoint $g$-cycle as the block at each vertex of $J$.
+For every edge of $J$ name one block first and the other second.
+In the first block select two consecutive edges in clockwise order.
+In the second block choose one edge with a reference direction.
+Form a new $g$-cycle through these three edges in order by inserting
+two private connecting paths of lengths $2$ and $g-5$. The traversal
+on the second block is in the chosen reference direction.
+
+For any subcollection of these connections, the only cycles of length
+at most $g$ are the block cycles and the prescribed new cycles.
+Indeed, project a cycle using connecting paths to a closed walk
+in $J$ by contracting blocks and counting one step per connecting
+path. If the cycle has length at most $g$, its projected support
+is a tree by girth. Each used tree edge must be traversed at least
+twice, hence via both its private paths. Two used tree edges would
+cost at least $2(g-3)>g$. For a single one, the shortest return
+within each block is unique, of lengths two and one respectively.
+Thus the claimed list is exact.
+
+We now arrange that the full collection admits no required orientation.
+Independently per connection, choose the start of the clockwise pair
+uniformly in the first block and choose the reference direction of
+the selected edge in the second by a fair coin. For any fixed assignment
+to all $gN$ block edges, every first block has a consecutive equality
+of signs by odd length. Hence each connection independently forbids
+the assignment with probability at least $1/(2g)$. The probability
+some assignment survives is at most
+\[
+                2^{gN}(1-1/(2g))^{|E(J)|}<1 .
+\]
+Fix a failing collection and pass to an inclusion-minimal failing
+subcollection. Delete one connection from it, meaning its two private
+paths. Now some required orientation exists. In every such orientation
+the three signs at the deleted connection are equal, since otherwise
+the two private paths could be restored with an alternating orientation.
+Global reversal gives both equal-sign choices. Take the first and
+third of these edges as ports. Their blocks now have distance greater
+than $g$ in the remaining interaction graph by the girth of $J$,
+so the ports are at distance greater than $g$ in the constructed graph.
+
+Each block can be three-colored with a specified proper coloring on
+one edge. These assignments extend across all remaining connecting
+paths since both lengths are at least two. We may discard any component
+without a port. The two ports must be in the same component, since
+otherwise one of the components could be reversed alone. All choices
+can be fixed once by finite search, so no randomized step or advice
+depending on the input size is needed in the reduction.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:hard}]
+Use not-all-equal satisfiability with three literals per clause,
+negations allowed, and at least one clause. For completeness, replace a three-satisfiability
+clause $a\vee b\vee c$ by
+\[
+             \NAE(a,b,t),\qquad \NAE(\neg t,c,s),
+\]
+with $t$ private and $s$ common. Global complementation permits
+$s$ to be false. Then $t$ can be chosen exactly when the original
+clause is true. This uses the standard NP-completeness of
+three-satisfiability \cite{GJS}.
+
+Use a disjoint $g$-cycle with the three selected edges above for
+each clause. Interpret their traversal signs as literal values,
+reversing reference directions for negative occurrences when
+reading the underlying variable. For each variable link its successive
+occurrences in a chain by fresh copies of Lemma~\ref{lem:wire}, identifying
+the ports with the occurrence edges in variable order. The three
+selected edges in one clause are distinct but two meet. If two
+ports of a copy would be identified with incident edges, insert
+a new intermediate edge and use two copies in series instead.
+This intermediate edge has no other role. The same subdivision
+can be used on every link, so each copy meets its two attachment
+edges at four distinct vertices.
+
+There is no new cycle of length at most $g$ beyond the cycles
+inside the pieces. Indeed, any such cycle that enters the interior
+of a copy and then leaves it must either connect distinct ports,
+which is too long, or go between the ends of a single port without
+using the port edge. Such a detour costs at least $g-1$ by girth.
+The only way to close in at most $g$ steps is the port edge itself,
+giving a cycle inside the copy. Outside the interiors, there are
+only clause cycles and isolated intermediate edges.
+Consequently the orientation problem is exactly the given instance:
+each clause enforces not-all-equal, and the links enforce consistent
+variable values. Conversely these assignments extend independently
+over all pieces.
+
+All edges belong to $g$-cycles, and a proper three-coloring is obtained
+by coloring clauses and intermediate edges first and then applying
+Lemma~\ref{lem:wire}. No occurrence is in more than two links, and
+at most two selected edges meet at a clause vertex, so all degrees
+are bounded in terms of $g$ alone. Connect components as in the
+pentagon case. The reductions are polynomial, and membership in NP
+follows by checking a proposed orientation, either by enumeration
+for fixed $g$ or by Lemma~\ref{lem:three}.
+\end{proof}
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AS}
+N.~Alm\'asi and G.~Simonyi,
+\emph{Alternating odd cycles and orientations of Kneser-like graphs},
+\href{https://arxiv.org/abs/2508.18487}{arXiv:2508.18487} (2025).
+
+\bibitem{Erdos}
+P.~Erd\H{o}s, \emph{Graph theory and probability},
+Canad. J. Math. \textbf{11} (1959), 34--38,
+\href{https://doi.org/10.4153/CJM-1959-003-9}{doi:10.4153/CJM-1959-003-9}.
+
+\bibitem{GJS}
+M.~R.~Garey, D.~S.~Johnson and L.~Stockmeyer,
+\emph{Some simplified NP-complete graph problems},
+Theoret. Comput. Sci. \textbf{1} (1976), 237--267,
+\href{https://doi.org/10.1016/0304-3975(76)90059-1}{doi:10.1016/0304-3975(76)90059-1}.
+
+\bibitem{GS}
+A.~Gujgiczer and G.~Simonyi,
+\emph{On multichromatic numbers of widely colorable graphs},
+\href{https://arxiv.org/abs/2102.03120}{arXiv:2102.03120} (2021).
+\end{thebibliography}
+\end{document}

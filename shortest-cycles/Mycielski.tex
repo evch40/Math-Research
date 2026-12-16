@@ -1,0 +1,294 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6in,textheight=9.05in,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Alternating shortest odd cycles in generalized Mycielskians of odd cycles},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Gr}{M_r(C_N)}
+\newcommand{\eps}{\varepsilon}
+\title[Alternating shortest odd cycles]{Alternating shortest odd cycles in generalized Mycielskians of odd cycles}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For every $k,r\ge 1$, the generalized Mycielskian $M_r(C_{2k+1})$
+admits an orientation in which every shortest odd cycle is alternating.
+This answers a question of Alm\'asi and Simonyi. The same rule works
+for every height: propagate a sign from the even-numbered base vertices
+by ascending paths. When $r=k$, shortest odd cycles occur both through
+the apex and away from it. In this case we classify all such
+orientations and count exactly $2(2k+1)2^{2k}$ on the labeled graph.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Call a vertex of an oriented cycle a \emph{defect} if one of its two
+cycle edges enters and the other leaves. An oriented odd cycle is
+\emph{alternating} if it has exactly one defect. Alm\'asi and
+Simonyi~\cite{AS} studied both the avoidance of alternating odd cycles
+and the different requirement that every shortest odd cycle be
+alternating. Their Question~4 in \S5 concerns the latter requirement
+for the generalized Mycielskian of an odd cycle. They noted the
+affirmative case $M_2(C_5)$ via an orientation of the Clebsch graph.
+
+Fix $N=2k+1$ with $k\ge1$. We use the convention of
+\cite[Definition~6]{AS}. The graph $\Gr$ consists of vertices $(i,h)$
+with $i\in\mathbb Z/N\mathbb Z$ and $0\le h<r$, and an apex $z$.
+The bottom edges join $(i,0)$ to $(i+1,0)$. The other edges run
+from $(i,h)$ to $(i\pm1,h+1)$ for $h<r-1$ and from each $(i,r-1)$
+to $z$. The term \emph{upward} will refer to this increase in height,
+irrespective of how the edge is oriented. A residue is called even or
+odd according to its representative in $\{0,\ldots,N-1\}$.
+
+\begin{theorem}\label{exist}
+For every $r,k\ge1$, there is an orientation of $M_r(C_{2k+1})$
+making every shortest odd cycle alternating.
+\end{theorem}
+
+\begin{theorem}\label{count}
+On the labeled graph $M_k(C_{2k+1})$ there are exactly
+\[
+                    2(2k+1)\,2^{2k}
+\]
+such orientations. For each alternating orientation of the bottom
+cycle, there are two families interchanged by a reflection and reversal
+of all arcs. Each family has $2k-1$ freely orientable edges; all its
+other edges are forced.
+\end{theorem}
+
+The critical height $r=k$ is where the two kinds of shortest odd
+cycles coexist. At $r<k$ only cycles through $z$ matter, and at $r>k$
+only cycles avoiding $z$ matter. The proof gives one rule valid in
+all three regimes.
+
+\section{The orientation}
+
+\begin{lemma}\label{girth}
+The odd girth is $\min\{N,2r+1\}$. Each shortest odd cycle avoiding
+$z$ projects to one circuit of the bottom cycle. Each shortest odd
+cycle using $z$ consists of a bottom edge and two climbs to $z$,
+where a climb uses only upward steps.
+\end{lemma}
+\begin{proof}
+Removing the bottom edges leaves a bipartite graph, by parity of
+height with $z$ at height $r$. An odd cycle through $z$ must therefore
+reach the bottom and return, using at least $2r$ nonhorizontal edges
+and at least one bottom edge, with the stated form in case of equality.
+An odd cycle avoiding $z$ projects to a closed odd walk on $C_N$.
+The lifted horizontal displacement is an odd multiple of $N$,
+so its length is at least $N$, with equality only if the walk
+always takes the same direction. The bottom cycle realizes $N$.
+Using a single bottom edge and two climbs alternating between its
+two residues realizes $2r+1$.
+\end{proof}
+
+Use $+1$ for clockwise ($i$ to $i+1$) and $-1$ for counterclockwise
+on the bottom. Orient bottom edge $i,i+1$ with sign $(-1)^i$. Thus
+all even residues other than $0$ are sources on the bottom cycle,
+the odd residues are sinks, and $0$ is the sole defect.
+
+Give vertex $(i,h)$ mark $W(i,h)=+1$ if an ascending path of length
+$h$ leads to it from an even bottom residue; otherwise put
+$W(i,h)=-1$. Set $W(z)=+1$. Along any climb the marks are
+nondecreasing. For each upward edge $e$ with lower endpoint at height
+$h$, choose independently either endpoint $v_e$ and orient $e$ with
+sign
+\begin{equation}\label{rule}
+                       (-1)^h W(v_e),
+\end{equation}
+where $+1$ now means upward. Thus only edges on which the mark
+changes offer a choice. Choosing the lower endpoint everywhere already
+suffices for Theorem~\ref{exist}.
+
+\begin{proposition}\label{apex}
+Every cycle formed by a bottom edge and two climbs to $z$ has
+exactly one defect under~\eqref{rule}.
+\end{proposition}
+\begin{proof}
+On a climb list the mark of the starting vertex, then the selected
+marks of successive edges. The positions sampled along the climb
+are nondecreasing, so the list switches signs at most once. A
+switch between two edge marks produces a defect at their shared
+vertex. The two final edge marks disagree exactly when $z$ is a
+defect.
+
+For the bottom edge $N-1,0$ both lists are constantly positive,
+and the unique defect is $0$. Every other bottom edge points
+from an even residue to an odd one. The even climb is constantly
+positive. On the odd climb a switch at the first edge makes the
+odd bottom vertex a defect, and a later switch makes an internal
+vertex a defect. In either case the final marks agree. With no
+switch the only defect is at $z$.
+\end{proof}
+
+\begin{proposition}\label{circuit}
+Every $N$-cycle avoiding $z$ has exactly one defect under~\eqref{rule}.
+\end{proposition}
+\begin{proof}
+Start at a bottom vertex and traverse the cycle clockwise in
+projection. Lift its vertices to pairs $(i_t,h_t)$ where $0\le i_0<N$,
+$i_t=i_0+t$, and $0\le t\le N$. The endpoints
+\[
+                   a_t=i_t-h_t,\qquad b_t=i_t+h_t
+\]
+are nondecreasing in $t$, and both lie in $[0,2N)$ since the walk
+starts and ends at height zero. The possible bottom ancestors of
+vertex $t$ are exactly the residues of
+$a_t,a_t+2,\ldots,b_t$: a climb of $h_t$ steps can have any
+displacement from $-h_t$ to $h_t$ of parity $h_t$.
+
+Let $\eps_t$ be $+1$ if the edge at step $t$ points along the
+traversal, and $-1$ otherwise. On a nonhorizontal edge take
+$s=t$ or $t+1$ to index its selected endpoint. On a horizontal
+edge take $s=t$. We have
+\begin{equation}\label{phase}
+                (-1)^{i_t}\eps_t = (-1)^{a_s}W(i_s\bmod N,h_s).
+\end{equation}
+For a rise this follows at the lower endpoint from~\eqref{rule}
+and $i_t+h_t\equiv a_t\pmod 2$. For a descent the lower endpoint
+has index $t+1$, and traversing against the upward reference
+accounts for the extra minus sign. Either choice gives the same
+parity of $a_s$ on a nonhorizontal step. On the bottom~\eqref{phase}
+is the bottom orientation itself.
+
+The right side of~\eqref{phase} is $+1$ if $b_s<N$, and $-1$
+if $a_s\ge N$, because subtracting $N$ reverses parity. In the
+intermediate region $a_s<N\le b_s$, the vertex has positive mark:
+one of $N-1,N$ is in the progression of ancestors. The vertices
+of this region are consecutive and all have positive height.
+Consequently $a_s$ has constant parity throughout that region,
+since its increment on a nonhorizontal step is zero or two.
+The selected indices $s$ never decrease, so the normalized signs
+$(-1)^{i_t}\eps_t$ switch at most once.
+
+Each switch gives one defect at an internal junction. Since $N$ is
+odd, the closing junction is a defect exactly when the first and
+last normalized signs agree. Thus the total is one.
+\end{proof}
+
+Lemma~\ref{girth} and Propositions~\ref{apex}--\ref{circuit} prove
+Theorem~\ref{exist}.
+
+\section{Rigidity at the critical height}
+
+Assume $r=k$ and fix any orientation satisfying the requirement.
+By rotation and, if necessary, reversing all arcs, normalize its
+bottom orientation to the one used above. For each climb $P$ put
+$w_h(P)=(-1)^h$ times the actual upward sign of its edge from
+height $h$, for $0\le h<k$. Let $D(P)$ count switches in this
+sequence, and put $e(P)=w_{k-1}(P)$.
+
+Two arbitrary climbs from neighboring bottom vertices are disjoint
+before the apex. Indeed, after $h$ steps the difference of their
+lifted residues is odd of absolute value at most $2h+1<N$.
+Consequently any such pair, together with its bottom edge, must
+have exactly one defect. For a climb $P$ starting at $i$, write
+$\beta_i$ for the sign of this bottom edge at $i$, positive for
+outward. Its defects away from $z$ on this side are counted by
+\[
+               L_i(P)=D(P)+\mathbf1_{\{w_0(P)\ne\beta_i\}} .
+\]
+Thus for every choice of neighboring starts and climbs $P,Q$,
+\begin{equation}\label{loss}
+            L_i(P)+L_j(Q)+\mathbf1_{\{e(P)\ne e(Q)\}}=1 .
+\end{equation}
+For $i\ne0$, the sign $\beta_i=(-1)^i$ is independent of the
+chosen neighbor. Call such a start \emph{clean} if every climb
+has all $w_h=(-1)^i$. Two neighboring nonzero starts cannot both
+fail to be clean, by~\eqref{loss}.
+
+\begin{lemma}\label{force}
+The climbs from $0$ all have a common constant sequence. If its
+value is $+1$, every edge whose lower endpoint has positive mark
+is forced to have $w_h=+1$.
+\end{lemma}
+\begin{proof}
+The two choices of bottom edge at $0$ have opposite signs. For
+each climb from $0$, one choice incurs a defect there, so
+$D(P)=0$. If both constants were realized, applying~\eqref{loss}
+on opposite sides would make both $1$ and $N-1$ clean. For $k\ge2$
+climbs from these starts can reach $(0,1)$ and share the rest of
+the climb, contradicting their opposite required signs. For $k=1$
+there is only one climb from $0$.
+
+Suppose the common value is positive. Then $N-1$ is clean,
+since the edge $N-1,0$ already gives a defect at $0$. For $k\ge2$,
+start $1$ cannot be clean by the same meeting at $(0,1)$.
+For every odd $i\ge3$, the even distance $N-i\le 2k-2$ allows
+climbs from $i$ and $0$ to meet halfway at height $(N-i)/2$
+and share their remaining edge sequence. Thus no such $i$
+can be clean. It follows that every nonzero even start is clean:
+it has a neighboring odd start, and~\eqref{loss} forbids two
+neighboring failures. For $k=1$ the assertion follows from
+cleanness of $N-1$ alone. Every edge whose lower endpoint has
+positive mark belongs to a climb from some even start.
+\end{proof}
+
+Reflection $i\mapsto-i$ together with reversal of every arc
+preserves the normalized bottom orientation and interchanges the
+two possible constants at $0$. Hence assume the positive constant.
+
+\begin{lemma}\label{rest}
+Every upward edge with two negatively marked endpoints is forced
+to have $w_h=-1$.
+\end{lemma}
+\begin{proof}
+Suppose the lower endpoint is $(i,h)$ with representative
+$0\le i<N$. It is negatively marked exactly when
+\[
+             1\le a=i-h\le b=i+h\le N-2,\qquad a,b\ \text{odd}.
+\]
+Indeed, an ancestor progression crossing either boundary of
+$[0,N-1]$ contains an even residue, and otherwise all its
+residues have the same parity. An edge to a higher negative
+vertex over $i+1$ requires $b+2\le N-2$. Take the clockwise
+bottom circuit, replacing the segment from $a$ to $b+2$ by
+$h+1$ ascending clockwise steps and then $h+1$ descending
+clockwise steps. This uses the given edge on its ascent. An
+edge to a higher negative vertex over $i-1$ similarly requires
+$a-2\ge1$; replace the segment from $a-2$ to $b$ in the same way.
+This uses the given edge on its descent.
+
+The modified circuit has length $N$ and leaves both bottom edges
+at $0$ intact, so its unique defect is already at $0$. Starting
+at $0$, the traversal signs must therefore alternate as $(-1)^t$.
+At the chosen edge the lower value of $i-h$ is odd; the upward
+sign after normalization by $(-1)^h$ is consequently $-1$, on
+the ascent as well as on the descent.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{count}]
+The two lemmas force all edges except those from a negative
+vertex to a positive one. These remaining edges can be chosen
+independently by~\eqref{rule}. For each $h=0,\ldots,k-2$ the
+negative vertices have residues
+$h+1,h+3,\ldots,N-2-h$. Exactly two edges leave this interval
+of negative marks on passing up one level, one at each end.
+At height $k-1$ only residue $k$ is negative, giving one more
+edge to the apex. The number of free edges is $2(k-1)+1=2k-1$.
+There are $2N$ alternating bottom orientations, two constants at
+$0$ after normalization, and $2^{2k-1}$ choices per constant.
+Their product is the claimed count.
+\end{proof}
+
+\section*{Finite check}
+The accompanying script enumerates shortest odd cycles directly
+for $1\le k,r\le4$. It also solves the orientation constraints
+at $r=k$ with the bottom orientation fixed. The respective counts
+are $4,16,64,256$. These checks are independent of the proof.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{AS} N. Alm\'asi and G. Simonyi,
+\emph{Alternating odd cycles and orientations of Kneser-like graphs},
+\href{https://arxiv.org/abs/2508.18487}{arXiv:2508.18487} (2025).
+\end{thebibliography}
+\end{document}

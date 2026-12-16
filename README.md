@@ -35,6 +35,10 @@ Every orientation of $\mathrm{KG}(11,4)$ has a nonalternating shortest odd cycle
 
 [Kneser and Schrijver graphs (PDF)](shortest-cycles/Shortest.pdf) · [Kneser theorem in Lean](shortest-cycles/Lean/KShortest.lean)
 
+Every generalized Mycielskian of an odd cycle admits an orientation making all its shortest odd cycles alternating (§5 Question 4). For general graphs, an explicit family of finite homomorphism targets characterizes the property (§5 Question 5). Recognition is NP-complete at each fixed odd girth $g\ge5$, even on connected graphs of bounded degree with every edge on a $g$-cycle.
+
+[Mycielskians (PDF)](shortest-cycles/Mycielski.pdf) · [Universal graphs and complexity (PDF)](shortest-cycles/ShortestTargets.pdf)
+
 ## [Kneser graphs and symmetric shifts](kneser-shifts/)
 
 The Kneser graph $\mathrm{KG}(n,k)$ maps into some symmetric shift graph exactly when $n\le 2k+1$. This answers [Almási and Simonyi, Question 1](https://arxiv.org/pdf/2508.18487#page=11), including $\mathrm{KG}(8,3)$. In particular every orientation of a four-chromatic Kneser graph contains an alternating odd cycle.

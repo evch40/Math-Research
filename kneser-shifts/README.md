@@ -42,6 +42,8 @@ lake env lean -DwarningAsError=true Kneser.lean
 
 The minimum directed local chromatic number of $\mathrm{KG}(2k+2,k)$ is three, and every orientation contains an alternating odd cycle. Combining this with the [Sperner capacity criterion](../alternating-cycles/OddCycles.pdf) shows that every such orientation has nonlogarithmic Sperner capacity greater than two.
 
+The [formal corollaries](Bridge/) combine the two projects. For every $k\ge1$, all orientations of $\mathrm{KG}(n,k)$ have capacity strictly greater than two exactly when $n\ge2k+2$. The formal capacity here is the supremum of positive-length roots of ordered code sizes. The cycle extraction produces a subgraph with distinct vertices, not only a homomorphic image.
+
 Almási and Simonyi had excluded $S_4$ in this family and all $S_m$ when $k=2$. Their positive result for the cyclically stable Schrijver subgraph remains intact. The obstruction above is for the full Kneser graph. The proof is mathematical and does not rely on an exhaustive search.
 
 ChatGPT 6.3 Astra was used in the development of this research.

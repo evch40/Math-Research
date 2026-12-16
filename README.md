@@ -47,6 +47,12 @@ For four complements of odd cycles of lengths at least seven, a seventeenth zero
 
 [Paper (PDF)](odd-products/MixedAntiholes.pdf) · [LaTeX](odd-products/MixedAntiholes.tex) · [Exact checks](odd-products/#verification) · [Lean](odd-products/MixedAntiholes.lean)
 
+## [A robust Gaussian obstruction to stable phase retrieval](gaussian-obstruction/)
+
+An essential-spectrum condition rules out uniform stability for a whole neighborhood of Gaussian three-setting designs, without requiring perturbations to respect symmetries. At four settings, compact perturbations of the orthogonal Gaussian model still fail. The criterion does not exclude every triple.
+
+[Paper (PDF)](gaussian-obstruction/GaussianObstruction.pdf) · [LaTeX](gaussian-obstruction/GaussianObstruction.tex) · [Lean: block estimates](gaussian-obstruction/GaussianBlocks.lean)
+
 ## [Three unitary settings: concentration and exact dispersed collisions](three-settings/)
 
 Three measurements can prevent every nearly indistinguishable orthogonal pair from concentrating in any direction of its span, yet admit infinitely many exactly indistinguishable pairs. A separate sharp transfer estimate excludes several Gaussian-channel designs. Whether **some** triple gives uniform stability remains open.

@@ -13,7 +13,11 @@ For $0<d<k$, every shortest odd cycle in $\mathrm{KG}(2k+d,k)$ can be made alter
 
 Almási and Simonyi proved sufficiency in Theorem 19. The paper proves the converse. If divisibility fails, it derives a local sign at every vertex whose exceptional incidences form a highly intersecting family. The signs would give exactly one monochromatic edge on each shortest odd cycle. Exchanging one ground element then forces a smaller nonbipartite Kneser graph to be bipartite. The boundary $k=2d-1$ uses a separate propagation argument on pentagons.
 
-This classification is a written proof. The earlier Lean result below proves a stronger obstruction for one subfamily: three consecutive edges must point along a shortest odd cycle.
+[Complete Lean proof](Lean/KDivision.lean) · The main theorem, `Shortest.kg_divisibility`, proves both directions for every finite ordered ground set of size $2k+d$ and all $0<d<k$. The proof includes the pentagon boundary and uses no external enumeration. `Shortest.kg_odd_girth` gives a shortest closed odd walk of length $2\lceil k/d\rceil+1$. Every shortest closed odd walk is a simple cycle by `MinimumOdd.injective`. The formal predicate for alternation requires exactly one pair of consecutive edges with the same traversal sign.
+
+To replay the classification after the setup below, run `lake build KDivision` and `lake env lean -DwarningAsError=true KDivision.lean` in the Lean directory. Independent strict builds passed; the printed declarations use only standard axioms.
+
+The earlier Lean result below proves a stronger obstruction for one subfamily: three consecutive edges must point along a shortest odd cycle.
 
 ## Kneser and Schrijver families
 

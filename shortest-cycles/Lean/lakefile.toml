@@ -1,6 +1,6 @@
 name = "ShortestCycles"
 version = "1.0.0"
-defaultTargets = ["KShortest", "TargetTheorem", "Mycielski"]
+defaultTargets = ["KShortest", "TargetTheorem", "Mycielski", "KDivision"]
 
 [[require]]
 name = "mathlib"
@@ -49,3 +49,51 @@ name = "MycPhase"
 
 [[lean_lib]]
 name = "Mycielski"
+
+[[lean_lib]]
+name = "CapBase"
+
+[[lean_lib]]
+name = "Johnson"
+
+[[lean_lib]]
+name = "Blocks"
+
+[[lean_lib]]
+name = "Cap"
+
+[[lean_lib]]
+name = "KOmit"
+
+[[lean_lib]]
+name = "KAmb"
+
+[[lean_lib]]
+name = "KPent"
+
+[[lean_lib]]
+name = "BoundaryFrame"
+
+[[lean_lib]]
+name = "BoundaryMove"
+
+[[lean_lib]]
+name = "BoundaryRules"
+
+[[lean_lib]]
+name = "NoPivot"
+
+[[lean_lib]]
+name = "Boundary"
+
+[[lean_lib]]
+name = "KMono"
+
+[[lean_lib]]
+name = "KGlobal"
+
+[[lean_lib]]
+name = "KPositive"
+
+[[lean_lib]]
+name = "KDivision"

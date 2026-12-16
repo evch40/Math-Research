@@ -65,6 +65,12 @@ Every non-Gaussian pure state of a single bosonic mode with finite mean photon n
 
 [Paper (PDF)](real-zeros/RealZeros.pdf) · [LaTeX](real-zeros/RealZeros.tex) · [Lean: finite Hermite theorem](real-zeros/RotationZeros.lean)
 
+## [Real zeros under a common multimode quadrature sweep](synchronous-zeros/)
+
+When all modes rotate through the same angle, a jointly continuous wavefunction of infinite stellar rank has zeros arbitrarily far out on a residual set of real rays. Finite-rank existence holds at odd degree, at degree two, and at every positive degree with commuting real and imaginary Gaussian quadratic forms. Even degrees at least four with noncommuting forms remain open here.
+
+[Paper (PDF)](synchronous-zeros/SynchronousZeros.pdf) · [LaTeX](synchronous-zeros/SynchronousZeros.tex) · [Lean: opposing rays](synchronous-zeros/OpposingRays.lean)
+
 ## [A robust Gaussian obstruction to stable phase retrieval](gaussian-obstruction/)
 
 An essential-spectrum condition rules out uniform stability for a whole neighborhood of Gaussian three-setting designs, without requiring perturbations to respect symmetries. At four settings, compact perturbations of the orthogonal Gaussian model still fail. The criterion does not exclude every triple.

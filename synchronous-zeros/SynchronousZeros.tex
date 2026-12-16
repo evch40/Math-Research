@@ -1,0 +1,517 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.1in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Real zeros under a common multimode quadrature sweep},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\title[Zeros under a common quadrature sweep]{Real zeros under a common multimode quadrature sweep}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We ask when a pure wavefunction has a real zero if every mode is
+rotated through the same angle. At infinite stellar rank, joint
+continuity suffices for zeros at unbounded distances on a residual set
+of real rays. At finite positive rank we prove existence for all odd
+ranks, rank two, and arbitrary ranks on Gaussian envelopes whose real
+and imaginary quadratic forms commute. The odd-degree argument transports
+the real factors of the leading polynomial along a unitary path and
+closes an orthogonal motion by a matrix logarithm. The other arguments
+use the geometry of real quadrics and a phase-energy identity. We do
+not settle arbitrary even ranks at least four on noncommuting envelopes.
+\end{abstract}
+\maketitle
+
+\section{Question and results}
+Let $Q_j=x_j$, $P_j=-\ii\partial_{x_j}$, and
+\[
+ N=\tfrac12\sum_{j=1}^d(Q_j^2+P_j^2-1),\qquad U_t=e^{-\ii tN}.
+\]
+We measure the joint density of the $d$ commuting operators
+$Q_j\cos t+P_j\sin t$; it is $|(U_t f)(x)|^2$. Only a \emph{single}
+angle varies. We use $U_{-t}$ below to obtain positive angular frequencies.
+Parity makes a half turn sufficient. A real zero means an exact zero at
+a point of $\R^d$, not a count of branches of a complex zero set.
+
+In one mode Wassner et al.\ \cite[Discussion]{W} conjectured the presence
+of a real quadrature zero for every energy-bounded non-Gaussian pure
+state. Cerf et al.\ \cite[Sec.~VI]{C} discuss individual zeros and
+extension to several canonical degrees of freedom. The one-mode
+existence argument in \cite{RZ} uses phase winding. We retain the angle
+restriction in higher dimensions; we do not use independent local
+angles, ancillary modes, or a preliminary choice of passive optical
+mixer. Variable measurement geometries are considered separately
+in \cite{TB}.
+
+Write $h_\alpha$ for the usual orthonormal product Hermite functions
+and $f=\sum_\alpha c_\alpha h_\alpha$ for a unit vector. Its Bargmann
+transform is
+\[
+ (\B f)(w)=\sum_\alpha c_\alpha w^\alpha/\sqrt{\alpha!}.
+\]
+We use multimode stellar rank in the sense of \cite{CGGM,CM}:
+the degree of the polynomial multiplying a Gaussian in this transform,
+and infinity in the absence of such a representation. Equivalently,
+finite rank $r$ means that in position space
+\begin{equation}\label{eq:packet}
+ f(x)=P(x)e^{-x^T A x/2+b^Tx},\quad A=A^T,\quad
+ \Re A>0,\quad \deg P=r.
+\end{equation}
+For completeness, in Bargmann variables the quadratic exponential
+is $\exp(w^T Z w/2+\ell^T w)$ with $Z=Z^T$ a strict contraction.
+This follows from the Fock norm
+$\pi^{-d}\int_{\C^d}|\B f(w)|^2 e^{-|w|^2}\,\dd w=1$:
+the real quadratic part in the exponent of the integrand must be
+negative definite, by integration on parallel lines, and unitary
+congruence diagonalizes a complex symmetric matrix with its singular
+values. Gaussian integration in the Bargmann kernel
+$\pi^{-d/4}\exp(-x^Tx/2+\sqrt2 x^Tw-w^Tw/2)$
+gives $Z=(I-A)(I+A)^{-1}$ and
+$\ell=\sqrt2 (I+A)^{-1}b$. The induced map on polynomial factors
+is triangular by differentiation in $b$; on the leading term it
+substitutes $\sqrt2(I+A)^{-1}w$, hence it is invertible degree by
+degree. These formulas also show uniqueness of the quadratic and
+linear exponents, or one can restrict to generic complex lines.
+
+\begin{theorem}\label{thm:main}
+Suppose that $(x,t)\mapsto(U_{-t}f)(x)$ has a jointly continuous
+representative.
+\begin{enumerate}
+\item If $f$ has infinite stellar rank, a residual set of unit vectors
+$v\in\R^d$ has the following property: for arbitrarily large $a>0$
+there is a $t$ with $(U_{-t}f)(av)=0$.
+\item If $f$ has finite positive rank $r$, some $(x,t)$ is a zero
+whenever $r$ is odd, $r=2$, or $[\Re A,\Im A]=0$ in
+\eqref{eq:packet}. No separability of $P$ is assumed.
+\item Rank zero has no zeros.
+\end{enumerate}
+\end{theorem}
+
+A sufficient condition for continuity is
+$\sum_\alpha(1+|\alpha|)^s |c_\alpha|^2<\infty$ with $s>d/2$.
+Indeed $\sum_\alpha e^{-u|\alpha|}|h_\alpha(x)|^2
+\le C_d(1+u^{-d/2})$ by Mehler's formula. Integrating against
+$e^{-u}u^{s-1}/\Gamma(s)$ and applying Cauchy--Schwarz proves uniform
+convergence. Finite mean energy alone is not being used to infer pointwise
+continuity in arbitrary dimension.
+
+\section{Directional rank and winding}
+\begin{lemma}\label{lem:lines}
+Let $F=\B f$. If every restriction $z\mapsto F(zv)$ in some nonempty
+open set of real directions is nonzero as a function and has at most
+$r$ zeros counted with multiplicity, then $f$ has stellar rank at
+most $r$.
+\end{lemma}
+\begin{proof}
+Write $F(zv)=\sum_{n\ge m}F_n(v)z^n$ with $F_m$ the first nonzero
+homogeneous term. Work in a smaller open cone where $F_m(v)\ne0$.
+The estimate $|F(w)|\le e^{|w|^2/2}$ and one-variable Hadamard
+factorization give
+\begin{equation}\label{eq:line}
+ F(zv)=z^m F_m(v)e^{a(v)z^2+b(v)z}
+          \prod_{\ell=1}^s(1-\xi_\ell(v)z)^{h_\ell},
+\end{equation}
+with distinct nonzero reciprocal roots, positive integer multiplicities,
+and $m+\sum h_\ell\le r$. The coefficients $L_n(v)$ of the formal
+logarithm of $F(zv)/(z^m F_m(v))$ are rational homogeneous functions
+of $v$. For $n\ge3$ the power sums
+$p_n=\sum_\ell h_\ell \xi_\ell^n=-n L_n$ are therefore rational.
+
+Take $s$ maximal on this cone. If $s>0$, the determinant of
+$(p_{3+i+j})_{0\le i,j<s}$ is nonzero at a point realizing $s$,
+by Vandermonde factorization. On the open set where it remains nonzero
+the number of distinct roots is $s$. The recurrence with characteristic
+polynomial $\prod_\ell (X-\xi_\ell)$ has rational coefficients there:
+solve its first $s$ equations starting at $p_3$ with this matrix.
+Its constant coefficient is nonzero, so it gives $p_2,p_1$ by backward
+recursion. If $s=0$ these two power sums are zero. Consequently
+$a=L_2+p_2/2$ and $b=L_1+p_1$ are rational, of degrees two and one.
+The homogeneity follows also by scaling $v$ in \eqref{eq:line}.
+
+All coefficients of
+$P_v(z)=e^{-a(v)z^2-b(v)z}F(zv)$ are rational in $v$ and those of index
+greater than $r$ vanish on a real open set. Thus the same polynomial
+identity holds for complex $v$ off the algebraic denominators.
+Growth as $|z|\to\infty$ on a suitable ray gives
+$|a(v)|\le |v|^2/2$, so $a$ has no pole. Nor can $b$ have a pole:
+take a generic complex line transverse to a polar hypersurface and
+write $v=v_0+t u$ with $t\downarrow0$. Then
+$b(v)\sim c t^{-k}$, $c\ne0$, $k\ge1$. Since the finitely many
+coefficients of $P_v$ are rational and not all identically zero, for some
+integer $j$ the polynomials $t^jP_v$ converge to a nonzero polynomial.
+Fix $z$ not a root of this limit with $\Re(cz)>0$. Equation
+\eqref{eq:line}, now in the form $F(zv)=e^{a(v)z^2+b(v)z}P_v(z)$,
+contradicts boundedness on compact sets. Hence $a,b$ are homogeneous
+polynomials. Taking $z=1$ gives the claimed representation since
+the remaining coefficients are now polynomials of their indicated
+homogeneous degrees.
+\end{proof}
+
+\begin{proposition}\label{prop:winding}
+At infinite rank the assertion in Theorem~\ref{thm:main}(1) holds.
+At finite rank $r$, if no real zero occurs, then the winding of
+$t\mapsto(U_{-t}f)(x)$ over a full turn is independent of $x$ and at
+least $r$.
+\end{proposition}
+\begin{proof}
+Let
+\[
+ D(x,z)=\sum_\alpha c_\alpha z^{|\alpha|} h_\alpha(x)/h_0(x),
+ \qquad |z|<1.
+\]
+Continuity identifies the boundary values with $(U_{-t}f)(x)/h_0(x)$:
+the angular Fourier coefficients agree after integration against
+compactly supported tests in $x$, hence pointwise by continuity, and
+the Poisson extensions converge up to the circle. As $a\to+\infty$,
+\[
+ D(av,z/a)\longrightarrow F(\sqrt2\, z v)
+\]
+locally uniformly. This is immediate on finite sums by the leading
+Hermite coefficients. The squared evaluation norm in the series
+on the left is
+$(1-u^2)^{-d/2}\exp(2u a^2/(1+u))$ for $u=|z/a|^2$ and $|v|=1$,
+by Mehler's formula, giving the uniform tail bound.
+
+At an outcome with no boundary zero, winding equals the number of disk
+zeros by the argument principle. Along a ray whose restriction has
+at least $k$ zeros but is not identically zero, Rouch\'e's theorem
+thus gives winding at least $k$ at all sufficiently large zero-free
+outcomes. For finite rank $r$, a generic ray has exactly $r$ such zeros,
+and global nonvanishing makes the winding constant. At infinite rank,
+for each $k$ the indicated directions form an open dense set by
+Rouch\'e's theorem and Lemma~\ref{lem:lines}: directions giving an
+identically zero restriction lie in $F_m(v)=0$. On their residual
+intersection winding tends to infinity wherever defined, so the ray
+cannot have a zero-free tail. This proves the proposition.
+\end{proof}
+\section{Odd degree and quadratic packets under synchronous rotation}
+\label{sec:horizontal}
+
+The Gaussian in the next result may be entangled; its real and
+imaginary quadratic forms need not commute.
+
+\begin{theorem}\label{thm:oddquadratic}
+Let $f$ be a nonzero polynomial times a pure Gaussian on $\mathbb R^d$.
+If the degree $r$ of the polynomial is odd or $r=2$, then
+$(U_{-t} f)(x)=0$ for some $t\in[0,\pi]$ and $x\in\mathbb R^d$.
+\end{theorem}
+
+\subsection{Horizontal coordinates}
+A phase-space displacement merely translates position by a real vector
+at each time and multiplies by a phase. Thus we may take the Gaussian to
+be $\psi(x)=c\exp(-x^T A x/2)$ with $A=A^T$ and $\Re A>0$.
+Put
+\[
+ Q_t=\cos t\,I-\mathrm i\sin t\,A,\quad
+ A_t=(\cos t\,A-\mathrm i\sin t\,I)Q_t^{-1},\quad
+ X'_t=(\Im A_t)X_t,\quad X_0=(\Re A)^{-1/2}.
+\]
+Here $Q_t$ is nonsingular by strict accretivity, and $A_t$ is the
+quadratic form of $U_{-t}\psi$ by the oscillator equation. Indeed
+$A'_t=\mathrm i(A_t^2-I)$ and $Q'_t=-\mathrm i A_tQ_t$.
+Differentiation shows that $X_t^T(\Re A_t)X_t=I$.  In particular
+$X_{t+\pi}=X_tO$ for a fixed real orthogonal $O=X_0^{-1}X_\pi$.
+The quotient
+\[
+ p_t(u)=\frac{(U_{-t}f)(X_tu)}{(U_{-t}\psi)(X_tu)},\qquad
+ B_t=X_t^{-1}X_t^{-T},
+\]
+obeys
+\begin{equation}\label{eq:horizontal}
+ p'_t=\mathrm i\big((B_tu)\cdot\nabla-\tfrac12 B_t:\nabla^2\big)p_t,
+ \qquad p_{t+\pi}(u)=p_t(-Ou).
+\end{equation}
+This follows by differentiation; equivalently, solving the finite
+polynomial system and multiplying back by the Gaussian gives the
+oscillator solution by uniqueness. The Gaussian mean of $p_t$ under
+$d\gamma=\pi^{-d/2}e^{-|u|^2}\,du$ is constant by integration by parts.
+Writing $T$ for the leading form of $p_0$, the leading form of $p_t$
+is $T(V_tu)$ with
+\[
+ V_t=X_0^{-1}Q_t^{-1}X_t,\qquad V'_t=\mathrm i V_t B_t,\qquad
+ V_0=I,\quad V_\pi=-O .
+\]
+In particular $V_t$ is unitary. Its symmetric unitary square $S_t=V_t^T V_t$
+has no eigenvalue $1$ for $0<t<\pi$: indeed
+$\Im V_t^{-1}=-(\sin t)X_t^{-1}(\Re A)X_0$ is invertible, and
+$S_t-I=V_t^T(V_t-\overline{V_t})$.
+
+\subsection{Odd degree}
+Factor $T$ into complex homogeneous irreducibles.  Call a factor $R$
+real along the motion if $R(V_tu)$ is proportional to a real polynomial
+for every $t$. Such a factor may itself be taken real. In fact,
+\begin{equation}\label{eq:rigidfactor}
+ R(V_tu)=e^{\mathrm i\phi_R(t)} R(u),\qquad \phi_R(0)=0.
+\end{equation}
+To see this, the coefficient vector evolves by $\mathrm i$ times the real
+operator $(B_tu)\cdot\nabla$. Removing a phase to make it real locally
+leaves its derivative both real and purely imaginary, hence zero.
+A continuous phase lift starting at zero is real analytic.
+
+There is a continuous orthogonal path $O_t$ from $I$ to $O$ which fixes
+all these $R$ simultaneously. To construct it, take $S_t=\exp(2\mathrm i L_t)$
+with $L_t$ real symmetric of spectrum in $(0,\pi)$, for $0<t<\pi$.
+The indicated logarithm is real analytic there by the spectral cut at
+$1$; real and imaginary parts of $S_t$ are commuting real symmetric
+matrices. Since $S'_0=2\mathrm i B_0$ and $S'_\pi=2\mathrm i B_\pi$ with
+both $B$ positive definite, $L_t$ extends from the right at $0$ by zero
+and from the left at $\pi$ by $\pi I$. By conjugation and inversion in
+\eqref{eq:rigidfactor}, $V_t^T$ acts on $R$ by the same phase as $V_t$.
+Thus $S_t$ acts on $R$ by $e^{2\mathrm i\phi_R(t)}$. Near zero, taking
+the small logarithm on the finite-dimensional space of forms gives
+\[
+ ((L_tu)\cdot\nabla)R=\phi_R(t)R .
+\]
+Indeed exponentiation of $2\mathrm i((L_tu)\cdot\nabla)$ is substitution
+by $S_t$; both logarithms vanish at zero. The identity continues throughout
+$(0,\pi)$ by analyticity. Consequently $O_t=V_t e^{-\mathrm i L_t}$ is
+unitary and complex orthogonal, hence real orthogonal, fixes each such
+$R$, and has the claimed endpoints.
+
+Choose $v\in\mathbb R^d$ such that
+\begin{equation}\label{eq:saferay}
+ T(V_t v)\ne0,\qquad T(O_t v)\ne0 \qquad (0\le t\le\pi).
+\end{equation}
+Here are details of the generic choice. We may and do take the initial
+time generic, so all factors not real along the motion are nonreal up to
+scalar at time zero. This preliminary choice is made before constructing
+the frame. Indeed each such factor becomes real up to scalar at only
+finitely many times on compact intervals, by the analytic minors of
+its coefficient vector with its conjugate. Shifting the time origin
+changes the moving factors only by an invertible real coordinate
+change at each corresponding time, by uniqueness of transport.
+
+For a real-along-the-motion factor it suffices to exclude its zero set
+by \eqref{eq:rigidfactor} and the path just constructed.
+For any other factor the exceptional times on the $V_t$ path cost
+only finitely many proper zero sets, and there are no exceptional
+times on the $O_t$ path. At the remaining times that factor and its
+coefficient conjugate are coprime by irreducibility, so its real and
+imaginary parts are coprime too. Their common real zero sets, even after
+sweeping out the time parameter, project to a null set of $v$.
+Indeed, locally choose a real coordinate direction in which both
+polynomials have full degree. Their resultant in that coordinate is a
+nonzero polynomial in the other $d-1$ coordinates, analytic in time.
+The zero set of the resultant in those coordinates and time is covered
+by countably many smooth hypersurface charts: at each zero take a
+derivative of order one less than its order of vanishing in the spatial
+coordinates and apply the implicit function theorem. On this base, the
+last coordinate is covered by countably many smooth graphs, using the
+same argument at any multiplicity of a root of the real part. This gives
+the desired null projection from charts of dimension at most $d-1$.
+For $d=1$ every factor is real along the motion.
+
+Suppose $p_t$ never vanishes. For large $a>0$ consider the quotient
+$p_t(av)/p_t(-av)$. Its argument has a single-valued real lift
+$\Delta(t,v,a)$ obtained by increasing $a$ from zero, starting with lift
+zero. This lift is continuous jointly in all parameters. By
+\eqref{eq:saferay}, the quotient tends uniformly to $-1$ as $a\to\infty$.
+It follows that $\Delta$ tends to a fixed odd multiple of $\pi$ on this
+time path. The same argument at time zero with $v$ replaced by $O_t v$
+shows that the limiting lifts at $v$ and $Ov$ agree. But
+\eqref{eq:horizontal} gives $\Delta(\pi,v,a)=-\Delta(0,Ov,a)$, an
+impossibility.
+
+\subsection{Quadratic degree}
+Suppose again that $p_t$ never vanishes, and write
+\[
+ p_t(u)=m+u^T C_t u-\tfrac12\operatorname{tr} C_t+b_t^T u ,
+ \qquad C_t=C_t^T\ne0,\qquad m\ge0 ,
+\]
+where a constant phase makes the Gaussian mean nonnegative. At every
+fixed physical $x$ the quotient $(U_{-t} f)(x)/(U_{-t}\psi)(x)$ winds
+a positive number of times as $t$ ranges from $0$ to $2\pi$.
+This follows from Proposition~\ref{prop:winding} applied to the
+centered packet and the fact that a pure Gaussian has winding zero:
+for example vary $A$ continuously to $I$ through strictly accretive
+symmetric matrices, without a real zero.
+
+We claim $C_t$ is proportional to a real matrix for every $t$. Fix $t$
+and set $h=\Im p_t$, $k=\Re p_t$. Suppose first that the quadratic part
+of $h$ is nonzero. Since $\int h\,d\gamma=0$, $h$ takes both signs.
+The function $k$ cannot be negative everywhere on $h^{-1}(0)$.
+Indeed homogenize $h,k$ as real quadratic forms $H,K$ in the variables
+$(\sqrt2 u,1)$; their traces are $0,m$. If $k<0$ throughout that set,
+then $K\le0$ on the cone $H=0$, with strict inequality where the last
+coordinate is nonzero. To see the density at infinity used here, note
+that an indefinite quadratic cone is the closure of its smooth part;
+no relatively open smooth piece lies in the last-coordinate hyperplane
+since that would make the quadratic part of $h$ identically zero.
+An orthonormal basis of $H$-isotropic vectors exists by induction:
+choose a zero on the unit sphere and compress to its orthogonal
+complement, still of trace zero. Summing $K$ on that basis now contradicts
+its nonnegative trace.
+
+Consequently a hit on the negative real axis requires two components
+of $h^{-1}(0)$ with opposite signs of $k$. Completing squares, this can
+only be a two-sheeted hyperboloid, possibly times a free space, or two
+parallel hyperplanes. In either case the quadratic part of $k$ vanishes
+on every null direction of the quadratic part of $h$ reached by both
+sheets at infinity, allowing opposite orientations. For a hyperboloid
+these are all null directions; a quadratic form vanishing there is a
+scalar multiple of the defining form, as follows by testing unit vectors
+in its positive and negative subspaces and varying the kernel component.
+In the parallel case the quadratic part of $k$ must vanish on the common
+translation hyperplane; on each affine sheet $k$ is then affine and of
+one strict sign, hence constant. Subtracting the two restrictions
+annuls the remaining mixed quadratic coefficients. In both cases
+$C_t$ is proportional to a real matrix.
+
+If the claim failed, such proportionality could hold only at finitely
+many times in $[0,2\pi]$, by the analytic coefficient minors. At such
+times $h$ either has a proper zero set, or is identically zero, in
+which case $p_t$ is real of constant positive sign by its mean.
+The finitely many proper zero sets, mapped to physical coordinates
+by the $X_t$, cannot cover all $x$. This contradicts positive winding.
+
+Now $C_t=e^{2\mathrm i\psi(t)}C$ with $C$ real symmetric fixed:
+apply the derivative argument of \eqref{eq:rigidfactor} to the whole
+leading form, allowing a constant initial phase. Consequently
+\[
+ B_t C+C B_t=2\psi'(t) C .
+\]
+At $u=0$ the loop $m-e^{2\mathrm i\psi(t)}\operatorname{tr}(C)/2$
+winds positively. Choose the sign of $C$ so $\operatorname{tr} C>2m$.
+At a time with $e^{2\mathrm i\psi(t)}=1$, $p_t$ is real negative on
+the hyperplane $\ker(\Im b_t)^T$. Therefore $C$ has just one positive
+eigenvalue $\lambda$, necessarily simple and exceeding the sum of
+absolute values of all negative eigenvalues. In its real orthonormal
+eigenbasis the matrix identity above gives $B_t e=\psi'(t)e$ for a
+fixed unit $\lambda$-eigenvector $e$. Also $\psi'>0$. From
+\eqref{eq:horizontal}, $b_t^T e=b e^{\mathrm i\psi(t)}$ for a constant
+$b$. Put $a=(\operatorname{tr} C/(2\lambda))^{1/2}$. Then
+\[
+ p_t(ae)=m+a b e^{\mathrm i\psi(t)}.
+\]
+The trace and endpoint relation give $e^{2\mathrm i\psi(t+\pi)}
+=e^{2\mathrm i\psi(t)}$ and $O^T C O=C$, so $Oe=\pm e$.
+Over $0\le t\le2\pi$ the physical point $X_tae$ thus follows a closed
+loop and $e^{\mathrm i\psi(t)}$ makes a positive integral number of
+turns. Its displayed affine image winds at most that number, whereas
+$p_t(0)$ winds twice as many times. Contracting the physical loop to
+zero contradicts nonvanishing, proving Theorem~\ref{thm:oddquadratic}.
+
+\section{A phase identity and commuting envelopes}
+Keep the coordinates of \eqref{eq:horizontal} and normalize the
+Gaussian and the packet so $\int |p_t|^2\,\dd\gamma=1$. Define
+\[
+ \mathcal E=\frac1{2\pi}\int_0^{2\pi}\int
+ \tfrac12(\nabla p_t)^*B_t\nabla p_t\,\dd\gamma\,\dd t.
+\]
+
+\begin{proposition}\label{prop:energy}
+Any packet of positive degree $r$ with $\mathcal E\le r$ has a real
+zero. This criterion always holds if $[\Re A,\Im A]=0$.
+\end{proposition}
+\begin{proof}
+Suppose there are no zeros. Write $p_t=\sqrt{D_t}\,e^{\ii S_t}$ with
+a continuous real phase, smooth since the parameter strip is simply
+connected. Let $k\ge r$ be the physical winding from
+Proposition~\ref{prop:winding}. Then
+\[
+ D_{2\pi}(u)=D_0(O^2u),\qquad
+ S_{2\pi}(u)=S_0(O^2u)+2\pi k,
+\]
+the latter by continuity and evaluation at $u=0$. With
+$\operatorname{div}_\gamma W=\operatorname{div}W-2u^T W$,
+\eqref{eq:horizontal} gives
+\[
+ \partial_t D_t=\operatorname{div}_\gamma(D_t B_t\nabla S_t).
+\]
+Also $\int D_t\partial_t S_t\,\dd\gamma
+=\Im\int\overline p_t p'_t\,\dd\gamma
+=\frac12\int(\nabla p_t)^*B_t\nabla p_t\,\dd\gamma$.
+Integrating by parts in time and then in space gives
+\begin{equation}\label{eq:phase}
+ \mathcal E=k+\frac1{2\pi}\int_0^{2\pi}\int
+    D_t(\nabla S_t)^TB_t\nabla S_t\,\dd\gamma\,\dd t .
+\end{equation}
+For justification, $|S_t(u)-S_t(0)|\le r\pi$ by factoring the polynomial
+$s\mapsto p_t(su)$ along the segment from $0$ to $1$; each nonreal
+root changes the argument by at most $\pi$. Thus $S$ is bounded.
+Moreover $D_t|\nabla S_t|^2\le|\nabla p_t|^2$ and
+$D_t|\partial_t S_t|\le|p_t p'_t|$, so spatial cutoff at large radius
+and passage to the limit are valid.
+
+If $\mathcal E\le r$, equality forces $S_t$ spatially constant.
+Then the nonzero Gaussian mean of $p_t$ has this same phase for all
+$t$, hence the phase is constant in time as well. This contradicts $k>0$.
+
+For a commuting envelope make an orthogonal change so $A$ is diagonal
+with entries $a_j$. Then $B_t$ is diagonal with entries
+\[
+ \beta_j(t)=\frac{\Re a_j}{|\cos t-\ii a_j\sin t|^2},
+ \qquad \int_0^{2\pi}\beta_j(t)\,\dd t=2\pi ,
+\]
+the derivative of minus the continuously lifted argument of the
+denominator before taking its squared modulus. Expand $p_0$ in normalized
+Hermite polynomials for $\gamma$ with coefficients $d_\alpha$.
+Equation~\eqref{eq:horizontal} multiplies each coefficient by
+$\exp(\ii\sum_j\alpha_j\int_0^t\beta_j)$, since the one-coordinate
+operators are diagonal in this basis. Thus
+$\mathcal E=\sum_\alpha |\alpha||d_\alpha|^2\le r$, as claimed.
+\end{proof}
+
+Rank zero has no zeros by the Gaussian formula, completing
+Theorem~\ref{thm:main}. For example a polynomial of arbitrary degree
+on a real positive definite Gaussian can involve all variables and
+all homogeneous degrees; neither the packet nor the envelope need be
+products in the measured coordinates.
+
+\subsection*{Why the energy estimate needs care}
+Averaging the matrix in the transported excitation coordinates need not
+give the identity. To see this, let $Z=(I-A)(I+A)^{-1}$ and
+$z=e^{\ii t}$. The matrix $V_t B_t V_t^*$ is $M_t M_t^*$, where
+\[
+ M_t=X_0^{-1}Q_t^{-1}
+  =zD(I+z^2 Z)^{-1},\qquad
+ D=2(\Re A)^{1/2}(I+A)^{-1},\quad D^*D=I-Z^* Z .
+\]
+For $Z=\frac25\left(\begin{smallmatrix}1&\ii\\ \ii&-1\end{smallmatrix}\right)$
+we have $Z^2=0$, so its average is $D(I+ZZ^*)D^*$, with eigenvalues
+$1\pm16/25$ since $ZZ^*$ and $Z^*Z$ have orthogonal rank-one ranges.
+Even a linear packet may therefore have $\mathcal E>r$:
+take $p_0(u)=\sqrt2\,v^*u$ with $v$ a unit eigenvector of the larger
+eigenvalue. This example is covered by the odd-degree proof and is
+not a counterexample to existence. A general zero theorem for
+noncommuting $A$ at even degree at least four remains open here.
+
+\subsection*{Acknowledgement}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{C} S. Cerf, C. Wassner, J. Davis, F. Arzani and U. Chabaud,
+\emph{On the complex zeros of the wavefunction},
+\href{https://arxiv.org/abs/2507.23468}{arXiv:2507.23468}.
+\bibitem{CGGM} U. Chabaud, G. Ferrini, F. Grosshans and D. Markham,
+\emph{Classical simulation of Gaussian quantum circuits with non-Gaussian
+input states}, \href{https://arxiv.org/abs/2010.14363}{arXiv:2010.14363}.
+\bibitem{CM} U. Chabaud and S. Mehraban,
+\emph{Holomorphic representation of quantum computations},
+\href{https://arxiv.org/abs/2111.00117}{arXiv:2111.00117}.
+\bibitem{RZ} E. Choudhary, \emph{Real zeros of rotated wavefunctions},
+\href{https://github.com/evch40/Math-Research/blob/0b99dfd1199f574864b108a95438f633517e1b77/real-zeros/RealZeros.pdf}{preprint (2026)}.
+\bibitem{TB} E. Choudhary, \emph{Two binary homodyne settings for quantum
+non-Gaussianity}, \href{https://github.com/evch40/Math-Research/blob/17df0808cd64206b627eb89b7a0bb1b452b5f002/two-bins/TwoBins.pdf}{preprint (2026)}.
+\bibitem{W} C. Wassner, J. Davis, S. Cerf, U. Chabaud and F. Arzani,
+\emph{Detecting quantum non-Gaussianity with a single quadrature},
+\href{https://arxiv.org/abs/2507.23005}{arXiv:2507.23005}.
+\end{thebibliography}
+\end{document}

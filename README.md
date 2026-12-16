@@ -31,9 +31,9 @@ For the distinct problem of minimizing the **largest** pairwise resistance, [a p
 
 ## [Sperner capacity of the alternating nine-cycle exceeds two](sperner-nine/)
 
-A transitive clique of $2^{22}+1$ words in the directed OR-power gives $C_{\rm Sp}(D)\ge (2^{22}+1)^{1/22}>2$ for the alternating orientation of the nine-cycle. This answers the nine-cycle case discussed by [Csonka and Simonyi, Section 4.2](https://www.renyi.hu/~simonyi/shanlovmycsubm.pdf#page=25). The construction is for the directed graph; it is distinct from the undirected five-use question.
+A transitive clique of $2^{14}+1$ words in the directed OR-power gives $C_{\rm Sp}(D)\ge (2^{14}+1)^{1/14}>2.000008719060959$ for the alternating orientation of the nine-cycle. This answers the nine-cycle case discussed by [Csonka and Simonyi, Section 4.2](https://www.renyi.hu/~simonyi/shanlovmycsubm.pdf#page=25). The construction is for the directed graph; it is distinct from the undirected five-use question.
 
-[Proof](sperner-nine/README.md) · [Finite certificate and verifier](sperner-nine/verify.py)
+[Paper (PDF)](sperner-nine/SpernerNine.pdf) · [Proof overview](sperner-nine/README.md) · [Lean proof of the capacity inequality](sperner-nine/Lean/Capacity.lean) · [Finite verifier](sperner-nine/verify.py)
 
 ## [Two-symbol recovery for the seven-cycle complement](seven-recovery/)
 

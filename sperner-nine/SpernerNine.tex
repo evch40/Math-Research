@@ -1,0 +1,328 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.1in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The alternating nine-cycle has Sperner capacity greater than two},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Sp}{C_{\mathrm{Sp}}}
+\newcommand{\tr}{\omega_{\mathrm{tr}}}
+\newcommand{\sends}{\longrightarrow}
+\newcommand{\nin}{4\,194\,305}
+\title[Sperner capacity of the alternating nine-cycle]{The alternating nine-cycle has Sperner capacity greater than two}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We construct a transitive clique of size $2^{14}+1$ in the fourteenth
+OR-power of the alternating orientation of the nine-cycle. This answers
+the question of strict improvement over the binary rate for $M_4(T_2)$.
+The construction uses an ordered code of length eleven in which every
+word except the first can be reached from the all-zero word. A binary box
+based at a neighbouring odd letter turns this one defect into a
+weighted directed pentagon. We then use a forward ordering of a
+mixed product from Zhu's expansion to absorb the defect in three
+additional coordinates. We give explicit data and a Lean proof of
+the strict capacity bound.
+\end{abstract}
+\maketitle
+
+\section{The directed capacity question}
+
+Let $D$ be the digraph on $\{0,\ldots,8\}$ with arcs
+\[
+ 0\to 1,8;\qquad 1\to2;\qquad 3\to2,4;\qquad
+ 5\to4,6;\qquad 7\to6,8.
+\]
+Here $1$ is the only vertex with both a predecessor and a successor.
+This is the alternating nine-cycle, or $M_4(T_2)$ in the notation
+of Csonka and Simonyi~\cite[\S4.2]{CS}. In the OR-power $D^{\vee d}$
+write $x\sends y$ if $x_i\to y_i$ in some coordinate $i$.
+An ordered code is a list in which every word points to every later
+word. Backward arcs are allowed. Thus its size is at most the
+transitive clique number $\tr(D^{\vee d})$, and the maximum is
+precisely that number.
+
+The nonlogarithmic Sperner capacity is
+\[
+ \Sp(D)=\sup_{d\ge1}\tr(D^{\vee d})^{1/d}.
+\]
+Indeed, lexicographic concatenation multiplies code sizes, so the
+supremum equals the limit. To see directly why the convention using
+\emph{symmetric} cliques gives the same answer, take any ordered
+code of size $M$ at length $d$. Among $k$-tuples of its words,
+some fixed sum of ranks occurs at least $M^k/(k(M-1)+1)$ times.
+Two different tuples with this sum differ in both orders in
+different blocks, so after concatenation they point to each other.
+Taking $(kd)$-th roots gives the claim.
+
+\begin{theorem}\label{t:main}
+For the alternating nine-cycle,
+\[
+ \tr(D^{\vee14})\ge 2^{14}+1,\qquad
+ \Sp(D)\ge (16\,385)^{1/14}>2.000008719060959.
+\]
+Consequently, among orientations of the nine-cycle the alternating
+one is the unique maximizer up to isomorphism.
+\end{theorem}
+
+The last assertion uses the theorem of K\"orner, Pilotto and
+Simonyi~\cite{KPS} that every other orientation has capacity two.
+The undirected strict lower bound for every odd cycle in the
+OR-product convention is due to Bohman and Holzman~\cite{BH}.
+As explained in~\cite[\S4.2]{CS}, the known directed adaptation for
+the alternating seven-cycle does not work for the nine-cycle.
+The distinction is substantive: the witnesses for different pairs
+of words must respect a \emph{single} ordering. The theorem settles
+the strict inequality at nine, not the exact capacity or the
+analogous question for every longer alternating cycle.
+
+\section{Eliminating one exceptional word}
+
+Write $UV$ for the list of all concatenations $uv$ in lexicographic
+order of the indices, first by $u\in U$ and then by $v\in V$.
+A fixed word in such a product stands for a singleton list.
+A sum of lists denotes appending them in the indicated order.
+Write $U^+$ for the list with its first word removed. If $U,V$
+are ordered codes, then $UV$ is an ordered code: the first unequal
+block supplies a forward arc.
+
+A word is \emph{exposed} if it contains $1$ or $8$, equivalently
+if the all-zero word points to it. For a word $u$ on the odd
+letters $1,3,5,7$, define its binary box $\mathcal B(u)$ by
+choosing either $u_i$ or $u_i+1$ in each position, in increasing
+lexicographic order. This is an ordered code beginning with $u$.
+
+\begin{lemma}\label{l:double}
+Suppose $X$ is an ordered code of $2^d$ words of length $d$, beginning
+with a word $h$ on odd letters that contains a $3$. If all members
+of $X^+$ are exposed, then $\tr(D^{\vee 2d})\ge 2^{2d}+1$.
+\end{lemma}
+\begin{proof}
+Change one $3$ of $h$ to $1$, obtaining $\ell$, and put
+$L=\mathcal B(\ell)$. Both $\ell$ and $h$ point to every member of
+$L^+$: at the changed coordinate either $1$ or $3$ points to $2$.
+Consider the ordered list
+\begin{equation}\label{eq:four}
+  (\ell h) \;+\; hX^+ \;+\; L^+\ell \;+\; X^+L^+ .
+\end{equation}
+The first word points across the next three blocks using,
+respectively, its second, first and second halves.
+The second block points to both later blocks using its first
+half. The third points to the last using its second half.
+Within a block use the product rule.
+
+Every word contains $\ell$ or a member of $X^+$, hence is exposed.
+The size is $1+2(2^d-1)+(2^d-1)^2=2^{2d}$. Prepending $0^{2d}$
+proves the lemma.
+\end{proof}
+
+We will first construct $X$, then use only three extra coordinates
+instead of the second copy in~\eqref{eq:four}. Requiring its first
+word to contain $3$ instead of $1$ relaxes the endpoint condition
+without losing access to a binary box. We use this relaxation twice:
+a shorter list starts with an exceptional $5$, and the next step
+replaces one $5$ by a $3$.
+
+\section{The length-eleven code}
+
+Use the strings
+\[
+ r=777775,\qquad k=777773,\qquad s=7777 .
+\]
+Two small ordered codes $A$ and $B$ are displayed in
+Section~\ref{s:data}. We use the following directly checkable
+properties.
+\begin{enumerate}
+\item $A$ has $32$ words of length five, starts with $s5$, and
+every word of $A^+$ is exposed.
+\item $B$ has $126$ words of length seven, all exposed. Writing
+any such word as $ub$ with $|u|=6$ and final letter $b$, we have
+\begin{equation}\label{eq:bridge}
+ r\sends u,\qquad k5\sends ub .
+\end{equation}
+\end{enumerate}
+In the order of $B$ form $W$ by replacing $ub$ with $usb$.
+Let
+\[
+ Y=\mathcal B(s)^+\mathcal B(7),\qquad
+ X=(ks5)\;+\;rA^+\;+\;W\;+\;\mathcal B(r)^+Y .
+\]
+Every member of $Y$ has an $8$ in its first four positions.
+
+\begin{proposition}
+$X$ satisfies the hypotheses of Lemma~\ref{l:double} with $d=11$.
+\end{proposition}
+\begin{proof}
+Inserting $s$ in $W$ preserves all witnesses in $B$.
+The other blocks are ordered codes by construction.
+The first word points to $rA^+$ using the last five positions,
+and to $W$ by the second relation in~\eqref{eq:bridge}.
+Every word of $rA^+$ points to $W$ by the first relation.
+For the last block, $r$ points to every member of
+$\mathcal B(r)^+$, so the second block points to the last.
+The first and third blocks both have $s$ in positions
+seven through ten and therefore point to the last block there.
+
+All words after the first are exposed by the properties of $A^+$,
+$B$ and $Y$. The first is $77777377775$. Finally the count is
+\[
+ |X|=1+31+126+(2^6-1)(2^4-1)\cdot2=2048 .
+\]
+\end{proof}
+
+This already gives $\tr(D^{\vee22})\ge \nin$. Next we shorten the
+construction.
+
+\section{A directed pentagon at unequal weights}
+
+Let $F$ be the directed pentagon on $0,\ldots,4$ with arcs
+\[
+ 0\to1,4;\qquad 2\to1,3;\qquad 4\to3.
+\]
+The key is that the building blocks of~\eqref{eq:four} realize
+every arc of $F$ uniformly.
+
+\begin{lemma}\label{l:lift}
+Under the hypotheses of Lemma~\ref{l:double}, one has
+$\tr(D^{\vee(d+3)})\ge 2^{d+3}+1$.
+\end{lemma}
+\begin{proof}
+With $\ell,L$ as before, set
+\[
+ S_0=(0^d),\qquad S_1=X^+,\qquad S_2=(h),\qquad
+ S_3=L^+,\qquad S_4=(\ell).
+\]
+For every arc $i\to j$ of $F$, every word of $S_i$ points to
+every word of $S_j$. Indeed, exposure gives the two arcs out of
+$0$, the first word of $X$ gives $2\to1$, and both $h$ and $\ell$
+point to all members of $L^+$.
+
+Read the following rows from left to right and then top to bottom,
+taking the first digit in $F$ and the other three in $D$:
+\begin{verbatim}
+  0000 4570 2780 4551 2761 4655 3155 2867 1367
+  4636 3136 3231 2848 1348 1443 3212 1424
+\end{verbatim}
+For each of the $136$ pairs in order, the first digits form a forward
+arc in $F$ or the last triples contain a forward arc in $D$.
+This is a direct finite check: for each row $it$ and each subsequent
+row $ju$ test $i\to j$ and the three tests $t_a\to u_a$,
+accepting when at least one of the four succeeds.
+
+Replace a row $it$ by the block $S_i t$. Within each block the
+prefix is an ordered code, and between blocks the preceding check
+gives a uniform forward arc. The first digits $1$ and $3$ occur four
+times each. Each of those eight blocks contains $2^d-1$ words;
+the remaining nine blocks are singletons. This gives
+$8(2^d-1)+9=2^{d+3}+1$ words, as required.
+\end{proof}
+
+The underlying undirected rows come from Zhu's
+expansion~\cite[Proposition~2.6]{Zhu}. To reproduce the set, start
+with the two one-letter rows $1,2$. At each step remove the chosen
+entry $x$ and append either $(x,2x)$ or $(x+2,2x-1)$, keeping both
+children. Choose positions $1,2,2$ in succession, numbering from one.
+Adjoin $0000$ and fold the last coordinate by
+$(0,1,\ldots,8,0,1,0,1)$ on the inputs $0,\ldots,12$.
+The additional ingredient here is the single displayed order that
+works for the directed product, together with the unequal block sizes.
+
+Applying Lemma~\ref{l:lift} with $d=11$ proves
+Theorem~\ref{t:main}. The decimal comparison is the integer inequality
+$2000008719060959^{14}<16385\cdot10^{210}$.
+
+\section{Finite data and verification}\label{s:data}
+
+\subsection*{The list \texorpdfstring{$A$}{A}}
+The words are read from left to right, then from top to bottom.
+{\small
+\begin{verbatim}
+77775 87777 78777 15677 35387 15336 86777 23857
+74877 23167 74387 71267 25316 76538 53416 53126
+84677 64387 61267 12467 84536 63438 12436 65328
+34146 31226 22487 24658 46348 41446 12246 22468
+\end{verbatim}
+}
+
+\subsection*{The list \texorpdfstring{$B$}{B}}
+{\small
+\begin{verbatim}
+8555553 3655551 5365551 3556551 5355651 7535341 4655551 6365551 3465551
+4756571 3636551 1346551 6335651 3453651 3345651 3534651 8755563 5635341
+5145543 1756563 5135443 4465551 2656571 2346571 3246551 4435651 4345651
+3443651 4334671 3434651 3344651 6855563 6365361 3243341 2776583 3854563
+5164563 6153463 1253443 3143443 5314663 4266551 2443651 2434651 4344651
+3444651 4463361 4874563 6164563 1264543 2271443 4163463 3261443 6312463
+3212443 5122443 8777752 5877752 7587752 7758752 7753852 5773142 4442671
+2284563 2283463 4412663 6122463 1222663 6877772 8567772 5687772 6758752
+5856572 5568752 6775872 3853672 5365872 5314672 6753162 3855362 5563162
+7534164 1553264 2222683 4687772 4658772 6368772 3468772 4673872 6365872
+3463872 6314672 3414672 3124672 4675382 6365382 1465362 8534362 3636382
+3144364 2531264 3631264 5341264 5312264 2468772 2463872 4434872 4324872
+1224672 2465382 4654582 4346382 1244364 4653482 6341262 1443264 6512464
+3412464 3122464 2444872 2466582 2463482 4612482 4122464 1224464 2224682
+\end{verbatim}
+}
+
+To verify the data it suffices to check all pairs in increasing
+index order ($496$ in $A$, $7875$ in $B$), the exposed letters,
+the initial word of $A$ and the two tests in~\eqref{eq:bridge}.
+No optimality of either list is needed.
+
+\subsection*{How the lists were found}
+For each binary mask $x$ write a positive digit at position $i$ as
+$2h(x,i)-1+x_i$, with $1\le h(x,i)\le4$. A forward arc from $x$
+to $y$ needs a position with $x_i=0$, $y_i=1$ and
+$h(x,i)-h(y,i)\in\{0,1\}$. The first position corresponds to the
+least significant bit. For $A$ we used all masks of length five,
+ordered by number of ones and then by integer value.
+For $B$ omit the two masks whose first six bits are zero, and
+order by the number of ones among the first six bits plus three
+times the last bit, breaking ties by integer value.
+The height inequalities, exposure conditions and prescribed incoming
+arcs were found by Boolean satisfiability search. The proof uses
+the resulting words, not the search or a solver's verdict.
+
+\subsection*{Formal scope}
+The accompanying Lean code checks the initial $158$ length-eleven
+words directly, verifies the product and doubling steps, and proves
+both the length-$22$ construction and the shorter pentagon
+substitution. This includes all $136$ ordered row checks.
+Further modules prove amplification and the lower bound for the supremum
+of nonnegative bases supported by finite ordered codes. This
+supremum is the transitive-clique definition above. The equivalence
+with the symmetric convention and the comparison with other
+orientations are paper arguments.
+
+\section*{Acknowledgement}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{BH}
+T. Bohman and R. Holzman,
+\emph{A nontrivial lower bound on the Shannon capacity of the
+complements of odd cycles}, IEEE Trans. Inform. Theory
+\textbf{49} (2003), 721--722.
+\bibitem{CS}
+B. Csonka and G. Simonyi,
+\href{https://arxiv.org/abs/2312.09224}{\emph{Shannon capacity,
+Lov\'asz theta number and the Mycielski construction}},
+arXiv:2312.09224, especially Definitions 8--10 and \S4.2.
+\bibitem{KPS}
+J. K\"orner, C. Pilotto and G. Simonyi,
+\href{https://doi.org/10.1016/j.jctb.2005.03.006}{\emph{Local
+chromatic number and Sperner capacity}},
+J. Combin. Theory Ser. B \textbf{95} (2005), 101--117.
+\bibitem{Zhu}
+D. G. Zhu,
+\href{https://arxiv.org/abs/2402.10025v3}{\emph{An improved lower bound
+on the Shannon capacities of complements of odd cycles}},
+arXiv:2402.10025v3, 2025.
+\end{thebibliography}
+\end{document}
+

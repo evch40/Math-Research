@@ -71,3 +71,18 @@ assert all(arc(X[0], w) for w in L[1:])
 assert 1 + len(X)**2 == 4194305
 assert 200000002167441**22 < 4194305 * 10**308
 print("PASS: X, L and all bridge conditions for 4,194,305 words.")
+
+# Improved bound via an ordered pentagon substitution.
+PENTAGON = set("01 04 21 23 43".split())
+ROWS = """
+0000 4570 2780 4551 2761 4655 3155 2867 1367
+4636 3136 3231 2848 1348 1443 3212 1424
+""".split()
+for a,b in combinations(ROWS,2):
+    assert (a[0]+b[0] in PENTAGON) or arc(a[1:],b[1:]), (a,b)
+groups = [["0"*11], X[1:], X[:1], L[1:], L[:1]]
+for i,j in PENTAGON:
+    assert all(arc(x,y) for x in groups[int(i)] for y in groups[int(j)])
+assert sum(len(groups[int(w[0])]) for w in ROWS) == 2**14+1
+assert 2000008719060959**14 < 16385*10**210
+print("PASS: pentagon substitution with 16,385 words at length 14.")

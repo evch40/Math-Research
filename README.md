@@ -29,6 +29,12 @@ A second algorithm runs in **polynomial time for unrestricted budgets** and give
 
 For the distinct problem of minimizing the **largest** pairwise resistance, [a packing and hub algorithm](kirchhoff/diameter.md) gives a factor of 16 in polynomial time with exactly $k$ new links.
 
+## [A structural proof of the four-colour value in Erdős Problem 609](erdos-609/)
+
+A graph on seventeen vertices with at least $34$ edges and odd girth at least nine maps to the nine-cycle. A local contraction argument gives the opposite bound, $33$ edges, for any such colour in a hypothetical four-colour counterexample. This yields a proof without SAT certificates of the known value $f(4)=7$, previously proved by [ipezygj](https://github.com/ipezygj/erdos609-f4) and [formalized by Radoff](https://github.com/metavert-io/erdos-609-f4). The growth problem remains open.
+
+[Paper (PDF)](erdos-609/FourColours.pdf) · [LaTeX](erdos-609/FourColours.tex) · [Full four-colour Lean theorem](erdos-609/Lean/FourColours.lean)
+
 ## [Alternating orientations of shortest odd cycles](shortest-cycles/)
 
 For $0<d<k$, the Kneser graph $\mathrm{KG}(2k+d,k)$ admits an orientation making every shortest odd cycle alternating **if and only if $d$ divides $k$**. This resolves [Almási and Simonyi, §5 Question 2](https://arxiv.org/pdf/2508.18487#page=20): their Theorem 19 supplies sufficiency, and the divisibility paper proves necessity. For the five-chromatic Schrijver graphs $\mathrm{SG}(2k+3,k)$ with $k>3$, the corresponding criterion is $k\not\equiv1\pmod 3$. The general Schrijver classification remains open.

@@ -1,0 +1,188 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.1in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The shortest monochromatic odd cycle in a four-colouring of K17},
+ pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\og}{\operatorname{og}}
+\newcommand{\homr}{R^{\mathrm{hom}}}
+\title[Monochromatic odd cycles in four colours]{The shortest monochromatic odd cycle\\ in a four-colouring of $K_{17}$}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 16, 2026}
+\subjclass[2020]{05D10, 05C55, 05C60, 94A24}
+\keywords{Monochromatic odd cycles, Ramsey numbers, odd girth, graph homomorphisms, zero-error codes}
+\begin{document}
+\begin{abstract}
+Every four-edge-colouring of the complete graph on seventeen vertices contains a monochromatic triangle, pentagon or heptagon. The heptagon is necessary in general. This gives a structural proof of the four-colour value $f(4)=7$ in the Erd\H{o}s--Graham problem. Earlier proofs used SAT certificates, including a Lean verification. Here we prove two complementary statements. A graph on seventeen vertices with odd girth at least nine and at least thirty-four edges maps to the nine-cycle. But in a hypothetical four-colouring avoiding all three short odd cycles, every colour that maps to the nine-cycle has at most thirty-three edges. The proofs use a parity lift of the attachment points of a shortest odd cycle and a local switching argument on nine vertices.
+\end{abstract}
+\maketitle
+
+\section{The four-colour value}
+Let $\og(G)$ be the length of a shortest odd cycle in a finite simple graph $G$, with value $\infty$ for bipartite graphs. Write
+\[
+ f(k)=\max_{E(K_{2^k+1})=E_1\sqcup\cdots\sqcup E_k}
+       \min_{1\le j\le k}\og\bigl(V,E_j\bigr).
+\]
+Indeed, $2^k$ vertices can be distinguished by $k$ binary digits, whereas $2^k+1$ vertices cannot: a cover by $k$ bipartite graphs would give distinct binary labels by their respective bipartitions. Erd\H{o}s and Graham asked how large $f(k)$ can be; see \cite[Question~1]{DJ} and Problem~609 in \cite{Bloom}. Day and Johnson proved unboundedness. Here we treat the next finite case singled out in \cite[\S6]{Report}, not the asymptotic growth problem.
+
+\begin{theorem}\label{t:main}
+One has $f(4)=7$.
+\end{theorem}
+
+The value itself was reported in November 2026 by a SAT computation with DRAT checking \cite{SAT}; see also the proposed formal statement in \cite{PR}. Radoff \cite{Radoff} subsequently gave a Lean proof using 34 LRAT certificates. Our contribution is a structural proof without a SAT solver or external certificates, not priority for the value or its formal verification. The independence bound and the restrictions on a shortest odd cycle also occur in \cite[\S2]{SAT}. The common-neighbour statement in Lemma~\ref{l:hole} is the content of Radoff's computational Claim B \cite[\S3 of the accompanying note]{Radoff}; we prove it directly. The parity lift and the fibre-size inequality replace the remaining finite exclusions. The lower bound follows already from Day and Johnson: two applications of \cite[Lemma~5]{DJ} to their $(5,5)$ construction on $K_5$ give odd-girth guarantees $(5,7,9)$ on $K_9$ and $(7,7,9,9)$ on $K_{17}$. It also follows from Zhu's good boxes \cite[Propositions 2.2--2.3 and \S3]{Zhu}. We include a short explicit certificate.
+
+For the upper bound, write $G\to C_9$ if there is a map $X:V(G)\to\Z/9\Z$ taking adjacent vertices to labels differing by $\pm1$. We call such a map a \emph{chart}. It is not assumed to preserve nonedges. The special case in which all four colours have charts is equivalent to the upper bound $\alpha(\overline{C_9}^{\boxtimes 4})\le16$ for the fourth strong power of the nine-cycle complement. This was obtained by a computer-assisted proof in \cite[Theorem~9.2]{Tomar}. We do not use that bound. Our proof applies to arbitrary colour classes and requires no exhaustive search over graphs, label assignments or colourings.
+
+\begin{corollary}
+For every odd $g\ge7$, the four-colour homomorphic Ramsey number $\homr_4(C_g)$ is $17$.
+\end{corollary}
+\begin{proof}
+A homomorphism from $C_g$ is a closed walk of length $g$. Every odd closed walk contains an odd cycle of no greater length, by repeatedly splitting at a repetition. Conversely one can add backtracks to a shorter odd cycle. Thus the upper bound follows from Theorem~\ref{t:main}; the four binary digits give the lower bound on sixteen vertices. This concerns homomorphic images, not copies of a prescribed cycle.
+\end{proof}
+
+\section{A dense colour has a chart}
+\begin{lemma}\label{l:dense}
+If $|V(G)|=17$, $\og(G)\ge9$ and $e(G)\ge34$, then $G\to C_9$.
+\end{lemma}
+
+\begin{proof}
+If $G$ is bipartite we are done. Take a shortest odd cycle $C$ of length $g$. It is induced: a chord would cut off a shorter odd cycle. Each vertex off $C$ has at most two neighbours on it. In fact, for any two such neighbours the odd arc of $C$ between them has length at least $g-2$, so the other arc has length two. Three vertices cannot be pairwise at distance two on this cycle.
+
+Put $H=G-V(C)$. Since $|V(H)|=17-g\le8$, the graph $H$ is bipartite. Hence
+\[
+ 34\le e(G)\le g+2(17-g)+(17-g)^2/4.
+\]
+For $g\ge11$ the right side is at most $32$. Thus $g=9$, $|V(H)|=8$ and $e(H)\ge9$. If $e(H)\le10$ there are at least $15$ edges to $C$, so at most one vertex of $H$ has fewer than two neighbours on $C$.
+
+\smallskip\noindent\emph{Distances in the exterior.}
+Within each component of $H$ the diameter is at most five. Otherwise take a shortest path of length six. It is induced, and the remaining vertex meets at most two path vertices: these have the same parity and any larger separation would shortcut the path. This gives at most eight edges in $H$. Similarly, if $e(H)\ge11$, a shortest path of length five would give at most $5+2\cdot2+1=10$ edges. In that case the diameters are at most four, and no three vertices of a component can be pairwise at distance four. Such vertices would be on the same side of a bipartition of $H$, with disjoint neighbourhoods. If the opposite side has size $s$, this gives
+\[
+ e(H)\le s+(8-s-3)s=s(6-s)\le9.
+\]
+
+\smallskip\noindent\emph{Lifting the contacts.}
+Label $C$ cyclically modulo nine. Fix a component $J$ of $H$ with bipartition bit $\beta$. An attachment is an edge from $x\in J$ to label $i$ on $C$. Give it the unique mark $p\in\Z/18\Z$ with
+\[
+ p\equiv i\pmod9,\qquad p\equiv\beta(x)\pmod2.
+\]
+For two attachments at $x,y$ let $L$ be the circular distance of their marks and $h$ the distance between $x,y$ in $J$. Then
+\begin{equation}\label{e:distance}
+ L\le h+2\le7.
+\end{equation}
+Indeed $L\equiv h\pmod2$. On $C$ there is a walk of length $9-L$ between the corresponding labels. Joining it to the two attachments and a shortest path in $J$ gives an odd closed walk of length $9-L+2+h$, at least nine.
+
+We claim that all marks of $J$ lie on an arc of length at most seven in $\Z/18\Z$. Otherwise there are three marks winding around the circle with successive positive gaps $a,b,c\le7$ summing to $18$. To see this, fix one mark at zero and lift all others to $[-7,7]$ by \eqref{e:distance}. If the extremes span more than seven, they must span at least eleven, by the same inequality. Use these extremes and zero.
+
+Each gap is at least four, so these three attachments belong to distinct vertices. If $e(H)\ge11$, each gap is at most six, so all three equal six. This forces all three distances in $H$ to be four, already excluded. Otherwise at least two of the three vertices have two attachments each. For each of these vertices the alternate mark is obtained by shifting the original by $+2$ or $-2$, since its two neighbours on $C$ have distance two. Such a shift enlarges one of the two incident gaps by two. That enlarged gap is at most nine, hence is a circular distance and must be at most seven by \eqref{e:distance}. The original gap was therefore at most five. If the two shifts enlarge different gaps, their original sum with the remaining gap is at most $5+5+7=17$. If they enlarge the same gap, perform both shifts. That gap now lies between eight and nine, again impossible. This proves the claim.
+
+\smallskip\noindent\emph{Extending to all vertices.}
+Choose integer representatives of the marks in the short arc, still denoted by $p$. If $J$ has attachments, assign to $v\in J$ the integer
+\[
+ u(v)=\min_{(x,p)}\{p+1+\operatorname{dist}_J(x,v)\},
+\]
+where the minimum runs over its attachments. Adjacent vertices have values differing by at most one and of opposite parity since $u(v)\equiv1+\beta(v)\pmod2$. For an attachment $(y,q)$, \eqref{e:distance} now holds for the ordinary absolute difference of the representatives. Thus $q-1\le u(y)\le q+1$, and again the parities differ. Reducing modulo nine therefore gives a chart on $C$ and $J$. Components without attachments use their bipartition, completing the proof.
+\end{proof}
+
+\section{The local switching obstruction}
+Suppose four graphs $A,B,C,D$ of odd girth at least nine cover all pairs of a seventeen-set. We allow edges to occur in more than one graph. Each graph on any nine vertices has a chart: it is bipartite or an induced nine-cycle. A chart omitting one residue also implies bipartiteness, since deleting a vertex from $C_9$ gives a path.
+
+\begin{lemma}\label{l:hole}
+Suppose three graphs of odd girth at least nine cover all the pairs of a nine-set except possibly a specified pair $uv$. Then $u,v$ have a common neighbour in each of the three graphs.
+\end{lemma}
+\begin{proof}
+At least two of the graphs are bipartite. Otherwise two are nine-cycles. The third cannot be a nine-cycle since $3\cdot9<35$, and if it is bipartite it has an independent five-set. Each nine-cycle contributes at most four edges there, not enough to cover nine required pairs.
+
+Fix a target graph. One of the other two graphs is bipartite, hence has an independent five-set. The remaining nontarget graph is bipartite on those five, so take an independent three-set in it. All pairs of the three-set except possibly $uv$ must belong to the target graph. The absence of triangles forces both $u$ and $v$ into it, giving the common neighbour.
+\end{proof}
+
+Every one of $A,B,C,D$ has independence number at most eight. Indeed, on an independent nine-set the other three would cover all pairs. If all three were nine-cycles they would have too few edges. Otherwise take an independent five-set in a bipartite one; the other two would cover all ten pairs by bipartite graphs, which distinguish at most four vertices by two bits.
+
+\begin{lemma}\label{l:mixed}
+No nine-set can be covered by three graphs $X,Y,Z$ if $X$ has a chart and each of $Y,Z$ is bipartite on every five-set.
+\end{lemma}
+\begin{proof}
+The chart must be bijective. Otherwise $X$ is bipartite, and an independent five-set gives the same two-bit contradiction. Identify the vertices with their chart labels. On
+\[
+ \{i,i+1,i+3,i+5,i+7\}
+\]
+the only possible $X$-edge is $i(i+1)$. The bipartitions of $Y,Z$ give two-bit labels distinguishing all pairs except possibly that one. Hence all four labels occur and precisely $i,i+1$ receive the same label. The vertex differing from this label only in the $Y$-bit is a common $Y$-neighbour of both; similarly for $Z$.
+
+In particular $i,i+2$ are joined by a four-step walk in each of $Y,Z$, by way of $i+1$. Neither graph can contain this pair: that would give an odd closed walk on at most five vertices. Nor can $X$ contain it.
+\end{proof}
+
+\begin{lemma}\label{l:rule}
+If $A$ has a chart with fibre sizes $m_i$, then
+\[
+             m_i=m_{i+1}=1 \quad\Longrightarrow\quad m_{i+2}\ge3.
+\]
+\end{lemma}
+\begin{proof}
+Let $u,v$ be the singleton vertices at $i,i+1$. The fibres at $i,i+1,i+3,i+5,i+7$ together have size at least nine, since their complement is $A$-independent. Among these fibres the only possible $A$-edge is $uv$. By Lemma~\ref{l:hole}, applied to nine vertices including $u,v$, the two vertices have a common neighbour in each of $B,C,D$.
+
+We show there is a vertex $w$ at $i+2$ for which $uw$ lies in $B$ but in neither $C$ nor $D$. Otherwise every pair from $u$ to the fibre at $i+2$ belongs to $C$ or $D$, since none can lie in $A$. Consider the fibres at
+\[
+ i+1,\ i+2,\ i+4,\ i+6,\ i+8 .
+\]
+Again take nine vertices, including $v$, since the complement is $A$-independent. The only possible $A$-edges join $v$ to the fibre at $i+2$. In $C$ and in $D$ add to $v$ all neighbours of $u$ in this nine-set. These modified graphs together with the unmodified $B$ now cover the nine-set.
+
+Both modified graphs are bipartite on every five-set. For either graph take the original graph on the five vertices together with $u,v$ and one common neighbour. This uses at most eight vertices, so is bipartite, and $u,v$ have the same bipartition bit. The new edges respect that bipartition. Since $B$ has a chart on the nine-set, this contradicts Lemma~\ref{l:mixed}. By symmetry each of $B,C,D$ requires its own distinct witness $w$.
+\end{proof}
+
+\section{Counting the chart edges}
+\begin{lemma}\label{l:count}
+In the hypothetical cover, each graph having a chart has at most $33$ edges.
+\end{lemma}
+\begin{proof}
+For a chart of $A$ put
+\[
+ d_i=8-(m_i+m_{i+2}+m_{i+4}+m_{i+6})\qquad(i\in\Z/9\Z).
+\]
+These are nonnegative because each displayed window is $A$-independent. Counting each vertex four times gives $\sum_i d_i=4$. The windows starting at $i+1,i+2$ partition the complement of the $i$th fibre, so
+\[
+ m_i=1+d_{i+1}+d_{i+2}.
+\]
+Consequently three consecutive zeros among the $d_i$ must be followed by a value of at least two, by Lemma~\ref{l:rule}. Expanding and using $\sum_i d_i=4$ yields
+\begin{align*}
+ e(A)&\le \sum_i m_i m_{i+1}=41-L,\\
+ L&=\sum_i d_i(d_{i+2}+2d_{i+3}+2d_{i+4}).
+\end{align*}
+Thus an unordered pair of positive positions contributes its weight product times $0,1,2,2$ at circular distances $1,2,3,4$, respectively.
+
+The gaps between successive positive positions are at most four, and a gap of four can only end at a position of weight at least two. There are therefore at least three positive positions. With three, the weights are $2,1,1$ and the gaps are $3,3,3$ or $4,3,2$ in some order. The pair products sum to five and at most one pair is at distance two, giving $L\ge 2\cdot5-2=8$. With four, the weights are all one and the gaps are $3,3,2,1$ or $3,2,2,2$. In either case consecutive pairs contribute five in total and each of the two opposite pairs contributes two. Again $L\ge8$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Any four-colouring of $K_{17}$ has a colour with at least $\binom{17}{2}/4=34$ edges. If there were no monochromatic odd cycle of length at most seven, this colour would have a chart by Lemma~\ref{l:dense}, contradicting Lemma~\ref{l:count}.
+
+For completeness the following seventeen words over $\Z/7\Z$ give the matching lower bound, by folding the last coordinate of the $(7,7,7,13)$ construction in \cite{Mixed}:
+\[
+\begin{gathered}
+\mathtt{1251\quad6443\quad3135\quad6320\quad0120\quad4310}\\
+\mathtt{0001\quad5061\quad3230\quad6422\quad3114\quad1306}\\
+\mathtt{4561\quad0621\quad2631\quad2430\quad5240}.
+\end{gathered}
+\]
+Each pair differs by $\pm1$ modulo seven in at least one coordinate; this can be checked by comparing all $\binom{17}{2}=136$ pairs. Colour by the first such coordinate. Each colour maps to $C_7$ and therefore contains neither a triangle nor a pentagon.
+\end{proof}
+
+\section*{Acknowledgement}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Bloom} T. Bloom (ed.), \emph{Erd\H{o}s Problems}, problem 609, \url{https://www.erdosproblems.com/609}.
+\bibitem{Mixed} E. Choudhary, \emph{Seventeen words in a product of four odd antiholes}, research note, 2026. \url{https://github.com/evch40/Math-Research/tree/331f2d09376d62f4830d2bf53bc7238203960d15/odd-products}.
+\bibitem{DJ} A. N. Day and J. R. Johnson, \emph{Multicolour Ramsey numbers of odd cycles}, \href{https://arxiv.org/abs/1602.07607}{arXiv:1602.07607}.
+\bibitem{SAT} ipezygj, \emph{$f(4)=7$ for Erd\H{o}s problem \#609 (computer-assisted)}, 13 November 2026, \href{https://github.com/ipezygj/erdos609-f4/tree/58472a0a0b0cb45a7804b4668011359ccf732689}{\texttt{ipezygj/erdos609-f4}, revision \texttt{58472a0}}.
+\bibitem{PR} J. Radoff, \emph{Add $f(3)=5$ and $f(4)=7$ as variants}, Formal Conjectures, pull request 8839, 30 November 2026, \url{https://github.com/google-deepmind/formal-conjectures/pull/8839}.
+\bibitem{Radoff} J. Radoff, \emph{Erd\H{o}s Problem \#609 for four colours: $f(4)=7$ in Lean}, v1.1.0, 2026, \href{https://doi.org/10.5281/zenodo.25062632}{doi:10.5281/zenodo.25062632}.
+\bibitem{Report} \emph{Erd\H{o}s Problem a Day}, working report 609, 27 July 2026, \url{https://www.erdosproblemaday.com/report/609}.
+\bibitem{Tomar} T. S. Tomar, \emph{Euclidean prices for tensors and graphs}, preprint, version 5, 2026, \url{https://hexagonmath.org/pdf/2612.00226v5}.
+\bibitem{Zhu} D. G. Zhu, \emph{An improved lower bound on the Shannon capacities of complements of odd cycles}, Proc. Amer. Math. Soc. \textbf{153} (2025), 1751--1759. \href{https://doi.org/10.1090/proc/17091}{doi:10.1090/proc/17091}.
+\end{thebibliography}
+\end{document}

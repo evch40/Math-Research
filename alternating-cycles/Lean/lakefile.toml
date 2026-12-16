@@ -1,6 +1,6 @@
 name = "AlternatingOddCycles"
 version = "1.0.0"
-defaultTargets = ["Capacity"]
+defaultTargets = ["EightPositive", "Decision"]
 
 [[require]]
 name = "mathlib"
@@ -18,3 +18,21 @@ name = "Substitute"
 
 [[lean_lib]]
 name = "Capacity"
+
+[[lean_lib]]
+name = "FourKit"
+
+[[lean_lib]]
+name = "FourGrowth"
+
+[[lean_lib]]
+name = "Digraph"
+
+[[lean_lib]]
+name = "Decision"
+
+[[lean_lib]]
+name = "Ten"
+
+[[lean_lib]]
+name = "EightPositive"

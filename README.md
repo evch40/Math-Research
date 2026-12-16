@@ -29,15 +29,15 @@ A second algorithm runs in **polynomial time for unrestricted budgets** and give
 
 For the distinct problem of minimizing the **largest** pairwise resistance, [a packing and hub algorithm](kirchhoff/diameter.md) gives a factor of 16 in polynomial time with exactly $k$ new links.
 
-## [Every alternating odd cycle has Sperner capacity greater than two](alternating-cycles/)
+## [Alternating odd cycles and the threshold two for Sperner capacity](alternating-cycles/)
 
-For every $r\ge1$, the alternating orientation of the cycle of length $2r+1$ admits a transitive clique of size $2^{d_r}+1$ in $d_r$ uses, with $d_1=1$ and $d_{r+1}=d_r(d_r+1)$. The proof uses an explicit substitution of ordered lists indexed by binary masks, with no exhaustive search. It answers the strict-inequality question for all lengths in [Csonka and Simonyi, Section 4.2](https://www.renyi.hu/~simonyi/shanlovmycsubm.pdf#page=25), not the exact capacity.
+A finite nonempty loopless digraph has nonlogarithmic Sperner capacity greater than two exactly when it contains an alternating odd cycle. For a given digraph the decision takes linear time. The result answers [Csonka and Simonyi, §4.2](https://www.renyi.hu/~simonyi/shanlovmycsubm.pdf#page=25) for every odd length. A construction using $8\cdot3^{r-4}$ coordinates works for all cycle lengths $2r+1\ge9$. At nine this gives 257 words in eight uses and capacity $>2.000974897633077$.
 
-[Complete construction](alternating-cycles/README.md) · [Lean proof for all lengths](alternating-cycles/Lean/Capacity.lean)
+[Paper (PDF)](alternating-cycles/OddCycles.pdf) · [Elementary construction](alternating-cycles/README.md) · [Lean: real capacity threshold](alternating-cycles/Lean/Decision.lean) · [Lean: quantitative lower bounds](alternating-cycles/Lean/EightPositive.lean)
 
-## [Sperner capacity of the alternating nine-cycle exceeds two](sperner-nine/)
+## [Earlier construction for the alternating nine-cycle](sperner-nine/)
 
-A transitive clique of $2^{14}+1$ words in the directed OR-power gives $C_{\rm Sp}(D)\ge (2^{14}+1)^{1/14}>2.000008719060959$ for the alternating orientation of the nine-cycle. This answers the nine-cycle case discussed by [Csonka and Simonyi, Section 4.2](https://www.renyi.hu/~simonyi/shanlovmycsubm.pdf#page=25). The construction is for the directed graph; it is distinct from the undirected five-use question.
+The earlier transitive clique of $2^{14}+1$ words in the directed OR-power gives $C_{\rm Sp}(D)\ge (2^{14}+1)^{1/14}>2.000008719060959$ for the alternating orientation of the nine-cycle. The [general result](alternating-cycles/) improves this bound. The construction is for the directed graph; it is distinct from the undirected five-use question.
 
 [Paper (PDF)](sperner-nine/SpernerNine.pdf) · [Proof overview](sperner-nine/README.md) · [Lean proof of the capacity inequality](sperner-nine/Lean/Capacity.lean) · [Finite verifier](sperner-nine/verify.py)
 

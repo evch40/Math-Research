@@ -3,9 +3,19 @@
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
-[Lean proof for every odd length](Lean/Capacity.lean)
+[Paper (PDF)](OddCycles.pdf) · [LaTeX source](OddCycles.tex) · [Lean proof for all lengths](Lean/EightPositive.lean) · [Finite-digraph decision theorem in Lean](Lean/Decision.lean)
 
-## Theorem
+## What this settles
+
+A finite nonempty loopless digraph has nonlogarithmic Sperner capacity **greater than two if and only if it contains an alternating odd cycle**. To decide this, connect every pair of vertices with a common predecessor, then test if some original arc has both ends in one connected component. Connecting each out-neighborhood by a star is sufficient. The test takes linear time for a given orientation. This is not an algorithm to find an orientation of a given undirected graph.
+
+The new capacity implication follows from an ordered code on every alternating odd cycle. The graph-theoretic equivalence with directed local chromatic number greater than two is due to [Simonyi and Tardos, Proposition 14](https://arxiv.org/pdf/0906.2897#page=11); the reverse capacity implication also follows from [Körner, Pilotto and Simonyi](https://doi.org/10.1016/j.jctb.2005.03.006). The paper gives direct proofs.
+
+For the cycle of length $2r+1$, the paper gives lengths $1,2,6$ at $r=1,2,3$ and $8\cdot3^{r-4}$ for $r\ge4$. In particular, the alternating nine-cycle has a transitive clique of 257 words in eight coordinates, giving capacity at least $257^{1/8}>2.000974897633077$. These are sufficient lengths, not asserted minimal.
+
+The shorter proof below establishes the same strict inequality with a different length recurrence.
+
+## Elementary construction
 
 Write $D_r$ for the alternating orientation of the cycle of length $2r+1$. Label its vertices $0,\dots,2r$ so that the arcs are
 $$
@@ -61,7 +71,7 @@ Every expanded word is marked: an old 1 supplies the marked singleton $A_1$, and
 
 If an ordered code has $M$ words of length $d$, concatenate $k$ blocks and group the resulting words by the sum of their indices in the list, starting at 0. One class has at least $M^k/(k(M-1)+1)$ words. Distinct index vectors in it differ in both directions, so their concatenations point to one another. Taking $(kd)$-th roots and passing to the limit proves the lower bound also with the symmetric-clique convention for Sperner capacity.
 
-The proof is constructive and uses no enumeration or solver. The lengths $1,2,6,42,1806,\dots$ are sufficient, not claimed optimal. In particular, the [separate nine-cycle construction](../sperner-nine/) uses only 14 coordinates and has a stronger quantitative bound at that length. This argument concerns oriented cycles and does not determine the shortest code beating the binary count for undirected cycle complements.
+The proof is constructive and uses no enumeration or solver. The lengths $1,2,6,42,1806,\dots$ are sufficient, not claimed optimal. The [earlier nine-cycle construction](../sperner-nine/) used 14 coordinates. The paper above now gives eight. This argument concerns oriented cycles and does not determine the shortest code beating the binary count for undirected cycle complements.
 
 ## Lean verification
 
@@ -74,17 +84,22 @@ The [Lean proof](Lean/Capacity.lean) verifies the theorem for every $r\ge1$, fro
 
 For convenience the formalization puts the distinguished coordinate first and orders the ordinary boxes accordingly. Instead of counting the masks individually, it tracks the sum of $t^k$ over words with $k$ even letters. The invariant is $(1+t)^d$; substitution replaces $t$ by $(1+t)^{d+1}-1$. Setting $t=1$ gives the required count. The equivalence with the symmetric-clique convention and the comparison with nonalternating orientations are separate paper arguments.
 
+The extended proof has two parts.
+
+- [FourKit](Lean/FourKit.lean) and [FourGrowth](Lean/FourGrowth.lean) formalize the substitution of width three. [Ten](Lean/Ten.lean) checks the four five-letter lists. [EightPositive](Lean/EightPositive.lean) verifies the ordered mixed seed, all larger lengths, and the real inequality for 257 words in eight uses.
+- [Digraph](Lean/Digraph.lean) formalizes the component obstruction, homomorphism and binary upper bound for arbitrary finite loopless digraphs. [Decision](Lean/Decision.lean) proves the real capacity equivalences with the component obstruction and the homomorphism condition. The simple-cycle extraction, directed local color interpretation and linear-time implementation are paper arguments.
+
 With Lean 4.36.0 and the pinned Mathlib revision, run from the [Lean directory](Lean/):
 
 ~~~sh
 lake update
 lake exe cache get
 lake build
-for f in OddBase FormKit Substitute Capacity; do
+for f in OddBase FormKit Substitute Capacity FourKit FourGrowth Ten EightPositive Digraph Decision; do
   lake env lean -DwarningAsError=true "$f.lean" || exit 1
 done
 ~~~
 
-The first three modules use only the Lean standard library. Independent strict replays of the four modules reported only the standard Lean axioms. No external solver is used.
+The first three modules use only the Lean standard library. Independent strict replays of all ten modules reported only the standard Lean axioms. No external solver is used.
 
 ChatGPT 6.3 Astra was used in the development of this research.

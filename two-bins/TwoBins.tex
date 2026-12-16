@@ -1,0 +1,473 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.0in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two binary homodyne settings for quantum non-Gaussianity},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\pa}{\partial}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\w}{\operatorname{wind}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\pos}{\operatorname{Re}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\M}{\mathcal M}
+\title[Two binary homodyne settings]{Two binary homodyne settings for\\ quantum non-Gaussianity}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Every non-Gaussian pure state of finitely many bosonic modes with
+finite mean photon number admits a strict witness against the closed
+convex hull of Gaussian states, without any energy bound on that hull.
+Two conjugate joint homodyne settings suffice. Only one mode needs a
+variable phase, and each joint outcome is reduced to a single
+deterministic bit. One setting cannot give such a robust witness.
+The settings and bins may depend on the target. We also characterize
+which families of real mode directions guarantee a quadrature density
+zero: their symmetric cubes must span the space of cubic tensors.
+Detecting a violation of a common Gaussian lower bound needs only
+ordinary linear span. This weaker criterion is what permits the
+two-setting test without optical mode mixing.
+\end{abstract}
+\maketitle
+
+\section{The witnessing problem}
+
+Use the canonical operators $Q_j=x_j$ and $P_j=-\ii\pa_j$ on
+$L^2(\R^d)$, $1\le d<\infty$. A unit vector $f$ has finite energy here if
+\[
+              f\in H^1(\R^d),\qquad |x|f\in L^2(\R^d).
+\]
+This is the form domain of the total number operator.
+A pure Gaussian has the form $c\exp(-x^TAx/2+\ell^Tx)$ with
+$A=A^T$, $\pos A>0$, and complex parameters. Let $\G$ be the
+trace-norm closed convex hull of all Gaussian states, including mixed
+and correlated Gaussians with unrestricted displacement and squeezing.
+A witness below uses only event probabilities. Thus every strict
+inequality persists for sufficiently small errors in these probabilities
+or sufficiently small trace-norm perturbations of the input.
+
+\begin{theorem}\label{two}
+Let $f$ be any non-Gaussian pure state of finite energy. There exist
+a mode $j$, an angle $\theta$, and two joint settings $X,Y$ with the following property.
+On mode $j$ take
+\[
+ X_j=Q_j\cos\theta+P_j\sin\theta,\qquad
+ Y_j=-Q_j\sin\theta+P_j\cos\theta,
+\]
+and on all other modes $k$ take $X_k=Q_k$, $Y_k=P_k$. For some events $E,F\subset\R^d$ and
+$0<b<1/8$, the score
+\[
+          S(\rho)=\Prb_\rho(X\in E)+2b\,\Prb_\rho(Y\in F)
+\]
+satisfies
+\[
+                S(f)<b/2,\qquad \inf_{\sigma\in\G}S(\sigma)\ge b.
+\]
+The events can be finite unions of boxes, allowing unbounded sides,
+with rational finite endpoints. No single joint homodyne setting admits
+a witness with a positive margin, even with the whole distribution
+available and robustness measured in total variation.
+\end{theorem}
+
+A bit is taken from the \emph{joint} outcome of each copy, not
+separately from each mode. Different copies are used for the two
+settings. Neither a fixed pair for all inputs nor a uniform positive
+margin is asserted. Section~\ref{stat} gives a countable search for
+an unknown input.
+
+Wassner et al.\ \cite{W} study a single quadrature window with an
+energy bound on the competing states. They also treat several bins
+with an energy promise \cite[Appendix~G]{W} and remove the promise
+by adding a photon-number term to the witness
+\cite[Appendix~E.2]{W}. The latter requires an unbounded observable.
+Here both terms are bounded binary measurements. The real-zero
+conjecture in their Discussion is proved in \cite[Theorem~1]{RZ}.
+Cerf et al.\ \cite{C} ask about the extension of the wavefunction-zero
+approach to many modes. We address \emph{real} zeros and witnessing,
+not the dynamics of individual complex roots. Happ et al.\ \cite{H}
+already give a sufficient two-quadrature criterion using a sum of
+Gaussian functions of position and momentum. Estimation relative to
+a single reference Gaussian \cite{P} is distinct from separation from
+the convex hull. The point here is the guarantee for \emph{every}
+finite-energy pure non-Gaussian, with deterministic binary outcomes
+and no energy assumption on alternatives.
+
+The proof has two parts. A section of the input in just one real
+coordinate may already have a real quadrature zero. If not, we show
+that the wavefunction is the exponential of a polynomial. Its conditional
+means and widths can then defeat a Gaussian lower bound even in the
+absence of zeros. The second part uses a conjugate setting to enforce
+the bound on each Gaussian component, incorporating a tail check in
+the same bit as the low-density event.
+
+\section{Conditional zeros and phase lifting}\label{slices}
+
+Let $V$ be a finite set of real unit vectors in $\R^d$. For $v\in V$
+write $x=sv+y$, $y\perp v$. The scan in direction $v$ rotates that
+mode by $\theta$ and retains all transverse positions. This is an
+orthogonal mode change followed by ordinary homodyne measurements.
+In these coordinates the density is
+\[
+ p_{v,\theta}(s,y)=|(U_\theta f_y)(s)|^2,\qquad f_y(s)=f(sv+y),
+ \qquad U_\theta=\exp[-\ii\theta(Q^2+P^2-1)/2].
+\]
+A \emph{local zero} of a joint law is a point $z$ with
+\[
+ \lim_{\eps\downarrow0}|B_\eps|^{-1}\Prb(B_\eps(z))=0,
+\]
+where $B_\eps$ is a Euclidean ball of radius $\eps$ and $|B_\eps|$
+is its volume. This does not depend on pointwise choices of a density.
+
+\begin{lemma}\label{slice}
+If no scan in direction $v$ has a local zero, almost every section
+$f_y$ is either zero or a nonzero scalar multiple of a pure Gaussian.
+\end{lemma}
+\begin{proof}
+The map $y\mapsto f_y$ is square integrable with values in the
+one-dimensional oscillator form space $\HH$, with squared norm
+$\|g\|_2^2+\|g'\|_2^2+\|s g\|_2^2$. This follows by Fubini and
+Sobolev slicing. For almost every $y_0$, the mean of
+$\|f_y-f_{y_0}\|_{\HH}^2$ over shrinking balls tends to zero, by
+Lebesgue differentiation in the separable Hilbert space (or by
+differentiating the squared norm and coordinates in a countable basis).
+
+At such a point suppose $f_{y_0}$ is nonzero and non-Gaussian.
+By the one-mode real-zero theorem \cite[Theorem~1]{RZ}, there are
+$\theta,s_0$ with $(U_\theta f_{y_0})(s_0)=0$ in its continuous
+representative. Recall the mechanism: in the Hermite expansion,
+replacing $e^{-\ii\theta}$ by a disk variable gives a holomorphic
+function continuous up to the boundary. In the absence of zeros its
+boundary winding is independent of position. Rescaling the disk
+variable by the reciprocal of a large position probes the Bargmann
+transform, ruling out infinitely many stellar zeros. After Gaussian
+normalization at positive finite stellar rank, the winding must drop
+at a real root of the top Hermite polynomial.
+
+The form norm is rotation invariant and controls the supremum norm.
+Consequently
+\[
+ p_{v,\theta}(s,y)\le
+ 2|(U_\theta f_{y_0})(s)|^2+C\|f_y-f_{y_0}\|_{\HH}^2 .
+\]
+Averaging on shrinking product neighborhoods of $(s_0,y_0)$, hence
+also on balls by a bounded volume ratio, gives a local zero. For
+$d=1$ there is no transverse variable and the same conclusion is
+immediate.
+\end{proof}
+
+\begin{lemma}\label{phase}
+Suppose $V$ spans $\R^d$ and all its scans lack local zeros. Then
+$f=e^P$ almost everywhere for a complex polynomial $P$ satisfying
+$D_v^3P=0$ for every $v\in V$, where $D_v=v\cdot\nabla$.
+\end{lemma}
+\begin{proof}
+Use a basis from $V$ as linear coordinates. By Lemma~\ref{slice}
+the indicator of $\{f\ne0\}$ is constant almost everywhere on almost
+every coordinate line in each direction. Its distributional gradient
+is zero, so the indicator is one almost everywhere.
+Thus $\log |f|$ is separately quadratic, meaning degree at most two
+on almost every such line, up to null sets. A measurable function
+with this property agrees almost everywhere with a polynomial of
+degree at most two in each coordinate. Indeed, choose three distinct
+first-coordinate values by Fubini so that quadratic interpolation
+is valid for almost every transverse variable and each chosen slice
+has the analogous property in the other coordinates. Induction gives
+the assertion. For classical distributions, related questions on
+conditional exponential families go back at least to \cite{A}.
+
+The modulus therefore has a smooth strictly positive representative.
+For $u=f/|f|\in H^1_{\rm loc}$ put $j=-\ii\bar u\nabla u$. This is
+real and locally square integrable. Its distributional curl vanishes:
+the product rule by smooth approximation leaves only the antisymmetric
+products of first derivatives, and $\pa_k u=\ii u j_k$ makes these
+zero. More explicitly, local smoothing gives convergence of products
+of the first derivatives in $L^1_{\rm loc}$, as well as distributional
+convergence of the currents. Hence $j=\nabla B$ for a real
+$B\in H^1_{\rm loc}$. One can mollify $j$, take ordinary primitives
+normalized to mean zero on the unit ball and use Poincar\'e's
+inequality on increasing balls to pass to the limit.
+The weak derivative of $u e^{-\ii B}$ is zero, so after adding a
+constant to $B$ we have $u=e^{\ii B}$.
+
+On almost every coordinate line this phase lift is continuous
+and equals a real quadratic modulo $2\pi$. The integer ambiguity
+is constant on that line. Interpolation again gives a polynomial.
+This proves $f=e^P$. On lines in each additional direction, equality
+with a Gaussian up to a scalar likewise forces the third directional
+derivative to vanish, hence to vanish identically as a polynomial.
+\end{proof}
+
+\section{Two different spanning criteria}
+
+\begin{theorem}\label{span}
+For finite-energy pure inputs:
+\begin{enumerate}
+\item Every non-Gaussian input has a local zero in some scan
+$(v,\theta)$ with $v\in V$ if and only if
+$\{v^{\otimes3}:v\in V\}$ spans $\operatorname{Sym}^3\R^d$.
+The minimum number of directions is $\binom{d+2}{3}$.
+\item Every non-Gaussian input violates \emph{each} common Gaussian
+lower bound, in the sense that for any $c,C>0$ there exist $v\in V$
+and $\theta$ for which
+\begin{equation}\label{floor}
+                  p_{v,\theta}(z)\ge c e^{-C|z|^2}
+\end{equation}
+fails on a set of positive measure, if and only if $V$ spans $\R^d$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If the cubes span, so do the vectors. With no local zero,
+Lemma~\ref{phase} gives a polynomial whose third differential
+annihilates every symmetric cube in the list. Thus the polynomial
+is quadratic at most. Square integrability forces its real quadratic
+part to be negative definite, by diagonalizing that part and integrating
+in each coordinate. This is a Gaussian.
+
+Conversely, if the cubes do not span, take a nonzero real homogeneous
+cubic $T$ vanishing on $V$ and put
+\[
+                  f(x)=\pi^{-d/4} e^{-|x|^2/2+\ii T(x)}.
+\]
+This is a non-Gaussian Schwartz function. In each selected direction
+its sections are Gaussians with strictly positive constant real
+precision and polynomial phase coefficients in $y$. Their rotated
+densities are jointly continuous and positive at every finite
+$(s,y)$, so no local zero occurs. A minimal spanning list, before
+normalization, is
+\[
+ e_i,\qquad e_i+e_j,\ e_i-e_j\ (i<j),\qquad
+ e_i+e_j+e_k\ (i<j<k).
+\]
+Indeed evaluating a homogeneous cubic on the three groups successively
+recovers its coefficients involving one, two and three distinct indices.
+The count equals the dimension.
+
+Now let $V$ span and assume \eqref{floor} for all its scans.
+There are no local zeros, so again $f=e^P$. At $\theta=0$,
+$\pos P$ is bounded below by a negative quadratic. A leading term
+of higher degree would either violate the lower bound along a ray
+or give positive growth in an open cone, contradicting $f\in L^2$.
+Thus the modulus is Gaussian. In a selected direction write
+\[
+ \pos P=-a s^2/2+\ell(y)s+c_0(y),\qquad
+ \operatorname{Im}P=k(y)s^2/2+h(y)s+q(y),
+\]
+where $a>0$ is constant, $\ell$ affine, and $k,h,q$ real polynomials.
+The transverse marginal $w(y)$ is Gaussian. The conditional law at
+angle $\theta$ is Gaussian with mean $m$ and twice variance $D$:
+\begin{align*}
+ m&=(\cos\theta+k\sin\theta)\ell/a+h\sin\theta,\\
+ D&=(\cos\theta+k\sin\theta)^2/a+a\sin^2\theta.
+\end{align*}
+These formulas follow by completing the square and conjugating
+momentum by the quadratic phase. The joint density is
+$w(y)(\pi D)^{-1/2}\exp(-(s-m)^2/D)$, continuous and positive.
+Thus \eqref{floor} holds everywhere for each angle. Sending $s$
+to infinity forces $D\ge 1/C$. Choosing $\cot\theta=-k(y)$ gives
+$a/(1+k(y)^2)\ge 1/C$. Hence $k$ is constant. At $\theta=\pi/2$
+and $s=0$, the same bound and boundedness of $w$ imply
+$m^2=O(1+|y|^2)$, so $h$ is affine. Consequently
+$D_v\operatorname{Im}P$ is affine for every $v\in V$. Their span
+forces $\operatorname{Im}P$ to be quadratic at most.
+
+If $V$ does not span, choose $T(x)=(u\cdot x)^3$ with $0\ne u\perp V$.
+In the example above the phase is independent of the selected mode.
+Every selected joint law is exactly that of the vacuum, proving
+necessity also in the second assertion.
+\end{proof}
+
+In particular, a list of $d$ coordinate directions can miss all local
+zeros for a non-Gaussian pure state in dimension $d\ge2$. It cannot
+miss every violation of a fixed positive Gaussian lower bound.
+
+\section{A binary witness without an energy promise}\label{binary}
+
+We prove Theorem~\ref{two}. For a conjugate pair $X,Y$ as there, let
+$C_R=[-R,R]^d$ and take a positive integer $R$. Write $M=4dR^2$ and
+\[
+             g_M(z)=(2\pi M)^{-d/2}
+                    \exp\big(-4M^2-4M|z|^2\big).
+\]
+Call a setting passed by a state if its probability of $C_R$ is at
+least $1/2$.
+
+\begin{lemma}\label{gauss}
+For an individual Gaussian state passing $Y$, the $X$ density $p$
+satisfies $\|\pa_1 p\|_1\le 2\sqrt M$. If it passes both settings,
+then $p\ge g_M$ everywhere.
+\end{lemma}
+\begin{proof}
+For a passed setting, each scalar coordinate has absolute mean at most
+$R$ by the median property and variance at most $8R^2/\pi$ by bounding
+the mass of $[-R,R]$ by its length times the maximum density. Thus the
+second moment of the vector is at most $M$. Passing $Y$ implies that
+the covariance $S$ of $X$ satisfies $S\ge I/(4M)$: apply the
+uncertainty inequality to $a\cdot X,a\cdot Y$ for every unit $a$.
+The integral of $|\pa_1 p|$ is bounded by the root mean square of the
+logarithmic derivative, $\sqrt{(S^{-1})_{11}}$. Passing $X$ as well
+gives $S\le MI$ and a mean of norm at most $\sqrt M$. Substitution
+in the normal density yields the claim.
+\end{proof}
+
+Choose $R$ so large that on the target, both tail probabilities outside
+$C_R$ are less than $1/64$, uniformly over the modes and angles. Indeed
+the sum of the two vector second moments is independent of the pair.
+Apply Theorem~\ref{span}(2) with $V$ the coordinate basis and lower
+bound $g_M/64$. At the resulting $X$ we can choose a bounded box $A$
+with rational endpoints and a rational $0<b<1/8$ so that
+\begin{equation}\label{rare}
+       \Prb_f(X\in A)< b/8,\qquad b< |A|\inf_A g_M .
+\end{equation}
+Take a sufficiently small box at a differentiation point witnessing
+the strict violation. By strong continuity of the rotations, one may
+also choose $\theta$ in a prescribed countable dense list.
+
+Use $F=C_R^c$ for the $Y$ event. For $X$ we want both $A$ and a check
+for excessive tail mass, with very different weights. To use just
+\emph{one} bit choose an integer $L>R$ with
+$\Prb_f(X\notin C_L)<b/8$. For $h=1/n$, $n$ a positive integer, put
+\[
+ D_h=\{z:\{z_1/h\}<4b\},\qquad
+ E=A\ \cup\ C_L^c\ \cup\ \big(D_h\cap(C_L\setminus C_R)\big),
+\]
+where braces inside the condition denote fractional part. This uses
+only finitely many strips in a bounded box. Boundary choices have no
+effect. For $W=C_L\setminus C_R$ and any density $p\in W^{1,1}$,
+\begin{equation}\label{strips}
+         \left|\int_W(1_{D_h}-4b)p\right|\le h\|\pa_1 p\|_1 .
+\end{equation}
+For almost every fixed transverse coordinate, the shell is a union
+of intervals of length $h$ aligned with $h\mathbb Z$, up to endpoints.
+Subtract the average of $p$ on each interval and use the integral
+of its absolute derivative. The target density has integrable first
+derivatives, by the form-domain condition and Cauchy--Schwarz.
+Choose $h$ so small that the error on the target is less than $b/8$
+and $2h\sqrt M<b/8$.
+
+For any Gaussian failing $Y$, the second term of the score alone
+exceeds $b$. If it passes $Y$ but fails $X$, Lemma~\ref{gauss} and
+\eqref{strips} give
+\[
+ \Prb(X\in E)\ge 4b\Prb(X\notin C_R)-b/8>b.
+\]
+If both pass, $A$ alone suffices by \eqref{rare} and the lemma.
+By linearity and trace-norm continuity the bound holds throughout $\G$,
+without any common bound on the component energies. On the target,
+the union bound gives
+\[
+             S(f)<3b/8+4b/64+2b/64<b/2.
+\]
+
+Finally, in the coordinates of any one joint setting a target density
+$p$ can be approximated in $L^1$ by $p$ convolved with centered
+Gaussian densities of covariance $\eps I$. These convolutions are
+obtained by mixing displaced squeezed vacua with displacement law $p$.
+Every such mixture belongs to $\G$ by approximation in trace norm
+with finite mixtures. The same reasoning applies after any fixed
+Gaussian change of measurement coordinates. This proves the one-setting
+obstruction and completes the proof of Theorem~\ref{two}.\hfill$\square$
+
+\begin{remark}
+Even the choice of pair matters. For any \emph{fixed} pair of the
+form in Theorem~\ref{two}, there is a non-Gaussian pure Schwartz input
+whose full laws agree with a Gaussian mixture in both settings.
+In the coordinates of that pair take distinct normalized, positive
+centered Gaussian wavefunctions $g,h$ of different isotropic widths.
+Then $(g+\ii h)/\sqrt2$ gives the same position and momentum laws as
+the equal mixture of $g,h$, since both Fourier transforms are real.
+The position density is not Gaussian, as is seen by restricting the
+sum of the two exponentials to a line. Undoing the phase rotation
+preserves Gaussianity of the components and non-Gaussianity of the
+superposition.
+\end{remark}
+
+\section{Searching for a witness}\label{stat}
+
+The two settings in Theorem~\ref{two} are chosen for a specific
+target. A different consequence is a test for an unknown state with no
+energy parameter. It may use many different settings.
+\begin{corollary}\label{seq}
+For every $0<\alpha<1$ there is a sequence of binary homodyne tests
+on independent copies with probability at most $\alpha$ of ever
+declaring quantum non-Gaussianity on any state in $\G$. On each fixed
+finite-energy non-Gaussian pure state the declaration occurs almost
+surely, with finite expected total number of copies.
+\end{corollary}
+\begin{proof}
+Enumerate the countable choices of the mode, rational angle,
+$R,L,h,b,A$ above subject to the parameter restrictions
+\[
+ 0<b<1/8,\qquad b<|A|\inf_A g_M,\qquad 2h\sqrt M<b/8.
+\]
+All three are strict computable tests, so one may interleave the
+comparisons. The Gaussian lower bound on the score uses only these
+restrictions and $L>R$, not any knowledge of the target.
+
+At stage $n\ge1$, test the first $n$ choices on fresh copies,
+using $\lceil 8n^2(n+\log(8/\alpha))\rceil$ copies per probability.
+Declare if any empirical score is less than its corresponding $b-1/n$.
+By Hoeffding's inequality the probability that any of the $2n$
+probability estimates errs by more than $1/(2n)$ is at most
+$4n e^{-4(n+\log(8/\alpha))}$. These bounds sum to less than $\alpha$.
+Outside such a deviation the score error is at most $1/n$, proving
+the null guarantee. For any fixed target as stated, the list contains
+a strict witness. For all sufficiently large $n$ it is included and its
+gap exceeds $2/n$. Failure to stop by that stage then requires a
+deviation. The exponentially decreasing bound times the polynomial
+stage cost is summable.
+\end{proof}
+
+With a declared energy bound and a positive trace distance from $\G$,
+a finite menu of pairs suffices on the resulting class of pure inputs.
+Indeed the bounded-energy unit vectors form a compact set in $L^2$
+by truncation in the oscillator basis and lower semicontinuity of the
+energy. Intersect with the closed distance constraint and use the
+open cover by strict witnesses. Neither argument supplies a useful
+uniform complexity bound as the energy grows or the distance shrinks.
+The strips in the deterministic bin may be very fine.
+
+\section*{Disclosure}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{A}
+B. C. Arnold and D. J. Strauss,
+\emph{Bivariate distributions with conditionals in prescribed
+exponential families}, J. Roy. Statist. Soc. Ser. B \textbf{53}
+(1991), 365--375; correction, 700.
+\bibitem{C}
+S. Cerf, C. Wassner, J. Davis, F. Arzani and U. Chabaud,
+\emph{On the complex zeros of the wavefunction},
+\href{https://arxiv.org/abs/2507.23468v2}{arXiv:2507.23468v2}.
+\bibitem{RZ}
+E. Choudhary, \emph{Real zeros of rotated wavefunctions},
+\href{https://github.com/evch40/Math-Research/blob/0b99dfd1199f574864b108a95438f633517e1b77/real-zeros/RealZeros.pdf}{research note} (2026).
+\bibitem{H}
+L. Happ, M. A. Efremov, H. Nha and W. P. Schleich,
+\emph{Sufficient condition for a quantum state to be genuinely quantum
+non-Gaussian}, New J. Phys. \textbf{20} (2018), 023046; erratum, 039601.
+\bibitem{P}
+J. Park, \emph{Estimating non-Gaussianity of a quantum state by measuring
+orthogonal quadratures}, Entropy \textbf{24} (2022), 289.
+\bibitem{W}
+C. Wassner, J. Davis, S. Cerf, U. Chabaud and F. Arzani,
+\emph{Detecting quantum non-Gaussianity with a single quadrature},
+\href{https://arxiv.org/abs/2507.23005v3}{arXiv:2507.23005v3}.
+\end{thebibliography}
+\end{document}

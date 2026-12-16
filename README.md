@@ -47,6 +47,12 @@ For four complements of odd cycles of lengths at least seven, a seventeenth zero
 
 [Paper (PDF)](odd-products/MixedAntiholes.pdf) · [LaTeX](odd-products/MixedAntiholes.tex) · [Exact checks](odd-products/#verification) · [Lean](odd-products/MixedAntiholes.lean)
 
+## [Two binary homodyne settings for quantum non-Gaussianity](two-bins/)
+
+Every finite-energy non-Gaussian pure state of finitely many modes admits a strict witness against all Gaussian mixtures, with no energy bound on the alternatives. Two target-dependent conjugate settings suffice, with one deterministic bit per joint outcome. One setting cannot give a positive margin, and no fixed conjugate pair works for all inputs.
+
+[Paper (PDF)](two-bins/TwoBins.pdf) · [LaTeX](two-bins/TwoBins.tex) · [Lean: cubic span and score bounds](two-bins/BinaryWitness.lean)
+
 ## [Real zeros of rotated wavefunctions](real-zeros/)
 
 Every non-Gaussian pure state of a single bosonic mode with finite mean photon number has a zero at some real outcome of a suitable quadrature. This resolves the existence conjecture of [Wassner et al.](https://arxiv.org/pdf/2507.23005v3#page=6). For widely separated initial zeros at fixed stellar rank $r$, the largest finite full-rotation count is $6r-4$, not $2r$. The individual-trajectory conjecture without separation is distinct.

@@ -1,0 +1,614 @@
+% Compile twice with pdfLaTeX. The five companion GNU C++20 programs are standalone.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9.15in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Symmetry at the five-use bound for the complement of the seven-cycle},
+ pdfauthor={Evyavan Choudhary},pdfsubject={Zero-error codes and graph products}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\G}{\overline{C_7}}
+\newcommand{\Z}{\mathbb Z/7\mathbb Z}
+\newcommand{\om}{\Omega}
+\newcommand{\Fix}{\operatorname{Fix}}
+\widowpenalty=8000
+\clubpenalty=5000
+\makeatletter
+\renewcommand{\@settitle}{%
+ \begin{center}\large\bfseries\@title\end{center}}
+\renewcommand{\@setauthors}{%
+ \begin{center}\normalsize\scshape\authors\par
+ \vspace{3pt}\normalfont\small\itshape Georgia Institute of Technology
+ \end{center}}
+\makeatother
+\allowdisplaybreaks[1]
+\begin{document}
+\raggedbottom
+\title[Symmetry at the five-use bound]{Symmetry at the five-use bound for the\\
+complement of the seven-cycle}
+\author[E. Choudhary]{Evyavan Choudhary}
+\date{December 2026}
+\keywords{Zero-error communication, odd antiholes, strong products, automorphisms}
+\begin{abstract}
+For five uses of the channel with confusability graph $\G$,
+the known bounds on the maximum code size are $36$ and $39$.
+We prove by a finite computation that every code attaining the
+upper bound has trivial stabilizer in the full automorphism group
+of the channel power. Among codes admitting a nontrivial
+odd-order symmetry, the maximum size is $36$. There are
+exactly $297$ inequivalent maximizers in this class; each has
+stabilizer cyclic of order five. Their length-five rotation orbits,
+even without the fixed word, already preclude any enlargement past
+$36$, whether symmetric or not.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Write $G=\G$ and $a_d=\alpha(G^{\boxtimes d})$. A code is an
+independent set in this strong power. Equivalently, label each input
+by a residue in $\Z$: two different words in a code must
+\emph{separate}, meaning that they differ by $1$ or $-1$ in at
+least one coordinate. A word \emph{meets} a set if it separates
+every member, and a \emph{conflict} is a failure of separation,
+including equality.
+
+Tomar \cite[Theorem~9.2 and Lemma~9.5]{Tomar} gave $a_4=17$
+and hence $a_5\le39$, and constructed a length-five code of
+size $35$ using five cosets of a common order-seven subgroup.
+Mergen \cite{Mergen} recorded a $36$-word construction, answering
+the second part of \cite[Question~10.7]{Tomar}. Our question
+concerns the residual gap. Search by group orbits can simplify
+large instances of zero-error coding, but which groups can occur
+at these sizes?
+
+Two codes are equivalent if related by an automorphism of
+$G^{\boxtimes 5}$. The stabilizer of a code consists of the
+automorphisms carrying it onto itself, not necessarily fixing
+each of its words.
+\begin{theorem}\label{thm:main}
+The following hold, with finite searches described below.
+\begin{enumerate}
+\item Every $39$-word code has trivial stabilizer.
+\item A code of size $37$ or $38$ has a stabilizer of
+order a power of two, possibly one.
+\item There are exactly $297$ equivalence classes of $36$-word
+codes with a nontrivial odd-order symmetry. Every such code
+has stabilizer cyclic of order five. Removing its unique fixed
+word leaves a $35$-word code which cannot be extended to size
+$37$, even by words breaking all symmetry.
+\end{enumerate}
+\end{theorem}
+In particular a $39$-word code, if one exists, has
+$14^5\cdot 5!=64{,}538{,}880$ distinct labeled images.
+We do not determine $a_5$ or the Shannon capacity.
+
+\section{Ambient symmetries and windows}
+For distinct letters at cyclic distance $1,2,3$, respectively,
+the intersections of their closed neighborhoods in $G$ have
+sizes $3,4,3$; equal letters contribute $5$. In the strong
+power these numbers multiply. The largest intersection for
+different words therefore detects exactly a change by $\pm2$
+in one coordinate. This is the Cartesian product of five
+seven-cycles, with step two. Its coordinate classes are intrinsic:
+generate an equivalence relation on edges by identifying opposite
+edges of each four-cycle and incident edges lying on no common
+four-cycle. Every four-cycle is an elementary rectangle, since
+no axis wraps in four steps and backtracking is disallowed.
+The second identification connects a whole axis line; the first
+transports that line to the parallel lines. Thus the classes are
+exactly the directions. After permuting them back, each output
+coordinate is constant along every line of every other direction,
+so depends only on its own input. The allowable permutations on
+that coordinate are the dihedral maps $x\mapsto \pm x+t$, which
+also preserve the original separation rule. Hence the ambient
+group is $D_7\wr S_5$, with $|D_7|=14$.
+
+By Cauchy's theorem a nontrivial stabilizer contains an element
+of prime order $2,3,5$ or $7$. For such an element the letter
+maps around any coordinate cycle of full prime length compose
+to the identity. A change of letter coordinates along this cycle
+therefore conjugates the action to an ordinary rotation.
+On an unmoved coordinate a nonidentity map is either a reflection
+(order two, conjugate to negation) or a translation (order seven).
+
+For $j\in\Z$ write $I_j=\{j,j+2,j+4\}$. On any coordinate,
+rows in these three classes still separate after dropping that
+coordinate. We call this restriction a \emph{window}. Counting
+each row three times gives the usual inequality
+$3a_d\le7a_{d-1}$. Thus $a_1=2$ and $a_2=4$,
+using also the product of the pair $\{0,1\}$. We take $a_4=17$
+from the computer-assisted Theorem~9.2 of \cite{Tomar}.
+For the intermediate value $a_3=8$ we can replace the computer
+search cited in \cite[Section~9.2]{Tomar} by a short argument.
+
+\begin{lemma}\label{lem:three}
+There are at most eight separated words in length three.
+\end{lemma}
+\begin{proof}
+Suppose there are nine. In each column the seven deficits
+of the windows from four sum to one. Since $I_{t+1},I_{t+2}$
+partition the complement of $t$, if $e_j$ denotes the
+deficit at $I_j$ then $n_t=1+e_{t+1}+e_{t+2}$. Thus the
+class sizes in cyclic order are $2,2,1,1,1,1,1$, with the two repeated letters
+normalized to $0,1$. Each column separates exactly $4+2+2+4=12$
+pairs, hence the three columns partition the $36$ edges of
+$K_9$. Color these edges by their separating columns.
+
+In color $i$ the low-degree rows, bearing $3,4,5$, have degree
+two and the others degree three. Thus each row lies in exactly
+one low-degree triple $L_i$. Within $L_i$ the edges of color
+$i$ form a two-edge path. Over the three triples there remain
+exactly three internal edges having a different color.
+
+Now consider color $i$ on the six rows outside $L_i$. Its graph
+is $K_{3,3}$ minus one edge, with letter classes $\{0,2\}$ on
+one side and $\{1,6\}$ on the other. Every edge is on an even
+cycle. For the partition into the other two low-degree triples,
+there cannot be exactly one internal edge: a cycle through it
+would cross the partition an odd number of times. There are
+at most two, at most one in each triple. Each color therefore
+contributes an even number to the three remaining internal
+edges, a contradiction.
+\end{proof}
+
+For a $39$-word code let $n_t$ be the count at letter $t$ on
+one axis and put $d_j=17-\sum_{t\in I_j}n_t$. Then
+\begin{equation}\label{eq:profile}
+ d_j\ge0,\qquad \sum_j d_j=2,\qquad n_t=5+d_{t+1}+d_{t+2}.
+\end{equation}
+A second observation used repeatedly is that in a $17$-word
+code of length four, every adjacent letter pair in every column
+occurs as the \emph{only} separating coordinate of some pair of
+rows. Otherwise removing the unused edge of the seven-cycle leaves
+a bipartite graph. The two color classes of rows each separate
+after the column is dropped, giving at most $2a_3=16$ rows.
+In particular all seven letters occur.
+
+\section{Odd-order symmetries}
+An element of order seven is a nonzero translation, so the
+number of rows is divisible by seven. For order three take
+the rotation of the first three coordinates. Fixed rows
+form a code on the diagonal and the two remaining coordinates,
+so number at most eight. Each nonfixed orbit has three rows.
+In the two remaining columns, each product of two windows
+contains at most two such orbits, since dropping both columns
+leaves a three-dimensional code. Summing over one family of
+windows and then the other bounds the number of these orbits by
+\[
+ \left\lfloor \tfrac73
+   \left\lfloor \tfrac73\,2\right\rfloor\right\rfloor=9.
+\]
+Thus order three allows at most $8+27=35$ rows.
+
+For order five, fixed words are constant and number at most two.
+With $36$ to $39$ words, there must be seven orbits of length
+five and either one or two fixed words. Call the union of the
+seven long orbits a \emph{core}. Only this paragraph's rotation
+is assumed; the extension test below imposes no symmetry at all
+on the remaining words.
+
+\begin{lemma}\label{lem:core}
+Up to the normalizer of the rotation group there are $175$
+cores. Every core has a constant extension, but no two words
+can be added together.
+\end{lemma}
+\begin{proof}
+Here and below we give the exhaustive tests including the
+normalizations, so that the finite steps are reproducible.
+In \texttt{Cyclic.cpp} each orbit is indexed by the least of its
+five shifts. Internal separation requires testing shifts one and
+two; this leaves $2{,}394$ vertices. Join two orbits precisely
+when one representative separates every shift of the other.
+A core is a seven-clique.
+
+The normalizer permutes the coordinate indices by $j\mapsto mj+b$
+modulo five, $m\ne0$, since it conjugates a shift by one to a
+nonzero shift. The letter maps on the coordinates must coincide
+since the conjugate has no letter action. Conversely all these
+maps normalize the rotation group. Dropping the redundant $b$
+on orbit representatives leaves $4\cdot14=56$ actions.
+Construct a clique in increasing order, retaining candidates
+adjacent to the whole prefix. Discard a candidate if any of its
+images precedes the first chosen index (at the first step, its
+own index). At a leaf keep the lexicographically least sorted
+image. This retains exactly one representative per class.
+
+Intersect the separation neighborhoods of the $35$ rows.
+Sizes $1,6,11,12,22,32$ occur respectively
+$8,25,20,60,22,40$ times. In every instance this intersection
+contains a constant word and contains no separated pair.
+\end{proof}
+
+For each possible constant extension, translate the constant
+to zero and minimize the remaining orbit list over $m$ and the
+common sign. Deduplication gives $297$ lists. To verify the
+full stabilizer, note that all columns have identical
+frequencies, and their common frequency vector cannot admit
+a nontrivial translation since $7\nmid36$. Thus at most two
+dihedral maps preserve it. The checker tries every coordinate
+permutation and every independent choice of these maps, testing
+membership of all images. Each stabilizer has size five.
+An equivalence between two such lists must therefore normalize
+their common rotation group. This proves both that the $297$
+classes are distinct and that the list is complete. For example
+one may take $00000$ and all rotations of
+\[
+ 00001,\quad00115,\quad01215,\quad01421,\quad
+ 11422,\quad34636,\quad36365.
+\]
+This proves the last two assertions of Theorem~\ref{thm:main}
+and excludes odd-order symmetry at size $39$.
+
+\section{Involutions with an unmoved axis}
+It remains to exclude involutions for codes of size $39$.
+In normalized coordinates let the involution swap $a$ disjoint
+pairs of coordinates and negate $b$ others. A \emph{free} axis
+is one on which it acts as the identity.
+
+A single negation admits only opposite pairs at labels
+$\pm3$, besides fixed words at zero. After dropping the axis,
+the fixed words and one representative of each pair are still
+a code. This gives at most $2a_4=34$ rows. For a single swap,
+every nonfixed pair is of the form
+$(x,x+1,t),(x+1,x,t)$. For two such pairs, separation by the
+first two axes in both parallel and crossed orientations would
+require a starting-letter difference simultaneously in
+$\{\pm1\}$ and in $\{0,\pm2\}$. Hence the suffixes $t$ form a
+three-dimensional code. There are at most $a_4$ fixed words
+and $a_3$ pairs, giving at most $33$ rows.
+
+For all remaining types having a free axis, project each of
+its seven windows onto the remaining four axes. The projected
+code is invariant under the induced involution, and its fixed
+words are exactly the projections of fixed rows in the window.
+The fixed suffixes have $4-a-b\le2$ independent coordinates:
+one for each diagonal and one for each remaining free coordinate.
+There are thus at most four fixed suffixes. We use the following
+small inventories.
+\begin{lemma}\label{lem:small}
+For a four-dimensional invariant code of size $17$:
+\begin{enumerate}
+\item types $(1,1),(2,0),(0,2)$ cannot have three fixed rows;
+\item types $(1,1),(2,0)$ cannot have one fixed row.
+\end{enumerate}
+At size $16$, type $(0,3)$ cannot have two fixed rows.
+\end{lemma}
+\begin{proof}
+Form the graph of internally separated two-element orbits;
+edges mean separation for all cross pairs. Normalize a first
+fixed word to zero by translating the free and diagonal
+coordinates. Enumerate all further fixed words separated from
+those already chosen. For each choice, test their common
+orbit neighborhood for a clique of size half the number of
+unfilled places. In the last case the second fixed word can be
+normalized to $0001$. The tests in \texttt{FixedAxis.cpp}
+give no such clique. They branch on vertices in increasing
+order, intersecting the candidates with each new neighborhood
+and stopping when there are too few candidates.
+\end{proof}
+
+At least five windows have size $17$. This excludes the first
+two types in the lemma. For all other types every full window
+has exactly one fixed row: the bound on fixed suffixes is two
+or less if $a+b\ge3$. Writing $F$ for the total number of
+fixed rows gives $3F\le5+2\cdot4=13$. On a free axis,
+the number of fixed rows of each label has the parity of
+$n_t$. By \eqref{eq:profile} at least three of these counts
+are odd. Hence $F=3$, one row at each of three distinct
+labels. The two deficit units must contribute to two disjoint
+adjacent pairs, giving multiplicity six there and five on the
+three remaining labels. Up to a dihedral map, the latter form
+\[
+ T=\{0,1,t\},\quad t\in\{2,4\}.
+\]
+This excludes $(0,4)$, whose fixed locus supports at most
+two rows. The window $I_0$ contains $16$ words with fixed
+labels $0,t$, excluding $(0,3)$ by Lemma~\ref{lem:small}.
+
+Two cases remain. At labels $0,t$ normalize the fixed suffixes
+respectively to $0000$ and either $001j$ ($j=1,2,3$) for type
+$(0,2)$, or $1100$ for type $(1,2)$, with the two swapped
+coordinates listed first in the latter case. Indeed they
+must separate, and in type $(0,2)$ both remaining free
+coordinates have three distinct fixed letters. Use the
+permutation of these two axes and their independent signs.
+Enumerate the third fixed suffix, enforcing separation from
+the second if $t=4$ and the same three-letter rule on each
+free coordinate.
+
+The remaining search in \texttt{FixedAxis.cpp} constructs
+seven pair-orbits compatible with the first two suffixes in
+$I_0$. For each $t$, the respective numbers of anchors
+are $32$, $996$, $164$ for $j=1,2,3$, respectively,
+and $5{,}184$ for the swap case. Distribute the seven pairs over $0,2,4$:
+two each at $0,t$ and three at the remaining letter, enforcing
+compatibility with the third fixed suffix wherever needed.
+The outside letters $1,3,5,6$ require $2,3,3,3$ pairs
+respectively. Within each class and between classes not
+adjacent in the cycle all suffixes must separate. Among
+these four classes only $5,6$ are adjacent. Starting with
+the lists allowed by the anchors and the three fixed rows,
+the verifier chooses a shortest unfinished list, adds the next
+orbit in increasing order within that class, and intersects
+each required list with its neighborhood. When only $5,6$
+remain their clique tests are independent. No assignment
+survives.
+
+\section{Involutions without a free axis}
+The remaining possibilities are $(2,1),(1,3),(0,5)$.
+Choose a negated coordinate as pivot, and write $\sigma$ for
+the induced involution on the four suffix coordinates. The
+suffix sets at labels $0,-2,1,3$ will be denoted by $A,B,Y,V$,
+respectively. Thus $\sigma A=A$, and the suffix sets at
+$2,-1,-3$ are $\sigma B,\sigma Y,\sigma V$. Put
+\[
+ s=(|A|-1)/2,\qquad u=|Y|,\qquad v=|B|,\qquad w=|V|.
+\]
+Up to reflection the seven windows are
+\begin{equation}\label{eq:windows}
+\begin{aligned}
+ W&=A\cup B\cup\sigma B, &
+ \om_1&=Y\cup\sigma Y\cup V,\\
+ \om_2&=A\cup B\cup V, &
+ \om_3&=Y\cup B\cup V .
+\end{aligned}
+\end{equation}
+Each displayed union must be disjoint with pairwise separated
+suffixes. These conditions suffice: every pair of equal or
+nonadjacent pivot letters lies in some window.
+Using \eqref{eq:profile} and symmetry gives just four profiles
+\begin{equation}\label{eq:four}
+ (s,u,v,w)\in\{(2,5,5,7),(2,5,6,6),(2,6,6,5),(3,6,5,5)\}.
+\end{equation}
+Indeed the deficit multiset consists of two units at the
+reflection-fixed window $W$, or one at each member of a
+reflected pair. In the first case $|W|=15$ and
+$|\om_1|=|\om_2|=|\om_3|=17$. In the other cases $|W|=17$.
+
+We use two elementary search rules. If some specified subset
+of the candidates must be hit, branch on a member of that
+subset, retaining all other compatible candidates except the
+previously tried members of the subset. This is complete by
+considering the earliest member of a solution in the branch
+order. Also, to seek a $k$-clique, one may remove $k-1$
+independent sets from a copy of the candidate graph: the
+unremoved part must be hit. The removed vertices are still
+available for subsequent choices.
+
+\subsection*{One swap with a full central window}
+For $(2,1)$ a full $W$ is impossible by Lemma~\ref{lem:small}
+for suffix type $(2,0)$. Suppose $(a,b)=(1,3)$ and $|W|=17$
+for some pivot. Choose a code and such a pivot maximizing
+$(u,s)$ lexicographically. The fixed locus allows at most
+two fixed words, so there is exactly one by parity; it is in
+$A$. Translate on the swapped pair to make it zero.
+
+Three restrictions make the extension test short.
+\begin{enumerate}
+\item Each $\sigma b$, $b\in B$, must have a conflict in $V$.
+If not, put $b$ and $\sigma b$ into $A$ instead of their
+current classes. This preserves $W$ and all separations in
+\eqref{eq:windows}, increasing $s$ at fixed $u$.
+\item Each $x\in V$ must have a conflict in $\sigma V$, possibly
+with $\sigma x$. Otherwise move $x$ to $Y$ and its mate to
+$\sigma Y$. The additional separations needed in $\om_1$ hold
+by the hypothesis and by the old $\om_1$, and those in
+$\om_3$ hold by the old $\om_3$. This increases $u$.
+\item For every $T\subseteq V$, at least $|T|$ members of
+$\sigma B$ conflict with $T$. Otherwise remove just those
+members from $W$ and insert $T$, producing more than $17$
+separated suffixes since $T$ meets $A\cup B$.
+\end{enumerate}
+
+The checker \texttt{Center.cpp} constructs the graph of $763$
+internally separated suffix pairs $\{x,\sigma x\}$. It enumerates
+the eight-cliques meeting zero and retains one sorted image
+per orbit under the following operations: exchange the swapped
+coordinates, change their common sign, and apply signed
+permutations to the last two axes. There are $1{,}597$ roots.
+Select $v=5$ or $6$ pairs for $B$ and orient them, fixing the
+last orientation by reversing the pivot. The other pairs go to
+$A$, giving
+\[
+ \binom85 2^4+\binom86 2^5=1{,}792
+\]
+assignments per root, or $2{,}861{,}824$ in total.
+
+Enumerate the $5$ or $6$ mutually separated members of $V$,
+each meeting $A\cup B$, enforcing the three restrictions above.
+As $V$ grows retain the suffix pairs meeting it in both
+orientations and meeting $B$ in at least one orientation.
+These must contain a clique of size $11-w$ to form
+$Y\cup\sigma Y$. At least one of its pairs must conflict with
+zero. Indeed either $\om_1$ or $\om_3$ has size $17$,
+and $V$ and $B$ already meet zero, so otherwise that window
+could be enlarged. The $1{,}054{,}870{,}805$ tests with $w=5$
+and $36{,}833{,}893$ with $w=6$ give no lift.
+
+\subsection*{Swaps with all central windows deficient}
+Assume $a=1$ or $2$ and $|W|=15$ on every negated axis. Then
+$(s,u,v,w)=(2,5,5,7)$ on each such axis. In
+\texttt{Outer.cpp} first enumerate the five mutually compatible
+pairs of $U=Y\cup\sigma Y$; no orientation is needed yet. There
+are $763$ possible pair-orbits for one swap, $588$ for two.
+Normalize by the following commuting maps: within each swapped
+pair one may exchange the axes and apply the same dihedral
+map to both; equally acting pairs may be interchanged; negated
+axes may be permuted and their signs independently changed.
+List the pairs in increasing order, rejecting any prefix with
+a lexicographically smaller sorted image. This is safe because
+the sorted first entries of an image of a full set are no
+larger than the sorted image of its prefix.
+
+For each $U$, choose seven mutually separated words $V$ meeting
+$U$. There must remain at least one fixed suffix meeting $V$.
+Further, every letter and every private adjacent edge must occur
+in each column of $\om_1$ by the observation following
+\eqref{eq:profile}. Hence any unrepresented letter must be
+supplied by a new row, and any currently unrepresented private
+edge needs at least one endpoint in a new row. With at most
+four rows left, the program lists all letter supports of size
+at most the number left satisfying these requirements. It keeps
+only letters appearing in at least one such support, and tests
+actual private edges at completion.
+
+For one swap there are two more negated axes. For each of them
+the $7$-by-$7$ table against the pivot must have both margins
+$(5,5,5,7,7,5,5)$, be invariant under simultaneous negation,
+and have sum at most eight on every product of two windows.
+There are $45{,}298$ such tables. To reproduce the enumeration,
+choose the histograms of $A,B,Y$ of mass five, requiring $A$
+symmetric. Obtain the absolute-value counts of $V$ from the
+remaining margin for $V\cup\sigma V$ (halving the zero count),
+and try all sign splittings for its histogram of mass seven.
+Retain the four window tests in \eqref{eq:windows} on these
+histograms, each giving seven bounds by eight. The absolute
+counts of $Y$ are known from $U$. For each prefix histogram
+of $V$, the table gives a union of possible remaining letters
+and an intersection of mandatory ones, by considering every
+compatible completion. This pruning is applied independently
+on both negated suffix axes.
+
+Finally consider the lift to $A,B$. Write $f$ for the
+number of fixed rows, either one or three since the fixed
+locus is at most two-dimensional. As a relaxation keep only one such word
+and require that at least $f$ be individually possible.
+The $(5-f)/2$ pairs for $A$ must meet $V$ in both orientations;
+the five pairs for $B$ must meet it in exactly one. Indeed
+if the other orientation also met $V$, it could be added
+to $\om_2$, a full $17$-word code. Require the kept fixed
+word and the chosen pairs to form a code in $W$. Each oriented
+$b\in B$ restricts each $Y$ pair to the signs meeting $b$;
+their intersections must be nonempty. This enforces the
+remaining test in $\om_3$.
+
+With two swaps the search visits $527{,}065$ choices of $U$,
+$478$ completed $V$ tests and $582$ lift attempts. With one
+swap the corresponding counts are $35{,}295{,}159$,
+$9{,}119{,}826$ and $23{,}372{,}464$. Neither case survives.
+
+\subsection*{Simultaneous sign reversal}
+The last case has no transpositions and negates all five coordinates.
+It is checked independently by \texttt{Negative.cpp}, with no auxiliary
+input. The fixed row is the origin. Every opposite pair has a coordinate
+of absolute value one (for separation from the origin) and one of
+absolute value three (for separation from its mate). Here absolute
+values are taken in $\{0,1,2,3\}$ modulo seven.
+
+Score each axis by $h=u+\ell$, where $\ell$ counts opposite pairs
+whose only absolute one is on that axis. If $t(P)$ denotes the number
+of absolute ones on a pair $P$, then
+\[
+ \sum_{j=1}^5 h_j
+  =38+\sum_P\max\{0,t(P)-2\}.
+\]
+In particular some score is at least eight. If an example exists,
+choose one and a pivot axis maximizing $(h,s)$ lexicographically over
+all such codes and axes. Thus $\ell\ge 8-u$, and the excess sum on
+the right is at most $5h-38$. In the suffix notation $A,B,Y,V$ at
+labels $0,-2,1,3$, negation is literal; $W=A\cup B\cup(-B)$.
+The program uses $X=B$ and $Z=V$. A suffix pair is called weak if
+it contains no absolute one. Exactly $\ell$ of the pairs of
+$Y\cup(-Y)$ are weak.
+
+If $|W|=15$, then $(s,u,v,w)=(2,5,5,7)$. Generate five unordered
+opposite pairs for $Y\cup(-Y)$, requiring all ten suffixes separated.
+Among the at least three weak pairs, normalize a pair of pairs to the
+least such choice up to signed permutations of suffix coordinates.
+Explicitly, index each pair by its lesser base-seven word and choose
+the least sorted two-index tuple obtainable from any two weak pairs
+by any of the $384$ maps. All further weak indices are larger than the
+second and cannot lower this tuple. Extend by seven suffixes $V$,
+each separating the origin, all ten suffixes, and each other.
+
+The histogram pruning in this step is elementary. In each suffix
+coordinate, subtract the absolute-value counts of the five pairs
+and of $V$ from any one of the four possible global pair profiles
+$(s,u,v,w)$; the remainder must be nonnegative and, with signs
+restored and the origin adjoined, must obey the independent-triple
+cap eight for $W$. The same cap applies to $Y\cup(-Y)\cup V$.
+For each prefix histogram, a finite recursion adding one letter at
+a time records whether any completion survives these tests.
+Restricting the remaining letters to those still present among
+the candidates gives necessary and possible letters and the maximum
+number of remaining absolute ones on the axis. Their summed maxima
+must cover the number of remaining rows of $V$. Branching on a
+necessary letter merely changes the order of the search.
+The excess sum bound above is also imposed for the chosen rows.
+
+Complete $W$ by seven opposite pairs forming a code with the origin.
+For each orientation of $Y$, an $A$ pair must meet $V$ in both
+signs; a $B$ pair needs a sign meeting $V$ and $Y$. Here meeting
+means separating every member. These are all the remaining tests.
+Classify a pair eligible for either or both roles; every pair needs
+a role, with at least two eligible for $A$ and five for $B$.
+There are $16{,}091{,}078$ five-pair anchors and $1{,}554{,}250$
+completed $V$ tests, with no surviving extension.
+
+For $|W|=17$, enumerate eight opposite suffix pairs forming a code
+with the origin. Take a pair of least signed-permutation type in
+canonical position, extend by seven other pairs of at least this
+type, then sort and deduplicate all images under signed permutations.
+There are $6{,}534$ raw leaves and $827$ representatives. Choose two
+or three pairs for $A$ and orient the rest as $B$, fixing the sign
+of the last pair by simultaneous suffix negation. This gives
+$1{,}481{,}984$ assignments.
+
+The search now requires each member of $-B$ to have a conflict in
+$V$. Otherwise its pair can be moved to $A$, preserving $W$ and
+$h$ while increasing $s$. Likewise each member $x$ of $V$ must have a
+conflict in $-V$, possibly with its own negative. Otherwise its pair
+can be moved to $Y\cup(-Y)$: its positive representative already
+meets $B,V\setminus\{x\}$ and both signs of $Y$, and meets all of
+$-V$ by assumption. This increases $h$ since $x$ meets the origin.
+Both moves contradict our choice. Enumerate $w=5$ or $6$ members
+of $V$ meeting $A\cup B$ and one another, enforcing these two
+requirements. Here $w\le v$ by the listed profiles. A candidate
+$Y$ pair must meet $V$ with both signs and $B$ with some sign.
+Find $u=11-w$ mutually separated such pairs, including at least
+$8-u$ weak ones. None exist.
+
+In both branches the only clique pruning besides size and indicated
+eligibility tests is the following: after removing $k-1$ independent
+sets from a candidate graph, every $k$-clique meets the remainder.
+Thus it suffices to branch on the remainder, retaining earlier
+removed vertices as candidates for later choices.
+
+
+This exhausts the involutions and finishes the proof of
+Theorem~\ref{thm:main}.
+
+\section*{Verification}
+The five companion programs use integer comparisons and
+finite sets. They require no search data files. Compile
+with GNU C++20 and run \texttt{Cyclic}, \texttt{FixedAxis},
+\texttt{Center}, \texttt{Outer 1}, \texttt{Outer 2} and
+\texttt{Negative}. The option \texttt{Cyclic -{}-seeds}
+prints the complete list of representatives, one constant
+and seven orbit generators per row. The tests for size $39$
+use Tomar's upper bound $a_4\le17$ as an input theorem,
+not as a separate step verified by these programs.
+
+The accompanying Lean files verify Lemma~\ref{lem:three} by the
+parity argument and verify the displayed $36$-word example.
+They do not formalize the symmetry searches or the
+four-dimensional bound.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Mergen}
+G.~Mergen, \emph{Agentic Information Theory},
+\href{https://github.com/gokhanmergen/agentic-information-theory/blob/85005a0db7a583c37608e858aaf448c5af6b8004/attempts/shannon-capacity-odd-cycle-complements/2026-12-14-codex-scheduled.md}{Shannon capacity of odd cycle complements},
+December 14, 2026, GitHub commit \texttt{85005a0db7a5}, Claim~1.
+\bibitem{Tomar}
+T.~S.~Tomar, \emph{Euclidean prices for tensors and graphs},
+\href{https://hexagonmath.org/pdf/2612.00226v5}{Hexagon preprint 2612.00226v5},
+2026, Section~9 and Question~10.7.
+\end{thebibliography}
+\end{document}

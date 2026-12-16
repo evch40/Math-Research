@@ -29,6 +29,12 @@ A second algorithm runs in **polynomial time for unrestricted budgets** and give
 
 For the distinct problem of minimizing the **largest** pairwise resistance, [a packing and hub algorithm](kirchhoff/diameter.md) gives a factor of 16 in polynomial time with exactly $k$ new links.
 
+## [Symmetry at the five-use bound for the complement of the seven-cycle](seven-symmetry/)
+
+A code attaining the known upper bound of 39 words would have to be completely asymmetric. Among codes with a nontrivial odd-order symmetry, the exact maximum is 36, with 297 inequivalent maximizers. The unrestricted maximum remains between 36 and 39. Five finite searches support the classification; Lean checks the elementary three-use theorem and a 36-word example.
+
+[Paper (PDF)](seven-symmetry/Symmetry.pdf) · [LaTeX](seven-symmetry/Symmetry.tex) · [Representatives](seven-symmetry/seeds.txt) · [Verification](seven-symmetry/) · [Lean](seven-symmetry/Lean/)
+
 ## [A coupled recurrence for the complement of the seven-cycle](seven-antihole/)
 
 For the zero-error channel with confusability graph $\overline{C_7}$, returning a residual symbol inside a joint code gives $\Theta(\overline{C_7})>2.055936965720$. This improves the growth rate of Mergen’s December 14 one-state construction. The lower bound, including its asymptotic passage, is verified in Lean. The exact capacity remains open.

@@ -29,6 +29,12 @@ A second algorithm runs in **polynomial time for unrestricted budgets** and give
 
 For the distinct problem of minimizing the **largest** pairwise resistance, [a packing and hub algorithm](kirchhoff/diameter.md) gives a factor of 16 in polynomial time with exactly $k$ new links.
 
+## [Alternating orientations of shortest odd cycles](shortest-cycles/)
+
+Every orientation of $\mathrm{KG}(11,4)$ has a nonalternating shortest odd cycle, answering [Almási and Simonyi, §5 Question 2](https://arxiv.org/pdf/2508.18487#page=20) negatively. The proof applies at every odd girth at least five. A separate argument gives negative Schrijver families, without a full classification.
+
+[Kneser and Schrijver graphs (PDF)](shortest-cycles/Shortest.pdf) · [Kneser theorem in Lean](shortest-cycles/Lean/KShortest.lean)
+
 ## [Kneser graphs and symmetric shifts](kneser-shifts/)
 
 The Kneser graph $\mathrm{KG}(n,k)$ maps into some symmetric shift graph exactly when $n\le 2k+1$. This answers [Almási and Simonyi, Question 1](https://arxiv.org/pdf/2508.18487#page=11), including $\mathrm{KG}(8,3)$. In particular every orientation of a four-chromatic Kneser graph contains an alternating odd cycle.

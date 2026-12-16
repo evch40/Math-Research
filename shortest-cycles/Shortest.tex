@@ -1,0 +1,363 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9.05in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Nonalternating shortest odd cycles in Kneser and Schrijver graphs},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\KG}{\mathrm{KG}}
+\newcommand{\SG}{\mathrm{SG}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\oddg}{\operatorname{og}}
+\title[Nonalternating shortest odd cycles]{Nonalternating shortest odd cycles in Kneser and Schrijver graphs}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Alm\'asi and Simonyi asked whether every Kneser graph admits an
+orientation making all its shortest odd cycles alternating. The
+answer is no. If $k=td+1$ with $t\ge1$ and $d\ge3$, every orientation
+of $\KG(2k+d,k)$ contains a directed three-edge path on a shortest
+odd cycle of length $2t+3$. In particular $\KG(11,4)$ is a
+counterexample. Moreover, for each $t\ge1$ this obstruction occurs
+already in the Schrijver subgraph whenever $k$ is sufficiently large
+and $n/k$ lies in a suitable one-sided interval immediately below
+$2+1/t$. We obtain these stable-set examples by extending partial
+two-colorings along even paths and encoding the two color classes
+in alternating positions of a cyclic ground set.
+\end{abstract}
+\maketitle
+
+\section{The shortest-cycle question}
+An orientation of an odd cycle is \emph{alternating} if exactly one
+vertex has both an incoming and an outgoing cycle edge. In particular,
+three consecutive edges directed along the cycle rule out
+alternation. We study the existence of orientations in which
+\emph{every shortest odd cycle} is alternating, rather than the
+different problem of avoiding alternating odd cycles altogether.
+
+The Kneser graph $\KG(n,k)$ has the $k$-subsets of $[n]$ as vertices,
+with disjoint sets adjacent. Its Schrijver subgraph $\SG(n,k)$ is
+induced by the sets containing no two cyclically consecutive elements.
+Alm\'asi and Simonyi \cite[Theorem~19]{AS} proved that all shortest
+odd cycles can be made alternating in $\KG(2k+d,k)$ when $d$ divides
+$k$. They also established this property for Schrijver graphs of
+chromatic number at most four \cite[Theorem~20]{AS}. We answer
+their general Kneser question \cite[Section~5, Question~2]{AS} and
+give families of negative instances for their Schrijver classification
+problem \cite[Section~5, Question~3]{AS}.
+
+\begin{theorem}\label{kg}
+Let $t\ge1$, $d\ge3$ and $k=td+1$. In every orientation of
+$\KG(2k+d,k)$ there is a shortest odd cycle of length $2t+3$
+containing three consecutive edges directed along the cycle.
+\end{theorem}
+
+\begin{theorem}\label{sg}
+For each integer $t\ge1$ there exist $\delta_t>0$ and $K_t$ such
+that if $k\ge K_t$ and
+\[
+                2+\frac1t-\delta_t\le\frac nk<2+\frac1t,
+\]
+then in every orientation of $\SG(n,k)$ there is a shortest odd
+cycle of length $2t+3$ containing three consecutive edges directed
+along the cycle. The same conclusion holds in $\KG(n,k)$.
+\end{theorem}
+
+For example, for every fixed $t\ge1$ the second theorem applies
+to $k=td+1$ and all sufficiently large $d$. At the endpoint
+$k=td$ the odd girth drops by two, and the divisibility result
+of \cite{AS} applies instead. The second theorem is an existence
+result; we make no claim that its interval is optimal or that it
+classifies all Schrijver graphs.
+
+\section{The elementary Kneser obstruction}
+Write $\oddg(G)$ for the minimum length of an odd cycle in a graph
+$G$, with value infinity in a bipartite graph. We use the following
+distance facts, including the lower bound from the usual Kneser
+odd-girth formula.
+
+\begin{lemma}\label{walk}
+In $\KG(2k+d,k)$ with $d>0$, two vertices $A,D$ can be joined by
+a walk of length $2s$ if and only if $|A\setminus D|\le sd$. Thus
+\[
+                    \oddg(\KG(2k+d,k))\ge 2\lceil k/d\rceil+1 .
+\]
+\end{lemma}
+\begin{proof}
+Two $k$-sets have a common disjoint $k$-set precisely when their
+union has size at most $k+d$. Hence two steps change at most
+$d$ elements, and conversely any such change can be made in two
+steps. Partition the required replacements into $s$ batches of
+at most $d$ each, allowing empty batches. Removing one edge of an
+odd cycle leaves an even walk joining disjoint $k$-sets, which
+gives the bound.
+\end{proof}
+
+Any closed odd walk of length at most the odd girth is a shortest
+odd cycle: a repeated vertex other than the closing repetition would
+split it into two shorter closed walks, one odd.
+
+\begin{proof}[Proof of Theorem~\ref{kg}]
+Suppose the desired cycle does not exist. Since $k=td+1$, a directed
+path $A\to B\to C\to D$ with $A\cap D\ne\varnothing$ would
+close by Lemma~\ref{walk} to an odd walk of length $2t+3$.
+The odd-girth bound makes this a shortest odd cycle. It follows
+that every such directed path has disjoint ends.
+
+For a vertex $B$, let $I(B)$ be the union of its incoming neighbors
+as subsets of $[2k+d]$, and define $O(B)$ analogously for outgoing
+neighbors. At least one of $I(B),O(B)$ is the entire complement of
+$B$. Indeed, if an element were missing from each, a disjoint
+$k$-set containing both missing elements would be neither an incoming
+nor an outgoing neighbor.
+
+Suppose $I(B)$ is the full complement and $B\to C$. If $C\to D$,
+then $D\ne B$, so choose $a\in D\setminus B$. Some $A\to B$
+contains $a$, giving a directed path with intersecting ends. Its
+four vertices are distinct because there are no triangles and
+an edge cannot be oriented both ways. Consequently $C$ is a sink.
+The vertices with full incoming union therefore induce a bipartite
+graph: every edge runs from a nonsink to a sink. Reversing all arcs
+gives the analogous assertion for vertices with full outgoing union.
+These two classes cover the graph, so it is four-colorable. This
+contradicts the Kneser chromatic number $d+2\ge5$ \cite{Lovasz}.
+\end{proof}
+
+\section{A sparse graph admitting frequent partial two-colorings}
+The argument for Theorem~\ref{kg} uses arbitrary $k$-sets in the
+complement of a vertex, which need not be cyclically stable. We
+instead construct a fixed obstruction that maps into the desired
+Schrijver graphs.
+
+A \emph{partial two-coloring} assigns signs $+$ and $-$ to some
+vertices, with opposite signs at adjacent assigned vertices. Others
+are called omitted. All graphs and all distributions used below
+are finite; the probabilities can be taken rational.
+
+\begin{lemma}\label{base}
+For every $\eps>0$ there is a finite graph $H$ with
+\[
+        \chi(H)\ge4,\qquad \Delta(H)\le128,\qquad
+        H\text{ containing no triangle or four-cycle},
+\]
+and a random partial two-coloring of $H$ omitting each fixed vertex
+with probability at most $\eps$.
+\end{lemma}
+\begin{proof}
+We give the details of the two ingredients: a projective
+quadrangulation as in the setting of Youngs \cite{Youngs}, and a
+bounded-degree version of the sparse homomorphism construction
+(cf.\ Ne\v{s}et\v{r}il and Zhu \cite{NZ}).
+
+\smallskip
+\noindent\emph{A grid with rare omissions.}
+Take an odd integer $m\ge3$. On the boundary of the cube
+$[-m,m]^3$ use the vertices with all three coordinates in
+$\{-m,-m+2,\ldots,m\}$, joining vertices that differ by two
+in one coordinate and agree in the others. Identify antipodal
+vertices to form $G$. No edge becomes a loop, and its maximum
+degree is at most four.
+
+Suppose $G$ is three-colorable. Lift the coloring to the cube
+boundary with values in $\mathbb Z/3\mathbb Z$. On each directed
+grid edge record the unique $\pm1$ representing the color difference.
+The sum around a unit grid square is even, divisible by three,
+and at most four in absolute value, hence zero. Every closed walk has
+sum zero: one can split at repeated vertices, and for a simple cycle
+sum the boundaries of the squares on one side of it on the sphere.
+The increments thus give the differences of an integer height
+function $f$. Antipodal symmetry of the lifted coloring implies
+that $f(-v)-f(v)$ is constant; applying the involution twice forces
+the constant to vanish. But the parity of $f$ changes on each
+edge, as does that of
+\[
+                    b(v)=\sum_{i=1}^3 (v_i+m)/2 .
+\]
+The latter parity reverses at the antipode, since $b(v)+b(-v)=3m$
+is odd. This is a contradiction.
+
+Choose $z$ uniformly from the integer points of $[-m,m]^3$.
+Omit $[v]$ when $|v\cdot z|\le m$ and otherwise use sign
+\[
+                    (-1)^{b(v)}\operatorname{sgn}(v\cdot z).
+\]
+The sign is well-defined under the antipodal identification. Adjacent
+retained vertices in the grid have dot products differing by at
+most $2m$, hence of the same sign, so their assigned signs differ.
+One coordinate of $v$ has absolute value $m$; conditional on the
+other two coordinates of $z$, at most three choices for the remaining
+coordinate cause omission. Take $m$ so large that $3/(2m+1)\le\eps$.
+
+\smallskip
+\noindent\emph{Eliminating short cycles.}
+For this fixed $G$, replace every vertex by an independent part
+of size $N$, with $N$ divisible by four. Across each original edge
+put the union of 32 independent uniform perfect matchings, independently
+for different edges as well. Ignore multiple edges. The degree is at
+most $4\cdot32$.
+
+With probability tending to one, across each base edge every two
+subsets of the corresponding parts of size $N/4$ have an edge between
+them. For fixed subsets, a random matching misses with probability
+at most $(1-1/4)^{N/4}\le\exp(-N/16)$. Taking 32 matchings and
+summing over at most $4^N$ choices per base edge proves the assertion.
+
+The expected number of cycles of lengths three and four is bounded
+independently of $N$. For a length $a\in\{3,4\}$ there are at most
+$(|V(G)|N)^a$ ordered choices of distinct vertices, and at most
+$32^a$ choices of matchings witnessing their edges. A prescribed
+matching with $b$ distinct required edges has probability zero if
+inconsistent and otherwise $1/(N(N-1)\cdots(N-b+1))$. Independence
+therefore bounds the probability for fixed witnesses by
+$(N-3)^{-a}$. By Markov's inequality, we may fix an outcome with
+the large-subsets property and fewer than $N/4$ such cycles.
+Delete one vertex per short cycle, leaving a graph $H$. More than
+$3N/4$ vertices remain in every part. A proper three-coloring of
+$H$ would give a proper three-coloring of $G$ by choosing a most
+frequent color in each part. Indeed, equal chosen colors across
+a base edge would contradict the large-subsets property. Finally,
+the projection $H\to G$ pulls back the required partial coloring
+with the same omission bounds.
+\end{proof}
+
+\section{Repairing the endpoints of three-edge paths}
+Fix $t\ge1$ and write $q=1/(2t+1)$. For a graph $H$ as in
+Lemma~\ref{base}, construct $F$ by retaining $H$ and adjoining
+to each simple three-edge path a new path of length $2t$ joining
+its endpoints. One copy per path up to reversal suffices. All
+the new internal vertices are distinct and outside $H$. The
+endpoints of each such path are nonadjacent in $H$, since $H$
+has no four-cycle.
+
+\begin{lemma}\label{repair}
+The graph $H$ can be chosen so that $F$ admits a random partial
+two-coloring omitting each vertex with probability strictly less
+than $q$.
+\end{lemma}
+\begin{proof}
+Choose a rational $p$ with $0<p<q$ sufficiently close to $q$ that
+\begin{equation}\label{slack}
+       (1-2p)\bigl(1-(2p)^{128}\bigr)<1-2q .
+\end{equation}
+This is possible by strict inequality at $p=q$. Then choose
+$\eps>0$ small enough that
+\[
+         p+\eps<q,\qquad 4\eps+(1-2p)\bigl(1-(2p)^{128}\bigr)<1-2q .
+\]
+Take $H$ and an initial partial two-coloring from Lemma~\ref{base}.
+
+Choose one of the two sign classes uniformly. In that class omit
+each vertex independently with probability $2p$. In the other
+class reverse the sign of every vertex that has become isolated,
+including any that was already isolated in the assigned subgraph.
+This remains a partial two-coloring. Each original vertex is now
+omitted with probability at most $\eps+p<q$.
+
+Fix one original three-edge path. Except on an event of probability
+at most $4\eps$, all four vertices were initially assigned.
+Conditional on any such initial coloring and either choice of class,
+one endpoint $a$ is in the class subject to new omissions and the
+other endpoint $b$ is not. They can finish with opposite assigned
+signs only if $a$ survives and $b$ does not flip. The first event
+has probability $1-2p$. The second has probability at most
+$1-(2p)^{128}$, since omitting all initially assigned neighbors
+of $b$ forces it to flip. These events are independent: $a$ is
+not a neighbor of $b$. Thus the probability that the endpoints
+remain assigned with opposite signs is less than
+\[
+                       1-2q=(2t-1)q .
+\]
+
+On the new even path between these endpoints, color all internal
+vertices alternately whenever this is compatible with the assigned
+ends, that is, unless both ends are assigned opposite signs. In
+the exceptional case omit one uniformly random internal vertex
+and color each of the remaining pieces alternately. Each new
+vertex has omission probability less than $(2t-1)q/(2t-1)=q$.
+The extensions are compatible since the internal vertices of
+different paths are distinct and have no other incident edges.
+\end{proof}
+
+The strict improvement in \eqref{slack} is important. Omitting
+vertices on one side without flipping isolated vertices would only
+give the factor $1-2p$, which exceeds $1-2q$.
+
+\begin{lemma}\label{code}
+Let $F$ be a finite graph admitting a rational distribution of
+partial two-colorings omitting each vertex with probability less
+than $q$. For some $\rho<2/(1-q)$ and all sufficiently large $k$,
+\[
+                       n/k\ge\rho \quad\Longrightarrow\quad
+                       F\longrightarrow\SG(n,k).
+\]
+\end{lemma}
+\begin{proof}
+Use a common denominator to list the two-colorings as equally
+likely outcomes $(A_i,B_i)$, $1\le i\le M$. Each is a pair of
+disjoint independent sets. Let $L$ be the minimum number of
+outcomes assigning a fixed vertex, so $L>(1-q)M$.
+
+Form a cyclic list of columns by writing $A_i,B_i$ alternately
+$R$ times for each $i$, followed by one empty column before the
+next block. The final block also ends with an empty column. Each
+vertex occurs at least $RL$ times, never consecutively, and
+adjacent vertices never occur in the same column. Fix $R$ so large
+that
+\[
+          \rho_0=\frac{(2R+1)M}{RL}<\frac{2}{1-q},
+          \qquad\text{and choose}\quad \rho_0<\rho<\frac{2}{1-q}.
+\]
+For sufficiently large $k$, concatenate $\lceil k/(RL)\rceil$
+copies. The resulting number of positions is at most
+$\rho_0 k+(2R+1)M\le\rho k$. Pad with empty columns to reach
+$n$ and choose any $k$ occurrences per vertex. These cyclically
+stable sets give the required homomorphism.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sg}]
+Use Lemmas~\ref{repair} and~\ref{code}, noting that
+$2/(1-q)=2+1/t$. Take $\delta_t>0$ small enough that
+$2+1/t-\delta_t\ge\rho$ and $2+1/t-\delta_t>2+1/(t+1)$.
+Increase $K_t$ if needed so the construction applies. The odd
+girth of both target graphs is at least $2t+3$ by Lemma~\ref{walk}.
+
+Pull any orientation of $\SG(n,k)$ back to $H$ through the
+homomorphism from $F$. There must be a directed three-edge path
+in $H$. Indeed, otherwise vertices with both incoming and outgoing
+edges would form an independent set: an edge between them extends
+at both ends to a directed path since $H$ has no triangle. The
+remaining vertices split into sources and sinks, with isolated
+vertices assigned arbitrarily. This would give a three-coloring
+of $H$.
+
+Close this directed path by its added even path in $F$. The image
+is a closed odd walk of length $2t+3$. It is necessarily a shortest
+odd cycle, so in particular its three directed edges survive as
+three consecutive edges of that cycle. Finally, every orientation
+of $\KG(n,k)$ restricts to the Schrijver subgraph, and the same
+cycle is shortest in both graphs.
+\end{proof}
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{AS} N. Alm\'asi and G. Simonyi,
+\emph{Alternating odd cycles and orientations of Kneser-like graphs},
+\href{https://arxiv.org/abs/2508.18487}{arXiv:2508.18487} (2025).
+\bibitem{Lovasz} L. Lov\'asz, \emph{Kneser's conjecture, chromatic
+number, and homotopy}, J. Combin. Theory Ser. A \textbf{25} (1978),
+319--324.
+\bibitem{NZ} J. Ne\v{s}et\v{r}il and X. Zhu,
+\emph{On sparse graphs with given colorings and homomorphisms},
+J. Combin. Theory Ser. B \textbf{90} (2004), 161--172.
+\bibitem{Youngs} D. A. Youngs, \emph{4-chromatic projective graphs},
+J. Graph Theory \textbf{21} (1996), 219--227.
+\end{thebibliography}
+\end{document}

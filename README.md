@@ -53,6 +53,12 @@ For four complements of odd cycles of lengths at least seven, a seventeenth zero
 
 [Paper (PDF)](odd-products/MixedAntiholes.pdf) · [LaTeX](odd-products/MixedAntiholes.tex) · [Exact checks](odd-products/#verification) · [Lean](odd-products/MixedAntiholes.lean)
 
+## [Zeros of Hermite-window spectrograms and higher Landau levels](hermite-windows/)
+
+Every nonzero square-integrable signal on the line has a short-time Fourier zero for every Hermite window of positive index. Equivalently, every square-integrable eigenfunction in a higher planar Landau level has a zero. For finite Hermite sums the paper also covers two arbitrary quadratics and separated clusters of Bargmann roots. The general [Gröchenig–Jaming–Malinnikova conjecture](https://doi.org/10.1007/s13163-019-00335-w) remains open.
+
+[Paper (PDF)](hermite-windows/HermiteWindows.pdf) · [LaTeX](hermite-windows/HermiteWindows.tex) · [Lean: magnetic current and covariance estimates](hermite-windows/MagneticCurrent.lean)
+
 ## [Two binary homodyne settings for quantum non-Gaussianity](two-bins/)
 
 Every finite-energy non-Gaussian pure state of finitely many modes admits a strict witness against all Gaussian mixtures, with no energy bound on the alternatives. Two target-dependent conjugate settings suffice, with one deterministic bit per joint outcome. One setting cannot give a positive margin, and no fixed conjugate pair works for all inputs.

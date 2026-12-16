@@ -1,0 +1,477 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.0in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Zeros of Hermite-window spectrograms and higher Landau levels},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\pa}{\partial}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\w}{\operatorname{wind}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\pos}{\operatorname{Re}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\st}{\mathcal S}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\LW}{\mathcal L}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\supp}{\operatorname{supp}}
+\title[Hermite windows and higher Landau levels]{Zeros of Hermite-window spectrograms\\ and higher Landau levels}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+The short-time Fourier transform with any Hermite window of positive
+index has a zero for every nonzero square-integrable signal on the
+line. Equivalently, every square-integrable eigenfunction in a higher
+planar Landau level vanishes somewhere. At equal polynomial degrees,
+a finite zero set contains defects of both signs. The proof compares
+a magnetic current with the centered covariance of the signal and
+uses a positive ground state to exclude equality. For two arbitrary
+finite Hermite sums we also prove existence of a zero at degree two
+and for separated clusters of nearby Bargmann roots in one input.
+The general equal-degree problem remains open.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}
+Write $Q=s$, $P=-\ii\pa_s$ and let $h_j$ denote the normalized
+real Hermite functions for $Q^2+P^2$, with
+$h_0(s)=\pi^{-1/4}e^{-s^2/2}$ and positive leading coefficients.
+Consider
+\[
+ V_g f(X,\Xi)=\int_\R f(s)\overline{g(s-X)}e^{-\ii\Xi s}\,ds.
+\]
+Gr\"ochenig, Jaming and Malinnikova \cite[\S\S1,6]{GJM}
+conjectured that for finite Hermite sums a zero is unavoidable
+unless both inputs are multiples of $h_0$. Their results include
+unequal highest indices and the first-degree case. The corresponding
+question for arbitrary pairs in $L^2(\R)$ has quite different
+behavior: their paper gives non-Gaussian zero-free pairs. We allow an
+arbitrary signal but first specify the window.
+
+\begin{theorem}\label{main}
+If $n\ge1$ and $0\ne f\in L^2(\R)$, then $V_{h_n} f$ vanishes
+somewhere. The same is true if the Bargmann polynomial of the window
+is a nonzero multiple of $(z-c)^n$, $c\in\C$. Translations,
+modulations and metaplectic transformations of any such window
+are allowed.
+\end{theorem}
+
+Zeros are unchanged by taking the absolute square. Also,
+\[
+ \int_\R f(X+t/2)\overline{g(X-t/2)}e^{-\ii\Xi t}\,dt
+ =2e^{2\ii X\Xi} V_{Ig}f(2X,2\Xi),\qquad Ig(s)=g(-s),
+\]
+so the assertion holds for the cross-Wigner distribution as well.
+The extension by covariance follows because changing the window by
+a time-frequency shift translates the modulus, while simultaneous
+metaplectic action on both inputs changes phase-space coordinates by
+an invertible linear map. In particular, for a tensor product window
+in several dimensions, a single factor as in Theorem~\ref{main}
+suffices: hold the other shift and frequency parameters fixed and
+take the partial inner product in those variables. The resulting
+one-dimensional signal is in $L^2$ by Cauchy--Schwarz, and a zero
+partial signal is harmless.
+
+\begin{corollary}\label{lan}
+For the operator
+\[
+ \LW=(-\ii\pa_x+y)^2+(-\ii\pa_y-x)^2
+\]
+on the plane every nonzero $L^2$ eigenfunction at $4n+2$, $n\ge1$,
+has a zero. In the lowest level the nowhere-zero eigenfunctions
+are exactly
+$e^{-|z|^2/2+a z^2/2+bz+c}$, $z=x+\ii y$, $|a|<1$.
+\end{corollary}
+
+We prove a signed version in Theorem~\ref{balance}. The last two
+sections address the finite-sum conjecture without imposing a
+one-root condition: they cover degree two and, for each degree,
+open families allowing arbitrarily tight clusters and repeated roots.
+
+\section{The Landau representation and the index at infinity}
+Consider the unitary change of variables and partial Fourier transform
+\[
+ \UU(f\otimes h)(x,y)=\frac1{\sqrt{2\pi}}\int_\R e^{\ii yt}
+ f\big((x+t)/\sqrt2\big)h\big((x-t)/\sqrt2\big)\,dt .
+\]
+For $h=\overline{Ig}$ this is
+$\pi^{-1/2}e^{-\ii xy}V_g f(\sqrt2x,-\sqrt2y)$.
+Under $\UU$, the position-momentum pairs of the first and second
+factors, respectively, become
+\begin{equation}\label{pairs}
+ (Q_b,P_b)=\tfrac1{\sqrt2}(x+p_y,p_x-y),\qquad
+ (Q_a,P_a)=\tfrac1{\sqrt2}(x-p_y,p_x+y),
+ \quad p_j=-\ii\pa_j.
+\end{equation}
+Thus $\LW=2(Q_a^2+P_a^2)$. These identities hold on the Schwartz
+space; expansion in the Hermite basis of the second factor gives the
+eigenspaces, even if the equation is initially distributional.
+
+Normalize $\|f\|_2=1$. Put
+$F=\B f$, where $\B h_k=z^k/\sqrt{k!}$, so that
+$\int |F|^2 e^{-|z|^2}\,dx\,dy=\pi$ and $|F(z)|\le e^{|z|^2/2}$.
+Writing $\pa_z=(\pa_x-\ii\pa_y)/2$ gives
+\begin{equation}\label{psi}
+ \psi_j=\UU(f\otimes h_j)=\frac{e^{-|z|^2/2}}{\sqrt{\pi j!}}
+  (\bar z-\pa_z)^j F(z).
+\end{equation}
+Indeed $\UU(h_0\otimes h_0)=\pi^{-1/2}e^{-|z|^2/2}$; the two
+creation operators are $z/2-\pa_{\bar z}$ and $\bar z/2-\pa_z$.
+The formula extends by local uniform convergence of entire functions
+and their derivatives. In particular $\psi_j$ uses its smooth
+representative. This proves the equivalence for the higher levels in
+Corollary~\ref{lan}; the lowest-level assertion follows by Hadamard
+factorization and the Fock norm.
+
+For a nonzero polynomial $D$ of degree $n$, define
+\[
+ \mathcal P_D F=D(\bar z-\pa_z)F.
+\]
+When $D=\B(\overline{Ig})$ is a polynomial this gives the polynomial
+or polyanalytic factor of the transform above.
+
+\begin{lemma}\label{red}
+If the zeros of $\mathcal P_D F$ are bounded, then
+\begin{equation}\label{class}
+ F(z)=e^{a z^2/2+bz+c}P_0(z),\qquad |a|<1,\qquad
+ 0\ne P_0\in\C[z].
+\end{equation}
+Writing $m=\deg P_0$, the winding on every sufficiently large
+counterclockwise circle is $m-n$. Conversely \eqref{class} implies
+boundedness of the zero set, which is real algebraic.
+\end{lemma}
+\begin{proof}
+This is the reduction of \cite[Theorem 6.1 and Proposition 6.2]{GJM},
+with the index made explicit. Balk's theorem \cite{Balk} factors
+$\mathcal P_D F$ as $e^H$ times a polynomial in $z,\bar z$, for $H$
+entire. Comparing highest powers of $\bar z$ gives $F=e^H P_0$.
+Hadamard factorization gives \eqref{class}, with $|a|<1$ required
+by integrability, also in the borderline case by integration along
+the flat direction. Removing the exponential from $\mathcal P_D F$
+leaves a polynomial whose highest homogeneous part is a nonzero
+constant times
+\[
+ z^m(\bar z-a z)^n.
+\]
+It is nonzero on the unit circle. Homotopy to $a=0$ gives the index
+and the converse.
+\end{proof}
+
+Under \eqref{class} the signal $f$ is a polynomial of degree $m$
+times a decaying generalized Gaussian. Indeed the Bargmann integral
+kernel is $\pi^{-1/4}\exp(-s^2/2+\sqrt2sz-z^2/2)$; completing the
+square maps $e^{-A s^2/2+B s}$ to a nonzero constant times the
+exponential in \eqref{class}, where $A=(1-a)/(1+a)$ and
+$B=b(1+A)/\sqrt2$. Differentiation in $B$ gives a triangular
+map on polynomials with nonzero diagonal.
+
+\begin{lemma}\label{cov}
+Let $V$ be the real centered covariance matrix of $(Q,P)$ in $f$
+(symmetrized products). Under \eqref{class},
+$\det V\le(m+1/2)^2$.
+\end{lemma}
+\begin{proof}
+Translations, modulations, quadratic phase factors and unitary
+dilations remove the linear term and normalize the Gaussian to $h_0$.
+Their affine action on $(Q,P)$ has linear part of determinant one.
+The resulting state involves only $h_0,\ldots,h_m$, so the trace of
+its centered covariance is at most $\langle Q^2+P^2\rangle\le2m+1$.
+Apply the arithmetic-geometric mean inequality to the two eigenvalues.
+\end{proof}
+
+\section{Magnetic current and signed zeros}
+We work in the orientation of $z=x+\ii y$ in \eqref{psi}.
+At an isolated zero $v$ of $\psi_n$ let $d_v$ be its local winding,
+with no simplicity assumption. Write $\rho_j=|\psi_j|^2$ and
+$\lambda=n+1/2$.
+
+\begin{theorem}\label{balance}
+Suppose $n\ge1$ and the zero set of $\psi_n$ is finite, possibly
+empty. Then \eqref{class} holds and
+\begin{equation}\label{ine}
+ \sum_v d_v=m-n,\qquad
+ \pi\sum_v d_v\sum_{j=0}^{n-1}\rho_j(v)
+ <\frac{\det V-\lambda^2}{\operatorname{tr}V+2\lambda}.
+\end{equation}
+In particular, if $m=n$, there are zeros of both positive and
+negative local winding.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{red} gives the first assertion and, by additivity of
+winding, the first identity. For the second inequality we may
+assume the first mode is centered and $V=\operatorname{diag}(v_1,v_2)$.
+Indeed, a displacement of the first mode translates all $\psi_j$
+by the same vector up to smooth phases, by the defining integral.
+A rotation of the $(x,y)$ plane rotates $(Q_b,P_b)$ and
+$(Q_a,P_a)$ in opposite senses by \eqref{pairs}; the second mode
+$h_j$ changes only by a constant phase. These operations preserve
+the weighted index sum and the two covariance invariants.
+
+Let $A=(-y,x)$, let $D$ denote the plane with the finitely many
+zeros removed, and write $s=\nabla\arg\psi_n$ locally on $D$.
+This vector field is global even if the phase is not. Its energy
+$E=\int_D\rho_n|s|^2$ is finite since
+$\rho_n|s|^2\le|\nabla\psi_n|^2$. In complex notation the current
+$J=\rho_n(s-A)$ has a particularly useful stream function:
+\begin{equation}\label{stream}
+ J_x+\ii J_y=2\ii\pa_{\bar z}\tau,\qquad
+ \tau=\tfrac12\rho_n+\sum_{j<n}\rho_j .
+\end{equation}
+In fact
+$\pa_{\bar z}\rho_j=\sqrt j\,\psi_{j-1}\bar\psi_j-
+\sqrt{j+1}\,\psi_j\bar\psi_{j+1}$, omitting the first term at zero,
+by the ladder identities. The expression
+$\ii\pa_{\bar z}\rho_n-2\ii\sqrt n\,\psi_{n-1}\bar\psi_n$
+is both sides of \eqref{stream}.
+
+Integrate $\pa_x(\tau s_y)-\pa_y(\tau s_x)=J\cdot s$
+on a large disk with small circular holes. This gives
+\begin{equation}\label{Stokes}
+ E-\int\rho_n A\cdot s=-2\pi\sum_v d_v\tau(v).
+\end{equation}
+For clarity, the phase variation on small circles around a zero
+is bounded independently of their radii. Indeed $\psi_n$ is a
+polynomial in $z,\bar z$ times a Gaussian exponential; on a circle
+the polynomial is Laurent of bounded degree. After factoring,
+each linear factor on the unit circle avoiding zero contributes
+at most $2\pi$ of absolute angular variation, as does a single
+monomial of degree $\pm1$. Thus one may replace $\tau$ by
+$\tau(v)$ in the limit. On circles of radius $R$ the exponential
+adds $O(1+R^2)$ variation, harmless by Gaussian decay. All volume
+integrals are absolutely convergent.
+
+Set $L=v_1+v_2$ and $B=(y,x)$. From \eqref{pairs} and the product
+state, using $\langle Q_a^2\rangle=\langle P_a^2\rangle=\lambda$,
+\begin{equation}\label{mom}
+ \int\rho_n A\cdot s=\tfrac12(L-2\lambda),\quad
+ \int\rho_n B\cdot s=\tfrac12(v_1-v_2),\quad
+ \int\rho_n |B|^2=\tfrac12(L+2\lambda).
+\end{equation}
+For instance, the first two are the expectations of
+$xp_y-yp_x$ and $yp_x+xp_y$. By Cauchy--Schwarz,
+$E\ge(v_1-v_2)^2/[2(L+2\lambda)]$. Substitution into
+\eqref{Stokes} gives \eqref{ine} with a weak inequality.
+
+Equality would require $s=\kappa B$ on $D$, with
+$\kappa=(v_1-v_2)/(L+2\lambda)$ of modulus less than one.
+Since $D$ is connected, $\psi_n$ is, up to constant phase,
+$e^{\ii\kappa xy}u$ with $u=|\psi_n|$. This representation extends
+by continuity, and in particular $u$ is smooth and Schwartz by
+removing the phase. The real part of the equation
+$\LW\psi_n=4\lambda\psi_n$ after this phase change gives
+\[
+ [-\Delta+(1-\kappa)^2 x^2+(1+\kappa)^2 y^2]u=4\lambda u .
+\]
+The positive Gaussian $\exp(-((1-\kappa)x^2+(1+\kappa)y^2)/2)$
+has eigenvalue $2$ for this oscillator and has strictly positive
+inner product with $u$. Hence $4\lambda=2$, impossible.
+This proves strictness. For $m=n$ the right side of \eqref{ine}
+is nonpositive by Lemma~\ref{cov}, while the total index is zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+An empty zero set forces $m=n$ and contradicts
+Theorem~\ref{balance}. More generally, up to a nonzero factor
+the one-root window gives $D(w)=(w-d)^n$, and
+\[
+ D(\bar z-\pa_z)F=e^{-dz}(\bar z-\pa_z)^n(e^{dz}F).
+\]
+If the zero set is bounded, Lemma~\ref{red} ensures $e^{dz}F$
+still belongs to Fock space with the same polynomial degree.
+Apply the result already proved. In fact its two-sign conclusion
+for finite zero sets at equal degrees also transfers.
+\end{proof}
+
+\begin{remark}
+For existence alone the current argument can be shortened. With
+no zeros there is a global smooth phase, and the imaginary part of
+the magnetic equation gives $\operatorname{div}J=0$. Testing
+against the phase gives \eqref{Stokes} with zero right side.
+One may first clip the phase smoothly, take spatial cutoffs to
+infinity using $J\in L^1$, and then remove the clipping using the
+finite phase energy.
+\end{remark}
+
+\section{Two finite sums: the quadratic case}
+Write the finite-sum expression as the sesquilinear polynomial
+\begin{equation}\label{cross}
+ C(P,Q)(z)=\sum_{k\ge0}\frac{(-1)^k}{k!}
+ P^{(k)}(z)\overline{Q^{(k)}(z)},\qquad W_P=C(P,P).
+\end{equation}
+Here $P=\B f$ and $Q=\B(Ig)$ for the short-time transform,
+or $Q=\B g$ for the cross-Wigner distribution. Formula
+\eqref{cross} follows by expanding $D(\bar z-\pa_z)P$.
+Translations and rotations of the variable in both polynomials
+act by the same change of variable in $C$.
+
+\begin{theorem}\label{quad}
+For nonzero polynomials $P,Q$ of degree two, $C(P,Q)$ has a zero.
+\end{theorem}
+\begin{proof}
+Scale both to be monic. By centering and rotating we can assume
+$P=z^2+c$, $c\ge0$. Put $Q=P+R$, $\deg R\le1$.
+On $W_P=0$ one has $C(P,Q)=C(P,R)$.
+We use a simple oval in this set on which $P$ is nonzero.
+For $R=b(z-a)$, $b\ne0$, the restriction is
+\[
+ C(P,R)=\bar b P\,\overline{S-a},\qquad
+ S=z-\frac{2\bar z}{\bar P}.
+\]
+For $R$ constant it is simply $\bar R P$.
+With $t=|z|^2$, $z=\sqrt t\,e^{\ii\theta}=x+\ii y$,
+\[
+ W_P=t^2-2(2-c\cos 2\theta)t+c^2+2,
+ \qquad
+ S=x\frac{t-c-1}{2t-1}+\ii y\frac{t+c-1}{2t-1}
+ \quad (W_P=0,\ P\ne0).
+\]
+
+If $0\le c<1/2$, take the outer oval
+$t=A+\sqrt{A^2-c^2-2}$ with $A=2-c\cos2\theta$.
+Its minimum $2-c+\sqrt{2-4c}$ exceeds $1+c$, so $P$ winds
+twice on the positively oriented oval. The map $S$ takes each
+open quadrant into itself, has the two axial reflection symmetries
+and is injective there on the oval: in the first quadrant $t$ is
+nondecreasing with $\theta$, $y$ strictly increases, and the
+positive factor $(t+c-1)/(2t-1)$ is increasing in $t$.
+Thus the image is a simple closed curve. If $S-a$ avoids zero,
+its winding has absolute value at most one, so $C(P,Q)$ has
+nonzero winding and must vanish inside. The constant case is
+immediate, including $R=0$.
+
+For $c>1/2$, the condition $A\ge\sqrt{c^2+2}$ gives two disjoint
+closed angular intervals about $\pi/2$ and $3\pi/2$. On each,
+the positive roots $A\pm\sqrt{A^2-c^2-2}$ meet just at the two
+ends, forming one oval. Each encloses one root of $P$, since
+$W_P(\pm\ii\sqrt c)=2-4c<0$. On both,
+$t\ge 2+c-\sqrt{4c+2}>1/2$ and $t+c-1>0$.
+Hence $\im S$ has the sign of $y$. Choose the oval in the half-plane
+opposite to $a$, either one if $a$ is real. Then $S-a$ winds zero
+times whereas $P$ winds once. Again a zero follows, and the
+constant case needs only one oval. Finally $c=1/2$ follows by
+a limit with $R$ fixed, since the leading term $|z|^4$ keeps the
+zeros in a common compact set for bounded $c$.
+\end{proof}
+
+\section{Separated clusters}
+The next result allows arbitrary degree and no separation
+requirement on the second input. Distances refer to the
+Bargmann variable, not the position wavefunction.
+
+\begin{theorem}\label{clust}
+For each $n\ge1$ there are $\eps_n>0$ and $L_n<\infty$ with the
+following property. Let $P,Q$ have degree $n$. If the roots of $P$,
+with multiplicities, can be partitioned into clusters of diameter
+at most $\eps_n$, with distinct clusters at distance at least $L_n$,
+then $C(P,Q)$ has a zero.
+\end{theorem}
+\begin{proof}
+Suppose otherwise and take monic counterexamples with diameters
+tending to zero and intercluster distances tending to infinity.
+Pass to a subsequence with fixed cluster sizes, suppressing the
+sequence index. Write
+\[
+ P(z)=\prod_i P_i(z-a_i),\qquad
+ \frac{R(z)}{P(z)}=\sum_i\frac{B_i(z-a_i)}{P_i(z-a_i)},
+ \qquad R=Q-P,
+\]
+where $a_i$ is a chosen root in cluster $i$, $P_i$ is monic
+of degree $m_i$ and $\deg B_i<m_i$. This is partial fractions
+for coprime blocks, so repeated roots cause no problem. Near the
+$i$th cluster divide $P(a_i+u)$ by
+$M_i=\prod_{j\ne i}P_j(a_i-a_j)$. The resulting polynomial
+converges coefficientwise to $u^{m_i}$.
+
+We record the local zero curve for any sequence of such normalized
+polynomials $p\to u^m$, $m\ge1$. In polar coordinates write
+$u=s\zeta$, $\bar u=s/\zeta$, $|\zeta|=1$. Substitution into
+$W_p$ is holomorphic in the two independent variables $s,\zeta$
+for $\zeta\ne0$. The limit is
+\[
+ W_{u^m}=(-1)^m m! L_m(s^2),\qquad
+ L_m(t)=\sum_{j=0}^m\binom mj\frac{(-t)^j}{j!}.
+\]
+The zeros of $L_m$ are simple and positive: its Rodrigues
+formula $L_m=e^t(d/dt)^m(t^me^{-t})/m!$ gives orthogonality
+to all lower powers on $(0,\infty)$ with weight $e^{-t}$, and
+multiplication by the polynomial of its sign changes proves the
+claim. Let $r^2$ be the largest zero. A small disk about $r$
+contains just one simple zero of the limiting expression in $s$.
+Uniform Rouch\'e on a fixed closed annulus about $|\zeta|=1$
+gives a unique simple zero $s_p(\zeta)$ there in that disk,
+holomorphic on the open annulus and tending uniformly to $r$.
+For $|\zeta|=1$ it is real positive by conjugation symmetry.
+It gives a simple polar oval on $W_p=0$. This already excludes
+$R=0$ along an infinite subsequence.
+
+Divide all the $B_i$ by the same positive number $M$, their
+maximum absolute coefficient. Pass to a subsequence so they
+converge after division, with a nonzero limit $B$ for one
+fixed cluster $i$. Set $m=m_i$ and use this cluster for $p$.
+Then $b(u)=R(a_i+u)/(M_i M)$ converges coefficientwise to $B(u)$.
+Indeed the other normalized fractions are $O(|a_i-a_j|^{-1})$
+locally uniformly, by their strict degree drop, and the own-cluster
+term has the remaining normalized factors tending to one.
+Local uniform convergence suffices since degrees are bounded.
+
+On the oval, $C(P,Q)$ is $C(P,R)$ and hence a nonzero constant
+multiple of $C(p,b)$ in local coordinates. Under the above
+holomorphic substitution with $s=s_p(\zeta)$ the latter tends
+to the polynomial in $\zeta$
+\[
+ \sum_{k=0}^{m-1}\overline{B_k}\,(-1)^m k!\,
+ L_m^{(m-k)}(r^2)\,r^{m-k}\zeta^{m-k},\qquad
+ B(u)=\sum_{k<m} B_k u^k ,
+\]
+where the superscript on $L_m$ denotes a derivative.
+Indeed $\pa_{\bar u}^{m-k}W_{u^m}=(m!/k!)C(u^m,u^k)$,
+which gives the displayed coefficient.
+All these derivatives are nonzero at the largest root by Rolle's
+theorem and simplicity. Thus the limiting polynomial is nonzero
+and has no constant term. Choose a slightly smaller concentric
+circle $|\zeta|=r_0<1$ in the annulus avoiding its roots.
+The winding there is at least one, also for all sufficiently late
+members of the sequence. By the argument principle on the
+intervening annulus, the winding on the unit circle cannot be
+smaller unless there is a zero on that circle. Either outcome
+contradicts nonvanishing of $C(P,Q)$ on the plane.
+\end{proof}
+
+The constants in Theorem~\ref{clust} are existential.
+In particular this argument does not cover arbitrary configurations
+of three or more roots.
+
+\section*{Disclosure}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Balk}
+M. B. Balk, \emph{Entire poly-analytic functions with a bounded
+set of zeros}, Izv. Akad. Nauk Armjan. SSR Ser. Mat. \textbf{1}
+(1966), no. 5, 341--357.
+\bibitem{GJM}
+K. Gr\"ochenig, P. Jaming and E. Malinnikova,
+\emph{Zeros of the Wigner distribution and the short-time Fourier
+transform}, Rev. Mat. Complut. \textbf{33} (2020), 723--744.
+\href{https://doi.org/10.1007/s13163-019-00335-w}{doi:10.1007/s13163-019-00335-w}.
+\end{thebibliography}
+\end{document}

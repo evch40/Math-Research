@@ -73,9 +73,9 @@ Every finite-energy non-Gaussian pure state of finitely many modes admits a stri
 
 ## [Real zeros of rotated wavefunctions](real-zeros/)
 
-Every non-Gaussian pure state of a single bosonic mode with finite mean photon number has a zero at some real outcome of a suitable quadrature. This resolves the existence conjecture of [Wassner et al.](https://arxiv.org/pdf/2507.23005v3#page=6). For widely separated initial zeros at fixed stellar rank $r$, the largest finite full-rotation count is $6r-4$, not $2r$. The individual-trajectory conjecture without separation is distinct.
+Every non-Gaussian pure state of a single bosonic mode with finite mean photon number has a zero at some real outcome of a suitable quadrature. This resolves the existence conjecture of [Wassner et al.](https://arxiv.org/pdf/2507.23005v3#page=6). For widely separated initial zeros at fixed stellar rank $r$, the largest finite full-rotation count is $6r-4$, not $2r$. For a single labelled root, one full turn guarantees a real crossing at stellar ranks 1–3 but not at rank 4. The example crosses on its next turn; eventual crossing in arbitrary rank is a different question.
 
-[Paper (PDF)](real-zeros/RealZeros.pdf) · [LaTeX](real-zeros/RealZeros.tex) · [Lean: finite Hermite theorem](real-zeros/RotationZeros.lean)
+[Paper (PDF)](real-zeros/RealZeros.pdf) · [LaTeX](real-zeros/RealZeros.tex) · [Lean: finite Hermite theorem](real-zeros/RotationZeros.lean) · [One-turn threshold (PDF)](real-zeros/OneTurn.pdf) · [Integer check](real-zeros/OneTurn.py) · [Lean disk theorem](real-zeros/OneTurn.lean)
 
 ## [Real zeros under a common multimode quadrature sweep](synchronous-zeros/)
 

@@ -1,0 +1,565 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\uv}{\ensuremath{\mu\mathrm V}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title[Noise budgets for one-drive diagnosis]{Noise budgets for one-drive diagnosis of resistive meshes}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+A fault in a uniform square network can be located by rounding two
+ratios formed from three weighted sums of perimeter voltages.
+We take the noisy quantities to be the individual voltages, not the three
+sums. For bounded errors we compute the exact minimax radius for every
+decoder using the three sums, as well as the radius of the rounding rule.
+For independent Gaussian channel noise, the largest standard deviation
+allowing 95\% correct localization on \emph{every} bond by rounding is
+the value of a linear program over sign-compatible, healthy-null drives.
+Its order $\tau_0 n^{-5/2}$ for minimum fractional conductance loss
+$\tau_0$ cannot be improved even by processing the entire perimeter scan.
+For five finite sizes we certify currents within a factor 1.01 of the
+linear-program optimum, allowing unknown common gain and loss. At
+$n=32$, $100\,\Omega$, $1\,\mathrm{mA}$ and $\tau_0=1/2$, a certified
+drive tolerates $1.1465\,\uv$ per channel. This guarantee assumes a
+uniform baseline, not hidden local manufacturing tolerances.
+\end{abstract}
+\maketitle
+
+\section{From physical channels to a location code}
+This note studies one readout of the boundary method in~\cite{Boundary}.
+A design for a scanner must account for the fact that the same noisy
+channel enters more than one output. The underlying ideas of current
+optimization and statistical distinguishability in impedance imaging
+are established; see, e.g., Demidenko et al.~\cite{D} and
+Adler et al.~\cite{A}. Our objective is a uniform probability of
+\emph{correct discrete location}, with a separate false-alarm and
+missed-fault constraint. The analysis exploits the geometry of the
+square and a particular decoder. It is not a general solution to
+experimental design for inverse conductivity problems.
+
+\subsection{Model}
+Let $n\ge3$. Vertices $(x,y)$ have half-integer coordinates from $1/2$
+through $n-1/2$, with unit-resistance bonds between nearest neighbours.
+Let $L$ be the intact graph Laplacian, $p=4n-4$ the number of perimeter
+vertices, and $B_e$ the incidence vector with $+1$ at the endpoint
+of $e$ having the larger coordinate. Write $\nabla_e u=B_e^\top u$
+and $\rho_e=B_e^\top L^+B_e$. Either the network is intact or one
+conductance drops from $1$ to $1-\tau$, $\tau\in[\tau_0,1]$,
+$0<\tau_0\le1$. An unknown multiplier $g\in[g_-,g_+]$,
+$0<g_-\le g_+$, scales all voltages, not the additive noise.
+It can represent a common scale on all resistances or on the drive.
+There is one balanced perimeter current $b$, normalized by
+$\norm b_*=\norm b_1/2\le1$, and a single simultaneous voltage
+vector, up to an arbitrary common offset. The $p$ noise coordinates
+are specified before removing this offset. There is no noisy subtraction
+of an earlier reference. Physical voltages are obtained by multiplying
+by $IR_0$ for total current budget $I$ and nominal resistance $R_0$.
+
+Set $X=(x-n/2)/n$, $Y=(y-n/2)/n$, and
+\[
+ (\phi_0,\phi_1,\phi_2,\phi_3)
+       =(X+Y,X-Y,(X^2-Y^2)/2,XY),\qquad b_j=L\phi_j.
+\]
+All these balanced vectors vanish at interior vertices by direct
+substitution. Restrict $M=[b_1\ b_2\ b_3]$ to the perimeter, and write
+$m_i^\top$ for its $i$th row. We do not divide the weights by two;
+this just rescales both signal and noise from the convention in
+Theorem~\textup{(One-drive rule)} of~\cite{Boundary}.
+A drive is \emph{admissible} here if it satisfies the current budget,
+\begin{equation}\label{eq:null}
+ b^\top\phi_j=0\quad(j=1,2,3),\qquad
+ h_e(b):=\nabla_e L^+b>0\quad\text{for every }e .
+\end{equation}
+The nulls remove healthy offsets, and the common sign allows decoding
+orientation directly. These are genuine restrictions when comparing
+drive optima. The distributed uniform-gradient drive $b_U=b_0/(2-2/n)$
+has $h_e=1/[2(n-1)]$. The opposite-corner drive $b_C$, positive at the
+upper right and negative at the lower left, satisfies the nulls by
+evaluation and has positive drops by the path heat-kernel argument
+in~\cite{Boundary}.
+
+\begin{lemma}\label{l:response}
+For noiseless perimeter voltages $v$, $s=M^\top v=0$ when intact.
+At a fault, using its midpoint for $X,Y$,
+\[
+ s=a_e d_e,\qquad
+ a_e=\frac{g\tau h_e(b)}{n(1-\tau\rho_e)},\qquad
+ d_e=(s_e,v_{e1},v_{e2})^\top=
+ \begin{cases}
+ (1,X,Y)^\top&\text{horizontal},\\
+ (-1,-Y,X)^\top&\text{vertical}.
+ \end{cases}
+\]
+The columns of $M$ are mutually orthogonal. Their squared norms are
+\[
+ t_1^2=4/n,\quad t_2^2=(n-2)/n^2,\quad
+ t_3^2=\big((n-2)(n-3)(n-1)/3+4(n-1)^2\big)/n^4 .
+\]
+\end{lemma}
+\begin{proof}
+The shunt around one adjacent square gives $\rho_e\le3/4$. On constants'
+orthogonal complement the inverse update for $L-\tau B_e B_e^\top$
+is $\tau L^+B_eB_e^\top L^+/(1-\tau\rho_e)$ added to $L^+$.
+The nulls and the three polynomial differences give the formula.
+Central reflection negates the first weight but fixes the other two;
+interchanging the axes negates the second but fixes the third.
+The norms follow by summing the squared boundary values: along each
+noncorner side the absolute values are $1/n,1/(2n)$ and the
+absolute centered tangential coordinate divided by $n^2$ (in lattice
+units). For the second column the normal difference of magnitude
+$(n-2)/(2n^2)$ is augmented by the tangential curvature $1/n^2$.
+The corners contribute $8/n^2,0,4(n-1)^2/n^4$ in total.
+\end{proof}
+
+The amplitude ranges over the full interval $[\ell_e,u_e]$, where
+\[
+ \ell_e=\frac{g_-\tau_0 h_e(b)}{n(1-\tau_0\rho_e)},\qquad
+ u_e=\frac{g_+h_e(b)}{n(1-\rho_e)}.
+\]
+Include the healthy label $\varnothing$ with $\ell=u=0$ and $d=0$.
+At a fault the two transverse coordinates $v_{ej}$ range over the same
+rectangular lattice for either orientation, spaced by $1/n$ with absolute
+extrema $(n-2)/(2n),(n-1)/(2n)$, respectively.
+
+\subsection{The snap rule}
+Let $S=M^\top(v+\xi)$ be observed. Report healthy if $|S_1|\le T$.
+Otherwise use $\operatorname{sgn} S_1$ for $s_e$, and round
+$(S_2,S_3)/|S_1|$ to the nearest allowed transverse point, clipping at
+the outermost coordinates. Write $\delta=1/(2n)$ and let $e_j$ denote
+the $j$th standard vector of $\R^3$ in formulas for the summaries.
+Besides the signed test $s_e S_1>T$, a correct decision requires
+positive values for the following linear forms on $S$, with ties
+immaterial for strict guarantees or continuous noise:
+\begin{equation}\label{eq:faces}
+ w_{ejr}=\delta s_e e_1+r(v_{ej}s_e e_1-e_{j+1}),\qquad
+ j=1,2,\quad r=\pm1,
+\end{equation}
+including a form only when the neighbour $v_{ej}+2r\delta$ exists.
+In particular $w_{ejr}^\top d_e=\delta$.
+
+\section{Bounded channel errors}
+Each electrode may have arbitrary additive error in $[-\eta,\eta]$.
+The perturbed summaries fill $\eta Z$, with
+$Z=M^\top[-1,1]^p=\sum_i[-m_i,m_i]$. This is generally not the
+product of its coordinate ranges.
+
+\begin{theorem}\label{t:bounded}
+The supremal radius for uniform recovery by the snap rule with
+$T=\eta\norm{b_1}_1$ is
+\[
+ \eta_{\rm snap}=\min_e \ell_e\min\left\{
+     \frac1{2\norm{b_1}_1},\
+     \min_{j,r}\frac{\delta}{\norm{M w_{ejr}}_1}\right\}.
+\]
+For arbitrary decoders of the three summaries, the exact minimax
+threshold is
+\begin{equation}\label{eq:minimax}
+ \eta_*=\frac12\min_{e\ne f}\ \max_{w\in\mathcal W_{ef}}
+ \frac{ \big[\min_{a\in[\ell_e,u_e]}a w^\top d_e
+              -\max_{c\in[\ell_f,u_f]}c w^\top d_f\big]_+ }
+      {\norm{Mw}_1}.
+\end{equation}
+The first minimum uses faulty labels; the second includes healthy.
+Here $\mathcal W_{ef}$ consists of both signs of the nonzero cross
+products of two vectors in $\{m_1,\ldots,m_p,d_e,d_f\}$.
+All decoders can be defeated at or above $\eta_*$, and a decoder exists
+for every $\eta<\eta_*$.
+\end{theorem}
+\begin{proof}
+The largest decrease in $w^\top S$ is $\eta\norm{Mw}_1$, attained
+by signed channel errors. This proves sufficiency below the first
+threshold and failure above it. On the signed test a failure includes
+both rejection and a wrong orientation. For the second claim, two
+noisy segments intersect exactly if the difference of their midpoints
+belongs to
+\[
+ 2\eta Z+
+  [-\tfrac12(u_e-\ell_e)d_e,\tfrac12(u_e-\ell_e)d_e]+
+  [-\tfrac12(u_f-\ell_f)d_f,\tfrac12(u_f-\ell_f)d_f].
+\]
+For $\eta>0$ this is a full-dimensional polytope. A supporting face
+of a sum of segments is a translate of the sum of the segments
+orthogonal to its normal, so a facet normal is perpendicular to two
+linearly independent generators. Testing these normals gives precisely
+the collision threshold \eqref{eq:minimax}; extra candidate directions
+when a segment degenerates are valid support inequalities. At zero the
+finite noiseless segments are already disjoint. Below the threshold
+report the unique feasible label, and at the threshold an intersection
+prevents uniform identification.
+\end{proof}
+
+The computation in \texttt{ExactGate.py} uses rational comparisons.
+It can skip the normal $d_e\times d_f$, whose numerator is zero.
+For an exact screening rule put
+\[
+ W=\max_{j=2,3;\,c=\pm1/2}\norm{b_j+c b_1}_1.
+\]
+For two edges of like orientation, projection onto the plane halfway
+between the two transverse coordinates yields a pair radius at least
+$\min(\ell_e,\ell_f)\norm{v_e-v_f}_\infty/(2W)$: the halfway
+threshold has weight norm at most $W$ by convexity. Ordering by smaller
+lower amplitude first, it therefore suffices to inspect a square of
+integer radius $\lfloor 2nW\eta_{\rm best}/\ell_e\rfloor$ about that
+edge to improve an incumbent pair radius $\eta_{\rm best}$.
+Opposite orientations are screened by
+$(\ell_e+\ell_f)/(2\norm{b_1}_1)$ and the healthy case by
+$\ell_e/(2\norm{b_1}_1)$. We start with an adjacent pair at an edge of
+least $\ell_e$. These tests use only lower bounds when discarding pairs.
+
+
+\section{Gaussian channels and current design}
+Assume now that $\xi_i$ are independent $N(0,\sigma^2)$ errors in
+the $p$ electrode voltages, before removal of any common offset.
+No additional uncertainty is assumed in the applied current pattern.
+Write $\Phi,\varphi$ for the standard normal distribution function and
+density. Set $z=\Phi^{-1}(.995)$ and $T=z\sigma t_1$, giving exactly
+$1\%$ false alarms under the healthy hypothesis. A missed fault is a
+healthy declaration in a faulty network; it is always counted as a
+localization failure.
+
+\begin{theorem}[Linear design problem]\label{t:LP}
+For a bond $e$, let $x=a_e/\sigma$. Its probability of correct
+localization is
+\begin{align}
+ p_e(x)&=\int_{z-x/t_1}^{\infty}\varphi(u)
+ \prod_{j=1}^2\big[\Phi(U_j(u))-\Phi(D_j(u))\big]\,du,
+ \label{eq:integral}\\
+ U_j(u)&=\frac{\delta x+(v_{ej}+\delta)t_1u}{t_{j+1}},
+ &
+ D_j(u)&=\frac{-\delta x+(v_{ej}-\delta)t_1u}{t_{j+1}} .\nonumber
+\end{align}
+Replace a missing upper or lower bound by $+\infty$ or $-\infty$.
+The probability of missing the fault is
+$q(x)=\Phi(z-x/t_1)-\Phi(-z-x/t_1)$.
+There is a unique least $k_e>0$ giving $p_e(k_e)\ge .95$ and
+$q(k_e)\le .01$. The largest channel standard deviation with both
+guarantees for every nonempty label and all allowed $(g,\tau)$ is
+the value of the linear program
+\begin{equation}\label{eq:lp}
+\begin{split}
+ &\text{maximize }\ \sigma\ \text{ over balanced perimeter drives } b,\\
+ &\norm b_1\le2,\qquad b^\top\phi_j=0\quad(1\le j\le3),\qquad
+ \frac{g_-\tau_0 h_e(b)}{n(1-\tau_0\rho_e)}\ge k_e\sigma
+ \quad\text{for all }e .
+\end{split}
+\end{equation}
+This finite-size optimum is for the specified snap rule and
+admissible drives, not for arbitrary decoders.
+\end{theorem}
+\begin{proof}
+The output noises are independent by Lemma~\ref{l:response}. Condition
+on the standardized noise $u$ in the correctly signed first output.
+Its observed value in units of $\sigma$ is $x+t_1u$.
+Each required coordinate interval now has precisely the standardized
+bounds displayed in \eqref{eq:integral}. For fixed $u$, increasing $x$
+widens every nontrivial coordinate interval and relaxes the detection
+constraint. Thus $p_e$ is strictly increasing and continuous, starting
+at most at $.005$ and tending to one. The even Gaussian density is
+decreasing on the positive axis, so $q$ decreases strictly for $x>0$
+and tends to zero. The required amplitude is therefore a lower
+threshold independent of the drive. The worst amplitude is $\ell_e$.
+This gives~\eqref{eq:lp}, with the absolute value constraint expressed
+by splitting into positive and negative parts. The optimum exists by
+compactness and is positive by $b_U$, so strict positivity in
+\eqref{eq:null} is automatic there.
+\end{proof}
+
+\begin{proposition}[Symmetry and a dual bound]\label{p:symmetry}
+Use vertex indices $0,\ldots,n-1$ in each coordinate. For
+$k=0,\ldots,n-2$ define $J_k$ to sink half a unit each at $(0,k)$ and
+$(k,0)$ and source half a unit each at the two centrally reflected
+sites. Coincident sites at $k=0$ receive a full unit. Define
+\[
+ C_{ek}=\frac{g_-\tau_0 h_e(J_k)}{n(1-\tau_0\rho_e)}.
+\]
+There is an optimal drive of the form $b=\sum_k c_kJ_k$ with
+$\sum|c_k|\le1$. If $0<L_e\le k_e\le R_e$ are certified bounds,
+every admissible $c$ of this form and any nonnegative numbers
+$\lambda_e$ of sum one give
+\begin{equation}\label{eq:duality}
+ \min_e\frac{(Cc)_e}{R_e}\le\sigma_{\rm opt}
+ \le \max_k\left|\sum_e \frac{\lambda_e C_{ek}}{L_e}\right|.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Both interchange of the two axes and negation of the centrally reflected
+drive preserve feasibility. They permute the positive-coordinate drops,
+while $\rho_e$ and the required $k_e$ are unchanged under the
+corresponding bond permutations. In fact \eqref{eq:integral} depends
+on the absolute transverse coordinates only, since reflecting one
+coordinate exchanges its standardized upper and lower bounds with
+negation. Averaging over the four symmetries yields a transpose-symmetric,
+centrally odd drive. On the perimeter these are precisely the combinations
+of the $J_k$: the two corners on the other diagonal must have weight
+zero. The supports are disjoint and $\norm b_*=\sum|c_k|$. The null
+constraints hold automatically by parity. The lower bound uses the
+proposed drive, and the upper bound takes a convex combination of the
+relaxed inequalities and applies $\ell^1$--$\ell^\infty$ duality.
+\end{proof}
+
+\begin{theorem}[Noise scale, including adaptive scans]\label{t:rate}
+For fixed $g_->0$ the optimal channel scale in~\eqref{eq:lp} is
+$\Theta(g_-\tau_0 n^{-5/2})$, uniformly in $0<\tau_0\le1$.
+Even for an arbitrary decoder using all centered perimeter channels
+and any number $K$ of scans with independent errors of positive standard
+deviations $\sigma_j$, a necessary condition for 95\% success on each
+bond is
+\[
+ \left(\sum_{j=1}^K\sigma_j^{-2}\right)^{-1/2}
+       \le C g_-\tau_0 n^{-5/2}.
+\]
+The drives may depend on earlier observations, with the same unit
+current budget in each scan. The order is achieved by repeated uniform
+gradients with inverse-variance averaging. In particular, equal noise
+levels permit a factor $\sqrt K$ increase in the standard deviation
+per scan, at the expense of $K$ scans.
+\end{theorem}
+\begin{proof}
+All $t_j\asymp n^{-1/2}$. At least one transverse neighbour exists.
+To pass its face with probability at least $.95$ requires
+\[
+ x\delta\ge\Phi^{-1}(.95)
+ \sqrt{t_{j+1}^2+(v_{ej}+r\delta)^2t_1^2}.
+\]
+Conversely $x\ge C_0\sqrt n$ suffices by bounding failure at each
+of at most four faces and the signed detection test by $.01$ and
+taking their union. This also controls missed detections. Thus
+$k_e\asymp\sqrt n$. The ramp has $h_e=1/[2(n-1)]$, which gives the
+asserted lower bound. No admissible drive can have a larger minimum
+drop: the cut from index sum at most $n-2$ to its complement has
+$2(n-1)$ edges pointing upward in coordinate sum, and their positive
+drops sum to at most one.
+
+For the unrestricted converse use the two adjacent central vertical
+bonds in the proof of the one-drive theorem of~\cite{Boundary}. With
+the same loss $\tau_0$ and gain $g_-$, every normalized boundary
+voltage difference under every unit-budget drive changes by at most
+$C_1g_-\tau_0 n^{-3}$ between these alternatives. The pair is
+independent of the choice of drive. Indeed the intact transfers of
+one perimeter drive or weighting at the bonds are $O(n^{-1})$, their
+differences $O(n^{-2})$, and the two intact bond resistances differ
+by $O(n^{-3})$, as established there. The inverse update then gives
+the stated bound. Each centered channel is such a weighting; hence
+the two centered mean vectors have Euclidean distance at most
+$D=C_2 g_-\tau_0 n^{-5/2}$.
+
+On the centered subspace the noise covariance in scan $j$ is
+$\sigma_j^2 I$. At any given history the same next drive is applied
+under either hypothesis. The integral of the geometric mean of the
+two conditional Gaussian densities is at least
+$\exp(-D^2/(8\sigma_j^2))$ by completing the square.
+Integrating backwards shows that the affinity $A$ of the full
+transcripts is at least the product of these bounds, also for common
+randomization recorded as part of the history. A successful decoder
+gives total variation distance at least $.90$. By Cauchy--Schwarz on
+the sum and difference of square roots of densities, this distance
+is at most $\sqrt{1-A^2}$. Rearrangement proves the condition.
+Repeated measurements of the same ramp reduce to a single scan at
+the displayed effective noise level, since a weighted average of the
+allowed gains stays in their interval. This assumes a fixed bond and
+loss during acquisition.
+\end{proof}
+
+
+\section{Reproducible finite certificates}\label{sec:cert}
+Here $\tau_0=1/2$, $g_-=.99$, $g_+=1.01$, $R_0=100\,\Omega$ and
+$I=1\,\mathrm{mA}$, so one dimensionless voltage unit is $10^5\,\uv$.
+Two kinds of error are considered separately. The dimensions refer
+to the number of nodes along an axis.
+
+\begin{theorem}[Finite calculations]\label{t:finite}
+For $n=7,8,10,16,32$ the drives in \texttt{ChanceCandidate.json}
+attain at least $\sigma_{\rm opt}/1.01$ in~\eqref{eq:lp}. For
+$n=32$ the optimum and the allowable standard deviation of the
+supplied drive both belong to $[1.146511,1.155721]\,\uv$.
+The ramp has allowable standard deviation in
+$[1.112328,1.121263]\,\uv$ and the corner pair in
+$[0.162266,0.163570]\,\uv$. These are worst-bond requirements,
+not averages over locations.
+
+In the bounded-error model at $n=32$, the minimax radius of
+\eqref{eq:minimax} is $0.271289\,\uv$ for the ramp and
+$0.052207\,\uv$ for the corner pair, rounded to the nearest
+$10^{-6}\,\uv$. For the snap rule the corresponding radii are
+$0.270464\,\uv$ and $0.036885\,\uv$.
+\end{theorem}
+
+We supply the details for replay of this computer-assisted result.
+The optimization and integration used to propose a drive need not be
+trusted. Only the candidate integers and the verification are needed.
+
+\subsection{Exact circuit calculation}
+Let $P$ be the positive path Laplacian of order $n$ and $J$ the
+all-ones matrix. Put
+\[
+ A_0=I,\quad A_1=I+P,\quad A_{j+1}=(2I+P)A_j-A_{j-1},\qquad
+ D=(I+P)A_{n-1}-A_{n-2},\quad C=(D+J)^{-1}.
+\]
+This local notation for $D,C$ is unrelated to the LP. On a positive
+eigenvalue of $P$ the corresponding scalar sequence starts at one and
+increases strictly, by induction on consecutive differences. Hence
+$D$ is positive there and vanishes precisely on constants.
+In row blocks indexed by $y,z=0,\ldots,n-1$, a Green matrix on balanced
+inputs, up to an irrelevant constant, is
+\[
+ G_{yz}=A_{\min(y,z)}A_{n-1-\max(y,z)}C-\frac{|y-z|}{2n}J.
+\]
+Indeed on the nonconstant horizontal modes the recurrence solves the
+homogeneous equation off row $z$, including the terminal conditions.
+At row $z$ the jump before multiplication by $C$ equals $D$:
+$A_{j+1}A_{n-1-j}-A_jA_{n-2-j}$ is constant in $j$ by the recurrence,
+including the boundary with $A_{-1}=I$. On the constant mode the
+first term is independent of $y,z$, and $-|y-z|/2$ solves the path
+equation on balanced inputs: the endpoint corrections are $-1/2$ in
+each terminal row for every column. This proves the formula.
+
+Consequently horizontal bond resistances are computed within diagonal
+row blocks, and vertical ones by transposition. For a balanced right
+hand side with row vectors $b_y$ written as columns, choose the first
+row potential as $C\sum_y A_{n-1-y}b_y$ and propagate using the
+forced recurrence. The omitted term in the first row is just a constant.
+The implementation checks the final row equation on every orbit drive.
+The inverse of $D+J$ is found by integer elimination with exact divisions,
+checking the matrix product against a scalar identity.
+
+In \texttt{ExactGate.py}, the integer summary matrix is $2n^2 M$,
+and the direction array contains $2n d_e$. This accounts for the
+factor $n/2$ in the evaluation of~\eqref{eq:minimax}. Bond indices
+are zero-based, horizontal bonds first, and row-major within each
+orientation. All sample sizes satisfy $n\le64$; entries of the two
+arrays have magnitudes at most $4n$ and $2n$. Each cross-product
+coordinate is at most $2(4n)^2$, and every required sum of absolute
+dots is below $2^{36}$. These operations fit signed 64-bit integers.
+Subsequent rational comparisons and circuit calculations use
+arbitrary-precision integers. The output \texttt{exact\_gate.csv}
+includes the exact rational radii in dimensionless units, and a
+minimizing pair and normal. All discarded pairs are covered by the
+bounds in Section~2.
+
+\subsection{Certified probability calculation}
+The proposals for $k_e$ are integers in millionths. Multiply the
+proposed value by $.996$ and $1.004$ to get $L_e,R_e$, respectively.
+\texttt{CertifyChance.py} verifies by outward inequalities that
+$p_e(L_e)<.95<p_e(R_e)$ and $q(L_e)<.01$ for every bond.
+Here are details of the bounds, including how the normal law is
+handled without treating floating-point library output as exact.
+
+Write $N_j=\norm{2n^2 b_j}_2^2$, so $t_j=\sqrt{N_j}/(2n^2)$.
+Use $K=8$, outer cell width $1/U$ with $U=384$, and CDF lookup width
+$1/G$ with $G=2048$ on $[-K,K]$. For the density normalization we
+use the interval
+\[
+ 398942280401/10^{12} < (2\pi)^{-1/2}
+                  <398942280402/10^{12},
+\]
+checking it by Machin's formula and the alternating arctangent series.
+For a nonnegative cell midpoint $v=(2j+1)/(2g')$, with $g'=U$ or $G$,
+put $a=v^2/(2\cdot2^{44})$. Starting with
+$1-a\le e^{-a}\le1/(1+a)$, square the interval 44 times with
+outward rounding at denominator $2^{100}$. A normal probability
+over a cell differs from the midpoint-density product by at most
+$1/(60(g')^3)$, by the midpoint rule and
+$\sup|\varphi''|\le 2/5$. This constructs:
+\begin{itemize}
+\item outer cell mass lower and upper bounds with denominator
+$W=2^{30}$ and an omitted-tail upper bound $1-$ the sum of the lower
+bounds, checked to be below $.001$;
+\item a CDF enclosure by summing cells from zero with denominator
+$2^{62}$, applying symmetry, and rounding outwards to denominator
+$B=2^{16}$. Beyond the end cells use monotonicity and $0,1$.
+\end{itemize}
+In particular the lookup proves $5/2<z<21/8$.
+We check $L_e/t_1>K+21/8$ by squaring, so the whole outer grid
+is inside the signed detection region for both probes $L_e,R_e$,
+and a miss is confined to the omitted tail.
+
+For each coordinate use symmetry to replace $v_{ej}$ by its absolute
+value $k/(2n)$. The finite endpoints in~\eqref{eq:integral} become
+\[
+ \pm nx/\sqrt{N_{j+1}}+
+       \frac{k\pm1}{2n}\sqrt{N_1/N_{j+1}}\,u.
+\]
+Constant terms and slopes are enclosed separately in successive
+multiples of $1/(10^4G)$ by integer square roots, including the sign
+of a negative slope. Over each outer cell take the extreme values at
+endpoints of the two intervals for slope and argument. Round the
+resulting arguments outwards to the CDF grid. Subtract lower from
+upper CDF bounds in the appropriate directions, clipping probability
+lower bounds at zero. The two conditional probability intervals can
+be multiplied by independence. Add the cell contributions and charge
+the entire omitted-tail bound to the upper sum.
+
+All outer integer sums fit signed 64-bit arithmetic: the verifier
+checks that the sum of the upper mass numerators and the omitted-tail
+numerator, multiplied by $B^2$, is less than $2^{63}$. Intercepts and
+slopes in grid units before the factor $U$ are checked below $10^{11}$
+in absolute value. The CDF construction, final comparisons and
+rational operations use arbitrary-precision integers. Over the five
+sizes the largest certified upper bound at a lower probe is below
+$.94945$, and the smallest lower bound at an upper probe exceeds
+$.95055$.
+
+\subsection{Checking optimality}
+Divide the integer drive coefficients by the sum of their absolute
+values and the nonnegative dual weights by their sum. With the exact
+row recurrence and rational endpoints $L_e,R_e$, apply
+\eqref{eq:duality}. The upper bound on each \emph{particular} drive
+is $\min_e (Cc)_e/L_e$. The global upper is verified to be less
+than $1.01$ times the proposed drive's lower bound before decimal
+rounding. The certified enclosures for all five sizes are in
+\texttt{chance\_bounds.csv}. For example, at $n=8$ the three
+intervals in the order optimized drive, ramp, corner pair are
+$[49.556524,49.954570]$, $[48.184814,48.571841]$ and
+$[24.792992,24.992134]$ in \uv. The small improvement over the ramp
+entails additional current-programming precision.
+
+For reproduction, run \texttt{python ExactGate.py} and
+\texttt{python CertifyChance.py} in the supplied directory using
+ordinary Python with assertions enabled. The latter uses the integer
+column computation from \texttt{ChanceGate.py} and the saved JSON,
+not its numerical LP or Gaussian CDF estimates. To regenerate
+\emph{proposals}, run \texttt{python ChanceGate.py} in a separate
+output directory using its \texttt{--out} option. The proposal files
+may vary with the numerical solver. Only check-passing proposals are
+covered by the certificate.
+
+\section{Scope}
+The Gaussian model is for one independent, equal-variance reading per
+perimeter site, or a polarity-reversed reading with the stated noise
+\emph{after} reversal. It assumes exact current ratios and a uniform
+healthy mesh up to positive common scale. A shared voltage reference
+does not affect the three balanced readings. Spatially varying contact
+drops, uncalibrated branch-to-branch tolerances, current mismatch,
+loading and temperature gradients are different error models.
+The calibrated simulation in~\cite{Boundary} tests some such departures
+and shows that even a large advantage in worst-case separation can
+coexist with inferior average localization. Neither the circuit model
+nor the computer-assisted probability bounds are hardware validation.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{A} A.~Adler, P.~Gaggero and Y.~Maimaitijiang,
+Distinguishability in EIT using a hypothesis-testing model,
+\emph{J. Phys. Conf. Ser.} \textbf{224} (2010), 012056.
+\href{https://doi.org/10.1088/1742-6596/224/1/012056}{doi:10.1088/1742-6596/224/1/012056}.
+\bibitem{Boundary} E.~Choudhary, Boundary diagnosis of resistive meshes:
+sharp noise scales for one and two damaged bonds, 2026.
+\href{https://github.com/evch40/Math-Research/blob/941f09e682a2e677daccfe53fa94bc74c80298ec/resistive-mesh/Boundary.pdf}{Archived preprint, commit 941f09e6}.
+\bibitem{D} E.~Demidenko, A.~Hartov, N.~Soni and K.~D.~Paulsen,
+On optimal current patterns for electrical impedance tomography,
+\emph{IEEE Trans. Biomed. Eng.} \textbf{52} (2005), 238--248.
+\href{https://doi.org/10.1109/TBME.2004.840506}{doi:10.1109/TBME.2004.840506}.
+\end{thebibliography}
+\end{document}

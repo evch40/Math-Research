@@ -13,6 +13,12 @@ For **up to two damaged bonds**, use two programmable drives, six real summaries
 
 Separation is measured in maximum norm over fixed outputs. Per-output errors below half the margin admit exact support recovery; this is not an accuracy guarantee for unknown component tolerances. [Lean verifies the one-fault constructive guarantee](Lean/MeshOneRecovery.lean) from the grid equations and selected steps for two faults. The asymptotic impossibility proofs are on paper.
 
+## Voltage-channel noise and current selection
+
+[Noise budgets and certified drives](current-design/CurrentDesign.pdf) · [Code, bounds and replay](current-design/)
+
+For an ideal 32 by 32 grid with 100 Ω branches, 1 mA budget, ±1% common scale and an unknown 50–100% conductance loss, a certified drive permits 1.146511 µV of independent Gaussian noise per channel (standard deviation) while retaining at least 95% correct localization on every bond. The upper bound for the specified drive class and rounding rule is 1.155721 µV. These calculations do not assume hidden local resistor variation; the simulation below deliberately adds it.
+
 ## Two-terminal tests instead of distributed drives
 
 [Contact and probe counts](Sparse.pdf) · [Source](Sparse.tex) · [Exact certificates and replay](probes/)

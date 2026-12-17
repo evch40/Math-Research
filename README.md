@@ -7,7 +7,7 @@ Georgia Institute of Technology
 
 For an ideal square resistor grid with unknown loss magnitude, one programmable perimeter current and three weighted voltage summaries locate a single damaged bond. Two drives and twelve summaries locate up to two faults that leave the grid connected. The respective worst-case separation rates $n^{-3}$ and $n^{-5}$ are optimal at fixed nontrivial severity range. A simulated study reports the tradeoff between detection and mean localization under component tolerances. No hardware validation is claimed.
 
-[Paper](resistive-mesh/Boundary.pdf) · [Simulation](resistive-mesh/simulation/SingleReadout.md) · [Supporting Lean checks](resistive-mesh/Lean/)
+[Paper](resistive-mesh/Boundary.pdf) · [Simulation](resistive-mesh/simulation/SingleReadout.md) · [Noise budgets and certified currents](resistive-mesh/current-design/) · [Supporting Lean checks](resistive-mesh/Lean/)
 
 The separate [two-terminal probe study](resistive-mesh/Sparse.pdf) gives exact contact counts, sharp noise-dependent measurement orders and [finite replay certificates](resistive-mesh/probes/).
 

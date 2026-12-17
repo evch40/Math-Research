@@ -1,0 +1,165 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.1in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Folded cubes, block reversals and odd-cycle obstructions},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\og}{\operatorname{og}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\m}{\mu}
+\title[Folded cubes and odd-cycle obstructions]{Folded cubes, block reversals and odd-cycle obstructions}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\subjclass[2020]{05C15, 05C38, 05C35, 05C60}
+\keywords{Odd girth, graph homomorphism, projective cube, orchard problem}
+\begin{document}
+\begin{abstract}
+Let $\eta(k,\ell)$ be the least order of a graph of odd girth at least $2k+1$ not mapping to $C_{2\ell+1}$. For $1\le\ell\le k$ we prove
+$\ell\eta(k,\ell)\le4k^2$, with equality at $\ell=k$. If $k/\ell$ tends to infinity, the coefficient $4$ can be replaced by $3+o(1)$. In a folded cube we follow the prefix sets of a permutation as it is changed into its reverse. Large block moves are inexpensive in vertices, provided that their size is small enough to preserve winding. For the second bound we schedule the moves with a weighted form of the cubic-curve construction for the orchard problem.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The bounds}
+
+All graphs here are finite and simple. We write $G\to H$ if there is a graph homomorphism from $G$ to $H$, and $\og(G)$ for the shortest odd cycle length, with $\og(G)=\infty$ for bipartite graphs. Throughout put
+\[
+ g=2k+1,\qquad p=2\ell+1,\qquad 1\le\ell\le k.
+\]
+We use $\eta(k,\ell)$ for the parameter $\eta(k,C_{2\ell+1})$ of Beaudou, Foucaud and Naserasr~\cite{BFN}: the least order of $G$ with $\og(G)\ge g$ and $G\not\to C_p$. Passing to a minimal subgraph shows that requiring every proper subgraph to map to $C_p$ gives the same minimum.
+
+The growth question in~\cite[Section 5]{BFN} motivated the uniform estimates
+$k^2+k+1\le\ell\eta(k,\ell)\le9k^2$ in~\cite{Order}. Here we sharpen the upper estimate. Write $m=\fl{2k/\ell}$ and $D=\fl{4\ell/3}$.
+
+\begin{theorem}\label{thm:main}
+For all $1\le\ell\le k$,
+\begin{equation}\label{eq:global}
+ \eta(k,\ell)\le 1+2km-\binom m2\le 4k^2/\ell .
+\end{equation}
+For $\ell\ge2$ we also have
+\begin{equation}\label{eq:orchard}
+ \eta(k,\ell)\le \frac{4(3D-2)}{3D^2}k^2+7k .
+\end{equation}
+In particular $\eta(k,\ell)\le 3k^2/\ell+7k$ throughout the range.
+\end{theorem}
+
+The uniform constant $4$ cannot decrease, since $\eta(k,k)=4k$ by~\cite{BFN}. This does not settle the leading constant when $k/\ell\to\infty$. There the upper coefficient on the scale $k^2/\ell$ is at most $3+o(1)$ by Theorem~\ref{thm:main}, compared to a lower bound of $1+10^{-8}$ for $k/\ell\ge10^8$ in~\cite{Gap}. For $\ell=1$, \eqref{eq:global} gives the familiar order $2k^2+k+1$ of a generalized Mycielski graph. For $\ell=2$ the quadratic coefficient in the bound for $\eta$ itself falls from $3/2$ in~\eqref{eq:global} to $4/3$ in~\eqref{eq:orchard}.
+
+\section{From permutations to graphs}
+
+Winding arguments for circular coloring and projective constructions have a long history; see, for example,~\cite{NPW}. The following version uses only integer displacements. In the folded $g$-cube identify every subset of a $g$-set with its complement, and join classes that differ by toggling one element. A closed walk toggles every element an even number of times or every element an odd number of times. In particular an odd closed walk has length at least $g$.
+
+For a permutation $\pi$, the classes of its successive prefixes of lengths $0,1,\dots,g$ form a closed walk $P(\pi)$ of length $g$. Reversing the permutation reverses this walk, keeping the class of the empty set as base.
+
+\begin{lemma}\label{lem:order}
+Suppose a permutation of $g$ elements is changed to its reverse by rearranging consecutive blocks of sizes $b_1,\ldots,b_s$, one at a time, with $b_i\le2\ell$. Then
+\[
+ \eta(k,\ell)\le 1+\sum_{i=1}^s(b_i-1).
+\]
+\end{lemma}
+\begin{proof}
+Take the union of the walks for all the intermediate permutations, including the initial and final ones. A homomorphism to $C_p$ assigns each oriented edge a step $+1$ or $-1$ according to its image in $\Z/p\Z$. In one move the old and new paths across the block have the same endpoints. Their step sums differ by an even multiple of $p$ of absolute value at most $2b_i<2p$. Thus the sum along the entire walk is invariant. It is odd, yet the final sum is the negative of the initial sum.
+
+For the count, charge the $b_i-1$ interior prefix positions \emph{before} each rearrangement. An occurrence at an interior rank $j$ not charged then persists at that rank until it is charged or survives to the final walk. Every vertex on the final walk is also on the initial walk. And for $0<j<g$ the initial prefix at rank $j$ must eventually be charged: the reversed prefix at the same rank is a different set, and cannot be its complement since $g$ is odd. Only the base needs a separate allowance.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:global}]
+Divide the permutation into $m+1$ nonempty groups, all of size $\ell$ except possibly the last. Reverse the order of the groups by adjacent interchanges in which every pair crosses exactly once. Reverse the internal order of each group at its first interchange, as part of that very move. The sizes of the rearranged blocks sum to $mg$, because every group participates $m$ times. Lemma~\ref{lem:order} gives
+\[
+ \eta(k,\ell)\le1+mg-\binom{m+1}2=1+2km-\binom m2.
+\]
+As $2\le m\le2k/\ell$, this is at most $4k^2/\ell$.
+\end{proof}
+
+\section{Triples from the orchard problem}
+
+We use a straight-line version of the preceding schedule. The use of arrangements in cube constructions is classical; compare~\cite{Eppstein}. Consider $r\ge2$ distinct real projective lines with positive integer weights $w_i$ of sum $g$. At an intersection $X$ of at least two lines write $b_X=\sum_{i:X\in L_i}w_i$. If every $b_X\le2\ell$, then
+\begin{equation}\label{eq:arr}
+ \eta(k,\ell)\le1+\sum_X (b_X-1).
+\end{equation}
+Indeed, choose a line at infinity avoiding all intersections and affine coordinates with no vertical lines and distinct abscissas for distinct intersections. Read the lines from bottom to top in a vertical sweep. At $X$ the incident lines form a consecutive block whose order reverses, and the final order reverses the initial one. Replace each line by a group of $w_i$ tokens, reversing the internal order at its first crossing. Now apply Lemma~\ref{lem:order}.
+
+For many efficient crossings we use the cubic-curve construction from the orchard problem~\cite{BGS,GT}. We give coordinates to keep the parity of the indices explicit. In the real projective plane take the $r$ points
+\[
+ (\cos\theta_i:\sin\theta_i:\cos3\theta_i),\qquad
+ \theta_i=\frac{\pi i}{r}+\frac{\pi}{6},\qquad 0\le i<r.
+\]
+They are distinct. Over $\mathbb C$, after a linear coordinate change and rescaling each point, the coordinates are $(z_i:z_i^2:z_i^3+1)$, where $z_i=e^{2\mathrm i\theta_i}$. A line thus gives a nonzero polynomial in $z$ of degree at most three. Three distinct points are collinear exactly when the corresponding $z$'s have product $-1$: a cubic with those roots must have equal constant and leading coefficients, and this condition also suffices. In terms of the indices this says
+\begin{equation}\label{eq:triple}
+ i+j+l\equiv0\pmod r.
+\end{equation}
+In the dual arrangement every intersection is double or triple. A double comes from $\{i,-2i\}$ with $3i\not\equiv0\pmod r$, since the prescribed third index then repeats one end of the pair. These pairs have no duplications: if each index equals $-2$ times the other, they coincide. Thus there are exactly $r-z$ doubles, where $z=\gcd(r,3)$.
+
+\begin{proof}[Proof of \eqref{eq:orchard}]
+For $\ell=2$ take $r=g$ unit weights. There are $(\binom r2-r+z)/3$ triples. By~\eqref{eq:arr} we have $\eta(k,2)\le1+(r^2-z)/3$, as required since $D=2$.
+
+For $\ell\ge3$ take
+\[
+ r=2\cl{g/D}=2(1+\fl{2k/D}),\qquad
+ w_i=\begin{cases}\fl{D/2}&i\text{ even},\\
+                    \cl{D/2}&i\text{ odd}.\end{cases}
+\]
+The total weight $W=rD/2$ is at least $g$. By~\eqref{eq:triple}, since $r$ is even, a triple contains zero or two odd indices. Its weight is at most $\fl{D/2}+2\cl{D/2}=\cl{3D/2}\le2\ell$. Doubles satisfy the same bound. As $D\ge4$, we have $r\le 2+k\le g$; decrease the weights if necessary, keeping them positive, to reach total $g$. It suffices to count using the original weights.
+
+Let $o_i$ be the number of doubles incident to line $i$. This line has $(r-1+o_i)/2$ distinct intersections, and $\sum_i o_i=2(r-z)$. Subtracting the number of intersections from the weighted incidence count in~\eqref{eq:arr} gives
+\begin{align*}
+ \eta(k,\ell)
+ &\le 1+\frac{(r-1)(3W-r)}6+\frac16\sum_i(3w_i-2)o_i\\
+ &\le 1+\frac{(3D-2)r(r-1)}{12}+\frac{(3D-1)(r-z)}6\\
+ &\le 1+\frac{3D-2}{12}r^2+\frac{Dr}4.
+\end{align*}
+Substitution of $r\le4k/D+2$ yields
+\[
+ \eta(k,\ell)\le \frac{4(3D-2)}{3D^2}k^2
+       +5k-\frac{8k}{3D}+\frac{3D}{2}+\frac13 .
+\]
+The last four terms sum to at most $7k$ since $D\le4k/3$. Finally,
+$4\ell\le3D+2$ implies $4\ell(3D-2)<9D^2$; the case $\ell=1$ follows directly from~\eqref{eq:global}.
+\end{proof}
+
+\section{The formal construction}
+
+The Lean proof of~\eqref{eq:global} uses a grid instead of a sorting schedule. This also gives a direct description of the small graph. Let $0=c_0<c_1<\cdots<c_r=g$ be the cuts between the $r=m+1$ groups in Section~2, and write $w_i=c_{i+1}-c_i$. With $P_a$ the initial segment of length $a$, take nodes $u_{ij}=[P_{c_i}\triangle P_{c_j}]$. They are symmetric, periodic at $0,r$, and identical along the diagonal. For each $i,j<r$ with $i\ne j$ join $u_{ij}$ to $u_{i+1,j}$ by advancing the first prefix one letter at a time. The missing diagonal paths can be taken by reversing the paths with $j=i+1$ modulo $r$. Thus the order is at most
+\[
+ 1+\binom r2+(r-1)\sum_{i<r}(w_i-1)=1+2km-\binom m2 .
+\]
+A map into $C_p$ would give step sums $D(i,j)$ along these paths with $D(i,r)=D(i,0)$ and $D(i,i)+D(i,i+1)=0$. Each grid square has perimeter at most $4\ell<2p$, so
+\[
+ D(i,j)+D(j,i+1)=D(j,i)+D(i,j+1).
+\]
+Consequently on the grid from $(0,0)$ to $(r,r)$ the diagonal staircase and the path along two sides have identical sums, by interchanging adjacent steps. The first is zero and the second is twice an odd number, a contradiction.
+
+The file \texttt{BFFour.lean} proves~\eqref{eq:global}, the combined bounds $k^2+k+1\le\ell\eta(k,\ell)\le4k^2$, and attainment of $4k^2$ when $\ell=k$. The orchard estimate~\eqref{eq:orchard} is a separate paper proof.
+
+\section*{Acknowledgement}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{99}
+\bibitem{BFN}
+L. Beaudou, F. Foucaud and R. Naserasr,
+\emph{Smallest $C_{2\ell+1}$-critical graphs of odd-girth $2k+1$},
+Discrete Appl. Math. \textbf{319} (2022), 564--575.
+\bibitem{BGS}
+S. A. Burr, B. Gr\"unbaum and N. J. A. Sloane, \emph{The orchard problem},
+Geom. Dedicata \textbf{2} (1974), 397--424.
+\bibitem{Order}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/6d7fe7f80c421922cda30b57fbd80c58d9ce1c19/odd-order/OddOrder.pdf}{\emph{The minimum order of an odd-cycle obstruction}}, research note, 2026.
+\bibitem{Gap}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/964b8c2e002e9cf9b4fce2d8d712958d41395b04/odd-order/StrictGap.pdf}{\emph{A strict improvement for short odd cycles in four-chromatic graphs}}, research note, 2026.
+\bibitem{Eppstein}
+D. Eppstein, \emph{Cubic partial cubes from simplicial arrangements}, \href{https://arxiv.org/abs/math/0510263}{arXiv:math/0510263}, 2005.
+\bibitem{GT}
+B. Green and T. Tao, \emph{On sets defining few ordinary lines}, \href{https://arxiv.org/abs/1208.4714}{arXiv:1208.4714}, 2012.
+\bibitem{NPW}
+R. Naserasr, C. Pujol and L. Wang, \emph{Winding number and circular coloring}, \href{https://arxiv.org/abs/2606.25644}{arXiv:2606.25644}, 2026.
+\end{thebibliography}
+\end{document}

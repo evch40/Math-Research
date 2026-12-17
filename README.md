@@ -37,9 +37,9 @@ If $\chi(G)\ge4$ and every odd cycle has length at least $2k+1$, then $|V(G)|>(1
 
 ## [The minimum order of an odd-cycle obstruction](odd-order/)
 
-For $1\le\ell\le k$, let $\eta$ be the least order of a graph of odd girth at least $2k+1$ with no homomorphism to $C_{2\ell+1}$. We prove $k^2+k+1\le\ell\eta\le9k^2$ uniformly and $\eta=4k$ exactly when $2k<3\ell$. These answer the growth and equality questions of [Beaudou, Foucaud and Naserasr, §5](https://doi.org/10.1016/j.dam.2021.08.040). Lean verifies both results, critical attainment and the exact odd-cycle targets of the spanning subdivisions, including permitted extra edges.
+For $1\le\ell\le k$, let $\eta$ be the least order of a graph of odd girth at least $2k+1$ with no homomorphism to $C_{2\ell+1}$. We prove $k^2+k+1\le\ell\eta\le4k^2$ uniformly and $\eta=4k$ exactly when $2k<3\ell$. These answer the growth and equality questions of [Beaudou, Foucaud and Naserasr, §5](https://doi.org/10.1016/j.dam.2021.08.040). Lean verifies both results, critical attainment and the exact odd-cycle targets of the spanning subdivisions, including permitted extra edges. A separate weighted arrangement construction gives the upper factor $3+o(1)$ when $k/\ell\to\infty$.
 
-[Paper (PDF)](odd-order/OddOrder.pdf) · [LaTeX](odd-order/OddOrder.tex) · [Lean: growth](odd-order/Lean/BFOrder.lean) · [Lean: cutoff](odd-order/Lean/BFCutoff.lean)
+[Paper (PDF)](odd-order/OddOrder.pdf) · [LaTeX](odd-order/OddOrder.tex) · [Sharper bounds (PDF)](odd-order/Sweeps.pdf) · [Lean: growth](odd-order/Lean/BFFour.lean) · [Lean: cutoff](odd-order/Lean/BFCutoff.lean)
 
 ## [Sharp edge bounds for odd-cycle homomorphisms](odd-density/)
 

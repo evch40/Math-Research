@@ -1,6 +1,6 @@
 name = "OddOrder"
-version = "1.1.0"
-defaultTargets = ["BFOrder", "BFCutoff", "BFSpectrum"]
+version = "1.2.0"
+defaultTargets = ["BFOrder", "BFCutoff", "BFSpectrum", "BFFour"]
 
 [[require]]
 name = "mathlib"
@@ -90,3 +90,18 @@ name = "BFCutoff"
 
 [[lean_lib]]
 name = "BFSpectrum"
+
+[[lean_lib]]
+name = "BFFold"
+
+[[lean_lib]]
+name = "BFGrid"
+
+[[lean_lib]]
+name = "BFSweep"
+
+[[lean_lib]]
+name = "BFSweepCount"
+
+[[lean_lib]]
+name = "BFFour"

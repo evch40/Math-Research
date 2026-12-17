@@ -51,6 +51,8 @@ Allow hidden static bond-by-bond deviations and a common gain change. With one i
 
 At that same positive noise scale, [five fixed voltage sums](tolerance/FiveWeights.pdf) suffice and four do not if the whole list may be redesigned. Keeping the original four requires six in total. These counts are for the specified ramp drive, unknown gain and unknown severity.
 
+[Limits of full perimeter calibration](tolerance/FullCalibration.pdf) extend the $1/n$ tolerance obstruction to all perimeter drives. For two hidden grids with equal-severity faults one bond apart, the entire intact and damaged response maps differ by at most $O(n^{-5})$. At Gaussian channel noise of order $n^{-5/2}$, even adaptive tests require at least order $n^4$ scans for uniform high-confidence localization. This is a worst-case limitation with noisy calibration, not a failure of exact noiseless uniqueness.
+
 [Finite resistance thresholds](finite-tolerance/HiddenGate.pdf) · [Error and tolerance certificates](finite-tolerance/)
 
 For the basic calibrated nearest-midpoint rule on a 32 by 32 mesh, arbitrary static **resistance** deviations up to ±0.8126% are safe at zero readout error, but ±0.8128% can already cause a wrong decision. At ±0.5%, with 100 Ω nominal, 1 mA, 50–100% conductance loss and 0.99–1.01 common gain, errors below 49 nV per channel on both scans are safe; above 59 nV failure is possible. These are worst-case bounds for this particular decoder.

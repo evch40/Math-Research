@@ -13,6 +13,8 @@ The separate [two-terminal probe study](resistive-mesh/Sparse.pdf) gives exact c
 
 Companion studies treat [adaptive resistance sweeps](resistive-mesh/adaptive/), [hidden local variation](resistive-mesh/tolerance/) and [strip and contact calibration](resistive-mesh/calibration/).
 
+[Full perimeter calibration](resistive-mesh/tolerance/FullCalibration.pdf) shows a limit of boundary measurements: smooth hidden conductance differences of order $1/n$ can hide a one-bond shift in fault location from every unit-current pattern at the usual noise scale.
+
 ## [Sharp cost ratios for greedy Kirchhoff-index augmentation](kirchhoff/)
 
 For a fixed number of new unit links, how far can the network chosen by greedy resistance minimization be from optimal? The worst-case cost factor grows as $n^{1/4}$ for two links and $\sqrt n$ for every fixed budget of three or more. The notes prove these rates, characterize the bounded-degree tree case, and resolve Conjecture 1 of [Balić (2026)](https://arxiv.org/abs/2612.14559).

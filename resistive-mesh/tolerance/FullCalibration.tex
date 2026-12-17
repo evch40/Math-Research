@@ -1,0 +1,520 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\title[Near-indistinguishability on square grids]{When full perimeter calibration cannot resolve\\ neighbouring faults on a square resistor grid}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+On a square test grid with exactly known unit conductances, one
+perimeter drive can separate all single-bond faults of a fixed
+positive severity at order $n^{-3}$ in voltage. We construct two
+grids with conductances within $C/n$ of one for which even the
+\emph{complete} perimeter responses, both before damage and after
+damage to neighbouring bonds, differ by at most $C n^{-5}$ at
+unit current. The grid, severity and choice of terminals are the
+same. The hidden variations are sampled from smooth directional
+profiles; the conductances are exactly nominal near the faults
+and the perimeter. We use a compactly supported change of
+coordinates with orthogonal gradients and a cancellation for
+products of discrete harmonic gradients. In particular arbitrary
+perimeter patterns cannot improve the order $1/n$ of tolerable
+hidden variation at the calibrated noise scale. With independent
+Gaussian errors of order $n^{-5/2}$ per terminal the examples
+require at least order $n^4$ scans, including adaptive calibration.
+\end{abstract}
+\maketitle
+
+\section{What can be learned from a complete calibration?}
+
+Take the square $\Omega=(-1/2,1/2)^2$ with an $n$ by $n$ grid of
+cell centres at spacing $h=1/n$. Only horizontal and vertical
+nearest neighbours are joined. We can apply any current on the
+perimeter, measure all perimeter voltages, and change the current
+pattern from one measurement to the next. We are interested in
+the \emph{change} between the intact and inspected states. Even if
+the intact grid cannot be reconstructed accurately, the change
+could in principle be much easier to interpret.
+
+Let $B$ be the incidence matrix with edge columns $B_e$ positive at
+the right or upper endpoint. For a positive conductance vector $a$
+put $L_a=B\operatorname{diag}(a)B^\top$. A drive $b$ is balanced,
+supported at perimeter sites, and has $\norm b_1\le2$. A voltage
+is observed up to an additive constant. Write $N_a b$ for the
+restriction of $L_a^+ b$ to the perimeter with its perimeter mean
+subtracted; $+$ denotes the inverse on mean-zero vectors and zero
+on constants. We use the transfer norm
+\[
+            \norm{N_a-N_{a'}}_*=
+             \sup_{b,c}|c^\top(N_a-N_{a'})b|
+\]
+over drives $b,c$, identifying the latter with its boundary
+restriction. This is the maximum oscillation of the difference
+over all drives, equivalently the maximum over pairs of unit
+source--sink experiments and pairs of voltage taps. It bounds
+the maximum coordinate error in our centred representation.
+
+For a loss of fraction $\tau$ on bond $e$, write $a[e,\tau]$
+for the conductance vector unchanged except for replacing $a_e$
+by $(1-\tau)a_e$. At $\tau=1$ the site graph is still connected,
+and we use the same notation for its voltage map.
+
+\begin{theorem}\label{main}
+For every sufficiently large $n$ there are two intact grids with
+conductances $a^+,a^-$ satisfying
+\[
+                \max_{e,\pm}|a^\pm_e-1|\le Ch
+\]
+and two consecutive horizontal bonds $e_+,e_-$ in one interior
+row such that
+\begin{equation}\label{estimate}
+\begin{aligned}
+ \norm{N_{a^+}-N_{a^-}}_* &\le Ch^5,\\
+ \norm{N_{a^+[e_+,\tau]}-N_{a^-[e_-,\tau]}}_* &\le Ch^5
+                    \qquad(0\le\tau\le1).
+\end{aligned}
+\end{equation}
+The same pair of intact grids and locations works for every
+severity and every drive. Each intact grid is identically nominal
+within a fixed positive macroscopic distance of both faults
+and of the entire perimeter. Its horizontal and vertical
+conductances are midpoint samples of two smooth functions
+whose deviations from one are $O_k(h)$ in every fixed $C^k$ norm.
+\end{theorem}
+
+The distinction is between location and general conductivity
+recovery, and between accuracy and exact uniqueness. Corresponding
+to the two intact states we change just one bond in each, by
+\emph{the same amount}, on the original topology. There is no
+assertion of identical noiseless data. We make no claim that
+the exponent five in~\eqref{estimate} is optimal.
+
+\begin{corollary}\label{scans}
+Even for a known fixed positive loss and exact actuation and gains,
+the following limitations hold on the box
+$\max|a_e-1|\le C/n$ for a sufficiently large absolute $C$.
+\begin{enumerate}
+\item At bounded error $C' n^{-5}$ per perimeter voltage, for
+sufficiently large $C'$, there is no guaranteed localization by
+any finite sequence of intact and inspection scans.
+\item With independent centred Gaussian errors of standard deviation
+$\sigma$ per perimeter voltage, any method guaranteeing success
+probability at least $1-\beta$ on every state, $0<\beta<1/2$, using
+at most $K$ scans, must have
+\[
+                     K\ge c_\beta \sigma^2 n^9 .
+\]
+In both statements all perimeter sites may be observed after
+every drive, which may be adaptive. Calibration data are subject
+to the same error model as inspection data.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For bounded errors give the midpoint of the two responses on each
+query. The transcript is compatible with both states. For Gaussian
+errors we may even supply a common reference for the centred ideal
+responses. Conditional on the past, the algorithm chooses the same
+experiment at a given history under the two hypotheses. Their
+means have squared Euclidean distance at most $(4n-4)C^2 n^{-10}$.
+By the Gaussian likelihood formula and the chain rule for relative
+entropy, the two transcript laws have relative entropy at most
+$C_1 K n^{-9}/\sigma^2$. Internal randomness can be included in
+the transcript and short runs padded with unused measurements.
+The event of returning $e_+$ has probabilities differing by at
+least $1-2\beta$, so Pinsker's inequality gives the conclusion.
+\end{proof}
+
+In particular at any fixed positive multiple of $n^{-3}$ bounded
+channel error, or $n^{-5/2}$ Gaussian standard deviation with a
+fixed scan budget, the obstruction applies. Conversely, when the
+multipliers are sufficiently small, one intact and one inspection
+scan of the same ramp drive tolerate arbitrary conductance errors
+up to $c/n$ by~\cite[Theorem 1.1]{Hidden}. This sufficient result
+also allows an unknown common gain change and an unknown severity
+bounded below by a fixed positive number. Thus the tolerance order
+at that noise scale cannot be improved by optimizing the perimeter
+drives or increasing the fixed scan budget. With Gaussian errors of
+order $n^{-5/2}$, even allowing more scans, the above two locations
+alone require $\Omega(n^4)$ scans. These conclusions concern
+worst-case hidden errors, not a distribution of fabrication errors.
+
+
+\subsection{Relation to earlier work}
+The inverse problem on rectangular networks with exact boundary data
+was studied by Curtis and Morrow~\cite{CM}. Lawler and
+Sylvester~\cite{LS} use products of harmonic gradients in studying
+local determination of resistances. There is also a classical
+coordinate invariance of the anisotropic continuum problem.
+Lassas, Salo and Tzou~\cite{LST} discuss this invariance and exact
+nonuniqueness and cloaking constructions for finite element models
+and resistor networks. Here the change of variables is a tool
+for producing \emph{near} agreement on the same square lattice.
+We do not retriangulate the grid, add diagonal bonds, or use singular
+or negative conductances.
+
+For the fault problem in~\cite{Boundary}, the exactly uniform background
+gives optimal single-bond separation of order $n^{-3}$ at fixed
+severity. The obstruction for hidden heterogeneity in~\cite{Hidden}
+keeps the field from one ramp drive exactly unchanged. Such a constraint
+on one drive does not by itself give a bound for using other patterns.
+Theorem~\ref{main} changes the intact field, but uniformly controls
+all perimeter responses, and couples this estimate to a prescribed
+one-site change in the fault location.
+
+\section{Two regularity facts on the uniform grid}
+
+Write $L=BB^\top$ and $G=L^+$. For a drive $b$ let $u=Gb$,
+up to an arbitrary constant. Denote by $r$ distance in lattice
+units. We use the estimates in~\cite[Lemma 2.1 and the reflection
+formula]{Boundary}: a lattice difference of the Green matrix of
+total order $k\ge1$, including differences in both indices, is
+$O_k((1+r)^{-k})$. In particular, for $P=B^\top G B$,
+\begin{equation}\label{norms}
+ \norm{P}_{\infty\to\infty}\le C\log n,\qquad
+ \norm{B^\top G}_{\infty\to\infty}\le C n .
+\end{equation}
+Indeed the number of grid sites or bonds at distance in
+$[r,r+1)$ from a point is $O(1+r)$. We will also use
+\begin{equation}\label{self}
+  |P_{ee}-P_{ff}|\le C h^3
+\end{equation}
+for two consecutive horizontal bonds in a fixed compact subset
+of $\Omega$. To see the extra power, reflect each coordinate
+evenly onto the torus of side $2n$. The direct contribution
+to $P_{ee}$ is a translation-invariant second difference; those
+from the other three images are second differences at distances
+$\gtrsim n$. Translating the bond by one lattice step changes
+each of the latter by a bounded number of third differences.
+
+For functions of a continuous argument set
+\[
+ D_j U(x)=\frac{U(x+h{\bf e}_j/2)-U(x-h{\bf e}_j/2)}{h},
+ \qquad \Delta_h=D_1^2+D_2^2.
+\]
+These centred differences use staggered points. The operator
+$\Delta_h$ itself uses only whole steps.
+
+\begin{lemma}[Smooth interior interpolation]\label{interp}
+On any fixed closed box inside $\Omega$, $u$ is the restriction
+of a smooth function $U$ with $\Delta_h U=0$ throughout the box
+and with bounded derivatives through order $12$, uniformly over
+$n$ large and all drives. Fix the additive constant by setting one
+interior grid value in the box to zero. The construction also
+works on a slightly larger interior box.
+\end{lemma}
+\begin{proof}
+On a larger interior box all order-$k$ lattice differences of
+$u$ are $O_k(h^k)$ by the Green estimates and $\norm b_1\le2$.
+Telescoping gives a value bound as well. Use a translation-invariant
+local interpolation: at every lattice site take the tensor Lagrange
+polynomial with coordinate degrees at most $12$ agreeing with the
+values on the translated stencil $\{-2,\ldots,10\}^2$ in grid units.
+Combine these polynomials with a smooth partition of unity made
+of lattice translates at scale $h$, each supported within
+coordinate distances $2h$ of its site. For example normalize
+the translates of a fixed nonnegative bump positive on $[-1,1]^2$
+and supported inside $(-2,2)^2$. Every active polynomial agrees with $u$ at each grid point where
+it is used. All stencils lie in the larger box for large $n$.
+
+This interpolant commutes with translations by lattice steps,
+so it is annihilated by $\Delta_h$ also between lattice points.
+Its derivative of order $k$ at a point is a fixed-range linear
+combination of data with coefficients $O_k(h^{-k})$, vanishing
+on polynomials of total degree less than $k$. On the full local
+stencil, the data agree with such a polynomial up to $O_k(h^k)$:
+expand at its lower left by the two-variable forward-difference
+formula, retaining total orders below $k$. There are only boundedly
+many terms and their binomial factors are bounded. This proves the
+derivative estimates.
+\end{proof}
+
+\begin{lemma}[Cancellation of the linear response]\label{cancel}
+For a fixed smooth function $r$ supported on a compact subset of
+$\Omega$, put $D=\Delta^2 r$, with the ordinary Laplacian. Give
+each horizontal edge the value $d_e=D(z_e)$ at its midpoint $z_e$,
+and each vertical edge $d_e=-D(z_e)$. For the intact uniform field
+of any drive,
+\begin{equation}\label{cancel-eq}
+                    \sum_e d_e(B_e^\top u)^2=O(h^4).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Interpolate on a box containing the support with room to spare.
+The left side is the difference of two midpoint sums with factors
+$h^2$, for $D(D_1U)^2$ and $D(D_2U)^2$ on their respective
+staggered lattices. Each differs from its integral by $O(h^4)$:
+for a smooth compactly supported integrand the quadratic correction
+is a constant times $h^2$ times a midpoint sum for its Laplacian.
+That sum is $O(h^2)$ since the Laplacian integrates to zero.
+The fourth-order remainders are uniformly bounded after division by
+$h^4$ by Lemma~\ref{interp}.
+
+Put $W=(D_1+\ii D_2)U$, $A=\partial_1-\ii\partial_2$
+and $A_h=D_1-\ii D_2$. Then $A_h W=0$ and $A$ commutes
+with $A_h$. On a neighbourhood of the support,
+\[
+       AW=(A-A_h)W=O(h^2),\qquad
+       A^2 W=(A-A_h)^2W=O(h^4)
+\]
+in $C^2$, by the centred difference formula twice. Thus
+$A^2(W^2)=O(h^4)$ in $C^2$ by Leibniz's rule. Applying
+$(\partial_1+\ii\partial_2)^2$ gives $\Delta^2(W^2)=O(h^4)$.
+The difference of integrals above is
+\[
+      \Re\int_\Omega(\Delta^2 r)W^2
+           =\Re\int_\Omega r\,\Delta^2(W^2)=O(h^4).
+\]
+The second Laplacian is useful here: a single one would only
+give an $O(h^2)$ bound by the same reasoning.
+\end{proof}
+
+
+\section{An interior translation without diagonal bonds}
+
+\begin{lemma}\label{map}
+There is a smooth family $F_t$ of orientation-preserving
+diffeomorphisms of the square, for small $|t|$, with the following
+properties:
+\begin{enumerate}
+\item $F_0$ is the identity, and all $F_t$ equal the identity
+outside one fixed interior box.
+\item In one fixed open disk inside the box, $F_t(z)=z+t{\bf e}_1$.
+\item The tensor
+\[
+ A_t(F_t(z))=\frac{DF_t(z)\,DF_t(z)^\top}{\det DF_t(z)}
+\]
+is diagonal everywhere and satisfies
+\[
+           A'_0=\operatorname{diag}(\Delta^2 r,-\Delta^2 r)
+\]
+for a fixed real smooth function $r$ compactly supported in
+$\Omega$. Here the prime denotes the derivative in $t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write continuous coordinates as $(x,y)$. Choose a smooth even
+function $\phi$ supported inside $(-1/2,1/2)$ with $\phi'''=1$
+near $x=1/4$, by taking a cutoff cubic and its reflection.
+Choose a smooth cutoff $\chi$ in the same interval equal to one
+on a neighbourhood of zero. Let
+\[
+               r(x,y)=\phi(x)\chi(y),\qquad p=\Delta r .
+\]
+Take the first coordinate of $F_t$ to be $X=x+t p_x$.
+For small $|t|$, $X_x>0$. Define the second coordinate $Y$
+by
+\[
+       Y_x+(X_y/X_x)Y_y=0,\qquad Y(-1/2,y)=y .
+\]
+Indeed, solve the scalar ordinary differential equation
+$\dd y/\dd x=X_y/X_x$; $Y$ is the starting ordinate of a
+characteristic. The slope is smooth, zero near the boundary,
+and odd in $x$. The second half of each trajectory therefore
+retraces the first half in reverse, so $Y=y$ also near the right
+edge. Near the two horizontal sides, and throughout the strip
+where $\chi$ is identically one, the characteristics are horizontal.
+Thus $F_t$ is as in parts 1 and 2. Smooth dependence on the parameter
+gives $F_t=\mathrm{id}+O(t)$ in every fixed smooth norm, proving
+it is a diffeomorphism for sufficiently small $|t|$ (extend by the
+identity).
+
+The equation says $\nabla X\cdot\nabla Y=0$, so $A_t$ has no
+mixed entries. Differentiating the transport equation at $t=0$
+gives $Y'_0=-p_y$. With $\xi=(p_x,-p_y)$, differentiation of the
+tensor gives
+\[
+          A'_0=D\xi+D\xi^\top-(\operatorname{div}\xi)I
+                    =\operatorname{diag}(\Delta p,-\Delta p).
+\]
+The change in argument has no term here since $A_0$ is constant.
+\end{proof}
+
+Let $a_e(t)$ be the corresponding diagonal entry of $A_t$ at the
+edge midpoint, with the index given by the edge direction.
+In particular $a_e(t)=1$ on a fixed smaller translation disk, for
+$|t|$ sufficiently small, and near the perimeter. The conductances
+are positive. We compare the voltage at these conductances with a
+transported version of the uniform-grid voltage. The constants in
+the rest of the proof are independent of the perimeter drive.
+
+\begin{lemma}[Consistency]\label{cons}
+Let $u_t=L_{a(t)}^+b$, and take an interpolant $U$ for
+$u_0$ as in Lemma~\ref{interp} on a box containing all changes
+and a fixed neighbourhood of them. Let $w_t$ be the grid samples
+of $U\circ F_t^{-1}$ there, continued by the unchanged $u_0$
+elsewhere, using the same additive constant throughout. For
+$|t|\le h$,
+\[
+       \norm{B^\top(u_t-w_t)}_\infty\le C |t| h^3 .
+\]
+\end{lemma}
+\begin{proof}
+Put $U_t=U\circ F_t^{-1}$. Pointwise in the interior,
+\[
+        \operatorname{div}(A_t\nabla U_t)\circ F_t
+               =\frac{\Delta U}{\det DF_t}.
+\]
+This follows also by the change of variables in the weak energy
+identity. Since $\Delta_h U=0$, we have $\Delta U=O(h^2)$
+in $C^1$ by Taylor expansion. The continuum divergence is therefore
+$O(h^2)$ in value and in its first $t$ derivative on the patch.
+
+At a lattice vertex the expression $-h^{-2}L_{a(t)}w_t$ is
+$\sum_j D_j((A_t)_{jj}D_j U_t)$, which differs from that
+divergence by $O(h^2)$, also after one $t$ derivative. This is
+the centred difference formula at half steps, with uniformly
+bounded derivatives of all factors through the required orders.
+The discrete expression vanishes at $t=0$ on the patch. Outside the
+region of change the original equation is retained exactly.
+Consequently $q=L_{a(t)}w_t-b$ satisfies $\norm q_\infty\le C|t|h^4$.
+
+Put $D_t=\operatorname{diag}(a(t)-1)$.
+Applying $B^\top G$ to the equation for the error gives
+\[
+ (I+P D_t)B^\top(w_t-u_t)=B^\top Gq .
+\]
+By~\eqref{norms}, $\norm{P D_t}_{\infty\to\infty}=
+O(h\log n)=o(1)$, and $\norm{B^\top Gq}_\infty=O(|t|h^3)$.
+Inverting gives the estimate.
+\end{proof}
+
+\section{Comparing the two experiments}
+
+\subsection{The calibration scans}
+Let
+\[
+             E(t)=w_t^\top L_{a(t)} w_t .
+\]
+By the stationarity of the energy and the unchanged perimeter
+values of $w_t$, Lemma~\ref{cons} gives, for $|t|\le h$,
+\begin{align}
+ b^\top N_{a(t)} b
+   &=2b^\top w_t-E(t)
+         +(u_t-w_t)^\top L_{a(t)}(u_t-w_t) \notag\\
+   &=2b^\top u_0-E(t)+O(t^2 h^4).                     \label{energy}
+\end{align}
+In the last term we used $O(h^{-2})$ bonds. We only have to
+bound the \emph{odd} part of $E$.
+
+First, $E'(0)=O(h^4)$. The field derivative term is
+$2b^\top w'_0=0$ since the field does not change on the
+perimeter. The remaining term is just~\eqref{cancel-eq} by
+Lemma~\ref{map}.
+
+Second, $E'''(t)=O(h^2)$ uniformly for $|t|\le h$.
+To see this, let $D_*$ be an interior box strictly containing
+the changes and mapped onto itself by all the diffeomorphisms.
+In differences from $t=0$ only terms inside $D_*$ occur.
+For the two staggered grids the discrete energy difference
+is a midpoint sum with factor $h^2$ and integrands
+\[
+         (A_t)_{jj}(D_j U_t)^2-(D_j U)^2,\qquad j=1,2 .
+\]
+After three $t$ derivatives the integrands remain uniformly
+bounded in $C^2$ and supported away from the box boundary.
+The midpoint rule and replacement of $D_j$ by $\partial_j$
+therefore have error $O(h^2)$ also for this third derivative.
+But
+\[
+ \int_{D_*}\nabla U_t^\top A_t\nabla U_t
+       =\int_{D_*}|\nabla U|^2
+\]
+by the defining change of variables, so the continuum third
+derivative vanishes. No approximation is needed for the energy
+near the perimeter, where the original drive can be singular.
+
+Taylor expansion now gives
+\[
+ |E(t)-E(-t)|\le C(|t|h^4+|t|^3 h^2).
+\]
+With $t=h/2$, \eqref{energy} proves the first estimate
+of~\eqref{estimate} for $a^\pm=a(\pm h/2)$, initially for
+the quadratic forms. The transfer estimate follows by polarization
+using the admissible drives $(b+c)/2$ and $(b-c)/2$.
+
+\subsection{The damaged scans}
+Choose two consecutive horizontal bonds $e_-,e_+$, in that order
+from left to right, in a still smaller disk where the translation
+is exact. Write $t=h/2$. Pulling the endpoints of $e_+$ back by
+$F_t$ and those of $e_-$ by $F_{-t}$ gives the very same pair
+of points, whether or not they are grid points. Define
+\[
+  H_\pm(b)=B_{e_\pm}^\top L_{a^\pm}^+ b,\qquad
+  \rho_\pm=B_{e_\pm}^\top L_{a^\pm}^+ B_{e_\pm}.
+\]
+By Lemmas~\ref{interp} and~\ref{cons},
+\begin{equation}\label{drop}
+             H_\pm(b)=O(h),\qquad H_+(b)-H_-(b)=O(h^4).
+\end{equation}
+
+Also $\rho_+-\rho_-=O(h^3)$. In view of~\eqref{self} it
+suffices to compare each self-resistance to its own uniform-grid
+value. If $J$ is the set of modified conductances, the restricted
+uniform dipole field $(P_{fe})_{f\in J}$ has Euclidean norm
+$O(h)$ since there are $O(h^{-2})$ entries at lattice distances
+$\gtrsim h^{-1}$, each of size $O(h^2)$. The restricted field
+in the modified grid has the same bound: it solves
+\[
+   (I+P_{J,J}(D_{\pm t})_{J,J})\,v=(P_{fe})_{f\in J}.
+\]
+Here $P$ is an orthogonal projection and $\norm{D_{\pm t}}_{2\to2}
+=O(h)$. The inverse identity gives the change in self-resistance
+as $-(P_{ef})_{f\in J}(D_{\pm t})_{J,J}v=O(h^3)$.
+
+Each target and its three-edge detour around one square are
+unmodified. Thus $\rho_\pm\le3/4$, and the change of transfer
+caused by damage is exactly
+\[
+ c^\top\big(N_{a^\pm[e_\pm,\tau]}-N_{a^\pm}\big)b
+       = \frac{\tau H_\pm(b)H_\pm(c)}{1-\tau\rho_\pm}
+\]
+by the rank-one inverse identity. The denominators stay at least
+$1/4$, even for complete openings. By~\eqref{drop} the difference
+of these changes is $O(\tau h^5)$, proving the second bound
+of~\eqref{estimate} and finishing the proof of Theorem~\ref{main}.
+
+\subsection{Limitations}
+The constructed backgrounds depend on $n$ but not on the
+measurements. Their directional variation is coordinated; this is
+not an assertion about the typical performance of a board with
+independent component errors. Exact interior information, a more
+restrictive strip model, or intact calibration with much higher
+precision need not obey this obstruction. The argument is
+mathematical, not a test of physical specimens.
+
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Boundary} E.~Choudhary, Boundary diagnosis of resistive
+meshes: sharp noise scales for one and two damaged bonds, 2026.
+\href{https://github.com/evch40/Math-Research/blob/941f09e682a2e677daccfe53fa94bc74c80298ec/resistive-mesh/Boundary.pdf}{Archived preprint, commit 941f09e6}.
+\bibitem{Hidden} E.~Choudhary, Hidden component tolerances in
+one-drive diagnosis of resistive meshes, 2026.
+\href{https://github.com/evch40/Math-Research/blob/9c180ae5d638fe62618a2d6dd9d63817589ab540/resistive-mesh/tolerance/HiddenTolerance.pdf}{Archived preprint, commit 9c180ae5}.
+\bibitem{CM} E.~B.~Curtis and J.~A.~Morrow, Determining the
+resistors in a network, \emph{SIAM J. Appl. Math.} \textbf{50}
+(1990). \href{https://doi.org/10.1137/0150055}{doi:10.1137/0150055}.
+\bibitem{LS} G.~F.~Lawler and J.~Sylvester, Determining resistances
+from boundary measurements in finite networks, \emph{SIAM J.
+Discrete Math.} \textbf{2} (1989).
+\href{https://doi.org/10.1137/0402019}{doi:10.1137/0402019}.
+\bibitem{LST} M.~Lassas, M.~Salo and L.~Tzou, Inverse problems
+and invisibility cloaking for FEM models and resistor networks,
+2013. \href{https://arxiv.org/abs/1307.1539}{arXiv:1307.1539}.
+\end{thebibliography}
+\end{document}

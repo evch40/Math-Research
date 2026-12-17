@@ -1,0 +1,44 @@
+name = "OddOrder"
+version = "1.0.0"
+defaultTargets = ["BFOrder"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "BFBase"
+
+[[lean_lib]]
+name = "BFExtend"
+
+[[lean_lib]]
+name = "BFChain"
+
+[[lean_lib]]
+name = "BFShell"
+
+[[lean_lib]]
+name = "BFLower"
+
+[[lean_lib]]
+name = "BFMyc"
+
+[[lean_lib]]
+name = "BFWinding"
+
+[[lean_lib]]
+name = "BFLift"
+
+[[lean_lib]]
+name = "BFGirth"
+
+[[lean_lib]]
+name = "BFStretch"
+
+[[lean_lib]]
+name = "BFUpper"
+
+[[lean_lib]]
+name = "BFOrder"

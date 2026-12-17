@@ -29,6 +29,12 @@ A second algorithm runs in **polynomial time for unrestricted budgets** and give
 
 For the distinct problem of minimizing the **largest** pairwise resistance, [a packing and hub algorithm](kirchhoff/diameter.md) gives a factor of 16 in polynomial time with exactly $k$ new links.
 
+## [The minimum order of an odd-cycle obstruction](odd-order/)
+
+For $1\le\ell\le k$, let $\eta$ be the least order of a graph of odd girth at least $2k+1$ with no homomorphism to $C_{2\ell+1}$. We prove $k^2+k+1\le\ell\eta\le9k^2$ uniformly and $\eta=4k$ exactly when $2k<3\ell$. These answer the growth and equality questions of [Beaudou, Foucaud and Naserasr, §5](https://doi.org/10.1016/j.dam.2021.08.040). Lean verifies the growth theorem and critical attainment; the equality cutoff is proved on paper.
+
+[Paper (PDF)](odd-order/OddOrder.pdf) · [LaTeX](odd-order/OddOrder.tex) · [Lean](odd-order/Lean/BFOrder.lean)
+
 ## [Sharp edge bounds for odd-cycle homomorphisms](odd-density/)
 
 For odd $g\ge5$, an $n$-vertex graph of odd girth at least $g$ that does not map to $C_g$ has $n=2g-2+t$ with $t\ge0$, and at most $3(g-1)+3t+\lfloor t^2/4\rfloor$ edges. The paper characterizes all equality cases as blow-ups of a Möbius ladder. This is a total-edge bound, not a minimum-degree condition.

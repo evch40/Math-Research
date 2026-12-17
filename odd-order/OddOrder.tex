@@ -1,0 +1,256 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.1in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The minimum order of an odd-cycle obstruction},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\og}{\operatorname{og}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\dist}{\operatorname{dist}}
+\title[The minimum order of an odd-cycle obstruction]{The minimum order of an odd-cycle obstruction}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\subjclass[2020]{05C15, 05C60, 05C35}
+\keywords{Odd girth, critical graph, odd cycle, graph homomorphism, generalized Mycielskian}
+\begin{document}
+\begin{abstract}
+For $1\le\ell\le k$, let $\eta(k,C_{2\ell+1})$ be the least order of a graph of odd girth at least $2k+1$ which does not admit a homomorphism to $C_{2\ell+1}$. We prove that
+$k^2+k+1\le\ell\,\eta(k,C_{2\ell+1})\le 9k^2$ and that $\eta(k,C_{2\ell+1})=4k$ if and only if $2k<3\ell$. These answer two questions of Beaudou, Foucaud and Naserasr. For the lower estimate, a minimum odd-cycle transversal carries a parity obstruction built from walks of length at most $2\ell$. Counting how many vertices of that obstruction lie in successive balls gives the dependence on $\ell$. The upper estimate uses odd subdivisions of generalized Mycielski graphs. For the equality case we determine when a spanning subdivision of the tetrahedron, together with any permissible additional edges, maps to the target.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Results}
+
+A homomorphism $G\to C_p$ is a labelling of the vertices of $G$ by residues modulo $p$ with adjacent labels differing by $\pm1$. We work with finite simple graphs. Their odd girth $\og(G)$ is the length of a shortest odd cycle, or infinity for a bipartite graph. Equivalently, one may minimize over odd closed walks, since an odd closed walk with an internal repetition splits into two shorter closed walks, one odd.
+
+For positive integers $k,\ell$ write
+\[
+ g=2k+1,\qquad p=2\ell+1,\qquad
+ \eta(k,C_p)=\min\{|V(G)|:\og(G)\ge g,\ G\nrightarrow C_p\}.
+\]
+The minimum is unchanged if we require $G$ to be $C_p$-critical: simply choose a graph of minimum order with as few edges as possible. If $\ell>k$, the answer is $g$, witnessed by $C_g$. Henceforth $1\le\ell\le k$.
+
+\begin{theorem}\label{thm:order}
+Uniformly for $1\le\ell\le k$,
+\begin{equation}\label{eq:main}
+ k^2+k+1\le\ell\,\eta(k,C_{2\ell+1})\le9k^2.
+\end{equation}
+More precisely, let $r$ be the remainder of $k$ modulo $2\ell$, let $d$ be the largest odd integer at most $\ell$, and let $h$ be the least positive integer with $(2h+1)d\ge g$. Then
+\[
+ \cl{\frac{2k+1}{2\ell}}+\frac{k^2+r(2\ell-r)}{\ell}
+ \ \le\ \eta(k,C_p)\ \le\ (2d-1)h(2h+1)+1 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:exact}
+For $1\le\ell\le k$,
+\[
+ \eta(k,C_{2\ell+1})=4k\quad\Longleftrightarrow\quad 2k<3\ell.
+\]
+For $2k\ge 3\ell$ the minimum is strictly larger than $4k$.
+\end{theorem}
+
+Beaudou, Foucaud and Naserasr~\cite[\S5]{BFN} ask for the growth in $k$ with $\ell$ fixed and conjecture that the range of their equality construction is exhaustive. Theorem~\ref{thm:order} gives quadratic growth in every fixed row, and determines the dependence on the target length up to absolute factors even when the target varies. Theorem~\ref{thm:exact} proves the proposed cutoff. The bound $\eta\ge4k$ and the construction for $2k<3\ell$ are due to \cite[Corollaries 5 and 7, Theorem 9]{BFN}. Indeed their condition for $k,\ell\ge3$ is $2k\le3\ell+i-3$ with $i=2k\bmod3$, which is exactly $2k<3\ell$. We prove the converse by treating all extra edges on an extremal subdivision, not only the six subdivided edges themselves.
+
+When $\ell=1$ the obstruction is to three-colourability. The quadratic lower bound of Nilli~\cite{Nilli} and its improvement by Jiang~\cite{Jiang} use a largest induced bipartite subgraph. Generalized Mycielski graphs give the familiar upper bound $2k^2+k+1$; see \cite{NT,Youngs,BFN}. The leading constant for this row is not determined here.
+
+There is a useful comparison with odd powers. For fixed $\ell$, take $q$ least odd with $3q\ge p$ and join endpoints of walks of length $q$ in $G$. For $g\ge q+2$, three-colourability of this power implies $G\to C_{3q}$ by Hajiabolhassan's helical graph theorem~\cite[Theorem 1 and proof of Theorem 5]{Haj}, since $H(3,1,(q+1)/2)=C_{3q}$. An odd cycle maps to any shorter odd cycle by taking a walk once around the latter and inserting backtracks. Thus the power of a counterexample is not three-colourable, and its odd girth is at least $g/q$ by concatenation. Together with the classical bounds this already yields quadratic growth for fixed $\ell$; the lower estimate from that argument is only of order $k^2/\ell^2$ when $\ell$ varies. Our lower bound avoids taking a power on all vertices.
+
+\section{A parity obstruction on a transversal}
+
+A set $S$ is an odd-cycle transversal if $G-S$ is bipartite. Call a bit labelling of $S$ \emph{consistent} if the bits of the ends of each walk of length at most $2\ell$ between vertices of $S$ differ modulo two by the length of that walk. Repeated vertices, including coincident ends, are allowed.
+
+\begin{lemma}\label{lem:extend}
+If an odd-cycle transversal $S$ admits a consistent labelling, then $G\to C_p$.
+\end{lemma}
+\begin{proof}
+Write $S_0,S_1$ for the two classes, and colour $G-S$ red and blue. Define
+\[
+ T=S_0\cup\{v\in V(G)\setminus S:v\text{ is red and has a neighbour in }S_1\}.
+\]
+Then $G-T$ is bipartite: retain the old colours and make $S_1$ red. There is no edge inside $S_1$ by consistency.
+
+No odd walk of length at most $2\ell-1$ has both ends in $T$. Otherwise extend the walk by one edge to $S_1$ at each end outside $S_0$. Its parity now disagrees with the two endpoint bits, a contradiction if its length is at most $2\ell$. In the remaining case both original ends were red. The original odd walk must visit $S$ internally, since $G-S$ is bipartite. Splitting the extended walk at this visit gives two walks of length at most $2\ell$ to which consistency applies, again a contradiction.
+
+Set $a(v)=\min\{\ell,\dist(v,T)\}$, with distance infinity if unreachable. Give vertices of $T$ label zero, and every other vertex the label
+\[
+             (-1)^{b(v)+a(v)}a(v)\pmod p ,
+\]
+where $b$ is a proper bit colouring of $G-T$. Adjacent unequal levels differ by one, with equal signs unless one level is zero. An edge within a level $j<\ell$ would give an odd walk of length $2j+1$ between vertices of $T$. At level $\ell$ the two opposite signs give adjacent residues. This proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:chain}
+If $G\nrightarrow C_p$ and $\og(G)\ge g$, then for every odd-cycle transversal $S$ there is $x\in S$ such that
+\[
+ |S|\ge\cl{g/(2\ell)},\qquad
+ |S\cap B_j(x)|\ge1+2\fl{j/(2\ell)}\quad(0\le j<k),
+\]
+where $B_j(x)$ denotes the closed ball of radius $j$.
+\end{lemma}
+\begin{proof}
+Consider chains on $S$ whose links are walks of length at most $2\ell$ between members of $S$. If every closed chain had even total length, in each chain component choose a root and label every vertex by the parity of the length along any chain from the root. Reversal and concatenation show this is well-defined and consistent, contrary to Lemma~\ref{lem:extend}.
+
+Choose a closed chain of odd total length with the fewest links, say $m$. Its $m$ cyclic junctions are distinct: a repeated junction splits the chain into two shorter chains, one of odd total length. The underlying closed walk has length at least $g$, so $2\ell m\ge g$. From any junction $x$ take $\lfloor j/(2\ell)\rfloor$ links each way. We encounter distinct junctions on the two sides because $2\lfloor j/(2\ell)\rfloor<m$, and all are in $B_j(x)$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:order}]
+Take $S$ of minimum size, so $B=V(G)\setminus S$ induces a largest bipartite subgraph. Fix a proper bit colouring on $B$. Use the centre $x$ of Lemma~\ref{lem:chain}, and let $L_j$ denote the vertices at distance exactly $j$ from $x$.
+
+For $j<k$, distance parity properly colours $B_j(x)$: a same-level edge would close an odd walk of length at most $2j+1<g$. Include the whole ball in place of its old intersection with $B$, choosing either of the two orientations of the parity colouring. Keep the old colouring outside, except for deleting from $B\cap L_{j+1}$ all vertices with the same bit as level $j$. All edges crossing the ball boundary go between these two levels, so the result is bipartite. In each orientation the number deleted must be at least the gain $|S\cap B_j(x)|$. The two deleted sets partition $B\cap L_{j+1}$. Consequently
+\[
+ |B|\ \ge\ \sum_{j=0}^{k-1}|B\cap L_{j+1}|
+ \ \ge\ 2\sum_{j=0}^{k-1}\left(1+2\fl{\frac{j}{2\ell}}\right)
+ \ =\ \frac{k^2+r(2\ell-r)}{\ell}.
+\]
+The equality follows by grouping the sum in blocks of $2\ell$. Add the lower bound for $|S|$ and round the resulting bound on $\ell|V(G)|$ up to an integer.
+\end{proof}
+
+\section{Subdividing a generalized Mycielskian}
+
+Let $M_h$ have $h$ levels $0,\ldots,h-1$, each indexed by $\Z/(2h+1)\Z$, and one more vertex $w$. Join consecutive positions on level zero, join positions differing by $\pm1$ on successive levels, and join $w$ to the entire top level. This is the generalized Mycielskian over $C_{2h+1}$ with $h$ levels including the base. It has $h(2h+1)+1$ vertices and $2h(2h+1)$ edges.
+
+The base is a shortest odd cycle. Indeed, cycles avoiding $w$ project by position to walks on the base. An odd cycle through $w$ has to use an edge within level zero, since all other edges change the level by one if we give $w$ level $h$. Reaching level zero and returning already uses at least $2h$ edges.
+
+\begin{lemma}\label{lem:stretch}
+Replace each edge of $M_h$ by a path of odd length $d\le\ell$, with all new interiors disjoint. The resulting graph has odd girth $d(2h+1)$ and does not map to $C_p$.
+\end{lemma}
+\begin{proof}
+Every cycle traverses entire paths and oddness is preserved, proving the girth assertion. Suppose there were a homomorphism. Give each directed edge of the original $M_h$ the integer increment along its replacement path, adding $+1$ or $-1$ for the successive steps in $C_p$. Increments are antisymmetric, odd, and bounded by $d$ in absolute value. Their sum on a closed walk of length four is an even multiple of $p$ with absolute value at most $4d<2p$, hence zero.
+
+Start with the walk twice around level zero in one direction. Its increment is twice an odd integer. In a closed walk, replacing a vertex between two given neighbours by another common neighbour preserves the increment by the four-step identity. Replace alternate occurrences along the doubled walk by the same positions on level one, then the other occurrences by their copies on level two, and so forth. Each replacement is legal because the two neighbouring positions are at the preceding level and differ from the position replaced by $\pm1$. Upon reaching the top, replace the opposite parity by $w$. When $h=1$ use this last step directly. The final walk alternates between $w$ and top-level vertices, so that all increments cancel in pairs. This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:order}]
+Use Lemma~\ref{lem:stretch} with $d,h$ as in the theorem. The order is
+\[
+ n=h(2h+1)+1+(d-1)2h(2h+1)=(2d-1)h(2h+1)+1 .
+\]
+If $h=1$ then $n=6d-2$ and $n\ell\le6k^2$. Otherwise minimality of $h$ gives $2k\ge(2h-1)d+1$, while $\ell\le d+1$. For $u=h-2$ and $v=d-1$ we have
+\begin{align*}
+ 9\big((2h-1)d+1\big)^2-4n(d+1)
+   & =20u^2v^2+32u^2v+20u^2\\
+   &\quad+36uv^2+72uv+72u+v^2+12v+56\ge0 .
+\end{align*}
+It follows that $n\ell\le9k^2$.
+\end{proof}
+
+\section{The spanning tetrahedron}
+
+An $(a,b,c)$-subdivision of $K_4$ replaces opposite pairs of edges by paths of lengths $a,b,c$, respectively, where $a,b,c\ge1$ and $a+b+c=g$. We call these paths threads in the subdivision, even when discussing additional edges of the ambient graph. The four subdivided triangles, or faces, have length $g$ and the remaining cycles are even. The order is $2g-2=4k$.
+
+The following small-order case of the structure theorem follows from Gerards~\cite{Gerards}, as in Beaudou, Foucaud and Naserasr~\cite[Proposition 3, Theorem 4 and Corollary 5]{BFN}. We give a direct proof to exhibit the precise equality mechanism.
+
+\begin{lemma}\label{lem:span}
+Suppose $\og(G)\ge g$, $|V(G)|\le2g-2$, and $G\nrightarrow C_p$. Then $\og(G)=g$, $|V(G)|=2g-2$ and $G$ contains a spanning $(a,b,c)$-subdivision of $K_4$.
+\end{lemma}
+\begin{proof}
+Choose a shortest odd cycle $C$ of length $s\ge g$, which exists since $G$ is not bipartite. It is induced: a chord would give a shorter odd cycle. Number it cyclically modulo $s$. We have $G\nrightarrow C_s$, since $C_s\to C_p$. The exterior $G-V(C)$ has at most $s-2$ vertices, hence is bipartite.
+
+Fix a component $Q$ of the exterior with a proper bit colouring. For every edge from $v\in Q$ to position $i$ of $C$, attach an auxiliary leaf to $v$ and give it the mark in $\Z/(2s)\Z$ congruent to $i$ modulo $s$ of parity opposite to the bit of $v$. The leaf thereby receives the correct bit in the extended bipartition. For two distinct leaves the circular distance $L$ of their marks satisfies
+\[
+                  L\ \le\ \dist(\text{leaves})\ \le\ |Q|+1<s .
+\]
+Indeed their distance has the parity of $L$. A shorter path than $L$, completed along the cycle by the complementary walk of length $s-L$, would give an odd closed walk of length less than $s$. In particular no two marks are antipodal.
+
+If all marks of this component lie in a closed semicircle, lift them to integers $m_z$ in an interval of length $s$. Their absolute differences are now their circular distances. Assign to each vertex $v$ of the enlarged component the integer
+\[
+                    \min_z\{m_z+\dist(v,z)\},
+\]
+where $z$ runs over the auxiliary leaves. At each leaf this equals its assigned mark. Adjacent values differ by at most one and have opposite parity, so reducing modulo $s$ gives a map compatible with the fixed cycle. A component with no leaves just uses its two bits. Consequently some component must have marks not contained in any closed semicircle.
+
+Choose a minimal subset of these marks with that property. All consecutive circular gaps are strictly smaller than $s$, but the sum of every two consecutive gaps is at least $s$ by minimality. Thus there are at most four marks. Four would make every such sum equal to $s$, producing antipodes. We have exactly three marks, whose pairwise circular distances sum to $2s$.
+
+Choose one leaf per mark and a tree in the enlarged component joining them, pruned to have no further leaves. If it has $t$ edges then $t\le |Q|+2\le s$. Its three leaf-to-leaf path lengths sum to $2t$, and their lower bounds sum to $2s$. Equality holds throughout. In particular $|Q|=s-2$, $2s-2=|V(G)|\le 2g-2$, so $s=g$, and the tree uses every exterior vertex.
+
+The three arms from the branch point to the leaves have positive lengths $a,b,c$ with sum $g$. Identify the leaves with their three distinct positions on $C$. In cyclic order around the circle of length $2g$ the gaps are the three pairwise sums of arm lengths. Modulo $g$, moving through each gap is the same as moving backwards by the complementary arm length. Those three backward lengths sum to $g$, so they partition $C$ into the three opposite threads of the claimed subdivision.
+\end{proof}
+
+\section{Which targets occur at order \texorpdfstring{$4k$}{4k}?}
+
+First consider just the subdivision. For related results on cores and maps to the shortest odd cycle see Naserasr and Wang~\cite[\S4.2.1]{NW}; for the balanced obstruction families see \cite[Theorem 10]{BFN}.
+
+\begin{lemma}\label{lem:criterion}
+For $b\le a\le c$, an $(a,b,c)$-subdivision of $K_4$ maps to $C_p$ if and only if $b\le g-p$.
+\end{lemma}
+\begin{proof}
+Suppose $b>g-p$. Then $g<3p$, since $3b\le g$. Orient the four faces coherently as the boundary of a tetrahedron. For any labelling giving a homomorphism, the signed increment around each face is an odd multiple of $p$ with absolute value at most $g$, hence is $p$ or $-p$. Two faces have the same sign. The shared thread, of length $q\ge b$, is traversed oppositely, so cancels in the sum. This gives $2p\le2(g-q)$, impossible.
+
+Conversely let $b\le g-p$ and put $v=b\bmod 2$. Arrange the branch labels as
+\[
+ \begin{matrix} 0 & a\\ v & a+v \end{matrix} \pmod p ,
+\]
+with horizontal threads of length $a$, vertical ones of length $b$ and diagonals of length $c$. The side differences are attainable by walks of the required lengths. If $c\ge p$ then any two labels can be joined by a walk of length $c$, choosing the arc of the required parity and adding backtracks. Otherwise $a+v\le p$. The complementary lengths $p-(a\pm v)$ for the two diagonals are nonnegative, of the parity of $c$, and at most $c$ since $b+v\le g-p$ (the right side is even). Again extend by backtracks.
+\end{proof}
+
+\begin{lemma}\label{lem:chords}
+If a spanning $(a,b,c)$-subdivision in a graph of odd girth $g$ has an additional edge, the whole graph is contained in a cycle of length $2g-2$ together with its antipodal matching.
+\end{lemma}
+\begin{proof}
+Each face is induced. Thus every additional edge joins interiors of opposite threads: every other pair of vertices occurs on a common face. Temporarily call the opposite threads in question the two $a$-threads. Draw them as the horizontal sides of a rectangle, with vertical $b$-threads and diagonal $c$-threads. Suppose the extra edge joins positions $i,j$ measured from the left. The four detours between its ends via the vertical or diagonal threads have lengths
+\[
+ i+j+b,\quad 2a-i-j+b;\qquad a+i-j+c,\quad a+j-i+c .
+\]
+One pair consists of even lengths since $a+b+c$ is odd. Both members of that pair must be at least $g-1$. For the first pair this forces $c=1$ and $i+j=a$; for the second it forces $b=1$ and $i=j$.
+
+Consequently some opposite pair of threads consists of unit edges. Deleting that pair from the subdivision leaves a cycle of length $2g-2$, with the deleted edges antipodal. If there is only one such pair, the formulas just obtained say that every extra edge is also antipodal on this cycle.
+
+If two pairs are unit edges, all extra edges run between interiors of the two remaining threads, of length $a=g-2$ odd. The two possibilities $i=j$ and $i+j=a$ cannot both occur. Indeed an edge of the first type at $i$ and an edge of the second at $j$ make, with the intervening horizontal pieces, an odd cycle of length
+\[
+             |i-j|+|i+j-a|+2\le a<g ,
+\]
+where the inequality uses $1\le i,j\le a-1$. Choose the unit pair to delete according to the common type, and again all extra edges are antipodal. With three unit pairs no extra edge exists.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+By Lemma~\ref{lem:span} the minimum is at least $4k$. Choose a subdivision as balanced as possible, with shortest thread $\lfloor g/3\rfloor$. Then
+\[
+ \fl{g/3}>g-p\quad\Longleftrightarrow\quad g\le 3\ell
+                     \quad\Longleftrightarrow\quad 2k<3\ell .
+\]
+Thus Lemma~\ref{lem:criterion} supplies a witness of order $4k$ throughout the asserted equality range.
+
+Now suppose $2k\ge3\ell$. In particular $k>\ell$. In any candidate obstruction of order $4k$, the spanning subdivision maps to $C_p$ by Lemma~\ref{lem:criterion}. If there are extra edges, use Lemma~\ref{lem:chords}. To label its cycle of length $4k$, choose two successive blocks of $2k$ increments in $\{1,-1\}$ with respective sums $p-1$ and $p+1$, differing at exactly one aligned position. This is possible by changing one minus to a plus in the first block, since $p+1\le2k$. The total sum is $2p$, and any $2k$ consecutive increments sum to $p-1$ or $p+1$. Hence the labelling closes and every antipodal pair also has adjacent labels. There is no obstruction of order $4k$ in this range.
+\end{proof}
+
+\section*{Verification}
+The accompanying Lean development formalizes the two-parameter estimate~\eqref{eq:main}, including existence and attainment by a critical graph. In particular \texttt{BFN.quadratic} bounds the minimum itself, rather than conditional graph parameters. The proofs of the subdivision criterion and the exact cutoff above are independent of the growth estimate.
+
+\section*{Acknowledgement}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{99}
+\bibitem{BFN}
+L. Beaudou, F. Foucaud and R. Naserasr,
+\emph{Smallest $C_{2\ell+1}$-critical graphs of odd-girth $2k+1$},
+Discrete Appl. Math. \textbf{319} (2022), 564--575.
+\href{https://doi.org/10.1016/j.dam.2021.08.040}{doi:10.1016/j.dam.2021.08.040}.
+\bibitem{Gerards}
+A. M. H. Gerards, \emph{Homomorphisms of graphs into odd cycles},
+J. Graph Theory \textbf{12} (1988), no.~1, 73--83.
+\bibitem{Haj}
+H. Hajiabolhassan, \emph{On colorings of graph powers},
+\href{https://arxiv.org/abs/0708.0704}{arXiv:0708.0704v5}, 2008.
+\bibitem{Jiang}
+T. Jiang, \emph{Small odd cycles in $4$-chromatic graphs},
+J. Graph Theory \textbf{37} (2001), no.~2, 115--117.
+\bibitem{NW}
+R. Naserasr and Z. Wang, \emph{Bounding signed series-parallel graphs and cores of signed $K_4$-subdivisions},
+J. Combin. Math. Combin. Comput. \textbf{116} (2020), 27--51.
+\bibitem{NT}
+N. V. Ngoc and Zs. Tuza, \emph{$4$-chromatic graphs with large odd girth},
+Discrete Math. \textbf{138} (1995), 387--392.
+\bibitem{Nilli}
+A. Nilli, \emph{Short odd cycles in $4$-chromatic graphs},
+J. Graph Theory \textbf{31} (1999), no.~2, 145--147.
+\bibitem{Youngs}
+D. A. Youngs, \emph{$4$-chromatic projective graphs},
+J. Graph Theory \textbf{21} (1996), no.~2, 219--227.
+\end{thebibliography}
+\end{document}

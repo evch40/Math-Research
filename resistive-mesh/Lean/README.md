@@ -6,13 +6,13 @@ Lean 4.36.0, Mathlib at tag v4.36.0. In a Mathlib project with this toolchain, s
 lake env sh -ec '
   cd "$CHECKS"
   export LEAN_PATH=".:$LEAN_PATH"
-  for f in MeshOne MeshOneDecode MeshOneRatio MeshOneCut MeshOneRamp MeshOneKirchhoff MeshOneNull MeshOneEnergy MeshOneProject MeshOneStates MeshOneBudget MeshOneRecovery MeshOnePair MeshTwo MeshWitness MeshMatrix; do
+  for f in MeshOne MeshOneDecode MeshOneRatio MeshOneCut MeshOneRamp MeshOneKirchhoff MeshOneNull MeshOneEnergy MeshOneProject MeshOneStates MeshOneBudget MeshOneRecovery MeshOnePair MeshTwo MeshWitness MeshMatrix MeshSchur MeshCircuit MeshExistence MeshBudget MeshAcquire MeshDecoder; do
     lean -DwarningAsError=true -o "$f.olean" "$f.lean"
   done
 '
 ```
 
-Export `CHECKS` before the command. The 42 axiom reports in the independent replay used only propext, Classical.choice and Quot.sound.
+Export `CHECKS` before the command. All 22 modules were rebuilt from source. The 66 axiom reports in the independent replay used only propext, Classical.choice and Quot.sound.
 
 ### One damaged bond: constructive guarantee from the nodal equations
 
@@ -25,8 +25,12 @@ The formalization uses the positive-conductance Laplacian of the actual unit squ
 
 * [MeshOnePair](MeshOnePair.lean) keeps only the signed orientation output and one combined position output: $(s_1,(s_2+s_3/n)/2)$. Its `packed_states` and `packed_healthy` prove separation at least $\tau_0/(12n^4)$ for this two-output design, matching the order limitation for fixed nontrivial loss intervals in the paper.
 
-### Up to two damaged bonds: partial checks
+### Up to two damaged bonds: circuit, acquisition and finite decoder
 
-Mesh.Two.exact_columns checks finite differences, and Mesh.Two.drive_gap proves the lattice bound for the irrational drive. [MeshWitness](MeshWitness.lean) proves quadratic and mixed witness inequalities and `Mesh.Two.accepted_identifies` under the stipulated coercive two-by-two response model and residual test. [MeshMatrix](MeshMatrix.lean) proves the corresponding six-by-two unnormalized moment matrix has support separation at least $\tau_0/(672n^5)$ and that its entries uniquely identify a healthy, one-bond or two-bond support under entrywise errors below $\tau_0/(1344n^5)$. This uses the supplied matrix representation and coercivity of the Schur factor. The derivation of that representation from a two-fault circuit and physical normalization are not formalized here.
+Mesh.Two.exact_columns checks finite differences, and Mesh.Two.drive_gap proves the lattice bound for the irrational drive. [MeshWitness](MeshWitness.lean) proves quadratic and mixed witness inequalities and `Mesh.Two.accepted_identifies` under the stipulated coercive two-by-two response model and residual test. [MeshMatrix](MeshMatrix.lean) proves the corresponding six-by-two unnormalized moment matrix has support separation at least $\tau_0/(672n^5)$ and that its entries uniquely identify a healthy, one-bond or two-bond support under entrywise errors below $\tau_0/(1344n^5)$. This uses the supplied matrix representation and coercivity of the Schur factor. The following files derive those facts from the actual circuit.
+
+* [MeshSchur](MeshSchur.lean) and [MeshCircuit](MeshCircuit.lean) derive the symmetric positive response and its quantitative lower bound directly from Kirchhoff’s equations. [MeshExistence](MeshExistence.lean) proves solvability for networks that remain connected in the energy sense and independence from the voltage reference.
+* [MeshBudget](MeshBudget.lean) and [MeshAcquire](MeshAcquire.lean) normalize both drives and the six sensing patterns. For the resulting twelve changes from the known intact readings, two different supports are separated by at least $\tau_0/(9408n^5)$ in the largest entry.
+* [MeshDecoder](MeshDecoder.lean) proves that a finite test finds exactly the true support when each scalar change has error below $\tau_0/(37632n^5)$. It tests the empty set, singletons and pairs by interpolation, not by discretizing the unknown loss magnitudes. See the [design and proof guide](TwoProof.md) for the exact test and scope.
 
 The asymptotic impossibility results, simulations and real-world applicability remain outside the formal checks.

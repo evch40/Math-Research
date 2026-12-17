@@ -39,6 +39,14 @@ For every nonzero continuous real signal in $H^{1/2}$, and for every prescribed 
 
 The proof follows a forbidden ray through the exceptional frequencies, then transfers a phase-crossing bound by one window length. It also treats real signals multiplied by certain complex phases periodic up to a linear term. This is an analytic proof; it does not settle the unrestricted complex case.
 
+## Fixed length for all smooth complex signals
+
+[Zeros of rectangular-window transforms for all smooth complex signals (PDF)](SmoothSignals.pdf) · [LaTeX](SmoothSignals.tex)
+
+For every nonzero $f\in C^\infty(\mathbb R;\mathbb C)\cap L^2(\mathbb R)$ and every prescribed length $L>0$, there is a compact set of shifts in which the windowed Fourier transform has zeros with $|\omega|\to\infty$. There are no phase restrictions, even where all derivatives vanish. This includes every nonzero Schwartz signal. The conclusion concerns absolute frequencies, not necessarily a sequence of each sign.
+
+A finite bound on the number of right-half-plane zeros of moving Laplace integrals rules out a flat onset. Pairing opposite windows whose endpoints have equal modulus keeps that bound uniform through finite-order zeros. This is a paper proof. The fixed-length question for arbitrary complex $H^{1/2}$ signals is not settled here.
+
 ## Formal proof
 
 `IntervalWindows.lean` proves the first theorem and its interval-window consequence. The declaration `IntervalWindows.interval_counterexample` states square-integrability of the signal and the indicator of any nondegenerate closed interval and nonvanishing of both full-line integral transforms at every real time-frequency pair. The functions are real-valued and the transforms are complex-valued. Endpoint conventions are immaterial for Lebesgue integrals.

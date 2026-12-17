@@ -1,0 +1,537 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Zeros of rectangular-window transforms for all smooth complex signals},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hsp}{H^{1/2}}
+\title[Rectangular windows and smooth complex signals]{Zeros of rectangular-window transforms\\ for all smooth complex signals}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For every nonzero complex-valued smooth square-integrable signal on
+the line, the short-time Fourier transform with an interval window
+of any prescribed length has zeros at unbounded absolute frequencies
+and bounded shifts. No phase condition is required, even at flat
+zeros. The key analytic result concerns a family of moving Laplace
+integrals. A uniform finite bound on the number of right-half-plane
+zeros prevents the first integrand from having a flat onset.
+We prove it by rescaling the logarithmic derivative and comparing
+partial integrals at their first substantial change. To apply it we
+pair two opposite windows at a lattice maximum. The sum of two
+zero counts persists through finite-order zeros, by the absence of
+imaginary roots of the exponential Taylor polynomials.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Fix $L>0$ and set
+\[
+ G_x(\omega)=\int_x^{x+L}f(t)e^{-\ii\omega t}\,dt .
+\]
+Then $G_x(2\pi\xi)$ is the short-time Fourier transform of $f$
+with window $\mathbf 1_{[0,L]}$.
+\begin{theorem}\label{thm:main}
+If $0\ne f\in C^\infty(\R;\C)\cap L^2(\R)$, there are a compact
+interval $J$ and a sequence $(x_j,\omega_j)$ with
+$x_j\in J$, $|\omega_j|\to\infty$ and $G_{x_j}(\omega_j)=0$.
+\end{theorem}
+
+The same conclusion holds for the cross-Wigner distribution with the
+same window, by an affine change of shift, a rescaling of frequency
+and a nowhere vanishing factor. In particular the conclusion holds
+for every nonzero Schwartz signal. In contrast, the conjectured
+zero for general square-integrable signals
+\cite[Introduction, item~(v)]{GJM} fails even for a single positive
+signal tested with all interval lengths simultaneously \cite{IW}.
+
+At the half-derivative threshold, cancellation with a prescribed
+length is known for nonnegative signals \cite{HD}, for continuous
+signals with one-sided phase limits at simultaneous endpoint
+zeros \cite{PD}, and for continuous signed signals \cite{SS}.
+Here we address a different issue. Smoothness alone does not control
+the phase at a flat zero: a flat envelope can hide arbitrarily rapid
+rotations. We impose no derivative bounds at infinity and no condition
+on the phase or the zero set. We need both signs of frequency.
+The question for unrestricted complex $H^{1/2}$ signals remains open
+in this work.
+
+We first prove an analytic obstruction to flatness. This part does
+not require smoothness. We then use the argument principle to transfer
+counts through isolated zeros and across a block of translates
+of equal modulus. This produces the uniform bound needed by the
+analytic obstruction precisely at a flat endpoint.
+
+\section{A restriction on moving Laplace integrals}
+Let $g\in L^1[0,L+\delta]$, $\delta>0$, and write
+\begin{equation}\label{eq:A}
+ A_t(z)=\int_t^{t+L}g(u)e^{-zu}\,du,\qquad 0\le t\le\delta.
+\end{equation}
+Assume $0$ belongs to the essential support of $g$; thus $g$
+does not vanish almost everywhere on any initial interval.
+Counts below include multiplicity.
+\begin{theorem}[Finite count excludes a flat onset]\label{thm:analytic}
+Suppose that for some $N<\infty$ every $A_t$ in \eqref{eq:A}
+has at most $N$ zeros in $\re z>0$. Then for some $C>0$
+\[
+ |A_0(\sigma)|\ge \sigma^{-C}\qquad(\sigma>0\text{ sufficiently large}).
+\]
+In particular $g$ cannot be smooth and flat at $0$.
+\end{theorem}
+
+\subsection{Preliminary bounds}
+Put $\sigma=\re z$. In every fixed sector $|\im z|\le C_0\sigma$,
+as $\sigma\to\infty$ we have
+\begin{equation}\label{eq:subexp}
+ \log|A_0(z)|=o(\sigma),\qquad
+ \lambda(z):=-A_0'(z)/A_0(z)=o(1).
+\end{equation}
+Indeed on $\sigma>b$ for a sufficiently large $b$,
+$u=c-\log|A_0|$ is positive harmonic with $c$ fixed.
+By Harnack's inequality $u(b+r)/r$ is nonincreasing for $r>0$.
+A positive limit would imply $|A_0(n)|\le C e^{-\eta n}$
+at positive integers for some $\eta>0$, which is impossible.
+To see this, push $g(t)\,dt$ on $[0,L]$ to a measure $\mu$
+under $t\mapsto e^{-t}$. The Cauchy transform
+$\int(w-s)^{-1}d\mu(s)$ has Laurent coefficients $A_0(n)$
+at infinity. Such decay would continue it holomorphically
+through a neighborhood of $1$, forcing $\mu$ to vanish there:
+the continuation agrees on both sides by the identity theorem,
+and the distributional $\partial_{\bar w}$ of the locally
+integrable Cauchy transform is $\pi\mu$.
+This contradicts the support assumption. Harnack on sectors
+now gives the first bound of \eqref{eq:subexp} uniformly, and
+the interior gradient estimate gives the second.
+
+We will prove
+\begin{equation}\label{eq:desired}
+ |\im\lambda(z)|=O(1/\sigma)
+ \qquad (|\im z|\le\sigma,\ \sigma\to\infty).
+\end{equation}
+This suffices: the gradient estimate for $\im\lambda$
+then gives $|\lambda'(\sigma)|=O(\sigma^{-2})$.
+Since $\lambda(\sigma)\to0$, integration gives
+$\lambda(\sigma)=O(1/\sigma)$, hence the polynomial lower bound.
+A smooth flat $g$ would instead give
+$A_0(\sigma)=O_m(\sigma^{-m})$ for every $m$.
+
+Here and below we use the following elementary selection rule.
+If a positive value $d$ of a locally bounded nonnegative function
+is given at a point, one can move at most $2M/d$ to a point
+of value $d'\ge d$ on whose disk of radius $M/d'$ the function
+is at most $2d'$, provided the initial closed disk of radius
+$2M/d$ lies in the domain. Otherwise move at most $M/d$
+to more than double the value, and repeat. The resulting
+infinite sequence would be bounded in a compact disk with
+unbounded values.
+
+\subsection{Rescaling}
+Suppose \eqref{eq:desired} fails. Select a sequence in the indicated
+sector with $\sigma|\im\lambda|\to\infty$. Apply the selection rule
+to $|\im\lambda|$ with $M$ tending to infinity sufficiently slowly
+that the movements are $o(\sigma)$. Denote the selected centers
+again by $z$, suppressing sequence indices, and put
+\[
+ h=|\im\lambda(z)|,\qquad \ell=\re\lambda(z).
+\]
+Then $\sigma h\to\infty$, $h+|\ell|\to0$, and after passage to a
+subsequence $\im\lambda(z)=\eta h$, $\eta\in\{-1,1\}$.
+Throughout $|v-z|\le M/(2h)$ the gradient estimate gives
+$|\lambda'(v)|=O(h^2/M)$. Consequently
+\begin{equation}\label{eq:limit0}
+ B_0(w):=e^{\ell w/h}A_0(z+w/h)/A_0(z)
+      \ \longrightarrow\ e^{-\ii\eta w}
+\end{equation}
+locally uniformly in $\C$. The point of the rescaling is that this
+is an exponential with a \emph{nonreal} rate.
+
+Write
+\[
+ P_v(t)=1-A_t(v)/A_0(v),\qquad
+ T(v)=\min\{t\in[0,\delta]: |P_v(t)|=1/2\}.
+\]
+For all $v$ in the selected disks the minimum exists when the
+sequence index is large: $A_\delta(v)/A_0(v)\to0$ by
+\eqref{eq:subexp}. Similarly $T(v)\to0$ uniformly, by testing
+any smaller fixed positive $t$. Abbreviate $T=T(z)$, $P=P_z$,
+and set
+\[
+ s(t)=(t-\ell)/h,\qquad B_t(w)=e^{\ell w/h}A_t(z+w/h)/A_0(z).
+\]
+For $0\le r\le t\le T$ we have
+\begin{equation}\label{eq:primitive}
+ B_t(w)-B_r(w)=-\int_r^t e^{-s(u)w}\,dP(u)+o(1).
+\end{equation}
+Indeed $dP(u)=(g(u)e^{-zu}-g(u+L)e^{-z(u+L)})\,du/A_0(z)$.
+Only the second summand requires a correction, with total variation
+$O(e^{-L\sigma+o(\sigma)})$ even after the extra factors on each
+fixed $w$-disk, since $1/h=o(\sigma)$. The same statement holds
+with base point $v$ within $M/(2h)$ of $z$ and a scale
+$D\ge h$ in place of $h$, with the same centering $\ell$
+and the corresponding $T(v),P_v$. We use integration by parts
+in \eqref{eq:primitive}, with $|P|\le1/2$, throughout.
+
+\subsection{The first change cannot be early}
+There is a constant $C$ such that
+\begin{equation}\label{eq:early}
+ T(v)\ge\ell-Ch\qquad\bigl(|v-z|\le M/(4h)\bigr).
+\end{equation}
+Suppose not. At offending points the function
+$D(v)=\max(0,\ell-T(v))$ has $D(v)/h\to\infty$ on a subsequence.
+Apply the selection rule a second time, with parameter tending
+slowly to infinity, moving by $o(1/h)$. At the new centers $v$,
+write $D=D(v)$. Then $D/h\to\infty$ and for $w$ in any fixed disk
+\[
+ T(v+w/D)\ge \ell-2D,\qquad
+ C_0(w):=e^{\ell w/D} A_0(v+w/D)/A_0(v)\to1 .
+\]
+The latter follows by integrating the logarithmic derivative, since
+$\lambda(v')-\ell=O(h)$ throughout the half-radius disk.
+Write $C_t(w)$ for the analogous expression with $A_t$
+in the numerator.
+
+Put $r=\max(0,\ell-3D)$ and $t=T(v)=\ell-D$. Then
+$C_r/C_0=1-P_{v+w/D}(r)$ is within $1/2$ of one on growing disks.
+Any subsequential limit is constant by Liouville's theorem and in
+fact equals one. Indeed, if $r>0$, \eqref{eq:primitive}
+at scale $D$ and integration by parts give, for fixed $b>0$,
+\[
+ |C_r(-b)-C_0(-b)|\le e^{-3b}+o(1).
+\]
+If $r=0$ no estimate is needed. Thus $C_r\to1$.
+
+On $[r,t]$ we have $-3\le(u-\ell)/D\le-1$.
+By \eqref{eq:primitive} at this scale, $C_t-C_r$ is bounded
+on fixed disks by $C'(1+|w|)e^{3|w|}+o(1)$, and at $w=-b$
+by $2e^{-b}+o(1)$. Pass to a locally uniform limit of $C_t$.
+It is entire of exponential type and tends to one on the negative
+real axis. It has at most $N$ zeros by Hurwitz, since each fixed
+disk maps into the right half-plane eventually. By Hadamard
+factorization it is a polynomial times an exponential of a linear
+polynomial. Its limit at negative infinity makes it identically
+one, contradicting $|C_t(0)-1|=1/2$. This proves \eqref{eq:early}.
+
+\subsection{Changes at bounded scaled distances}
+Let $r=\max(0,\ell-(C+1)h)$, using \eqref{eq:early}. Again
+$B_r/B_0$ is within $1/2$ of one on growing disks.
+For $b>0$ the same argument as above gives
+$|B_r(-b)-B_0(-b)|\le e^{-(C+1)b}+o(1)$ if $r>0$.
+As the limit in \eqref{eq:limit0} has modulus one on the real
+axis, Liouville gives $B_r-B_0\to0$ locally uniformly.
+
+For any choice $r\le t\le T$ with $s(t)$ bounded, we have
+\begin{equation}\label{eq:bounded}
+ B_t(w)\longrightarrow e^{-\ii\eta w}
+ \quad\text{locally uniformly.}
+\end{equation}
+Indeed $s$ stays bounded on $[r,t]$, so \eqref{eq:primitive}
+gives compactness, with limits entire of exponential type.
+Every limit $B$ satisfies
+\[
+ |B(\ii y)-e^{\eta y}|\le C'(1+|y|)\qquad(y\in\R),
+\]
+by integration by parts. In particular $B$ is not zero.
+It has at most $N$ zeros as before, so $B(w)=P_*(w)e^{c_*w}$
+for a polynomial $P_*$. Comparing along $\eta y\to+\infty$
+forces $P_*=1$ and $c_*=-\ii\eta$, as asserted.
+Taking $t=T$ would contradict the first change if $s(T)$
+were bounded. Thus $s(T)\to+\infty$.
+
+\subsection{Excluding a late change}
+For any $r\le t\le T$ with $s=s(t)\to+\infty$ we have
+\begin{align}
+ B_t(w)&\longrightarrow e^{-\ii\eta w}
+          &&\text{locally uniformly for }\re w>0,\label{eq:right}\\
+ \log^+ |B_t(w)|&\le C_K(1+s)
+          &&(|w|\le K).\label{eq:glob}
+\end{align}
+The second assertion follows by parts on $[r,t]$ using
+$s(r)\ge-C-1$. For the first, cut at $t_b=\max(0,\ell+bh)$
+for large fixed $b$, eventually at most $t$.
+Then $B_{t_b}$ has limit \eqref{eq:bounded} (or is $B_0$),
+and the remaining integral is bounded by
+\[
+ C'\left(1+|w|/(\re w)\right)e^{-b\re w}+o(1)
+\]
+for $\re w>0$. Let $b$ tend to infinity.
+
+We claim that, uniformly for large sequence indices and
+sufficiently large $s(t)$ in this range,
+\begin{equation}\label{eq:neg}
+ |B_t(-1)|\le e^{s(t)/2}.
+\end{equation}
+Otherwise select a sequence with $s\to\infty$ violating it.
+Remove the at most $N$ zeros of $B_t$ in $|w|<3$ with a finite
+Blaschke product $D_t$ for this disk. The functions
+\[
+ \frac1s\log |B_t/D_t|
+\]
+are harmonic and uniformly bounded above by \eqref{eq:glob}
+and the maximum principle. They tend to zero on the right half
+of the disk, since \eqref{eq:right} excludes zeros near each of
+its points and hence bounds the products away from zero there.
+Harnack's principle and unique continuation for harmonic functions
+give convergence to zero throughout the disk. As $|D_t|\le1$,
+this contradicts the violation at $-1$.
+
+Finally invert \eqref{eq:primitive} at $w=-1$ on $[t_b,T]$:
+\[
+ P(T)-P(t_b)=-\int_{t_b}^T e^{-s(u)}\,d B_u(-1)+o(1).
+\]
+The error is still negligible in total variation. By parts and
+\eqref{eq:neg} the right side is at most $4e^{-b/2}+o(1)$ in
+absolute value. But $P(t_b)\to0$ by \eqref{eq:bounded} at zero
+(or $t_b=0$). This contradicts $|P(T)|=1/2$ for large fixed $b$,
+proving \eqref{eq:desired} and Theorem~\ref{thm:analytic}.
+
+\section{Counting from a strict comparison}
+Assume, contrary to Theorem~\ref{thm:main}, that on each compact
+interval of shifts $G$ is nonzero for all sufficiently large
+$|\omega|$. Say that a function is flat at a point if all its
+derivatives there vanish, including its value.
+For $\epsilon\in\{1,-1\}$ define
+\[
+ F_x^\epsilon(z)=\int_0^L f(x+\epsilon u)e^{-zu}\,du,\qquad
+ p(x)=f(x),\qquad q(x)=f(x+\epsilon L).
+\]
+On the imaginary axis these are, up to phase, the Fourier integrals
+on intervals extending to the right or left of $x$. In particular
+the assumed nonvanishing applies to both orientations, and none
+of these entire functions is identically zero.
+
+\begin{lemma}\label{lem:orient}
+On a connected component $V$ of the open set on which $p,q$ are
+not both flat, suppose $|p|>|q|$ somewhere. Then $|p|\ge |q|$
+throughout $V$, and each $F_x^\epsilon$, $x\in V$, has finitely
+many zeros in the right half-plane.
+\end{lemma}
+\begin{proof}
+We will transfer bounded argument on the two high imaginary rays
+through $V$. For each $x_*\in V$ let $m$ be the least order
+for which
+\[
+ a=p^{(m)}(x_*),\qquad b=q^{(m)}(x_*)
+\]
+are not both zero. Repeated integration by parts gives, uniformly
+near $x_*$ in $\re z\ge0$,
+\[
+ zF_x^\epsilon(z)=\sum_{j=0}^m
+ \epsilon^j z^{-j}\big(p^{(j)}(x)-e^{-Lz}q^{(j)}(x)\big)
+ +O(|z|^{-m-1}).
+\]
+Taylor expansion at $x=x_*+v$ therefore yields
+\begin{equation}\label{eq:Taylor}
+ zF_{x_*+v}^\epsilon(z)=
+ \epsilon^m z^{-m} E_m(\epsilon z v)(a-e^{-Lz}b)
+ +O\big((|v|+|z|^{-1})^{m+1}\big),
+ \qquad E_m(w)=\sum_{j=0}^m w^j/j!.
+\end{equation}
+By Schur's irreducibility theorem \cite{Schur,Coleman},
+$E_m$ has no imaginary root. For $m\ge1$ such a root would
+be shared with $E_m(-w)$ by conjugation, whereas these polynomials
+are not proportional; $m=0$ is immediate. Consequently
+\begin{equation}\label{eq:Schur}
+ |E_m(\ii y)|\ge c_m(1+|y|)^m\qquad(y\in\R).
+\end{equation}
+
+Choose $\beta$ so that $a-e^{\pm\ii\beta}b\ne0$ for both signs,
+and put $T_n=(2\pi n+\beta)/L$. For $z=\pm\ii T_n$
+and all large $n$, the error in \eqref{eq:Taylor} is at most
+one fourth of the leading term in modulus throughout a sufficiently
+small fixed neighborhood of $x_*$. Hence a continuous argument of
+$zF_x^\epsilon(z)$ changes by $O(1)$ across any part of the
+neighborhood at either of these heights. Indeed the nonvanishing
+polynomial factor has bounded net argument change along the
+imaginary axis, by factoring it into linear factors.
+
+On a compact segment of $V$ joining a strict point to any chosen
+$x$, take continuous arguments at all sufficiently large heights,
+separately on the positive and negative imaginary rays. Such lifts
+exist on the two strips by hypothesis. At the strict point
+the lifts are bounded, since the first integration by parts gives
+$p-e^{-Lz}q+o(1)$ in the disk of dominance of $p$.
+A finite chain of the preceding neighborhoods transfers the
+boundedness to the chosen $x$ along its selected heights.
+To justify changing $\beta$ between charts, choose an overlap
+point where at least one of $p,q$ is nonzero; their simultaneous
+zeros in $V$ are isolated. There $|zF_x^\epsilon(z)|$ at the
+selected heights of each chart is bounded below by a positive
+constant by \eqref{eq:Taylor}--\eqref{eq:Schur} (shrink charts
+if needed so only their centers can be simultaneous zeros).
+A bounded change of height costs $O(1)$ in argument: rotate the
+function by a constant phase to have strictly positive real part
+bounded below at the starting point, and use Jensen's formula for
+the entire extension of this real part along the vertical line.
+On a disk of twice the required fixed radius the function is
+bounded uniformly by integration by parts, so there are only
+$O(1)$ real-part crossings, each intervening half-plane costing
+at most $\pi$ in argument.
+
+A point with $|p|<|q|$ would instead have unbounded argument
+along its selected heights, since $p-e^{-Lz}q$ winds once per
+period. This proves the weak inequality and in particular $|a|\ge
+|b|$ at every point by Taylor expansion. Finally on the semicircles
+\[
+ \re z\ge0,\qquad |z|=T_n
+\]
+the factor $a-e^{-Lz}b$ is bounded away from zero for all large
+$n$. Indeed for large $\re z$ this is clear, and for bounded
+$\re z$ we have $\im z=\pm T_n+o(1)$ uniformly. The factor also
+has bounded argument change, since after division by $a$ it lies
+in the closed right half-plane. At $v=0$ equation
+\eqref{eq:Taylor} now gives bounded argument change on these arcs.
+Combining with the two ray estimates, the argument principle on
+right half-annuli with any sufficiently large fixed inner radius
+avoiding zeros shows that the count is finite.
+\end{proof}
+
+\section{A matched pair of windows}
+
+\subsection{Choosing a block of translates}
+Choose $x_0$ such that $0<\sum_{k\in\mathbb Z}|f(x_0+kL)|^2<\infty$,
+possible by integration over $[0,L]$. Write $f_j(t)=f(t+jL)$.
+Take a maximal consecutive block of indices attaining the positive
+maximum of $|f_j(x_0)|$. It is finite. Compare each pair of
+neighbors $f_j,f_{j+1}$ within this block and at its two outer
+edges, on the component containing $x_0$ where the two are not
+both flat. By Lemma~\ref{lem:orient} in the appropriate orientation,
+either the moduli are identical on that component or one weakly
+dominates throughout and strictly somewhere. In the first case
+identify the two indices, and in the second direct the edge
+towards the dominant index. The two outer edges point inward.
+A finite directed path so obtained has a sink, giving consecutive
+indices $l,\ldots,r$.
+
+The nonflat components of $f_l,\ldots,f_r$ containing $x_0$
+are one and the same open interval $I$: equal moduli on the
+joint component make flatness equivalent there, and at any finite
+endpoint of the joint component both functions are flat.
+For the two outer comparisons of this sink the joint component
+is likewise $I$, because flatness of a dominant function implies
+flatness of the other. Hence on $I$,
+\begin{equation}\label{eq:block}
+ |f_{l-1}|\le |f_l|=\dots=|f_r|\ge |f_{r+1}|
+\end{equation}
+with each outside comparison strict somewhere.
+Moreover $|I|\le L$. Otherwise all the intervals
+$I+jL$, $l-1\le j\le r$, would overlap consecutively inside a
+single component for the pair $f(\cdot),f(\cdot+L)$, contrary to
+the two opposite strict comparisons. In particular
+$c=\inf I$ is finite and $f_r$ is flat at $c$.
+
+\subsection{Compensation at finite-order zeros}
+For $x\in I$ let
+\[
+ U_x=F^+_{x+rL},\qquad V_x=F^-_{x+lL},\qquad
+ H_x(z)=z^2 U_x(z)V_x(z),
+\]
+where the signs denote $\epsilon=1,-1$.
+Each factor has finite right-half-plane count by
+Lemma~\ref{lem:orient}. We show that their \emph{sum} is
+uniformly bounded as $x\downarrow c$, even if infinitely many
+isolated zeros of $f_r$ accumulate there.
+
+Choose a fixed large $\rho$ such that on some $[c,c+\delta]$
+the functions $H_x$ have no zeros on the imaginary rays above
+modulus $\rho$, and no zeros on $|z|=\rho$. Indeed first choose
+the threshold on a compact interval, then increase it to avoid
+the zeros of $H_c$ on the circle, and shrink $\delta$.
+Thus the number of zeros inside that circle is uniformly bounded.
+For $c<x<c+\delta$ count the zeros of $H_x$ in
+$\re z>0,\ |z|>\rho$.
+
+Fix $x_*$ in this interval. In \eqref{eq:Taylor} the two
+orientations have the same $m$, the order of $f_r$ at $x_*$
+(take $m=0$ at a nonzero value), by \eqref{eq:block}.
+Use subscripts $+,-$ for the corresponding $a,b$ and choose
+one $\beta$ working for both. Write
+\[
+ D(z)=(a_+-e^{-Lz}b_+)(a_--e^{-Lz}b_-).
+\]
+This is uniformly separated from zero on the large right
+semicircles $|z|=T_n$ as above. At their endpoints
+$z=\pm\ii T_n$, the main term of
+$H_{x_*+v}(z)/D(z)$ is
+\[
+ T_n^{-2m}|E_m(\ii T_n v)|^2 .
+\]
+The error relative to this positive number is $O(|v|+1/T_n)$
+by \eqref{eq:Schur}. Therefore this quotient lies in the open
+right half-plane for all sufficiently small $|v|$ and large $n$.
+On the entire semicircle, for each fixed sufficiently small
+$v\ne0$, it likewise lies there for all large $n$: the main
+term tends uniformly to $v^{2m}/(m!)^2$, with error from
+\eqref{eq:Taylor} bounded by $O((|v|+1/T_n)^{2m+1})$.
+
+Consequently any two such nonzero offsets give the same count.
+Indeed compare the boundaries of the half-annulus between
+$\rho$ and $T_n$. On the inner arc and straight sides interpolate
+the offset directly. On the outer arc interpolate the two
+quotients linearly in the right half-plane and multiply by
+$D(z)$. The endpoint paths of these interpolations can be
+matched: after division by $D$ both lie in the right half-plane,
+so their concatenation with opposite orientations has winding zero.
+Thus the two boundary windings agree. Let $n\to\infty$ and
+use finiteness of each count. This also proves local constancy
+when $m=0$, including the center in that case.
+
+It follows that the count is constant at all nonzero points
+of $f_r$ in $(c,c+\delta)$, since every compact subinterval
+has only finitely many of its zeros. At those zeros and at $c$
+the count cannot exceed this bound by Hurwitz's theorem.
+Including the low disk, $U_x$ therefore has a uniform finite
+right-half-plane count on $[c,c+\delta]$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Set $g(u)=f_r(c+u)$. Then $A_t(z)=e^{-zt}U_{c+t}(z)$
+in \eqref{eq:A}. The essential support of $g$ begins at zero,
+since $f_r$ is nonflat throughout $I$. The uniform count just
+proved contradicts Theorem~\ref{thm:analytic} because $g$ is
+smooth and flat at zero.
+\end{proof}
+
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{SS}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/c995993e97faa9b5f1293cec980d313dfcf748eb/interval-windows/SignedSignals.pdf}{\emph{Rectangular-window zeros for signed signals at half a derivative}},
+preprint (2026).
+\bibitem{HD}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/50aeb6c371162af179a6daa519a15ec3c3a637f8/interval-windows/HalfDerivative.pdf}{\emph{The half-derivative threshold for zeros with interval windows}},
+preprint (2026).
+\bibitem{PD}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/4c29bdfd744da9c309442676326fedc0788755b5/interval-windows/PhaseDrift.pdf}{\emph{Phase drift at equal endpoints of sliding Fourier integrals}},
+preprint (2026).
+\bibitem{IW}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/eb2752a8bd73b220804ea2366fd3cd4aebbec8e9/interval-windows/IntervalWindows.pdf}{\emph{Zero-free short-time Fourier transforms with interval windows}},
+preprint (2026).
+\bibitem{GJM}
+K. Gr\"ochenig, P. Jaming and E. Malinnikova,
+\href{https://doi.org/10.1007/s13163-019-00335-w}{\emph{Zeros of the Wigner distribution and the short-time Fourier transform}},
+Rev. Mat. Complut. \textbf{33} (2020), 723--744.
+\bibitem{Coleman}
+R. F. Coleman, \emph{On the Galois groups of the exponential Taylor
+polynomials}, Enseign. Math. (2) \textbf{33} (1987), 183--189.
+\bibitem{Schur}
+I. Schur, \emph{Einige S\"atze \"uber Primzahlen mit Anwendungen
+auf Irreduzibilit\"atsfragen I}, Sitzungsber. Preuss. Akad. Wiss.
+Phys.-Math. Kl. (1929), 125--136.
+\end{thebibliography}
+\end{document}
+

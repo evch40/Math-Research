@@ -1,0 +1,193 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.1in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The maximum size of a graph of odd girth at least g with no homomorphism to the g-cycle},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\og}{\operatorname{og}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\title[Edge thresholds for odd-cycle homomorphisms]{The maximum size of a graph of odd girth at least $g$ with no homomorphism to the $g$-cycle}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\subjclass[2020]{05C35, 05C60, 05C38}
+\keywords{Odd girth, graph homomorphisms, extremal graphs, M\"obius ladder}
+\begin{document}
+\begin{abstract}
+Let $g\ge5$ be odd. An $n$-vertex graph of odd girth at least $g$ admitting no homomorphism to $C_g$ has $n=2g-2+t$ for some $t\ge0$ and at most $3(g-1)+3t+\lfloor t^2/4\rfloor$ edges. We characterize all graphs attaining this bound. They are blow-ups of the M\"obius ladder on $2g-2$ vertices in which the additional vertices induce a balanced complete bipartite graph. The proof pins the neighbourhood of a shortest odd cycle, lifts the remaining boundary data to a circle of twice the length and bounds the number of edges incident with a minimal obstruction to extending the labelling.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The extremal problem}
+We work with finite simple graphs. Write $G\to H$ if there is a homomorphism from $G$ to $H$, that is, a vertex map taking edges to edges. A map to $C_g$ assigns labels in $\Z/g\Z$ taking adjacent vertices to labels differing by $\pm1$. For $g$ odd, a necessary condition is that the odd girth $\og(G)$, the length of a shortest odd cycle, be at least $g$; we set $\og(G)=\infty$ for bipartite graphs.
+
+The minimum order of a graph with $\og(G)\ge g$ but $G\nrightarrow C_g$ is $2g-2$, by Beaudou, Foucaud and Naserasr \cite[Corollary~5]{BFN}. In a different direction, Messuti and Schacht \cite{MS} showed that minimum degree greater than $3n/(2g-2)$ suffices for a homomorphism to $C_g$ under the odd-girth hypothesis. Lu and Wang \cite{LW} give a minimum-degree theorem for homomorphisms to the M\"obius ladder. We consider the total number of edges, without any minimum-degree hypothesis. The distinction matters: the extremal graphs below can have minimum degree bounded independently of their order.
+
+Let $M$ be the M\"obius ladder on $2g-2$ vertices, formed from a cycle, called its rim, by joining each pair of antipodes. A blow-up replaces vertices by nonempty independent sets and edges by complete bipartite graphs. Designate one representative of each set as original; call the remaining vertices extra.
+\begin{theorem}\label{thm:main}
+Let $g\ge5$ be odd and suppose $\og(G)\ge g$ and $G\nrightarrow C_g$. Then $n=|V(G)|\ge2g-2$, and with $t=n-(2g-2)$ we have
+\[
+ e(G)\le B_g(t):=3(g-1)+3t+\fl{t^2/4}.
+\]
+Equality holds precisely for the blow-ups of $M$ in which the extra vertices induce $K_{\lfloor t/2\rfloor,\lceil t/2\rceil}$. This includes $M$ itself when $t=0$.
+\end{theorem}
+All orders in the theorem occur: distribute the extra vertices as evenly as possible at the two endpoints of a fixed edge. For example at $n=17$ the thresholds forcing $G\to C_g$ are forty edges when $g=7$ and twenty-eight when $g=9$. These instances arose in work on the distribution of monochromatic heptagons in a four-colouring \cite{Hep}.
+
+To verify the constructions, write $m=g-1$. The vertices of $M$ are indexed modulo $2m$, with steps $\pm1$ and $m$. Every odd closed walk uses an odd number of steps of size $m$ by parity, hence at least $m$ rim steps to compensate. Thus $\og(M)=m+1=g$. Any $g$ consecutive vertices on the rim form a $g$-cycle using the antipodal edge. In a map to $C_g$, each such cycle must run consistently around $C_g$, so by overlap the whole rim must do so. This is impossible since $g\nmid 2m$. A blow-up contains $M$ and maps back to it. Its edge count is $3m+3t$ plus the number of edges among the extra vertices, proving the claimed sufficiency for equality.
+
+\section{Counting around a fixed subgraph}
+The proof uses only elementary graph properties. In particular an odd closed walk contains an odd cycle of no greater length, by splitting at a repetition. We use Mantel's theorem including its equality case: a triangle-free graph on $r$ vertices has at most $\lfloor r^2/4\rfloor$ edges, with equality only for the balanced complete bipartite graph.
+\begin{lemma}\label{lem:extend}
+Let $G$ be triangle-free, and let $F$ be an induced subgraph on $2g-2+k$ vertices, $k\ge0$, with $e(F)\le B_g(k)$. Suppose every vertex $v$ outside $F$ has
+\[
+ d_F(v):=|N(v)\cap V(F)|\le 3+\lceil k/2\rceil.
+\]
+When $k$ is odd, suppose also that the vertices attaining this degree bound are independent. Then $e(G)\le B_g(t)$, strictly if $e(F)<B_g(k)$.
+\end{lemma}
+\begin{proof}
+Let $r=t-k$ be the number of outside vertices. For even $k$ sum the degree bound and apply Mantel's theorem to these vertices. For odd $k$, take a maximum matching of size $\nu$ on the outside, leaving $u=r-2\nu$ unmatched vertices. The unmatched vertices are independent. Between two matched edges there are at most two edges, and an unmatched vertex meets at most one endpoint of each matched edge. Thus there are at most
+\[
+ \nu+2\binom{\nu}{2}+\nu u=(r^2-u^2)/4
+\]
+edges on the outside. The sum of the degrees into $F$ over a matched pair is at most $6+k$, giving
+\[
+ e(G)-e(F)\le (3+k/2)r+r^2/4+(2u-u^2)/4.
+\]
+Since $2u-u^2\le1$ and $\lfloor k^2/4\rfloor=(k^2-1)/4$, the right side is at most $3r+((k+r)^2-k^2+1)/4$. Taking the integer part gives at most $B_g(k+r)-B_g(k)$.
+\end{proof}
+
+It suffices to prove the theorem for graphs of odd girth exactly $g$. Indeed, if the actual odd girth is $g'>g$, then $C_{g'}\to C_g$ by inserting backtracks, so $G\nrightarrow C_{g'}$ as well. The resulting bound for $g'$ is strictly stronger, since $B_{g+2}(t-4)=B_g(t)-2t-2$ for $t\ge4$. A bipartite graph already maps to $C_g$.
+
+Henceforth fix a shortest odd cycle $C$ of length $g$. It has no chord, since a chord would cut off a shorter odd cycle. Each outside vertex has at most two contacts (neighbours on $C$), and two contacts must be two apart: the odd arc between them has length at least $g-2$, and no three positions are pairwise two apart. Call the vertices with two contacts \emph{doubles}. Write $W$ for the set of remaining outside vertices, which have at most one contact each.
+
+\begin{lemma}\label{lem:bip}
+If $G[W]$ together with at most two doubles contains an odd cycle, then $n\ge2g-2$ and $e(G)<B_g(t)$.
+\end{lemma}
+\begin{proof}
+Take a shortest odd cycle $C'$ in that induced subgraph, of length $s=g+2a$, $a\ge0$. It is induced and has at most $s+2$ edges to $C$. The two cycles span at most $g+2s+2=3g+4a+2$ edges on $2g-2+k$ vertices, where $k=2a+2$. This is strictly less than $B_g(k)=3g+4+8a+a^2$.
+An outside vertex meets at most $a+2$ vertices of $C'$: if it has at least two neighbours there, the cyclic gaps are at least two, and one is odd and hence at least $g-2$. Thus it has at most $4+a=3+k/2$ neighbours on the union. Apply Lemma~\ref{lem:extend}.
+\end{proof}
+We may now assume in particular that $G[W]$ is bipartite, and that the neighbours of any double in a component of $G[W]$ lie in one bipartition class.
+
+\section{A path between incompatible pins}
+Label $C$ cyclically by $\Z/g\Z$. The vertices of $C$ and the doubles are \emph{pins}; a double receives the label of the unique common neighbour on $C$ of its two contacts. Any map $G\to C_g$, after a symmetry of the target, would agree with these labels. A walk between pins is \emph{compatible} if its endpoint labels admit a walk of the same length in $C_g$.
+
+\begin{lemma}\label{lem:badpath}
+If some walk between pins is incompatible, then $n\ge2g-2$ and $e(G)\le B_g(t)$. In case of equality $G$ contains an induced copy of $M$, every other vertex has exactly three neighbours in this copy and the graph on the other vertices is balanced complete bipartite.
+\end{lemma}
+\begin{proof}
+Take a shortest incompatible walk of length $h$. Between its endpoint labels use the arc of length $L\in[0,g]$ of the same parity as $h$, allowing a zero or full arc. Compatibility is equivalent to $h\ge L$ by inserting backtracks or lifting the walk to the integer line. Thus $h\le L-2\le g-2$. Our walk is an induced path: a repeated vertex would allow an even closed segment to be dropped, and a chord either cuts off an odd cycle shorter than $g$ or shortens the path by an even number of steps. Its interior lies in $W$, since otherwise the shorter compatible subpaths could be concatenated.
+
+The opposite arc has length $g-L$. If this is at least the number of double endpoints, we can traverse it between the two pins, using the first or last edge at a double through its corresponding contact. This closes an odd walk of length less than $g$. There remain only the following cases.
+\begin{enumerate}
+\item The labels are adjacent and both endpoints are doubles. A three-step return via their contacts gives $h\ge g-3$, so $h=g-3$.
+\item The labels coincide and at least one endpoint is a double. The pins have a common neighbour on $C$, giving $h\ge g-2$, so $h=g-2$.
+\end{enumerate}
+Let $F$ be induced by $C$ and the path. With $b$ double endpoints there are $h-1+b$ path vertices outside $C$, inducing a path themselves. Consequently
+\[
+ e(F)\le g+(h-2+b)+2b+(h-1)=g+2h+3b-3 .
+\]
+In case (1) this gives $k=0$ and $e(F)\le3g-3$. In case (2) we have $k=b-1$ and the bound is strictly less than $B_g(k)$ for both $b=1$ and $b=2$.
+
+An outside vertex has at most two neighbours on the off-cycle path. Indeed two neighbours at odd separation have separation at least $g-2$, so can only be the endpoints in case (2) with $b=2$; no third neighbour is then possible. An even separation larger than two would shorten the incompatible path by an even amount. At separation two the outside vertex cannot be a double, since replacing the middle vertex by this double produces a shortest incompatible path with an interior pin. Thus $d_F\le3$ unless $k=1$, and then the vertices with $d_F=4$ meet both endpoints and are independent. Lemma~\ref{lem:extend} proves the bound.
+
+Equality requires case (1), every interior path vertex having one contact. By symmetry write the successive path vertices as $x_0,\ldots,x_{g-3}$ with endpoint labels $0,1$. If $x_j$ is internal and has contact $v_j$, then from $x_0$ to $v_j$ and from $v_j$ to $x_{g-3}$ the walks along the path and the contact edge are compatible. Indeed, an incompatible one would have to be shortest, yet would have an endpoint on $C$, requiring length at least $g-2$. The two lengths sum to $g-1$. The only even walk of length $g-1$ from $0$ to $1$ in $C_g$ runs consistently along the long arc, so $v_j$ has label $-(j+1)$.
+
+The path from $1$ via $x_0,\ldots,x_{g-3}$ to $0$ and the path on $C$ from $1$ through $2,\ldots,g-1$ to $0$ form a rim of length $2g-2$. The other edges are exactly its antipodal matching. Finally for $k=0$ equality in Lemma~\ref{lem:extend} requires all $d_F=3$ and equality in Mantel's theorem, as asserted.
+\end{proof}
+
+\section{Extending the labels}
+We may assume all pin walks are compatible. In particular edges between pins are already respected. Choose a component $Q$ of $G[W]$ with bipartition bit $\beta:V(Q)\to\{0,1\}$. Construct an auxiliary graph by adjoining a separate leaf at $v$ for each edge from $v\in Q$ to a pin. Mark this leaf by the unique point of $\Z/(2g)\Z$ reducing to the label of the pin modulo $g$ and to $1-\beta(v)$ modulo two. Write $L(p,q)$ for circular distance between marks. For any two distinct leaves with marks $p,q$, every walk between them has length at least
+\begin{equation}\label{eq:distance}
+ L(p,q).
+\end{equation}
+Indeed it gives a walk between the corresponding pins. The lift of a compatible label walk starting at $p$ ends at $q$, by its parity, and hence has at least this length.
+
+If the marks lie in a closed semicircle, take integer representatives in an interval of length $g$. Then ordinary distances between them are their circular distances. For each $v\in Q$ set
+\[
+ u(v)=\min_z\{p_z+\operatorname{dist}(z,v)\},
+\]
+where $z$ runs through the leaves with representatives $p_z$ and distance is in the auxiliary graph. These values have parity $\beta(v)$ and vary by at most one across an edge, hence by exactly one. By \eqref{eq:distance} the same formula at a leaf gives its representative, so reduction modulo $g$ respects all contacts with pins as well. If there are no leaves use $\beta$ alone. Doing this on every component would give a homomorphism to $C_g$.
+
+Thus some component $Q$ has marks not lying in a closed semicircle. We fix it. Every double meeting $Q$ gives the same mark at all of its incidences with $Q$, by Lemma~\ref{lem:bip}. A triple of marks is called \emph{winding} if its three cyclic gaps are all strictly less than $g$.
+\begin{lemma}\label{lem:circle}
+Either there is a winding triple, or the distinct marks consist of two antipodal pairs. For a winding triple, every point other than the three antipodes of its marks can replace one of them to give another winding triple.
+\end{lemma}
+\begin{proof}
+Take an inclusion-minimal subset not in a closed semicircle. Its cyclic gaps are less than $g$, but any two consecutive gaps sum to at least $g$. There are therefore three or four gaps, and in the latter case the marks form two antipodal pairs. If these are $0,d,g,g+d$ with $0<d<g$, a further mark in $(0,d)$ forms a winding triple with $g,g+d$; the other gaps are similar. For the last assertion, a point in the open arc between successive antipodes forms a winding triple with the two corresponding original marks.
+\end{proof}
+
+\section{The two obstruction trees}
+All trees in this section are in the auxiliary graph on $Q$ and its added leaves. The induced subgraph $F$ we count consists of $C$ and \emph{only the vertices of the tree in $Q$}. In particular the added leaves are not counted. Whenever a vertex in $Q$ has a neighbour in $C$, this contributes at most one edge to $C$.
+
+\subsection{Two antipodal pairs}
+Suppose there is no winding triple. Take a shortest path between two leaves with antipodal marks $p,q$, of length $\ell$. By \eqref{eq:distance}, $\ell\ge g$, and $\ell$ is odd by parity. The path interiors induce a path in $Q$. Thus
+\[
+ |V(F)|=g+\ell-1=2g-2+k,\quad k=\ell-g+1,\qquad
+ e(F)\le g+2\ell-3=3g+2k-5<B_g(k).
+\]
+An outside vertex of $W$ meets at most two interior positions of the path by shortestness and triangle-freeness, so has degree at most three into $F$. For an outside double meeting the path let $b$ be its mark, and number its first and last neighbours along the interior by $i,j$, counting from zero at the leaf marked $p$. Using the added leaves at positions $i,j$, we have
+\[
+ i+1\ge L(p,b),\qquad \ell-j+1\ge L(q,b).
+\]
+These circular distances sum to $g$, so $j-i\le k+1$. Its neighbours are all at positions of the same parity; there are at most $1+(k+1)/2$ of them. Hence $d_F\le3+\lceil k/2\rceil$. Equality requires both displayed inequalities tight, so $b$ is neither $p$ nor $q$. By Lemma~\ref{lem:circle} it is in the other antipodal pair. Both marks of that pair reduce to the same label modulo $g$, so such doubles cannot be adjacent by pin compatibility. Lemma~\ref{lem:extend} gives a strict bound.
+
+\subsection{Three winding marks}
+Among all winding triples and trees joining corresponding leaves, choose a tree with the fewest edges $T$. It has three arms meeting at a centre $o$; write $a_1,a_2,a_3\ge1$ for their lengths and $p_1,p_2,p_3$ for the terminal marks. Each circular gap is the distance between its endpoints. Summing \eqref{eq:distance} on the three pairs gives $2g\le2T$. Write $k=T-g$.
+
+The $T-2$ nonleaves induce a tree in $Q$. Indeed, a chord along one arm would shorten the tree. A chord across two arms, meeting one at depth at least two from $o$, could replace the entire initial segment of that arm up to its endpoint, leaving the other two arms in place. A chord between two first vertices would give a triangle. Consequently
+\[
+ |V(F)|=g+T-2=2g-2+k,\qquad
+ e(F)\le g+(T-3)+(T-2)=3g+2k-5<B_g(k).
+\]
+We show that every vertex outside $F$ has $d_F\le 3+\lfloor k/2\rfloor$.
+
+\smallskip\noindent\emph{A double.}
+Let $w$ be a double meeting the nonleaves and $b$ its mark. If $b$ is antipodal to $p_i$, root the tree at that terminal. Every neighbour of $w$ among the nonleaves has depth at least $g-1$ by \eqref{eq:distance}. Pair each such neighbour with one child, which exists since the neighbour is not a leaf. The pairs are disjoint because all these neighbours have the same depth parity and each child has a unique parent. There are at most $(T+1)-(g-1)=k+2$ vertices at depths at least $g-1$, since the preceding levels are nonempty. Thus $w$ has at most $1+\lfloor k/2\rfloor$ neighbours among the nonleaves.
+
+Otherwise $b$ may replace one of the marks, say $p_1$, by Lemma~\ref{lem:circle}. For every neighbour $v$ of $w$ in the tree there is an added leaf marked $b$ attached at $v$. If $a_1>1$, joining this leaf to the two retained arms costs $1+\operatorname{dist}_T(v,P_{23})$ edges, where $P_{23}$ is the path between their terminals and distance is measured in the tree. By minimality this cost is at least $a_1$, so the only possible $v$ is the last nonleaf on arm one. If $a_1=1$, all nonleaves are on the path from $p_2$ to $p_3$ of length $T-1$. Number the first and last neighbours along it by $i,j$ as before. Then
+\[
+ (i+1)+(T-1-j+1)\ge L(p_2,b)+L(b,p_3)>g
+\]
+because the new triple winds. Thus $j-i\le k$, again giving at most $1+\lfloor k/2\rfloor$ neighbours among the nonleaves. Including the two contacts on $C$ proves the desired degree bound.
+
+\smallskip\noindent\emph{A vertex of $W$.}
+Suppose $w\in W$ meets at least three nonleaves. Along any one arm, including $o$, two neighbours must be two apart, since a larger separation would yield a shorter tree and a smaller one a triangle. Thus $w$ meets at least two arms away from $o$. Each such neighbour is at depth at most two from $o$: otherwise one can replace that initial segment of the arm by two edges via $w$ from a neighbour on another arm. The neighbours have the same depth parity. At even depth, meeting $o$ and two second vertices would allow four edges to be replaced by three through $w$; meeting all three second vertices would allow six edges to be replaced by three. Neither is possible.
+
+Hence $w$ meets precisely the three first vertices, so all $a_i\ge2$ and $w$ can replace the centre without changing $T$. If $w$ has no contact on $C$ we are done. Otherwise it has an added leaf whose mark cannot replace any $p_i$, as this would replace a whole arm by a single edge. The mark is therefore antipodal to some $p_j$, giving $a_j+1\ge g$ by \eqref{eq:distance}. The other two arms have lengths at least two, whence $k\ge3$. Thus also in this case $d_F(w)=4\le3+\lfloor k/2\rfloor$.
+
+Lemma~\ref{lem:extend} gives the strict bound in the last case. This proves the numerical assertions of Theorem~\ref{thm:main}.
+
+\section{Equality}
+It remains to identify the adjacencies in the equality case of Lemma~\ref{lem:badpath}. Index its copy of $M$ by the rim modulo $2m$, $m=g-1$. Any outside vertex has three neighbours on $M$. Two such neighbours at cyclic distance $d\in[1,m]$ cannot be joined by an odd path of length less than $g-2$. If $d$ is odd use the rim path of length $d$; if $d$ is even use one antipodal edge and $m-d$ rim edges. Hence $d=m-1$ or $d=2$ respectively. The three neighbours cannot all have the same parity, since no three rim positions are pairwise two apart for $2m\ge8$. The two of equal parity are $i-1,i+1$ for a unique $i$. The third is necessarily $i+m$, so the outside vertex has exactly the neighbours of $i$ on $M$. Call $i$ its centre.
+
+Adjacent outside vertices have distinct centres by triangle-freeness. Their centres must be adjacent in $M$: otherwise for their cyclic distance $d$, use an even path of length $d$ if $d$ is even, or $1+m-d$ if $d$ is odd. Its length is between two and $m-2$. Replacing the endpoints by the outside vertices and closing with their edge gives a forbidden odd cycle.
+
+The outside vertices themselves form a balanced complete bipartite graph. If two are in the same part and the other part is nonempty, their centres have a common neighbour and therefore are not adjacent. When the other part is empty there is at most one outside vertex. Thus all adjacencies, including nonedges, agree with the blow-up description in Theorem~\ref{thm:main}. This completes the proof.
+
+\section*{Acknowledgement}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{BFN}
+L. Beaudou, F. Foucaud and R. Naserasr,
+\emph{Smallest $C_{2\ell+1}$-critical graphs of odd-girth $2k+1$},
+Discrete Appl. Math. \textbf{319} (2022), 564--575.
+\href{https://doi.org/10.1016/j.dam.2021.08.040}{doi:10.1016/j.dam.2021.08.040}.
+\bibitem{Hep}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/b9da0020070bffd29e21b53d03492f92439708ea/erdos-609/Heptagons.pdf}{\emph{Two heptagon colours on seventeen vertices}}, research note, 2026.
+\bibitem{LW}
+X. Lu and S. Wang, \emph{On the structure of dense graphs with given odd girth},
+\href{https://arxiv.org/abs/2607.04323}{arXiv:2607.04323}, 2026.
+\bibitem{MS}
+S. Messuti and M. Schacht,
+\emph{On the structure of graphs with given odd girth and large minimum degree},
+J. Graph Theory \textbf{80} (2015), no.~1, 69--81.
+\href{https://doi.org/10.1002/jgt.21840}{doi:10.1002/jgt.21840}.
+\end{thebibliography}
+\end{document}

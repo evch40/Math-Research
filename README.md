@@ -29,6 +29,12 @@ A second algorithm runs in **polynomial time for unrestricted budgets** and give
 
 For the distinct problem of minimizing the **largest** pairwise resistance, [a packing and hub algorithm](kirchhoff/diameter.md) gives a factor of 16 in polynomial time with exactly $k$ new links.
 
+## [Sharp edge bounds for odd-cycle homomorphisms](odd-density/)
+
+For odd $g\ge5$, an $n$-vertex graph of odd girth at least $g$ that does not map to $C_g$ has $n=2g-2+t$ with $t\ge0$, and at most $3(g-1)+3t+\lfloor t^2/4\rfloor$ edges. The paper characterizes all equality cases as blow-ups of a Möbius ladder. This is a total-edge bound, not a minimum-degree condition.
+
+[Paper (PDF)](odd-density/OddDensity.pdf) · [LaTeX](odd-density/OddDensity.tex)
+
 ## [A structural proof of the four-colour value in Erdős Problem 609](erdos-609/)
 
 A graph on seventeen vertices with at least $34$ edges and odd girth at least nine maps to the nine-cycle. A local contraction argument gives the opposite bound, $33$ edges, for any such colour in a hypothetical four-colour counterexample. This yields a proof without SAT certificates of the known value $f(4)=7$, previously proved by [ipezygj](https://github.com/ipezygj/erdos609-f4) and [formalized by Radoff](https://github.com/metavert-io/erdos-609-f4). The growth problem remains open.

@@ -13,7 +13,7 @@ This is an elementary structural proof of the known value $f(4)=7$. It does not 
 
 [Two heptagon colours on seventeen vertices (PDF)](Heptagons.pdf) · [LaTeX](Heptagons.tex)
 
-If there is no monochromatic triangle or pentagon, at least two of the four colours contain a heptagon. This is sharp. The proof gives two sharp density bounds for graphs on seventeen vertices: odd girth at least seven and $40$ edges force a homomorphism to the seven-cycle; odd girth at least nine and $28$ edges force a homomorphism to the nine-cycle. The density bounds are proved without a search. The colouring theorem also uses the computer-assisted $(7,9,9,9)$ case of [the mixed-product theorem](../odd-products/). The Lean files here cover the original four-colour value, not this extension.
+If there is no monochromatic triangle or pentagon, at least two of the four colours contain a heptagon. This is sharp. The proof gives two sharp density bounds for graphs on seventeen vertices: odd girth at least seven and $40$ edges force a homomorphism to the seven-cycle; odd girth at least nine and $28$ edges force a homomorphism to the nine-cycle. The density bounds are proved without a search. A [separate paper](../odd-density/) gives the exact maximum for every order and odd target length, including all equality cases. The colouring theorem also uses the computer-assisted $(7,9,9,9)$ case of [the mixed-product theorem](../odd-products/). The Lean files here cover the original four-colour value, not this extension.
 
 ## Argument for the original value
 

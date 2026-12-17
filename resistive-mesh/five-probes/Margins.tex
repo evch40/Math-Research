@@ -1,0 +1,389 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title[Five perimeter probes]{Five perimeter probes attain the optimal bounded-test noise scale on a resistive square}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+A single bond of a calibrated square resistor grid loses an unknown fraction of its conductance. We locate the bond using five nonadaptive resistance measurements: across the four sides and from one corner to a point partway along the opposite side. For loss in $[\tau_0,1]$, their worst-case separation has order
+$\tau_0\min\{n^{-5},(1-\tau_0)^{-3}n^{-6}\}$, sharp even against any bounded number of pairs placed anywhere in the grid. Four contact sites cannot attain this order on growing grids for a fixed nontrivial loss interval, even on the even sizes where the four corners suffice for exact diagnosis. We also quantify why a fifth probe between adjacent sites, sufficient for noiseless diagnosis, can be much less stable. The proof uses a square conformal map to invert two quotients of limiting voltage gradients and controls their discrete derivatives at the walls, the centre line and the singular corners.
+\end{abstract}
+\maketitle
+
+\section{Problem and results}
+Consider the nearest-neighbour graph on $\{0,\ldots,n-1\}^2$ with open boundaries and unit conductances. One branch loses a conductance $\tau$, or the grid is healthy. The loss is either in $[\tau_0,1]$ or known to equal $\tau_0$, with $0<\tau_0\le1$. Write $\delta=1-\tau_0$ in the interval model and $\delta=0$ for a known loss. Terms involving $\delta^{-3}$ in a minimum are omitted at zero.
+
+Each fixed probe measures the change in effective resistance between two contact sites, using the same two sites for current and voltage. A site is counted only once, even when used in several tests. The intact grid is known, the damage stays fixed, and errors are absolute errors in the resistance \emph{changes}. We make no independence assumption on these errors. The \emph{margin} is the least $\ell^\infty$ distance between two response vectors with different fault locations, including healthy as a separate location. The two losses vary independently. A decoder can always identify the location with errors at most $\varepsilon$ per test exactly when the margin exceeds $2\varepsilon$, by disjointness of the closed error boxes. Estimating the loss itself is not required.
+
+This problem is related to the nonadaptive resistance tests of Fiedorowicz and Basu~\cite{FB}. Our starting point is the contact lower bound and sparse-design result in~\cite{Sparse}. Its order-optimal construction uses a bounded but unspecified number of probes when the error is small enough. It allows interior access. Its noiseless construction uses just the four corners on even grids and one additional contact on odd grids, with no quantitative guarantee for those particular sites. Here we give the sharp error scales for those designs and show that an explicit change of the fifth test gives the optimal order with only five perimeter sites.
+
+Write $A=(0,0)$, $B=(n-1,0)$, $C=(0,n-1)$ and $D=(n-1,n-1)$. The four \emph{side probes} are $AB,CD,AC,BD$. We use $\asymp$ for two-sided bounds up to positive absolute constants, uniform in the severity parameters for all sufficiently large $n$. Put
+\[
+ \begin{aligned}
+ b&=\min\{n^{-5},\delta^{-3}n^{-6}\},&
+ c&=\min\{n^{-5},\delta^{-3}n^{-7}\},\\
+ f&=\min\{n^{-6},\delta^{-3}n^{-7}\},&
+ a&=\min\{n^{-8},\delta^{-3}n^{-10}\}.
+ \end{aligned}
+\]
+\begin{theorem}\label{thm:main}
+For any fixed $0<\kappa<1/2$, put $U=(0,\lfloor\kappa n\rfloor)$.
+\begin{enumerate}
+\item The side probes and $DU$ have margin $\asymp\tau_0 b$, with constants allowed to depend on $\kappa$. No bounded number of fixed probes, even with interior access, can improve this order.
+\item On even grids the side probes have margin $\asymp\tau_0 f$, and the six corner pairs have margin $\asymp\tau_0 c$.
+\item On odd grids all corner probes together have zero margin. The side probes and the extra pair $A,(0,1)$ have margin $\asymp\tau_0 a$.
+\end{enumerate}
+\end{theorem}
+
+For a fixed nontrivial interval the respective powers for the shifted fixture, the even corner fixture and the odd adjacent fixture are $n^{-6},n^{-7},n^{-10}$. Thus five is the smallest number of \emph{sites} attaining the bounded-test optimum in this regime. Indeed, omitting any corner leaves its two incident open faults indistinguishable, as the damaged corner becomes a dangling leaf. Four sites must therefore be the corners, even if all six pairs are measured. The theorem does not rule out four \emph{probes} with more sites. For a known loss on even grids the six corner pairs already attain the optimal order. For the universal upper bound in part~1, the side terms in~\cite[Theorem 3.2]{Sparse} give $O(\tau_0 b)$ for any bounded number of probes; apply the converse with noise one quarter of the margin, truncating the noise at $\tau_0$ if necessary. The implied constant can depend on the probe bound.
+
+\subsection{Voltages and comparisons}
+Let $u$ be the intact mean-zero potential of a unit dipole across the faulty branch, and let $\rho$ be the intact resistance of that branch. The change in a reading between sites $v,w$ is
+\begin{equation}\label{eq:rank}
+ \alpha(\tau)(u(v)-u(w))^2,\qquad
+ \alpha(\tau)=\frac{\tau}{1-\tau\rho},\qquad
+ \tau\le\alpha(\tau)\le4\tau .
+\end{equation}
+This follows from the rank-one inverse formula and the three-edge shunt around a unit cell. For a horizontal branch from $(i-1,j)$ to $(i,j)$ use the left endpoint as positive source. Put
+\[
+  x=i/n,\qquad y=(j+1/2)/n,
+\qquad
+ \begin{aligned}
+ T&=n(u(A)-u(B)),& P&=n(u(C)-u(D)),\\
+ L&=n(u(A)-u(C)),& Q&=n(u(D)-u(B)).
+ \end{aligned}
+\]
+Here $T=P+L+Q$. For a vertical branch we transpose first; the corner pair labels are transposed with it. Both $T,P$ are positive, and $L,Q$ have the sign of $1/2-y$ and vanish on the middle line~\cite[Section 2]{Sparse}. Thus the largest side change is
+\[
+             M=\alpha(\tau)\max(T,P)^2/n^2.
+\]
+We will work with ratios to this largest reading. In particular, for $y\le1/2$ the side readings divided by $M$ are
+\begin{equation}\label{eq:shape}
+           1,\quad R^2,\quad l^2,\quad q^2,\qquad
+           R=P/T,\quad l=L/T,\quad q=Q/T,\quad l+q=1-R .
+\end{equation}
+The diagonal readings divided by $M$ are $(1-q)^2,(1-l)^2$. Reflection to $y\le1/2$ interchanges the parallel sides and changes the two other transfer signs. It does not change their squares. We will only reflect a comparison after determining the same half for both branches. The shifted probe will always be evaluated in its actual position.
+
+For later use, when two horizontal branches have the same $j$ and $i'>i$, depth monotonicity~\cite[Lemma 4.1]{Sparse} gives
+\begin{equation}\label{eq:depth}
+             \alpha_{i',j}(\tau)/\alpha_{i,j}(\tau)\ge i/i'.
+\end{equation}
+Toward the centre this ratio is at most one by the same concavity and symmetry. We also need that moving a horizontal branch closer to the \emph{parallel} lower wall, with $i$ fixed and $y\le1/2$, can only increase $\rho$.
+Indeed in the circulation formula for $1-\rho$ in that lemma, diagonalize the Dirichlet factor in the $i$ direction. For each eigenvalue $\lambda>0$ the remaining term, with nonnegative coefficient independent of $j$, is the $j$th diagonal of
+\[
+           D_0(D_0^\top D_0+\lambda I)^{-1}D_0^\top
+           =I-\lambda(D_0D_0^\top+\lambda I)^{-1}.
+\]
+Here $D_0$ takes differences of $n-1$ face values extended by zero at both ends; $D_0D_0^\top$ is the reflecting path Laplacian. For $2\cosh t=2+\lambda$ the inverse diagonal is proportional to
+$\cosh(t(j+1/2))\cosh(t(n-j-1/2))$, by the one-dimensional recurrence. This increases toward the wall, as claimed. Finally, changing from $\tau_0$ to an admissible larger loss can reduce a lower comparison ratio by at most the factor
+$\alpha(\tau_0)/\alpha(1)\ge1-4\delta$ when the denominator is enlarged. For known severity the factor is one.
+
+\section{Coordinates for the four sides}\label{sec:coordinates}
+We derive estimates on the actual lattice, rather than substituting a continuum approximation into a separation test. It is important to have convergence of derivatives in coordinates that remain regular at a reflecting wall.
+
+\subsection{Separation of variables}
+Here are smooth interpolants for the transfer values, to be used on the specified patches. Let
+\[
+  \omega_p=\pi p/n,\quad h_p=\cos(\omega_p/2),\quad
+  \lambda_p=2\operatorname{arsinh}(\sin(\omega_p/2)),\quad
+  \beta_p=n\lambda_p .
+\]
+Sums below are over $1\le p<n$, restricted to odd indices when specified. With $r=\cos(\pi x)$, $a_k=(k+1/2)/n$, $b_l=(l+1/2)/n$, set
+\begin{equation}\label{eq:interpolant}
+ F_n(r,y;a,b)=2\sum_p
+ \frac{U_{p-1}(r)\cos(\pi p a)\cosh(\beta_p b)\cosh(\beta_p(1-y))}
+      {\cosh(\lambda_p/2)\sinh\beta_p},\qquad
+ U_{p-1}(\cos z)=\frac{\sin(pz)}{\sin z}.
+\end{equation}
+If $b_l\le y$, then $n u(k,l)=\sin(\pi x) F_n(r,y;a_k,b_l)$; otherwise replace $(y,b_l)$ by $(1-y,1-b_l)$. Indeed expansion of the dipole in reflecting cosines in the first coordinate gives the factor
+$4\sin(\pi px)\sin(\omega_p/2)\cos(\pi p a_k)/n$. The zero mode vanishes. The inverse of the shifted second-coordinate Laplacian has kernel
+$\cosh(\beta_p b_l)\cosh(\beta_p(1-y))/(\sinh\lambda_p\,\sinh\beta_p)$ for $b_l\le y$, by the second-difference recurrence and reflection.
+
+In particular there are the two forms
+\begin{align}
+ T&=4\sum_{p\ {\rm odd}}
+       h_p\sin(\pi px)\frac{\cosh(\beta_p(1-y))}{\sinh\beta_p},
+   &P&=T(x,1-y), \label{eq:Tvert}\\
+ T&=1+2\sum_p h_p\cos(\pi p y)
+           \frac{\sinh(\beta_p(1-x))+\sinh(\beta_p x)}{\sinh\beta_p},
+   & Q&=4\sum_{p\ {\rm odd}} h_p\cos(\pi p y)
+           \frac{\sinh(\beta_p x)}{\sinh\beta_p}.
+ \label{eq:Thor}
+\end{align}
+The second line follows by expanding in the other coordinate: horizontal differences solve the killed recurrence with zero values at $i=0,n$, and a unit pole at $i=1$ gives $\sinh(\beta_p(1-x))/\sinh\beta_p$ (at zero mode, $1-x$). Reflection gives the right pole. Also $L(x,y)=Q(1-x,y)$.
+
+On a patch with $y-b$ bounded below by a positive constant, \eqref{eq:interpolant} converges with every fixed number of derivatives in all four variables to $F$ given by summing over all positive integers and replacing $\beta_p$ by $\pi p$, $\lambda_p$ by zero. Indeed $c_0 p\le\beta_p\le\pi p$ with $c_0>0$ absolute, giving exponential tails even after differentiation. Derivatives of $U_{p-1}$ on $[-1,1]$ have polynomial bounds in $p$: sum the $p$ complex exponentials for its sine ratio, take real parts and use $(d/dr)\cos(l\arccos r)=l U_{l-1}(r)$ inductively. The same argument gives smooth convergence of \eqref{eq:Tvert} when separated from the corresponding horizontal source side and of \eqref{eq:Thor} away from the contributing vertical sides. Thus on compact patches of the closed lower half away from the two bottom corners all four fields have smoothly convergent interpolants. At a vertical wall each is odd in the normal coordinate; at the bottom away from its corners each is even in $y$. These assertions follow using the convergent form on the patch. Different interpolants need only agree at the lattice points.
+
+\subsection{The limiting quotients}
+Use $z=x+\mathrm i y$ in the unit square. Let $\xi$ map its interior conformally onto the lower half-plane, sending the vertices corresponding to $A,B,C,D$ to $\infty,1,-1,0$. This is the inverse of the Schwarz--Christoffel rectangle integral~\cite[Section 19.32]{DLMF}, with roots $1,0,-1$, conjugated to put the rectangle above the real axis and scaled to side one. Its derivative satisfies
+\begin{equation}\label{eq:elliptic}
+                  (\xi')^2=K^2\xi(\xi^2-1),\qquad K>0.
+\end{equation}
+The map extends across open sides by reflection, with nonvanishing derivative there. Write
+$\eta=(\xi-1)/(\xi+1)$ and $\psi=-\xi'/(\pi(\xi-1))$.
+The limiting values of $(T,P,L,Q)$ are
+\begin{equation}\label{eq:fields}
+     \Re\big(\psi,\ \psi\eta/\xi,\ \psi\eta,\ \psi/\xi\big).
+\end{equation}
+To see this, for a boundary site with finite image $s$, the unit drive from $A$ to that site has continuum potential $\pi^{-1}\log|\xi-s|$ up to an additive constant. The normal derivative is zero along the remaining sides, and the source and sink fluxes are unit: near a corner the logarithmic coefficient doubles while the angle halves. This identifies the horizontal field as the negative $x$ derivative. More explicitly, if $V$ is this potential, integration by parts off small circles at source and sink gives $\int\nabla V\cdot\nabla f=f(A)-f(\text{sink})$. Testing with $\cos(\pi p x)f_0(y)$ gives the shifted reflecting kernel
+$\cosh(\pi p b)\cosh(\pi p(1-y))/(\pi p\sinh(\pi p))$ for $b\le y$, and the reflected formula otherwise. Differentiating its cosine series therefore gives exactly the difference of the limiting series in~\eqref{eq:interpolant} times $\sin(\pi x)$, away from the source levels. Subtraction gives \eqref{eq:fields}; boundary values away from the poles follow by continuity.
+
+In the lower half, divide $T,P$ by $\sin(\pi x)$ and $L,Q$ by $\sin(\pi x)(1/2-y)$. On each of the preceding compact patches the results converge smoothly to strictly positive functions. Indeed the four limiting fields are nonnegative by the lattice signs and are nonconstant harmonic functions. The interior values are positive, including on the reflecting bottom by even extension and on the centre line for $T,P$. Each odd reflection gives a simple zero on its open wall by the boundary point lemma. Where the two zero walls for $L,Q$ meet, the first nonzero homogeneous harmonic term is a positive multiple of the product of the two inward distances: all higher modes respecting the two odd reflections change sign inside the quadrant. These observations justify division at all indicated endpoints; smooth convergence after division follows by integrating derivatives. In particular $Q/L$ extends across the middle line.
+
+Since $\psi^2=(K/\pi)^2\xi/\eta$, the limiting ratios satisfy
+\begin{equation}\label{eq:quotients}
+                    R=\left|\frac{\eta}{\xi}\right|,\qquad
+                    J:=Q/L=\frac{1}{|\xi\eta|}.
+\end{equation}
+For example $P$ is the real part of a positive constant divided by $\psi$; the analogous product for $L,Q$ gives the second identity. These formulas use the smooth extensions on the walls. The pair $(R,J)$ recovers
+\[
+ |\xi|^2=1/(RJ),\qquad |\eta|^2=R/J,\qquad
+ \Re\xi=\frac{(1+|\xi|^2)(1-|\eta|^2)}{2(1+|\eta|^2)}.
+\]
+Thus it is injective. Its Jacobian is nonsingular in the interior and along the middle line away from the ends. At a vertical wall use $r=\cos(\pi x)$ in place of $x$; at the bottom use $y^2$ in place of $y$. In these coordinates it remains nonsingular: on an open square side $\xi$ is real, its tangential derivative is nonzero, and $(\Im\xi)^2$ has positive derivative in the squared normal distance. Even extensions converge with their derivatives in the squared coordinate as well, by Taylor's formula with integral remainder. Consequently on a sufficiently small such patch the discrete pair has a uniform inverse Lipschitz estimate for large $n$. Indeed its derivative is uniformly close to one fixed invertible matrix on the patch, so one may integrate on a segment.
+
+Write $d=1/2-y\ge0$. Near the centre line
+\begin{equation}\label{eq:Rcentre}
+        R=1-d\,H_n(r,d),\qquad H_n\asymp1
+\end{equation}
+with smooth convergence, by $1-R=(L+Q)/T$. At either end of the centre line the limiting $\partial_r H_n$ is nonzero. For the left end put $h=\log R$ in the limit. On $x=0$ write $s=-\xi>1$. Then $R=(s+1)/(s(s-1))$, and \eqref{eq:elliptic} gives
+\[
+          h_y^2=K^2(6+2\cosh h),\qquad h_{yyy}=K^2(\cosh h)h_y.
+\]
+In particular $h_{xxy}=-h_{yyy}\ne0$ at $y=1/2$ by harmonicity of $h$. Since $h=0$ on the centre line, the same nonvanishing holds for $R_{xxy}$ there. This proves the assertion in the $r$ coordinate. Reflection handles the other end.
+
+\subsection{A fifth measurement on the middle strip}
+We retain the original $y$ coordinate, not its reflection. For $s=\lfloor\kappa n\rfloor$ define
+\[
+ q_{\rm H}=\frac{u(0,s)-u(0,0)}{T/n},\qquad
+ q_{\rm V}=\frac{u(0,0)-u(s,0)}{T/n}.
+\]
+For vertical faults $u$ is evaluated in the transposed coordinates.
+These functions converge in $C^2$ in $(r,y)$ on a strip about $y=1/2$ by \eqref{eq:interpolant}, since $\kappa<1/2$. The ratio of the shifted reading $DU$ to the parallel reading with transfer $T$ is
+\begin{equation}\label{eq:DU}
+ Z_{\rm H}=(1-Q/T+q_{\rm H})^2,\qquad
+ Z_{\rm V}=(1-Q/T-q_{\rm V})^2
+\end{equation}
+in the respective orientations. The sign change comes from the definition of $q_{\rm V}$, not from any measured polarity.
+
+We claim that on a fixed narrower strip the $r$ derivative of either $Z$ has magnitude bounded below by a positive constant. On the centre line put $w=|\xi|^2$. Reflection across that line acts by $\xi\mapsto(1-\bar\xi)/(1+\bar\xi)$, as is seen from the three corner images. Hence $\eta=-\bar\xi$ and $|\xi+1|^2=2$. The function $w$ has strictly positive derivative in $r$ even at its ends. Indeed $\xi=-1+\sqrt2 e^{-\mathrm i\theta}$, with $\theta$ decreasing from $\pi$ to $0$ as $x$ increases, and $|\theta'|$ bounded above and below by positivity of the conformal scale, including at the open sides. Thus $w=3-2\sqrt2\cos\theta$ has the asserted property.
+
+Let $s_*=\xi(\kappa)>1$; the left-side position $\mathrm i\kappa$ has image $-s_*$ by diagonal reflection. At $y=1/2$, $\psi$ is a purely imaginary multiple of $\xi$. It follows from the logarithmic fields that the ratio for the drive from $A$ to the site of image $v$ relative to the drive from $A$ to $B$ is
+\[
+ \frac{\Im\big(\xi(\xi-1)/(\xi-v)\big)}{\Im\xi}
+                 =1-\frac{v(v-1)}{|\xi-v|^2}.
+\]
+The formula is first used in the interior and then extended by continuity. Taking $v=s_*,-s_*$, with $2\Re\xi=1-w$, gives the limiting values
+\begin{equation}\label{eq:shift-w}
+ q_{\rm V}=\frac{(1+s_*)w}{s_*(s_*-1)+(1+s_*)w},\qquad
+ q_{\rm H}=\frac{(s_*-1)w}{s_*(s_*+1)-(s_*-1)w}.
+\end{equation}
+The denominators are nonzero squared distances because neither source is on the centre line. Both functions have strictly positive $w$ derivative, $q_{\rm V}<1$ and $q_{\rm H}>0$. Since $Q=0$ on that line, the claim follows by compactness and smooth convergence.
+
+We also need the adjacent-contact variant $s=1$ for odd $n$. Write $q_i^*=q_{\rm H}(i/n,1/2)$ in this case. Then
+\begin{equation}\label{eq:adjacent}
+ q_i^*\asymp n^{-2},\qquad
+ q_i^*-q_{i+1}^*\asymp n^{-2}\big(\cos(\pi i/n)-\cos(\pi(i+1)/n)\big).
+\end{equation}
+Indeed, consider $F_n$ in \eqref{eq:interpolant} as a function of source position as well. The numerator of $q_{\rm H}$ after cancellation of the sine factor is $F_n(r,y;a_0,b_1)-F_n(r,y;a_0,b_0)$. By evenness in $b$, smooth convergence and $n^2(b_1^2-b_0^2)=2$, multiplying by $n^2$ gives limit $\partial_b^2 F(r,y;0,0)$ in $C^1$ in $r$. The denominator converges to a strictly positive function. Thus the limit of $n^2q_{\rm H}$ on the centre line is twice the coefficient of $\kappa^2$ in the limiting $q_{\rm H}$ of \eqref{eq:shift-w}. Since $\xi(\kappa)\sim c_1/\kappa^2$ for a positive $c_1$ by \eqref{eq:elliptic}, this is $2w/c_1$. Its size and derivative bounds give \eqref{eq:adjacent}. The transposed adjacent test gives the same squared response on a vertical middle bond: the corner is harmonic, so its two outward differences are opposite.
+
+\section{The singular corner}\label{sec:pole}
+We give separate estimates for $x,y\to0$. The other corners follow by symmetry. Write
+\[
+       t=x^2+y^2,\qquad E=(P+Q)/T,\qquad B_*=P/Q .
+\]
+Uniformly along such sequences
+\begin{equation}\label{eq:corner-sizes}
+   P,Q\asymp x,\quad T\asymp x/t,\quad E\asymp t,\quad B_*\asymp 1 .
+\end{equation}
+Moreover $(P+Q)/x$ converges smoothly to a positive function in $(x^2,y^2)$, and $B_*$ has strictly negative $x^2$ derivative and strictly positive $y^2$ derivative, bounded away from zero in magnitude. In fact use \eqref{eq:Tvert} for $P$ and \eqref{eq:Thor} for $Q$. After division by $x$ their limits at the origin are the same positive constant $4\sum_{p\ {\rm odd}}\pi p/\sinh(\pi p)$. The quadratic terms have respective forms $c_2(-x^2+3y^2)$ and $c_2(x^2-3y^2)$ for $c_2>0$, by expanding the sine and hyperbolic sine. These convergences are smooth in the squared coordinates.
+
+For $T$ two scales must be considered. If $z_0=\sqrt t\to0$ with $nz_0\to\infty$, the rescaled interpolants satisfy
+\begin{equation}\label{eq:blowup}
+       z_0 T(z_0 X,z_0 Y)\ \longrightarrow\
+                         \frac{2}{\pi}\frac{X}{X^2+Y^2}
+\end{equation}
+smoothly on compact sets of the closed first quadrant away from the origin, using \eqref{eq:Tvert} where $Y$ is bounded below and \eqref{eq:Thor} where $X$ is bounded below. These are Riemann sums in $v=p z_0$, with $\beta_p z_0\to\pi v$ and $h_p\to1$ on bounded $v$ intervals. Away from $v=0$ the limits are respectively
+\[
+  2\int_0^\infty\sin(\pi vX)e^{-\pi vY}\,dv,\qquad
+  2\int_0^\infty\cos(\pi vY)e^{-\pi vX}\,dv .
+\]
+The factors follow from the odd-index mesh $2z_0$ in the first sum and mesh $z_0$ in the second. Each fixed derivative is bounded termwise after removal of the mesh factor by a polynomial in $v$ times $C e^{-c_3 v}$, since $\beta_p\asymp p$. This also controls the short interval at zero. Again oddness in $X$ or evenness in $Y$ at a relevant axis permits division by $X$ and differentiation in the squared coordinates. Consequently
+\[
+      z_0^{-2} E(z_0 X,z_0 Y)\longrightarrow c_4(X^2+Y^2)
+                     \quad(c_4>0)
+\]
+with first derivatives in $(X^2,Y^2)$ locally. In particular for two points tending to the same rescaled position away from zero, an increase of both squared coordinates (one may stay fixed) increases $E$ by at least a constant times the sum of their increments. Use the same interpolant on a small neighbourhood of the common limit.
+
+If instead $i,j$ stay bounded, hold them fixed on a subsequence. In original lattice units
+\begin{equation}\label{eq:corner-limit}
+ \frac{T}{n}\longrightarrow
+ K(i,j)=\int_0^\infty D_s(1,i)P_s(0,j)\,ds ,
+\end{equation}
+where $D$ is the rate-one nearest-neighbour heat kernel on the positive integers killed at zero, and $P_s$ here is the corresponding reflecting kernel on the nonnegative integers. For clarity, \eqref{eq:Tvert} divided by $n$ is a Riemann sum converging to
+\[
+  \frac{2}{\pi}\int_0^\pi \sin(i\theta)\cos(\theta/2)
+    \exp\big(-(j+1/2)2\operatorname{arsinh}(\sin(\theta/2))\big)\,d\theta .
+\]
+Indeed for each fixed positive $\theta$ the hyperbolic ratio has the displayed limit, and the summands without mesh factor are bounded. This is \eqref{eq:corner-limit}: use the half-line sine kernel with factor $(2/\pi)\sin\theta\sin(i\theta)e^{-4s\sin^2(\theta/2)}$ (by odd reflection), and the reflecting resolvent from zero at parameter $4\sin^2(\theta/2)$, which by substitution is $e^{-(j+1/2)\lambda}/(2\sinh(\lambda/2))$ with $\lambda=2\operatorname{arsinh}(\sin(\theta/2))$. Absolute integrability follows from this same expression.
+
+The positive function $K(i,j)/i$ strictly decreases in either index. For $s>0$, $P_s(0,j)$ decreases strictly in $j$ since its consecutive differences solve the killed heat equation with initial mass at $1$. Also $D_s(1,i)/i$ decreases strictly in $i$: by symmetry and the harmonic transform with $h(i)=i$, it is the probability to be at $1$ at time $s$ for a chain started at $i$, jumping up and down with rates $(i+1)/i,(i-1)/i$. Start two such chains at consecutive indices and run them independently until they meet, then together. Their order is preserved, with positive probability that the smaller reaches $1$ while the larger stays put. This proves strictness. In particular $n^2 E$ has a strictly increasing limit in either lattice index with the other fixed, proportional to $i/K(i,j)$. This proves the remaining size assertions in~\eqref{eq:corner-sizes} as well, by the two-scale subsequence argument.
+
+\section{Separation estimates}\label{sec:separation}
+We prove lower bounds for three comparisons: the four sides at scale $f$ and the six corner pairs at scale $c$ (in both cases excluding pairs of faults on the \emph{same} middle line), and the shifted five probes at scale $b$ without any exclusion. Denote the relevant scale by $\mu$. The claim is a lower bound by a positive constant times $\tau_0\mu$.
+
+Suppose otherwise, taking $n\to\infty$ and two different locations with gap $o(\tau_0\mu)$. We pass to subsequences without further notice, including for the two limiting positions. Write $\Delta$ in this section for a difference between the two faults. The largest side reading is at least a constant times $\tau_0 n^{-4}$ everywhere: for the lower half use $T\gtrsim\sin(\pi x)$ from the compact estimates and~\eqref{eq:corner-sizes}, and elsewhere reflect. Thus neither fault is healthy. If $T_+$ is the larger of the two corresponding $\max(T,P)$, then
+\begin{equation}\label{eq:norm-error}
+       |\Delta M|/\max(M,M')=o(\mu n^2/T_+^2).
+\end{equation}
+The same error bound holds for differences of all readings divided by their respective $M$'s whenever the corresponding ratios are bounded. This follows by subtracting the two fractions and using $\max(M,M')\ge\tau_0 T_+^2/n^2$. We use this for side and diagonal readings, and for the shifted reading only in the middle strip, where \eqref{eq:DU} is bounded. Any bounded change of normalization by a factor bounded away from zero, obtained from these readings, is harmless.
+
+The orientation must agree. Indeed for a horizontal branch the larger parallel side reading divided by $M$ exceeds the larger transverse one by at least $R$ after folding. This is bounded below away from corners, and is $\gtrsim t$ near a corner in its local coordinates. There the normalized error is $o(\mu n^2t^2/x^2)=o(t)$ since $\mu\le n^{-5}$ and $x\ge1/n$. For the opposite orientation the comparison reverses. We may therefore work in horizontal coordinates. Moreover the sign of the difference of the two parallel side readings distinguishes the two open halves and the middle line. Away from the middle its normalized absolute value is bounded below, and near the middle it is comparable to $d=|y-1/2|$ by~\eqref{eq:Rcentre}. Every nonzero $d$ is at least $1/(2n)$ while the normalized error is $o(1/n)$. Thus the two faults belong to the same open half or both to the middle line. Reflect the two into the lower half for comparisons using the corners.
+
+We record a useful alternative for distinct depths $i<i'=I=o(n)$ near one vertical wall, measuring $i$ inward after reflection if necessary. If
+\begin{equation}\label{eq:cubic-cost}
+           \text{gap}\ \gtrsim\ \tau_0 I^3 n^{-p}
+\end{equation}
+with $p=7$ for $f,c$ or $p=6$ for $b$, then the assumed small gap implies $\delta I\to0$ (automatic at fixed severity). But if the transverse index $j$ is unchanged and the positions stay away from corners, this is impossible. Indeed $T/x$ is positive and uniformly smooth in $x^2$ on the patch, so by~\eqref{eq:depth}
+\begin{equation}\label{eq:amplitude}
+ \frac{M'}{M}\ge (1-4\delta)\frac{i'}{i}
+           \left(1-O\big((i'^2-i^2)/n^2\big)\right)
+              \ge 1+c_5/I .
+\end{equation}
+Here $(i'^2-i^2)/n^2=o((i'-i)/I)$. This contradicts~\eqref{eq:norm-error}, whose right side is $o(1/(n I^2))$. The same argument for a right wall uses symmetry of $T$.
+
+\subsection{At a singular corner}
+If one point tends to a bottom corner, the other tends to the same one: $R\to0$ forces a corner and the larger of $l,q$ distinguishes them. Reflect horizontally if necessary to use corner $A$. Write $I=\max(i,i')$. Since $l=1-E\to1$, the normalized bound on $l^2$ gives $\Delta E=o(t)$ by~\eqref{eq:norm-error}. In particular $t'\asymp t$ by~\eqref{eq:corner-sizes}. The normalized errors on $l^2,R^2,q^2$ now give
+\begin{equation}\label{eq:pole-errors}
+     |\Delta E|=o(\mu n^4t^2/I^2),\qquad
+     |\Delta B_*|=o(\mu n^4/I^2)
+\end{equation}
+because $R,q\asymp t$.
+
+First suppose the two indices move in the same direction, allowing either to stay fixed. Then
+\[
+       |\Delta E|\gtrsim|\Delta(x^2)|+|\Delta(y^2)|.
+\]
+In the bounded-index case this follows from~\eqref{eq:corner-limit} and strict monotonicity there. Otherwise $n\sqrt t\to\infty$, and $t'/t\to1$ by the rescaled limit and $\Delta E=o(t)$. The points therefore tend to the same position after rescaling by $\sqrt t$, by the stipulated ordering in both coordinates. Apply the derivative estimate following \eqref{eq:blowup}. If $y$ changes and its larger value is at least a fixed multiple of $\sqrt t$, its squared change is $\gtrsim\sqrt t/n$, contradicting~\eqref{eq:pole-errors}. If instead $I\gtrsim n\sqrt t$, the right side of the first estimate in~\eqref{eq:pole-errors} is $o(t/n^3)$, smaller than any nonzero squared lattice step. These cases cover every change of $y$.
+
+We can now order the points by $i<i'=I$, with $j'\le j$. For opposite directions the derivative signs of $B_*$ give
+\[
+ |\Delta B_*|\gtrsim|\Delta(x^2)|+|\Delta(y^2)|\gtrsim I/n^2 .
+\]
+This also holds for equal $j$. Consequently $I^3 n^{-6}=o(\mu)$ and $\delta I\to0$. Also $\Delta((P+Q)/x)=o(1/I)$ by smoothness and~\eqref{eq:pole-errors}, while $\Delta E/E=o(1/I)$. Thus $T'/T=(i'/i)(1+o(1/I))$. Moving to $j'\le j$ only increases the amplitude factor at the new depth. The proof of~\eqref{eq:amplitude} now gives $M'/M\ge1+c_5/I$ here as well, a contradiction.
+
+\subsection{Compact patches away from the poles}
+Put $I=\max\{\min(i,n-i),\min(i',n-i')\}$ and $\mathcal E=\mu n^4/I^2$.
+On these patches $T_+\asymp I/n$, so normalized errors are $o(\mathcal E)$ and $|\Delta R|=o(\mathcal E)$ since $R$ is bounded below. If one point stays away from the centre line, so does the other. Then $l,q$ are bounded below and $|\Delta J|=o(\mathcal E)$. The injectivity and local inverse estimate of~\eqref{eq:quotients} imply that the limiting points agree and that coordinate differences in the indicated regular charts are $o(\mathcal E)$.
+
+If $I\asymp n$ these differences are $o(n^{-3})$, smaller than a nonzero coordinate step, including at $y=0$ in the chart $y^2$. Otherwise both points approach the same vertical wall, away from its ends. Then $|\Delta y|=o(1/n)$, so the row is the same. The inward depths must differ and
+$|\Delta r|\gtrsim I/n^2$. Hence $I^3 n^{-6}=o(\mu)$, and~\eqref{eq:amplitude} yields the contradiction.
+
+\subsection{Near the centre line}
+It remains to consider $d,d'\to0$. In all cases $\mathcal E\le1/(n I^2)$. In the four-side and six-corner comparisons $d,d'>0$ by the stated exclusion. They are comparable by~\eqref{eq:Rcentre} and the estimate for $\Delta R$. There $l,q\asymp d$. Thus
+\begin{equation}\label{eq:centre-error}
+ |\Delta J|=
+ \begin{cases}
+  o(\mathcal E/d^2)&\text{four sides},\\
+  o(\mathcal E/d)&\text{six corner pairs}.
+ \end{cases}
+\end{equation}
+The second bound uses the diagonal readings $(1-q)^2,(1-l)^2$ to estimate $q,l$ linearly. Both errors tend to zero: in the first case $\mathcal E\le1/(n^2 I^2)$. The limiting positions therefore coincide by~\eqref{eq:quotients}, and
+\[
+             |\Delta r|\lesssim|\Delta J|+|\Delta R|.
+\]
+From~\eqref{eq:Rcentre}, using positivity of $H_n$ and bounded derivatives, one obtains
+\[
+             |\Delta d|\lesssim|\Delta R|+d|\Delta r|=o(1/n).
+\]
+In particular $j=j'$. If $I\asymp n$,~\eqref{eq:centre-error} now gives $|\Delta r|=o(n^{-2})$, impossible for distinct $i,i'$. Otherwise, at a common vertical end the nonvanishing $\partial_r H_n$ gives
+\[
+              |\Delta R|\gtrsim d|\Delta r|\gtrsim I/n^3 .
+\]
+Hence $I^3 n^{-7}=o(\mu)$, and~\eqref{eq:amplitude} applies.
+
+For the shifted design, use \eqref{eq:DU} with the original, not the reflected, $y$. The parallel reading used for its denominator is comparable to $M$ in this strip. By the uniform derivative estimate for $Z$ and its bounded $y$ derivative,
+\[
+   |\Delta r|\lesssim|\Delta Z|+|\Delta y|,\qquad
+   |\Delta y|\lesssim|\Delta R|+d|\Delta r|.
+\]
+The second estimate uses the folded $R$ and the common half, and holds also when both points are on the middle line. Absorbing the term with $d\to0$ gives $|\Delta y|+|\Delta r|=o(\mathcal E)$. Thus $j=j'$; either $I\asymp n$ and no distinct indices are possible, or $|\Delta r|\gtrsim I/n^2$ forces $I^3 n^{-6}=o(\mu)$. Again~\eqref{eq:amplitude} finishes the proof of separation.
+
+\section{Matching pairs and the cost of the adjacent probe}
+We finish the proof of Theorem~\ref{thm:main}. First note a uniform overlap estimate. On the horizontal middle row for odd $n$, or the row just below it for even $n$, let the inward distance from an end be $i$ and write $M_i(\tau)$ for the bottom reading. By $T=x$ times a smooth positive factor in $x^2,y$ at the left wall and symmetry at the right, \eqref{eq:depth} and its upper counterpart give constants $c_6,C_6,\varepsilon_0>0$ with
+\begin{equation}\label{eq:overlap}
+    1+c_6/i\ \le\ M_{i+1}(\tau)/M_i(\tau)\ \le\ 1+C_6/i
+                       \qquad (1\le i\le\varepsilon_0 n).
+\end{equation}
+Indeed the ratio of the two transfer factors after division by depth is $1+O(i/n^2)$. If $\delta\ge n^{-2/3}$, take $i=\lceil C_7/\delta\rceil$, where $C_7$ is sufficiently large. Then $i+1\le\varepsilon_0n$ for large $n$, and
+\[
+ M_i(\tau_0)\le M_{i+1}(\tau_0)
+ \le (1-\delta)(1+C_6/i) M_i(1)\le M_i(1).
+\]
+By varying the loss at $i$ we match these readings exactly, with common value $O(\tau_0 i^2/n^4)$.
+
+\subsection{Even grids}
+On the row just below the centre $d=1/(2n)$. Take $i=1,n-1$ with equal loss $\tau_0$. The parallel readings agree and $l,q=O(1/n)$ interchange. As $M\lesssim\tau_0 n^{-4}$, the gap is $O(\tau_0 n^{-6})$ for the four sides, or $O(\tau_0 n^{-5})$ with the two diagonals included. For the matched adjacent depths in~\eqref{eq:overlap} all normalized changes are $O(i/n^3)$: the derivatives in $r$ of $R,l,q$ vanish on the centre line and are $O(d)$ near it, while the $r$ step is $O(i/n^2)$. Thus the gap is $O(\tau_0\delta^{-3} n^{-7})$ even with the diagonals. This second estimate is needed only for $\delta\ge n^{-1/3}$ with four probes or $\delta\ge n^{-2/3}$ with six. These upper bounds match Section~\ref{sec:separation}.
+
+\subsection{Odd grids with the adjacent probe}
+On the horizontal middle row, $T=P$ and $L=Q=0$, so all corners fail to distinguish reflected positions at the same severity. Adding the adjacent test yields just two distinct possibly nonzero readings $M_i$ and $M_i(q_i^*)^2$. Transposition gives the same description for the vertical middle column. Reflected indices $1,n-1$ have gap $O(\tau_0 n^{-8})$ by~\eqref{eq:adjacent}. For $\delta\ge n^{-2/3}$, matching adjacent depths as above gives gap $O(\tau_0 i^3 n^{-10})$ because $(q_i^*)^2$ changes by $O(i n^{-6})$.
+
+For the reverse bound we need only compare two locations on the same middle line: all other comparisons already have the stronger side bound of Section~\ref{sec:separation}. Set $I$ to the larger distance of the two indices from their respective near ends. Subtraction after normalizing by the first coordinates gives a lower bound by a constant times
+\[
+ \max(M_i,M_{i'})\, |(q_i^*)^2-(q_{i'}^*)^2|
+                  \ \gtrsim\ \tau_0 I^3 n^{-10}.
+\]
+Indeed by~\eqref{eq:adjacent} at least one intervening cosine step is of size $\gtrsim I/n^2$. This suffices if $I\ge\varepsilon_0n$ or $\delta I$ exceeds a small positive constant. Otherwise take $\varepsilon_0<1/4$. If the ends are opposite, the total cosine change is bounded below by a constant, giving a gap $\gtrsim\tau_0 n^{-8}$. At the same end the depths differ. By~\eqref{eq:overlap} the first readings have relative gap $\gtrsim1/I$ even after a factor $1-4\delta$ is allowed, since $\delta I$ is small. Their absolute gap is then $\gtrsim \tau_0 I n^{-4}$. This completes the proof.
+
+\section{Exact comparison under a five-site budget}
+The rate in Theorem~\ref{thm:main} does not directly prescribe the best fixture at a given size. We therefore optimized the margin itself, permitting the fifth pad anywhere on the mesh, not just on the boundary.
+
+\begin{proposition}[Computer-assisted]
+For the $32$ by $32$ grid, among all nonadaptive designs with at most five contact sites and at most five probes, an optimal design for $\tau\in[1/2,1]$ is
+\[
+ Z=(15,14),\qquad AB,\ AD,\ BC,\ CZ,\ DZ.
+\]
+Its margin is $5.09331\cdot10^{-7}$. For a known open, an optimal design is
+\[
+ Z=(13,12),\qquad AZ,\ BD,\ BZ,\ CD,\ CZ,
+\]
+with margin $4.93733\cdot10^{-6}$. Here and below numerical results are rounded.
+\end{proposition}
+
+\begin{proof}
+All four corners are mandatory, since both models include open faults. If necessary add a fifth site and complete to five distinct probes; this cannot decrease the margin. By the dihedral symmetries the fifth site $Z=(x,y)$ may be restricted to $0\le y\le x\le\lfloor(n-1)/2\rfloor$, excluding the origin. At $n=32$ this leaves $135\binom{10}{5}=34\,020$ designs.
+
+The verification uses only integer and rational comparisons. The file \texttt{verify\_mesh.py} from~\cite{Sparse} supplies scaled, integer-valued potentials, checked by their Laplacian residuals, and hence the two endpoints of each response segment. The script \texttt{ProbeMargins.py} computes the proposed design's margin $d$ including healthy. For two nonzero segments draw their points towards zero in common proportion until one lower endpoint is reached. This does not increase distance, so test both lower faces by intersecting the admissible intervals in the other scalar. For speed, normalized directions may be screened: for nonzero vectors $x,y$, writing $\|\cdot\|$ for max norm,
+\[
+ \big\|x/\|x\|-y/\|y\|\big\|\le 2\|x-y\|/\max(\|x\|,\|y\|).
+\]
+Use the larger of the two minimum norms on the right. Flooring each normalized coordinate after scaling by $2^{44}$ gives integer differences bounded by the ceiling of the corresponding scaled bound.
+
+For each competing design the script \texttt{FiveOpt.py} verifies a pair of distinct labels at distance at most $d$. It tests all five-probe subsets in parallel: for a given label pair it removes precisely the subsets violating \emph{none} of the one- or two-probe inequalities for distance at most $d$ in~\cite[Section 6.1]{Sparse}. At each site the resulting list of unaccounted subsets must be empty. The short lists of proposed label pairs were found by adding a worst pair for a design not yet ruled out. Neither the search method nor its floating point estimates enter the verification.
+\end{proof}
+
+The same files certify the optima also for $n=7,8,10,16$. For a size-$32$ comparison at equal probe count, the four sides and $DU$ with $\kappa=1/4$ give margins $9.95520\cdot10^{-8}$ for the interval and $4.69810\cdot10^{-6}$ for the open. Thus the respective optima improve these by factors of $5.12$ and $1.05$. With the adjacent fifth probe instead, the factors are $8.47$ and $25.61$. Increasing the budget is a different comparison: for the interval, $p=124$ probes on all $p$ perimeter sites already give $6.53038\cdot10^{-5}$ by~\cite[Proposition 6.1]{Sparse}, about $128$ times even the five-site, five-probe optimum. That same margin holds for the reported $2p$ design and the full collection of perimeter pairs.
+
+\section*{Scope and acknowledgment}
+The comparisons concern resistance changes in the calibrated linear network, not errors from contacts, thermal gradients, manufacturing tolerances or model mismatch. The choice $\kappa=1/4$, for example, is explicit; the asymptotic result does not assert that this position is best at a particular finite size. Nor does it determine the smallest number of probes needed for the optimal rate when more than five sites are available.
+
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Sparse} E.~Choudhary, Contact and probe counts for localizing a single damaged bond on a resistive mesh, 2026.
+\href{https://github.com/evch40/Math-Research/blob/9fde48531f4dd2e53596494d020780a389e1437a/resistive-mesh/Sparse.pdf}{Archived preprint, commit 9fde4853}.
+\bibitem{FB} B.~Fiedorowicz and A.~Basu, Identifying faulty edges in resistive electrical networks,
+\href{https://arxiv.org/abs/2512.23527v3}{arXiv:2512.23527v3} (2026).
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/19.32}{Section 19.32, Conformal map onto a rectangle}.
+\end{thebibliography}
+\end{document}
+

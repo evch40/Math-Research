@@ -31,6 +31,10 @@ For an ideal 32 by 32 grid with 100 Ω branches, 1 mA budget, ±1% common scale 
 
 With noiseless effective-resistance measurements, the exact minimum number of contacts for one unknown positive loss is four on even grids and five on odd grids. This is a count of sites, not pair readings. The paper also gives matching orders for both budgets with bounded errors and interior access. For 15 fixed layouts with loss in $[1/2,1]$, exact certificates show how a small subset of pair readings retains the full table's worst-case margin.
 
+[Five perimeter probes](five-probes/Margins.pdf) · [Exact finite comparison](five-probes/)
+
+Measure along the four sides and from one corner to a point a quarter of the way along an opposite side. For a single loss in $[\tau_0,1]$, the resulting separation has order $\tau_0\min(n^{-5},(1-\tau_0)^{-3}n^{-6})$, best possible in order for any bounded number of fixed pairs, even with interior access. This does not mean the fixture is optimal at a particular size. For example, the best 32 by 32 design with at most five sites and five pairs has about 5.12 times the quarter-side margin for a 50–100% loss; it uses an interior site.
+
 ## Adaptive sweeps on general networks
 
 [Paper](adaptive/AdaptiveSweeps.pdf) · [Proof sources and finite checks](adaptive/)

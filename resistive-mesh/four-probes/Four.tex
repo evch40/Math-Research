@@ -1,0 +1,258 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title[Four adaptive resistance probes]{Four adaptive probes for single-bond diagnosis on a resistive square}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+We locate a damaged bond of a uniform square resistor mesh with four effective-resistance measurements on five fixed perimeter sites. Three measurements use the same reference corner. Only the fourth depends on the observations. This attains the optimal worst-case noise scale among all policies with a bounded number of preinstalled sites, even with interior access and arbitrarily many readings. We also compute finite optima for five sites anywhere in the grid. On the $32\times32$ square with unknown conductance loss between one half and one, four adaptive measurements tolerate $46.5\%$ more error than the best five nonadaptive ones. Three adaptive measurements cannot match the optimum. The finite bounds use exact rational certificates on continuous severity intervals, not sampling or a noise distribution.
+\end{abstract}
+\maketitle
+
+\section{Model and results}
+The sites of the square are $\{0,\ldots,n-1\}^2$. Nearest neighbours are joined by unit conductances. Either the grid is healthy or one bond loses a fraction $\tau$ of its conductance. We require the location, including healthy as a separate answer, not the severity. The loss belongs to $[\tau_0,1]$ or is known to equal $\tau_0$, where $0<\tau_0\le1$. Put $\delta=1-\tau_0$ in the first case and $\delta=0$ in the second, and define
+\[
+                   b=\min\{n^{-5},\delta^{-3}n^{-6}\},
+\]
+omitting the second term at zero.
+
+A probe between two installed sites returns the change in their effective resistance from a known intact baseline, with absolute error at most $\varepsilon$. Errors may be different at every step, including on repeats. The damage is fixed throughout. An adaptive policy chooses each pair as a function of the past observations, with the \emph{set of available sites fixed in advance}. Its tolerance is the supremum of the error bounds for which location is guaranteed. To compare with the nonadaptive convention of~\cite{Margins,Sparse} we report $d$, twice the tolerance. For fixed probes this is the minimum max-norm distance between two response sets of different labels: at equality their closed error boxes can touch.
+
+For any set of sites, even an adaptive strategy is bounded by the margin of all pairs on those sites. Indeed if two signatures are at distance at most $2\varepsilon$ on every pair, reply to every query with the midpoint for that pair. Both labels remain possible indefinitely. This direct argument is important: a converse for four fixed \emph{measurements} need not hold for a decision tree of depth four.
+
+Take the four corners
+\[
+ A=(0,0),\quad B=(n-1,0),\quad C=(0,n-1),\quad D=(n-1,n-1)
+\]
+and $U=(0,\lfloor\kappa n\rfloor)$ for any fixed $0<\kappa<1/2$. Use the following policy.
+\begin{enumerate}
+\item Measure $AB,AC,AD$. Keep every location for which some admissible severity explains all three reports within the error bound.
+\item If one location remains, report it. If all remaining damaged bonds have the same orientation, measure $DU$. Otherwise measure $BD$ if the report on $AB$ is at least that on $AC$, and $CD$ if not.
+\item Retain only locations admitting one severity consistent with \emph{all} readings. Report the surviving location.
+\end{enumerate}
+Each compatibility check is just intersection of scalar intervals, by the formula below.
+
+\begin{theorem}\label{t:rate}
+The policy has tolerance $\asymp\tau_0 b$ for all sufficiently large $n$, uniformly in the severity parameters. The lower constant may depend on $\kappa$. No bounded number of preinstalled sites, even in the interior, permits a better order under this noise model, regardless of the number of adaptive probes.
+\end{theorem}
+The upper bound follows from the all-pairs argument and~\cite[Theorem 1.1]{Margins}. That reference attains the same order with five fixed measurements on these sites. It also shows that for a fixed nontrivial severity interval, four sites cannot attain this order. The new point is to choose whether the last reading should resolve an orientation ambiguity or a nearly invisible displacement along the centre of the grid.
+
+\begin{theorem}\label{t:finite}
+Fix at most five sites anywhere in the square. Optimize the installation as well as the deterministic policy. For $n=7,8,10,16,32$ and either unknown loss in $[1/2,1]$ or a known open, the smallest depth matching the optimum of all ten pairs is four except for a known open at $n=7$, when it is five. Here matching means success for every $\varepsilon<d/2$ for the optimal $d$; no policy succeeds at equality. At $n=32$ the respective optima $d$ are
+\[
+                  7.46120971634\cdot10^{-7},
+            \qquad 5.12118994435\cdot10^{-6}
+\]
+to the digits shown. In both cases the first two queries can be fixed.
+\end{theorem}
+
+For comparison the best five \emph{fixed} probes with the same site budget at $n=32$ give $5.09330627408\cdot10^{-7}$ and $4.93732613008\cdot10^{-6}$ respectively~\cite[Section 6]{Margins}. The improvements are about $46.5\%$ and $3.7\%$, with one fewer measurement. These are ideal-network comparisons, not claims about switch cost or array tolerances. The finite optimal sites need not lie on the perimeter. We do not claim a lower bound of four probes for attaining just the asymptotic order in Theorem~\ref{t:rate}.
+
+\section{Three reference readings}
+For a horizontal fault from $(i-1,j)$ to $(i,j)$ take a unit dipole, positive at the left, in the intact grid. Denote its potential by $u$ and the intact bond resistance by $\rho$. The exact change at $v,w$ is
+\begin{equation}\label{e:loss}
+        \alpha(u(v)-u(w))^2,\qquad
+        \alpha=\frac{\tau}{1-\tau\rho},\qquad
+        \tau\le\alpha\le4\tau ,
+\end{equation}
+by the rank-one inverse formula and the parallel three-edge detour. Use the coordinates of~\cite{Margins},
+\[
+ \begin{gathered}
+ x=i/n,\qquad y=(j+1/2)/n,\qquad
+ T=n(u(A)-u(B)),\quad P=n(u(C)-u(D)),\\
+ L=n(u(A)-u(C)),\qquad Q=n(u(D)-u(B)),\qquad
+ W=n(u(A)-u(D))=T-Q=P+L .
+ \end{gathered}
+\]
+For vertical faults transpose the grid first. The numbers $T,P$ are positive; $L,Q$ have the sign of $1/2-y$ and vanish on the middle line. Hence $W>0$. In units of $\alpha/n^2$ the first three readings for a horizontal bond are
+\begin{equation}\label{e:star}
+                         T^2,\quad L^2,\quad W^2 .
+\end{equation}
+For a vertical bond swap the first two. The readings $BD,CD$ are $Q^2,P^2$, also swapped for a vertical bond.
+
+We use the discrete estimates in~\cite[Sections 2--4]{Margins}. Here are the details of the transfer to the shorter list of readings. Write $m=\max(T,|L|,W)$. Then $m\asymp\max(T,P)$ since $P=W-L$ and the side signs bound $|L|,W$ by $\max(T,P)$. In particular $m\gtrsim n^{-1}$. On compact sets away from corners, $T,P,W$ divided by $\sin(\pi x)$ have smooth positive limits, and the same holds for $L,Q$ after division by $\sin(\pi x)(1/2-y)$. Smoothness holds in the regular wall coordinates described below.
+
+Near a corner use inward coordinates, reflecting the fault to corner $A$ and denoting the resulting quantities by subscripts $0$. Put
+\[
+ t=x_0^2+y_0^2,\quad R=P_0/T_0,\quad q=Q_0/T_0,\quad
+ E=R+q,\qquad B_*=R/q .
+\]
+Then $m\asymp T_0\asymp x_0/t$ and $R,q\asymp t$ by~\cite[(14)]{Margins}. In units of $T_0$, the absolute star transfers in horizontal coordinates as the point approaches $A,B,C,D$, respectively, are
+\begin{equation}\label{e:corners}
+ (1,1-E,1-q),\quad(1,q,E),\quad(R,1-E,E),\quad(R,q,1-q).
+\end{equation}
+Indeed, the folded corner potentials in these units, up to translation and an overall sign, are $1,0,E,q$. For vertical bonds transpose the corner and swap the first two entries. Thus the four limiting triples of squared readings divided by the largest, in physical corner order, are
+\[
+           (1,1,1),\quad(1,0,0),\quad(0,1,0),\quad(0,0,1)
+\]
+for both orientations. None occurs away from corners: $T,W$ remain comparable to $m$ there and $T=W$ forces $Q=L=0$ in the limit of the ratios.
+
+Suppose the asserted uniform lower bound fails. Pass to a sequence $n\to\infty$ with two distinct locations explaining the same transcript at errors $o(\tau_0 b)$. We always pass to subsequences to fix the orientations, the branch of the decision rule and limiting positions. The same estimates apply to any two locations consistent with the prefix, with their own choices of severity. Healthy is excluded from any ambiguous prefix since its competitors have largest reading at least a constant times $\tau_0 n^{-4}$. For any two surviving faults let $m_+=\max(m,m')$. The relative difference of the largest star readings and the absolute differences of the readings divided by those maxima are
+\begin{equation}\label{e:error}
+                    o(b n^2/m_+^2)=o(1/n).
+\end{equation}
+This follows by subtracting fractions, using the larger maximum for the denominator and boundedness of the normalized readings. It applies also to the last reading where its ratio is bounded, and to normalization by any star reading comparable to the maximum. The observed normalized prefix has the same accuracy relative to either clean one. In particular, if one candidate approaches a corner then every other one approaches the same physical corner, with normalized error $o(b n^4t^2/i_0^2)=o(t^2)$ for each, where $i_0=nx_0\ge1$. At the centre line the two limiting star patterns are $(1,0,1)$ and $(0,1,1)$; neither occurs in the opposite orientation, even at a corner. Hence any candidate approaching its centre line forces the $DU$ choice for large $n$ if ambiguity persists.
+
+\subsection{Opposite orientations}
+If the two final labels have different orientations the fourth probe is a side. Transpose the entire comparison if necessary so the observed $AB$ is at least $AC$ and $BD$ is the last probe. Call the horizontal candidate unprimed and the vertical one primed, the latter in transposed coordinates.
+
+Away from corners the vertical candidate must have limiting $y'>1/2$: otherwise $T'>|L'|$ by a fixed relative amount since $T'=P'+L'+Q'$. Normalize by the $AD$ reading and pass to limits. Write $a>0$ for the common limit of $T/W$ and $|L'|/W'$ obtained from $AB$. The $BD$ ratios would be $(1-a)^2$ and $(1+a)^2$, since $Q=T-W$ and $P'=W'-L'$. This is impossible.
+
+Corner $C$ is excluded by the measured comparison. At $A$ the signs of $AB-AC$ are opposite for the two candidates, with normalized magnitudes $\gtrsim t$ and $\gtrsim t'$ by~\eqref{e:corners}. At $B$ divide $BD$ by $AB$; the two ratios are
+$(1-W/T)^2$ and $(1+W'/|L'|)^2$ with the inner fractions comparable to $t$ and $t'$. At $D$ divide $BD$ by $AD$ and obtain $(1-T/W)^2$ and $(1+|L'|/W')^2$, again with fractions comparable to $t,t'$. All these differences contradict the corner error estimate.
+
+\section{Two candidates in one orientation}
+Work in horizontal coordinates, transposing labels if necessary. The shifted test, when used, retains its actual physical position. First stay away from corners. Set
+\[
+ I=\max\{\min(i,n-i),\min(i',n-i')\},\qquad
+ \mathcal E=b n^4/I^2\le1/(n I^2).
+\]
+Since $m_+\asymp I/n$, normalized errors are $o(\mathcal E)$. Let $\Delta$ denote a difference across the candidates. Normalize by $T^2$. We know $W/T$ to this order, so we know the signed $Q/T=1-W/T$. If one candidate stays off the centre line, so does the other; their $L$ signs agree with $Q$ and $|L|/T$ is bounded below. Thus we recover $L/T$ and $P/T=W/T-L/T$ to the same order. Reflecting both to the lower half if necessary, we have errors $o(\mathcal E)$ in
+\[
+                        P/T,\qquad Q/L .
+\]
+These coordinates have an injective limit and a local uniform inverse Lipschitz bound by~\cite[(9) and Section 2.2]{Margins}. Thus the limiting positions agree and coordinate differences are $o(\mathcal E)$ in the regular coordinates $r=\cos(\pi x)$ and $y$, with $y^2$ used at the parallel wall after reflection.
+
+If instead both candidates approach the centre line, $DU$ is the last measurement. Write $d_y=1/2-y$ without reflection. There
+\[
+          Q/T=d_y G_n(r,d_y)
+\]
+with uniformly bounded first derivatives of $G_n$ and $G_n$ bounded below by a positive constant. By~\cite[(11) and Section 2.3]{Margins} the shifted reading divided by the parallel reading with transfer $T$ has bounded $y$ derivative and $r$ derivative bounded away from zero in absolute value, for either orientation. Consequently
+\[
+ |\Delta r|\lesssim o(\mathcal E)+|\Delta y|,\qquad
+ |\Delta y|\lesssim o(\mathcal E)+\max(|d_y|,|d_y'|)\,|\Delta r|.
+\]
+The second bound follows from the signed quotient, also for points on opposite sides. Absorption gives both differences $o(\mathcal E)$.
+
+If $I\asymp n$ the coordinate differences are $o(n^{-3})$, below a nonzero mesh step even in a squared wall coordinate. Otherwise both positions approach the same perpendicular wall away from its ends. Then $j=j'$ because $|\Delta y|=o(1/n)$. Relabel inward depths as $i<i'=I$. Now $|\Delta r|\gtrsim I/n^2$, so
+\begin{equation}\label{e:cubic}
+               I^3 n^{-6}=o(b),\qquad \delta I\longrightarrow0 .
+\end{equation}
+The relative amplitude distinguishes these depths, even when their shapes are close. In fact by~\cite[(3) and (19)]{Margins}
+\[
+ \frac{\alpha'T'^2}{\alpha T^2}\ \ge\
+ (1-4\delta)\frac{I}{i}
+ \left(1-O\big((I^2-i^2)/n^2\big)\right)\ \ge\ 1+c/I
+\]
+for an absolute $c>0$ along the sequence. Here $T/x$ in inward coordinates is smooth and positive in $x^2$ on the patch, and $(I^2-i^2)/n^2=o((I-i)/I)$. This contradicts~\eqref{e:error}.
+
+\subsection{The singular corners}
+Here we use only the star and the common orientation. Suppress the subscript on inward positions and let $u_*=\min(t,t')$. The error~\eqref{e:error} is $o(b n^4u_*^2)=o(u_*^2)$. From~\eqref{e:corners} we recover $E$ with error $o(u_*)$. To be explicit, normalize by the square of the first large entry at $A,B$, the second at $C$ and the third at $D$. Taking square roots of squared ratios costs at most a factor $O(1/u_*)$, since the small entries are all comparable to the local $t$. At $A$ read $1-E$ and $1-q$; at $B$ read $q,E$; at $C$ read $R/(1-E),E/(1-E)$; at $D$ read $R/(1-q),q/(1-q)$. Each inversion to $R,q$ has bounded derivatives. In particular $t'\asymp t$.
+
+Reapplying the same estimates with $I=\max(i,i')$ gives
+\begin{equation}\label{e:corner}
+       |\Delta E|+|\Delta q|=o(b n^4t/I^2),\qquad
+       |\Delta B_*|=o(b n^4/I^2).
+\end{equation}
+The first estimate loses a factor $1/t$ compared with reading $1-E$ directly, but it still suffices. If the two indices move in the same direction, allowing equality in one, then
+\[
+            |\Delta E|\gtrsim|\Delta(x^2)|+|\Delta(y^2)|.
+\]
+Indeed, for bounded lattice indices this follows from strict monotonicity of the lattice limit in~\cite[Section 3]{Margins}. Otherwise the rescaled corner limit there gives $t'/t\to1$ since $\Delta E=o(t)$; the ordering of both coordinates forces the same rescaled limiting point. The derivative estimate following~\cite[(15)]{Margins} gives the inequality. If $y$ changes and its larger value is comparable to $\sqrt t$, the change in $y^2$ is at least a constant times $\sqrt t/n$, contradicting the first bound in~\eqref{e:corner}. If $y$ changes but neither value is comparable to $\sqrt t$, then $I\gtrsim n\sqrt t$ and that bound is $o(n^{-3})$, below any nonzero squared lattice step.
+
+It remains to take $i<i'=I,\ j'\le j$. The opposite derivative signs of $B_*$ in $x^2,y^2$ from~\cite[Section 3]{Margins} give
+\[
+ |\Delta B_*|\gtrsim |\Delta(x^2)|+|\Delta(y^2)|\gtrsim I/n^2 .
+\]
+This proves~\eqref{e:cubic} again. By smoothness, $\Delta((P_0+Q_0)/x)=o(1/I)$, and $\Delta E/E=o(1/I)$ by~\eqref{e:corner}. Hence $T_0'/T_0=(I/i)(1+o(1/I))$. Moving to $j'\le j$ can only increase the amplitude factor at the new depth~\cite[Section 1.1]{Margins}. As before, $\alpha'T_0'^2/(\alpha T_0^2)\ge1+c/I$. In~\eqref{e:corners} the entry used as denominator is $1$, $1-E$ or $1-q$, varying by $o(1/I)$. Thus the same contradiction holds for the actual large star reading. This proves Theorem~\ref{t:rate}.
+
+\section{Continuous-noise certificates for finite trees}
+We prove Theorem~\ref{t:finite}. The accompanying three short certificates are run by \texttt{python3 -B} on \texttt{FourAdaptive.py}, \texttt{SevenPolicy.py} and \texttt{ThreeInsufficient.py}. They use the standard library, with the exact routines \texttt{verify\_mesh.py} of~\cite{Sparse} and \texttt{ProbeMargins.py} of~\cite{Margins}. Run with assertions enabled. The only floating point operations in the certificates are for displaying results.
+
+\subsection{Bounding every installation}
+All four corners are compulsory: opening either bond at an unobserved corner leaves the same network on the other sites, with a dangling leaf. Add a site if necessary. Thus up to reflection and transposition only sites $Z=(x,y)$ with $0\le y\le x\le\lfloor(n-1)/2\rfloor$, $x>0$, remain for the fifth contact. This argument uses the fixed installation, not the set of sites queried along a particular path.
+
+For a label $i$ use the integer dipole potential $w_i$ from the mesh routine. The program verifies its Laplacian by edge incidence: the source strength is the common integer $D_0$, and the drop across its bond is $r_i$. Let $x_i$ be the vector of its ten squared differences in the order
+\[
+              AB,\ AC,\ AD,\ AZ,\ BC,\ BD,\ BZ,\ CD,\ CZ,\ DZ .
+\]
+The response sets from~\eqref{e:loss} are
+\begin{equation}\label{e:segment}
+ t x_i,\quad 1/L_i\le t\le1/U_i,\qquad
+ U_i=D_0(D_0-r_i),\quad L_i=D_0(2D_0-r_i)
+\end{equation}
+for the interval model. Put $L_i=U_i$ for a known open. The healthy label has zero row and unit bounds.
+
+For each case the certificate specifies a winning site and a pair of labels there. Define $d$ to be their exact distance on all ten probes. This is a definition by rational numbers, not a rounded target. The routine \texttt{rays} computes this distance as in~\cite[Section 6]{Margins}: contract both points towards zero by the same factor until one lower endpoint is reached. On each of the resulting two faces the feasibility test intersects intervals in one scalar. Every alternative site has a specified pair giving distance \emph{strictly less} than $d$, checked in \texttt{ThreeInsufficient.py}. Thus only the winning site, up to symmetry, can attain the optimal margin if we certify success below $d/2$ there.
+
+In increasing order of the five sizes, the winning sites for the interval model are
+\[
+                (3,3),\ (3,3),\ (4,4),\ (7,7),\ (15,15).
+\]
+For the open model they are
+\[
+                (3,3),\ (3,1),\ (4,4),\ (6,6),\ (13,13).
+\]
+The respective doubled tolerances, rounded, are
+\[
+\begin{aligned}
+ &.00208662,\quad .000696263,\quad .000226088,\quad
+ 3.57991\cdot10^{-5},\quad 7.46121\cdot10^{-7};\\
+ &.0116037,\quad .00465708,\quad .00176619,\quad
+ .000167274,\quad 5.12119\cdot10^{-6}.
+\end{aligned}
+\]
+
+\subsection{The prefix graph test}
+For a list of probes $P_0$ we form a graph on the labels. Its edges must include every pair compatible with a common report vector at errors strictly below $d/2$. For two rows $x,y$ write the bounds as $[1/l,1/u]$, $[1/m,1/v]$. Retain the pair only if the following tests all pass:
+\begin{align*}
+ x_k/l-y_k/v&<d,\qquad y_k/m-x_k/u<d &&(k\in P_0),\\
+ |x_k y_h-x_h y_k|&< d\,l(y_k+y_h),\\
+ |x_k y_h-x_h y_k|&< d\,m(x_k+x_h) &&(k,h\in P_0).
+\end{align*}
+An inequality with a zero coefficient sum on the right in the last two lines is omitted. Necessity follows by cancelling one scalar in two inequalities $|t x_k-s y_k|<d$. Sufficiency is not needed. The initial dyadic screen rounds $x_k/l-d$ down and $y_k/v$ up, and likewise in reverse. It can discard a pair only if a first-line inequality already fails.
+
+For sizes $8,10,16,32$ the interval prefixes are respectively
+\[
+           (AB,BC),\quad (AB,BC),\quad (AB,AD),\quad (AD,BC),
+\]
+and the open prefixes are $(BD,CD)$ followed by $(AB,AD)$ at each of the other three sizes. Any possible set of surviving labels is a clique of the prefix graph. For each maximal clique $C$ containing an edge, check for a third test $k$ with the following property. Form the graph for $P_0+k$ on $C$. For \emph{each} maximal clique $C'$ of this graph there must be a last test $h$ such that no pair in $C'$ passes all tests for $P_0+k+h$. The certificate enumerates maximal cliques by the Bron--Kerbosch recursion and stores the failing choices of $h$ in a ten-bit mask per pair. A choice remains exactly when the union of these masks is not full.
+
+This proves the adaptive guarantee: a clique of actual survivors can always be extended to one of the tested maximal cliques; it is also permissible to use the property directly on a smaller clique. A singleton needs no further query. At $n=32$ the interval prefix leaves $5\,632$ edges and $441$ nontrivial maximal cliques; the open prefix leaves $745$ and $182$. At $n=7$ with a known open we use the same argument after four fixed tests $AB,AD,AZ,CZ$, taking $k$ formally equal to the fourth and selecting just one final probe. The analogous five-test fallback for interval loss in \texttt{FourAdaptive.py} is improved next.
+
+\subsection{A scalar partition at size seven}
+For $n=7$ with interval loss, we also use the values of the reports. Measure in units of $d/2$, so the noise has absolute value strictly less than one and every report lies in $(-1,1023)$, as checked directly. In \texttt{SevenPolicy.py}, the first probe is $AB$. The listed ten slabs of its report range determine the second probe $j$. Subdividing the second report range by bisection gives $98$ rectangles in total. On each rectangle the certificate chooses a third probe $k$.
+
+Here is the last-query test. Clip each row's multiplier range, now scaled by $2/d$, to the two probe intervals of the rectangle, enlarged by one on both sides. This is an outer approximation: it need not fix a common transcript across labels. For any possible last probe $h$ consider only pairs passing the graph test on all four probes. Write $p,q$ for the two row entries at $k$ and $r,s$ at $h$. Denote the two clipped intervals by $[l,u]$ and $[m,v]$ (these are now direct multiplier bounds). A third report $w$ leading to a possible ambiguity on $h$ requires multipliers $\alpha,\beta$ in these intervals with
+\[
+ |w-p\alpha|<1,\qquad |w-q\beta|<1,\qquad |r\alpha-s\beta|<2.
+\]
+Thus $p l-qv<2$, $qm-pu<2$ and the analogous two bounds for $r,s$. For $J=|ps-qr|>0$ we have $\alpha J<2(q+s)$ and $\beta J<2(p+r)$. Filter by these necessary conditions on the lower endpoints. To bound $w$, start with
+\[
+          \max(pl,qm)-1<w<\min(pu,qv)+1.
+\]
+If $r>0$, also impose
+\[
+             p(sm-2)/r-1<w<p(sv+2)/r+1
+\]
+and similarly with the two rows exchanged if $s>0$. If $J>0$ the upper endpoint can further be decreased to $1+2\min(p(q+s),q(p+r))/J$. Every step preserves any actual common report.
+
+For each $h$ take the union of the resulting open intervals. The intersection over $h$ must be empty, so each $w$ permits a safe last query. Merging touching intervals during the intersection can only enlarge the sets. Rectangles share endpoints and either rule works there. The ten slabs, from low to high, use $10,9,7,7,6,19,12,10,17,1$ second-report intervals respectively. This establishes the four-test guarantee for the entire severity range.
+
+\subsection{Why fewer queries cannot match the optimum}
+It remains to exclude shallower trees on the winning installations. The adversary can answer repeats by replaying the first answer, so a purported shallower tree can be assumed to use distinct probes, padding early exits if necessary. For the known open at size seven use $\varepsilon=49999d/100000$ and rule out depth four. For each other case use $\varepsilon=499d/1000$ and rule out depth three. These error levels concern the winning installations only; the other installations are excluded by strict inequalities, not by a claimed common numerical factor.
+
+Measure in units of this $\varepsilon$. Start with the exact multiplier intervals $[1/(\varepsilon L_i),1/(\varepsilon U_i)]$. Given answer $t$ on probe $p$, intersect each interval with $[(t-1)/x_{ip},(t+1)/x_{ip}]$, omitting the constraint for a zero entry if $|t|\le1$ and deleting that label otherwise. These are \emph{exact} sets of multipliers compatible with the common history, not the rectangular enlargements just used.
+
+With one probe left, the adversary wins if every remaining probe has two surviving labels whose predicted intervals are at distance at most two. Sorting by left endpoint and checking consecutive intervals suffices. With more than one probe left, for each possible next choice the certificate finds an answer for which the adversary wins the remaining game. It uses a listed first reply and then searches only endpoints rounded inward to integers or quarter-integers. This need not search all replies: one verified reply for every query suffices. At the end there are two fixed locations, each with a single severity consistent with the entire path. This proves the lower bound even against policies that use the exact real values of all past reports. Together the certificates prove Theorem~\ref{t:finite}.
+
+\section*{Scope and acknowledgment}
+The results concern bounded error in changes of effective resistance in a calibrated linear model. The five-site budget counts installed contacts, not sites selected freely after seeing earlier measurements. The exact comparisons concern only the stated sizes and severity models. No physical experiment or tolerance to unmodelled drift is asserted.
+
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Margins} E.~Choudhary, Five perimeter probes attain the optimal bounded-test noise scale on a resistive square, 2026.
+\href{https://github.com/evch40/Math-Research/blob/4051263e5d5c91f78c9d835f91abd241a61e93c7/resistive-mesh/five-probes/Margins.pdf}{Archived preprint, commit 4051263e}.
+\bibitem{Sparse} E.~Choudhary, Contact and probe counts for localizing a single damaged bond on a resistive mesh, 2026.
+\href{https://github.com/evch40/Math-Research/blob/9fde48531f4dd2e53596494d020780a389e1437a/resistive-mesh/Sparse.pdf}{Archived preprint, commit 9fde4853}.
+\end{thebibliography}
+\end{document}

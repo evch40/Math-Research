@@ -51,6 +51,10 @@ With noiseless effective-resistance measurements, the exact minimum number of co
 
 Measure along the four sides and from one corner to a point a quarter of the way along an opposite side. For a single loss in $[\tau_0,1]$, the resulting separation has order $\tau_0\min(n^{-5},(1-\tau_0)^{-3}n^{-6})$, best possible in order for any bounded number of fixed pairs, even with interior access. This does not mean the fixture is optimal at a particular size. For example, the best 32 by 32 design with at most five sites and five pairs has about 5.12 times the quarter-side margin for a 50–100% loss; it uses an interior site.
 
+[Four adaptive tests](four-probes/Four.pdf) · [Exact policies and replay](four-probes/)
+
+With the same five perimeter sites, choosing the fourth test after three corner readings attains that worst-case order. A separate finite optimization allows five sites anywhere in the grid. At 32 by 32 with a 50–100% loss, four adaptive readings on the corners and the interior site (15,15) attain the optimum possible with all ten pair readings, about 46.5% more tolerance than the best five fixed readings. Three adaptive readings cannot attain that optimum. These comparisons assume a fixed installation and a known intact baseline.
+
 ## Adaptive sweeps on general networks
 
 [Paper](adaptive/AdaptiveSweeps.pdf) · [Proof sources and finite checks](adaptive/)

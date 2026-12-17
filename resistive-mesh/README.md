@@ -21,6 +21,12 @@ A follow-up sharpens the preceding results. For unknown losses in $[\ell,u]$, tw
 
 [Two scans with independent gains](severity/Drift.pdf) shows how a reciprocal measurement matches the voltage scales of the two drives. Thirteen fixed weighted sums suffice even with independent unknown positive gains bounded away from zero. Twelve suffice for a common unknown gain. These are upper bounds, not minimal counts.
 
+## Exact two-fault thresholds on eight by eight
+
+[Paper](axes/Axes.pdf) · [Rational certificates and replay](axes/)
+
+For an ideal 8 by 8 mesh with 100 Ω resistors, 1 mA total positive current and up to two 50–100% conductance losses, scan from right to left and then top to bottom, sensing all 28 perimeter voltages each time. The sharp error radius is 39.1162 µV per terminal at calibrated gain, or 34.8781 µV with independent unknown scan gains in [0.99, 1.01]. These values are rounded; the guarantee is strict below the exact radius. The remaining network must be connected. With calibrated gain the axial scans give 75% more tolerance than the two normalized diagonal ramps and are optimal among all adaptive sequences of **affine** patterns under the same per-scan current budget. No claim is made for arbitrary current patterns or unknown contact resistance.
+
 ## Voltage-channel noise and current selection
 
 [Noise budgets and certified drives](current-design/CurrentDesign.pdf) · [Code, bounds and replay](current-design/)

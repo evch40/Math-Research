@@ -1,0 +1,453 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\uV}{\ensuremath{\mu\mathrm V}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title[Two axial scans on an eight-by-eight grid]{Exact voltage tolerances for two-fault diagnosis\\ on an eight-by-eight resistor grid}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+For an eight-by-eight square grid, two axial current patterns attain
+the best worst-case tolerance to bounded voltage errors among all
+affine current patterns, even allowing arbitrarily many adaptive
+measurements, when the gain is calibrated. The grid can have up to
+two unknown conductance losses between $50\%$ and $100\%$.
+At $100\,\Omega$ per edge and $1\,\mathrm{mA}$ total current, the
+sharp per-terminal radius is $39.1162\,\mu\mathrm V$, compared with
+$22.3521\,\mu\mathrm V$ for two diagonal ramps. With a separate
+unknown gain in $[0.99,1.01]$ on each scan the axial radius is
+$34.8781\,\mu\mathrm V$. We determine its full dependence on the
+gain range by rational certificates. In particular the two scans
+retain more than $92.9\%$ of the optimum for any positive gain range
+with a known lower bound. This is a circuit calculation under explicit
+model assumptions, not a hardware measurement.
+\end{abstract}
+\maketitle
+
+\section{What the error guarantee measures}
+
+Consider the square grid with eight vertices on each side, hence
+$112$ nearest-neighbour edges and $28$ perimeter taps. At most two
+edges suffer fractional conductance losses in $[1/2,1]$; an edge can
+open. The remaining graph is required to be connected. The other
+conductances stay nominal. The task is to decide whether a fault
+has occurred and, if so, give its exact support. There is no spacing
+assumption, no requirement to estimate the severities and no intact
+scan. All $1+112+\binom{112}{2}=6329$ supports can occur, including
+the intact grid. On each of the four pairs of edges meeting at a
+corner, exclude only the simultaneous opening of both edges. These
+are the only disconnections.\footnote{Any nonperimeter edge has two
+edge-disjoint square detours, at least one of which survives removal
+of another edge. If both removed edges are on the perimeter, each
+noncorner boundary site retains its inward edge to the connected
+interior, and only a corner can be isolated.}
+
+Let $n=8$, index vertices by $0\le i,j<n$, and put
+\[
+ X=(i-7/2)/8,\qquad Y=(j-7/2)/8,\qquad \kappa=7/8 .
+\]
+Work in units of the nominal resistance $R_0$, total positive
+current $I$ and voltage $I R_0$. Write $L$ for the unit grid
+Laplacian, $L'$ for the damaged Laplacian and $+$ for inversion
+on the mean-zero subspace, zero on constants. Apply the currents
+\[
+                         b_x=LX,\qquad b_y=LY.
+\]
+Thus the first scan injects $I/8$ at each right terminal and sinks
+$I/8$ at each left one; the second does the same from top to bottom.
+Read all $28$ voltages in each scan. We assume exact relative currents,
+negligible sense loading, no unknown contact drops and a static
+network. The data for drive $b$ are
+\[
+           g\big((L')^+b\big)|_{\partial}+c\one+e,
+             \qquad \|e\|_\infty\le\epsilon .
+\]
+The offset $c$ is arbitrary on each scan. The gain is also separately
+unknown on each scan, in $[g_-,g_+]$ with $g_->0$. Write
+$\delta=g_+/g_--1$, including the unbounded case by taking
+$\delta=\infty$. Normalize $g_-=1$ until restoring physical units.
+Errors need not be stochastic or independent.
+
+The sharp radius $\mathcal R(\delta)$ is the supremum of per-terminal
+error bounds allowing a decoder to succeed on every admissible case
+with the two axial scans. If two clean responses on a single scan
+differ by $z$, their distance in sup norm modulo offsets is
+$\osc(z)/2$, where $\osc(z)=\max z-\min z$. Thus the radius equals
+\[
+ \frac14\inf_{\text{distinct supports, admissible parameters}}
+                 \max_{\text{two scans}}\osc(z) .
+\]
+Indeed overlapping error boxes prevent recovery; disjoint boxes
+allow decoding by feasibility. We will exhibit pairs attaining the
+infimum, so safety requires a \emph{strict} inequality at the radius.
+
+The two-bond asymptotic results in~\cite{Boundary,Severity} do not
+supply a finite error threshold for this grid. The single-bond
+calculation in~\cite{Current} concerns a different support class and
+readout set. Here the two-scan bound is exact for the full perimeter
+observations with continuous unknown severities and gain. A key
+step is to separate the mixed orientations by a family of necessary
+linear inequalities; only parallel faults need a tight calculation.
+
+\section{Result and design comparison}
+
+\begin{theorem}\label{ax}
+The axial radius is continuous, nonincreasing and piecewise affine
+in $\delta$, with seven pieces. In particular,
+\begin{align*}
+ \mathcal R(0)&=\frac{33321191291164416}{85185196427062085359},\\
+ \mathcal R(\delta)&=\frac{5161607446962847337}{14650997266623199205645}
+ \quad\text{for}\quad
+ \delta\ge\frac{9419452423667143615}{2930199453324639841129}.
+\end{align*}
+For all $\delta$ a worst pair consists of two supports of horizontal
+bonds, sharing exactly one bond. The supporting pair changes at
+$\delta\simeq0.001376912899$. The full rational coefficients and
+breakpoints are produced by \texttt{Axes.py}.
+\end{theorem}
+
+With $I=1\,\mathrm{mA}$ and $R_0=100\,\Omega$, multiply
+$\mathcal R(\delta)$ by $10^5g_-$ for the radius in microvolts.
+For gains in $[0.99,1.01]$, the radius is about $34.8781$~\uV.
+Enlarging the gain range upward beyond a factor $1.003215$ no longer
+reduces the threshold at a fixed lower endpoint.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(338,121)(-32,-25)
+\thinlines
+\put(0,0){\line(1,0){280}}\put(0,0){\line(0,1){90}}
+\multiput(0,0)(70,0){5}{\line(0,-1){3}}
+\multiput(0,0)(0,18){6}{\line(-1,0){3}}
+\put(-5,0){\makebox(0,0)[r]{\scriptsize 35}}
+\put(-5,36){\makebox(0,0)[r]{\scriptsize 37}}
+\put(-5,72){\makebox(0,0)[r]{\scriptsize 39}}
+\put(-5,90){\makebox(0,0)[r]{\scriptsize 40}}
+\put(0,-10){\makebox(0,0){\scriptsize 0}}
+\put(70,-10){\makebox(0,0){\scriptsize 0.1}}
+\put(140,-10){\makebox(0,0){\scriptsize 0.2}}
+\put(210,-10){\makebox(0,0){\scriptsize 0.3}}
+\put(280,-10){\makebox(0,0){\scriptsize 0.4}}
+\put(140,-22){\makebox(0,0){\scriptsize Gain range $100\delta$ (percent)}}
+\put(167,79){\makebox(0,0)[l]{\scriptsize Error radius (\uV)}}
+\thicklines
+\qbezier(0.00,74.09)(0.21,73.98)(0.43,73.87)
+\qbezier(0.43,73.87)(14.23,67.03)(28.03,60.19)
+\qbezier(28.03,60.19)(62.21,55.81)(96.38,51.43)
+\qbezier(96.38,51.43)(98.85,48.88)(101.32,46.34)
+\qbezier(101.32,46.34)(117.84,38.09)(134.37,29.84)
+\qbezier(134.37,29.84)(179.70,16.99)(225.02,4.15)
+\qbezier(225.02,4.15)(252.51,4.15)(280.00,4.15)
+\end{picture}
+\caption{Worst-case tolerance as only the upper gain limit increases.
+Here $I R_0=100\,\mathrm{mV}$ and the minimum gain is one.
+Displayed coordinates are rounded; the certificates use exact values.}
+\end{figure}
+
+\begin{theorem}\label{opt}
+Among all experiments whose nominal potentials are affine in $X,Y$
+and whose balanced currents have total positive part at most one
+per scan, the two axial scans are optimal for
+$0\le\delta\le0.00129$ and achieve at least $92.9\%$ of the optimal
+radius for every $\delta$. This comparison allows any number of scans
+and adaptive current choices. For calibrated gains the two normalized
+diagonal drives $L(X+Y)/(2\kappa)$ and $L(X-Y)/(2\kappa)$ have
+radius $4\mathcal R(0)/7$.
+\end{theorem}
+
+\begin{proof}[Proof given Theorem~\ref{ax}]
+Corner overlap in a linear combination gives
+\[
+ \tfrac12\|a b_x+b b_y\|_1
+ =\max(|a|,|b|)+\tfrac34\min(|a|,|b|).
+\]
+Take a horizontal worst pair at gain range $\delta'=\min(\delta,0.00129)$,
+using in each alternative the gain from its horizontal scan for
+\emph{all} drives. Its vertical response before gain is exactly
+$Y$ modulo constants, since a vertical ramp puts no voltage across
+a horizontal fault. Thus for every allowed affine drive the oscillation
+of the difference divided by four is at most
+\[
+                   |a|\mathcal R(\delta')+
+                   |b|\kappa\delta'/4
+                        \le\mathcal R(\delta').
+\]
+The last step uses $|a|+3|b|/4\le1$ and
+$\kappa\delta'/4\le3\mathcal R(\delta')/4$, which suffices to
+check at $0.00129$ by monotonicity. The exact calculation gives
+$37.9004<10^5\mathcal R(0.00129)<37.9005$.
+Common midpoint data can be given successively under any choice of
+drive. This proves optimality in the specified interval. Outside it
+$\mathcal R(\infty)/\mathcal R(0.00129)>0.929$.
+
+For the calibrated diagonal drives, add or subtract the measured
+scans and multiply by $\kappa$ to recover the two axial observations
+with error at most $2\kappa\epsilon$ per site. Conversely the horizontal
+worst pair has only the horizontal component of the diagonal drives
+acting on its difference. This proves the exact factor
+$1/(2\kappa)=4/7$.
+\end{proof}
+
+In particular the calibrated axial error threshold is $75\%$ higher
+than that for the two diagonal scans at equal current budget and equal
+number of observations. This is a comparison with a specified
+alternative, not a universal improvement over all perimeter current
+patterns. The latter are not restricted to two-dimensional affine
+potentials.
+
+\section{Reducing the continuous alternatives}
+
+Let $B$ be the matrix of incidence columns for all edges, oriented
+right and up, with positive entry at the greater coordinate. Define
+\[
+  R=B^\top L^+B,\quad \rho_i=R_{ii},\quad
+  U_i=\left.(L^+B_i)\right|_\partial/n .
+\]
+For faults $S$, let $R_S$ be the corresponding principal block and put
+$A=(\diag(1/\tau_i)-R_S)^{-1}$. This is positive definite since
+the damaged graph is connected, by the Schur complement
+in~\cite[Section~1.1]{Severity}. The clean horizontal response before
+gain, up to an offset, is
+\begin{equation}\label{formula}
+       X+\sum_{i\in S}(A d)_i U_i,\qquad
+       d_i=\begin{cases}1&i\text{ horizontal},\\0&i\text{ vertical}.
+       \end{cases}
+\end{equation}
+This is the rank-two update since the intact horizontal drop is $1/n$.
+The vertical scan follows by symmetry.
+
+We certify all comparisons relative to
+$r_*=1/2500$, or $40$~\uV\ at $100\,\mathrm{mV}$ and $g_-=1$.
+For any nonzero real vector $k$ of zero sum on the taps,
+$|k^\top z|\le\|k\|_1\osc(z)/2$. Therefore a verified lower bound
+$k^\top z>2r_*\|k\|_1$ eliminates this pair from consideration
+on this scan alone.
+
+\subsection{Two different orientations present}
+Suppose one alternative contains a horizontal edge $i$ and a
+vertical edge $j$. For $d$ as in~\eqref{formula} the change is
+\[
+  \alpha(U_i+\lambda U_j),\qquad
+  \alpha=A_{ii}\ge\frac1{2-\rho_i},\qquad
+  \lambda=\frac{R_{ij}}{1/\tau_j-\rho_j}.
+\]
+Thus $\lambda$ is between zero and $R_{ij}/(1-\rho_j)$, in either
+order. This uses only positivity and inversion of the two by two
+matrix. The denominator $1-\rho_j$ is positive by a square detour.
+For each horizontal $i$, define the finite list
+\[
+  \mathcal M_i=\left\{\frac{U_i}{2-\rho_i}\right\}
+   \cup\left\{
+   \frac{U_i+R_{ij}U_j/(1-\rho_j)}{2-\rho_i}:
+                                 j\text{ vertical}\right\}.
+\]
+Include $\mathcal M_\emptyset=\{0\}$ for the inactive horizontal scan
+of an alternative with no horizontal fault. For any distinct labels
+$i,i'$ the checker supplies an integer zero-sum $k$ with
+$k^\top X=0$ and verifies
+\begin{equation}\label{dual}
+   a=\min_{v\in\mathcal M_i}k^\top v\ge0,\quad
+   b=-\max_{v\in\mathcal M_{i'}}k^\top v\ge0,\qquad
+                  a+b>2r_*\|k\|_1 .
+\end{equation}
+Convex combinations and multiplication by factors at least one
+preserve the separation. Two distinct mixed supports differ in at
+least one orientation. Against a nonmixed support, take the orientation
+missing from that support. This covers all comparisons involving a
+mixed support, without needing a bound on fault amplitudes near a
+corner cut. In particular these tests can use a linear relaxation:
+for a candidate $(i,j)$ on the horizontal scan allow
+$gX+\alpha'(U_i+\lambda U_j)$ with $\alpha'\ge g/(2-\rho_i)$
+and $\alpha'\lambda$ between zero and $\alpha'R_{ij}/(1-\rho_j)$.
+Use the corresponding vertical relaxation independently.
+
+\subsection{Parallel faults}
+On the horizontal scan consider all horizontal subsets $S$ of size
+zero, one or two. These are $1+56+\binom{56}{2}=1597$ labels.
+For each one the possible unscaled responses are exactly the convex
+hull of the list
+\begin{equation}\label{vertices}
+ \mathcal V_S=\left\{X+\sum_{i\in S}w_iU_i:
+   w=(\diag(q_i)-R_S)^{-1}\one,\quad q_i\in\{1,2\}\right\}.
+\end{equation}
+Indeed, the weights $w=A\one$ are positive. For a pair this follows
+by inversion and $|R_{ij}|\le5(1-\rho_i)/6$ for parallel edges, by
+the five-edge detour argument of~\cite[Section~2]{Severity}. The
+range is the polytope
+\[
+     w_i\ge0,\qquad w_i\le1+(R_S w)_i\le2w_i.
+\]
+A zero component is impossible: the other weight would be at most
+$1/(1-\rho_j)$, too small to cancel the unit term. Thus every feasible
+point is physical by taking $q_i=(1+(R_Sw)_i)/w_i$. The set is bounded
+by continuity of the inverse on the compact box $[1,2]^{|S|}$.
+At a vertex there must be one active inequality for each index,
+since the two inequalities for one index cannot be simultaneously
+tight. This proves~\eqref{vertices}, including the evident singleton
+and empty cases.
+
+With gains, each response is $\sum_{v\in\mathcal V_S}\lambda_v v$
+with $\lambda_v\ge0$ and $1\le\sum_v\lambda_v\le1+\delta$.
+Only the horizontal scan is needed to separate horizontal labels,
+and their vertical scans can be chosen identical. For vertical labels
+transpose the square. If a horizontal-only alternative competes
+against a vertical-only one, compare against the empty label on
+the horizontal scan. Consequently the smallest horizontal-pair
+radius below $r_*$ is the exact two-scan answer, provided a pair
+achieving it is certified. These descriptions also give a decoder:
+test each support by linear feasibility on both scans, with free
+offsets and the stated error boxes. The true support is feasible;
+the separations show that a wrong one cannot pass below the radius.
+
+\section{The finite certificate}
+
+\subsection{Eliminating separated ratio intervals}
+Write $E(v)=b_x^\top v$. Every $v\in\mathcal V_S$ satisfies
+$E(v)=\kappa+\sum_i w_i/n^2\ge\kappa$. Thus for each ordered
+pair of taps $p,q$, the contrast
+\[
+                       t(v)=\frac{v_p-v_q}{E(v)}
+\]
+is in the interval spanned by its vertex values, even after gain
+and offset. If $v,w$ are two scaled responses with
+$\osc(v-w)\le4r_*$ then $|E(v)-E(w)|\le4r_*$ and
+\[
+                  |t(v)-t(w)|\le(1+|t(w)|)\frac{4r_*}{\kappa}.
+\]
+This gives a quick exclusion test. In \texttt{screen}, for each
+vertex compute $\lfloor 10^8 v_p/E(v)\rfloor$. A difference of
+two such integers encloses $10^8t(v)$ with error at most one.
+Use the outer bounds across all vertices for each label, and for
+the right side use the largest absolute outer bound over all labels.
+The lower versus upper endpoint comparison has an integer left side,
+so the allowed slack on the right may be rounded down. For each
+tap pair a sorted sweep stores compatible labels as a bit set, and
+both ordered comparisons are required. No LP result is used here.
+
+Of the $1\,274\,406$ unordered pairs, $1839$ survive. Taking one
+representative under the two independent coordinate reflections
+leaves $484$ to check. These reflections only permute the observations
+and possibly reverse the sign of an entire scan. Similarly there
+are $428$ representative mixed-list comparisons, counting the
+inactive label. For $480$ of the $484$ horizontal comparisons the
+checker verifies~\eqref{dual} with $\mathcal V$ in place of
+$\mathcal M$, without requiring $k^\top X=0$ because these lists
+already include the nominal signal. This proof works even for
+unbounded gains. The other four comparisons determine the exact
+threshold.
+
+\subsection{A matched upper and lower witness on each piece}
+For one of the four remaining pairs $(S,T)$ write
+$\mathcal V_S=(v_i)$ and $\mathcal V_T=(w_j)$. Minimize $d$ subject to
+\[
+ \left\|\sum_i x_i v_i-\sum_j y_j w_j+t\one\right\|_\infty\le d,
+ \qquad x_i,y_j\ge0,\qquad
+ 1\le\sum_i x_i,\ \sum_j y_j\le1+\delta ,
+\]
+where \emph{both} sums lie in the stated interval. The corresponding
+error radius is $d/2$. A zero-sum $k$ with $\|k\|_1=1$ gives the lower
+bound
+\begin{equation}\label{lower}
+ d\ge a+b+\delta\big(\min(a,0)+\min(b,0)\big),\qquad
+ a=\min_i k^\top v_i,\quad b=-\max_j k^\top w_j .
+\end{equation}
+
+Each certificate record specifies a subset of vertices on each side,
+whether each sum of coefficients is at its lower endpoint, upper
+endpoint or free, and a signed list of extremal taps. Set all other
+coefficients to zero and impose equality with the specified sign
+at those taps. The resulting square system gives $x,y,t,d$ affine
+in $\delta$. The checker intersects \emph{all} feasibility inequalities
+to find the exact closed interval on which that witness works.
+A second square system finds a candidate $k$ supported on the listed
+taps. Its signed sum is one, its ordinary sum zero, and all selected
+vertices of a given side have the same signed evaluation, set to zero
+if that side's sum was free. Instead of relying on optimality of
+either system, the code checks the actual one-norm, the zero sum
+and equality of both affine coefficients with~\eqref{lower}, using
+all vertices in the minima. Hence the interval gives precisely the
+claimed radius. An unbounded final interval with constant value remains
+valid without an upper gain bound by the same inequalities.
+
+\begin{proof}[Proof of Theorem~\ref{ax}]
+Number horizontal edges from zero by $7j+i$ for the edge starting
+at $(i,j)$. The four comparisons, in order of their first labels
+in the certificate, are
+\[
+ \begin{gathered}
+ \{10,24\}\text{ vs.\ }\{10,17\},\qquad
+ \{17,31\}\text{ vs.\ }\{17,24\},\\
+ \{21,23\}\text{ vs.\ }\{21,22\},\qquad
+ \{22,23\}\text{ vs.\ }\{22\}.
+ \end{gathered}
+\]
+The exact calculation in \texttt{Axes.py} verifies the coverage from
+zero to infinity for each pair, using respectively four, four,
+three and four records. It splits at all endpoints and intersections
+of affine pieces; one rational point per open interval determines
+the minimum there. Closed feasibility and matching lower bounds
+include every endpoint. The envelope stays strictly below $r_*$
+throughout. Its seven pieces use the second comparison for the first
+three pieces and the first comparison thereafter, giving the
+fractions in the theorem and Figure~1. This is a computer-assisted
+proof with a rational replay, not a formal proof in a theorem prover.
+\end{proof}
+
+As an explicit check on the onset of the constant regime, use
+$\{10,24\}$ at the lower gain with losses
+\[
+ \left(\frac{14510789896467617651168}{22909703258064843961209},
+                                     \frac12\right)
+\]
+and $\{10,17\}$ at $1+\delta$ times the lower gain with both losses
+$1/2$, taking $\delta$ at the saturation breakpoint. The first
+loss is approximately $0.63339$. At larger gain ranges one may reuse
+these very same gains. The other scan is identical in the two
+experiments by choosing the same allowed gain there.
+
+\section{Reproduction and limits}
+Run \texttt{python3 Axes.py} with \texttt{Axes.json} beside it,
+using Python 3.9 or later with assertions enabled. Only the standard
+library is needed. The code constructs the Laplacian, computes
+dipoles by fraction-free elimination and checks every integer
+Laplacian equation before using the dipoles. The LP comparisons and
+curve reconstruction are exact. The final decimal conversions are
+for display only. The optional \texttt{Generate.py} uses NumPy and
+SciPy to find witnesses; no floating-point decision or completeness
+claim from the search is needed by the verifier.
+
+No stochastic noise model, ADC saturation, thermal drift within
+a scan, fabrication tolerance or contact impedances are included.
+The radius concerns absolute errors in the individual observed
+channels. The exact minimax statement uses independently variable
+scan gains; tying the gains together can change the set of allowed
+alternatives. The affine optimality comparison does not claim
+optimality against general non-affine current patterns.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Boundary} E.~Choudhary,
+Boundary diagnosis of resistive meshes: sharp noise scales for one
+and two damaged bonds, 2026.
+\href{https://github.com/evch40/Math-Research/blob/941f09e682a2e677daccfe53fa94bc74c80298ec/resistive-mesh/Boundary.pdf}{Archived preprint, commit 941f09e6}.
+\bibitem{Current} E.~Choudhary,
+Noise budgets for one-drive diagnosis of resistive meshes, 2026.
+\href{https://github.com/evch40/Math-Research/blob/4fe8460a131ffa473cd2e45cbf05e0488196f746/resistive-mesh/current-design/CurrentDesign.pdf}{Archived preprint, commit 4fe8460a}.
+\bibitem{Severity} E.~Choudhary,
+How severity uncertainty limits two-bond diagnosis in a resistive mesh,
+2026. \href{https://github.com/evch40/Math-Research/blob/24b52ed1775688b543d91113d291b33c39ee84f2/resistive-mesh/severity/Severity.pdf}{Archived preprint, commit 24b52ed1}.
+\end{thebibliography}
+\end{document}

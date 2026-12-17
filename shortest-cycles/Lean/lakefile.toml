@@ -1,6 +1,6 @@
 name = "ShortestCycles"
 version = "1.0.0"
-defaultTargets = ["KShortest", "TargetTheorem", "Mycielski", "KDivision", "SGCycles"]
+defaultTargets = ["KShortest", "TargetTheorem", "Mycielski", "KDivision", "SGCycles", "FiveThreshold"]
 
 [[require]]
 name = "mathlib"
@@ -103,3 +103,30 @@ name = "SGPositive"
 
 [[lean_lib]]
 name = "SGCycles"
+
+[[lean_lib]]
+name = "SGReduction"
+
+[[lean_lib]]
+name = "TelBase"
+
+[[lean_lib]]
+name = "TelBridge"
+
+[[lean_lib]]
+name = "FiveBase"
+
+[[lean_lib]]
+name = "FiveLegal"
+
+[[lean_lib]]
+name = "TelMoves"
+
+[[lean_lib]]
+name = "TelCheck"
+
+[[lean_lib]]
+name = "TelFive"
+
+[[lean_lib]]
+name = "FiveThreshold"

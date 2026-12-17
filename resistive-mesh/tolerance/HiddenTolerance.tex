@@ -1,0 +1,705 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calP}{\mathcal P}
+\title[Hidden tolerances in one-drive diagnosis]{Hidden component tolerances in one-drive diagnosis of resistive meshes}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+How accurately must the conductances of an $n\times n$ mesh be
+controlled to identify a single damaged bond from a perimeter voltage
+scan and its intact reference? We allow arbitrary unknown, static
+bondwise tolerances, unknown severity and a common gain change.
+For the uniform-gradient current, the three signed location moments
+with a gain reference tolerate deviations of order $1/(n\log n)$,
+and this is sharp even without noise. Adding two real voltage sums
+raises the tolerance to order $1/n$ while retaining channel errors
+of order $n^{-3}$. The new tolerance order is optimal even using
+the whole perimeter at any fixed positive multiple of this noise
+scale. It is also optimal without noise for all fixed-degree harmonic
+moments together. The upper method separates a local dipole error
+from a location error by a commutator estimate. The obstructions
+come from conductance circulations invisible to the entire intact
+voltage field.
+\end{abstract}
+\maketitle
+
+\section{Model and statements}
+A precisely manufactured square admits a simple fault code under one
+distributed perimeter current~\cite{Boundary}. The sign of a voltage
+sum gives the orientation of a single damaged edge, and two ratios
+give its midpoint. Subtracting a stored reference on a nonuniform
+board removes the intact signal. It does \emph{not} in general restore
+this code: the damaged edge now acts through a different Green
+function. We quantify this effect in the worst case, including the
+possibility of using nonlinear decoding on the same observations.
+
+The question is distinct from minimizing the number of pairwise
+effective-resistance measurements on a specified intact graph, as
+in Fiedorowicz and Basu~\cite{FB}. Resolution guarantees under
+uncertain background conductivity and electrode errors are already
+a subject of impedance tomography, notably in Harrach and
+Ullrich~\cite{HU}. Here the location set is discrete, uncertainty
+is independent in its \emph{allowed ranges} across bonds, and only
+one fixed current is applied. We seek sharp asymptotic scales and
+matching impossibility examples for that acquisition, not a
+general inverse-conductivity guarantee.
+
+\subsection{One pattern, two times}
+The vertices are $\{1/2,3/2,\ldots,n-1/2\}^2$ and bonds connect nearest
+neighbours. Put $X=(x-n/2)/n$, $Y=(y-n/2)/n$, $Z=X+\ii Y$ for a
+point $(x,y)$, using subscripts for midpoints. Orient bonds right
+and up; the incidence column $B_e$ has $+1$ at the larger coordinate.
+Write $B=[B_e]_e$, $\nabla_e=B_e^\top$, $L=BB^\top$.
+Use the \emph{nominal} perimeter current
+\[
+ b=L(X+Y)/(2-2/n),\quad \norm b_1=2,\qquad
+ \nabla_e L^+b=h=\frac1{2(n-1)}.
+\]
+This is one programmable pattern with unit total injection, not a
+single pair of terminals. A superscript $+$ denotes the inverse
+on mean-zero vectors, extended by zero on constants.
+
+The intact conductances are $c_f=1+d_f$, $\max_f|d_f|\le T<1$.
+These unknown values apply to both scans. At the second scan either
+there is no fault, or for one edge $e$ the conductance becomes
+$(1-\tau)c_e$ with $\tau\in[\tau_0,1]$, $0<\tau_0<1$ fixed.
+Put
+\[
+ D=\operatorname{diag}(d_f),\quad G_c=(L+BDB^\top)^+,\qquad
+ G'_c=(L+BDB^\top-\tau c_e B_eB_e^\top)^+
+\]
+with $G'_c=G_c$ in the healthy case. The two observations on the
+perimeter, modulo arbitrary separate constant offsets, are
+\begin{equation}\label{obs}
+ x=G_cb+\xi,\qquad y=gG'_cb+\zeta,\qquad
+ \norm{\xi}_\infty,\norm{\zeta}_\infty\le\eta,\quad
+ 0<g_-\le g\le g_+.
+\end{equation}
+Here $x,y$ denote scans when not used for spatial coordinates.
+Voltage units absorb the nominal resistance, total current and
+reference gain. Any positive overall scale change is allowed within
+the indicated gain interval; no branch-specific drift between scans
+is included. Errors are bounded per electrode, not per sum, and
+need not be independent. Readout weights are balanced and supported
+on the perimeter. We extend them by zero to the mesh. Recovery means
+correctly distinguishing healthy and identifying the exact edge for
+\emph{every} allowed configuration. We do not require recovery of
+$\tau$.
+
+\subsection{Readouts}
+The \emph{basic} list on each scan comprises the gain reference $b$
+and three weights
+\begin{equation}\label{basic}
+ a=L(X-Y),\qquad \Re w_1,\quad\Im w_1,\qquad w_1=L(Z^2/2).
+\end{equation}
+For $k=2,4$ define
+\[
+ \Phi_2=Z^3/3,\qquad
+ \Phi_4=Z^5/5-\frac{|Z|^2Z}{2n^2},\qquad
+ \gamma_k=-\frac{b^\top\Phi_k}{b^\top Z},\qquad
+ w_k=L(\Phi_k+\gamma_k Z).
+\]
+The \emph{augmented} list adds just
+\begin{equation}\label{aug}
+       \Re((1-\ii)w_2),\qquad \Re((1-\ii)w_4).
+\end{equation}
+Complex weights here and below use the ordinary transpose, not
+conjugation. A degree-$K$ harmonic readout means $L\phi$, where
+$\phi$ is a real polynomial of total degree at most $K$ on the
+vertices and $L\phi$ vanishes at every interior vertex. The
+coefficients can depend on $n$. All our weights have degree at
+most five in this sense.
+
+\begin{theorem}\label{main}
+For all sufficiently large $n$, with constants independent of $n$,
+the following assertions hold.
+\begin{enumerate}
+\item The basic list suffices if
+$T\le c/(n\log n)$ and $\eta\le c\tau_0/n^3$.
+If $g_-<g_+$, at $T=C/(n\log n)$ two adjacent horizontal locations
+can give exactly the same basic data even with zero error.
+\item The augmented list suffices if
+$T\le c/n$ and $\eta\le c\tau_0/n^3$. If the relative gain is
+known, the basic list alone suffices at these larger tolerances.
+\item For any fixed $K$, at $T=C_K/n$ two adjacent horizontal
+locations can give identical noiseless data for \emph{all}
+degree-$K$ harmonic readouts. For any fixed $\alpha>0$, at
+$T=C_\alpha/n$ and $\eta=\alpha\tau_0/n^3$, two such locations
+can give identical data on the \emph{entire perimeter}.
+Both statements allow known gain.
+\end{enumerate}
+In every impossibility statement the two intact voltage fields are
+identical even on all interior vertices. The conductance arrays in
+the two cases may differ, but each is held fixed apart from the
+single specified loss.
+\end{theorem}
+
+Constants may depend on fixed model parameters, and different
+occurrences of $c,C$ need not have the same value. The lower recovery
+guarantees include $\tau_0=1$; the collisions below use an interior
+severity to retune the amplitude. Specifying tolerance in resistances
+rather than conductances does not change any order, by taking reciprocals.
+The result concerns this drive, not every boundary experiment, and
+does not address exact noiseless identification from all perimeter
+values with unbounded-degree processing. In particular, the matching
+full-perimeter obstruction keeps a \emph{positive} noise constant.
+
+\section{The edge kernel and the reference scan}
+Write $P=B^\top L^+B$, let $r_{ef}$ be Euclidean midpoint distance
+in lattice units, and put $H_v^c=B^\top G_cv$, $H_v=B^\top L^+v$.
+
+\begin{lemma}\label{proj}
+The nominal projection satisfies
+\[
+ |P_{ef}|\le C(1+r_{ef})^{-2},\qquad
+ \norm{P}_{\infty\to\infty}\le C\log n,\qquad
+ \max_e\sum_f (1+r_{ef})|P_{ef}|\le Cn .
+\]
+For $T\log n$ sufficiently small,
+\begin{equation}\label{Neumann}
+ H_v^c=(I+PD)^{-1}H_v,\qquad
+ \norm{H_v^c-H_v}_\infty\le CT\log n\,\norm{H_v}_\infty.
+\end{equation}
+At a fault,
+\begin{equation}\label{rankone}
+ G'_c b=G_cb+\lambda_eG_cB_e,\qquad
+ \lambda_e=\frac{\tau c_e H_b^c(e)}{1-\tau c_e B_e^\top G_cB_e}
+ \asymp \tau/n,\qquad \lambda_e>0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The order-two mixed difference bound of~\cite[Uniform difference
+bound]{Boundary} gives the first estimate, and summing over rings
+of thickness one gives the next two. The equation for $G_cv$ gives
+$H_v^c=H_v-PDH_v^c$; use a Neumann series. In particular $H_b^c$
+lies between $h/2$ and $2h$. The direct bond in parallel with a
+three-bond detour bounds $c_e B_e^\top G_cB_e$ strictly below one
+uniformly for small $T$. Inverting the rank-one change on constants'
+orthogonal complement gives~\eqref{rankone}.
+\end{proof}
+
+Write $F_1(Z)=Z$, $F_k(Z)=Z^k+\gamma_k$ for $k=2,4$, and
+$\sigma_e=1$ on horizontal bonds, $\sigma_e=\ii$ on vertical ones.
+The three complex potentials defining $w_k$ are discrete harmonic:
+for the positive-neighbour-sum-minus-four-centre operator, the
+values on $Z^5$ and $|Z|^2Z$ are $20Z/n^4$ and $8Z/n^2$.
+Also $b^\top Z=(1+\ii)/2$ and
+\begin{equation}\label{mom}
+ \gamma_k\longrightarrow
+ -\int_{[-1/2,1/2]^2} Z^k\,\dd X\dd Y
+ =\begin{cases}0&k=2,\\ 1/60&k=4.\end{cases}
+\end{equation}
+Indeed $b^\top\Phi_k=h\sum_e\nabla_e\Phi_k$; the horizontal and
+vertical sums are Riemann sums with corresponding factors $1,\ii$.
+Use $\int X^2=1/12$ and $\int X^4=1/80$ on the unit interval
+centred at zero. By midpoint differencing,
+\begin{equation}\label{mid}
+ H_{w_k}(e)=F_k(Z_e)\sigma_e/n+O(n^{-3}) .
+\end{equation}
+All nonreference weights $v$ in the lists have $\norm v_1=O(1)$
+by the boundary differences, $\norm{H_v}_\infty=O(1/n)$, and
+$v^\top L^+b=0$ by symmetry or the definition of $\gamma_k$.
+
+For these weights use calibrated readings
+\begin{equation}\label{cal}
+ S_v=v^\top y-\frac{v^\top x}{b^\top x}b^\top y .
+\end{equation}
+The denominator is bounded below for small $T,\eta$ by comparison
+with $b^\top L^+b=2n(n-1)h^2$ and the bounded error. Since
+$v^\top G_cb=-H_v^\top DH_b^c=O(T)$, the ratio in~\eqref{cal}
+is $O(T+\eta)$. Substitution of~\eqref{rankone} gives
+\begin{equation}\label{cal2}
+ S_v=g\lambda_e\{H_v^c(e)+O((T+\eta)/n)\}+O(\eta)
+\end{equation}
+at a fault, while $S_v=O(\eta)$ if healthy. This holds for
+fixed bounded linear combinations as well. A threshold $C\eta$
+on $|S_a|$ therefore separates healthy from faults for the stated
+recovery regimes and large $n$: at a fault $|S_a|\gtrsim\tau/n^2$
+with sign positive on horizontal and negative on vertical edges.
+
+\section{A common dipole error}
+Set $\calP=H_{LZ}^c$ and $r_e=H_a^c(e)=\Re\calP_e-\Im\calP_e$.
+The logarithm in~\eqref{Neumann} can be removed from differences
+that compare the responses to two smooth weights at the same bond.
+
+\begin{lemma}\label{comm}
+For $k=1,2,4$ one has uniformly in the edge
+\[
+ H_{w_k}^c(e)=F_k(Z_e)\calP_e+O(n^{-3}+T/n)
+\]
+if $T\log n$ is sufficiently small.
+\end{lemma}
+\begin{proof}
+Let $F=\operatorname{diag}(F_k(Z_f))$. Equation~\eqref{mid} and
+$H_{LZ}(f)=\sigma_f/n$ show that
+\[
+ (I+PD)(H_{w_k}^c-F\calP)=O_{\infty}(n^{-3})+(FP-PF)D\calP.
+\]
+The commutator has entries bounded by $C r_{ef}|P_{ef}|/n$ and
+therefore bounded absolute row sums by Lemma~\ref{proj}.
+Now $\norm{\calP}_\infty=O(1/n)$, proving the estimate.
+\end{proof}
+
+With the orientation determined, put
+\[
+ \rho=\calP_e/r_e=\rho_*+(1+\ii)u,\qquad
+ \rho_*=\begin{cases}1&\text{horizontal},\\-\ii&\text{vertical}.\end{cases}
+\]
+Here $u$ is real since $\Re\rho-\Im\rho=1$, and
+$|u|=O(T\log n)$ by~\eqref{Neumann}. Put
+$\delta=T+n^{-2}+n^2\eta/\tau_0$. Equations~\eqref{cal2} and
+Lemma~\ref{comm} give
+\begin{align}
+ W:=S_{w_1}/S_a&=Z_e\rho+O(\delta),\label{W}\\
+ Q_k:=S_{\Re((1-\ii)w_k)}/S_a
+   &=\Re((1-\ii)F_k(Z_e)\rho)+O(\delta),\qquad k=2,4.
+\end{align}
+For the basic list, $W/\rho_*$ gives location error
+$O(\delta+T\log n)$. For $T\le c/(n\log n)$ and
+$\eta\le c\tau_0/n^3$ this is less than $1/(2n)$ for small
+enough $c$ and large enough $n$, so nearest-midpoint rounding
+within the determined orientation recovers the bond.
+
+For the augmented list, write $\rho(t)=\rho_*+(1+\ii)t$ and form
+\[
+ q_k(t)=\Re\big((1-\ii)F_k(W/\rho(t))\rho(t)\big),\qquad
+ q(t)=(q_2(t),q_4(t)).
+\]
+For a fixed small constant $t_*>0$, choose a minimizer $\hat u$
+of $|q(t)-(Q_2,Q_4)|$ on $[-t_*,t_*]$. Indeed, with $z=W/\rho(t)$,
+\[
+ q_k'(t)=2\Re(F_k(z)-z F_k'(z)).
+\]
+By~\eqref{mom}, these derivatives tend as functions of $z$ to
+$-2\Re z^2$ and $2\Re(1/60-3z^4)$. They have no common zero:
+$\Re z^2=0$ implies $z^4\le0$ real. The observed $W$ is bounded,
+and $|\rho(t)|\ge1/\sqrt2$. Compactness thus gives a uniform
+positive lower bound for $|q'(t)|$ and a uniform upper bound
+for $|q''(t)|$ for large $n$, say on $[-1,1]$. Taylor's theorem
+on a sufficiently short fixed interval about zero gives
+$|q(t)-q(t')|\gtrsim |t-t'|$ throughout it. Since $u=o(1)$,
+the true parameter is in this interval, with residual $O(\delta)$.
+It follows that $|\hat u-u|=O(\delta)$ and
+\[
+                    |W/\rho(\hat u)-Z_e|=O(\delta).
+\]
+The same rounding now suffices for $T\le c/n$.
+In particular, the moment corrections $\gamma_k$ used by the
+decoder are their \emph{finite} values, not their limits.
+
+For known gain there is a simpler option. Form differences
+$D_v=v^\top(y-gx)$ also for $v=b$. Their noiseless parts are
+$g\lambda_e H_v^c(e)$, and $LZ=(1+\ii)(2-2/n)b/2+(1-\ii)a/2$.
+Thus $D_{LZ}$ is available from the basic list, has magnitude
+$\gtrsim\tau/n^2$ at a fault, and $D_{w_1}/D_{LZ}$ already estimates
+$Z_e$ to $O(\delta)$ by Lemma~\ref{comm}. This proves the recovery
+parts of Theorem~\ref{main}.
+
+\section{Perturbations invisible in the reference}
+To prove sharpness we use real circulations $Bd=0$. Since the ramp
+has constant drop $h$, these satisfy
+\begin{equation}\label{invisible}
+                G_cb=L^+b,\qquad H_b^c=h\one
+\end{equation}
+exactly. This leaves the intact field unchanged even if it could
+be observed throughout the mesh.
+
+\subsection{Annular controls}
+Fix a horizontal edge $e$ whose midpoint stays at least $n/8$
+from the walls. Use lattice displacements $z_f$ of midpoints from
+this midpoint; write $(s,t)$ for coordinates in the rescaled plane.
+For $\psi\in C_c^\infty(A;\R)$, $A=\{1<|(s,t)|<2\}$, put
+$\Psi=R\psi(z/R)$ on the centres of unit faces at displacements
+$z$. Take $1\ll R\le n/32$. On a horizontal edge let $u_f$ be
+$\Psi$ above minus $\Psi$ below, and on a vertical edge $\Psi$
+to the left minus $\Psi$ to the right; extend by zero at the walls.
+Then $u=u(R,\psi)$ has $Bu=0$ by cancellation at each vertex.
+Uniformly, its entries are
+$\partial_t\psi(z_f/R)+O(R^{-2})$ or
+$-\partial_s\psi(z_f/R)+O(R^{-2})$ respectively, supported within
+the annulus for large $R$.
+
+\begin{lemma}\label{annulus}
+Set
+\[
+ K_1(s,t)=\frac{t^2-s^2}{2\pi(s^2+t^2)^2},\qquad
+ K_2(s,t)=\frac{-2st}{2\pi(s^2+t^2)^2}.
+\]
+For fixed smooth $p_1,p_2$ on a neighbourhood of $\overline A$,
+let $p(f)=p_j(z_f/R)$ on bonds in direction $j=1,2$. Then
+\begin{equation}\label{ann}
+ \sum_f P_{ef}u_f p(f)
+  =\int_A(K_1p_1\psi_t-K_2p_2\psi_s)\dd s\dd t
+       +o_{R\to\infty}(1)+O(R^2/n^2).
+\end{equation}
+The error is uniform in $e$. Changing $p(f)$ on this annulus
+by $o(1)$ changes the sum by $o(1)$.
+\end{lemma}
+\begin{proof}
+The row sum of $|P_{ef}|$ over the annulus is $O(1)$, so it suffices
+to prove the limiting kernel identity against fixed smooth compactly
+supported functions there. By the reflection formula and order-two
+torus comparison in~\cite[Kernel estimates for the converses]{Boundary},
+the kernel on this region agrees with the infinite-lattice mixed
+difference of the Green function up to $O(n^{-2})$ per edge.
+Indeed the three reflected source terms are at distance $\gtrsim n$
+and the direct displacement is less than $2n/3$. This accounts for
+the last error in~\eqref{ann}.
+
+Indexing bonds by their starting vertices rather than their
+midpoints translates the test arguments by $O(1/R)$. The
+infinite-lattice multiplier in direction $j$ is, up to reflecting
+the frequency argument,
+\[
+ M_j(\xi)=\frac{(e^{2\pi\ii\xi_1}-1)(e^{-2\pi\ii\xi_j}-1)}
+                  {4\sum_{k=1}^2\sin^2(\pi\xi_k)}.
+\]
+It is bounded and periodic. Testing its kernel against $q(z/R)$
+for $q\in C_c^\infty(A)$ gives, by Fourier inversion or periodic
+summation of the Schwartz transform,
+$\int_{\R^2}M_j(\xi/R)\widehat q(\xi)\dd\xi$
+with a possible reflection of $\xi$. By dominated convergence
+the limiting multiplier is $\xi_1\xi_j/|\xi|^2$.
+Off the origin its inverse transform is
+\[
+ -\partial_1\partial_j\int_0^\infty
+       \frac1{4\pi v}\exp(-|(s,t)|^2/(4v))\dd v
+       =K_j(s,t),
+\]
+where the derivatives are taken \emph{inside} the integral.
+Indeed the multiplier equals the integral of
+$4\pi^2\xi_1\xi_j\exp(-4\pi^2v|\xi|^2)$; the differentiated
+heat kernel is integrable in $v$ locally uniformly off zero.
+This proves the assertion.
+\end{proof}
+
+We repeatedly solve a bounded system of real equations of the form
+$A_n+M_n a+E_n(a)=0$. If $A_n$ and $M_n^{-1}$ are uniformly bounded
+and the continuous error tends uniformly to zero on each fixed
+ball, there is a bounded solution for large $n$. In fact
+$a\mapsto-M_n^{-1}(A_n+E_n(a))$ maps a sufficiently large fixed
+closed ball to itself, so Brouwer's theorem applies. We will also
+use the remainder bound
+\begin{equation}\label{rem}
+ \norm{H_v^c-H_v+PDH_v}_\infty
+ \le C(T\log n)^2\max_{f\in\operatorname{supp}d}|H_v(f)|,
+\end{equation}
+obtained by summing from second order in~\eqref{Neumann}.
+The same holds for any rescaling of the field.
+
+\section{Sharpness for fixed-degree and full scans}
+Fix an integer $K\ge2$, and choose central horizontal neighbours
+$e,f$ with $f$ one lattice step to the right of $e$.
+We will exactly match their transfers for low-degree tests on the
+two respective networks. The matching keeps a localization parameter
+$0<\eps\le1/32$ available for controlling higher-order terms.
+
+\begin{proposition}\label{match}
+For every sufficiently small fixed $\eps>0$ and all sufficiently
+large $n$, there is a circulation $d$ supported on
+$\eps n<r_{eg}<2\eps n$ (bond index $g$) with
+\[
+ \norm d_\infty\le C_K/(\eps n),\qquad
+             H_v^c(e)=H_v(f)
+\]
+for \emph{every} degree-$K$ harmonic readout $v$.
+The constant $C_K$ does not depend on $\eps$.
+\end{proposition}
+\begin{proof}
+Put $R=\eps n$ and use coordinates $(s,t)$ relative to the midpoint
+of $e$, divided by $R$. In these coordinates take the real and
+imaginary parts of
+\[
+                  (s+\ii t)^{m+1}/(m+1),\qquad 0\le m<K .
+\]
+For $m=0$ replace the two real functions by $s+t$ and $s-t$.
+Each homogeneous polynomial $p$ in this list has a discrete harmonic
+correction $p_R=p+O_K(R^{-2})$ in coefficients, using lower degrees
+only. Indeed the scaled second-difference sum with spacing $1/R$
+and factor $R^2$ is the ordinary Laplacian plus terms lowering
+degree by at least four with coefficients $O_K(R^{-2})$. The
+ordinary Laplacian onto homogeneous polynomials two degrees lower
+is surjective, as seen on monomials in $s+\ii t,s-\ii t$.
+Correct the residual by descending degrees. Conversely, the
+second-difference sum for any admissible polynomial vanishes
+identically for $n>K+2$, by interpolation on the interior vertices.
+Its top homogeneous term before differencing must therefore be
+harmonic. Descending degrees shows that the corrected list spans
+all admissible polynomials modulo constants. There is no correction
+for $s+t$, and this test is automatic by~\eqref{invisible}.
+
+For every remaining test let $v=L p_R$. On the annulus,
+$R H_v(g)$ is $p_s$ or $p_t$ at the scaled midpoint up to
+$O_K(R^{-2})$. Its linear response to an annular circulation,
+up to sign, converges in the sense of~\eqref{ann} to the functional
+\begin{align*}
+ \mathcal L_p(\psi)&=\int_A(K_1p_s\psi_t-K_2p_t\psi_s)\dd s\dd t\\
+ &=\int_A\psi\big[(\partial_t K_1)(p_t-p_s)
+                         +(K_2-K_1)p_{st}\big]\dd s\dd t .
+\end{align*}
+Here $\partial_s K_2=\partial_t K_1$. These $2K-1$ functionals
+are linearly independent. In polar coordinates the bracket for
+degree $m+1$ is homogeneous of degree $m-3$, separating different
+$m$. For a nontrivial combination at the same degree, $p_t-p_s$
+is not identically zero: otherwise $p$ depends only on $s+t$ and
+is harmonic, leaving only the discarded linear direction or a
+constant. This difference is a homogeneous harmonic of degree $m$.
+The factor $\partial_t K_1$ is a nonzero third angular harmonic
+times radius to power $-3$. Their product has nonzero frequency
+$m+3$, whereas $(K_2-K_1)p_{st}$ has frequencies at most $m+1$
+(and vanishes for $m=0$). This proves independence.
+
+Choose fixed test bumps $\psi_j$ giving an invertible square matrix
+$(\mathcal L_p(\psi_j))_{pj}$, possible by linear independence.
+Use controls
+\[
+               d=R^{-1}\sum_j a_j u(R,\psi_j).
+\]
+In the equations $R^2(H_v^c(e)-H_v(f))=0$ the constant terms are
+$O_K(1)$ by polynomial differencing, and the first-order matrix
+is $-(\mathcal L_p(\psi_j))_{pj}+O_K(\eps^2)+o(1)$ by
+Lemma~\ref{annulus}. Its inverse is bounded independently of
+sufficiently small fixed $\eps$ for large $n$. On bounded $a$-balls,
+\eqref{rem} and $H_v=O_K(1/R)$ on the annulus bound the scaled
+nonlinearity by $O_K(\log^2 n/R)=o(1)$, with constants also
+depending on the ball. The bounded-system argument therefore gives
+a solution with $|a|\le C_K$. This proves the proposition.
+\end{proof}
+
+To turn this into data equality, take the nominal fault at $f$
+with severity $\tau_*=(1+\tau_0)/2$ and choose the perturbed fault
+at $e$ so that $\lambda_e=\lambda_f$. This is possible for large
+$n$: both central nominal resistances are $1/2+O(n^{-2})$ by the
+mirror estimate of~\cite{Boundary}, and the perturbed resistance
+differs by $O(T)$ by comparison of quadratic forms. Both faulty
+bonds under comparison have intact conductance one, and the intact
+drops are $h$. Thus the required severity tends to $\tau_*$ by
+the strictly increasing formula~\eqref{rankone}.
+The same gain can be used. Equations~\eqref{invisible} and
+\eqref{rankone} now give exact equality of the observations in
+Proposition~\ref{match}.
+
+\subsection{What higher spatial frequencies can add}
+Use Proposition~\ref{match} with $K=2$. For perimeter sites
+$i,o$ put $v=\mathbf 1_i-\mathbf 1_o$ and $u=L^+v$. On the
+central region containing $e,f$ and the annulus, every order-$j$
+difference of $u$ is $O_j(n^{-j})$ for $j=1,2,3$ by the finite
+Green bound in~\cite{Boundary}. There is a discrete harmonic
+quadratic $p$ with
+\begin{equation}\label{Taylor}
+ |\nabla_g(u-p)|\le C(1+r_{eg})^2/n^3
+\end{equation}
+on this region, uniformly in $i,o$.
+Indeed, take the left endpoint of $e$ as origin, let $A_j$ and
+$M_{jk}$ be the forward first and second differences there,
+and subtract half the trace from each diagonal entry of $M$ to
+form $\widetilde M$. Interior harmonicity and the third-difference
+bound give $\operatorname{tr}M=O(n^{-3})$. The polynomial
+\[
+ p(z)=\tfrac12 z^\top\widetilde Mz+
+            \sum_j(A_j-\widetilde M_{jj}/2)z_j
+\]
+has the desired differences by telescoping the first differences
+along coordinate paths, using the bound on third differences
+to control changes in the second differences.
+
+For $v'=v-Lp$, the nominal field is $\nabla(u-p)$. Thus on the
+annulus $|H_{v'}|\le C R^2/n^3$, and at $e,f$ it is $O(n^{-3})$.
+Because the absolute row sum of $P$ over this annulus is $O(1)$,
+\eqref{rem} and the matched quadratic imply
+\begin{align*}
+ |H_v^c(e)-H_v(f)|
+ &=|H_{v'}^c(e)-H_{v'}(f)|\\
+ &\le C n^{-3}+C R^{-1} R^2 n^{-3}
+            + C(\log n/R)^2 R^2 n^{-3}\\
+ &\le C\eps n^{-2}+o(n^{-2}).
+\end{align*}
+Choose the same matched severity as above. Multiplication by
+$g\lambda_f=O(1/n)$ bounds the difference between the two
+post-fault voltages relative to $o$ at every perimeter site by
+$C\eps n^{-3}+o(n^{-3})$. Choose $\eps$ small enough relative to
+$\alpha\tau_0$, then $n$ large enough. Separate offsets and errors
+of size $\alpha\tau_0/n^3$ on each case can make the scans agree
+exactly by taking their midpoint. This proves part 3 of
+Theorem~\ref{main}.
+
+\section{The logarithmic obstruction for the basic list}
+For the smaller tolerance scale one must use many annuli. Take
+horizontal $e$ with $X_e=1/4+O(1/n)$ and $Y_e=-1/4+O(1/n)$,
+and again put $f$ one lattice step to its right. Matching the two
+ratios at $f$ amounts to vanishing at $e$ of the perturbed fields
+of the readouts
+\[
+ v=L\big((X^2-Y^2)/2-X_f(X-Y)\big),\qquad
+ w=L\big(XY-Y_e(X-Y)\big).
+\]
+Write $(s,t)$ temporarily for \emph{unscaled} lattice displacements
+of midpoints from $e$. Direct differencing gives the nominal values
+\[
+ \begin{array}{ll}
+ n^2 H_v(g)=s-1,\quad n^2 H_w(g)=t &\text{on horizontal bonds},\\
+ n^2 H_v(g)=n(X_f-Y_e)-t,\quad n^2 H_w(g)=s+n(X_e+Y_e)
+                                              &\text{on vertical bonds}.
+ \end{array}
+\]
+In particular the pair at $e$ is $(-1,0)$,
+$n(X_f-Y_e)=n/2+O(1)$ and $n(X_e+Y_e)=O(1)$.
+
+Put $m=\lfloor\log_2\sqrt n\rfloor$, $R=2^m$.
+Choose a smooth bump $\psi$ supported strictly in $A$ with
+$\int_A -K_2\psi_s\ne0$, possible since $\partial_sK_2$ does
+not vanish identically. Choose $\chi$ with
+$\int_A(K_1t\chi_t-K_2s\chi_s)\ne0$; after integration by parts
+the coefficient of $\chi$ on $t=0$ is $-K_1\ne0$.
+Here the integrals use scaled coordinates as in~\eqref{ann}.
+For a sufficiently large fixed $j_0$ take
+\[
+ u^{(1)}=\sum_{j=j_0}^{m-2}u(2^j,\psi),\qquad
+ u^{(2)}=u(R,\chi),\qquad
+ d=\frac{\alpha u^{(1)}+\beta u^{(2)}}{nm}.
+\]
+The supports of the summands are disjoint by the strict annular
+support and the choice of $j_0$. In particular bounded $\alpha,\beta$
+give $T=O(1/(n\log n))$ and both controls are circulations.
+
+Solve the two equations
+\begin{equation}\label{twoeq}
+           n^2 H_v^c(e)=0,\qquad (nm/R)n^2 H_w^c(e)=0.
+\end{equation}
+The constant vector is $(-1,0)$. The first row of the linear
+coefficient matrix tends to
+\[
+                 \left(-\tfrac12\int_A -K_2\psi_s,\ 0\right).
+\]
+Indeed the vertical constant $n/2$ contributes the Ces\`aro
+mean of the single-annulus limits~\eqref{ann}; the summed errors
+from lattice displacements are $O(R/(nm))$. The lone outer bump
+contributes $O(1/m)$ to this row. In the second row the first
+coefficient stays bounded since the $j$th contribution is
+$O(2^j/R)$, while the second coefficient tends to
+$-\int_A(K_1t\chi_t-K_2s\chi_s)\ne0$ by~\eqref{ann}.
+Thus the linear inverses stay bounded. The scaled nominal fields
+$n^2H_v,n^2H_w$ on the control supports are respectively $O(n)$
+and $O(R)$. Equation~\eqref{rem} bounds the nonlinearities of
+\eqref{twoeq} by $O(1/n)$ and $O(m/n)$ on any fixed control ball.
+Brouwer's theorem as above gives an exact bounded solution.
+
+Now the three perturbed transfers at $e$ in~\eqref{basic} equal
+$\theta$ times their nominal values at $f$, with
+$\theta=n H_a^c(e)=1+o(1)>0$. We must still match the reference
+$b$ in the post-fault scan. This is where the unknown relative
+gain matters. Use a nominal gain $g_f$ strictly inside its
+interval, and the nominal severity $\tau_*$. Put
+$B_0=b^\top L^+b$ and prescribe
+\[
+ \frac{g_e}{g_f}=1+\frac{\lambda_f h}{B_0}(1-1/\theta),\qquad
+       \lambda_e=\frac{g_f\lambda_f}{g_e\theta}.
+\]
+The gain is admissible for large $n$, and $\lambda_e/\lambda_f\to1$
+so the severity is admissible by the same continuity argument as
+before. The three healthy moments vanish by~\eqref{invisible},
+and $g_e\lambda_e\theta=g_f\lambda_f$ matches their changes.
+Also $g_e(B_0+\lambda_e h)=g_f(B_0+\lambda_f h)$, matching the last
+sum. This completes the proof of Theorem~\ref{main}.
+
+
+\section{Gain precision and independent readout noise}
+
+\begin{corollary}\label{gain}
+Allow a known interval of gains inside fixed positive bounds, of
+width $\Delta_n$. At $\Delta_n\le c\tau_0/n^3$ the known-gain
+recovery conclusion still holds with the basic list. At
+$\Delta_n\ge C/n^3$ the exact logarithmic obstruction holds.
+\end{corollary}
+\begin{proof}
+Replacing $g$ by the interval midpoint in $D_v$ adds $O(\Delta_n)$
+per sum, since $v^\top x=O(1)$ for every basic weight. This is
+absorbed into the error term. In the opposite direction take the
+same midpoint for $g_f$ in the last collision and use
+$\theta=1+O(1/n)$, $\lambda_f h=O(n^{-2})$, $B_0\asymp1$.
+\end{proof}
+
+\begin{corollary}\label{Gauss}
+Replace the bounded errors by independent centred Gaussian channel
+errors of standard deviation $\sigma$ on both scans. Fix any required
+success probability $1-\delta_0>1/2$ with $\delta_0>0$.
+Both recovery statements of Theorem~\ref{main} at their respective
+tolerance orders hold with this probability for every configuration
+if $\sigma\le c_{\delta_0}\tau_0 n^{-5/2}$. For any
+$\alpha>0$, at $\sigma=\alpha\tau_0 n^{-5/2}$ and
+$T=C_{\alpha,\delta_0}/n$, even full perimeter data cannot ensure
+this probability. The noiseless exact collisions remain collisions
+in distribution on their respective readouts.
+\end{corollary}
+\begin{proof}
+There are at most twelve real sums in the two lists together
+across both times. Each has weights of size $O(1/n)$ at $O(n)$
+sites and therefore standard deviation $O(\sigma/\sqrt n)$.
+A union bound with a fixed Gaussian quantile bounds all the sum
+errors by $C_{\delta_0}\sigma/\sqrt n$ with probability at least
+$1-\delta_0$. The proofs of recovery use only these errors:
+replace $\eta$ there, including in the threshold, by this bound.
+For the converse take the full-scan construction following
+Proposition~\ref{match}. With permissible offsets the Euclidean
+distance of the mean vectors across the two scans is at most
+$C\eps n^{-5/2}+o(n^{-5/2})$. For two spherical normal laws with
+standard deviation $\sigma$ and mean distance $s$, the maximum
+average probability of correct binary testing under equal priors
+is $\Phi(s/(2\sigma))$, with $\Phi$ the standard normal distribution
+function. This follows by projecting onto the line of centres and
+using the midpoint test. Take $\eps$ small enough that this average
+is strictly below the requirement. An estimator correct uniformly
+would in particular give a binary test meeting the requirement,
+a contradiction.
+\end{proof}
+
+\section{Interpretation}
+At the one-bond localization scale the logarithm comes from a
+transverse field error that can accumulate with the same sign
+over many distance scales. It is a single real nuisance parameter
+after signed normalization. The two additional sums estimate
+it without resolving the entire intact network. The distinction
+between known and unknown gain is quantitative: since
+$\theta=1+O(1/n)$ in the last example, a relative uncertainty of
+order $n^{-3}$ with a large enough constant already hides the
+gain-reference change. This does not imply failure for a fixed
+fabrication process, since the adverse arrangements are structured
+and not sampled from a random tolerance model. The analysis assumes
+a square graph with exact drive ratios, no loading of voltage taps
+and static branch errors. It is a circuit guarantee, not a
+hardware test.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Boundary} E.~Choudhary, Boundary diagnosis of resistive meshes:
+sharp noise scales for one and two damaged bonds, 2026.
+\href{https://github.com/evch40/Math-Research/blob/941f09e682a2e677daccfe53fa94bc74c80298ec/resistive-mesh/Boundary.pdf}{Archived preprint, commit 941f09e6}.
+\bibitem{FB} B.~Fiedorowicz and A.~Basu,
+Identifying faulty edges in resistive electrical networks,
+\emph{Discrete Appl. Math.} \textbf{395} (2026), 400--424.
+\href{https://doi.org/10.1016/j.dam.2026.08.008}{doi:10.1016/j.dam.2026.08.008}.
+\bibitem{HU} B.~Harrach and M.~Ullrich,
+Resolution guarantees in electrical impedance tomography,
+\emph{IEEE Trans. Med. Imaging} \textbf{34} (2015), 1513--1521.
+\href{https://doi.org/10.1109/TMI.2015.2404133}{doi:10.1109/TMI.2015.2404133}.
+\end{thebibliography}
+\end{document}

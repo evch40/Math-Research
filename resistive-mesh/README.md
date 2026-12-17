@@ -31,6 +31,12 @@ With noiseless effective-resistance measurements, the exact minimum number of co
 
 Instead of choosing all pairs in advance, an anchor sweep can select a second sweep. For one loss these $2p-3$ tests on $p$ accessible sites retain at least one sixth of the full table's adversarial error radius for identification. For up to $r$ decreases, a regularized procedure recovers the full change table to $O(r\varepsilon)$ entrywise error in $O(pr\log\log(4r))$ pair tests. The error dependence on $r$ is necessary in general weighted networks with hidden nodes. Reconstructing the table need not identify the fault set.
 
+## Unknown local conductances
+
+[Hidden tolerance theorem](tolerance/HiddenTolerance.pdf) · [Model and source](tolerance/)
+
+Allow hidden static bond-by-bond deviations and a common gain change. With one intact and one inspection scan at the same ramp current, adding two voltage sums to the basic location and gain readings improves the worst-case tolerance order from $1/(n\log n)$ to $1/n$. At a fixed positive multiple of the ideal channel noise scale, the larger order is optimal even with the full perimeter for this drive.
+
 ## What the simulation shows
 
 On 24 synthetic 32 by 32 grids with hidden ±1% resistance variation, a measured pristine scan and 10 µV channel noise at a 100 mV scale, the distributed drive detected all simulated half-conductance faults by the three summaries; the opposite-corner drive missed 8.53%. But the corner drive localized **more** half-loss faults on average by full-boundary template matching (59.03% vs 52.62%). Without device calibration the local tolerances produced frequent false alarms. The simulation samples all perimeter voltages for a single fault. There is no hardware test or two-fault simulation here.

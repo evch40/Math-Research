@@ -1,0 +1,287 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.1in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two heptagon colours on seventeen vertices},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\og}{\operatorname{og}}
+\title[Two heptagon colours]{Two heptagon colours on seventeen vertices}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\subjclass[2020]{05D10, 05C55, 05C60, 94A24}
+\keywords{Monochromatic odd cycles, Ramsey numbers, graph homomorphisms, zero-error codes}
+\begin{document}
+\begin{abstract}
+In any four-edge-colouring of the complete graph on seventeen vertices with no monochromatic triangle or pentagon, at least two colours contain a heptagon. The number two is sharp. The main structural ingredient is a pair of sharp homomorphism criteria on seventeen vertices: odd girth at least seven and forty edges suffice for a map to the seven-cycle, while odd girth at least nine and twenty-eight edges suffice for a map to the nine-cycle. We obtain the criteria by lifting contacts with a shortest odd cycle to a parity cover and minimizing a tree through three contacts that wind around the cover. A local switching argument then reduces the colouring problem to a previously checked finite bound for a mixed product of four odd antiholes.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The mixed problem}
+For a finite simple graph $G$ let $\og(G)$ denote its odd girth, with value $\infty$ in the bipartite case. A homomorphism $G\to C_p$ is called a \emph{chart}: it assigns labels in $\Z/p\Z$ to vertices, taking adjacent vertices to labels differing by $\pm1$. If $p$ is odd, this implies $\og(G)\ge p$. The converse is not true in general.
+
+The four-colour case of the Erd\H{o}s--Graham problem on short odd cycles \cite{Bloom,DJ} asks for a bound on the shortest monochromatic odd cycle on seventeen vertices. The answer seven is known \cite{SAT,Radoff,Four}. Here we ask how many colours must attain it in an extremal colouring.
+\begin{theorem}\label{t:main}
+If the edges of $K_{17}$ are coloured with four colours and there is no monochromatic triangle or pentagon, at least two colours contain a heptagon.
+\end{theorem}
+Equivalently, no four graphs on a common seventeen-set with odd girths at least $(7,9,9,9)$, respectively, can cover all pairs. We allow overlapping graphs, since one can always select a single colour on each pair. Two applications of Day and Johnson's construction \cite[Lemma~5]{DJ} to their $(5,5)$ colouring on five vertices give guarantees $(5,7,9)$ and then $(7,7,9,9)$ on nine and seventeen vertices respectively. Thus two cannot be replaced by three. Sixteen vertices do admit four bipartite colours: label them by binary vectors of length four and colour each pair by its first differing bit.
+
+Our proof separates the homomorphism issue from the restrictions on a colouring. The following result holds without any colouring hypothesis.
+\begin{theorem}\label{t:density}
+For a graph $G$ on seventeen vertices:
+\begin{enumerate}
+\item if $\og(G)\ge7$ and $e(G)\ge40$, then $G\to C_7$;
+\item if $\og(G)\ge9$ and $e(G)\ge28$, then $G\to C_9$.
+\end{enumerate}
+Both edge thresholds are sharp.
+\end{theorem}
+
+To see sharpness, let $g=7$ or $9$. Take the M\"obius ladder consisting of a cycle of length $2g-2$ with the antipodal matching added. An odd closed walk uses an odd number of matching edges by parity, and must therefore traverse at least $g-1$ rim edges to compensate. The odd girth is exactly $g$. There is no chart to $C_g$: every arc of $g-1$ consecutive rim edges closes by a matching edge, so its image must run consistently around $C_g$. Overlap forces the whole rim to run consistently, but $g$ does not divide $2g-2$. Add $t=17-(2g-2)$ twins at the endpoints of one fixed edge, distributing them as evenly as possible and joining the two resulting independent sets completely to each other. This blow-up contains the original graph and maps back to it. Its edge count is
+\[
+ 3(g-1)+3t+\lfloor t^2/4\rfloor,
+\]
+which is $39$ and $27$ respectively.
+
+A local switching argument in the putative cover bounds the number of edges in a charted colour. Together with Theorem~\ref{t:density}, it forces charts for all colours. This reduction is important: a bound for products of odd antiholes by itself controls only covers already admitting the corresponding charts.
+
+\section{Marking a shortest cycle}\label{s:lifts}
+The next three sections prove the upper bounds of Theorem~\ref{t:density}. We may suppose $G$ is not bipartite. Choose a shortest odd cycle $C$, of length $g$. It is induced, since a chord would cut off a shorter odd cycle. Every vertex outside $C$ has at most two neighbours on $C$: the odd arc between any two neighbours has length at least $g-2$, so the other arc has length two, and three positions cannot be pairwise at distance two. We repeatedly use the fact that an odd closed walk contains an odd cycle of at most its length, by splitting the walk at repetitions.
+
+Let $H=G-V(C)$ and $n=17-g$. Give each $x\in H$ defect $r_x=2-|N_G(x)\cap V(C)|$. Call the three types double, single and free according as $r_x$ is $0,1,2$. Write
+\[
+ D=\sum_{x\in H}r_x,\qquad e=e(H),\qquad e(G)=g+2n+e-D.
+\]
+It suffices to construct a chart to $C_g$, since a longer odd cycle maps to any shorter odd cycle by inserting backtracks. Thus our hypotheses on $e-D$ for the two principal cases are
+\begin{equation}\label{eq:budget}
+  g=7:\ e-D\ge13,\qquad g=9:\ e-D\ge3.
+\end{equation}
+Label $C$ cyclically. A double vertex is pinned at the common neighbour on $C$ of its two contacts. The vertices of $C$ are themselves pinned at their labels.
+
+\begin{lemma}\label{l:pin}
+If two pinned vertices are joined by a walk of length $h\le g-4$, their labels admit a walk of length $h$ on $C$. Consequently if $D\le2$, a chart exists.
+\end{lemma}
+\begin{proof}
+Let $L$ be the length in $[0,g]$ of the arc of parity $h$ between their labels, allowing a zero or full arc. The opposite arc has length $g-L$. For $L>h$ we would have $L\ge h+2$. If the opposite arc has length at least two, use its first and last edges at the pinned vertices, through the same cycle neighbours, to get an odd closed walk of length $h+g-L<g$. If that arc has length zero or one, the pins are joined via $C$ in two or three steps respectively, still giving a shorter odd closed walk. Hence $L\le h$, as required.
+
+With at most two unpinned vertices, the labels at the pinned neighbours of either one are pairwise equal or two apart. They therefore admit a common neighbour. Only two adjacent unpinned vertices need simultaneous treatment. If one sees two distinct labels $a-1,a+1$, give it label $a$. Every pinned label seen by the other is reachable in three steps from both $a-1,a+1$, so lies in $\{a-2,a,a+2\}$ (also when $g=7$). One can now label the other vertex. If both see at most one label, use the length-three walk between these labels, or extend freely at a missing end.
+\end{proof}
+
+We henceforth assume $D\ge3$. For $g=7$ this gives $e\ge16$, which forces $H$ bipartite. Otherwise a shortest odd cycle in $H$ has length $s=7$ or $9$, and the same neighbour bound and triangle-freeness give $e\le s+2(10-s)+\lfloor(10-s)^2/4\rfloor\le15$. For $g\ge9$ bipartiteness is automatic. We shall use a simple distance bound. On a geodesic of length $h$, there are just $h$ induced edges, and each remaining vertex has at most two neighbours on the geodesic, necessarily two apart if there are two. Consequently
+\begin{equation}\label{eq:path}
+ e\le h+2(n-h-1)+\lfloor(n-h-1)^2/4\rfloor .
+\end{equation}
+In particular distances in a component are at most five if $g=7$, and at most seven if $g=9$.
+
+Fix a component of $H$, with bipartition bit $\beta$. For each nonfree vertex $x$ put a mark $p_x$ on the circle $\Z/(2g)\Z$, reducing modulo $g$ to its pinned label if double and its unique contact if single. Specify the lift by $p_x\equiv\beta(x)+r_x\pmod2$. Denote circular distance by $L$ and distance in $H$ by $h(x,y)$. We want
+\begin{equation}\label{eq:pair}
+ L(p_x,p_y)\le h(x,y)+r_x+r_y .
+\end{equation}
+
+\begin{lemma}\label{l:pairs}
+All marks in the same component satisfy \eqref{eq:pair}.
+\end{lemma}
+\begin{proof}
+On $C$, the arc of length $g-L(p_x,p_y)$ can be traversed between the two vertices at an extra cost of $r_x+r_y$: for a double endpoint use the first or last edge, and for a single endpoint use its sole contact. This works unless the arc has fewer edges than the number of double endpoints. The resulting walk has parity opposite to $h(x,y)$, so closing it proves \eqref{eq:pair}. In the exceptional cases there is a walk of the required parity of length at most three: for coincident pins use a common neighbour, for adjacent pins a three-edge walk, and for a coincident pin and single contact use a two-edge return to the contact before the single attachment. Thus a violation requires $h(x,y)\ge g-3$.
+
+Choose a violating pair at minimum distance $h$. Every interior vertex of every geodesic between them is not double: otherwise summing the inequalities for the two shorter pairs suffices. In particular $D\ge h-1$. For $g\ge11$ the distance $h\ge g-3$ is already impossible. For $g=9$ and $h\ge7$ we have $e\le7$; for $h=6$ we have $e\le8$, with equality only if the spare vertex belongs to another geodesic of length six and thus also contributes to $D$. Either way $e-D\le2$. For $g=7$, the same argument excludes $h=5$: $e\le17$, with equality requiring all four spare vertices to have two path neighbours, hence each also to be on a geodesic.
+
+It remains to consider $g=7,h=4$. Put $x,y$ on a shore of size $a$ in a bipartition of all of $H$; write $b=10-a$, $r=a-2$, $P=N_H(x), Q=N_H(y)$ and $p=|P|,q=|Q|$. These neighbourhoods are disjoint. Among the remaining $r$ vertices on their shore call a vertex active if it meets both $P,Q$, and call its neighbours in $P\cup Q$ active too. An active vertex exists on the first shore. Every active vertex lies inside a geodesic and contributes at least one to $D$. Each inactive first-shore vertex among the $r$ misses an edge to $P\cup Q$, and each inactive member of $P\cup Q$ misses an edge to a fixed active first-shore vertex. These missing edges are distinct. Thus
+\[
+ e-D\le p+q+rb-(r+p+q)=r(b-1)\le12,
+\]
+again contradicting \eqref{eq:budget}.
+\end{proof}
+
+If the marks in each component lie in a closed semicircle, \eqref{eq:pair} gives a chart. Indeed take integer representatives in that arc. In any component with marks put
+\[
+ u(v)=\min_x\{p_x+r_x+h(x,v)\},
+\]
+over its marked vertices. The values have parity $\beta(v)$ and change by at most one across an edge, hence by exactly one. At a marked vertex $y$, inequality \eqref{eq:pair} yields $p_y-r_y\le u(y)\le p_y+r_y$. Reduction modulo $g$ gives the required labels. Components without marks use their bipartition.
+
+If a set of marks does not lie in a closed semicircle, choose an inclusion-minimal such set. Every cyclic gap is less than $g$, but each pair of consecutive gaps sums to at least $g$ by minimality. Thus there are three marks with all three gaps less than $g$, or four marks forming two antipodal pairs. For $g\ge11$, each distance is at most $n-1+2\le7$ by \eqref{eq:pair}, so neither configuration is possible. For $g=7,9$ an antipodal pair requires both vertices single and their distance $g-2$. For $g=9$ two such pairs are impossible since a path of length seven exhausts the eight vertices. For $g=7$ two pairs would give $D\ge4$, hence $e\ge17$. Equality in \eqref{eq:path} for a geodesic of length five forces the four spare vertices to induce $K_{2,2}$ and to have two path neighbours each. The shores have sizes five and five. None of these spare vertices of degree four can be an endpoint at distance five: all neighbours of the other endpoint would then have no possible neighbour except that endpoint, disconnecting the two. Nor are there two different pairs at distance five on the path itself. This excludes the four-mark case.
+
+\section{A shortest tree through winding marks}\label{s:tree}
+Suppose there are three marks in a component whose successive gaps are all strictly less than $g$. Call such a triple \emph{winding}. For its vertices $x,y,z$ let $T$ be the least number of edges in a tree in $H$ containing them, and let $R=r_x+r_y+r_z$. Choose a winding triple minimizing $T+R$, and a tree realizing $T$. Attach a new leaf to each single terminal, moving the corresponding terminal to that leaf. The augmented tree has $T+R$ edges. Write $P$ for the sum of the three pairwise graph distances in $H$ between the original terminals. Then
+\begin{equation}\label{eq:tree}
+ 2g\le P+2R\le2(T+R).
+\end{equation}
+Indeed the three gaps are the circular distances, so the first inequality follows from \eqref{eq:pair}. The three tree paths together traverse each tree edge twice.
+
+\begin{lemma}\label{l:leaves}
+The three terminals of the augmented tree are leaves.
+\end{lemma}
+\begin{proof}
+Otherwise a double terminal $x$ is internal and the tree in $H$ is a path from $y$ to $z$ through $x$. The two gaps at $x$ sum to more than $g$, giving
+\[
+ T=h(x,y)+h(x,z)\ge g+1-r_y-r_z\ge g-1
+\]
+by \eqref{eq:pair} and minimality of the tree. This excludes $g=9$. For $g=7$ we have $e\ge16$ and $T\ge6$. Every two pair distances sum to at least $T$, so $h(y,z)$ is the largest distance.
+
+If that distance is five, \eqref{eq:path} and $e\ge16$ force each spare vertex to have a path neighbour. Thus $T\le6$ by adjoining $x$ to a shortest $y,z$ path if necessary. Equality forces $r_y=r_z=1$ and the gap between their marks to be six, contradicting its parity $h(y,z)+r_y+r_z\bmod 2$.
+
+If the largest distance is at most four, the possible sorted triples of distances are
+\[
+ (2,4,4),\quad(3,3,4),\quad(4,4,4).
+\]
+Here we used the parity of the sum in a bipartite graph. Take shores $A,B$ of sizes $a,b$, with $y,z\in A$. Their neighbourhoods are disjoint.
+\begin{itemize}
+\item For $(4,4,4)$ the three neighbourhoods are disjoint. Thus $16\le e\le (a-2)b\le16$. Every remaining vertex in $A$ meets all of $B$, giving a tree of length six, not $T=8$.
+\item For $(3,3,4)$ we have $x\in B$. None of the $a-2$ other vertices in $A$ can meet all three of $\{x\},N_H(y),N_H(z)$, or there would be a tree of length five. Also $y,z$ together meet at most $b-1$ vertices. Thus
+\[
+ 16\le e\le (a-1)(b-1)\le16.
+\]
+Equality gives $a=b=5$, with the two neighbourhoods totalling four vertices. Every neighbour of $x$ misses just one edge to $B$ and misses one entire neighbourhood. Since $x$ is at distance three from both $y,z$, each neighbourhood would have size one.
+\item For $(2,4,4)$ suppose $h(x,y)=2$ and let $J=N_H(x)\cap N_H(y)$, $j=|J|$. No vertex in $A\setminus\{x,y,z\}$ meets both $J$ and $N_H(z)$, or there would again be a tree of length five. A length-four path from $y$ to $z$ therefore uses a point in $N_H(y)\setminus J$, giving $j\le b-2$. Hence
+\[
+ 16\le e\le (a-3)(b-1)+b+j\le (a-1)(b-1)\le16.
+\]
+Equality forces $a=b=5$, $j=3$, yet the midpoint of that path misses all three points of $J$ rather than only one.
+\end{itemize}
+This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{l:charge}
+Every nonterminal of any minimum tree for the chosen triple in $H$ is not double. In particular $D\ge g-2$.
+\end{lemma}
+\begin{proof}
+No double vertex of the component can have a mark antipodal to one of the three marks, by \eqref{eq:pair} and the diameter bound $g-2$. Any point not among the three antipodes can replace one of the three marks while retaining a winding triple: it lies strictly in the arc between two consecutive antipodes, so retain their two original marks. If a nonterminal of the tree were double, perform this replacement with its mark. Deleting the replaced leaf of the augmented tree saves at least one edge, contradicting the minimum of $T+R$. This applies to every tree attaining $T$. Counting the $T-2$ nonterminals and the $R$ single terminals gives $D\ge T-2+R\ge g-2$.
+\end{proof}
+
+For $g=9$ we now have $e\ge10$ and $P\ge12$. There is no distance six by \eqref{eq:path}. If a terminal pair is at distance five, the two remaining vertices off the geodesic must both have two path neighbours. Each is on another geodesic, so the third terminal is on a shortest path between this pair and $P=10$. Otherwise all three distances must equal four. The three neighbourhoods are then disjoint in the opposite shore of size $b$, giving $e\le (6-b)b\le9$. This excludes winding for $g=9$.
+
+\section{Excluding winding for the seven-cycle}\label{s:seven}
+Here $e\ge18$ by Lemma~\ref{l:charge}, so all component diameters are at most four by \eqref{eq:path}. Also $P\ge8$. Take a bipartition $A,B$ of all of $H$ with sizes $a,b$.
+
+\smallskip\noindent\emph{A terminal pair at distance four.}
+Call the pair $x,z\in A$, and write $P_x=N_H(x)$, $P_z=N_H(z)$, of sizes $p,q$ respectively. These sets are disjoint. The distance triple $(4,4,4)$ is impossible by the bound $e\le(a-2)b\le16$. We handle the three other possibilities.
+
+For $(3,3,4)$ call a vertex of $A\setminus\{x,z\}$ active if it meets $\{y\},P_x,P_z$, and call its neighbours in $P_x\cup P_z$ active too. If none is active, $e\le(a-1)(b-1)\le16$ as above. Otherwise every active vertex is interior to some five-edge tree through the triple, necessarily minimum since $P=10$. By Lemma~\ref{l:charge} each contributes to $D$. Each inactive vertex among the $a-2$ first-shore candidates misses an edge to $B$, and each inactive member of $P_x\cup P_z$ misses an edge to a fixed active first-shore vertex. Thus
+\[
+ e-D\le p+q+(a-2)b-(a-2+p+q)\le12 .
+\]
+
+For $(2,4,4)$ take $h(x,y)=2$ and write $J=P_x\cap N_H(y)$, $j=|J|$. Declare a vertex of $A\setminus\{x,y,z\}$ active if it meets $J$ and $P_z$, and also its neighbours in $J\cup P_z$. If none is active, the bound $e\le(a-1)(b-1)\le16$ in Lemma~\ref{l:leaves} applies. Otherwise the same five-edge tree and missing-edge count, with $q\ge1$, give
+\[
+ e-D\le b+j+(a-3)b-(a-3+j+q)\le12 .
+\]
+
+For $(2,2,4)$ the terminal $y$ lies on a shortest $x,z$ path, hence $T=4$, $R=3$ by \eqref{eq:tree}. The marks can be written $0,4,8$ in order $x,y,z$, since each gap attains its corresponding bound. Every member of $P_x\cup P_z$ meeting $y$ is interior to some such path; the others account for distinct missing edges from $y$. Including the three single terminals gives
+\[
+ e-D\le p+q+(a-2)b-(p+q+3)=(a-2)b-3 .
+\]
+This is at most twelve except when $a=6,b=4$. In that case equality at thirteen would force every vertex in $A\setminus\{x,y,z\}$ to be double and meet all of $B$. Its mark would be within distance three of all of $0,4,8$, which is impossible on a circle of length fourteen.
+
+\smallskip\noindent\emph{All three distances at most three.}
+The distances must be $(2,3,3)$, by parity and $P\ge8$. Thus $R=3$, with marks $0,5,10$ at $x,y,z$ where $x,z\in A$ and $y\in B$. Write
+\[
+ S=N_H(x)\cap N_H(z),\qquad U=N_H(y),\qquad s=|S|,\quad u=|U| .
+\]
+Both sets are nonempty. The number $M=ab-e$ of missing edges is at least
+\[
+ (a-u)+(b-1-s)=9-u-s,
+\]
+counting missing edges from $y$, and at least one from $x,z$ to each point of $B\setminus(S\cup\{y\})$.
+
+Suppose there is an edge from $S$ to $U$. Each endpoint of any such edge is free. Indeed, by \eqref{eq:pair}, a mark at its $S$-end would have to be within distances $3,4,3$ respectively of $0,5,10$, and at the $U$-end within $4,3,4$; both are impossible. Every point of $S\cup U$ not incident to such an edge misses one to an incident point on the opposite side. This gives at least $s+u+2$ additional units of defect or missing edges, besides the three single terminals.
+
+If there is no such edge, count $su$ more missing edges. No vertex of $S$ is double: its mark would have to be $12$ to lie within two of $0,10$, yet within five of $5$ by the diameter bound. At least one vertex in $U$ is distance two from $x$, since $h(x,y)=3$. It too cannot be double: the necessary distances to the marks would be bounded by $3,2,5$ respectively. Thus there are at least $su+s+1\ge s+u+1$ additional units.
+
+In both cases $M+D\ge(9-u-s)+3+(s+u+1)=13$. Hence $e-D\le ab-13\le12$, the final contradiction to \eqref{eq:budget}. This proves Theorem~\ref{t:density}.
+
+\section{Switching with one short colour}
+Call a graph \emph{long} when its odd girth is at least nine; a \emph{short} graph need only have odd girth at least seven. We need some local observations about three graphs on nine vertices. A nonbipartite long graph there is exactly $C_9$. A nonbipartite short graph has at most twelve edges, by counting a shortest odd cycle and contacts as above. We use the following known three-colour fact \cite{SAT,Radoff} and include the proof for clarity.
+
+\begin{lemma}\label{l:three}
+Three short graphs cannot cover all pairs on nine vertices.
+\end{lemma}
+\begin{proof}
+If one is bipartite, take an independent five-set in it. The other two are bipartite on those five, but two bits distinguish at most four points. Otherwise each graph must attain twelve edges, and there is no overlap. Equality forces an induced seven-cycle, with the two remaining vertices adjacent to each other and both double. Their pinned labels must be adjacent by Lemma~\ref{l:pin}. The graph is therefore the blow-up of $C_7$ with fibre sizes $2,2,1,1,1,1,1$. It has three vertices of degree two, inducing a path, and six of degree three, inducing $K_{3,3}$ minus an edge.
+
+The degree-two triples of the three graphs partition the vertices, since each total degree is eight. Each triple has one missing pair, supplied by a different colour from the one defining that triple. Among these three pairs some colour supplies exactly one, since each supplies at most two. On its six degree-three vertices that colour then has exactly one edge within the two other triples, all other edges crossing between them. This is impossible: that edge lies on a four-cycle, which crosses a cut evenly.
+\end{proof}
+
+\begin{lemma}\label{l:hole}
+If three short graphs, at least two long, cover all pairs on nine vertices except possibly $uv$, then $u,v$ have a common neighbour in each of the three graphs.
+\end{lemma}
+\begin{proof}
+Some colour is bipartite, since $9+9+12<35$. For any target colour with a bipartite nontarget colour, take an independent five-set of the latter. The other nontarget colour is bipartite on that set; take an independent three-set in it. The target colour is triangle-free, so $u,v$ are among these three and the third point is the desired neighbour.
+
+It remains to handle a target $Y$ that is the sole bipartite graph. If the other two graphs were both nine-cycles, they would each have at most four edges on an independent five-set of $Y$, not enough. Thus the others are a nine-cycle $X$ and a short graph $U$. In a bipartition of $Y$ the larger side has exactly five vertices: six would require two bipartite graphs on six covering all but at most one pair, impossible by the two-bit argument. Call the other side $T$. The independent five-set contains $u,v$, or two bits would distinguish five vertices. By the first part $u,v$ have common neighbours in $X$ and $U$, so we may label $X$ cyclically with $u=0,v=2$.
+
+Suppose $u,v$ have no common $Y$-neighbour. Every point of $T$ must be adjacent to $u$ or $v$ in $X$ or $U$. Their common $X$-neighbour $1$ belongs to the larger side: indeed the independent three-set argument for $X$ can be applied inside that side. This leaves only $3,8$ available through $X$. The vertices of $T$ meeting $u$ or $v$ in $U$ are $U$-independent, since any pair has an even $U$-walk of length two or four using a common neighbour of $u,v$. Hence they form an $X$-clique, of size at most two. We conclude that $T$ consists of $3,8$ and two consecutive labels in $\{4,5,6,7\}$. Now $3,8$ are joined in $U$. Each of the other two labels must meet $3$ or $8$ in $X$, to avoid a triangle in $U$. This forces the nonconsecutive labels $4,7$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{l:repair}
+On nine vertices suppose the pairs are covered by three short graphs, at least two long, except for at most two missing pairs. Suppose the pairs can be supplied, one colour per pair, so that each modified long graph still has odd girth at least seven and the modified short graph still has odd girth at least five. This is impossible.
+\end{lemma}
+\begin{proof}
+Designate two long graphs; the third is called short, whether long or not. By Lemma~\ref{l:three} the short graph must be modified. One long graph $X$ remains unchanged, and must be $C_9$: a bipartite $X$ would have an independent five-set on which the remaining long graph, after any modification, is bipartite, forcing a triangle in the third graph.
+
+The other long graph must be modified as well. Otherwise it too is a nine-cycle, so the modified short graph would have minimum degree at least four. It cannot be bipartite, since an independent five-set would not be covered by the two cycles. On a shortest odd cycle of length $s\ge5$ in this graph, the sum of degrees is at most $2s+2(9-s)=18$, contradicting $4s\le18$. Here the two-neighbour bound also holds for $s=5$ by triangle-freeness.
+
+Thus each modified graph gained a single edge. Let $Y$ be the modified long graph. It is not bipartite: the same independent five-set argument with $X$ would apply. So $e(Y)\le12$. Before modification the third graph $U$ therefore had at least $36-9-12-1=14$ edges, forcing it bipartite. The modified $U'$ has no independent five-set by the two-bit argument applied to $X,Y$. Thus a bipartition of $U$ has sides of size five and four, and its single added edge $rs$ lies in the larger side.
+
+Every consecutive pair of labels $i,i+1$ on $X$ has a common neighbour in $U'$. Indeed on $\{i,i+1,i+3,i+5,i+7\}$, take an independent triple in $Y$, which is bipartite there. The only possible $X$-edge in the triple must be $i(i+1)$ to avoid a triangle in $U'$, giving the claim. Whenever consecutive labels lie in opposite sides of the bipartition of $U$, the endpoint on the larger side must therefore be $r$ or $s$. The five labels on that side form one run around the cycle with endpoints $r,s$: two or more runs would require more than two boundary vertices, unless every run were a singleton, also impossible. On those five vertices $X$ gives a path and $U'$ gives only its closing edge. Their complement is another pentagon, forced into $Y$, a contradiction.
+\end{proof}
+
+Suppose now that a short graph and three long graphs cover all pairs on seventeen vertices. Every colour has independence number at most eight by Lemma~\ref{l:three}. If a colour has a chart of the indicated length $p$ ($7$ for the short colour, $9$ for a long one), let $m_i$ be its fibre sizes.
+
+\begin{lemma}\label{l:switch}
+If $m_i=m_{i+1}=1$ then both $m_{i-1}$ and $m_{i+2}$ are at least three.
+\end{lemma}
+\begin{proof}
+By reflection it suffices to bound $m_{i+2}$. Put $i=0$ by rotation and let $u,v$ be the singleton vertices at $0,1$. On labels $0,1,3,5,\ldots,p-2$ the chart colour can supply only $uv$. The complementary labels are independent in it. Hence the indicated fibres contain at least nine vertices, and we may take nine including $u,v$. By Lemma~\ref{l:hole} there is a common neighbour of $u,v$ in each of the remaining colours.
+
+Now take nine vertices including $v$ from labels $1,2,4,6,\ldots,p-1$, again possible by an independent complement. The only possible edges of the chart colour here are from $v$ to label $2$. If $m_2\le2$, supply each missing pair $vw$ by copying some other colour of $uw$, which is not in the chart colour. For each colour so modified an odd cycle using an added edge lifts to an old odd closed walk of length at most two more: pass from $v$ to $u$ via a common neighbour, or, if both incident edges were added, use $u$ in place of $v$. Thus the odd girth drops by at most two, contradicting Lemma~\ref{l:repair}.
+\end{proof}
+
+\section{Counting the fibres}
+For $p=2q+1$ the nonnegative window deficits
+\[
+ d_i=8-\sum_{j=0}^{q-1}m_{i+2j}
+\]
+satisfy
+\[
+ \sum_i d_i=8p-17q=8-q=:s,\qquad m_i=1+d_{i+1}+d_{i+2},
+\]
+because the two windows starting at $i+1,i+2$ partition the complement of fibre $i$. Among the positive $d_i$, each cyclic gap is at most four and a gap of four has both endpoints of weight at least two, by Lemma~\ref{l:switch}. Expanding the edge count gives
+\[
+ \sum_i m_i m_{i+1}=p+4s+s^2-L,\qquad
+ L=\sum_i d_i\biggl(d_{i+2}+2\sum_{j=3}^q d_{i+j}\biggr).
+\]
+An unordered pair at circular distance $1,2,\ge3$ contributes $0,1,2$ times its weight product, respectively.
+
+For $p=9$ we have $s=4$, so a gap of four is impossible. With three positive positions all gaps are three and $L=10$; with four the gaps are $3,3,2,1$ or $3,2,2,2$ in some order. Consecutive pairs contribute five, opposite pairs four, so $L=9$. Thus every charted long colour has at most $41-9=32$ edges.
+
+For $p=7$ we have $s=5$ and claim $L\ge8$. With two positive positions the gaps are three and four and both weights are at least two. With three, if a gap is four then the endpoint product is at least four, which suffices. Otherwise the gaps are $3,3,1$ or $3,2,2$. In the former, the two distance-three products sum to at least four; in the latter all products sum to at least seven and one is counted twice. With four positions consider first four unit weights. The gaps are $3,2,1,1$ or $2,2,2,1$, so consecutive pairs contribute three and opposite pairs at least three. The extra unit has at least two units of interaction: if its two neighbours are both one away, the fourth point is at distance three by the gap restriction. With five positions the weights are all one. At least three pairs are at distance three, and at most four are at distance one, giving $L\ge10+3-4$. This proves the claim, bounding a charted short colour by $52-8=44$ edges.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+By Theorem~\ref{t:density}, a long colour without a chart has at most $27$ edges, and a short one without a chart has at most $39$. The bounds just proved apply to all charted colours. Thus a single uncharted colour would give at most $44+3\cdot32-5=135$ edges in total, short of $\binom{17}{2}=136$.
+
+For the last step use the computer-assisted mixed-product theorem of \cite{Mixed}, only in the case
+\[
+ \alpha\left(\overline{C_7}\boxtimes\overline{C_9}\boxtimes
+                    \overline{C_9}\boxtimes\overline{C_9}\right)=16 .
+\]
+In words, at most sixteen words of lengths $(7,9,9,9)$ in the four cyclic alphabets can have every pair separated by a difference of $\pm1$ in at least one coordinate. The four charts assign such words to the seventeen vertices, a contradiction.
+\end{proof}
+
+The structural and switching arguments do not use a computer search. The final finite exclusion in \cite{Mixed} does, and is a separate input to Theorem~\ref{t:main}, not to Theorem~\ref{t:density}. The result concerns the number of colours containing a heptagon, not the total number of heptagons or the growth of the Erd\H{o}s--Graham function with the number of colours.
+
+\section*{Acknowledgement}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Bloom} T. Bloom (ed.), \emph{Erd\H{o}s Problems}, problem 609, \url{https://www.erdosproblems.com/609}.
+\bibitem{Four} E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/dbacfb850b7dafdea52bfe7576628c8605757957/erdos-609/FourColours.pdf}{\emph{The shortest monochromatic odd cycle in a four-colouring of $K_{17}$}}, research note, 2026.
+\bibitem{Mixed} E. Choudhary, \href{https://github.com/evch40/Math-Research/tree/331f2d09376d62f4830d2bf53bc7238203960d15/odd-products}{\emph{Seventeen words in a product of four odd antiholes}}, research note and verification programs, 2026.
+\bibitem{DJ} A. N. Day and J. R. Johnson, \emph{Multicolour Ramsey numbers of odd cycles}, \href{https://arxiv.org/abs/1602.07607}{arXiv:1602.07607}.
+\bibitem{SAT} ipezygj, \emph{$f(4)=7$ for Erd\H{o}s problem \#609 (computer-assisted)}, 13 November 2026, \href{https://github.com/ipezygj/erdos609-f4/tree/58472a0a0b0cb45a7804b4668011359ccf732689}{\texttt{ipezygj/erdos609-f4}, revision \texttt{58472a0}}.
+\bibitem{Radoff} J. Radoff, \emph{Erd\H{o}s Problem \#609 for four colours: $f(4)=7$ in Lean}, v1.1.0, 2026, \href{https://doi.org/10.5281/zenodo.25062632}{doi:10.5281/zenodo.25062632}.
+\end{thebibliography}
+\end{document}

@@ -35,6 +35,8 @@ A graph on seventeen vertices with at least $34$ edges and odd girth at least ni
 
 [Paper (PDF)](erdos-609/FourColours.pdf) · [LaTeX](erdos-609/FourColours.tex) · [Full four-colour Lean theorem](erdos-609/Lean/FourColours.lean)
 
+In a four-colouring of $K_{17}$ without a monochromatic triangle or pentagon, **at least two colours contain a heptagon**, and two suffice. The [follow-up paper](erdos-609/Heptagons.pdf) proves sharp edge thresholds for maps to the seven- and nine-cycles. Its last step uses the [computer-assisted mixed-product theorem](odd-products/); the earlier Lean proof does not cover this extension.
+
 ## [Alternating orientations of shortest odd cycles](shortest-cycles/)
 
 For $0<d<k$, the Kneser graph $\mathrm{KG}(2k+d,k)$ admits an orientation making every shortest odd cycle alternating **if and only if $d$ divides $k$**. This resolves [Almási and Simonyi, §5 Question 2](https://arxiv.org/pdf/2508.18487#page=20): their Theorem 19 supplies sufficiency, and the divisibility paper proves necessity. For the Schrijver graph $\mathrm{SG}(2k+d,k)$ in the same range, the exact criterion is **$d\mid k$ or $d\mid k+1$**, answering §5 Question 3. The latter classification uses a symbolic computer-assisted obstruction; the full Schrijver result is not claimed in Lean.

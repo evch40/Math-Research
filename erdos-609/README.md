@@ -9,7 +9,13 @@ Every edge-colouring of the complete graph on seventeen vertices with four colou
 
 This is an elementary structural proof of the known value $f(4)=7$. It does not determine the asymptotic growth asked for in [Erdős Problem 609](https://www.erdosproblems.com/609). The lower bound follows from [Day and Johnson](https://arxiv.org/abs/1602.07607). The upper bound was obtained by [ipezygj using SAT and DRAT](https://github.com/ipezygj/erdos609-f4/tree/58472a0a0b0cb45a7804b4668011359ccf732689), then [formalized in Lean by Jon Radoff](https://github.com/metavert-io/erdos-609-f4) using certified LRAT checks. We claim neither the first value nor the first formal proof.
 
-## Argument
+## How many colours must contain a heptagon?
+
+[Two heptagon colours on seventeen vertices (PDF)](Heptagons.pdf) · [LaTeX](Heptagons.tex)
+
+If there is no monochromatic triangle or pentagon, at least two of the four colours contain a heptagon. This is sharp. The proof gives two sharp density bounds for graphs on seventeen vertices: odd girth at least seven and $40$ edges force a homomorphism to the seven-cycle; odd girth at least nine and $28$ edges force a homomorphism to the nine-cycle. The density bounds are proved without a search. The colouring theorem also uses the computer-assisted $(7,9,9,9)$ case of [the mixed-product theorem](../odd-products/). The Lean files here cover the original four-colour value, not this extension.
+
+## Argument for the original value
 
 A colour must cover at least $34$ of the $136$ pairs. We prove that a graph on seventeen vertices of odd girth at least nine with that many edges has a homomorphism to the nine-cycle. The proof lifts the attachment points of a shortest odd cycle to residues modulo eighteen; parity and distance force them into a short arc on each exterior component.
 

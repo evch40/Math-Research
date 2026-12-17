@@ -1,6 +1,6 @@
 name = "ShortestCycles"
 version = "1.0.0"
-defaultTargets = ["KShortest", "TargetTheorem", "Mycielski", "KDivision", "SGCycles", "FiveThreshold"]
+defaultTargets = ["KShortest", "TargetTheorem", "Mycielski", "KDivision", "SGCycles", "FiveThreshold", "MasterThreshold"]
 
 [[require]]
 name = "mathlib"
@@ -130,3 +130,33 @@ name = "TelFive"
 
 [[lean_lib]]
 name = "FiveThreshold"
+
+[[lean_lib]]
+name = "MasterMask"
+
+[[lean_lib]]
+name = "MasterBase"
+
+[[lean_lib]]
+name = "MasterColumns"
+
+[[lean_lib]]
+name = "MasterFrame"
+
+[[lean_lib]]
+name = "MasterCompress"
+
+[[lean_lib]]
+name = "MasterPeriod"
+
+[[lean_lib]]
+name = "MasterLegal"
+
+[[lean_lib]]
+name = "SmallG"
+
+[[lean_lib]]
+name = "MasterScore"
+
+[[lean_lib]]
+name = "MasterThreshold"

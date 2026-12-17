@@ -29,13 +29,15 @@ The obstruction is stronger than failure of an orientation. In every negative ca
 
 Run `python3 Laurent.py` with Python 3.10 or later and assertions enabled. This checks symbolic identities for the whole parameter range, not just sample values. The direct checks at $g=5,7,9$ give group counts $(14,5,5),(18,6,13),(19,10,16)$ in U/L/C order. For $g\ge11$ the checker verifies 65, 79 and 271 affine domains. The paper supplies the reduction, the proof that the templates are legal cycles and the justification of the checker. The computer-assisted argument has been independently replayed internally; this is not a claim of external peer review or a complete Lean proof.
 
-### Exact Lean classification at odd girth five
+### Exact Lean classification through odd girth nine
 
-[FiveThreshold.lean](Lean/FiveThreshold.lean) · [Wedge bridge](Lean/TelBridge.lean) · [Exact cancellation](Lean/TelFive.lean) · [Reduction](Lean/SGReduction.lean)
+[MasterThreshold.lean](Lean/MasterThreshold.lean) · [Template legality](Lean/MasterLegal.lean) · [Weighted score](Lean/MasterScore.lean) · [Girths seven and nine](Lean/SmallG.lean) · [Girth five](Lean/FiveThreshold.lean)
 
-For **every** $d<k\le2d$, the Lean theorem `Shortest.Tel.five_threshold` gives the equivalence with $k=2d$ or $k+1=2d$. Its hypothesis is precisely the parameter range on $\mathrm{SG}(2k+d,k)$. This is the entire odd-girth-five case, not just the five-chromatic case. The proof checks the legal cycle templates, dihedral averaging, weighted cancellation and the reduction from larger deficits in the kernel, without invoking Python. For arbitrary odd girths the bridge and reduction are formal as well, but the all-girth negative classification and the integer-score strengthening above still use the paper and symbolic proof.
+For **every** $1\le d<k\le4d$, `Shortest.Tel.Master.through_nine` proves that $\mathrm{SG}(2k+d,k)$ admits an orientation making every shortest odd cycle alternating exactly when $d\mid k$ or $d\mid k+1$. This covers every graph of odd girth five, seven or nine in the family, without restricting the number of colours. The kernel checks the cycle templates, dihedral averaging, weighted cancellation and reduction from larger deficits. No Python input is assumed.
 
-After the setup below, run `lake build FiveThreshold` and `lake env lean -DwarningAsError=true FiveThreshold.lean` in the Lean directory. Independent strict replays passed with standard axioms only.
+The proof of legality of the twenty templates holds for **all** odd $g\ge7$ and arbitrary repetition counts. The Lean proof of cancellation in this snapshot stops at $g=9$. The classification for larger girths and the integer-score strengthening still use the paper and symbolic proof.
+
+After the setup below, run `lake build MasterThreshold` and `lake env lean -DwarningAsError=true MasterThreshold.lean` in the Lean directory. Independent strict replays passed with standard axioms only.
 
 ### Earlier five-chromatic result
 

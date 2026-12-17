@@ -63,6 +63,8 @@ For the basic calibrated nearest-midpoint rule on a 32 by 32 mesh, arbitrary sta
 
 In a rectangular mesh with unknown strip resistances and separate static contact drops, two intact axial scans leave a scalar ambiguity. One local resistance reading resolves it. One mixed inspection drive then locates a single loss with the ideal noise orders. In synthetic 32 by 32 trials, mean half-loss localization improved from 60.78% with nominal strips to 92.60% with calibration. The extra local reading helped parameter recovery much more than localization.
 
+[Locating a fault without that local reading](calibration/NoScalar.pdf) uses four inspection sums and relative voltages near the corners. It achieves the same asymptotic noise orders without identifying all of the strip and contact resistances. This is a different decoder from the one used in the simulation.
+
 ## What the uniform-grid simulation shows
 
 On 24 synthetic 32 by 32 grids with hidden ±1% resistance variation, a measured pristine scan and 10 µV channel noise at a 100 mV scale, the distributed drive detected all simulated half-conductance faults by the three summaries; the opposite-corner drive missed 8.53%. But the corner drive localized **more** half-loss faults on average by full-boundary template matching (59.03% vs 52.62%). Without device calibration the local tolerances produced frequent false alarms. The simulation samples all perimeter voltages for a single fault. There is no hardware test or two-fault simulation here.

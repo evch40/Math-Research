@@ -9,6 +9,14 @@ An isolated rectangular resistor grid is accessed only at the perimeter. The gap
 
 Two intact axial scans leave one scalar ambiguity in the physical parameters. A resistance reading between adjacent perimeter sites removes it. The proof bounds the inverse slope uniformly in grid size. A single mixed inspection drive then detects and locates one unknown conductance loss despite a common change of voltage gain. The bounded and independent Gaussian channel noise orders match those for a known uniform grid.
 
+## Locating the fault without the extra measurement
+
+[Diagnosis without full calibration](NoScalar.pdf) · [Proof source](NoScalar.tex)
+
+The two commissioning scans are enough if the goal is **location rather than parameter recovery**. The inspection drive stays the same. A different decoder uses four weighted perimeter sums plus relative voltages at and near the corners. It tries a one-dimensional family of equivalent calibrations. Weighted sums identify the orientation and longitudinal strip. A transverse ambiguity would have to lie near a corner, where two boundary traces exclude it.
+
+This is an asymptotic theorem, with constants depending on the uniform parameter and aspect-ratio bounds. The proof does not quantify the sufficient corner region. One explicit growing option uses the first $\lceil\log N\rceil$ boundary steps from each corner and $O(\log N)$ trial solves, for $N$ the longer side. The guarantee still allows bounded errors of order $\tau_0 N^{-3}$ or independent Gaussian errors of standard deviation of order $\tau_0 N^{-5/2}$, where $\tau_0$ is the minimum damage fraction. The numerical test below predates this decoder and did not evaluate it.
+
 ## What the numerical test showed
 
 On 64 simulated 32 by 32 boards with a 100 mV voltage unit and 1 µV standard deviation per scan channel, the mean fraction of half-loss bonds located correctly rose from **60.78% with nominal strips to 92.60% with calibration**, compared with 92.60% using the true strips. Misses counted as errors. The healthy false alarm fraction was 0.247% for all methods.

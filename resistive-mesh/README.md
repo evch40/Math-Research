@@ -13,6 +13,12 @@ For **up to two damaged bonds**, use two programmable drives, six real summaries
 
 Separation is measured in maximum norm over fixed outputs. Per-output errors below half the margin admit exact support recovery; this is not an accuracy guarantee for unknown component tolerances. [Lean verifies the one-fault constructive guarantee](Lean/MeshOneRecovery.lean) from the grid equations and selected steps for two faults. The asymptotic impossibility proofs are on paper.
 
+## Two-terminal tests instead of distributed drives
+
+[Contact and probe counts](Sparse.pdf) · [Source](Sparse.tex) · [Exact certificates and replay](probes/)
+
+With noiseless effective-resistance measurements, the exact minimum number of contacts for one unknown positive loss is four on even grids and five on odd grids. This is a count of sites, not pair readings. The paper also gives matching orders for both budgets with bounded errors and interior access. For 15 fixed layouts with loss in $[1/2,1]$, exact certificates show how a small subset of pair readings retains the full table's worst-case margin.
+
 ## What the simulation shows
 
 On 24 synthetic 32 by 32 grids with hidden ±1% resistance variation, a measured pristine scan and 10 µV channel noise at a 100 mV scale, the distributed drive detected all simulated half-conductance faults by the three summaries; the opposite-corner drive missed 8.53%. But the corner drive localized **more** half-loss faults on average by full-boundary template matching (59.03% vs 52.62%). Without device calibration the local tolerances produced frequent false alarms. The simulation samples all perimeter voltages for a single fault. There is no hardware test or two-fault simulation here.

@@ -1,0 +1,1420 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title[Contact and probe counts on resistive meshes]{Contact and probe counts for localizing a single damaged bond on a resistive mesh}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+A resistance probe reads the effective resistance between two chosen
+sites of an otherwise isolated unit square grid. For $n$ sites per
+side, exactly four contact sites are needed for even $n$ and five
+for odd $n$ to locate a bond of unknown positive conductance loss
+in exact data. With arbitrary absolute errors at most $\varepsilon$
+per reading, loss in $[\tau_0,1]$ and
+$\eta=\varepsilon/\tau_0$ sufficiently small, the optimal orders of
+both the number of sites and the number of fixed probes are
+\[
+        1+n^2\eta^{2/3}+n\eta^{1/5}
+                       +n\sqrt{1-\tau_0}\,\eta^{1/6}.
+\]
+For a known loss $\tau_0$ the last term disappears. The three varying
+terms come from the interior, the motion of near-wall faults along
+a side, and the confounding of their depth and strength. The upper
+design allows interior sites. For specified finite layouts we also
+certify subsets of pair readings that preserve the full table's
+worst-case separation exactly.
+\end{abstract}
+\maketitle
+
+\section{Test geometry}
+One practical design decision for a conductive grid is where to
+put test contacts. A second is how many pairs of contacts to read.
+In this paper a contact is an accessible grid site, not a scalar
+measurement. For each chosen unordered pair the fixture drives a
+known current through that pair and senses the voltage difference
+at the same two sites. Ideal high-impedance voltage sensing on the
+grid side of the force contacts measures the effective resistance
+after division by the current. We count one distinct resistance
+reading per pair. The available contacts and test pairs are fixed in
+advance throughout. We do not count instantaneous channels, switching
+time or repeated readings as independent gains against adversarial
+noise.
+
+Fiedorowicz and Basu~\cite[Definition 1.2 and Section 5]{FB} study
+the number of effective-resistance pairs needed to diagnose an edge
+deletion, and ask for bounds on grid and lattice graphs.
+Here we allow all pairs in the square grid, distinguish the healthy
+state and permit an unknown positive fraction of a conductance to be
+lost. Theorem~\ref{thm:contacts} gives the exact \emph{contact} count
+and constant upper and lower bounds on the noiseless \emph{probe}
+count. We determine the exact probe count on a finite list of sizes
+only. The larger design question is what happens with finite precision.
+Theorems~\ref{thm:mesh-lower} and~\ref{thm:mesh-upper} give matching
+bounds with constants independent of grid size and loss range. These
+proofs are analytic and do not rely on the finite certificates.
+
+In particular the exact four- or five-contact layout is not a
+recommendation for a noisy instrument. If unknown loss stays in
+a fixed nontrivial range $[\tau_0,1]$, a bounded number of fixed pairs
+can achieve exact localization against worst-case noise at scale
+$n^{-6}$, and not above this order. For known loss the corresponding
+scale is $n^{-5}$. These statements allow arbitrary placement; they
+are not quantitative lower guarantees on any particular four- or
+five-contact layout. With sufficiently fine precision even the
+perimeter alone can suffice, but a fixed precision as the grid grows
+requires interior access. The perimeter protocol in~\cite{Boundary}
+uses programmable distributed currents and linear summaries of many
+electrode voltages; its drive and output counts are not pair counts.
+
+\subsection{Assumptions}
+Use the nearest-neighbour grid on $n$ by $n$ vertices, with ordinary
+open boundaries, $n\ge2$. There is at most one damaged bond.
+The nominal network, initially uniform, is known. Normalize
+resistances to the intact value of one branch. The error budget
+applies to a reading after subtracting the nominal value, so a
+difference using a measured pristine reference must allow for both
+errors and any mismatch. No result assumes that arbitrary local
+resistor tolerances have been calibrated out by that subtraction.
+Shunt paths, leakage to a substrate, lead resistance in the sensed
+voltage and arbitrary crack geometries are not part of this model.
+For example, numerical reconstruction of damage in a grid coating
+from boundary voltages~\cite{Shin} is a related but different problem.
+
+The \emph{margin} is the infimum of the maximum absolute difference
+across the probes for two different locations, including comparison
+with the healthy response, with severities allowed to vary independently.
+For the closed interval $[\tau_0,1]$, $0<\tau_0\le1$, recovery under
+arbitrary errors bounded by $\varepsilon$ in every reading is possible
+exactly when the margin exceeds $2\varepsilon$: the respective closed
+error boxes must be disjoint. The loss itself need not be recovered.
+
+Write $L$ for the positive unit Laplacian, $L^+$ for its inverse on
+mean-zero vectors extended by zero on constants, $b_e$ for a signed
+endpoint difference and $\nabla_e F$ for the difference of the
+endpoint values of $F$ (positive-coordinate endpoint minus negative,
+unless indicated). Simultaneous reversal of both factors of a product
+does not matter. Write $\rho_e=b_e^\top L^+b_e$ and
+$\alpha_e(\tau)=\tau/(1-\tau\rho_e)$. Constants $c,C$ may change
+from line to line.
+
+\subsection{The measured signature}
+
+
+A probe consists of a current drive and a voltage sense at the same two
+nodes $a,b$. The unperturbed reading is their effective resistance.
+Assume a uniform square of unit branch resistances. Reducing the conductance
+of a single branch $e$ by $\tau\in[\tau_0,1]$, where $0<\tau_0\le1$,
+changes the reading by
+\begin{equation}\label{eq:signature-lower}
+ \Delta_{a,b}(e,\tau)=
+     \frac{\tau}{1-\tau\rho_e}\,[g_e(a)-g_e(b)]^2,\qquad
+               g_e(a)=b_e^\top L^+\mathbf1_a .
+\end{equation}
+Here $\mathbf1_a$ is the coordinate vector at $a$. Indeed, on the mean-zero
+subspace the Laplacian changes by $-\tau b_e b_e^\top$; multiplying out the
+rank-one inverse gives \eqref{eq:signature-lower}. Each branch belongs to
+a unit square, so $0\le\rho_e\le3/4$ by retaining that square alone
+(a direct edge in parallel with three in series). In particular the
+denominator is at least $1/4$, including for complete removal.
+
+
+
+\section{The exact number of contact sites for noiseless diagnosis}
+\label{sec:contacts}
+A contact site is a distinct vertex at which the fixture can inject
+current and sense voltage. This is different from the number of
+two-site measurements. We call the four pairs of consecutive corners
+the \emph{side probes}. They measure end-to-end resistance, not the
+sum of resistances along a side.
+
+\begin{theorem}[Four or five contacts]\label{thm:contacts}
+On an $n$ by $n$ square, $n\ge2$, the minimum number of contact sites
+for locating a single damaged bond in exact data is four for even $n$
+and five for odd $n$. A healthy grid is distinguished as well.
+In fact the four side probes suffice for even $n$. For odd $n$ add
+the pair consisting of the lower left corner and the next site up its
+side. These fixed designs work for \emph{any} unknown loss in $(0,1]$;
+the contact lower bounds hold even if the loss is known to be complete.
+\end{theorem}
+
+We use zero-based vertex indices here. If a corner has no contact, the
+two open faults at that corner are indistinguishable: in either case
+the corner becomes a dangling leaf carrying no current. Thus all four
+corners are necessary. In particular at least three fixed probes are necessary:
+with only two, they would have to match the four corners. A reflection
+through a midline fixes the two opposite-side probes individually,
+and a half-turn fixes both diagonal probes individually. Each such
+symmetry moves some branch to a different one.
+For odd $n$, reflect a horizontal bond in the middle row across the
+vertical midline. The potential of its unit dipole has equal values at
+both corners on either side by reflection in the horizontal midline.
+The mirrored bond thus has the same squared corner differences, and
+the same self-resistance. Since these are distinct bonds this rules out
+four contacts, even with all corner pairs.
+
+\subsection{Side measurements and a planar embedding}
+Consider a horizontal branch from $(i-1,j)$ to $(i,j)$, $1\le i<n$,
+$0\le j<n$. Write $F(i,j)$ for the potential at $(0,0)$ of the unit
+dipole, positive at its left endpoint and negative at its right.
+Potentials use the mean-zero convention. By reciprocity this is also
+the horizontal drop produced by the source
+$\mathbf1_{(0,0)}-n^{-2}\mathbf1$. On the rectangle of horizontal
+bond indices the field $F$ solves
+\[
+  \mathcal L F=\mathbf1_{(1,0)},\qquad
+  \mathcal L=L^D_x+L^N_y .
+\]
+Here $L^D_x$ has zero values at $0,n$ and $L^N_y$ is the path
+Laplacian with reflecting ends. Indeed, differencing the nodal equation
+in the first coordinate kills the constant source and converts the
+reflecting condition into zero drop on each missing edge.
+The maximum principle gives $F>0$.
+
+Write
+\[
+  a=F(i,j),\quad b=F(n-i,j),\quad
+  c=F(i,n-1-j),\quad d=F(n-i,n-1-j).
+\]
+The four dipole potentials in order bottom left, bottom right, top
+left, top right are $a,-b,c,-d$. Thus the square roots of the
+measured changes in the bottom, top, left and right probes are a
+common positive multiple of
+\begin{equation}\label{eq:side-probes}
+                 a+b,\quad c+d,\quad |a-c|,\quad |b-d|.
+\end{equation}
+The sum of the first pair is strictly larger than that of the last.
+For a vertical branch the reverse holds by transposition. In particular
+a healthy grid is recognized. We can now assume the orientation is
+horizontal.
+
+Put $m=\lfloor n/2\rfloor$. In the lower half $0\le j<m$ both $a-c$
+and $b-d$ are strictly positive. To see this, the two differences solve
+the respective equations with unit poles at $(1,0)$ and $(n-1,0)$
+on the lower rectangle, killed in the $x$ direction as before, with a
+reflecting bottom and an extra diagonal term on the top row $j=m-1$.
+That term is $1$ for odd $n$, since the central value is zero, and
+$2$ for even $n$, since the next value is the negative of the last.
+The maximum principle again applies. In the upper half both signs
+reverse. Thus the comparison of the bottom and top readings determines
+the half or the middle row. After reflection to the lower half,
+\eqref{eq:side-probes} determines
+\[
+               \left(\frac{a-c}{W},\frac{b-d}{W}\right),
+                   \qquad W=a+b+c+d .
+\]
+
+These points form an injective drawing of the lower rectangle.
+In detail, call its just-described positive operator $\mathcal A$.
+Then
+\[
+    \mathcal A W=\mathbf1_{(1,0)}+\mathbf1_{(n-1,0)}
+                          +\mathbf1_{j=m-1} H(i),
+\]
+where $H(i)=W(i,m)$ for odd $n$ and $H(i)=2W(i,m-1)$ for even $n$.
+This follows by folding the sum symmetrically rather than
+antisymmetrically. In particular $H(i)>0$.
+Surround the rectangle with a triangle whose vertices are $(1,0)$,
+$(0,1)$ and $(0,0)$ in the drawing plane. Join the first two external
+vertices to the bottom left and bottom right rectangle vertices
+respectively, and the last to every vertex of the top row.
+Assign an internal edge $uv$ the positive weight $W(u)W(v)$.
+Edges incident to the first two external vertices have weight $W(u)$
+at their rectangle end $u$; the edges to the last have weight
+$H(i)W(i,m-1)$. The three equations for $a-c,b-d,W$ say precisely
+that each displayed point is the weighted barycentre of its neighbours.
+
+This is a simple plane graph with triangular exterior. Deleting any
+two vertices leaves it connected: every internal vertex has three
+paths sharing only their start, to the three outer vertices. Go up
+its column, or left and right along its row and then down the two
+outside columns. The sole interior point for $n=2$ connects directly
+to all three. At least one such path survives from each remaining
+interior vertex, and the surviving outer vertices are connected.
+The weighted spring embedding theorem~\cite{Tutte,Erickson} therefore
+gives injectivity. This proves the even case. In the odd case the only
+unresolved branches lie on the middle line for their orientation;
+the following lemma completes Theorem~\ref{thm:contacts}.
+
+
+\subsection{Breaking the middle-line ties with one additional pair}
+\label{sub:middle-tie}
+Here use vertex indices $0,\ldots,n-1$, $n=2m+1$, $m\ge1$.
+For the horizontal bond from $(i-1,m)$ to $(i,m)$, $1\le i<n$,
+write $u_i$ for the intact potential of a unit dipole, positive at
+the left endpoint and negative at the right, in the mean-zero gauge.
+Set $g(i,j)=u_i(0,j)$. By reflection $u_i(n-1,0)=-g(n-i,0)$.
+
+\begin{lemma}\label{lem:middle-tie}
+The quantities
+\[
+             \frac{g(i,1)-g(i,0)}{g(i,0)+g(n-i,0)}
+\]
+are positive and strictly decreasing in $i$. Thus in the horizontal
+middle row the ratio of the change measured across $(0,0),(0,1)$ to
+that across $(0,0),(n-1,0)$ strictly orders the possible locations.
+The same extra pair orders the vertical middle column, using the left
+side in the denominator.
+\end{lemma}
+\begin{proof}
+Write $P_t$ for path heat flow with reflecting endpoints $0,n-1$,
+and $D_t$ for path heat flow on $1,\ldots,n-1$ killed on hitting $0,n$,
+all with rate one per original edge. Then
+\[
+                  g(i,j)=\int_0^\infty D_t(1,i)P_t(m,j)\,dt .
+\]
+Indeed, in the product heat kernel the first-coordinate difference is
+$P_t(0,i-1)-P_t(0,i)$, which solves the killed heat equation with initial
+value $\mathbf1_{\{i=1\}}$. The second-coordinate kernel is symmetric.
+
+We first show that $g(i,1)/g(i,0)$ strictly decreases to the right and
+exceeds one. For either of these birth--death kernels or a reflected
+folding of one, every two-by-two minor with increasing row and column
+indices is positive at $t>0$. To see this, fix the two columns. The
+determinants as functions of the two rows solve the heat equation of two
+independent copies killed additionally on collision, with unit initial
+mass at the column pair. This follows by differentiating each row:
+a jump cannot pass the other row and a coincident-row determinant is zero.
+The strictly ordered state space is connected, proving positivity.
+
+Consequently $D_t(1,i')/D_t(1,i)$ increases strictly with $t$ when
+$i'>i$: by the semigroup law the row at $t+s$ is a positive combination
+of the rows at $t$, and row $1$ minimizes this ratio. Fold the reflecting
+path by $j\mapsto\min(j,n-1-j)$. The folded chain starts at its
+\emph{largest} state $m$, so the same reasoning makes
+$P_t(m,1)/P_t(m,0)$ strictly decreasing in $t$. Folding multiplies
+the two probabilities by fixed factors, including when $m=1$.
+Their original ratio tends to one by convergence to equilibrium.
+Now $g(i,1)/g(i,0)$ is the average of this decreasing ratio under
+density proportional to $D_t(1,i)P_t(m,0)$. Passing to $i'>i$ reweights
+by a strictly increasing function. The average strictly decreases,
+by integrating the product of the two oppositely signed differences
+over two independent times.
+
+It remains to show that $g(i,0)/g(n-i,0)$ is nonincreasing.
+On the planar product of the killed path and the folded reflecting
+path, let $U,V$ be the Green columns with poles $(1,0),(n-1,0)$,
+respectively. They are strictly positive. On the top row at $(i,m)$
+they equal $2g(i,0),2g(n-i,0)$ by the product formula. If the ratio
+increased between two top vertices from left to right, a positive
+$\lambda$ would make $U-\lambda V$ negative at the left and positive
+at the right. Each positive component must contain the positive pole,
+and each negative component the negative pole, by the maximum principle
+(with zero on the killing boundary). This gives vertex-disjoint paths
+connecting alternating boundary points of a rectangle, impossible by
+planarity. Thus $g(i,0)/(g(i,0)+g(n-i,0))$ is positive and nonincreasing.
+Multiplication by $g(i,1)/g(i,0)-1$ proves the strict claim.
+
+The observed ratio is the square of the displayed expression, since
+the unknown response multiplier cancels. For the vertical case transpose
+coordinates and use $u_i(1,0)-u_i(0,0)=u_i(0,0)-u_i(0,1)$:
+the corner is harmonic even for $n=3$.
+\end{proof}
+
+
+\subsection{When three pairs also attain the contact minimum}
+\label{sub:three-pairs}
+Use the same coordinates and put
+\[
+ A=(0,0),\quad B=(n-1,0),\quad C=(0,n-1),\quad
+ D=(n-1,n-1),\quad U=(1,0).
+\]
+For the sizes
+\[
+                  2\le n\le 32,\qquad n=48,\qquad n=64
+\]
+three fixed probes suffice: take $AB,AC,DB$ for even $n$, and
+$AB,AC,DU$ for odd $n$. Thus on these sizes the minimum number of
+probes and the minimum number of contact sites can be attained
+simultaneously, even for an arbitrary unknown positive loss.
+
+This finite statement has a short integer certificate.
+For each probe $uv$, solve $Lw=D_{uv}(\mathbf1_u-\mathbf1_v)$,
+where $D_{uv}$ is a positive integer clearing denominators. Write
+$h_e$ for the row of the three signed potential drops along $e$.
+By reciprocity and the one-bond update, the vector of square roots of
+resistance changes, multiplied in each coordinate by its $D_{uv}$,
+is a positive multiple of $|h_e|$ entrywise. Hence it suffices that
+all rows be nonzero and that the integer triples obtained by dividing
+$|h_e|$ by their respective greatest common divisors be distinct.
+Additional positive rescalings common to an entire column preserve
+this test. The supplied \texttt{ThreeProbes.py} checks the nodal
+equations at every vertex directly with integers, then verifies these
+two conditions for all $2n(n-1)$ bonds at each listed size.
+No assumption on floating-point tolerances is involved. This check
+does not establish a uniform noise margin or settle three-probe
+sufficiency at unlisted sizes.
+
+
+\section{Resolution obstructions on the square}
+The bounds below use distances between lattice sites; in cell-centre
+coordinates the walls are at zero and $n$.
+\subsection{Finite Green estimates on the open square}
+\label{sub:finite-green}
+Use cell centres $\Lambda_n=\{\tfrac12,\tfrac32,\ldots,n-\tfrac12\}^2$ as vertices.
+Write $N=2n$, $\mathbb T_N=(\mathbb Z/N\mathbb Z)^2$ and $|z|_N$ for the
+distance to $N\mathbb Z^2$ in the maximum norm. Let $G_N$ be the mean-zero
+inverse kernel of the positive combinatorial Laplacian on $\mathbb T_N$.
+Write $D_i^\pm f(z)=f(z\pm e_i)-f(z)$; a string $D$ of $p$ such operators
+may use either sign and either coordinate at each step.
+
+\begin{lemma}[Uniform difference bound]\label{lem:finite-green}
+For each $p\ge1$ there is $C_p<\infty$ such that, for all $n\ge2$,
+\[
+                         |D G_N(z)|\le C_p(1+|z|_N)^{-p}.
+\]
+The inverse $L^+$ of the open square on mean-zero vectors has kernel
+\begin{equation}\label{eq:mirror-green}
+       K(x,a)=\sum_{\sigma\in\{\pm1\}^2}G_N(x-\sigma a),
+       \qquad x,a\in\Lambda_n ,
+\end{equation}
+where $\sigma$ multiplies coordinates separately. The right side extends
+evenly across the four walls. Every order-$p$ mixed difference of this
+extension in $x,a$ at points of $\Lambda_n$ is bounded by
+$4C_p(1+\|x-a\|_\infty)^{-p}$.
+\end{lemma}
+\begin{proof}
+On the frequency torus $[-1/2,1/2]^2$ the multiplier for $D G_N$ is
+\[
+      M(\xi)=
+      \frac{\prod_{\nu=1}^p(\exp(\pm2\pi\mathrm i \xi_{j_\nu})-1)}
+           {4\sum_{j=1}^2\sin^2(\pi\xi_j)}, \qquad M(0)=0 .
+\]
+For $\xi\ne0$ its derivatives of order $a$ are bounded in modulus by
+$C_{p,a}|\xi|^{p-2-a}$, with $|\xi|$ the Euclidean norm. Indeed, each
+numerator factor vanishes linearly; the denominator is comparable with
+$|\xi|^2$ and its derivatives of order $b$ are $O_b(|\xi|^{2-b})$.
+Apply the product rule and differentiate the reciprocal by induction.
+The inverse sum has weights $N^{-2}$ at $\xi=k/N$,
+$k\in\mathbb T_N$. Absolute summation gives $O_p(1)$ since the shell
+$|k|_N=j>0$ has at most $8j$ points.
+
+Put $r=|z|_N$ and suppose $r\ge 8$. Choose a smooth cutoff equal to one
+on $|\xi|\le 1/r$ and zero on $|\xi|\ge2/r$, by dilation of a fixed one.
+The low-frequency part contributes
+\[
+          O_p\left(N^{-p}\sum_{1\le j\le 2N/r}j^{p-1}\right)
+          =O_p(r^{-p}).
+\]
+The high-frequency multiplier $M_>$ is smooth periodic and its
+order-$m$ derivatives, $m=p+1$, are bounded by
+$C_p(|\xi|+1/r)^{-3}$. Take $m$ forward differences at step $1/N$
+in a coordinate $j$ where $|z_j|_N=r$. The mean absolute value of these
+differences on the frequency mesh is at most $C_pN^{-m}r$:
+the iterated fundamental theorem of calculus bounds each by
+$C_pN^{-m}(|k|_N/N+1/r)^{-3}$ since $m/N\le m/(2r)$, and the shell sum
+after normalization is $O(r)$ (split at $N/r$).
+Periodic summation by parts divides this bound by
+$|\exp(2\pi\mathrm i z_j/N)-1|^m\ge(4r/N)^m$, proving the assertion.
+
+For \eqref{eq:mirror-green} reflect a source to its four images.
+Sign symmetry of $G_N$ gives equal values on each boundary cell and
+the adjacent exterior cell. Thus the open Laplacian equals the periodic
+Laplacian there. Its right side is $\mathbf1_{x=a}-4/N^2$ on the square,
+and the mean is zero by the fourfold reflection symmetry. This proves the
+identity. Finally $|x-\sigma a|_N\ge\|x-a\|_\infty$, and a source
+difference is a signed-direction difference in the argument of $G_N$.
+\end{proof}
+
+Let $e$ have midpoint $u$ and direction $i$, so its endpoints are
+$u\pm e_i/2$. Write
+$\rho_e=b_e^\top L^+b_e$ for its intact effective resistance, with
+$b_e$ the endpoint difference vector. Then
+\begin{equation}\label{eq:mirror-self}
+ \rho_e=\sum_{\sigma\in\{\pm1\}^2}\sigma_i
+             (2G_N(z_\sigma)-G_N(z_\sigma+e_i)-G_N(z_\sigma-e_i)),
+ \quad z_\sigma=u-\sigma u .
+\end{equation}
+This follows by taking the endpoint difference in each variable in
+\eqref{eq:mirror-green}. If the $j$-th coordinate of $u$ is at distance
+at least $R$ from both parallel walls in that coordinate, all terms
+with $\sigma_j=-1$ are $O((1+R)^{-2})$; the others do not depend on
+$u_j$. Consequently moving $u$ arbitrarily in that coordinate while keeping
+both positions at least $R$ from the walls changes $\rho_e$ by at most
+$C(1+R)^{-2}$, and moving by one changes it by at most $C(1+R)^{-3}$,
+by telescoping the step of length two. All constants are absolute.
+
+
+\subsection{A converse for every nonadaptive design}
+\label{sub:mesh-converse}
+
+\begin{theorem}[Probe and access lower bounds]\label{thm:mesh-lower}
+Let $n\ge2$. Suppose a fixed set of $m$ probe pairs using $t$ distinct
+terminals identifies the location of every single fault, even when
+each resistance reading is perturbed by an arbitrary additive error
+of magnitude at most $\varepsilon$. No recovery of $\tau$ is required.
+Write $\eta=\varepsilon/\tau_0\in(0,1]$ and $\delta=1-\tau_0$.
+For an absolute $c>0$,
+\begin{equation}\label{eq:mesh-lower}
+ 2m\ \ge\ t\ \ge\
+ c\left(1+n^2\eta^{2/3}+n\eta^{1/5}
+                  +n\sqrt{\delta}\,\eta^{1/6}\right).
+\end{equation}
+The first three terms apply also to a single known loss $\tau_0$.
+The bound does not require a healthy-state test or unrestricted access.
+\end{theorem}
+
+\begin{proof}
+If two distinct branch locations, with allowed losses that may differ,
+have signatures at distance at most $2\varepsilon$ in the maximum norm,
+their midpoint is compatible with both. Thus no such pair may occur.
+In particular $t\ge1$. Symbols $C,c$ in this proof denote positive
+absolute constants, not necessarily equal at different occurrences.
+Distances are in the maximum norm.
+
+\emph{Interior.}
+Take a vertical branch with midpoint $u$ in the central third of the mesh
+in both coordinates, and its unit horizontal translate. For $r\ge 8$
+and $n\ge 20r$, suppose no terminal is within $r$ of $u$.
+By Lemma~\ref{lem:finite-green}, the transfers $g_e(a)$ at every terminal
+have size at most $C/r$ and change by at most $C/r^2$ under this translation.
+The self-resistances change by at most $C/n^3$ by
+\eqref{eq:mirror-self}. With both losses $\tau_0$,
+\eqref{eq:signature-lower} therefore changes by at most $C\tau_0/r^3$,
+uniformly in the pair. Choose $r=\lceil A\eta^{-1/3}\rceil$ with
+a sufficiently large absolute $A$. Every one of at least $cn^2$ possible
+midpoints must then have a terminal within $r$; each terminal covers
+at most $Cr^2$ of them. Hence $t\ge c n^2\eta^{2/3}$. If $n<20r$ the same
+bound follows from $t\ge1$ after decreasing $c$.
+
+\emph{Normal branches along a side.}
+Fix a half-integral abscissa $x\in[n/3,2n/3]$ and write $e_d$ for
+the vertical branch at midpoint $(x,d)$, $d\ge1$ integral. Choose its
+orientation from the lower to the upper cell, using lower minus upper
+for $b_{e_d}$. For $n\ge20r$ assume no terminal is within $r$ of
+$(x,0)$. For each terminal $a$ put
+\[
+ F_a(j)=\sum_{s=\pm1}\left[
+ G_N(x-sa_1,j-\tfrac12-a_2)-G_N(x-sa_1,j+\tfrac12-a_2)
+                         \right] .
+\]
+Evenness in the second coordinate gives
+$g_{e_d}(a)=F_a(d)-F_a(-d)$. For $|j|\le r/2$ and $r\ge16$,
+each argument is at torus distance at least $r/3$ from the origin:
+either $|x-a_1|\ge r$ or $a_2\ge r$. Thus each order-$b$ difference
+of $F_a$ in $j,x$ has magnitude at most $C_b r^{-1-b}$ by
+Lemma~\ref{lem:finite-green}.
+
+In particular for $d=1$ the transfers have size at most $C/r^2$,
+and change by at most $C/r^3$ under a unit horizontal translation.
+Using \eqref{eq:mirror-self} again, the signatures for equal loss
+$\tau_0$ differ by at most $C\tau_0/r^5$. Taking
+$r=\lceil A\eta^{-1/5}\rceil$ shows that each of at least $cn$
+side positions must be within $r$ of some terminal. Each terminal covers
+at most $Cr$ such positions. This proves $t\ge c n\eta^{1/5}$, with
+the case $n<20r$ handled as before.
+
+\emph{Unknown loss.}
+The last term of \eqref{eq:mesh-lower} is dominated by the preceding
+one if $\delta\le\eta^{1/15}$. Otherwise set
+\[
+          d=\lceil B/\delta\rceil,\qquad
+             r=\lceil A\sqrt d\,\eta^{-1/6}\rceil .
+\]
+Here $B$ is a sufficiently large absolute constant, then $A$ is
+chosen sufficiently large depending only on $B$. In particular
+$r\ge 4d+12$ since $d\le (B+1)\eta^{-1/15}$.
+As before we may assume $n\ge20r$.
+
+Consider $e_d$ and $e_{d+1}$ at the same abscissa.
+Writing $\rho_j=\rho_{e_j}$, we have
+$|\rho_{d+1}-\rho_d|\le C/d^2$ by \eqref{eq:mirror-self}.
+The intervals of attainable values
+\[
+      I_j=\left[\frac{j^2}{1/\tau_0-\rho_j},
+                         \frac{j^2}{1-\rho_j}\right],\qquad j=d,d+1,
+\]
+overlap. In fact, the lower endpoint for $i$ is at most the upper one
+for $j$ precisely when
+\[
+ \frac1{\tau_0}-1\ \ge\
+   \left(\frac{i^2}{j^2}-1\right)(1-\rho_j)+\rho_i-\rho_j .
+\]
+For either ordering the right side is at most $3/d+C/d^2$, whereas
+the left side is at least $\delta$. Choose the larger lower endpoint
+$w$ and losses giving this same $w$ for both branches. Then
+$w\le 4\tau_0(d+1)^2$, and the signatures equal $w$ times the squares
+of the pair differences of the normalized transfers $g_{e_j}/j$.
+
+If the side position has no terminal within $r$, each normalized transfer
+is $O(r^{-2})$. Moreover, with $\Delta F(u)=F(u+1)-F(u)$ and
+$A_v=\Delta F_a(v)+\Delta F_a(-1-v)$, one has
+\[
+ \frac{g_{e_j}(a)}{j}=\frac1j\sum_{v=0}^{j-1} A_v,\qquad
+  |A_{v+1}-A_v|
+    =|\Delta^2 F_a(v)-\Delta^2 F_a(-v-2)|
+    \le C(v+1)r^{-4}\quad (0\le v<d).
+\]
+Here we used the third difference bound on $F_a$. Consecutive averages
+at $d,d+1$ therefore differ by at most $C d r^{-4}$, since the range of
+$A_0,\ldots,A_d$ is at most $Cd^2r^{-4}$ and the new term has weight
+$1/(d+1)$. The resulting signature gap is at most
+$C\tau_0d^3r^{-6}\le2\varepsilon$. This is impossible, and the same side
+covering count now gives
+$t\ge c n/r\ge c n\sqrt\delta\,\eta^{1/6}$.
+Taking the maximum of the four lower bounds, and using $t\le 2m$,
+finishes the proof.
+\end{proof}
+
+
+\section{From harmonic fields to sparse terminal pairs}
+\label{sec:shell}
+We return to pair probes on the unit square. A probe is one effective
+resistance, not a full-boundary recording. The estimates which follow
+count every chosen pair; the linear combinations used to compare
+signatures do not grant any additional measurements.
+Throughout, $|\,\cdot\,|$ for positions denotes the maximum norm unless
+otherwise specified. For a branch $e$ write $u_e$ for its midpoint and
+$d_e$ for the distance of that midpoint to the nearer wall
+\emph{perpendicular to the branch}. In particular $d_e$ is an integer
+between $1$ and $n/2$. The nearest wall in any direction can be closer.
+
+\begin{lemma}[Depth monotonicity]\label{lem:depth}
+Fix an abscissa and vertical branches with midpoints at depths $d=1,\ldots,n-1$
+measured from the bottom. Then $1-\rho_d$ is concave in $d$ after adjoining
+zero at depths $0,n$. Hence for $d'>d$ and any fixed $0<\tau\le1$,
+\[
+         d'^2\alpha_{d'}(\tau)\ \ge\
+                  \frac{d'}d\,d^2\alpha_d(\tau).
+\]
+The same holds after any symmetry of the square.
+\end{lemma}
+\begin{proof}
+Let $B$ be the vertex by edge incidence matrix and $C$ the edge by
+unit-face matrix of oriented square circulations, all oriented alike.
+The columns of $C$ lie in $\ker B$, are independent by exterior-to-interior
+elimination, and number $(n-1)^2=\dim\ker B$. Thus
+\[
+             I-B^\top L^+B=C(C^\top C)^{-1}C^\top .
+\]
+Here $C^\top C$ is the two-dimensional Dirichlet Laplacian on
+$\{1,\dots,n-1\}^2$, with zero values at $0,n$ in either coordinate.
+The row of $C$ at the chosen edge is $w^\top\otimes\mathbf1_d^\top$,
+where $w$ is the difference of its two horizontal face labels, dropping
+an exterior label if necessary; $w$ does not depend on $d$.
+Diagonalize the horizontal Dirichlet factor. The required diagonal entry
+is a nonnegative combination, independent of $d$ in its coefficients,
+of diagonal entries of one-dimensional Dirichlet inverses shifted by
+eigenvalues $\lambda>0$. With $2\cosh t=2+\lambda$ each such entry equals
+\[
+       \frac{\sinh(td)\sinh(t(n-d))}{\sinh t\,\sinh(tn)}.
+\]
+Indeed the column at $d$ is obtained by using the smaller index in
+the first numerator factor and the larger in the second: it vanishes
+at both ends and satisfies the second-difference recurrence with a unit
+source at $d$. The product is
+$(\cosh(tn)-\cosh(t(2d-n)))/2$, concave in $d$. Adding
+$\tau^{-1}-1\ge0$ preserves the decreasing ratio to $d$; inversion gives
+the displayed inequality.
+\end{proof}
+
+\subsection{Sparse synthesis}
+We give the analytic design as a bounded-size stencil. Its constants are
+not a prescription of the most economical finite geometry; finite designs
+are addressed separately.
+For any two zero-sum vectors $a,b$ supported on a set of pads, collecting
+all pairs on those pads permits the virtual reading
+\begin{equation}\label{eq:syn}
+   -\tfrac12\sum_{u,v}a_u b_v\Delta_{u,v}(e,\tau)
+       =\alpha_e(\tau)\,\nabla_e(L^+a)\,\nabla_e(L^+b).
+\end{equation}
+In particular any fixed bound on the one-norms of the coefficients
+costs at most a fixed factor in maximum-norm separation. A stencil of
+bounded size incurs a bounded number of actual probes.
+
+Use boxes centred at a point $o$ of the closed square. If the patch touches
+walls, take $o$ on exactly those walls and use even reflection across them.
+Assume all other walls are at least $12R$ away. A field $P$ will be a
+discrete harmonic polynomial on the lattice, even about the indicated
+walls, with $|P|\le C$ and first differences $\le C/R$ in the box of
+radius $10R$. These hypotheses hold for every polynomial specified below.
+
+\begin{lemma}[Shell synthesis]\label{lem:shell}
+Fix $\theta>0$ and an integer $l\ge 1$. For large $R$, there is
+a balanced vector $a$ of bounded one-norm supported on a bounded
+number of pads in the shell $7R\le|v-o|\le9R$, such that the error
+$E=L^+a-P$, extended by reflection, satisfies
+\begin{equation}\label{eq:syn-near}
+          |D^p E|\le\theta R^{-p},\qquad 1\le p\le l,
+          \qquad |v-o|\le6R .
+\end{equation}
+Here $D^p$ is any signed mixed difference of that order.
+One may additionally require $E$ to be constant on any fixed finite
+set of inner lattice points in the region where the cutoff below is one. In a second version the support is
+$2R\le|v-o|\le3R$, \eqref{eq:syn-near} holds on $|v-o|\le R+2$,
+and, for every branch $f$ at midpoint distance $s=|u_f-o|>6R$,
+\begin{equation}\label{eq:syn-far}
+   |\nabla_f(L^+a)|\le
+            \theta\,\frac{R}{s^2}\min(1,d_f/s).
+\end{equation}
+The bounds on support size and coefficients are independent of mesh
+size and scale; they can depend on the fixed parameters and field bounds.
+\end{lemma}
+\begin{proof}
+Multiply $P$ by a product of smooth even one-dimensional cutoffs in
+$(v-o)/R$, each equal to one through $7.25$ and zero from $8.75$
+on, or through $2.25$ and zero from $2.75$ on in the second version.
+Write $F$ for the product and $a^*=LF$. It is supported on the stated
+shell. Its entries are $O(R^{-2})$: use harmonicity of $P$, first
+differences of the factors and the second-difference bound on the
+cutoff. Reflection gives the same calculation on a wall.
+Thus $\|a^*\|_1=O(1)$, its sum is zero and $L^+a^*$ differs from $F$
+by a constant.
+
+Partition the shell into squares of side $\xi R$, $\xi>0$ a sufficiently
+small fixed constant. In each square replace the positive and the
+negative masses separately by a single point mass of the same size
+on their respective supports. If exact agreement up to a constant
+on a fixed list of points is required, preserve also the averages of
+the kernel differences $K(w,\cdot)-K(w_0,\cdot)$ for the listed $w$ and
+one base point $w_0$. This takes at most one more atom than the number
+of those constraints per sign per square: an affine dependence permits
+one positive weight to be eliminated at a time. In either case call
+the resulting vector $a$.
+
+By Lemma~\ref{lem:finite-green}, changing a source position within a
+square changes an order-$p$ kernel difference at an inner point by
+$O_p(\xi R^{-p})$. Indeed, telescope along a lattice path of length
+$O(\xi R)$ using the order-$(p+1)$ bound at distance comparable with $R$.
+Reflected points fold into the same region. This proves
+\eqref{eq:syn-near}. At a far point the same argument gives
+$O(\xi R/s^2)$ for a first difference since the uncompressed field
+is constant there. If $d_f<s/8$, that first difference vanishes at
+the wall by even reflection; telescope from the wall an additional
+$d_f$ steps with the second-difference error $O(\xi R/s^3)$.
+This gives \eqref{eq:syn-far} by choosing $\xi$ small enough.
+\end{proof}
+
+
+\subsection{Interior and side patches}
+When comparing a collection of virtual fields from the same stencil, use
+\eqref{eq:syn} to form the whole matrix of pairwise products of their
+edge differences, multiplied by $\alpha_e(\tau)$. The following elementary
+observation will be used repeatedly. If the differences have the form
+$s_e (l_e,z_e)$ with $c\le l_e\le C$ and $\|z_e\|_\infty\le C$, then the
+virtual readings include
+\[
+      W_e=\alpha_e(\tau)s_e^2 l_e^2,\qquad W_e z_e/l_e .
+\]
+At two candidate locations they have separation at least
+\begin{equation}\label{eq:projective}
+ c'\max(W_e,W_f)\,\|z_e/l_e-z_f/l_f\|_\infty .
+\end{equation}
+Indeed, multiply a ratio difference by the larger first entry and
+apply the triangle inequality. This step uses no knowledge of the loss.
+
+\begin{lemma}[Local resolution]\label{lem:patch}
+Fix $R$ large. In the long-shell geometry of Lemma~\ref{lem:shell},
+suppose $o$ is interior with all walls at distance at least $12R$,
+or lies on a single wall with all other walls at distance at least $12R$.
+There is a bounded set of pad pairs distinguishing any two distinct
+branches with midpoints in the box of radius $6R$ about $o$, at margin
+at least
+\[
+ c\tau_0 R^{-3}\quad\text{in the interior},\qquad
+ c\tau_0\min\{R^{-5},\delta^{-3}R^{-6}\}
+ \quad\text{at a side}.
+\]
+A term containing $\delta^{-1}$ is omitted if $\delta=0$.
+For a single known loss $\tau_0$, the side bound is $c\tau_0 R^{-5}$.
+\end{lemma}
+\begin{proof}
+Here $c,C$ denote positive absolute constants, possibly different at each
+occurrence. In each patch take the union of the pads produced by
+Lemma~\ref{lem:shell}, with differences through order four and a sufficiently
+small fixed $\theta$, and measure every pair in the union. Use local
+coordinates $x,y$ relative to $o$. Write $X=x/R$ and $Y=y/R$ in this proof
+only. Constants in the potential play no role.
+
+\emph{Interior.} Use the fields $X,Y,(X^2-Y^2)/2,XY$. After multiplying
+the positive-coordinate differences by $R$, the ideal patterns are
+$(1,0,X,Y)$ and $(0,1,-Y,X)$, respectively. Errors are $O(\theta)$
+and their changes for two edges of the same direction are bounded by
+$C\theta(|X-X'|+|Y-Y'|)$ by telescoping second differences.
+The corresponding ratio errors after division by the first or second
+entry obey the same bounds, by the quotient rule for differences.
+Thus \eqref{eq:projective} applies with $s_e=1/R$ and the ratio
+distance for distinct parallel edges is at least $c/R$.
+For different orientations, use the first two squared entries: after
+factoring out each positive amplitude the patterns are within
+$O(\theta)$ of $(1,0)$ and $(0,1)$. Using the coordinate corresponding
+to the larger amplitude gives separation $c\tau_0/R^2$.
+
+\emph{Side.} Take the wall $y=0$. Use the four fields
+\[
+ X,\qquad (Y^2-X^2)/2,\qquad XY^2/2-X^3/6,\qquad
+ \tfrac14\{Y^4-6X^2Y^2+X^4-(X^2+Y^2)/R^2\}.
+\]
+These are even in $y$ and harmonic: the lower order correction in
+the fourth field cancels the fourth-difference terms.
+Write $T=y^2/R^2$. For horizontal edges multiply the differences by $R$;
+the first three entries are
+\[
+                       1,\quad -X,\quad (T-X^2)/2-1/(24R^2).
+\]
+For vertical edges $y=d$ is integral and positive. Multiply the
+differences by $R^2/d$; the four entries are
+\begin{equation}\label{eq:wall-pattern}
+                  0,\quad 1,\quad X,\quad T-3X^2-1/(4R^2).
+\end{equation}
+
+In both cases the scaled errors are $O(\theta)$, with changes for
+parallel edges bounded by
+\begin{equation}\label{eq:wall-error}
+                    C\theta\big(|X-X'|+|T-T'|\big).
+\end{equation}
+For horizontal edges use the ordinary second difference estimate in
+$x$. In the $y$ direction, the vertical first difference of a horizontal
+difference of the error vanishes at the wall by reflection. At vertical
+index $j\ge1$ it is bounded by $C\theta j/R^3$ by telescoping the third
+differences. This gives the asserted estimate after summation and scaling.
+For the vertical case fix $x$ and let
+$F(j)=E(x,j+1/2)-E(x,j-1/2)$, where $E$ is a field error.
+Then $F$ is odd, $F(0)=0$, and $|F(d)|\le C\theta d/R^2$.
+A tangential unit shift changes $F(d)$ by at most $C\theta d/R^3$.
+For $A_j=F(j+1)-F(j)$ we have $A_0=A_{-1}$ and
+$|A_{j+1}-A_j|\le C\theta(j+1)/R^4$ for $j\ge0$, by telescoping
+the fourth differences of $E$. Since $F(d)/d$ is the mean of
+$A_0,\ldots,A_{d-1}$, consecutive means differ by at most
+$C\theta d/R^4$. This proves \eqref{eq:wall-error}.
+All these telescoping estimates can use a fixed number of extra lattice
+steps at the rim of the box: the proof of Lemma~\ref{lem:shell} gives
+the same bounds there since the shell is separated by a fixed
+fraction of $R$.
+
+As in the interior proof, division by the entry close to one preserves
+the error estimates. The two nonconstant ratios in either pattern have
+an inverse Lipschitz bound in $(X,T)$, since the first recovers $X$ up
+to its sign convention and the second then determines $T$. This bound
+persists for sufficiently small $\theta$. Opposite orientations are
+separated at scale at least $c\tau_0/R^4$: the horizontal first entry is
+near one and its second entry is bounded, whereas the vertical first
+entry is small and its second near one. More explicitly, if the horizontal
+squared amplitude is at least a fixed small fraction of the vertical one,
+use the first squared entry; otherwise use the second. Here amplitudes
+refer to $\sqrt{\alpha_e}/R$ and $\sqrt{\alpha_f}\,d/R^2$.
+
+For two horizontal edges the ratio distance is at least $c/R^2$, which
+gives separation at least $c\tau_0/R^4$. For two vertical edges at
+different abscissae it is at least $c/R$, giving $c\tau_0/R^5$.
+It remains to compare two depths $d<d'$ at fixed abscissa. By
+\eqref{eq:projective} the separation is at least
+\[
+             c\,\tau_0 d'^2 (d'^2-d^2)/R^6
+                  \ \ge\ c\,\tau_0 d'^3/R^6 .
+\]
+This suffices if $\delta d'$ is greater than a fixed small constant.
+For smaller $\delta d'$ compare instead the second squared entry.
+At the lowest loss $\tau_0$ this reading is
+\[
+             W_d=\alpha_d(\tau_0)d^2 (1+e_d)^2/R^4,\qquad
+ |e_d|\le C\theta,\quad
+ |e_{d'}-e_d|\le C\theta (d'^2-d^2)/R^2 .
+\]
+Lemma~\ref{lem:depth} implies
+$W_d/W_{d'}\le1-(d'-d)/(2d')$ after decreasing $\theta$, since
+$d'\le6R$. Increasing the loss to any allowed value inflates a reading
+by at most $1+4\delta/\tau_0\le1+8\delta$ in this case. Taking
+$\delta d'\le1/32$ leaves a gap at least $W_{d'}/(4d')$.
+For a known loss no inflation occurs, regardless of its magnitude.
+This proves the claim, including the constants lost in \eqref{eq:syn}.
+\end{proof}
+
+
+\subsection{Reading the singular corner}
+\label{sub:corner-kernel}
+Let $s=(1/2,1/2)$ and $s'=(n-1/2,n-1/2)$. Use the orientation
+$b_e=\mathbf1_{u-e_i/2}-\mathbf1_{u+e_i/2}$ for a branch of direction $i$
+with midpoint $u$. Thus $u_i$ is a positive integer and the other coordinate
+a positive half-integer. In this subsection $r=|u|$ is the Euclidean norm.
+Write $\Delta_k h(u)=h(u+e_k)-h(u)$.
+
+\begin{lemma}[Normalized corner transfer]\label{lem:corner-kernel}
+Uniformly for $16\le r\le n/4$,
+\begin{align*}
+ \frac{g_e(s)-g_e(s')}{u_i}&=\frac{2}{\pi r^2}+E_i(u),\qquad
+ |E_i(u)|\le C(r^{-4}+n^{-2}),\\
+ |\Delta_k E_i(u)|&\le C(u_k+1)(r^{-6}+n^{-4})\quad(k=1,2).
+\end{align*}
+Here the difference uses the translated edge of the same direction.
+\end{lemma}
+\begin{proof}
+For clarity we derive the local expansion including the difference errors,
+rather than differentiate a pointwise asymptotic. On $\mathbb Z^2$ put
+\[
+ G_\infty(z)=\int_{[-1/2,1/2]^2}
+ \frac{\exp(2\pi\mathrm i z\cdot\xi)-1}{4\sum_{j=1}^2\sin^2(\pi\xi_j)}\,
+                d\xi,\qquad
+       \Gamma(z)=-\frac{\log |z|}{2\pi}.
+\]
+For each fixed string $D$ of $p\ge1$ differences as in
+Lemma~\ref{lem:finite-green}, the following bounds hold:
+\begin{align}
+ |D(G_N-G_\infty)(z)|&\le C_p N^{-p}
+                       &&(\|z\|_\infty\le N/3),\label{eq:corner-alias}\\
+ |D(G_\infty-\Gamma)(z)|&\le C_p |z|^{-p-2}
+                       &&(|z|\ge 2p+2).\label{eq:corner-log}
+\end{align}
+For \eqref{eq:corner-alias}, multiply the multiplier $M$ of that lemma by
+a smooth cutoff that vanishes for $|\xi|\le1/(2N)$ and equals one for
+$|\xi|\ge1/N$. This leaves every sample unchanged. The integral changes
+by $O_p(N^{-p})$. Derivatives of order $m=p+3$ of the modified multiplier
+have $L^1$ norm $O_p(N^{m-p})$ by the derivative estimates in that lemma.
+Thus its Fourier coefficients at $z+Nl$, $0\ne l\in\mathbb Z^2$, are
+$O_p(N^{-p}|l|^{-m})$ by integration by parts. Summing its absolutely
+convergent Fourier series on the frequency mesh shows that precisely those
+coefficients contribute the sampling error.
+
+For \eqref{eq:corner-log}, $\Gamma(z)-\Gamma(z_0)$ for nonzero arguments
+equals the integral from $0$ to $\infty$ of the difference of planar heat
+kernels $(4\pi t)^{-1}\exp(-|z|^2/(4t))$ at $z,z_0$, by direct integration.
+After $D$, the part $0<t<1$ is exponentially small for $|z|\ge 2p+2$.
+For $t\ge1$, Fourier inversion of the Gaussian and integration give the
+multiplier on $\mathbb R^2$
+\[
+    \prod_{\nu=1}^p(\exp(\pm2\pi\mathrm i\xi_{j_\nu})-1)
+           \frac{\exp(-4\pi^2|\xi|^2)}{4\pi^2|\xi|^2}.
+\]
+The integral is absolutely convergent since $p\ge1$. Localize both
+multipliers near zero by the same smooth cutoff supported strictly in the
+frequency square. The tails have coefficients $O_{p,m}(|z|^{-m})$ for every
+$m$ by integration by parts. Near zero the difference has order-$a$
+derivatives bounded by $C_{p,a}|\xi|^{p-a}$, since
+$4\sum\sin^2(\pi\xi_j)=4\pi^2|\xi|^2+O(|\xi|^4)$ with the corresponding
+Taylor derivative bounds. The integral out to $2/|z|$ is $O_p(|z|^{-p-2})$;
+on the complement of a smooth cutoff at this scale integrate by parts
+$p+3$ times. The $L^1$ norm of that derivative is $O_p(|z|)$.
+This proves \eqref{eq:corner-log}.
+
+By \eqref{eq:mirror-green}, write the unnormalized transfer as
+\[
+ g_e(s)-g_e(s')=\frac{2u_i}{\pi r^2}+U(u)+V(u).
+\]
+Here $U$ is the same four-image transfer from $s$ calculated with
+$G_\infty$, minus the displayed main term; $V$ is the remaining error.
+Both $U,V$ are odd in $u_i$ and even in the other coordinate.
+For $a=0,1,2,3$ and every order-$a$ string of unit differences,
+\begin{align*}
+       |D^a U(u)|&\le C r^{-3-a} &&(r\ge 12),\\
+       |D^a V(u)|&\le C n^{-1-a} &&(\|u\|_\infty\le n/3).
+\end{align*}
+Indeed, for $U$ first replace $G_\infty$ by $\Gamma$ using
+\eqref{eq:corner-log} at order $a+1$. The four central differences of
+$\Gamma$ equal minus the sum of the integrals of $\partial_i\Gamma$ on
+the four translated unit segments. Their offsets from $u$ have zero first
+moment, leaving $-4\partial_i\Gamma(u)$ and a second-order Taylor remainder.
+The same reasoning after $a$ differences follows by writing those
+differences as integrals of derivatives. For $V$ apply
+\eqref{eq:corner-alias} at order $a+1$ to the source at $s$, and
+Lemma~\ref{lem:finite-green} to $s'$ since all four images are far away.
+
+We detail the division by $u_i$ because it is not uniform by a raw
+pointwise estimate. Write $x=u_i$, $y$ for the other coordinate.
+For $V$, sum its first differences from $x=0$ to obtain
+$|V/x|\le Cn^{-2}$. Its centred second difference in $x$ vanishes at zero
+and is bounded at $t\ge0$ by $Ctn^{-4}$ by summing third differences.
+Hence the consecutive averages $V(x+1,y)/(x+1)$ and $V(x,y)/x$ of
+forward differences differ by at most $C(x+1)n^{-4}$. In the other
+direction $\Delta_y\Delta_x V$ vanishes at $y=-1/2$ by evenness.
+Sum a third difference from that point and then sum in $x$ to obtain
+$|\Delta_y(V/x)|\le C(y+1)n^{-4}$.
+
+For $U$ the same telescoping from $x=0$ gives the value and the
+$x$-difference estimates when $x<r/2$, since $y$ keeps the radius
+comparable to $r$. The $y$-difference then follows by summing the mixed
+second difference in $x$, giving $O(r^{-5})=O((y+1)r^{-6})$.
+When $x\ge r/2$ use the direct value and first difference estimates for
+$U$ in the quotient for the value and $x$-difference. For the
+$y$-difference sum the second $y$-difference from $-1/2$ using evenness
+and divide by $x$; the radius stays at least $r/2$. All these bounds for
+$U$ extend over a bounded range of radii by increasing the constant.
+Together they prove the lemma.
+\end{proof}
+
+
+\subsection{Resolving the two adjacent walls with one corner stencil}
+\label{sub:corner-proof}
+We use the cross-product rule \eqref{eq:syn}. In this subsection only,
+take $\nabla_e$ in the lower-minus-upper convention of
+Lemma~\ref{lem:corner-kernel}; changing both signs does not affect
+any of the products.
+
+\begin{lemma}[Corner stencil]\label{lem:corner}
+There exist an integer $J_0\ge10$ and an absolute $c>0$ such that,
+for sufficiently large integer $D$ and $n\ge J_0^2 D$, six terminals
+resolve any two distinct branches $e,f$ with midpoints within distance
+$D$ in maximum norm of the same specified corner. For every
+$\tau,\tau'\in[\tau_0,1]$, the maximum gap of their measurements over
+the fifteen terminal pairs is at least
+\[
+                    c\tau_0\min\{D^{-5},\delta^{-3}D^{-6}\}.
+\]
+For a single known loss $\tau_0$, set $\delta=0$; ignore the second
+term whenever $\delta=0$. At the lower left corner the
+terminals are $s=(1/2,1/2)$, its diagonally opposite $s'$, and
+\[
+       a_H,\ a_H^*,\ a_{2H},\ a_{2H}^*,\qquad
+       a_h=(h+1/2,1/2),\quad H=J_0D ,
+\]
+where a star interchanges coordinates.
+\end{lemma}
+\begin{proof}
+Otherwise take a sequence $J_0\to\infty$, $D\to\infty$, $n\ge J_0^2 D$
+of failures with $c=J_0^{-8}$. Write $\gamma$ for the maximum data
+gap and $h=\gamma/\tau_0$, so
+\begin{equation}\label{eq:corner-small}
+                  hH^5\to0,\qquad h\delta^3H^6\to0 .
+\end{equation}
+Below $u=(x,y)$ is a branch midpoint, $r=|u|$ is Euclidean, and
+$\partial_j^2$ denotes the centred second lattice difference.
+Write $K_a=K(\cdot,a)$ and consider the three fields
+\[
+ V_0=K_s-K_{s'},\quad
+ U_2=K_{a_H^*}-K_{a_H},\quad
+ U_4=K_{a_{2H}}+K_{a_{2H}^*}-K_{a_H}-K_{a_H^*}.
+\]
+
+We normalize $U_j$ by bounded real scalars to fields $V_j$ matching
+the following discrete harmonic polynomials up to constants on the first
+three bottom-row sites:
+\[
+     -\frac{x^2-y^2}{2H^2},\qquad
+     -\frac{x^4-6x^2y^2+y^4-x^2-y^2}{4H^4}.
+\]
+Indeed, the fields are harmonic and even across each wall near $s$.
+At $s$, $\partial_x^4 U_2=0$ by antisymmetry and
+$\partial_x^4 U_2=\partial_y^4 U_2$; also $\partial_x^2 U_4=0$ by
+symmetry and harmonicity. Their remaining coefficients satisfy
+\[
+ H^2\partial_x^2 U_2(s)\longrightarrow-4/\pi,\qquad
+ H^4\partial_x^4 U_4(s)\longrightarrow-24(1-2^{-4})/\pi.
+\]
+To check the constants, use \eqref{eq:mirror-green},
+\eqref{eq:corner-alias} and \eqref{eq:corner-log} at order $j$:
+the scaled error from replacing the four images by planar logarithms
+is $O((H/n)^j+H^{-2})$. In coordinates $z=(x+\mathrm i y)/H$ the
+images of $a_{bH}$ approach $b$ and $-b$ twice each. Their logarithmic
+sum, up to a constant, tends smoothly near zero to
+$\frac2\pi\sum_{k\ge1}\operatorname{Re}(z^{2k})/(2k b^{2k})$;
+the swapped source multiplies term $k$ by $(-1)^k$. This proves both
+limits. Matching the two even differences at $s$ suffices by reflection.
+
+The errors after subtracting these polynomials and the respective
+constants have all differences of order $a\le6$ bounded by
+$O(r^{6-a}H^{-6})$. For order six this is Lemma~\ref{lem:finite-green}.
+To start the lower orders, the error vanishes at six consecutive sites
+along the bottom row by reflection. The sixth-difference recurrence
+therefore gives $O(H^{-6})$ on any fixed segment of that row about $s$.
+Reflection in the other axis and the discrete harmonic equation propagate
+the bound to any fixed corner block. Telescope from there in descending
+order of differences to get the assertion.
+
+For a horizontal branch the normalized transfers thus satisfy
+\begin{align}
+ P(u)&=H^2\nabla_e V_2/x=1+E_2(u),\nonumber\\
+ T(u)&=H^4\nabla_e V_4/x=x^2-3y^2-1/4+E_4(u),\label{eq:corner-ratios}\\
+ |E_j(u)|&\le C H^{j-6}r^4,\qquad
+ |\Delta_k E_j(u)|\le C H^{j-6}(u_k+1)r^2.\nonumber
+\end{align}
+Here $\Delta_k$ is a forward difference in coordinate $k$.
+For a vertical branch exchange $x,y$ and negate the leading constant
+in $P$. For the bounds, the unnormalized transfer error is odd in
+the normal coordinate and even in the other. Divide by the normal
+coordinate using the consecutive-average argument of
+Lemma~\ref{lem:corner-kernel}, with first differences of the error
+transfer $O(H^{-6}r^4)$ and third differences $O(H^{-6}r^2)$.
+Finally that lemma gives $C_0(u)=\nabla_e V_0/x=\kappa/r^2+E_0(u)$
+for $r\ge16$, with $\kappa=2/\pi$ and the same convention of exchanging
+coordinates for a vertical branch.
+
+At every fixed horizontal midpoint $C_0$ converges as $n\to\infty$ to
+a positive quantity strictly decreasing in either coordinate. Here are
+details to cover the few innermost lattice sites without adding probes.
+Put $p_j(t)=e^{-2t}\sum_{k\ge0}t^{2k+|j|}/(k!(k+|j|)!)$.
+This is the line heat kernel by its Fourier series. Put
+$U(w)=\sum_\sigma G_\infty(w-\sigma s)$, the limiting corner field up
+to constants by \eqref{eq:corner-alias} and Lemma~\ref{lem:finite-green}.
+The four reflected sources, heat integration, and
+$p_{x-1}-p_{x+1}=x p_x/t$ give
+\[
+  \nabla_e U/x=\int_0^\infty
+                p_x(t)\big(p_{y-1/2}(t)+p_{y+1/2}(t)\big)\,\frac{dt}{t}.
+\]
+Heat integration of the difference is justified by the integrable
+Fourier multiplier bounded near zero by a constant times $|\xi|^{-1}$.
+For $j\ge0$ the differences $p_j-p_{j+1}$ are strictly positive at
+$t>0$: their heat system has nearest-neighbour off-diagonals one and
+diagonal $-2$ except $-3$ at zero; after adding three times the identity
+its exponential series sends the initial mass at zero to a strictly
+positive vector. The transfer assertion follows, as does the vertical
+one by exchange of coordinates. In particular, along our sequence, $C_0\asymp r^{-2}$ throughout the box.
+
+Every cross product above differs by $O(\gamma)$. For either orientation
+both
+$\alpha_e(\tau)(\nabla_e V_0)^2$ and
+$\alpha_e(\tau)|\nabla_e V_0\nabla_e V_2|$ are
+$\gtrsim\tau_0H^{-4}$. The corresponding signed product is positive for a
+horizontal and negative for a vertical edge, so the two must have the
+same orientation. Exchanging axes and negating $V_2$ if necessary, take both horizontal,
+with coordinates $(x,y),(x',y')$, ordered so $x\ge x'$.
+
+The ratios
+\[
+  B=\kappa H^2\frac{\nabla_e V_2}{\nabla_e V_0}
+      =\frac{\kappa P}{C_0},\qquad
+  A=H^2\frac{\nabla_e V_4}{\nabla_e V_2}=\frac{T}{P}
+\]
+are obtained by dividing cross products with the common factor
+$\alpha_e(\tau)\nabla_e V_0$. Thus $B'/B\to1$ and $r'\asymp r$.
+If the radii are bounded, take a subsequence with fixed midpoints.
+Equality of limiting $A$ forces $x^2-x'^2=3(y^2-y'^2)$;
+equality of limiting $B$ then forces identical midpoints by strict
+monotonicity above. We may therefore take $r,r'\to\infty$.
+
+Since $|A|+|A'|=O(r^2)$ and $B\asymp r^2$, direct subtraction of
+ratios using the denominators at $(x,y)$ gives
+\[
+ |A-A'|\le C hH^4r^2/x^2,\qquad
+ |B-B'|\le C hH^2r^4/x^2 .
+\]
+On the other hand the pair $(A,B)$ differs from
+$(x^2-3y^2-1/4,x^2+y^2)$ by errors whose $k$-th unit differences
+are $o(u_k+1)$, uniformly at radii comparable to $r$. This follows by
+the quotient rule from \eqref{eq:corner-ratios} and Lemma~\ref{lem:corner-kernel}:
+the relative error factors for $P$ and $r^2 C_0/\kappa$ have sizes
+$O((r/H)^2+r^{-2})$ and differences
+$O((u_k+1)((r/H)^2+r^{-2})/r^2)$.
+Sum along the two coordinate segments through the coordinatewise
+maximum of the midpoints, so radii remain comparable. Inverting the
+displayed linear map of squared coordinates and absorbing the errors
+gives
+\[
+ J:=|x^2-x'^2|+|y^2-y'^2|
+       \le C h H^4 r^2/x^2,\qquad
+ Jx^2=o(r),\qquad \delta^3 Jx^2=o(1).
+\]
+Here the last two statements use \eqref{eq:corner-small} and $r=O(H)$.
+If $x\gtrsim r$ the first little-oh statement forces $J=0$, impossible
+on this lattice. Hence $x=o(r)$, so $y\asymp r$ and $J=o(r)$ forces
+$y=y'$. Then $x>x'$ and $\delta x=o(1)$, since $J\ge x$.
+
+Finally compare the two measurements synthesized from $V_2$ against
+itself. They are $H^{-4}x^2\alpha_e(\tau)P(u)^2$ and the corresponding
+primed expression. At the lowest loss, Lemma~\ref{lem:depth} gives
+\[
+              x'^2\alpha_f(\tau_0)
+                  \le (x'/x)\,x^2\alpha_e(\tau_0).
+\]
+For known loss there is no change to this comparison. Otherwise,
+$\delta x=o(1)$ implies $\tau_0\to1$, and the factor from
+changing loss from $\tau_0$ to $\tau$ or $\tau'$ is
+$1+O(\delta)$ uniformly, since every intact edge has the three-edge
+detour of a neighbouring square, so $\rho_e\le3/4$.
+Moreover $|P(u)-P(u')|\le CH^{-4}r^2(x^2-x'^2)
+=o((x-x')/x)$ by \eqref{eq:corner-ratios}. The measurement gap
+is therefore $\gtrsim \tau_0 H^{-4}x(x-x')$, contradicting
+\eqref{eq:corner-small}. This completes the proof.
+\end{proof}
+
+
+
+\section{A nonadaptive design at the converse scale}
+\label{sec:assembly}
+We now join the local tests. In particular a small apparent response at
+one location cannot be hidden by a stronger fault elsewhere. This issue
+matters for constants independent of $\tau_0$.
+
+\begin{theorem}[Sparse upper bound]\label{thm:mesh-upper}
+There are absolute constants $\eta_*>0$ and $C<\infty$ with the following
+property. On the unit square mesh with $n\ge2$, for
+$0<\eta=\varepsilon/\tau_0\le\eta_*$, one can choose a fixed collection of
+at most
+\begin{equation}\label{eq:mesh-upper}
+       C\left(1+n^2\eta^{2/3}+n\eta^{1/5}
+                    +n\sqrt\delta\,\eta^{1/6}\right)
+\end{equation}
+effective-resistance measurements that distinguish the healthy grid
+and every single damaged branch, even with arbitrary errors of absolute
+value at most $\varepsilon$ on every measurement.
+Here $\delta=1-\tau_0$ for loss in $[\tau_0,1]$, and $\delta=0$
+for a known loss $\tau_0$. This assumes freedom to site pads in the
+interior as well as on the perimeter.
+\end{theorem}
+
+\begin{proof}
+First fix large integer scales $A\le B\le n$, with $n\ge C_0 A$ for a
+sufficiently large absolute constant. We prove separation
+\begin{equation}\label{eq:targetAB}
+         c\tau_0\min\{ B^{-3}, A^{-5},\delta^{-3} A^{-6}\}
+\end{equation}
+using $O(1+n/A+n^2/B^2)$ pairs. As above omit the last term at
+$\delta=0$. For a midpoint $u$ let $D(u)$ be its distance to the
+nearest wall. Use the scale and normalized signal size
+\[
+ r(u)=\min\{B,\max\{A,D(u)\}\},\qquad
+ s(e)=\frac{1}{r(u_e)}\min\{1,d_e/r(u_e)\}.
+\]
+The scale is 1-Lipschitz and $s(e)\ge\min\{B^{-1},A^{-2}\}$:
+if $D(u_e)\ge A$ then $d_e\ge r(u_e)$.
+
+Cover the edge midpoints by the following target patches. Each has a
+centre $o$ and scale $R$, with $|u_e-o|\le R$ and $r(u_e)\asymp R$
+on its target set.
+\begin{enumerate}
+\item For midpoints within $40A$ of a corner use that corner and $R=40A$.
+\item For the remaining midpoints with $D(u_e)\le A$ take $R=A$ and
+centres along the nearest wall at spacing at most $A$, within $A$
+tangentially of the corresponding midpoints. We need $O(1+n/A)$
+centres and each can be kept at least $12R$ from the other walls.
+\item Elsewhere use dyadic intervals $a\le D(u_e)<2a$ beginning at
+$a=A$ and stopping at the first dyadic $a\ge B$, from which point
+use one last region $D(u_e)\ge a$. In each region take $R=a/64$.
+Cover by axis-parallel squares of side $R$, choosing a target midpoint
+in each occupied square as its centre. All walls are at distance at
+least $12R$. Each strip uses $O(1+n/a)$ centres, by its area after
+thickening by $2R$; their sum is $O(1+n/A)$. The last region uses
+$O(1+n^2/B^2)$.
+\end{enumerate}
+Take the local tests for every patch, covering both candidates whenever
+the second is also within $6R$ of its centre. Use Lemma~\ref{lem:patch}
+or, in a corner, Lemma~\ref{lem:corner} with $D=240A$.
+This is possible with the fixed choice $C_0\ge\max(480,240 J_0^2)$.
+The latter lemma also covers a known loss by taking the uncertainty
+parameter to be zero, as described there. These tests give
+\eqref{eq:targetAB}, with a possibly smaller absolute constant.
+
+To handle distant candidates add the short-shell tests from
+Lemma~\ref{lem:shell}. In an interior patch use scaled linear fields
+in both directions. At a side use the first and second fields of the
+side construction. At a corner use $(x^2-y^2)/(2R^2)$ in local
+coordinates. At a target edge $e$ some resulting field $U$ has
+\begin{equation}\label{eq:s-good}
+                      |\nabla_e U|\ge c_1 s(e)
+\end{equation}
+with an absolute $c_1>0$ for sufficiently small $\theta$.
+Indeed, the ideal difference in the selected direction is $1/R$ in
+the linear case, or $d_e/R^2$ at a normal edge or a corner. In the latter
+cases the error is at most $C\theta d_e/R^2$ by reflection and the
+second-difference bound. Here $R$ and $r(u_e)$ can differ only by
+fixed factors.
+
+For a second edge $f$ at distance $s=|u_f-o|>6R$, the Lipschitz property
+gives $r(u_f)\le C s$. Therefore \eqref{eq:syn-far} gives
+\[
+                     |\nabla_f U|\le C\theta s(f).
+\]
+Compare any two faulty states, calling the one with larger
+$\sqrt{\alpha_e(\tau)}s(e)$ the first. In a patch targeting the first,
+either the local tests apply, or the short-shell self-product in
+\eqref{eq:syn} differs by at least
+$c_1^2\alpha_e(\tau)s(e)^2/2$ after decreasing $\theta$.
+The same conclusion holds against the healthy state directly by
+\eqref{eq:s-good}. Because $\alpha_e(\tau)\ge\tau_0$ and the weights
+have bounded one-norm, this suffices for \eqref{eq:targetAB}.
+Only boundedly many pairs per patch have been used.
+
+Take a sufficiently small absolute $\lambda>0$ and set
+\[
+ B=\left\lfloor\lambda\min(n,\eta^{-1/3})\right\rfloor,\qquad
+ A=\left\lfloor\lambda\min(n,\eta^{-1/5},
+                      \delta^{-1/2}\eta^{-1/6})\right\rfloor .
+\]
+Then $A\le B$, $C_0 A\le n$, and \eqref{eq:targetAB} exceeds
+$2\varepsilon$ for this choice of $\lambda$. For sufficiently large
+$n$ and sufficiently small $\eta_*$ both scales exceed the absolute
+thresholds above. The count reduces to \eqref{eq:mesh-upper}.
+
+For the bounded set of smaller $n$, it suffices to probe across each
+branch. In fact for distinct $e,f$ the matrix of intact interactions
+$M=(b_i^\top L^+ b_j)_{i,j=e,f}$ has least eigenvalue at least $1/8$:
+$L\preceq8I$ and the two incidence columns have Gram matrix at least
+$I$. If $\alpha_e\rho_e\ge\alpha_f\rho_f$ (suppressing the losses),
+the probe across $e$ has gap
+\[
+       \alpha_e\rho_e^2-\alpha_f M_{ef}^2
+            \ge \alpha_e\frac{\rho_e}{\rho_f}\det M
+            \ge c\tau_0.
+\]
+The healthy comparison uses $\alpha_e\rho_e^2$ alone.
+Decreasing $\eta_*$ and increasing $C$ finishes the proof.
+\end{proof}
+
+Theorems~\ref{thm:mesh-lower} and \ref{thm:mesh-upper} give matching
+orders for the minimum number of distinct pads and the minimum
+number of nonadaptive pair readings. These are separately minimized
+budgets; the upper design attains both orders at once. They do not
+give the exact smallest noiseless cardinality asked about in the
+graph problem. The two sides also show why replacing pairwise
+resistance errors by a fixed current error under voltage bias, or
+by an unconstrained number of independent repetitions, would be
+a different question.
+
+
+\section{Exact compression on specified pad layouts}
+\subsection{An exact threshold test for unknown severity}
+Fix a lower allowed fractional loss $\tau_0>0$, and write
+$\gamma_e=\tau_0(1-\rho_e)/(1-\tau_0\rho_e)$.
+Let $a,b\ge0$ be the response vectors at complete opening for two
+faults on the selected probes, and put $\alpha=\gamma_e$, $\beta=\gamma_f$.
+The healthy state is included by using the zero vector with multiplier $1$.
+Coordinates can be divided by arbitrary positive, fixed probe noise scales.
+Then
+\begin{align*}
+\min_{\alpha\le x\le1,\ \beta\le y\le1}\|xa-yb\|_\infty
+=\max\bigg\{&0,\ \max_i(\alpha a_i-b_i),\ \max_i(\beta b_i-a_i),\\
+&\max_{i,j}|a_i b_j-a_j b_i|
+  \max\left\{\frac{\alpha}{b_i+b_j},\frac{\beta}{a_i+a_j}\right\}
+\bigg\},
+\end{align*}
+where terms with zero denominator contribute zero (the numerator then vanishes).
+Indeed the singleton bounds are immediate and eliminating one variable in
+two residuals gives the determinant bounds by the triangle inequality.
+For the converse, let $D$ be the right-hand side. On the lower face $x=\alpha$
+the inequalities $|\alpha a_i-y b_i|\le D$ restrict $y$ to intervals
+$[(\alpha a_i-D)/b_i,(\alpha a_i+D)/b_i]$ when $b_i>0$; zero coefficients
+are harmless by the singleton bounds. The intervals intersect pairwise by
+the determinant bounds and all lower endpoints are at most $1$.
+Thus this face fails only if some $\beta b_i-\alpha a_i>D$.
+Symmetrically the other lower face fails only if some
+$\alpha a_j-\beta b_j>D$. These two strict inequalities cannot coexist:
+multiply them by $b_j,b_i$ and add to contradict the determinant bound.
+In particular each positive distance has a witness of at most two probes.
+
+For strict separation above a specified $d\ge0$, there is an ordinary
+finite hitting-set formulation, not a severity discretization. For either
+lower face, intersect each probe's interval of residual at most $d$ with
+the allowed multiplier interval. Include as test points the lower allowed
+multiplier and all left endpoints of nonempty clipped intervals for candidate
+probes. At each test point require a selected probe with residual strictly
+greater than $d$. Necessity is immediate. Conversely, any collision with
+residual at most $d$ can be scaled toward zero until it lies on a lower face;
+the selected intervals there have nonempty intersection, whose left endpoint
+is one of the test points. This proves sufficiency. With $M$ candidate probes
+and $N$ states, there are at most $2(M+1)\binom{N}{2}$ covering rows.
+For binary selection variables $z_{uv}$ and pad indicators $p_u$, enforce
+$z_{uv}\le p_u,p_v$ and the two cardinality budgets separately.
+These constraints may be generated lazily: a violating setting yields one
+necessary covering inequality. Alternatively an inclusion-minimal family of
+such inequalities admits ordinary set-cover algorithms when pads are fixed.
+When $\tau_0=1$ the intervals collapse to points and one row per state pair
+suffices.
+\subsection{Lossless probe subsets at fixed pads}
+\label{sec:sparse-certificates}
+Consider the unit grid, the intact state and all single-bond losses with
+$\tau_0=1/2$. Write $p=4n-4$. We compare three lists of $p$ allowed sites:
+the perimeter, the augmented square grid and the farthest-point list
+(\texttt{rim}, \texttt{sq+}, \texttt{far}, respectively, in the data).
+The underlying sites are part of each certificate. We do not assert
+that they are optimal among all lists of $p$ sites.
+
+\begin{proposition}[Finite, computer-assisted]\label{prop:lossless}
+For each $n\in\{7,8,10,16,32\}$ and each of the three specified pad lists,
+there is a set of at most $p$ distinct resistance probes having exactly
+the same worst-case separation as all $\binom p2$ probes. The separate $2p$-probe designs included in the data attain this optimum as well.
+\end{proposition}
+
+For example, at $n=32$ the all-probe margins are, to six significant digits,
+$6.53038\,10^{-5}$, $5.16099\,10^{-4}$ and $4.12290\,10^{-4}$, respectively.
+The first $37$, $112$ and $95$ entries of the corresponding $p$-probe
+certificates already attain these values, instead of all $7626$ pairs.
+These are sufficient counts, not lower bounds on the number required.
+As a direct control use a common reference at the noncorner top site
+nearest the top midpoint (breaking ties to the left), all $p-1$ pairs
+from that site and the main diagonal for an equal total of $p$ probes.
+Its corresponding margins at $n=32$ are $2.20188\,10^{-5}$,
+$6.67524\,10^{-6}$ and $2.73924\,10^{-6}$. These compare one prescribed
+reference convention, not the best star. The control is strictly below
+the optimum in each of the fifteen instances. The margin concerns
+bounded errors in changes of unit-current resistance readings; it is not
+a ranking of statistical accuracy under a different loss function.
+
+\begin{proof}[Verification of Proposition~\ref{prop:lossless}]
+The certificates \texttt{pairs1.jsonl} and \texttt{pairs2.jsonl} contain the
+sites, ordered probes, sufficient prefix length and an upper-bound witness.
+The checker \texttt{verify\_mesh.py} uses integer arithmetic and rational
+comparisons. It solves the unit grid by propagating the discrete Poisson
+equation row by row, grounding the first site and solving the remaining
+$n-1$ boundary equations. Independently of how this solve is performed,
+for every oriented edge incidence $b_e$ it verifies the entire system
+$Lw_e=D b_e$ by summing currents at every vertex, with common positive
+integer $D$. Set $r_e=b_e^\top w_e$. For probe $(u,v)$ the change is
+the integer $A_{e,uv}=(w_e(u)-w_e(v))^2$ times a common multiplier for
+edge $e$, ranging over
+\[
+ [1/L_e,1/U_e],\qquad
+ L_e=D(2D-r_e),\quad U_e=D(D-r_e).
+\]
+This follows immediately from rank-one inversion.
+
+First, on \emph{all} pad pairs, the listed two states have feasible
+multipliers producing distance at most a rational $d$. The checker
+constructs $d$ by the two-probe formula and independently checks the
+intersection of the closed multiplier intervals. For the healthy witness
+only the largest entry at the minimum loss is needed. This proves the
+upper bound on any subset. On the selected prefix, each fault is at
+least $d$ from healthy. For each pair of faults the checker excludes
+residuals strictly below $d$ by testing the two lower faces with open
+intervals, including the zero-coefficient cases. To skip easy pairs it
+rounds the minimum response minus $d$ down and the other maximum response
+up on a common dyadic grid, using integer division only; any inconclusive
+comparison goes to the full interval test. This proves the matching lower
+bound. The direct comparison \texttt{check\_control.py} tests the same
+conditions on the prescribed star-plus-diagonal lists.
+\end{proof}
+
+\paragraph{Finding the certificates.}
+The search is not a proof of optimality. Starting with the $p$-probe
+geometric stencil, it targets a threshold just below the all-probe margin.
+For each still compatible pair on a lower face, the surviving ratios are
+an interval. If a single new probe excludes that interval, add a covering
+constraint over all such probes. Otherwise request cuts at both endpoints;
+this second rule may require multiple passes. Greedily select probes,
+giving more weight to smaller covering sets, and repeat. The $2p$ list
+is completed with unused stencil probes. For $p$ probes we remove
+redundant blocks recursively, testing feasibility after each deletion.
+For the farthest-point lists at $n=7,8$ we instead sweep the face
+interval endpoints, discard dominated covering constraints and search
+by exchanges at fixed cardinality. No measurements from the noisy
+experiments enter these choices. Candidate generation uses floating
+point; none of its tolerances enter the exact certificates.
+
+
+
+\section*{Scope and acknowledgment}
+The asymptotic upper bound uses absolute constants and proves a
+measurement order, not the best finite placement rule. The exact
+finite computations fix the accessible pads in advance, and do not
+optimize over all pad layouts. The assertions relying on integer
+verification are explicitly marked. There is no hardware validation
+or formal proof assistant verification of this paper.
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Boundary} E.~Choudhary, Boundary diagnosis of resistive meshes:
+sharp noise scales for one and two damaged bonds, 2026.
+\href{https://github.com/evch40/Math-Research/blob/941f09e682a2e677daccfe53fa94bc74c80298ec/resistive-mesh/Boundary.pdf}{Archived preprint, commit 941f09e6}.
+\bibitem{Erickson} J.~Erickson, Tutte's spring embedding theorem,
+\href{https://jeffe.cs.illinois.edu/teaching/comptop/2023/notes/12-spring-embedding.pdf}{lecture notes, Chapter 12}.
+\bibitem{FB} B.~Fiedorowicz and A.~Basu, Identifying faulty edges in
+resistive electrical networks,
+\href{https://arxiv.org/abs/2512.23527v3}{arXiv:2512.23527v3} (2026).
+\bibitem{Shin} K.-J.~Shin et al., Two-dimensional crack monitoring in
+concrete structures using conductive grid patterns and inverse analysis:
+theoretical investigation, \emph{Int. J. Concrete Structures and Materials}
+\textbf{20} (2026), 92.
+\href{https://doi.org/10.1186/s40069-026-00955-9}{doi:10.1186/s40069-026-00955-9}.
+\bibitem{Tutte} W.~T.~Tutte, How to draw a graph, \emph{Proc. London
+Math. Soc.} (3) \textbf{13} (1963), 743--767.
+\href{https://doi.org/10.1112/plms/s3-13.1.743}{doi:10.1112/plms/s3-13.1.743}.
+\end{thebibliography}
+\end{document}

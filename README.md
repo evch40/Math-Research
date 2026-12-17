@@ -9,6 +9,8 @@ For an ideal square resistor grid with unknown loss magnitude, one programmable 
 
 [Paper](resistive-mesh/Boundary.pdf) · [Simulation](resistive-mesh/simulation/SingleReadout.md) · [Supporting Lean checks](resistive-mesh/Lean/)
 
+The separate [two-terminal probe study](resistive-mesh/Sparse.pdf) gives exact contact counts, sharp noise-dependent measurement orders and [finite replay certificates](resistive-mesh/probes/).
+
 ## [Sharp cost ratios for greedy Kirchhoff-index augmentation](kirchhoff/)
 
 For a fixed number of new unit links, how far can the network chosen by greedy resistance minimization be from optimal? The worst-case cost factor grows as $n^{1/4}$ for two links and $\sqrt n$ for every fixed budget of three or more. The notes prove these rates, characterize the bounded-degree tree case, and resolve Conjecture 1 of [Balić (2026)](https://arxiv.org/abs/2612.14559).

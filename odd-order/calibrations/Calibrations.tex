@@ -1,0 +1,279 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.1in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Calibrating signed distance profiles in graphs of large odd girth},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\og}{\operatorname{og}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title[Calibrating signed distance profiles]{Calibrating signed distance profiles in graphs of large odd girth}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\subjclass[2020]{05C15, 05C35, 05C38, 05C60}
+\keywords{Odd girth, chromatic number, antipodal paths, metric embedding, graph homomorphism}
+\begin{document}
+\begin{abstract}
+A four-chromatic graph of odd girth at least $2k+1$ has at least $(1.0205-o(1))k^2$ vertices. More generally, if a graph of that odd girth admits no homomorphism to $C_{2\ell+1}$, the same lower bound applies to $\ell$ times its order, uniformly for $1\le\ell\le k$. We prove a variational bound by applying Menger's theorem separately to several nonlinear functions of a signed distance profile, with a joint budget on their derivatives. Integer certificates for piecewise affine functions in four and five variables yield the numerical constant. The finite check uses only integer arithmetic and comparisons of fractions.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Statement}
+
+Write $\og(G)$ for the length of a shortest odd cycle of a finite simple graph, or infinity if none exists. Denote the existence of a graph homomorphism by an arrow. We prove the following computer-assisted estimate.
+
+\begin{theorem}\label{main}
+Let $1\le\ell\le k$ be integers. If $\og(G)\ge2k+1$ and $G\nrightarrow C_{2\ell+1}$, then
+\[
+          \ell\,|V(G)|\ \ge\ \left(1.0205-\frac{128}{\sqrt{k}}\right)k^2 .
+\]
+In particular if $k\ge10^{11}$ and $\chi(G)\ge4$, then $\og(G)\ge2k+1$ implies $|V(G)|>1.02 k^2$.
+\end{theorem}
+
+The last assertion takes $\ell=1$. For the problem of Ngoc and Tuza~\cite{NT}, Nilli~\cite{Nilli} gave a quadratic estimate, and Jiang~\cite{Jiang} showed that $\chi(G)\ge4$ implies $\og(G)\le 2\sqrt{|V(G)|}+3$. The theorem gives an asymptotic upper coefficient of $2/\sqrt{1.0205}$ in place of $2$. This is not the conjectured $\sqrt{2}$ from the generalized Mycielski construction; see~\cite{ES,NPW}. The more general target is the minimum order question of Beaudou, Foucaud and Naserasr~\cite{BFN}. The basic lower bound $\ell |V(G)|\ge k^2+k+1$ is given in~\cite{Order}. A first strict asymptotic improvement appeared in~\cite{Gap}. The bound in~\cite{Anti} has coefficient $1.0002$ for $k/\ell\ge2000$.
+
+Our point of departure is the antipodal packing lemma of~\cite{Anti}, motivated in turn by discrete filling arguments~\cite{BW}. The new step is to choose several packings with independently signed terminals. Each pays for the increase of one potential along its paths. A joint derivative bound lets a single vertex contribute more in one packing if it contributes correspondingly less in others. The proof reduces to constructing functions on a signed difference polytope. We include the reduction with its quantitative error and explain how the supplied certificates verify the finite inequalities, independently of the optimization used to find them.
+
+\section{A circle in a transversal}
+
+We recall the needed arguments from~\cite{Gap,Anti}, taking care that $\ell/k$ need not tend to zero. It suffices to consider a connected component not mapping to the target. Put
+\[
+       n=|V(G)|,\qquad \gamma=1/(2k),\qquad q=\ell\gamma,\qquad
+       B=4q\gamma n=\ell n/k^2.
+\]
+Assume $B\le1.03$, since otherwise there is nothing to prove. Give each edge length $\gamma$.
+
+Let $S$ be a minimum vertex set whose deletion leaves a bipartite graph, and put $U=V(G)\setminus S$. A chain in $S$ is a cyclic sequence of distinct vertices linked by chosen walks of at most $2\ell$ edges each, of odd total number of edges. Links need not be internally disjoint.
+
+\begin{lemma}\label{chain}
+There is a chain in $S$.
+\end{lemma}
+\begin{proof}
+In its absence, label the members of $S$ by two bits so that each possible link has parity equal to the difference of its endpoint bits. Indeed, a conflict in propagating bits would give a closed sequence of links of odd parity. A shortest such sequence has distinct cyclic junctions. Write $S_0,S_1$ for the classes, colour $U$ red and blue, and let $T$ consist of $S_0$ together with all red neighbours of $S_1$. Then $G-T$ is bipartite by giving $S_1$ the red colour.
+
+No odd walk with at most $2\ell-1$ edges joins two members of $T$. Otherwise extend each endpoint outside $S_0$ by an edge to $S_1$. The bit rule fails unless the extended walk has $2\ell+1$ edges. In that case both original endpoints were red, so there was an internal visit to $S$; split there and apply the rule twice.
+
+Give $T$ label zero. With $b$ a proper bit colouring of $G-T$, give each remaining vertex the label $(-1)^{d+b}d$ modulo $2\ell+1$, where $d$ is its distance in edges to $T$ capped at $\ell$, also for unreachable vertices. No two adjacent vertices have equal $d<\ell$ by the odd-walk condition. At level $\ell$ opposite signs give adjacent residues. Across unequal levels the signs agree unless one vertex has label zero, so all edges map to edges. This is a contradiction.
+\end{proof}
+
+Choose a chain with vertex set $A$ and let $L=2q|A|$. Its concatenated walk gives $L\ge1+\gamma$ since every odd closed walk contains an odd cycle. In the bipartite double cover $\widetilde G$ each edge of $G$ lifts to two edges between opposite bits. Use the same lengths, allow points inside edges, and denote bit reversal by a bar. This cover is connected since $G$ is connected and not bipartite. Every vertex $x$ of the cover satisfies $d(x,\bar x)\ge 1+\gamma$ for its distance $d$. Lift the chosen chain successively, traversing each link at constant speed in time $2q$. This gives a path $p:\R\to\widetilde G$ with
+\[
+        p_{a+L}=\bar p_a,\qquad d(p_a,p_b)\le |a-b|.
+\]
+At $a\in2q\Z$ the images give the two copies of every member of $A$, once each per period $2L$. Fix one lift of $U$ according to a proper bit colouring.
+
+\begin{lemma}[Signed packing]\label{pack}
+Choose either copy of each member of $A$ independently. There are $|A|$ pairwise vertex-disjoint paths from the chosen copies to the opposite copies, with internal vertices in the fixed lift of $U$.
+\end{lemma}
+\begin{proof}
+Restrict the cover to the two copies of $A$ and the fixed lift of $U$. If the packing fails, a separator of size less than $|A|$ exists by Menger's theorem, allowing terminals in the separator. In $G$ delete its projections and $S\setminus A$. In the remaining restricted cover use the bit colours in components meeting a surviving chosen copy and flipped colours in all other components. The two copies of each retained terminal now have equal colour, and each retained original edge has a surviving lift. This gives a proper bit colouring after deleting fewer than $|S|$ vertices, a contradiction. The full packing uses all terminals as endpoints.
+\end{proof}
+
+\begin{lemma}\label{length}
+We have $1<L<2$.
+\end{lemma}
+\begin{proof}
+For $x\in A$ let $s_x(r)$ be $q$ times the number of members of $S$ at distance at most $r$ from $x$ in $G$. For $0\le r<1/2$ the parameter arc about $x$ gives
+\[
+                s_x(r)\ge b(r)=q(1+2\fl{r/(2q)}).
+\]
+At graph distance $j\gamma$, $1\le j\le k$, there are at least $s_x((j-1)\gamma)/q$ vertices of $U$ of each bit. Indeed replace the members of $S$ in the ball of radius $(j-1)\gamma$ by the vertices of $U$ of a given bit at distance $j\gamma$. The remainder can be coloured by using distance parity in the ball with last layer of the given bit, retaining the colouring outside. No edge lies within a level in the ball, as that would close an odd walk of fewer than $2k+1$ edges. Now use minimality of $S$.
+
+Thus $2\int_0^{1/2}s_x(r)\,dr\le q\gamma n\le1.03/4$. On each grid interval of length $2q$, $b$ takes the midpoint value almost everywhere. Hence $\int_0^u b(r)\,dr\ge u^2/2$ for every $u\ge0$, including an incomplete last interval. In particular
+\[
+             \int_0^{1/2}(s_x(r)-b(r))\,dr\le0.03/8 .
+\]
+For $y\in A$ at circular distance $\rho$ from $x$ on the parameter circle of length $L$, put $R=\min(\rho,1/2)$ and let $d_0$ be their graph distance. If $d_0<R$, then at radii $d_0<r<R$ the open arc about $y$ of radius $\min(r-d_0,R-r)$ contributes extra vertices distinct from the arc counted by $b(r)$. The centre $y$ itself is a grid point. Thus the extra contribution integrates to at least
+\[
+        2\int_0^{(R-d_0)/2} b(s)\,ds\ \ge\ (R-d_0)^2/4 .
+\]
+Consequently $d_0\ge R-1/8$.
+
+Choose the terminals in Lemma~\ref{pack} from a half-open parameter interval of length $L$. In coordinates $a,b\in[0,L)$ relative to its left end, a path from the terminal at $a$ to the opposite copy of the terminal at $b$ has length at least
+\[
+         w(a)+w(b)-1/8,\qquad w(a)=\min(a,L-a,1/4).
+\]
+For $|a-b|\le1/2$ use the distance to the opposite copy. Otherwise project to $G$ and use $w(a)+w(b)\le\min(1/2,L-|a-b|)$. Multiply the sum of path lengths by $q$ and average the left end uniformly over one grid interval. Disjointness gives
+\[
+      1.03/4\ \ge\ q\gamma (|U|+|A|)\ \ge\
+      \int_0^L w(a)\,da-L/16=3L/16-1/16 ,
+\]
+which implies $L<2$.
+\end{proof}
+\section{A joint derivative bound}
+
+Let $m\ge2$ be an integer, $N$ a positive even integer, and put $P=mN$, $\omega=P/L$, $h=\omega/2$. Work on the polytope
+\[
+       K=\{x\in\R^m: |x_{i+1}-x_i|\le N\quad (0\le i<m)\},
+                   \qquad x_{i+m}=-x_i.
+\]
+Here and below a vector has indices $0,\ldots,m-1$ and is extended by the indicated rule. Thus $\norm{x}_\infty\le P/2$. Let $T$ be the signed shift $(Tx)_i=x_{i+1}$ and $D$ the reversal $(Dx)_i=x_{-i}$. For each $t\in\R$ and vertex $z$ of the cover form the signed distance profile
+\[
+ X_i(z)=\frac{\omega}{2}
+  \left(d(z,\bar p_{t+iL/m})-d(z,p_{t+iL/m})\right)\qquad (0\le i<m).
+\]
+The Lipschitz property of $p$ gives $X(z)\in K$. Moreover $X(\bar z)=-X(z)$, and across each edge the profile changes by at most $\omega\gamma$ in supremum norm.
+
+A \emph{calibration} consists of $0\le\lambda\le1$ and a continuous piecewise affine map $F:K\to\R^m$ commuting with $T,D$, with finitely many pieces and
+\begin{equation}\label{budget}
+           \sum_{i=0}^{m-1}\norm{\nabla F_i(x)}_1\le m(1-\lambda)
+\end{equation}
+on each full-dimensional piece. In particular $F$ is odd since $T^m=-I$. Write
+\[
+           \Phi(x)=\norm{F(x)}_1+\lambda\norm{x}_1 .
+\]
+For $0\le s\le N/2$, call $x\in K$ admissible at $(h,s)$ when
+\begin{equation}\label{contact}
+  h-|s-iN|\le x_i\le P-h-|s-iN|\qquad (0\le i<m).
+\end{equation}
+Suppose $Z(h,s)$ is a bounded measurable lower bound on $\Phi(x)$ for all such $x$, with exceptions in $s$ of measure zero allowed for each fixed $h$. Put
+\[
+                   J(h)=2\int_0^{N/2} Z(h,s)\,ds .
+\]
+
+\begin{lemma}[Calibration inequality]\label{variational}
+For every $0<\delta<1$ we have
+\begin{equation}\label{var}
+          \frac{J(h)}{h^2}
+          \ \le\ B\left(1+\frac{4m^3\gamma}{\delta}\right)
+                   +4L^2\delta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First smooth the potentials at the scale of the graph edges. Put $r=\delta N/4$ and let $F^*$ be the average of $F((1-\delta)x+u)$ over the cube $\norm{u}_\infty\le r$, as a function of $x$. All arguments are strictly inside $K$, even for $x$ in a neighbourhood of $K$. The resulting map is odd and continuously differentiable. Indeed its derivatives are averages of the corresponding piecewise constant derivatives multiplied by $1-\delta$, by bounded difference quotients and integration. The averages are continuous by translation of the cube. They still obey~\eqref{budget}. Since $F$ is $m$-Lipschitz from supremum norm to $\ell^1$ by~\eqref{budget}, integrating on a segment and using continuity at faces gives
+\[
+              \norm{F^*(x)-F(x)}_1\le m\delta P .
+\]
+
+For a cover vertex $z$ let $c_i(z)$ be the supremum of $\norm{\nabla F_i^*}_1$ over $K$ within supremum distance $\omega\gamma$ of $X(z)$. Two averaging cubes with centres this close differ by a symmetric difference of relative volume at most $m\omega\gamma/r$, by moving one coordinate at a time. Each derivative row before averaging has norm at most $m$. It follows that
+\[
+       c_i(z)=c_i(\bar z),\qquad
+       \sum_i c_i(z)\le m(1-\lambda)+m^3\omega\gamma/r.
+\]
+On an edge $zz'$ the change in $F_i^*(X)$ is bounded in absolute value by $\omega\gamma(c_i(z)+c_i(z'))/2$, using the segment between the profiles.
+
+For each $i$ separately choose from each terminal pair the lift where $F_i^*(X)$ is nonnegative and use Lemma~\ref{pack}. The sum of the potential drops along the resulting paths is twice the sum of the absolute terminal values, with one value per pair. Assign half the above edge cost to each end, using its own $c_i$. Each internal vertex is used at most once, and both copies of a terminal together cost at most the contribution of one vertex. Apply the same argument separately to $\lambda X_i$ with constant cost coefficient $\lambda$; its choice of signs may be different. Write $X(a)$ for the profile at either copy of $a\in A$ and sum over $i$. We obtain
+\begin{align*}
+ 2q\sum_{a\in A}\big(\Phi(X(a))-m\delta P\big)
+ &\le q\gamma\omega (|U|+|A|)\big(m+m^3\omega\gamma/r\big)\\
+ &\le \frac{B\omega m}{4}\left(1+\frac{4m^3\gamma}{\delta}\right),
+\end{align*}
+using $\omega\le mN$.
+
+It remains to average in $t$. Fix a lift $p_a$ of a terminal, now writing $a$ for its grid parameter. As $t$ varies uniformly over a period of length $L$, the offset $s=\omega(a-t)$ is uniform modulo $P$. For an offset in $[0,N/2]$ the terminal profile obeys~\eqref{contact}. In fact the distances from $p_a$ to $p_{t+iL/m}$ and its opposite are at most $|s-iN|/\omega$ and $(P-|s-iN|)/\omega$, respectively. Their sum is at least $1$ by applying the covering involution to one of the two paths. Subtraction gives~\eqref{contact}. For other offsets shift indices and, if necessary, reverse them to bring the offset into $[0,N/2]$, using $p_{a+L}=\bar p_a$. This does not change $\Phi$, by equivariance. Thus its mean at each terminal is at least $J(h)/N$. Since $2q|A|=L$, averaging and rearranging gives~\eqref{var}.
+\end{proof}
+
+\section{Integer certificates}
+
+We describe the finite check yielding the following lemma. The files accompanying the paper contain the values of the potentials, not just a program to search for them.
+
+\begin{lemma}\label{cert}
+For each $1\le L\le2$ there are $m\le5$, $N$, a calibration and a lower bound as in Section~3 with
+\[
+                         J(h)\ge 1.0205\,h^2,\qquad h=mN/(2L).
+\]
+\end{lemma}
+
+Given the lemma, Theorem~\ref{main} follows at once. For $k\le16$ the estimate is trivial. Otherwise take $\delta=4/\sqrt{k}$. Then Lemmas~\ref{length} and~\ref{variational} give
+\[
+       1.0205\le B(1+62.5/\sqrt{k})+64/\sqrt{k}.
+\]
+Rearranging, or using $(1+x)^{-1}\ge1-x$ for $x\ge0$, gives $B\ge 1.0205-128/\sqrt{k}$.
+
+\subsection{Interpolation by flags}
+
+Use the following triangulation of Euclidean space, in any number of variables. In each unit cube begin at its all-even corner. Move one coordinate at a time to its odd endpoint, in any order, ending at the all-odd corner. The vertices visited by such a \emph{flag} span a simplex. Indeed, the offsets measured from the even endpoints, as nonnegative numbers in $[0,1]$, occur in decreasing order on that simplex. Sorting the offsets gives the triangulation. Its restrictions to common faces agree, and deleting coordinates projects a simplex into a simplex of the same triangulation in lower dimension.
+
+All coordinate walls at integers, and all walls $x_i\pm x_j=2a$ at even integers $2a$, are unions of faces. For the second assertion write each coordinate as an even endpoint plus a signed offset. The sum or difference of two signed offsets cannot cross an even integer except at a tie or on a face of the cube. Thus $K$ is a union of simplices.
+
+A certificate supplies $F_0$ at the integer nodes of $K$ up to oddness and reversal. Set $F_i(x)=F_0(T^i x)$ at the nodes and extend affinely on the simplices. The symmetries preserve the triangulation, so $F$ commutes with $T$ and $D$. On a simplex the left side of~\eqref{budget} is the sum of $\norm{F(v)-F(u)}_1$ over successive steps $u\to v$ of the flag. Each step changes one coordinate by $\pm1$, giving the corresponding column of the derivative up to sign. To check all flags it suffices to bound the longest directed path with those weights, permitting one coordinate to go from even to odd at each step. This is an acyclic calculation in order of increasing number of odd coordinates.
+
+\subsection{Lower supports}
+
+Change variables in~\eqref{contact} to $u=h+s$ and $v=h-s$. The constraints become
+\begin{equation}\label{walls}
+       v\le x_0\le P-u,\qquad
+       u\le x_i+iN\le P-v\quad(1\le i<m).
+\end{equation}
+These are again walls of the flag triangulation, now in the joint variables $(x,u,v)$. The region $0\le u-v\le N$, $u+v\le P$ also has this property. For the interior of each unit square in the $(u,v)$-plane choose signs
+\[
+ \sigma_i=
+ \begin{cases}
+  1 & |s-iN|<h,\\
+ -1 & |s-iN|>P-h,\\
+  0 & \text{otherwise}.
+ \end{cases}
+\]
+Here only the indicated region is used. The signs are constant there in each open square because the thresholds are coordinate walls in $u,v$. Both signs at a common edge may be treated by one-sided limits.
+
+At each integer corner $(j,k)$ of a triangle being used, compute
+\[
+       Z_{jk}(\sigma)=\min_x
+       \left(\sum_i\sigma_i F_i(x)+\lambda\sum_i |x_i|\right)
+\]
+over integer nodes $x\in K$ satisfying~\eqref{walls} with $u=j,v=k$. Interpolate these three values affinely over the triangle to define $Z(h,s)$. This is a valid lower bound: any admissible $(x,u,v)$ is a convex combination of integer vertices of a common joint flag simplex satisfying all the constraints. Its projection onto $(u,v)$ lies in one triangle, and the signed expression being minimized is affine on that simplex, since the signs of the coordinates of $x$ are fixed there. Thus this expression is at least the interpolated lower bound; it is itself at most $\Phi(x)$. For fixed $h$ the square boundaries affect only finitely many $s$.
+
+\subsection{Exact integration}
+
+On each half-unit interval of $h$ with endpoints in $\tfrac12\Z$, $J(h)$ is a polynomial of degree at most two. Indeed the integration line $(h+s,h-s)$ crosses walls at $s\in\Z\pm h$ or $s\in\Z$; the other diagonal walls have $h$ integral. The order of these breakpoints is fixed between consecutive half-integers. Integrating affine functions between affine endpoints proves the assertion on the open interval. At its endpoints the same formula holds by continuity of the integral: the only jumps can be on coordinate walls, and the two triangular formulas agree across the diagonal of each square.
+
+For $h=j/4$, $j$ integral, all breakpoints are multiples of $1/4$. Hence midpoint quadrature at $s=(2i+1)/8$, $0\le i<2N$, gives the exact value. At such a sample write $a,b$ for the offsets of $u,v$ from their even endpoints. The interpolation weights are $1-\max(a,b)$ at the even corner, $\min(a,b)$ at the odd corner, and $|a-b|$ at the corner reached by moving the coordinate with the larger offset first. These weights are multiples of $1/8$.
+
+Let $M$ be the common integer denominator for $F$ and $\lambda$ in one file. The program computes $I_j=16M J(j/4)$ using integers. For every even $j$ in the range with $j+2$ still in range, it bounds $J(h)/h^2$ below throughout $[j/4,(j+2)/4]$ by the minimum of
+\[
+ \frac{I_j}{M j^2},\qquad
+ \frac{4I_{j+1}-I_j-I_{j+2}}{2M j(j+2)},\qquad
+ \frac{I_{j+2}}{M(j+2)^2}.
+\]
+These are the ratios of corresponding coefficients in the degree-two Bernstein basis on that interval. Indeed the middle coefficient of a quadratic is twice its midpoint value minus half the sum of its endpoint values. The basis functions are nonnegative and all denominator coefficients are positive.
+
+\subsection{Reproduction}
+
+Each file \texttt{chart-$m$-$N$-$a$-$b$.txt} covers $a/2\le h\le b/2$, equivalently $P/b\le L\le P/a$. Its first six entries are $m,N,a,b,M,M\lambda$. The remaining integers are $MF_0$ at the lexicographically least representatives under reversal and negation, listed in increasing order. The nodes themselves are generated by taking all $m$ integer successive differences in $[-N,N]$ with even sum. Their sum equals $-2x_0$, so this is a bijection.
+
+The only required program is \texttt{verify.py} with standard Python 3. Run it on these four files:
+\begin{verbatim}
+python3 verify.py chart-4-4-8-12.txt chart-4-4-12-14.txt \
+                  chart-4-6-21-22.txt chart-5-4-18-20.txt
+\end{verbatim}
+There are $3281$, $3281$, $14281$, $29525$ nodes, respectively. The ranges in $L$ cover $[1,2]$. In the same order the certified lower ratios exceed $1.0254$, $1.0271$, $1.0284$ and $1.0209$. This proves Lemma~\ref{cert}.
+
+For clarity, one can find certificates by maximizing a common bound on the Bernstein ratios in a linear program. Impose the directed path constraints by a scalar potential on the nodes taking values between $0$ and $m(1-\lambda)$, with increase along each step at least the sum of absolute differences on that step. Introduce the corner bounds as variables subject to all their defining upper inequalities, and impose nonnegativity on $\lambda$. We rounded numerical solutions to integers with a small extra allowance in the denominator. Neither feasibility of a floating-point solution nor optimality of any certificate is assumed.
+
+\section*{Acknowledgement}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{99}
+\bibitem{BFN}
+L. Beaudou, F. Foucaud and R. Naserasr, \emph{Smallest $C_{2\ell+1}$-critical graphs of odd-girth $2k+1$}, Discrete Appl. Math. \textbf{319} (2022), 564--575.
+\bibitem{BW}
+J. Briggs and C. Wells, \emph{A discrete view of Gromov's filling area conjecture}, \href{https://arxiv.org/abs/2602.17859}{arXiv:2602.17859}, 2026.
+\bibitem{Order}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/6d7fe7f80c421922cda30b57fbd80c58d9ce1c19/odd-order/OddOrder.pdf}{\emph{The minimum order of an odd-cycle obstruction}}, research note, 2026.
+\bibitem{Gap}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/964b8c2e002e9cf9b4fce2d8d712958d41395b04/odd-order/StrictGap.pdf}{\emph{A strict improvement for short odd cycles in four-chromatic graphs}}, research note, 2026.
+\bibitem{Anti}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/f8637be603ad30baa34c84fd945936bb7da3915d/odd-order/Antipodal.pdf}{\emph{Antipodal path packings and short odd cycles}}, research note, 2026.
+\bibitem{ES}
+L. Esperet and M. Stehl\'{\i}k, \emph{The width of quadrangulations of the projective plane}, J. Graph Theory \textbf{89} (2018), no.~1, 76--88.
+\bibitem{Jiang}
+T. Jiang, \emph{Small odd cycles in $4$-chromatic graphs}, J. Graph Theory \textbf{37} (2001), no.~2, 115--117.
+\href{https://doi.org/10.1002/jgt.1006}{doi:10.1002/jgt.1006}.
+\bibitem{NPW}
+R. Naserasr, C. Pujol and L. Wang, \emph{Winding number and circular coloring}, \href{https://arxiv.org/abs/2606.25644}{arXiv:2606.25644}, 2026.
+\bibitem{NT}
+N. V. Ngoc and Zs. Tuza, \emph{$4$-chromatic graphs with large odd girth},
+Discrete Math. \textbf{138} (1995), 387--392.
+\bibitem{Nilli}
+A. Nilli, \emph{Short odd cycles in $4$-chromatic graphs}, J. Graph Theory \textbf{31} (1999), no.~2, 145--147.
+\end{thebibliography}
+\end{document}

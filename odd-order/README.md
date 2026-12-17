@@ -32,6 +32,27 @@ Lean verifies this estimate using a grid of paired prefixes. For a second constr
 
 ## Short odd cycles and critical graphs
 
+**[Calibrating signed distance profiles in graphs of large odd girth](calibrations/Calibrations.pdf)** · [LaTeX](calibrations/Calibrations.tex) · [Certificates](calibrations/) · [Verifier](calibrations/verify.py)
+
+The stronger uniform estimate, for all integers $1\le\ell\le k$, is
+
+$
+\ell\,\eta(k,C_{2\ell+1})\ \ge\ \left(1.0205-\frac{128}{\sqrt{k}}\right)k^2.
+$
+
+In particular, for graphs with chromatic number at least four and odd girth at least $2k+1$, the order exceeds $1.02\,k^2$ when $k\ge10^{11}$. The explicit error term matters for smaller $k$, where the earlier bounds below may be stronger. This improves the leading coefficient in [Jiang’s bound](https://doi.org/10.1002/jgt.1006), without determining the optimum.
+
+The argument packs paths independently for several functions of signed distances, with a common bound on their derivatives. The paper proves the reduction to a finite check. The supplied integers encode piecewise affine functions; testing them does not require a numerical optimizer. This is a computer-assisted paper proof, separate from the Lean results below.
+
+Run the following in the `calibrations` directory using Python 3 and its standard library:
+
+```sh
+python3 verify.py chart-4-4-8-12.txt chart-4-4-12-14.txt \
+                  chart-4-6-21-22.txt chart-5-4-18-20.txt
+```
+
+The four ranges cover $1\le L\le2$. The smallest certified ratio is $510494451/500005000$, greater than $1.0205$.
+
 **[Antipodal path packings and short odd cycles](Antipodal.pdf)** · [LaTeX](Antipodal.tex)
 
 A graph of chromatic number at least four and odd girth at least $2k+1$ has more than $1.0002\,k^2$ vertices. More generally, $\ell\,\eta(k,C_{2\ell+1})>1.0002\,k^2$ for $k/\ell\ge2000$. The proof packs disjoint paths between opposite lifts of points in a minimum odd-cycle transversal. As the endpoints move, a signed distance changes sign an odd number of times in each half-period. Counting the vertices that can participate in these crossings gives the stronger coefficient.

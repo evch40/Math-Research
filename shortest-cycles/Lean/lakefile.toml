@@ -1,6 +1,6 @@
 name = "ShortestCycles"
 version = "1.0.0"
-defaultTargets = ["KShortest", "TargetTheorem", "Mycielski", "KDivision", "SGCycles", "FiveThreshold", "MasterThreshold"]
+defaultTargets = ["KShortest", "TargetTheorem", "Mycielski", "KDivision", "SGCycles", "FiveThreshold", "MasterThreshold", "MasterComplete", "LocalComplete"]
 
 [[require]]
 name = "mathlib"
@@ -160,3 +160,78 @@ name = "MasterScore"
 
 [[lean_lib]]
 name = "MasterThreshold"
+
+[[lean_lib]]
+name = "PacketBase"
+
+[[lean_lib]]
+name = "PacketCoverage"
+
+[[lean_lib]]
+name = "PacketBalance"
+
+[[lean_lib]]
+name = "PacketProof"
+
+[[lean_lib]]
+name = "Conjugate"
+
+[[lean_lib]]
+name = "BitLetter"
+
+[[lean_lib]]
+name = "PhaseLetter"
+
+[[lean_lib]]
+name = "Ribbon"
+
+[[lean_lib]]
+name = "RForms"
+
+[[lean_lib]]
+name = "RMaster"
+
+[[lean_lib]]
+name = "RWidth"
+
+[[lean_lib]]
+name = "RJobs"
+
+[[lean_lib]]
+name = "RJobsProof"
+
+[[lean_lib]]
+name = "RCones"
+
+[[lean_lib]]
+name = "RLink"
+
+[[lean_lib]]
+name = "Segment"
+
+[[lean_lib]]
+name = "Series"
+
+[[lean_lib]]
+name = "RDecode"
+
+[[lean_lib]]
+name = "RCompare"
+
+[[lean_lib]]
+name = "RSeams"
+
+[[lean_lib]]
+name = "RComplete"
+
+[[lean_lib]]
+name = "MasterComplete"
+
+[[lean_lib]]
+name = "LocalRule"
+
+[[lean_lib]]
+name = "LocalThreshold"
+
+[[lean_lib]]
+name = "LocalComplete"

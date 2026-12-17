@@ -59,7 +59,7 @@ private theorem ok_rev {s : List Bool} (h : ok s) : ok s.reverse := by
     have h' := ok_step (s := a :: s.reverse) hr
     simpa [List.reverse_cons,List.rotate_cons_succ] using h'
 
-private theorem vrot {W : Word} (h : Valid g n k W) (m : ℕ) :
+theorem vrot {W : Word} (h : Valid g n k W) (m : ℕ) :
     Valid g n k (W.rotate m) where
   len := by rw [List.length_rotate,h.len]
   size j hj := by rw [(List.rotate_perm W m).countP_eq,h.size j hj]
@@ -68,7 +68,7 @@ private theorem vrot {W : Word} (h : Valid g n k W) (m : ℕ) :
     rw [List.map_rotate]
     exact ok_rot (h.stable _ hj) m
 
-private theorem vrev {W : Word} (h : Valid g n k W) :
+theorem vrev {W : Word} (h : Valid g n k W) :
     Valid g n k W.reverse where
   len := by rw [List.length_reverse,h.len]
   size j hj := by rw [W.reverse_perm.countP_eq,h.size j hj]
@@ -77,7 +77,7 @@ private theorem vrev {W : Word} (h : Valid g n k W) :
     rw [List.map_reverse]
     exact ok_rev (h.stable _ hj)
 
-private def supp (s : List Bool) : Finset ℕ :=
+def supp (s : List Bool) : Finset ℕ :=
   (range s.length).filter (fun i => s[i]? = some true)
 
 private theorem card_supp (s : List Bool) : #(supp s) = s.countP id := by
@@ -117,14 +117,14 @@ private theorem stable_supp {s : List Bool} (h : ok s) : Stable s.length (supp s
     simp only [hi',Option.some.inj hz] at he'
     contradiction
 
-private def bits (W : Word) (j : ℕ) : List Bool := W.map fun a => a.testBit j
+def bits (W : Word) (j : ℕ) : List Bool := W.map fun a => a.testBit j
 
 private theorem contains {W : Word} {j t : ℕ} (h : t ∈ supp (bits W j)) :
     ∃ ht : t < W.length, W[t].testBit j = true := by
   obtain ⟨ht,he⟩ := List.getElem?_eq_some_iff.mp (mem_filter.mp h).2
   exact ⟨by simpa [bits] using ht, by simpa [bits] using he⟩
 
-private theorem rows {W : Word} (h : Valid g n k W) (hg : 0 < g) :
+theorem rows {W : Word} (h : Valid g n k W) (hg : 0 < g) :
     ∃ f : ℕ → SVertex n k, Closed (sg n k) g f ∧
       ∀ i, (f i).val.val = supp (bits W (i % g)) := by
   have row : ∀ i : ℕ, ∃ A : SVertex n k, A.val.val = supp (bits W (i % g)) := by
@@ -174,12 +174,12 @@ private theorem raw_flip (g : ℕ) (R : SVertex n k → SVertex n k → Prop) (A
   simp only [raw,List.map_map,Function.comp_def,swap]
   split <;> split <;> tauto
 
-private theorem shift {M : Type*} [AddCommGroup M] (p : ℕ → M) (d : ℕ) (h : p d = p 0) :
+theorem shift {M : Type*} [AddCommGroup M] (p : ℕ → M) (d : ℕ) (h : p d = p 0) :
     (∑ i ∈ range d, p (i+1)) = ∑ i ∈ range d, p i := by
   apply add_right_cancel (b := p 0)
   rw [← sum_range_succ',sum_range_succ,h]
 
-private theorem prev {i : ℕ} (hi : i < g) : ((i+1)%g+g-1)%g = i := by
+theorem prev {i : ℕ} (hi : i < g) : ((i+1)%g+g-1)%g = i := by
   by_cases h : i+1 < g
   · rw [Nat.mod_eq_of_lt h,show i+1+g-1=i+g by omega,Nat.add_mod_right,Nat.mod_eq_of_lt hi]
   · rw [show i+1=g by omega,Nat.mod_self,zero_add,Nat.mod_eq_of_lt (by omega)]
@@ -226,7 +226,7 @@ private theorem single {W : Word} (h : Valid g n k W)
   · intro hn
     exact (hn (mem_range.mpr ha')).elim
 
-private noncomputable def orbit (D : Wedge → ZMod g) (A : Wedge) : ZMod g :=
+noncomputable def orbit (D : Wedge → ZMod g) (A : Wedge) : ZMod g :=
   ∑ i ∈ range A.length, D (A.rotate i)
 
 private theorem orbit_step (D : Wedge → ZMod g) (A : Wedge) :
@@ -235,13 +235,13 @@ private theorem orbit_step (D : Wedge → ZMod g) (A : Wedge) :
   simp only [List.length_rotate,List.rotate_rotate,Nat.add_comm 1]
   exact shift (fun i => D (A.rotate i)) A.length (by simp)
 
-private theorem orbit_rot (D : Wedge → ZMod g) (A : Wedge) (i : ℕ) :
+theorem orbit_rot (D : Wedge → ZMod g) (A : Wedge) (i : ℕ) :
     orbit D (A.rotate i) = orbit D A := by
   induction i with
   | zero => simp
   | succ i ih => rw [← List.rotate_rotate,orbit_step,ih]
 
-private theorem orbit_app (D : Wedge → ZMod g) (A B : Wedge) :
+theorem orbit_app (D : Wedge → ZMod g) (A B : Wedge) :
     orbit D (A++B) = orbit D (B++A) := by
   rw [← List.rotate_append_length_eq A B,orbit_rot]
 

@@ -27,17 +27,69 @@ For $0<d<k$, one orientation of $\mathrm{SG}(2k+d,k)$ makes all its shortest odd
 
 The obstruction is stronger than failure of an orientation. In every negative case, if an integer score on ordered two-edge walks sums to the same integer $q$ on all shortest odd cycles in both directions, their length $g=2\lceil k/d\rceil+1$ must divide $q$. A good orientation would give $q=1$ by counting defects. The proof constructs signed families of cycles whose projected triples cancel modulo $g$. Twenty templates suffice for all odd $g\ge7$, and fifteen cover $g=5$.
 
-Run `python3 Laurent.py` with Python 3.10 or later and assertions enabled. This checks symbolic identities for the whole parameter range, not just sample values. The direct checks at $g=5,7,9$ give group counts $(14,5,5),(18,6,13),(19,10,16)$ in U/L/C order. For $g\ge11$ the checker verifies 65, 79 and 271 affine domains. The paper supplies the reduction, the proof that the templates are legal cycles and the justification of the checker. The computer-assisted argument has been independently replayed internally; this is not a claim of external peer review or a complete Lean proof.
+Run `python3 Laurent.py` with Python 3.10 or later and assertions enabled. This checks symbolic identities for the whole parameter range, not just sample values. The direct checks at $g=5,7,9$ give group counts $(14,5,5),(18,6,13),(19,10,16)$ in U/L/C order. For $g\ge11$ the checker verifies 65, 79 and 271 affine domains. The paper supplies the reduction, the proof that the templates are legal cycles and the justification of the checker. The computer-assisted argument has been independently replayed internally; this is not a claim of external peer review.
 
-### Exact Lean classification through odd girth nine
+### Complete Lean verification
 
-[MasterThreshold.lean](Lean/MasterThreshold.lean) · [Template legality](Lean/MasterLegal.lean) · [Weighted score](Lean/MasterScore.lean) · [Girths seven and nine](Lean/SmallG.lean) · [Girth five](Lean/FiveThreshold.lean)
+[All odd girths](Lean/MasterComplete.lean) · [Integer totals and triangles](Lean/LocalComplete.lean) · [Direct word-comparison witnesses](Lean/RSeams.lean)
 
-For **every** $1\le d<k\le4d$, `Shortest.Tel.Master.through_nine` proves that $\mathrm{SG}(2k+d,k)$ admits an orientation making every shortest odd cycle alternating exactly when $d\mid k$ or $d\mid k+1$. This covers every graph of odd girth five, seven or nine in the family, without restricting the number of colours. The kernel checks the cycle templates, dihedral averaging, weighted cancellation and reduction from larger deficits. No Python input is assumed.
+Both directions and the stronger criterion for integer scores are proved in Lean. Independent strict checks covered all 51 modules in this proof. The final declarations use only `propext`, `Classical.choice` and `Quot.sound`.
 
-The proof of legality of the twenty templates holds for **all** odd $g\ge7$ and arbitrary repetition counts. The Lean proof of cancellation in this snapshot stops at $g=9$. The classification for larger girths and the integer-score strengthening still use the paper and symbolic proof.
+After the setup below, run these commands in the Lean directory. The build includes the full symbolic comparison, which can take several minutes.
 
-After the setup below, run `lake build MasterThreshold` and `lake env lean -DwarningAsError=true MasterThreshold.lean` in the Lean directory. Independent strict replays passed with standard axioms only.
+```sh
+lake build LocalComplete
+lake env lean -DwarningAsError=true MasterComplete.lean
+lake env lean -DwarningAsError=true LocalComplete.lean
+```
+
+### Reading the Schrijver certificate
+
+Start at `Shortest.schrijver_iff` in `MasterComplete.lean`. For $1\le d<k$, one orientation of $SG(2k+d,k)$ makes **every** shortest odd cycle alternating exactly when $d\mid k$ or $d\mid(k+1)$. The graph uses cyclically stable sets, including the wraparound exclusion. `MinimumOdd` minimizes over closed odd walks; `MinimumOdd.injective` proves that a minimum walk is a simple cycle before it returns. `Targets.Alternates` requires exactly one vertex with one incoming and one outgoing cycle edge.
+
+The proof sets $h=\lceil k/d\rceil$ and $g=2h+1$. `LocalComplete.lean` includes triangles: `Shortest.schrijver_all` allows $h=1$ without a congruence restriction. `Shortest.schrijver_totals` characterizes the common sum of an integer function on ordered triples of consecutive vertices, requiring the same sum in each traversal direction: any integer in the positive cases, exactly multiples of $g$ otherwise.
+
+The nontriangular positive cases use two adjacent ground points. For a negative instance it suffices to rule out deficit $hd-k=2$: deleting two consecutive ground points reduces $k$ by one while preserving the odd girth in the relevant range.
+
+**Two checks of the same cancellation.** The paper and `Laurent.py` compare projected words by Laurent-polynomial identities. Lean instead compares the words directly. At $g=5,7,9$, finite seam moves prove identities valid for every repetition count. At $g\ge11$, 42 groups give 187 comparisons with a reference word. The formal proof covers all parameter values by 817 affine cases, not 817 numerical examples. A case records alternating runs with variable lengths and verifies equations such as $xu=uX$, implying $x^m u=uX^m$ for all $m$. The seam equations give equal scores by cyclic invariance, allowing reflection, endpoint exchange and reversal of the summation index. Lean checks the supplied witnesses by kernel reduction; Python is not a premise.
+
+<details>
+<summary>Lean dependencies (local modules only)</summary>
+
+Arrows run from imports to importer. Parentheses group multiple imports. The lines are in build order.
+
+```text
+KPathBase → KWalk
+KPathBase → TargetBase
+(TargetBase, CycleWord) → TargetWalk
+(KWalk, TargetWalk) → SGPositive → SGCycles → SGReduction → TelBase
+TelBase → TelBridge
+TelBase → TelMoves → TelCheck
+TelBase → FiveBase → FiveLegal
+(FiveBase, TelCheck) → TelFive
+(TelFive, TelBridge, FiveLegal) → FiveThreshold
+TelBase → MasterMask
+(MasterMask, TelCheck) → MasterBase → SmallG
+MasterBase → MasterColumns → MasterFrame → MasterCompress → MasterPeriod → MasterLegal
+(MasterLegal, TelBridge) → MasterScore
+(MasterScore, SmallG, FiveThreshold) → MasterThreshold
+MasterBase → PacketBase → PacketCoverage → PacketBalance → PacketProof
+MasterBase → BitLetter → PhaseLetter
+BitLetter → Ribbon → RForms → RWidth → RCones
+RForms → RMaster
+(RForms, PhaseLetter) → Segment → Series → RDecode
+TelMoves → Conjugate
+(RForms, Conjugate) → RLink
+(PacketBase, RWidth) → RJobs → RJobsProof
+(RDecode, RMaster, RLink, RJobs, RCones) → RCompare → RSeams
+(RSeams, RJobsProof) → RComplete
+(MasterThreshold, PacketProof, RComplete) → MasterComplete
+TelBridge → LocalRule
+(LocalRule, MasterThreshold) → LocalThreshold
+(LocalThreshold, MasterComplete) → LocalComplete
+```
+
+</details>
 
 ### Earlier five-chromatic result
 

@@ -75,6 +75,10 @@ In a rectangular mesh with unknown strip resistances and separate static contact
 
 [Locating a fault without that local reading](calibration/NoScalar.pdf) uses four inspection sums and relative voltages near the corners. It achieves the same asymptotic noise orders without identifying all of the strip and contact resistances. This is a different decoder from the one used in the simulation.
 
+[Contact and strip calibration with additional bond errors](calibration/StripErrors.pdf) allows arbitrary static relative errors of order $1/N$ on top of the unknown strips. Twelve inspection sums suffice using two intact axial scans and a local resistance measurement. Relative voltages near the corners can replace the local measurement. The tolerance order is sharp at fixed severity floor and the standard electrode noise scales.
+
+[Current-source accuracy, repeatability and contact changes](tolerance/DriveErrors.pdf) gives sharp worst-case scales under the prescribed distributed ramp. For a fixed positive minimum loss, up to constants, each active source may have relative setup error $1/\log n$, but its unobserved change between scans must be limited to $1/n^3$. The corresponding limit for a series contact change is $1/n^2$ times the nominal bond resistance. The prescribed source pattern, sign constraints and two-scan comparison matter.
+
 ## What the uniform-grid simulation shows
 
 On 24 synthetic 32 by 32 grids with hidden ±1% resistance variation, a measured pristine scan and 10 µV channel noise at a 100 mV scale, the distributed drive detected all simulated half-conductance faults by the three summaries; the opposite-corner drive missed 8.53%. But the corner drive localized **more** half-loss faults on average by full-boundary template matching (59.03% vs 52.62%). Without device calibration the local tolerances produced frequent false alarms. The simulation samples all perimeter voltages for a single fault. There is no hardware test or two-fault simulation here.

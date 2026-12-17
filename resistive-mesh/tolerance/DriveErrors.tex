@@ -1,0 +1,566 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\one}{\mathbf1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\osc}{\operatorname{osc}}
+\title[Accuracy versus repeatability in boundary diagnosis]{Current accuracy versus repeatability in boundary diagnosis of a resistive mesh}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+How accurately must a distributed perimeter drive be implemented
+to compare two voltage scans of an $n\times n$ grid?
+For localization of one damaged bond, the sharp worst-case orders
+of relative current error at each active terminal are $1/\log n$
+for an unknown repeatable pattern and $n^{-3}$ for an unknown
+change between scans. For series contact resistances the
+corresponding sharp order of permissible change is $n^{-2}$
+times the nominal bond resistance. Five fixed real voltage sums
+per scan suffice simultaneously, even with unknown static
+bondwise conductance errors of order $1/n$, bounded voltage
+errors of order $n^{-3}$ and unknown relative gain. Matching
+obstructions hold with exact full perimeter voltages, known
+severity and a uniform grid. They preserve both total current and
+the inactive terminals. We also obtain the sharp scales for all
+unnormalized $\ell^p$ budgets and a criterion up to constants
+for sorted static error bounds.
+\end{abstract}
+\maketitle
+
+\section{The same pattern or the same command?}
+
+A distributed current source can have poor absolute accuracy
+and nevertheless repeat its pattern very closely. Conversely a
+small change in that pattern can imitate the signal of a fault.
+We quantify the difference for a square resistor grid, comparing
+a single intact scan with a single inspection scan.
+In particular we do not model a common change of scale as an
+independent error in every source.
+
+Let the vertices be at half-integer coordinates from $1/2$ to
+$n-1/2$ in each direction. Orient the nearest-neighbour bonds right
+and up. Let $B$ have the incidence vectors $B_e$ as columns, with
+the larger-coordinate endpoint positive, and write $L=BB^\top$.
+Put $X=(x-n/2)/n,\ Y=(y-n/2)/n,\ Z=X+\ii Y$.
+Use the command
+\[
+             b=\frac{L(X+Y)}{2-2/n},\qquad h=\frac1{2(n-1)} .
+\]
+The positive injection sums to one. The active terminals are the
+$4n-6$ perimeter sites with $b_j\ne0$; there $|b_j|$ is $h$ or
+$2h$. The upper left and lower right corners are inactive.
+The actual current vectors on the two scans are $s,s'$:
+\[
+            s_j=b_j+|b_j|\alpha_j,\qquad
+            s'_j=s_j+|b_j|\beta_j .
+\]
+Both are balanced, preserve the signs on the active terminals
+and have total positive part one. Neither error vector is observed.
+All currents are zero off the active set.
+A common change of overall amplitude on inspection can instead
+be included in the gain.
+
+Use units of nominal bond resistance, total current and their
+product. The intact conductances are $1+d_e$, $|d_e|\le T$,
+independent in their allowed ranges, with intact voltage map
+\[
+           G=(B\diag(1+d_e)B^\top)^+ .
+\]
+The superscript $+$ denotes inversion on mean-zero vectors and
+zero on constants. Either the conductances stay unchanged, or one
+is multiplied by $1-\tau$, where $\tau_0\le\tau\le1$ and
+$0<\tau_0\le1$. Let $G'$ be the inspection map.
+Observe the perimeter entries of
+\begin{equation}\label{model}
+ x=Gs+\Gamma s+\xi,\qquad
+ y=g(G's'+\Gamma's')+\zeta,\qquad
+                       g_-\le g\le g_+ ,
+\end{equation}
+up to an arbitrary additive constant on each scan. Here
+$0<g_-\le g_+<\infty$ are fixed. The diagonal matrices
+$\Gamma,\Gamma'$ contain nonnegative series contact resistances;
+put $\delta_j=\Gamma'_{jj}-\Gamma_{jj}$ on the active terminals.
+The voltage errors obey $\norm\xi_\infty,\norm\zeta_\infty\le\eta$.
+This is a lumped linear model for the actual currents and the
+voltage drops in series with them. Separate ideal voltage taps
+correspond to $\Gamma=\Gamma'=0$. Changes in local voltage gains,
+leakage paths and compliance limits are not included.
+
+\begin{theorem}\label{main}
+Use unnormalized $\ell^p$ norms and $1/\infty=0$.
+For sufficiently large $n$ and any $1\le p\le\infty$, five fixed
+real sums per scan suffice to identify health or the exact faulty
+bond if
+\begin{align}
+ \norm\alpha_p&\le \frac c{\min(p,\log n)},&
+ \norm\beta_p&\le c\tau_0 n^{1/p-3},&
+ \norm\delta_p&\le c\tau_0 n^{1/p-2},\label{scales}\\
+ T&\le c/n,&\eta&\le c\tau_0/n^3,&
+ \max_j\Gamma_{jj}&\le C_0 n/\log n .\nonumber
+\end{align}
+Here $C_0>0$ is arbitrary fixed and $c>0$ sufficiently small.
+One may use a different $p$ for each of the three norms.
+Independent centred Gaussian errors of standard deviation at
+most $c\tau_0 n^{-5/2}$ per electrode may replace the bounded
+errors, with uniform success at any fixed probability below one.
+
+Each of the three scales in~\eqref{scales} is necessary up to
+constants. If any one of the three $c$'s there is replaced by a
+sufficiently large $C$, there are two different fault locations
+with exactly the same observations modulo offsets, even with
+$T=\eta=0$, known gains, known $\tau=\tau_0$, all perimeter
+voltages supplied and the other two errors absent. For the static
+current obstruction even the \emph{actual} current may be known.
+For the drift obstructions only the inspection drift need be
+unknown. Constants can be chosen independent of $p$ and $\tau_0$.
+\end{theorem}
+
+In particular, for a uniform bound per active site, the current
+fraction allowed at setup is of order $1/\log n$, but the allowable
+change between scans is of order $\tau_0/n^3$. The latter corresponds
+to absolute current of order $\tau_0/n^4$ per electrode. With an
+integrated absolute current budget the orders are instead $1/n$
+at setup and $\tau_0/n^3$ in drift. These are asymptotic orders,
+not numerical instrument specifications.
+
+\begin{theorem}[Distribution of static errors]\label{profile}
+Let $1\ge a_1\ge\cdots\ge a_{4n-6}\ge0$. Suppose the decreasing
+rearrangement of $|\alpha|$ is bounded entrywise by this list,
+with no specified assignment to sites. Replace the first condition
+in~\eqref{scales} by
+\[
+                      \sum_{j=1}^{4n-6}\frac{a_j}j\le c .
+\]
+The same sufficiency holds. If the sum is at least a sufficiently
+large constant there is an admissible repeatable current pattern
+for which damage to a bond has no effect at all, even on the
+uniform grid.
+\end{theorem}
+
+The effects of current-source nonidealities and contact errors have
+been studied in impedance measurements; see, for example, the
+instrumentation work of Rajabi Shishvan, Abdelwahab and
+Saulnier~\cite{Shishvan} and the resolution guarantees of Harrach
+and Ullrich~\cite{HU}. Our bounds concern a discrete grid,
+balanced actual currents and two scans under the same command.
+We use the harmonic design from~\cite{Five} and the grid estimates
+of~\cite{Boundary,Hidden}. The changes here are to account for an
+unknown current field and contact terms, to recalibrate the
+location map with the observed intact ratios, and to give matching
+adversarial error scales. We do not claim analogous thresholds
+for arbitrary drive patterns or for observed inspection currents.
+
+\section{Why a repeatable error is less restrictive}
+
+For a weight $w$ put
+\[
+ H_w=B^\top L^+w,\qquad H_w^d=B^\top Gw,\qquad
+ P=B^\top L^+B,\qquad D=\diag(d_e).
+\]
+All implicit constants below are independent of $n,p,\tau,\tau_0$.
+The uniform grid Green estimates in~\cite[Lemma 2.1]{Boundary}
+give $|(B^\top L^+)_{ej}|\le C/(1+r_{ej})$ and
+$|P_{ef}|\le C/(1+r_{ef})^2$, where $r$ is distance in
+lattice units, using bond midpoints. Since each wall has only
+$O(1+R)$ sites in a disk of radius $R$, the $j$th largest
+absolute coefficient in each row of $B^\top L^+$ restricted
+to the perimeter is at most $C/j$. As $H_b=h\one$, we have
+\[
+ \norm{H_s-h\one}_\infty
+       \le C h\sum_j\frac{|\alpha|^\downarrow_j}{j}.
+\]
+By H\"older's inequality the sum is at most
+$C\min(p,\log n)\norm\alpha_p$. Indeed for $1<p<\infty$
+and $p'=p/(p-1)$ use $\sum_{j\ge1}j^{-p'}\le p$, or use the
+finite harmonic sum. The endpoints are immediate.
+The sum also bounds the average of $|\alpha|$; to control smooth
+observables we need the slightly sharper estimate
+\begin{equation}\label{small}
+ \norm{s-b}_1=O(1/\log n).
+\end{equation}
+For the profile condition this follows since the average of the
+products of the two decreasing lists $|\alpha|^\downarrow_j$
+and $1/j$ is at least the product of their averages. The same
+argument works with the preceding H\"older bound.
+
+The identity $H_w^d=(I+PD)^{-1}H_w$ follows by applying $B^\top L^+$
+to the voltage equation. Since $\norm P_{\infty\to\infty}=O(\log n)$
+and $T\le c/n$, we obtain $h/2\le H_s^d(e)\le2h$ by taking the
+static error constant sufficiently small. In particular the
+rank-one update gives
+\begin{equation}\label{rank}
+ G's=Gs+\lambda_e GB_e,\quad
+ \lambda_e=\frac{\tau(1+d_e)H_s^d(e)}
+                  {1-\tau(1+d_e)B_e^\top G B_e}
+                      \asymp \tau/n,\qquad\lambda_e>0 .
+\end{equation}
+The denominator is bounded below by a constant using the parallel
+three-step detour around a unit square.
+
+We next quantify how the other errors enter the data. For a
+balanced weight $w$ supported on the perimeter satisfying
+$\norm w_\infty,\norm{H_w}_\infty=O(1/n)$, we have
+$\norm{H_w^d}_\infty=O(1/n)$ and $\osc(Gw)=O(1)$ by telescoping
+on paths of length $O(n)$. Also $\osc(G'w)=O(1)$: use the same
+rank-one formula with $H_w^d$ in the numerator, since
+$\osc(GB_e)=B_e^\top G B_e=O(1)$ by the maximum principle.
+By H\"older's inequality and~\eqref{scales},
+\[
+ \norm{s'-s}_1\le2h(4n)^{1-1/p}\norm\beta_p
+            =O(c\tau_0/n^3),\qquad
+ \norm\delta_1=O(c\tau_0/n).
+\]
+Moreover $\norm{s'}_\infty=O(1/n)$. Thus
+\begin{equation}\label{res}
+ |w^\top[G'(s'-s)+\Gamma(s'-s)+(\Gamma'-\Gamma)s']|
+                        =O(c\tau_0/n^3).
+\end{equation}
+Indeed use balance of the current change for the first term,
+$\norm{\Gamma w}_\infty=O(1/\log n)$ for the second and
+$\norm w_\infty\norm{s'}_\infty\norm\delta_1$ for the third.
+A bounded voltage error contributes the same order since
+$\norm w_1=O(1)$. Under Gaussian noise $\norm w_2=O(n^{-1/2})$
+gives this assertion simultaneously on any fixed finite list of
+weights with the prescribed probability, by decreasing the
+standard deviation constant.
+
+\section{Five sums with a measured coordinate correction}
+Put $\Omega=[-1/2,1/2]^2$, identified with a complex square. We
+recall the following features of the construction in
+\cite[Section 2]{Five}. There is a polynomial
+\[
+ M(z)=(1+2\sqrt3 z^2)^4,\qquad
+ \min_\Omega |M|>0,\qquad \int_\Omega M=\int_\Omega zM=0.
+\]
+Indeed the real part of the inner factor is at least
+$1-\sqrt3/2$; the averages of $z^4,z^8$ are $-1/60,1/720$,
+and the other positive powers through degree nine integrate to
+zero. For $j=0,1$ start with a polynomial primitive of $z^j M(z)$,
+correct it by $O(n^{-2})$ in fixed-degree coefficients to make
+it exactly discrete harmonic, and add $\gamma_{j,n}Z$ to make
+the resulting polynomial $\phi_{j,n}$ orthogonal to $b$.
+The first correction is obtained by cancelling the residual of
+the scaled five-point Laplacian in descending homogeneous degree
+using the ordinary Laplacian. The second has $\gamma_{j,n}=O(1/n)$
+by the zero averages and $b^\top Z=(1+\ii)/2$.
+Take the weights
+\[
+              b,\quad \Re v_0,\ \Im v_0,\ \Re v_1,\ \Im v_1,
+              \qquad v_j=L\phi_{j,n}.
+\]
+These meet the support and size hypotheses of~\eqref{res};
+$v_j^\top L^+b=0$. Complex sums use ordinary transpose.
+
+For edge midpoint $z_e$ in scaled coordinates put
+$\sigma_e=1$ for horizontal and $\ii$ for vertical, and
+$\mathcal P=H_{LZ}^d$. Then
+\begin{equation}\label{fields}
+ \begin{split}
+ n\mathcal P_e &=\sigma_e+O(T\log n),\\
+ H_{v_j}^d(e)&=M_{j,n}(z_e)\mathcal P_e+O(n^{-3}+T/n),
+ \qquad M_{j,n}(z)=z^j M(z)+\gamma_{j,n}.
+ \end{split}
+\end{equation}
+For the first identity use the inverse for $H^d$. For the second
+the nominal error is $O(n^{-3})$ by midpoint differencing.
+With $J=\diag(M_{j,n}(z_e))$, multiplication of
+$H_{v_j}^d-J\mathcal P$ by $I+PD$ gives that nominal error
+plus $(JP-PJ)D\mathcal P$. The commutator has bounded absolute
+row sums, since $|J_{ee}-J_{ff}|\le C r_{ef}/n$; sum the
+order-two kernel estimate over rings. Inversion proves
+\eqref{fields}.
+
+Set $x^0=Gs+\Gamma s$. For any of the five weights,
+\[
+ w^\top x^0-w^\top L^+b
+   =w^\top G(s-b)-H_w^\top D H_b^d+w^\top\Gamma s
+   =O(1/\log n).
+\]
+Here use~\eqref{small}, the oscillation bound on $Gw$, and
+$\norm{\Gamma w}_\infty=O(1/\log n)$. Hence
+$b^\top x=n/(2(n-1))+O(1/\log n)$ is bounded away from zero.
+Compute
+\[
+ k_j=\frac{v_j^\top x}{b^\top x}=O(1/\log n),\qquad
+ S_j=v_j^\top y-k_j b^\top y .
+\]
+In health $S_j=O(c\tau_0/n^3)$ by~\eqref{res} and cancellation
+using the measured intact scan. In damage
+\[
+ S_j=g\lambda_e\big(H_{v_j}^d(e)-k_j H_b^d(e)\big)
+                      +O(c\tau_0/n^3).
+\]
+Importantly, the factor $k_j$ here is the one actually measured,
+including the intact noise and series drops. By~\eqref{fields},
+$H_b^d(e)=h+O(T\log n/n)$, so
+\begin{equation}\label{adapt}
+ \frac{S_j}{g\lambda_e}
+   =A_{j,\sigma_e}(z_e)\mathcal P_e+O(n^{-3}+c/n^2),\qquad
+ A_{j,\sigma}(z)=M_{j,n}(z)-\frac{nh}{\sigma}\,k_j .
+\end{equation}
+Indeed $k_j(H_b^d(e)-nh\mathcal P_e/\sigma_e)=O(T/n)$.
+Treating $k_j$ as zero merely because it tends to zero would
+not give lattice precision.
+
+The coefficient $A_{0,\sigma}$ stays bounded away from zero
+on the whole square, and $|S_0|\gtrsim\tau_0/n^2$ under damage
+for large $n$. Thus thresholding at $\tau_0 n^{-5/2}$ separates
+health. For damage put $z^*=S_1/S_0$. Then
+\begin{equation}\label{ratio}
+ z^*=\Psi_{\sigma_e}(z_e)+O(n^{-2}+c/n),
+ \qquad \Psi_\sigma(z)=A_{1,\sigma}(z)/A_{0,\sigma}(z).
+\end{equation}
+For either orientation $\Psi_\sigma$ differs from the identity
+in $C^1(\Omega)$ by $O(1/\log n)$. Hence $z^*=z_e+o(1)$
+and $M(z^*)$ is nonzero for all large $n$. The unit complex
+direction of $S_0/M(z^*)$ tends uniformly to $\sigma_e$
+by~\eqref{adapt} and positivity of $g\lambda_e$. Choose the
+nearest of $1,\ii$ to that direction. Finally use only that
+orientation and round $z^*$ to the nearest $\Psi_{\sigma_e}$
+image of an allowed midpoint. Distinct images in this list
+are separated by at least $1/(2n)$ by the derivative estimate
+and convexity of the square. This proves sufficiency for
+small enough $c$.
+
+\section{A repeatable error can switch off the fault}
+We prove the static converses, with no hidden component errors.
+Use indices $0,\ldots,n-1$ along each coordinate. Let $k=\lfloor
+n/2\rfloor$ and $e$ be the top horizontal bond from column $k-1$
+to $k$. Write $G_0=L^+$.
+
+\begin{lemma}\label{wall}
+For $1\le j\le m=\lfloor n/4\rfloor$, set
+$l_j=k-j,\ r_j=k-1+j$. For unit injection at top column $r_j$
+and extraction at top column $l_j$, the increase in $H(e)$,
+the rightward voltage difference on $e$, is at least $c_1/j$
+for a universal $c_1>0$.
+\end{lemma}
+\begin{proof}
+Diagonalize the vertical path Laplacian by its cosine modes.
+For $q=1,\ldots,n-1$ the eigenvalue is
+$\mu_q=4\sin^2(\pi q/(2n))$ and the squared mode value at the
+top endpoint is $2\cos^2(\pi q/(2n))/n$.
+Let $\cosh t_q=1+\mu_q/2$, so $t_q\asymp q/n$.
+At this mode the inverse on the horizontal path with the added
+mass $\mu_q$ has, for $i\le r$, entries
+\[
+ \frac{\cosh((i+1/2)t_q)\cosh((n-r-1/2)t_q)}
+      {\sinh(t_q)\sinh(nt_q)} .
+\]
+This follows by substitution in the tridiagonal equations, with
+reflection at the endpoints. The horizontal difference on $e$
+for a source at $r=r_j$ is consequently
+\[
+ \frac{\sinh(k t_q)\cosh((n-r-1/2)t_q)}
+      {\cosh(t_q/2)\sinh(nt_q)} .
+\]
+The corresponding value for a source at $l_j$ is negative by
+reflection. The constant mode for their difference contributes
+$1/n$, since the horizontal path carries the unit flow across
+$e$. In particular all contributions are nonnegative.
+For $1\le q\le\lfloor n/(4j)\rfloor$ the displayed quantity
+is bounded below by a constant: $kt_q$ is bounded away from
+zero and $(r+1/2-k)t_q=O(1)$. The squared mode weight is at
+least a constant times $1/n$. Summing gives the result.
+\end{proof}
+
+Under the large-sum hypothesis of Theorem~\ref{profile},
+write $a_{4j}$ for the available error at rank $4j$.
+Then $\sum_{j=1}^m a_{4j}/j$ can be made larger than any
+prescribed constant by choosing the large-sum threshold
+accordingly. Indeed the first three terms and the part after
+$4m$ cost $O(1)$, and each full block from $4j$ through $4j+3$
+contributes at most $a_{4j}/j$.
+
+On the top wall add current $h t a_{4j}$ at $l_j$ and subtract
+it at $r_j$ for each $j$. Do the same on the bottom wall,
+with $0\le t\le1/2$. These sites are all noncorner active
+terminals. Signs and positive total are preserved and the
+decreasing rearrangement of the relative errors obeys the
+specified list. The top contributions reduce the drop at $e$
+by at least $c_1ht\sum_{j=1}^m a_{4j}/j$.
+The bottom contributions cost at most $Cht$ in absolute value
+by the order-one Green estimate at distance $\gtrsim n$.
+At $t=1/2$ the drop is negative, whereas it starts at $h$.
+For some intermediate $t$ it therefore vanishes. By reflection
+the same is true on the corresponding bottom edge: the nominal
+horizontal drops are equal and the perturbation is reflection
+invariant. A change of either conductance now has no effect,
+as the same voltages solve the altered equations.
+This proves the profile obstruction.
+
+For the $\ell^p$ obstruction fix a sufficiently large constant
+$B_0$ and let
+\[
+    m_*=\min(\lfloor n/4\rfloor,\lceil\exp(p+B_0)\rceil),
+\]
+using $\lfloor n/4\rfloor$ for $p=\infty$. Take the first
+$4m_*$ entries of the profile equal to $C_1/\log m_*$,
+the rest zero. Choose $C_1$ large enough for the obstruction,
+then $B_0,n$ large enough that these entries do not exceed one.
+Since $(4m_*)^{1/p}=O(1)$ uniformly and
+$\log m_*\gtrsim\min(p,\log n)$, its norm has the required
+order. This proves the static assertion of Theorem~\ref{main}.
+
+\section{A change of current can move the apparent fault}
+Set $T=0$, $s=b$ and $\tau=\tau_0$. Take two distinct central
+horizontal bonds $e,f$ interchanged by a half-turn $R$ of the
+grid. For odd $n$ use the two consecutive bonds on the central
+row sharing the centre; for even $n$ use the central horizontal
+bond on each of the two central rows. In either case the midpoints
+are one lattice unit apart. Let $Y_i$ be the perimeter voltage
+for the nominal drive $b$ with damage on $i$, centred by its
+perimeter mean. Let $Y_0$ be the intact version. Then
+\begin{equation}\label{Y}
+ Y_f=-RY_e,\qquad \norm{Y_i-Y_0}_\infty=O(\tau/n^2),\qquad
+ \norm{Y_e-Y_f}_\infty=O(\tau/n^3).
+\end{equation}
+Indeed $Rb=-b$ and the two bond self-resistances are equal by
+symmetry. In~\eqref{rank} the scalar is thus common and
+$O(\tau/n)$. On the perimeter, $G_0 B_i$ is $O(1/n)$ and
+$G_0(B_e-B_f)$ is $O(1/n^2)$ by the uniform Green estimates.
+
+We need control of the required \emph{currents}, not just the
+voltages. Write $\Lambda$ for the intact map from given perimeter
+voltages to perimeter currents with the interior harmonic.
+Let $\mathcal H$ denote the full harmonic extension of the
+given voltages. Define
+\[
+ p_i=\mathcal H^\top B_i,\qquad
+ \rho_i^D=B_i^\top G_D B_i ,
+\]
+where $G_D$ inverts the interior principal submatrix of $L$
+and is extended by zero on the boundary. The analogous map for
+damage at $i$ is
+\begin{equation}\label{Lambda}
+                 \Lambda_i=\Lambda-
+                   \frac{\tau}{1-\tau\rho_i^D}\,p_i p_i^\top .
+\end{equation}
+For example minimize the energy for fixed perimeter values $z$
+by writing the trial field as $\mathcal H z+w$ with zero
+boundary $w$. The excess over the undamaged minimum is
+$w^\top Lw-\tau(p_i^\top z+B_i^\top w)^2$.
+Minimization and polarization give~\eqref{Lambda}. The two
+$\rho_i^D$ agree by symmetry and are at most $3/4$, since
+restricting the dipole variational principle to zero boundary
+can only decrease the resistance.
+
+\begin{lemma}\label{poisson}
+The vectors $p_e,p_f$ vanish at all four corners and obey
+\[
+       \norm{p_i}_\infty=O(n^{-2}),\qquad
+       \norm{p_e-p_f}_\infty=O(n^{-3}).
+\]
+\end{lemma}
+\begin{proof}
+A corner has no interior neighbour. For a noncorner perimeter
+site $j$ let $j'$ be its sole interior neighbour. Then
+$(p_i)_j=B_i^\top G_D(\cdot,j')$, by solving the interior
+equation with boundary datum $\mathbf1_j$. Subtracting the
+zero column at $j$, this expression has a difference in
+each argument. For completeness, extend the interior Dirichlet
+kernel by odd reflections in each coordinate, to the torus of
+side $2(n-1)$ in zero-based coordinates. The result for a
+source at $y$ and target at $x$ is
+\[
+ \sum_{\epsilon_1,\epsilon_2=\pm1}
+       \epsilon_1\epsilon_2\,G_{\rm tor}
+                \big(x-(\epsilon_1 y_1,\epsilon_2 y_2)\big)
+\]
+where $G_{\rm tor}$ is the mean-zero unit Green kernel on that
+torus. The expression has the correct equation by cancellation of
+the constant parts and vanishes on the four walls. Each source
+image for $j,j'$ has torus distance $\gtrsim n$ from the target.
+The order-two lattice difference estimate for the torus
+\cite[Section 2]{Boundary} proves the first bound. Translating
+the horizontal bond by one site costs another difference,
+giving the second.
+\end{proof}
+
+Since $p_i^\top Y_0=h$, the lemma and~\eqref{Y} yield
+\[
+ p_i^\top Y_j=h+O(\tau/n^3),\qquad
+ (p_e-p_f)^\top Y_j=O(\tau/n^4),\quad j=e,f .
+\]
+Using the common denominator in~\eqref{Lambda} gives
+\[
+          \norm{(\Lambda_e-\Lambda_f)Y_j}_\infty
+                       =O(\tau/n^4).
+\]
+Now require the \emph{same} voltage $Y=(Y_e+Y_f)/2$ in both cases.
+The necessary inspection currents $b_i^*=\Lambda_iY$ satisfy
+\[
+ b_i^*=b+O(\tau/n^4)\quad\text{entrywise},\qquad
+ b_f^*=-Rb_e^*.
+\]
+Indeed $\Lambda_jY_j=b$ and the two maps are conjugate by
+the half-turn. All corner currents are unchanged by
+Lemma~\ref{poisson}. The vectors are balanced and preserve
+the active signs for large $n$. Their total positive parts
+are equal, say $A=1+O(\tau/n^3)$. Use $s'_i=b_i^*/A$.
+The inactive sites remain inactive, positive injection is one,
+and the two observed voltages are exactly $Y/A$. The calibration
+is identical as well, with zero contacts. Since every active
+$|b_j|\ge h$, each relative current change is $O(\tau/n^3)$.
+This proves all the drift lower bounds in~\eqref{scales}
+concerning current, even with any admissible common known gain and no voltage noise.
+
+\section{Changing only the series drops}
+Use the same two bonds, now with $s'=s=b$. By~\eqref{Y} the
+difference $W=Y_e-Y_f$ is invariant under the half-turn.
+It therefore has a common value $w_0$ at the two inactive
+corners. For active sites put
+\[
+                  t_j=\frac{W_j-w_0}{b_j}=O(\tau/n^2).
+\]
+Take common initial contacts $\Gamma_{jj}=|t_j|$ at those sites
+and zero elsewhere. In case $e$ leave them unchanged. In
+case $f$ take $\Gamma'_{jj}=|t_j|+t_j$ at the active sites.
+The contacts are nonnegative and the entire final voltages
+differ by the constant $w_0$. This changes no commanded or
+actual current, and the contact drift has
+$\ell^p$ norm $O(\tau n^{1/p-2})$. The construction even allows
+all contact resistances themselves to tend to zero. This finishes
+the proof of Theorem~\ref{main}.
+
+None of the ambiguities requires large random perturbations.
+They exploit particular spatial directions of unobserved error.
+The distinction matters for interpretation: the results do not
+predict typical yield, nor do they limit systems which independently
+measure the delivered currents and the series drops at inspection.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Boundary} E.~Choudhary,
+Boundary diagnosis of resistive meshes: sharp noise scales for one
+and two damaged bonds, 2026.
+\href{https://github.com/evch40/Math-Research/blob/941f09e682a2e677daccfe53fa94bc74c80298ec/resistive-mesh/Boundary.pdf}{Archived preprint, commit 941f09e6}.
+\bibitem{Hidden} E.~Choudhary, Hidden component tolerances in
+one-drive diagnosis of resistive meshes, 2026.
+\href{https://github.com/evch40/Math-Research/blob/9c180ae5d638fe62618a2d6dd9d63817589ab540/resistive-mesh/tolerance/HiddenTolerance.pdf}{Archived preprint, commit 9c180ae5}.
+\bibitem{Five} E.~Choudhary, Five weighted voltage sums suffice
+and four do not for a square mesh with hidden conductance errors, 2026.
+\href{https://github.com/evch40/Math-Research/blob/81d7d088a24023e408d2a8f53bd3820a57784c96/resistive-mesh/tolerance/FiveWeights.pdf}{Archived preprint, commit 81d7d088}.
+\bibitem{HU} B.~Harrach and M.~Ullrich,
+Resolution guarantees in electrical impedance tomography,
+\emph{IEEE Trans. Med. Imaging} \textbf{34} (2015), 1513--1521.
+\href{https://doi.org/10.1109/TMI.2015.2404133}{doi:10.1109/TMI.2015.2404133}.
+\bibitem{Shishvan} O.~Rajabi Shishvan, A.~Abdelwahab and G.~J.~Saulnier,
+Measuring current source output impedance in EIT systems while
+attached to a load, \emph{Proc. IEEE EMBC} (2020), 1452--1456.
+\href{https://doi.org/10.1109/EMBC44109.2020.9175416}{doi:10.1109/EMBC44109.2020.9175416}.
+\end{thebibliography}
+\end{document}

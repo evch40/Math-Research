@@ -1,0 +1,973 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\bx}{b_x}
+\newcommand{\by}{b_y}
+\newcommand{\pp}{\mathsf p}
+\newcommand{\qq}{\mathsf q}
+\newcommand{\wt}{\widetilde}
+\newcommand{\wh}{\widehat}
+\title[Hidden errors on strip grids]{Sharp tolerance to individual bond errors in a resistive grid with unknown strips and contacts}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+We consider a rectangular resistor grid with unknown row and column
+parameters, unknown series contact resistances and independent bounds
+on additional errors of the individual conductances. After two axial
+commissioning scans and a single local resistance test, one inspection
+current locates a single damaged bond despite an unknown gain. Twelve
+real sums of the inspection voltages suffice. For side lengths comparable
+to $N$, the tolerable relative conductance error is of sharp order
+$1/N$ at the usual bounded or Gaussian electrode noise scales. There is
+no smoothness assumption on the strips. The readouts use solutions of
+one-dimensional difference equations at three spectral parameters.
+Two determinants vanish at the nonzero parameters while the third
+does not. This separates gain error from the small rotation of a
+local voltage gradient caused by fabrication errors. Alternatively,
+a bounded number of near-corner readings at inspection can replace
+the local test at commissioning.
+\end{abstract}
+\maketitle
+
+\section{Model and result}
+A network assembled from two families of conducting strips can have
+both large systematic variations and smaller unstructured fabrication
+errors. A model that accounts only for the former can admit a simple
+calibration, but extending its location guarantee by uniform
+perturbation estimates can cost a logarithm. We give a construction
+that avoids this loss. It combines the strip calibration
+of~\cite{Calibration} with an extension of the cancellation argument
+of~\cite{Hidden} to nonsmooth product grids. The extra issue here is
+that even the grid about which we perturb is not given to the decoder.
+
+Write $0\le i<m,\ 0\le j<n$ for the vertex indices and
+$N=\max(m,n)$, with $\min(m,n)\ge N/K$. The only edges are nearest
+neighbours. For horizontal and vertical edges starting at $(i,j)$
+and oriented right and up, respectively, the \emph{base} conductances are
+\[
+             c_{ij}^x=w_j/a_i,\qquad c_{ij}^y=v_i/d_j,
+       \qquad 1/K\le a_i,d_j,v_i,w_j\le K.
+\]
+The transverse weights $v_i,w_j$ are known; the strip parameters
+$a_i,d_j$ are not. Here and below $K\ge1$ is fixed. The actual intact
+conductance of every edge is
+\[
+                   \wt c_e=c_e(1+\theta_e),\qquad
+                      |\theta_e|\le T.
+\]
+The errors are unknown and may have arbitrary dependence. Each
+perimeter electrode $s$ is attached to its vertex by a series
+resistance $r_s\in[0,K]$, also unknown. The errors and contacts are
+static. At inspection either the network is unchanged or exactly one
+edge $e$ now has conductance $(1-\tau)\wt c_e$, where
+$0<\tau_0\le\tau\le1$. The task is to distinguish health and locate
+the damaged edge, not estimate the severity.
+
+For a balanced perimeter current $p$ of total positive part at most
+one, the voltage on the perimeter, denoted $\partial$, is
+\[
+             (L_{\rm state}^+p)|_\partial+\diag(r_s)p .
+\]
+Here $L_{\rm state}$ is the relevant grid Laplacian, $+$ is inversion
+on mean-zero vectors and zero on constants, and currents extend
+by zero off the perimeter. Voltages are known up to independent
+additive constants per scan. Inactive terminals can be sensed at
+high impedance.
+
+Put $V=\sum_i v_i$, $W=\sum_j w_j$, $\mu_i=v_i/V$, $\nu_j=w_j/W$.
+Write $\pi_L,\pi_R$ for probability weights $\nu_j$ on the left and
+right sides, and $\pi_B,\pi_T$ for $\mu_i$ on the bottom and top.
+Use the currents
+\[
+          \bx=\pi_R-\pi_L,\qquad \by=\pi_T-\pi_B,\qquad
+                    b=(\bx+\by)/2 .
+\]
+At commissioning observe the full perimeter on $\bx,\by$, and
+measure one additional resistance $F$ between the terminals at
+$(1,0)$ and $(2,0)$ including their contacts. At inspection use $b$,
+with a common unknown voltage gain $g\in[1/K,K]$ including on
+contact drops. The electrode errors are added after any gain.
+
+\begin{theorem}\label{main}
+For all sufficiently large $N$, suppose $T\le c_K/N$ and the
+absolute error of $F$ is at most $c_K$. The following guarantees
+hold with twelve real weighted sums of the inspection voltages,
+formed after channel noise with weights fixed from commissioning.
+\begin{enumerate}
+\item With errors bounded by $\alpha_K\tau_0 N^{-3}$ per electrode
+on all three scans, detection and location are guaranteed.
+\item With independent centred Gaussian errors of standard deviations
+at most $\alpha_{K,\beta}\tau_0 N^{-5/2}$ per electrode on those scans,
+the success probability on each admissible instance is at least
+$1-\beta$, for any fixed $0<\beta<1/2$.
+\end{enumerate}
+The positive constants are independent of $\tau_0$. For fixed positive
+$\tau_0$ both tolerance orders are sharp in this class, even if all
+perimeter voltages can be observed and any fixed number of perimeter
+drives may be chosen adaptively, with calibration subject to the
+same scan errors.
+\end{theorem}
+
+Indeed the tolerance converse follows by restricting to unit base
+conductances on a square with zero contacts and a known loss. The
+two grids in~\cite[Theorem 1.1]{Full} have errors at most $C/N$,
+and all their intact and damaged perimeter transfers agree to
+$O(N^{-5})$. This includes the intact test $F$, whose admissible
+absolute error here is a fixed positive constant. The bounded-error
+and Gaussian conclusions follow as in~\cite[Corollary 1.2]{Full}.
+Even on the known unit square, the electrode noise orders for one
+inspection current cannot be improved uniformly, by the central
+alternatives in~\cite{Boundary}.
+
+The result concerns small errors in addition to order-one unknown
+strip and contact variation. It does not give numerical design
+constants or a lower bound on the number of sums. The online drive
+is fixed, but commissioning is used to set the weights for sums of
+the new voltages. All implicit constants below may depend on $K$;
+we allow base parameters bounded above and below by other positive
+constants depending only on $K$ when using estimated strips.
+
+\section{Uniform estimates without smoothness of the strips}
+
+Let $B$ have the edge incidence columns, positive at the larger
+endpoint, and $L=B\diag(c_e)B^\top$ be the base Laplacian.
+Use the symmetric Green kernel $G$ with
+\[
+    L G=I-(\mu\otimes\nu)\mathbf 1^\top,\qquad
+    G(\mu\otimes\nu)=0 .
+\]
+For balanced data this differs from $L^+$ only in the chosen
+additive constant. Write $G_e(s)=B_e^\top G\delta_s$ and
+$P=B^\top G B$. Distances $r$ between sites and edge midpoints
+are in lattice units, using the sum of coordinate distances.
+
+\begin{lemma}\label{green}
+For any $0<\theta<1$ the following bounds hold uniformly:
+\begin{align}
+ \sum_f |P_{ef}|&\lesssim \log N,&
+ \sum_f(1+r_{ef})|P_{ef}|&\lesssim N,\label{P}\\
+ \sum_{s\in\partial} (1+r_{es})^\theta |G_e(s)|
+                       &\lesssim_\theta N^\theta,\label{tap}\\
+ \sum_f |G_f(s)-G_f(t)|&\lesssim_\theta
+                 N(r_{st}/N)^\theta.\label{holder}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We include the estimates because the microscopic coefficients
+can jump at each site. Along the first path let $A$ be the
+Laplacian with edge conductances $1/a_i$ divided at each vertex
+by its mass $v_i$. The second path has the analogous operator
+$A'$ from $d,w$. The product operator $A+A'$ is $L$ divided
+by the masses $v_iw_j$. If $h_t(i,k)$ is the density of
+$e^{-tA}$ against the masses $v_k$, and $h'_t$ its counterpart,
+the kernel $G$ is the time integral from zero to infinity of
+\[
+                    h_t(i,k)h'_t(j,l)-1/(VW).
+\]
+This follows by differentiation and the projection onto constants.
+
+\subsection*{Path estimates}
+We use also the dual path on the edges, with masses $a_i$,
+conductances $1/v_i$ between edges $i-1,i$, and killing by
+the same rule at the two ends (zero exterior values). In
+what follows $H_t$ denotes the symmetric heat density of either a
+reflecting or such a killed path. For $0\le t\le 2N^2$ put
+$R=\sqrt{1+t}$. We first record
+\begin{equation}\label{heat}
+ \max_{i,k}H_t(i,k)\lesssim R^{-1},\qquad
+ \max_{i,k}|\partial_t H_t(i,k)|\lesssim R^{-3},\qquad
+ \sum_k (1+|k-i|/R)^4 H_t(i,k)\lesssim 1 .
+\end{equation}
+Indeed densities are nonnegative and have weighted mass at most
+one, by the finite-state Markov interpretation. For a row $f$
+of the kernel with energy $\mathcal E(f)$ (sum of weighted squared
+differences, including killing), comparison to its average on
+an interval of $l$ sites containing a maximum gives
+\[
+ \norm f_2^2\lesssim\norm f_\infty
+               \lesssim l^{-1}+\sqrt{l\,\mathcal E(f)} .
+\]
+Norms here can use the path masses. Choosing $l$ of order
+$\mathcal E(f)^{-1/3}$ clipped to the available lengths, and using
+boundedness for large energies, gives
+$\norm f_2^2\lesssim N^{-1}+\mathcal E(f)^{1/3}$.
+Since $\dd\norm f_2^2/\dd t=-2\mathcal E(f)$, integrating until
+the first term dominates gives $\norm f_2^2\lesssim R^{-1}$.
+Splitting time in half and applying Cauchy--Schwarz proves the
+density bound. Reserving one third of the time for the differentiated
+operator gives the second bound by the spectral theorem
+($\sup_{\lambda\ge0}\lambda e^{-t\lambda/3}\lesssim 1/t$ for
+$t>0$, and the generator is bounded at small times).
+
+For the moment bound take the resistance coordinate along the path
+(successive spacings equal reciprocal conductances), centred at
+the starting point. It is harmonic at interior sites and its drift
+at the ends is inward for reflection. With killing one may include
+absorbing sites at both outer spacings and then discard their mass.
+The Markov generator applied to the square of the coordinate is
+bounded above by a constant and applied to the fourth power by
+a constant times one plus the square, by expansion and bounded
+spacings. Integrating gives moments $O(t)$ and $O(t+t^2)$ and
+hence~\eqref{heat}.
+
+Write $\nabla_2$ for forward difference in the second variable.
+For $f(k)=H_t(i,k)$ we have
+\begin{equation}\label{grad}
+ \sum_{k} (1+|k-i|/R)|\nabla_2 H_t(i,k)|\lesssim R^{-1},
+\end{equation}
+with exterior differences included in the killed case. To prove
+this put $p_k=1+(k-i)^2/R^2$. Test the heat equation at this
+time against $p^2 f$. By~\eqref{heat} the absolute pairing of
+the time derivative with this function is $O(R^{-3})$. On each
+edge with endpoints $k,l$ use
+\[
+ (f_k-f_l)(p_k^2 f_k-p_l^2 f_l)
+       =(p_k f_k-p_l f_l)^2-(p_k-p_l)^2 f_k f_l .
+\]
+Since $(p_k-p_l)^2\lesssim R^{-2}p_k$, the error summed over
+edges is $O(R^{-3})$ by~\eqref{heat}. Thus the energy of
+$pf$ is $O(R^{-3})$, and expanding its differences gives
+$\sum_k p_k^2|\nabla f(k)|^2\lesssim R^{-3}$ as well.
+Cauchy--Schwarz and $\sum_k p_k^{-1}\lesssim R$ prove~\eqref{grad}.
+
+We also need the first-variable difference summed over the second
+variable on a reflecting path. If $\check h$ is the edge density
+with killing, then
+\[
+ v_k\big(h_t(i+1,k)-h_t(i,k)\big)
+          =a_i\big(\check h_t(i,k-1)-\check h_t(i,k)\big)
+\]
+with exterior values zero. Indeed applying $u\mapsto
+(u(i+1)-u(i))/a_i$ to the heat equation gives exactly the dual
+equation; apply the two semigroups to arbitrary initial data
+and sum by parts. This proves~\eqref{grad} also for $\nabla_1 h_t$.
+
+\subsection*{Product and integration}
+Using time halves and
+$1+|i-k|/R\le(1+|i-j|/R)(1+|j-k|/R)$, the same weighted row sum
+for $\nabla_1\nabla_2 h_t$ is $O(R^{-2})$. For $h_t$ itself the
+weighted row sum is bounded by~\eqref{heat}. The weighted
+entrywise maxima for $h_t$ and $\nabla_1 h_t$ are respectively
+$O(R^{-1})$ and $O(R^{-2})$: for $h_t$ split the time in half
+and use the weighted row sum on either factor with the weight
+split additively, and for $\nabla_1h_t$ use its weighted row
+sum on the first half and the weighted maximum of the second half.
+
+For $t\ge2N^2$ the same estimates hold with $R=N$ and an extra
+factor $\exp(-ct/N^2)$ on any differenced kernel. Indeed the
+spectral gap on mean-zero functions is $\gtrsim N^{-2}$ by summing
+differences along paths. Use time $N^2/2$ at both ends with the
+estimates just proved, and in the middle the mean-zero kernel with
+entrywise bound $C N^{-1}\exp(-ct/N^2)$ by the spectral gap and
+the row two-norm estimate at times $N^2/4$. The constant part
+of the middle kernel is killed by a difference at either end.
+
+For the product density these bounds give row sums for a single
+difference $O(R^{-1})$ and for a mixed initial and terminal
+difference $O(R^{-2})$, even with weight $1+r/R$; the stated
+exponential factor is understood at large times. For a single
+initial difference summed only over a boundary side we get
+$O(R^{-2})$ with the same weight by taking the entrywise bound
+in the fixed coordinate. Integrating these estimates gives~\eqref{P}
+and~\eqref{tap}; for the latter integrate $C R^{\theta-2}$ up to
+$2N^2$ and use exponential decay thereafter. For~\eqref{holder},
+take $s\ne t$ at distance $d$. Use the single difference row sum
+up to time $d^2$, and telescope along $d$ steps with the mixed
+bound thereafter. This gives $O(d(1+\log(2N/d)))$ as claimed.
+\end{proof}
+
+\section{Estimating the base grid}
+Write $\wt L$ for the intact Laplacian with individual errors. For
+any balanced weight $p$ put
+\[
+ H_p=B^\top L^+p,\qquad \wt H_p=B^\top\wt L^+p,\qquad
+             D=\diag(c_e\theta_e).
+\]
+Application of $B^\top G$ to the perturbed equation gives
+\begin{equation}\label{pd}
+                 \wt H_p=(I+PD)^{-1} H_p .
+\end{equation}
+Throughout the proof let $0<\eps\le1$ be a small fixed constant,
+with
+\[
+         T\le\eps/N,\qquad |\text{error of } F|\le\eps .
+\]
+By~\eqref{P} the inverse in~\eqref{pd} is bounded in maximum norm
+and differs from the identity by $O(\eps\log N/N)$.
+Let
+\[
+       x_i=\sum_{k<i}a_k/W,\qquad y_j=\sum_{l<j}d_l/V,\qquad
+       p_i=\sum_{k\le i}\mu_k,\qquad q_j=\sum_{l\le j}\nu_l.
+\]
+Here $\pp,\qq$ below will denote two-component slopes, not the
+scalar cumulative masses $p_i,q_j$. Regard $x,y$ as fields on
+the grid. Then $Lx=\bx,\ Ly=\by$.
+
+In the intact axial scans the perturbation $\phi$ to either
+grid voltage, before contact drops and channel errors, satisfies
+\begin{align}
+ \norm{B^\top\phi}_\infty&\lesssim \eps\log N/N^2,\label{phi1}\\
+ |\phi(s)-\phi(t)|&\lesssim
+                 (\eps/N)(r_{st}/N)^{1/2}.\label{phi2}
+\end{align}
+Indeed~\eqref{phi1} follows from~\eqref{pd} and the base drops
+of size $O(1/N)$. Modulo constants the perturbation is
+$-G B D \wt H_p$ for $p=\bx$ or $\by$. Apply~\eqref{holder}.
+
+\begin{lemma}[Strip estimates]\label{strips}
+Suppose the axial scan errors are at most $\eps/N^2$ per
+electrode. There are estimates $\wh a_i,\wh d_j$ in
+$[1/(2K),2K]$ with errors $O(\eps\log N/N)$ on interior strips
+and $O(\eps)$ on the two end strips of each family. In particular
+$\wh x-x,\wh y-y$ have maximum norm $O(\eps/N)$. On the
+nonendpoint indices the first difference of coordinates in the
+sense of the error function $e_i=\wh x_i-x_i$ obeys
+\begin{equation}\label{coord}
+ |e_i-e_l|\lesssim(\eps/N)(|i-l|/N)^{1/2},
+                 \qquad 1\le i,l\le m-2 ,
+\end{equation}
+and similarly for $y$.
+\end{lemma}
+\begin{proof}
+Here are the details of the calibration from~\cite{Calibration}
+as used with model error. For the two observed axial scans $U^x,U^y$
+use the passive differences
+\[
+ \wh a_i=W(U^x_{i+1,0}-U^x_{i,0}),\qquad
+ \wh d_j=V(U^y_{0,j+1}-U^y_{0,j})
+\]
+for $1\le i\le m-3$, $1\le j\le n-3$. The first claim on the
+interior strips follows from~\eqref{phi1}, and~\eqref{coord}
+follows by telescoping before bounding the errors, using~\eqref{phi2}.
+
+Use signs $\sigma_i=-1,+1$ at $i=0,m-1$ and $\sigma'_j=-1,+1$
+at $j=0,n-1$. Let $A_i$ and $D_j$ denote the adjacent strip
+parameters at their respective endpoints. At the vertical and
+horizontal sides, respectively, form
+\begin{align*}
+ B^x_{ij}&=\sigma_i W(U^x_{i,j}-U^x_{i-\sigma_i,0})
+                  = A_i+w_jr_{ij}+O(\eps),\\
+ B^y_{ij}&=\sigma'_j V(U^y_{i,j}-U^y_{0,j-\sigma'_j})
+                  = D_j+v_ir_{ij}+O(\eps).
+\end{align*}
+The errors here follow from~\eqref{phi2}. Use
+$v_iB^x_{ij}-w_jB^y_{ij}$ as the estimate of $v_i A_i-w_j D_j$
+at three corners. The three differences form a tree on the four
+unknowns. Solve with $v_0 A_0$ free, then obtain the contact
+estimates from either available equation. At the true free parameter
+all these estimates have error $O(\eps)$. Its increase by $t$
+increments $A_i,D_j,r_{ij}$ by $t/v_i,t/w_j,-t/(v_iw_j)$ on
+the respective sides.
+
+Retain the interval where all estimated strips lie in
+$[1/(2K),2K]$. Choose the parameter that gives the closest
+predicted $F$, using the estimated product grid and contacts,
+without clipping contact estimates. At the true parameter this
+prediction has error $O(\eps)$ by effective resistance comparison
+(the direct edge bounds the resistance) and the two contact errors.
+By the local slope lemma of~\cite[Section 2]{Calibration} the
+prediction decreases with slope bounded away from zero.
+For clarity, with the local unit test current and its grid potential
+$u$, the negative slope equals
+\[
+ \sum_{i\ {\rm interior},\,j}v_iw_j(Au)_{ij}^2
+ +\sum_{i,\,j\ {\rm interior}}v_iw_j(A'u)_{ij}^2
+ +2\langle Au,A'u\rangle_{v\otimes w}.
+\]
+Indeed differentiating the grid resistance gives squares of currents
+on the end strips times the resistance slopes; subtract these
+from the negative contact slope $\norm{(A+A')u}_{v\otimes w}^2$,
+where the norm is the weighted two-norm. The mixed term is
+nonnegative by commutation and positivity. The first sum at $(1,0)$
+is bounded below: take this as the source, a potential maximum,
+and use the drop across the direct edge to $(2,0)$, at least the
+reciprocal of the total conductance at the source.
+This proves the $O(\eps)$ endpoint claim, and hence the maximum
+coordinate bound by~\eqref{coord}.
+\end{proof}
+
+\subsection{Small errors in side weights}
+We record a way of avoiding a logarithm at the boundary. Suppose
+a balanced perimeter weight $l$ is the sum of contributions
+from each side, added at corners. On a vertical side write its
+contribution as $\nu_j f_j$. Assume $|f_j|\lesssim\eps/N$ and
+\begin{equation}\label{fm}
+ |f_j-f_l|\lesssim (\eps/N)(|j-l|/N)^{1/2}
+                        \quad(1\le j,l\le n-2).
+\end{equation}
+Make the analogous assumption on horizontal sides with weights
+$\mu_i$. Then
+\begin{equation}\label{side}
+       \norm{H_l}_\infty+\norm{\wt H_l}_\infty\lesssim \eps/N^2 .
+\end{equation}
+To prove this at an edge $e$, subtract on each vertical side the
+constant value of $f$ at a nonendpoint index nearest in height
+to $e$. A constant multiple of $\pi_L$ or $\pi_R$ acts in $G$
+after subtraction of the same multiple of $\mu\otimes\nu$.
+The resulting unit field has drops $O(1/N)$ by one-dimensional
+summation: the side measure and the subtracted product measure
+have the same vertical marginal. The nonconstant parts away from
+endpoints are bounded by~\eqref{tap} and~\eqref{fm}. At the four
+corners the weights are $O(\eps/N^2)$, and $|G_e(s)|\lesssim1$
+by the maximum principle and direct edge resistance, since the
+weighted mean is zero. The same argument works for the horizontal
+sides. This proves the first bound, and~\eqref{pd} gives the second.
+
+\section{Three spectral parameters}
+
+In this section a strip system can be either the base or the
+estimated system. Hatted notation will be used when comparing
+the two. All statements about an arbitrary real spectral parameter
+$s$ are uniform on fixed bounded intervals.
+
+Let $\Delta x_i=x_{i+1}-x_i$ and $\Delta y_j=y_{j+1}-y_j$.
+Start two-component columns at the coordinate vectors
+$U_0=e_1$, $\pp_{-1}=e_2$. Propagate by
+\begin{equation}\label{string}
+ \pp_i=\pp_{i-1}+s\mu_i U_i,\qquad
+ U_{i+1}=U_i+\Delta x_i\pp_i .
+\end{equation}
+Stop after $\pp_{m-1}$, without making an extra spatial step.
+For the vertical path start $V_0=e_1,\qq_{-1}=e_2$ and use
+$-s,\nu_j,\Delta y_j$ instead. Thus $\det[U_i,\pp_i]=
+\det[V_j,\qq_j]=1$ by the elementary shear steps. All columns
+and their first spectral derivatives are bounded: the update
+matrices are $I+O(1/N)$ with derivatives $O(1/N)$. Adjacent
+values differ by $O(1/N)$.
+
+Consider the matrix field and its four scalar weights
+\[
+    \Phi_s(i,j)=U_i V_j^\top,\qquad l_s=L\Phi_s
+\]
+with $L$ the Laplacian for the system under consideration.
+The field is harmonic in the interior. The weights on the four
+sides in the order left, right, bottom, top are
+\begin{equation}\label{boundary}
+ -\nu_j\pp_{-1}V_j^\top,\qquad \nu_j\pp_{m-1}V_j^\top,\qquad
+ -\mu_i U_i\qq_{-1}^\top,\qquad \mu_i U_i\qq_{n-1}^\top ,
+\end{equation}
+adding both contributions at a corner. Indeed the horizontal and
+vertical second differences with resistance spacings cancel
+because the spectral parameters have opposite sign. At $s=0$ the
+four entries of $\Phi_s$ are $1,y,x,xy$ in row order; only three
+weights are needed. Use also the single weight
+\[
+             l_*=\pi_R-\pi_T .
+\]
+It equals $L(f_i-g_j)$ with $\Delta f_i=p_i\Delta x_i$,
+$\Delta g_j=q_j\Delta y_j$, by summing the one-dimensional fluxes.
+This accounts for twelve real weights at zero and two other
+spectral parameters. The weights can all be scaled by known
+bounded constants if required, and have entries $O(1/N)$.
+
+\subsection{Effect of base estimation}
+At the \emph{same} $s$, all estimated columns in~\eqref{string}
+differ from their base versions by $O(\eps/N)$. To verify this
+for the horizontal system, propagate the differences by the
+estimated transition matrices and regard
+$(\Delta\wh x_i-\Delta x_i)\pp_i$ as forcing in the spatial
+update. For any final index, the multipliers of these scalar
+spacing errors in the propagated sum are bounded with bounded
+total variation: the base slopes and the products of remaining
+matrices change by $O(1/N)$ per index. Partial sums of the spacing
+errors are $O(\eps/N)$ by Lemma~\ref{strips}. Summation by parts
+proves the claim. Furthermore
+\[
+ |(\wh U_i-U_i)-(\wh U_l-U_l)|
+       \lesssim (\eps/N)(|i-l|/N)^{1/2}
+                     \qquad(1\le i,l\le m-2).
+\]
+Indeed sum the spatial updates on that interval, using the slope
+error bound in the terms with $\Delta\wh x$ and summing by parts
+with~\eqref{coord} in the others. The same conclusions hold in
+the vertical system. Thus~\eqref{boundary} and~\eqref{side} give
+\begin{equation}\label{weight}
+ \norm{\wh l_s-l_s}_1\lesssim\eps/N,\qquad
+       \norm{\wt H_{\wh l_s-l_s}}_\infty\lesssim\eps/N^2
+\end{equation}
+entry by entry. These estimates apply at spectral parameters
+chosen from the data.
+
+\subsection{A determinant test}
+Denote by $C_s=b^\top \Phi_s$ the nominal reading matrix, without
+contacts. Let $s_+>0$ be the first positive eigenvalue of the
+vertical path with endpoints identified, using masses $\nu_j$
+and edge resistances $\Delta y_j$, and let $s_-<0$ be the
+negative of the corresponding horizontal eigenvalue. For example
+\[
+ -s_-=\min_{\substack{u_0=u_{m-1},\ \sum\mu_i u_i=0\\u\ne0}}
+       \frac{\sum_{i=0}^{m-2}(u_{i+1}-u_i)^2/\Delta x_i}
+            {\sum_i\mu_i u_i^2}.
+\]
+Both absolute values are bounded above and away from zero.
+The lower bound follows by summing differences with
+Cauchy--Schwarz and using bounded total resistance. For the
+upper bound use a sine of one full period in the index, with
+its weighted mean subtracted, using $\mu_i\asymp 1/N$ and
+$\Delta x_i\asymp 1/N$, and similarly in $y$.
+
+We have
+\begin{equation}\label{zeros}
+        \det C_{s_-}=\det C_{s_+}=0,\qquad
+        \det C_0=-x_{m-1}y_{n-1}/4 .
+\end{equation}
+Indeed with $\bar U=\sum_i\mu_i U_i$, $\bar V=\sum_j\nu_j V_j$,
+\[
+ 2C_s=(U_{m-1}-U_0)\bar V^\top+\bar U(V_{n-1}-V_0)^\top .
+\]
+At $s_-$ the eigenfunction is $t^\top U_i$ for a fixed nonzero
+column $t$: the Euler equation at each interior site is exactly
+the recurrence~\eqref{string}, with arbitrary initial value and
+slope. Its endpoint values agree and its mean is zero. Hence
+$t^\top C_{s_-}=0$. Likewise $C_{s_+}$ has a right null vector.
+The zero-parameter determinant follows directly.
+
+\begin{lemma}[Five coefficients]\label{five}
+At any $0\le i<m,\ 0\le j<n$, take five real numbers
+$\omega,A,B_0,D,E$. Their maximum absolute value is bounded
+by a constant times the largest absolute entry of the three matrices
+\begin{equation}\label{linear}
+ \omega C_s + [U_i,\pp_i]
+    \begin{pmatrix}sD&B_0\\ A&E\end{pmatrix}
+                       [V_j,\qq_j]^\top ,
+            \qquad s=0,s_+,s_- .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If all matrices vanish, then
+\[
+              \omega^2\det C_s=sDE-AB_0 .
+\]
+The right side is affine in $s$. It vanishes at two distinct points
+by~\eqref{zeros}, so vanishes at zero, forcing $\omega=0$.
+The determinant-one frames then force the other four coefficients
+to vanish. This gives a uniform bound by compactness: all matrix
+entries and parameters are bounded and all determinant identities,
+nonzero gaps and the lower bound on $|\det C_0|$ persist in limits.
+A sequence of failures with the largest coefficient normalized
+to one is therefore impossible.
+\end{proof}
+
+\section{Transferring the measurements}
+
+For a horizontal edge $e$ starting at $(i,j)$ put
+\[
+             R_s(e)=\pp_i V_j^\top,\qquad
+             S_s(e)=U_i\qq_j^\top .
+\]
+Use the same formulas with starting indices on a vertical edge;
+the fictitious terminal slopes in~\eqref{string} make this
+well-defined. For the scalar $*$ put $R_*(e)=p_i$ and
+$S_*(e)=-q_j$. On the base grid the identity
+\[
+             H_{l_s}(e)=R_s(e) H_{\bx}(e)
+                                +S_s(e) H_{\by}(e)
+\]
+is immediate by differencing, also for $*$. On a horizontal bond
+$H_{\bx}=\Delta x_i,\ H_{\by}=0$; on a vertical one these are
+$0,\Delta y_j$.
+
+\begin{lemma}\label{rotation}
+For each of the readouts, at every edge,
+\begin{equation}\label{transfer}
+ \wt H_{\wh l_s}(e)=\wh R_s(e)\wt H_{\bx}(e)
+             +\wh S_s(e)\wt H_{\by}(e)+O(\eps/N^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each scalar component let $J$ be diagonal on edges with entries
+$R_s(e)$. The differences $|J_{ee}-J_{ff}|$ are at most
+$C(1+r_{ef})/N$. By~\eqref{P} the commutator $JP-PJ$ has bounded
+absolute row sums. Thus
+\[
+ \norm{(I+PD)^{-1}J H_{\bx}-J\wt H_{\bx}}_\infty
+      =\norm{(I+PD)^{-1}(JP-PJ)D\wt H_{\bx}}_\infty
+      \lesssim \eps/N^2 .
+\]
+Likewise for $S_s$. This proves the base-weight statement.
+Use~\eqref{weight} on the left and the $O(\eps/N)$ frame
+perturbations on the right to insert hats.
+\end{proof}
+
+Let $z^0$ be the clean intact voltage for $b$, including contacts,
+and $z$ the clean inspection voltage with gain. Obtain
+$\wh z^0$ by averaging the two measured axial scans; write $\wh z$
+for the inspection measurement. For a matrix weight let $Z_s^0$
+and $Z_s$ denote its measured readings
+$\wh l_s^\top\wh z^0,\wh l_s^\top\wh z$, respectively, with
+the transpose acting on the vertex index. Use the same notation
+for $*$. All estimated weights and the three spectral parameters
+from now on use the estimated strips, with negative horizontal
+and positive vertical parameter. In particular $\wh C_s$ uses the
+estimated frame.
+
+\subsection{Noise events}
+Use the following deterministic conditions:
+\begin{enumerate}
+\item the axial scan errors per terminal are at most
+$\eps\tau_0/N^2$;
+\item every scalar reading of $\wh z^0$ or $\wh z$ differs from
+the same combination of clean voltages, \emph{with the same estimated
+weights}, by at most $C\eps\tau_0/N^3$.
+\end{enumerate}
+They hold for the bounded errors in the theorem with
+$\alpha_K$ small enough, by bounded one-norms.
+Here and below when a calibration step is undefined outside the
+guarantees the algorithm may report failure.
+
+For the Gaussian claim the first event costs probability at most
+$\beta/2$ for all large $N$ by a union bound. To prove the second
+one without assuming independence of data and weights, use the true
+base weights first. For any channel error vector $\xi$ in one of
+the three scans and each entry of $l_s$,
+\[
+ \mathbb E\sup_{|s|\le C_0}|l_s^\top\xi|
+ \le \mathbb E |l_0^\top\xi|+
+         \int_{-C_0}^{C_0}\mathbb E|(\partial_s l_s)^\top\xi|\,\dd s
+ \lesssim_{C_0}\alpha_{K,\beta}\tau_0/N^3.
+\]
+Indeed~\eqref{boundary} and its spectral derivative have two-norms
+$O_{C_0}(N^{-1/2})$. Choose $C_0$ containing all possible parameters.
+The bound also holds for $l_*$. Apply Markov's inequality to the
+finite sum of these suprema. For inserting hats use~\eqref{weight}
+and the event that the raw errors on \emph{all} three scans are at
+most $\eps\tau_0/N^2$, which still costs probability at most $\beta/2$
+for large $N$. The total exceptional probability is at most $\beta$
+by choosing $\alpha_{K,\beta}$ sufficiently small.
+
+\subsection{The response equations}
+At a fault the rank-one inversion identity gives, modulo constants,
+\begin{equation}\label{state}
+ z=gz^0+\lambda(\wt L^+ B_e)|_\partial,\qquad
+ \lambda=\frac{g\tau\wt c_e\wt H_b(e)}
+                   {1-\tau\wt c_e B_e^\top\wt L^+B_e}
+                         \asymp \tau/N,\qquad \lambda>0 .
+\end{equation}
+Use~\eqref{phi1} for the numerator and a three-edge detour in
+parallel with $e$ for the denominator. The contact terms cancel
+because they are static. In health the second term is absent.
+
+By~\eqref{phi2} and the $O(1/N)$ contact voltages, after choosing
+a constant $z^0$ is within $O(1/N)$ of $(x+y)/2$, hence of
+$(\wh x+\wh y)/2$. Thus
+\begin{equation}\label{reference}
+ Z_s^0=\wh C_s+O(1/N),
+\end{equation}
+by reciprocity on the estimated grid. The measured $*$ reference
+is also bounded. The two reference entries for $\bx,\by$ tend
+uniformly to their respective nominal expressions
+$\wh x_{m-1}/2,\wh y_{n-1}/2$ in the sense of~\eqref{reference};
+both are bounded away from zero.
+
+The $s=0$ readings include $\bx,\by$. Use the difference
+\[
+           \frac{\bx^\top\wh z}{\bx^\top\wh z^0}
+                    -\frac{\by^\top\wh z}{\by^\top\wh z^0}.
+\]
+In health it is $O(\eps\tau_0/N^3)$. By~\eqref{state}
+and~\eqref{phi1}, in fault its magnitude is at least
+$c_1\tau/N^2$ and its sign gives the orientation, positive
+for horizontal. Use threshold $c_1\tau_0/(2N^2)$.
+The two orientations reduce to each other by transposition:
+the spectral parameters change sign and exchange roles, the
+reading matrices transpose, and $l_*$ changes sign.
+We describe horizontal localization only.
+
+Put $\alpha=\lambda\wt H_{\bx}(e)$ and
+$\delta=\lambda\wt H_{\by}(e)$. Then
+\[
+ c_2\tau_0/N^2\le\alpha\le C_2/N^2,\qquad
+           |\delta|\le C_2\eps (\log N)\alpha/N
+\]
+for constants depending only on $K$. By~\eqref{transfer},
+\eqref{state} and the noise conditions the following entrywise
+inequalities hold:
+\begin{equation}\label{fit}
+ |Z_s-g Z_s^0-\alpha\wh R_s(e)-\delta\wh S_s(e)|
+                     \le C_3\eps\alpha/N,\qquad
+       s=0,s_+,s_-,*.
+\end{equation}
+For each horizontal bond test linear feasibility in $g,\alpha,\delta$
+with the preceding bounds on $\alpha,|\delta|$, the inequalities
+\eqref{fit} and $1/K\le g\le K$. The constants are fixed
+uniform bounds in the preceding estimates. The true edge passes.
+
+\section{Separation}
+We finish the proof of Theorem~\ref{main}. Suppose two candidates
+$e=(i,j)$ and $e'=(i',j')$ pass~\eqref{fit}, with respective
+parameters unprimed and primed. Interchange them so that
+$\alpha\ge\alpha'$. In this section omit hats on all estimated
+strips, coordinates, frames and nominal readings. Write
+\[
+       \omega=(g'-g)/\alpha,\qquad
+       A=(\alpha'-\alpha)/\alpha,\qquad
+       B_0=(\delta'-\delta)/\alpha,\qquad l=\eps\log N/N .
+\]
+We have $|B_0|\lesssim l$. Comparing first the $\by$ and then the
+$\bx$ equations, whose respective pairs of coefficients on
+$(\alpha,\delta)$ are $(0,1)$ and $(1,0)$, gives
+\[
+                     |\omega|+|A|\lesssim l .
+\]
+Here the $\by$ reference is bounded below. The $*$ equation gives
+$|p_{i'}-p_i|\lesssim l$ because the $q_j$ are bounded, and the
+$xy$ equation at zero parameter gives $|y_{j'}-y_j|\lesssim l$
+because the $x_i$ are bounded. Thus
+\[
+        D=p_{i'}-p_i,\qquad E=y_{j'}-y_j,\qquad
+        |D|+|E|+(|i'-i|+|j'-j|)/N\lesssim l .
+\]
+These preliminary bounds may permit a logarithmically growing
+number of lattice steps.
+
+Sum the recurrences~\eqref{string} between the two indices,
+freezing the summands at the initial indices. Since the columns
+change by $O(1/N)$ per step,
+\[
+ \pp_{i'}-\pp_i=sD U_i+O(l^2+l/N),\qquad
+ V_{j'}-V_j=E\qq_j+O(l^2+l/N).
+\]
+The error estimate holds in both directions, by summing at
+most $O(Nl)$ terms of mass or spacing $O(1/N)$. Consequently
+\[
+ \begin{split}
+ R_s(e')-R_s(e)&=sD U_i V_j^\top+E\pp_i\qq_j^\top+O(l^2+l/N),\\
+ S_s(e')-S_s(e)&=O(l).
+ \end{split}
+\]
+Subtract~\eqref{fit} for the two candidates, divide by $\alpha$,
+and use~\eqref{reference} for the coefficient of $\omega$.
+The result is
+\[
+ \omega C_s+[U_i,\pp_i]\begin{pmatrix}sD&B_0\\ A&E\end{pmatrix}
+                    [V_j,\qq_j]^\top=O(\eps/N+l^2+l/N).
+\]
+Lemma~\ref{five} now yields $|D|+|E|\le C_4\eps/N$ for all large
+$N$. If the two candidates were different, the spacings of
+the cumulative masses and of the estimated coordinates would give
+$|D|+|E|\ge c_4/N$. Fixing $\eps$ sufficiently small in terms of
+$K$ gives a contradiction. This proves the theorem.
+
+
+\section{Dispensing with the local calibration}
+\begin{corollary}\label{nof}
+The same tolerance and electrode error orders hold without $F$
+if, in addition to the twelve inspection sums, one uses relative
+voltages among the perimeter sites within $J_K$ boundary steps of
+the four corners, including differences between corners. Here $J_K$ is a fixed integer. Besides the moment
+calculations and linear tests, $O_K(1)$ trial grid solves suffice.
+One may instead use $J=\lceil\log N\rceil$ and $O_K(\log N)$ solves.
+\end{corollary}
+
+We use the corner separation result of~\cite[Sections 3--5]{NoScalar}
+for an exact product grid. We give the reduction because the
+unresolved strip changes are now larger than the admissible
+location error.
+
+\begin{proof}
+Use the calibration tree in Lemma~\ref{strips}, keeping
+$h=v_0 A_0$ free in the interval defined there. At its unknown
+true value $h_*$ all estimates of that lemma hold, by its proof
+before the use of $F$. In the three corner equations use
+$U^x_{k-\sigma_k,l}$ and $U^y_{k,l-\sigma'_l}$ as the passive
+comparisons at $(k,l)$, i.e.\ compare on the same row or column.
+Then even the end strips have errors $O(\eps\log N/N)$ at $h_*$
+by~\eqref{phi1}. Pick any one admissible $\bar h$ to design
+the twelve weights and frequencies. Make a common change of frame
+in~\eqref{string}: start at
+\[
+          U_1=V_1=e_1,\qquad \pp_0=\qq_0=e_2,
+\]
+extending backwards once as well. This is a determinant-one basis
+change with bounded matrix, inverse and spectral derivative.
+All previous conclusions for the frames, including~\eqref{zeros},
+still hold. The fields at zero parameter use $x-x_1,y-y_1$;
+the two axis weights are unchanged. When comparing different
+gauges keep the same three spectral parameters. In what follows
+apply the construction after transposing if necessary, so the fault
+is horizontal at $(i,j)$. A transposition can reparametrize the
+tree by an additive constant, preserving all differences in $h$.
+
+Denote by $q=(G_e(s)/a_i)_s$ the base horizontal dipole, chosen
+with weighted mean zero. It has bounded oscillation by the direct
+edge bound. Put
+\[
+ g^\sharp=\by^\top\wh z/\by^\top\wh z^0,\qquad
+ d^\sharp=\bx^\top(\wh z-g^\sharp\wh z^0),\qquad
+ q^\sharp=(\wh z-g^\sharp\wh z^0)/(W d^\sharp)
+\]
+where only the indicated relative near-corner readings of $q^\sharp$
+will be used. Here $q$ without an index is a field, not the vertical
+cumulative mass.
+On the noise events above, including the raw inspection error bound
+$\eps\tau_0/N^2$, one has
+\begin{equation}\label{cornerq}
+ |g^\sharp-g|+|d^\sharp-\alpha|=o(\alpha),\qquad
+ \osc(q^\sharp-q)=o(1).
+\end{equation}
+Indeed the $\by$ fault coefficient is $o(\alpha)$, and by
+\eqref{pd} the change in any perimeter contrast of the unit dipole
+is $O(\eps\log N/N)$: apply~\eqref{pd} to the contrast, whose base
+drops are bounded by reciprocity and the direct edge bound.
+Now use~\eqref{state} and $W\wt H_{\bx}(e)=a_i+o(1)$.
+The projected noise estimates also hold at $h_*$ with the same
+frequencies, by the uniform-in-$s$ proof above.
+
+Write $\chi$ for the four corner values $\sigma_k\sigma'_l$
+at corners $(k,l)$, extended by zero. Let $t_j=\sigma'_j$ at
+the two vertical endpoints and zero otherwise. Using frames,
+references and readings at $\bar h$, modify~\eqref{fit} by adding
+to the predicted matrix for a trial $h$ the term
+\begin{equation}\label{add}
+ \alpha\,\zeta_j(h)\pp_i\qq_j^\top,\qquad
+ \zeta_j(h)=\frac{\bar h-h}{V}
+              \left(2\chi^\top q^\sharp-t_j/w_j\right) .
+\end{equation}
+Do not modify the scalar $*$ test.
+
+To verify this at $h=h_*$, put $\Delta=\bar h-h_*$. The interior
+columns are unchanged between the two estimated systems. At a path
+endpoint $k$ the change in $U_k$ is
+$\sigma_k\Delta\pp_{k'}/(v_kW)$, where $k'$ is the adjacent edge;
+the change in a fictitious end slope is $O(N^{-2})$.
+There is an identical vertical formula. By~\eqref{boundary},
+the change of the weight at corner $(k,l)$ is
+\[
+ \frac{2\Delta}{VW}\sigma_k\sigma'_l\,\pp_{k'}\qq_{l'}^\top
+                   +O(N^{-3}),
+\]
+and elsewhere on the perimeter it is $O(N^{-3})$.
+The weight change is balanced and has one-norm $O(N^{-2})$.
+Thus the projected noise bounds persist by the raw noise bound,
+and~\eqref{reference} holds at $\bar h$ too, since the estimated
+coordinates still differ from the base ones by $O(1/N)$.
+
+Uniformly, $q$ tends to zero at sites whose lattice distance from
+the fault tends to infinity. Indeed use concentric square shells of
+radii $2$ through $R$, intersected with the grid, taking $R\to\infty$
+smaller than that distance and at most $\sqrt N$.
+The part of each shell in the grid is connected with length $O(r)$
+at radius $r$ (at most two adjacent walls can clip the square).
+The shell energies sum to $O(1)$ by the energy bound on $q$.
+Thus some shell has oscillation $o(1)$ by Cauchy--Schwarz and
+$\sum 1/r\to\infty$. The exterior has this same oscillation bound
+by the maximum principle, and the omitted interior has vanishing
+relative mass. The weighted mean condition proves the claim.
+
+Consequently the extra contribution to $Z_s-gZ_s^0$ from changing
+weights is
+\[
+        \frac{2\alpha\Delta}{V}
+             (\chi^\top q^\sharp)\,\pp_i\qq_j^\top+o(\alpha/N).
+\]
+In fact by~\eqref{cornerq} the voltage difference divided by
+$W\alpha$ equals $q+o(1)$ modulo constants. The $O(N^{-3})$ terms
+then contribute $o(\alpha/N)$ since the average of $|q|$ on
+the boundary tends to zero. Only a corner at bounded distance can
+contribute to the leading term, so its slopes can be replaced by
+the local ones. The change of $R_s(e)$ is
+$t_j\Delta\pp_i\qq_j^\top/(Vw_j)+O(N^{-2})$ (the adjacent slope
+can differ from the fictitious slope by $O(1/N)$); the $O(1/N)$ change of $S_s(e)$
+multiplies $\delta=o(\alpha)$. This proves~\eqref{add} with
+the claimed accuracy, allowing a larger fixed constant in the fit.
+
+Take a uniform mesh of spacing at most $1/J$ including the ends of
+the gauge interval, with $1\le J\le N$. Use right side
+$C(\eps+1/J)\alpha/N$ in the modified fit for large enough $N$
+depending on $\eps$. At the mesh point nearest $h_*$ the true
+location passes. Test also
+\[
+ \max_C \osc_{C_J}(q^\sharp-q(h,i',j'))
+                     \le C(\eps+J^{-1/2})
+\]
+for a candidate $(h,i',j')$, where $C_J$ consists of the taps
+within $J$ steps of corner $C$ and the trial dipole uses the
+estimated product grid and normalization by its horizontal strip.
+At the nearest mesh point to $h_*$ the relative conductance errors
+of the estimated grid compared to the base are
+$O(\eps\log N/N+1/J)$. Subtracting the two dipole equations
+and testing by their difference bounds its energy by the square
+of this order, by Cauchy--Schwarz (the normalization changes by
+the same relative order). Summation along paths of length
+$2J$ and~\eqref{cornerq} give the required fit, since
+$\sqrt J\log N/N$ is bounded.
+
+If the conclusion failed, take $\eps\to0,\ J\to\infty,\ N\to\infty$
+along failures, allowing $N$ sufficiently large at each step; the
+same argument covers the prescribed logarithmic $J$.
+Compare a false fit at $h'$ with the true one at $h_*$.
+The preliminary separation argument still gives
+$O((1+\eps\log N)/N)$ for the gain, amplitude and displacement
+terms after normalization. In~\eqref{linear} replace $E$ by
+\[
+ (y_{j'}-y_j)(\bar h)+\zeta_{j'}(h')-\zeta_j(h_*) .
+\]
+Indeed the new terms have size $O(1/N)$ and the changes of their
+frames and relative amplitudes are $o(1)$. All residuals are now
+$o(1/N)$. Thus $i'=i$ and the displayed expression is $o(1/N)$.
+Writing $Y_j=y_j-y_1$ in each system, the endpoint shift gives
+\[
+ V\big(Y_{j'}(h')-Y_j^{\rm base}\big)
+       =2(h'-h_*)\chi^\top q+o(1),\qquad
+ \max_C\osc_{C_J}(q-q(h',i,j'))=o(1).
+\]
+These are exactly the two corner alias conditions ruled out
+in~\cite[Sections 3--5]{NoScalar}; subtracting $y_1$ instead of
+the weighted mean has no effect since their difference is gauge
+invariant and estimated at $h_*$ to $O(\eps/N)$. The argument
+there uses only bounded ellipticity, the endpoint shifts,
+convergence of the strip errors at $h_*$ to zero and the stated
+alias conditions. Thus $j'\ne j$ is impossible.
+
+Finally the same comparison before taking limits bounds
+$|p_{i'}-p_i|+|y_{j'}-y_j|$ by $O(1/N)$ for any passing linear
+fit, since the added terms are $O(1/N)$. Only boundedly many
+trial solves per mesh point are needed.
+\end{proof}
+
+\section*{Scope}
+The construction uses separability only of an underlying grid,
+not of the individual errors. The angular error of each perturbed
+dipole is allowed to be of order $(\log N)/N$. The three spectral
+parameters separate that error from a displacement of order
+$1/N$ after calibration. This is an existence and stability
+result, not an optimization of the finite-grid noise constant.
+The weights require perimeter access. The statements exclude
+changes between scans in the contacts, independent channel gains,
+or unknown changes to the applied current profiles.
+The last construction uses near-corner voltages at inspection in
+place of the local test at commissioning.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Boundary} E.~Choudhary, Boundary diagnosis of resistive meshes:
+sharp noise scales for one and two damaged bonds, 2026.
+\href{https://github.com/evch40/Math-Research/blob/941f09e682a2e677daccfe53fa94bc74c80298ec/resistive-mesh/Boundary.pdf}{Archived preprint, commit 941f09e6}.
+\bibitem{Calibration} E.~Choudhary, Calibrating resistive grids with unknown strip resistances and contact drops, 2026.
+\href{https://github.com/evch40/Math-Research/blob/75400cd2c6498ee0746fc00d03b01ed4c20094ff/resistive-mesh/calibration/Calibration.pdf}{Archived preprint, commit 75400cd2}.
+\bibitem{Full} E.~Choudhary, When full perimeter calibration cannot resolve neighbouring faults on a square resistor grid, 2026.
+\href{https://github.com/evch40/Math-Research/blob/4da0fe6ec5df8c4d47cbce3f6d7d70cf19a19d41/resistive-mesh/tolerance/FullCalibration.pdf}{Archived preprint, commit 4da0fe6e}.
+\bibitem{Hidden} E.~Choudhary, Hidden component tolerances in one-drive diagnosis of resistive meshes, 2026.
+\href{https://github.com/evch40/Math-Research/blob/9c180ae5d638fe62618a2d6dd9d63817589ab540/resistive-mesh/tolerance/HiddenTolerance.pdf}{Archived preprint, commit 9c180ae5}.
+\bibitem{NoScalar} E.~Choudhary, Locating a damaged bond without resolving the contact ambiguity in a strip grid, 2026.
+\href{https://github.com/evch40/Math-Research/blob/e6a4c44b2c72142150a0ac5776cb522cc3448961/resistive-mesh/calibration/NoScalar.pdf}{Archived preprint, commit e6a4c44b}.
+\end{thebibliography}
+\end{document}

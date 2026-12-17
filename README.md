@@ -151,6 +151,8 @@ Every nonzero square-integrable signal on the line has a short-time Fourier zero
 
 [Cross-Wigner zeros near the cubic discriminant (PDF)](repeated-cubics/Repeated.pdf) · [Integer verifier, transcript and supporting Lean lemmas](repeated-cubics/). Two sufficiently close roots in either cubic suffice, with a uniform threshold independent of the third root and of the entire other cubic. The proof is computer-assisted. It does not cover all cubic pairs.
 
+[Nodal ovals and residue dominance (PDF)](separated-cubics/Separated.pdf) · [Exact integer checker and Lean inequalities](separated-cubics/). If all three roots are pairwise at least $4/\sqrt 3$ apart, each is surrounded by a smooth Wigner zero oval. On these curves one residue term dominates the others, giving at least two distinct cross-Wigner zeros against every nonproportional cubic partner. The sharp separation threshold for exactly three nodal ovals and no other zeros is $162^{1/6}$.
+
 ## [Two binary homodyne settings for quantum non-Gaussianity](two-bins/)
 
 Every finite-energy non-Gaussian pure state of finitely many modes admits a strict witness against all Gaussian mixtures, with no energy bound on the alternatives. Two target-dependent conjugate settings suffice, with one deterministic bit per joint outcome. One setting cannot give a positive margin, and no fixed conjugate pair works for all inputs.

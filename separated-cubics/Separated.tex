@@ -1,0 +1,346 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Nodal ovals and residue dominance for cubic Hermite sums},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\title[Nodal ovals for cubic Hermite sums]{Nodal ovals and residue dominance\\ for cubic Hermite sums}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For a cubic Bargmann polynomial with pairwise root distances at
+least $4/\sqrt3$, we locate a smooth, strictly star-shaped Wigner
+zero oval about each root in its open Voronoi cell. A fourth
+component, when present, is an isolated point or a strictly convex
+oval. The sharp universal separation above which there are exactly
+three ovals and no other zeros is $162^{1/6}$. On each of the
+three principal ovals one partial-fraction term dominates the
+others. Thus an arbitrary nonproportional cubic partner gives at
+least two distinct cross-Wigner zeros. The proof includes a
+five-variable integer interval certificate.
+\end{abstract}
+\maketitle
+
+\section{Geometry and the cross-Wigner problem}
+For complex polynomials use
+\[
+ C(P,Q)(z)=\sum_{k\ge0}\frac{(-1)^k}{k!}P^{(k)}(z)
+                 \overline{Q^{(k)}(z)},\qquad W_P=C(P,P).
+\]
+The polynomial of a Hermite sum $\sum a_jh_j$ is
+$\sum a_jz^j/\sqrt{j!}$, with $h_j$ the normalized oscillator
+eigenfunctions. For $f,g$ of polynomials $P,Q$ the convention is
+\[
+ \int_{\R} f(x+t/2)\overline{g(x-t/2)}e^{-\ii t\xi}\,dt
+   =2e^{-|z|^2/2}C(P,Q)(z),\qquad z=\sqrt2(x-\ii\xi).
+\]
+One can check the formula by substituting the generating function
+$\sum h_j(x) u^j/\sqrt{j!}
+=\pi^{-1/4}\exp(-x^2/2+\sqrt2 xu-u^2/2)$ on both sides and
+comparing coefficients.
+
+Gr\"ochenig, Jaming and Malinnikova \cite[Introduction, (iv)]{GJM}
+ask whether any finite Hermite sums other than two ground-state
+multiples can have a zero-free cross-Wigner distribution.
+Unequal degrees are immediate from the winding at infinity.
+Related work on the inverse problem for bounded Wigner nodal sets
+includes \cite{ACDP}. Our setting is direct: we locate the nodal
+components from root positions and then use these same components
+to test \emph{every} partner. The higher-degree separation results
+in \cite{HW,CW} allow roots in bounded groups with distances between
+groups sufficiently large. Near a multiple root a different argument yields a
+uniform but nonquantified separation range \cite{RC}.
+Here we prove an explicit statement
+in degree three, including a sharp threshold for the geometry.
+
+Fix a monic cubic $P$ with roots $p_1,p_2,p_3$ and minimum
+pairwise distance $\delta>0$. Put
+\[
+ c=(p_1+p_2+p_3)/3,\qquad R_j(w)=P(w)/(w-p_j),\qquad
+ H_j=C(P,R_j).
+\]
+The open Voronoi cell of $p_j$ consists of the points strictly
+closer to $p_j$ than to either other root.
+
+\begin{theorem}\label{main}
+Suppose $\delta\ge4/\sqrt3$.
+\begin{enumerate}
+\item Each root $p_i$ is enclosed by a smooth simple closed
+curve $\Gamma_i\subset\{W_P=0\}$ in its open Voronoi cell,
+strictly star-shaped about $p_i$, with $W_P<0$ inside.
+On $\Gamma_i$ one has
+\begin{equation}\label{dom}
+ |H_i|^2>2\sum_{j\ne i}|H_j|^2 .
+\end{equation}
+\item The only possible additional nodal set lies in $|z-c|<1/4$
+and is either a single point or a smooth strictly convex oval.
+It is absent for $\delta>162^{1/6}$. At equality it occurs
+exactly for the equilateral triangle, as a single point.
+Every equilateral triangle with $4/\sqrt3\le\delta<162^{1/6}$
+has a fourth oval.
+\item Let $Q$ be any cubic not proportional to $P$. Write
+\begin{equation}\label{part}
+ Q/P=\lambda+\sum_{i=1}^3\frac{\alpha_i}{w-p_i},
+ \qquad J=\{i:|\alpha_i|=\max_j|\alpha_j|\}.
+\end{equation}
+The winding of $C(P,Q)$ on each positively oriented
+$\Gamma_i$, $i\in J$, equals $1$. In particular $C(P,Q)$
+has at least $|J|+1$ distinct zeros.
+\end{enumerate}
+\end{theorem}
+
+The two separation constants have different roles. The threshold
+$162^{1/6}$ for exactly three ovals is sharp. No optimality of
+$4/\sqrt3$ for the cross-Wigner assertion is claimed. The latter
+question for unrestricted cubic pairs is not settled here.
+
+\section{An exceptional disk}
+Let $d_i=|p_j-p_k|^2$ for $\{i,j,k\}=\{1,2,3\}$ and write
+\[
+ P(c+w)=w^3+aw+b,\qquad A=|a|.
+\]
+When all $d_i\le6$ we remove the open disk $D=\{|z-c|<1/4\}$
+temporarily. Otherwise let $D=\varnothing$.
+
+\begin{lemma}\label{disk}
+Under the hypotheses of Theorem~\ref{main}, when $D$ is nonempty
+all three roots are outside $\overline D$, $W_P$ is positive on
+$\partial D$, and its real Hessian is positive definite throughout
+$\overline D$. Its zero set in $D$ satisfies the alternatives and
+threshold assertions of part~(2).
+\end{lemma}
+\begin{proof}
+The formula $9|p_i-c|^2=2d_j+2d_k-d_i$ excludes the roots.
+Expanding the centered cubic and using its discriminant gives
+\[
+ 18A^2=\sum_{i<j}(d_i-d_j)^2,\qquad
+ |4a^3+27b^2|=d_1d_2d_3.
+\]
+In particular if $d_i\ge d\ge16/3$ then
+$3A\le\sum_i(d_i-d)$ by squaring, so $A\le2/3$. It follows that
+\[
+ |b|<3,\qquad |b|^2\ge d^3/27+(d^2/9)A-4A^3/27
+                         \ge d^3/27+3A.
+\]
+Indeed $27|b|^2\le6^3+4(2/3)^3$.
+Writing $r=|w|\le1/4$ gives
+\begin{align*}
+ W_P(c+w)&=|w^3+aw+b|^2-|3w^2+a|^2+18r^2-6\\
+ &\ge d^3/27-6+
+    (3-6r-6r^2-A)A+(18-6r-9r^2)r^2\\
+ &\ge d^3/27-6+\tfrac13 A+15r^2 .
+\end{align*}
+The last expression is positive at $r=1/4$ even for $d=16/3$.
+For $d=\delta^2\ge162^{1/3}$ it is positive throughout unless
+$d^3=162$ and $A=r=0$, the equilateral contact.
+
+For a unit complex direction $e$, half the real second directional
+derivative of $W_P$ equals
+\[
+ |P'|^2-|P''|^2+18+
+ \re\!\left(e^2(P''\overline P-6\overline{P'})\right).
+\]
+It is positive since on $\overline D$ we have $|P''|\le3/2$,
+$|P'|<1$ and $|P|<4$. Thus the zero set within the disk
+is empty, a single minimum or a smooth strictly convex oval.
+In the equilateral case $a=0$, $|b|^2=\delta^6/27$ and
+$W_P(c)=\delta^6/27-6$, giving the asserted transition.
+\end{proof}
+
+\section{Reduction to five bounded real variables}
+At a root $p_i$, divide $P$ by the product of the two remaining
+factors evaluated there. For $U=1/(p_i-p_j)$, $V=1/(p_i-p_k)$,
+$u=|U|^2$ and $v=|V|^2$, the normalized $W$ equals
+\[
+ -1+2|U+V|^2-6uv=-1+4(u+v)-(2d_i+6)uv<0.
+\]
+For the final inequality replace $d_i$ by $16/3$ and check the
+four corners of $[0,3/16]^2$.
+
+On the other hand, $W_P(z)>0$ when $|z-p_i|\ge2$ for all $i$.
+Indeed put $r_i=|z-p_i|^{-2}$ and let $s_j$ be their elementary
+symmetric functions. Expanding the logarithmic derivatives of
+$P$ gives, with cyclic indices,
+\[
+ \frac{W_P}{|P|^2}
+ =1-3s_1+6s_2-6s_3+
+ \sum_{\rm cyc}(1-2r_i)d_i r_jr_k
+ \ \ge\ 1-3s_1+\tfrac{34}3s_2-38s_3>0.
+\]
+The last multiaffine polynomial is positive at the corners of
+$[0,1/4]^3$.
+
+\begin{lemma}\label{regular}
+At every zero $z\notin D$ of $W_P$, each nearest root $p_i$
+satisfies \eqref{dom} and the directional derivative of $W_P$
+in the direction from $p_i$ to $z$ is strictly positive.
+In particular the nearest root is unique.
+\end{lemma}
+\begin{proof}
+Translate and rotate to put $p_i=0$ and $z=t\in(0,2)$.
+Such a change rotates the three $H_j$ by a common phase and
+preserves their moduli. Label the other roots $p_j,p_k$ so
+\[
+ U=(t-p_j)^{-1},\quad V=(t-p_k)^{-1},\quad
+ u=|U|^2\ge v=|V|^2.
+\]
+By reflection take $\im U\ge0$, where $\im$ denotes imaginary
+part. The other two distances are at least $\delta/2>1$
+by the triangle inequality and nearest-root choice.
+Thus $u,v<1$ and $t^2u\le1$. The three distance conditions are
+\begin{equation}\label{dist}
+ 3|1-tU|^2\ge16u,\quad
+ 3|1-tV|^2\ge16v,\quad
+ 3|U-V|^2\ge16uv .
+\end{equation}
+
+Divide all polynomials by the same constant $(t-p_j)(t-p_k)$.
+Write
+\[
+ A=U+V,\quad B=UV,\qquad M=1+tA,\quad N=A+tB .
+\]
+The jet of the normalized cubic at $t$ is $(t,M,2N,6B)$.
+Hence the zero condition is
+\begin{equation}\label{wzero}
+ t^2-|M|^2+2|N|^2-6|B|^2=0.
+\end{equation}
+Writing $H_0,H_1,H_2$ for the normalized $H_i,H_j,H_k$ gives
+\begin{align}
+ H_0&=t-M\overline A+2N\overline B,\nonumber\\
+ H_1&=(t^2-M)\overline U+(2N-tM)\overline B,\label{hdef}\\
+ H_2&=(t^2-M)\overline V+(2N-tM)\overline B.\nonumber
+\end{align}
+Moreover $3(t-c)=t+1/U+1/V=N/B$ in the rotated coordinates.
+Consequently the exceptional configurations to be omitted have
+\begin{equation}\label{exc}
+ |1-tU|^2\le6u,\quad |1-tV|^2\le6v,\quad |U-V|^2\le6uv,
+ \quad16|N|^2<9uv .
+\end{equation}
+
+The integer verification in Section~\ref{verify} proves that
+\eqref{dist} and \eqref{wzero}, outside \eqref{exc}, imply
+\[
+ |H_0|^2>2(|H_1|^2+|H_2|^2),\qquad
+ \re(H_0+H_1+H_2)>0 .
+\]
+The directional derivative in question, after normalization,
+is twice this real part because $\sum R_j=P'$.
+Two different choices of nearest root would give contradictory
+strict dominance inequalities.
+\end{proof}
+
+\section{Ovals and residues}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The Voronoi boundary for a pair of roots is empty, a line or a
+closed ray, being a perpendicular bisector cut by one half-plane.
+Outside $D$ it has no zeros, by Lemma~\ref{regular}. It is therefore
+positive there: each remaining piece reaches infinity or the
+positive circle of Lemma~\ref{disk}.
+
+From $p_i$ follow any ray in its open cell. Before meeting $D$
+or leaving the cell, there is a first zero: the value starts
+negative and is positive at a finite exit or sufficiently far away.
+Every zero in this part has strictly positive radial derivative,
+so the first zero is unique. Any part of the ray in the cell after
+exiting $D$ starts positive and cannot have a zero, by the same
+derivative test. The first zero varies smoothly with direction
+by the implicit function theorem. These zeros form $\Gamma_i$,
+and exhaust the zeros off $D$. This proves (1) and, with
+Lemma~\ref{disk}, (2).
+
+For (3), restrict to $\Gamma_i$ and use
+\[
+ C(P,Q)=\sum_j\overline{\alpha_j}H_j,\qquad
+ |H_i|>|H_j|+|H_k|
+ \quad(\{i,j,k\}=\{1,2,3\}).
+\]
+If $i\in J$, the sum is homotopic through nonvanishing functions
+to $\overline{\alpha_i}H_i$, and $H_i$ is homotopic in the
+same way to $\sum_jH_j=\partial_{\bar z}W_P$. The latter is half
+the complex gradient. Its scalar product with $z-p_i$ is positive
+by Lemma~\ref{regular}, so its winding on $\Gamma_i$ is one.
+Thus each selected interior contains a zero. On a sufficiently large
+circle the winding of $C(P,Q)$ is zero because its leading term
+is $\bar\lambda |z|^6$. If there were no additional zero in the
+region between that circle and the selected ovals, the additivity
+of the winding number would give $0=|J|$. This proves (3).
+\end{proof}
+
+\section{Integer certificate}\label{verify}
+The accompanying \texttt{separated.cpp} checks Lemma~\ref{regular}
+on the full box
+\[
+ (t,\re U,\im U,\re V,\im V)\in[0,2]\times[-1,1]\times
+ [0,1]\times[-1,1]^2 .
+\]
+All interval endpoints are integers in units $2^{-24}$.
+For a product the least of the four endpoint products is rounded
+down, and the greatest up, by signed shifts; squaring uses zero as
+lower bound on intervals meeting zero. Thus all tests are enclosing
+integer computations. Each box is removed only when:
+\begin{enumerate}
+\item $u\ge v$, $t^2u\le1$ or one of \eqref{dist}
+is impossible;
+\item the interval in \eqref{wzero} excludes zero;
+\item all four tests in \eqref{exc} hold throughout; or
+\item both claimed strict inequalities hold throughout, by
+\eqref{hdef}.
+\end{enumerate}
+Otherwise bisect a widest coordinate, with the width of $t$
+counted at half weight and the first index used in a tie.
+The verification stops with failure if a split would require
+a finer increment than $2^{-24}$.
+
+For a size check, in unscaled units the real and imaginary parts of
+$A,B$ have magnitude at most two, those of $M,N$ at most five
+and six, respectively. Using interval products componentwise
+and allowing one full unit per rounding gives absolute bounds below
+$256$ on each component of $H_j$, and below $2^{20}$ for all
+real tests. Thus the signed 64-bit endpoints and signed 128-bit
+intermediate products suffice. In C++20 the signed right shifts
+round toward negative infinity. Reproduce with GNU C++:
+\begin{verbatim}
+g++ -std=c++20 -O3 separated.cpp -o separated
+./separated
+\end{verbatim}
+The complete output is
+\begin{verbatim}
+certified 1, nodes 12629831, depth 48
+\end{verbatim}
+No approximations to the nodal curves are used.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{ACDP}
+L. D. Abreu, U. Chabaud, N. Costa Dias and J. N. Prata,
+\emph{Inverse problems for the zeros of the Wigner function},
+\href{https://arxiv.org/abs/2504.20324}{arXiv:2504.20324}.
+\bibitem{CW}
+E. Choudhary, \emph{Winding and zeros for cubic Hermite pairs and separated
+root clusters}, 2026, \href{https://github.com/evch40/Math-Research/blob/main/cubic-windows/CubicWindows.pdf}{research manuscript}.
+\bibitem{HW}
+E. Choudhary, \emph{Zeros of Hermite-window spectrograms and higher
+Landau levels}, 2026, \href{https://github.com/evch40/Math-Research/blob/main/hermite-windows/HermiteWindows.pdf}{research manuscript}.
+\bibitem{RC}
+E. Choudhary, \emph{Cross-Wigner zeros near the cubic discriminant},
+2026, \href{https://github.com/evch40/Math-Research/blob/6959d7a88d9f1f5c66228422cc8774f331bc152f/repeated-cubics/Repeated.pdf}{research manuscript}.
+\bibitem{GJM}
+K. Gr\"ochenig, P. Jaming and E. Malinnikova,
+\href{https://doi.org/10.1007/s13163-019-00335-w}{\emph{Zeros of the
+Wigner distribution and the short-time Fourier transform}},
+Rev. Mat. Complut. \textbf{33} (2020), 723--744.
+\end{thebibliography}
+\end{document}

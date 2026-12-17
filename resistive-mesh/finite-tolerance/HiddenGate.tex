@@ -1,0 +1,472 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\title[Resistance tolerances from a sign test]{Certifying resistance tolerances in boundary fault diagnosis by a first-crossing sign test}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+We compute the worst-case fabrication tolerance of a calibrated
+nearest-midpoint decoder for one damaged bond in a resistive mesh.
+The unknown static errors of the individual resistors may have
+arbitrary signs. The first failure is characterized by a family of
+contractions, rather than enumeration of the corners of the
+uncertainty box. For five square meshes the resulting resistance
+thresholds are enclosed within three parts per million of nominal
+resistance. On a $32\times32$ mesh, deviations up to $0.8126\%$
+are safe with perfect readout, whereas $0.8128\%$ can already
+give a wrong decision. With a $100$ mV nominal scaling, a $0.5\%$
+tolerance and at least half the conductance lost, the corresponding
+bounded channel-error threshold is between $49$ and $59$ nV for
+gain between $0.99$ and $1.01$. The bounds cover both reference
+and post-fault readout errors. They are circuit-model results for
+a fixed protocol, not hardware measurements or limits for all
+decoders.
+\end{abstract}
+\maketitle
+\enlargethispage{4pt}
+
+\section{Problem and finite results}
+A circuit may be calibrated while healthy and still have an unknown
+response to a new fault. Some fabrication errors preserve even
+the entire intact voltage field. Asymptotic tolerance scales and a remedy with additional
+measurements are given in~\cite{Hidden}. This note asks what can be
+guaranteed at \emph{finite} sizes using just the original three
+position moments~\cite{Boundary} plus a common gain reference.
+We use resistance tolerances, as opposed to conductance tolerances,
+without a small-error linearization.
+
+\subsection{Protocol}
+The square has $n^2$ sites at half-integer coordinates from $1/2$
+to $n-1/2$ and $E=2n(n-1)$ bonds. Orient bonds right and up, with
+incidence columns $B_e$ positive at the larger coordinate. Write
+$B=[B_e]_e$, $L=BB^\top$, $X=(x-n/2)/n$ and $Y=(y-n/2)/n$.
+Define
+\[
+ b=L(X+Y)/(2-2/n),\quad
+ a=L(X-Y),\quad m_1=L((X^2-Y^2)/2),\quad m_2=L(XY).
+\]
+These four weights vanish in the interior and annihilate a common
+offset. Apply the current $b$, of total positive injection one,
+before and after the possible fault. Each intact resistance is
+$R_f=1+d_f$, with unknown $|d_f|\le T$, fixed between the scans.
+At most one edge $e$ loses a fraction $\tau$ of its \emph{actual}
+conductance $1/R_e$. The open circuit $\tau=1$ is allowed.
+Let $x,y$ now denote the intact and post-event perimeter observations;
+they comprise the corresponding voltage fields plus errors bounded
+in absolute value by $\eta$ per site, with the \emph{post-event
+voltage field} multiplied by $g>0$ before adding errors. Each scan
+can have an arbitrary common offset. Use
+\[
+ S_v=v^\top y-\frac{v^\top x}{b^\top x}b^\top y,\quad
+                         v\in\{a,m_1,m_2\}.
+\]
+The denominator will be positive in the stated guarantees.
+Report healthy when $|S_a|$ is at most an alarm threshold $t_0$,
+zero if $\eta=0$ and specified below otherwise. Else report
+orientation $s=\sgn S_a$ ($+1$ horizontal, $-1$ vertical),
+and round $(S_{m_1},S_{m_2})/|S_a|$ to the nearest lattice point
+in the corresponding orientation class. The point for edge $e$ is
+\[
+ (z_{e1},z_{e2})=
+ \begin{cases}
+  (X_e,Y_e)&\text{horizontal},\\
+  (-Y_e,X_e)&\text{vertical},
+ \end{cases}
+\]
+where midpoints are used. Each class has the same rectangular
+lattice, with spacing $1/n$ and axis extrema
+$\pm(n-3+j)/(2n)$ on axis $j=1,2$. Rounding clips at the ends.
+
+\begin{theorem}[Finite checks]\label{finite}
+With $\eta=0$, take any positive gain and any $0<\tau\le1$.
+The supremal $T$ guaranteeing the correct decision for all cases
+is enclosed in the following intervals in parts per million:
+\[
+\begin{aligned}
+ n=7 &: [69532,69534],\qquad n=8 : [56626,56628],\\
+ n=10&: [41218,41221],\qquad n=16: [20857,20860],\\
+ n=32&: [8126,8128].
+\end{aligned}
+\]
+The decoder succeeds throughout the lower box; there is a strict
+error in the upper box, independently of tie conventions.
+
+At $n=32$, in units of $100\,\Omega$ and total injected current
+$1\,\mathrm{mA}$, suppose $0.99\le g\le1.01$ and $1/2\le\tau\le1$.
+For $T=0,0.001,0.005$ respectively, guaranteed correct decisions
+hold below $135,119,49$ nV per channel; failure is possible above
+$136,122,59$ nV, respectively. At $T=0.01$, failure is possible
+even without measurement error. Bounds at the other sizes are
+included with the certificate.
+\end{theorem}
+
+The two parts concern the stated rounded ratios. Neither part
+gives necessary conditions for an estimator with access to additional
+statistics or for a decoder that fits a nonuniform circuit.
+All the bounds are worst-case, not probabilities under independent
+manufacturing errors. For physical interpretation the nominal
+current times the nominal resistance sets the voltage unit; here
+$1\,\mathrm{mA}\cdot100\,\Omega=10^8$ nV. The model uses an exact
+current pattern, a static network apart from the specified loss,
+and no loading or residual contact drop in the voltage taps.
+
+\section{Eliminating the exact reference}
+Set $D=\diag(d_f)$, $\mathcal R=I+D$, $G=(B\mathcal R^{-1}B^\top)^+$,
+where $+$ denotes the mean-zero inverse, zero on constants. Write
+\[
+ H_v=B^\top L^+v,\quad J_v=\mathcal R^{-1} B^\top Gv,\quad
+ P=B^\top L^+B,\qquad C=I-P,\qquad
+ Q=C+\one\one^\top/E.
+\]
+In particular $H_b=h\one$, $h=1/(2(n-1))$.
+The matrices $P,C$ are complementary orthogonal projections,
+$Q$ is a projection since $\one$ belongs to the range of $P$,
+and
+\[
+                  J_v=(I+CD)^{-1}H_v.
+\]
+Indeed $B J_v=v$ fixes the $P$ component, while $C\mathcal R J_v=0$.
+Throughout the finite tests $c\ge\norm C_{\infty\to\infty}$ and
+$q\ge\norm Q_{\infty\to\infty}$ denote certified upper bounds with
+$T\max(c,q)<1/2$. Thus every entry of $J_b$ belongs to
+\begin{equation}\label{drive}
+ [j_-,j_+]=
+ \left[h\left(1-\frac{cT}{1-cT}\right),\frac h{1-cT}\right],
+ \qquad j_->0.
+\end{equation}
+
+For $v$ in the span of $a,m_1,m_2$, one has $H_b^\top H_v=0$ by
+symmetry. Put
+\[
+ \omega=Eh^2,\quad r=b^\top Gb,\qquad
+ k_v=v^\top Gb/r,\qquad Z_v=J_{v-k_vb}.
+\]
+Orthogonality to the measured reference gives the exact identities
+\begin{equation}\label{proj}
+       Z_v=(I+QD)^{-1}H_v,\qquad
+       k_v=H_b^\top D Z_v/\omega .
+\end{equation}
+In fact $0=H_b^\top\mathcal R Z_v=-k_v\omega+H_b^\top D Z_v$;
+now substitute this expression for $k_v$ in
+$(I+CD)Z_v=H_v-k_v H_b$.
+
+For a loss on $e$ let
+\[
+ \widehat\rho_e=B_e^\top GB_e,\qquad
+ M_e=\frac{\tau R_e J_b(e)}{1-\tau \widehat\rho_e/R_e}>0.
+\]
+By the rank-one inverse update the post-fault field before gain is
+$Gb+(M_e/R_e)GB_e$. Hence with exact observations
+\begin{equation}\label{ideal}
+                         S_v=gM_e Z_v(e).
+\end{equation}
+The denominator defining $M_e$ is positive because the damaged
+network remains connected even at full loss. In particular the
+decision for noiseless ratios does not depend on the positive gain
+or the severity.
+
+\section{A dual test for the first error}
+At the true edge $e$ of orientation $s_e$ the necessary strict
+tests for a decision away from ties are $S_{s_e a}>t_0$ and
+$S_v>0$ on all adjacent decision faces
+\begin{equation}\label{faces}
+ v=s_e(1/(2n)+\alpha z_{ej})a-\alpha m_j,\quad
+ j\in\{1,2\},\quad \alpha\in\{-1,1\},\quad
+                    \alpha(2n z_{ej})<n-3+j .
+\end{equation}
+These are also sufficient. For an orientation or face test use
+$H=2n^2 H_v$, $Z=2n^2 Z_v$ and $p=D Z$. Thus
+\[
+ Z=H-Qp,\qquad |p|\le T|Z|,
+ \qquad H(e)=\begin{cases}2n &\text{orientation},\\1&\text{face}.\end{cases}
+\]
+Absolute values and inequalities on vectors are entrywise. For
+a face, $H(f)=s_e s_f(1+\alpha\,2n z_{ej})-\alpha\,2n z_{fj}$
+is an odd integer on \emph{every} bond. Let $s=\sgn H$.
+
+\begin{lemma}[Global signs]\label{sign}
+At the first vanishing of any adjacent-face or orientation test
+along a continuous path from $D=0$ in the tolerance box,
+every test vector has $s_f^{\,H} Z(f)\ge0$ on every bond $f$,
+where $s_f^{\,H}=\sgn H(f)$ is for that test.
+\end{lemma}
+\begin{proof}
+Before the first vanishing, on each possible fault $f$ the
+orientation is correct and the normalized response lies strictly
+between its adjoining decision planes, with only the inward plane
+at a lattice end. Every plane used in~\eqref{faces}, after division
+by the positive signed orientation response on $f$, compares the
+reported coordinate to an \emph{internal} midpoint of the same
+lattice. Indeed its slope is
+$s_es_f(z_{ej}+\alpha/(2n))$; reflection preserves the set of
+internal midpoints. Thus every such comparison has its nominal
+sign at $f$, even if the plane is not adjacent to $f$. The same
+is immediate for orientation tests. Take limits without dividing
+at the first vanishing.
+\end{proof}
+
+For a test at $e$ and any real row $A$ define the row
+$V=|A|\odot s^\top$ (entrywise multiplication) and the residual
+\[
+              R=Q_{e,:}-A-TVQ,\qquad
+              \mathcal E=\norm R_1\norm{H}_\infty/(1-Tq).
+\]
+\begin{theorem}[Contraction certificate]\label{dual}
+If every test satisfies
+\[
+                 H(e)-T(|A||H|+\mathcal E)>0
+\]
+for some row $A$ depending on the test, all noiseless cases in
+the box succeed. If for a test
+\[
+                 H(e)-T(|A||H|-\mathcal E)<0 ,
+\]
+the particular box point $d_f=T\sgn(A_f H(f))$ fails.
+One can set $R=0$ by a unique contraction fixed point. With these
+exact rows the strict positivity criterion is necessary and
+sufficient for all \emph{strict} decisions.
+\end{theorem}
+\begin{proof}
+At a first vanishing, Lemma~\ref{sign} gives
+$Ap\le T|A||Z|=TVZ$. Since
+$Q_{e,:}p=Ap+TVQp+Rp$, this implies
+\[
+ Q_{e,:}p\le T V H+Rp=T|A||H|+Rp .
+\]
+Use $\norm p_\infty\le T\norm{H}_\infty/(1-Tq)$.
+The first criterion contradicts a first vanishing along any
+line segment from zero, proving sufficiency. Conversely, the
+specified box point gives $Ap=TVZ$ identically regardless of
+the signs of $Z$. The second inequality makes $Z(e)$ strictly
+negative, excluding the true decision. Finally
+$A\mapsto Q_{e,:}-T(|A|\odot s^\top)Q$
+contracts the row one-norm by at most $Tq$. For zero residual the
+same point gives $Z(e)=H(e)-T|A||H|$, which also proves necessity
+when strict decisions are required.
+\end{proof}
+
+\section{Bounded errors on both scans}
+We give a separate two-sided error certificate. It does not claim
+to give the exact noise threshold. It uses an inexpensive bound
+which also screens easy tests before applying Theorem~\ref{dual}.
+
+\subsection{Enclosing one component}
+For $H=2n^2 H_v$ let $U=|Q||H|$ and $W=|Q|U$ with entrywise
+matrix absolute values. Put
+\[
+  D_e^{(2)}=T^2\left(W(e)+\frac{Tq}{1-Tq}\norm W_\infty\right).
+\]
+Then lower and upper bounds for the minimum of $Z_v(e)$ over the box
+are
+\begin{equation}\label{first}
+ z_-=\frac{H(e)-TU(e)-D_e^{(2)}}{2n^2},\qquad
+ z_+=\frac{H(e)-TU(e)+D_e^{(2)}}{2n^2}.
+\end{equation}
+Indeed $Z=H-QDH+(QD)^2 H-\cdots$; from second order onward
+the absolute remainder at $e$ is bounded by $D_e^{(2)}$.
+The linear term is most adverse at
+$d_f=T\sgn(Q_{ef}H(f))$, which proves the upper bound as well.
+Thus the upper bound is constructive and does not require that
+all coordinates of the Neumann bound be simultaneously attained.
+
+\subsection{Physical error transfer}
+Let $g_-\le g\le g_+$ and $\tau_0\le\tau\le1$.
+With $\rho_e=B_e^\top L^+B_e$, use
+\[
+ \begin{split}
+  r_*&=(1-T)\omega,\qquad
+  L_v^\pm=\norm v_1\ \pm
+         \frac{2T\norm{H}_\infty}{2n^2h(1-qT)},\\
+  M_-&=\frac{\tau_0(1-T)j_-}
+               {1-\tau_0\rho_e(1-T)/(1+T)},\qquad
+  M_+=\frac{\tau_0(1+T)j_+}
+               {1-\tau_0\rho_e(1+T)/(1-T)} .
+ \end{split}
+\]
+We work where the displayed denominators and $L_v^-$ are positive,
+as checked in the finite runs. Resistance comparison gives
+$r\ge r_*$ and
+$(1-T)\rho_e\le\widehat\rho_e\le(1+T)\rho_e$.
+By monotonicity in the loss and~\eqref{drive},
+$M_e\ge M_-$ always; $M_e\le M_+$ at $\tau=\tau_0$.
+Also
+\[
+           L_v^- \le \norm{v-k_v b}_1 \le L_v^+
+\]
+by~\eqref{proj}, since $\norm b_1=2$.
+
+Denote intact and post-event errors by $\xi,\zeta$ with maximum
+norm at most $\eta<r_*/2$. Put $w=v-k_v b$. Direct expansion gives
+\begin{equation}\label{err}
+ S_v=g M_e Z_v(e)+w^\top\zeta-
+   \frac{w^\top\xi}{r+b^\top\xi}
+     \left[g\big(r+M_e J_b(e)\big)+b^\top\zeta\right].
+\end{equation}
+The same formula with $M_e=0$ holds for healthy measurements.
+In particular the absolute deviation from the ideal response is
+at most
+\[
+ \eta L_v^+\frac{(1+g)r+g M_e j_+}{r-2\eta}.
+\]
+Thus a healthy board never triggers at the threshold
+\[
+                  t_0=\frac{(1+g_+)\eta L_a^+r_*}{r_*-2\eta}.
+\]
+
+For each test write
+\[
+ C_v=(1+1/g_-) L_v^+
+       +\mathbf1_{\rm orientation}(1+g_+)L_a^+/g_- .
+\]
+A sufficient lower certificate, to be taken over \emph{all} tests,
+is that $z_->0$ and
+\begin{equation}\label{safe}
+           \eta<
+     \frac{r_* M_- z_-}{2 M_- z_-+M_- L_v^+j_++r_* C_v}.
+\end{equation}
+Indeed after dividing the error condition by $gM_e$ it suffices
+that $z_->\eta (L_v^+ j_+ + r_* C_v/M_-)/(r_*-2\eta)$.
+Here $r/(r-2\eta)$ decreases in $r$. This uses the actual measured
+reference and allows arbitrary coordination of the electrode errors.
+
+For an upper certificate take a face, the linear adverse resistance
+pattern in~\eqref{first}, $\tau=\tau_0$ and $g=g_-$. Choose
+$\xi=\eta\,\sgn w$ and $\zeta=-\xi$.
+Equation~\eqref{err} now gives
+\[
+ S_v=g M_e Z_v(e)-
+    \eta\norm w_1\frac{(1+g)r+g M_e J_b(e)}{r+b^\top\xi}.
+\]
+Thus for $D_*=M_+\max(0,z_+)$, failure is possible when
+\begin{equation}\label{bad}
+           \eta>
+       \frac{r_*D_*}{r_* L_v^-(1+1/g_-)-2D_*}
+\end{equation}
+if the denominator is positive. Indeed
+$r/(r+2\eta)\ge r_* /(r_*+2\eta)$, and the expression for $S_v$
+is then negative. This precludes a correct answer whether or not
+an alarm is raised. If a larger error budget exceeds $r_*/2$ one
+can still use smaller errors just above~\eqref{bad} whenever that
+right side is below $r_*/2$. A negative $z_+$ already certifies
+a noiseless error.
+
+\section{Finite verification}
+The companion \texttt{HiddenGate.py} uses NumPy, SciPy and
+\texttt{ExactGate.py} from~\cite{Current}. Run
+\texttt{python HiddenGate.py} with Python assertions enabled.
+Sizes are $7,8,10,16,32$ and bond indices start at zero, all
+horizontal bonds in row-major order followed by all vertical bonds
+in row-major order. The error gates use $g_-=0.99$,
+$g_+=1.01$, $\tau_0=1/2$, and $T=0,0.001,0.005,0.01$.
+The checks use exact integers and rational numbers. Cosine transforms
+and a short floating-point iteration only supply proposals. We
+describe the verification so it can be implemented independently.
+
+\subsection{Projection enclosure}
+For each column $B_e$ round a proposed solution of $Lu=B_e$
+at scale $M=2^{43}$ to an integer vector $A_e$, and check the
+residual $r_e=L A_e-M B_e$. Its sum is zero. Thus
+\[
+ |B_f^\top A_e/M-P_{ef}|
+      \le\frac{\norm{r_e}_1}{2M}\operatorname{osc}(L^+B_f)
+      \le\frac{3\norm{r_e}_1}{8M}.
+\]
+Indeed the voltage extrema are at the two endpoints, and the direct
+bond has a parallel three-step detour. At scale $S=2^{32}$ round
+the difference term down before subtracting it from the identity;
+this gives an integer approximation to $S C$ with entry error at most
+$\lceil3 S\max_e\norm{r_e}_1/(8M)\rceil+1$. Adding
+$\lfloor S/E\rfloor$ everywhere gives $Q_0$ satisfying
+$|Q_0-SQ|\le\eps$, with the preceding error increased by one.
+Absolute row sums enlarged entrywise by the respective errors
+give $c,q$. Thus no error property of the cosine transform is assumed.
+
+\subsection{Face checks}
+The subroutine \texttt{exact\_graph} gives the nominal resistances
+$\rho_e$, the three integer weight columns at scale $2n^2$, and
+the integer directions $2n(s_e,z_{e1},z_{e2})$; see the
+fraction-free circuit computation in~\cite{Current}.
+For each face~\eqref{faces} the field of
+$s_e(2n z_{ej}+\alpha)a/(2n)-m_j$ equals the desired field up
+to a sign. Common columns are shared for computing $|H|$ and the
+one-norm of the weight. Before applying the sign test one must
+restore the sign making $H(e)>0$.
+For~\eqref{first}, bound $U$ entrywise between
+$(|Q_0||H|\pm\eps\norm H_1\one)/S$.
+Round its upper bound upwards at scale $2^{16}$ before multiplying
+by $(|Q_0|+\eps)/S$ entrywise enlarged to bound $W$ by a matrix
+product. Use the upper $U$ for $z_-$ and the lower $U$ for $z_+$.
+These bounds suffice for all voltage certificates.
+
+For the noiseless lower test, check $z_->0$ first and test each
+remaining face by Theorem~\ref{dual}. At the upper endpoint check
+one specified adverse face by the second criterion of that theorem.
+Use the rounded proposal $A=A_0/W_0$, $W_0=2^{26}$, checking
+$\norm{A_0}_1\le10 W_0$ for each row, and
+$V_0=|A_0|\odot(\sgn H)^\top$. The integer row
+\[
+ R_0=Q_{0,e,:}-(S/W_0)A_0
+                  -\left\lfloor T\left\lfloor V_0 Q_0/W_0
+                    \right\rfloor\right\rfloor
+\]
+approximates $SR$ entrywise within $\eps+1+T(1+10\eps)$, by the
+two roundings and the projection enclosure. Consequently an upper
+bound on $\norm R_1$ is
+$(\norm{R_0}_1+E[\eps+1+T(1+10\eps)])/S$.
+
+\subsection{Integer ranges and results}
+For clarity, the array code uses signed 64-bit integers. Inputs
+to the residual calculation have size at most $4M$ so even summing
+$33M$ over all $32^2$ sites fits. The matrix entries before and after
+enlargement are bounded by $2S$ for the signed dual products or
+by row sums at most $10S$ for the absolute products. In particular
+$\norm{H}_\infty\le2n\le64$ and the two absolute products including
+the intermediate scale are bounded by $10 S\cdot64\cdot2^{16}$
+and $10 S\cdot(10\cdot64\cdot2^{16})$. For the dual residual the
+largest product sum is bounded by $10 W_0\cdot2S<2^{63}$; division
+by $W_0$ occurs before multiplication by a numerator of at most
+$10^6$. The final absolute row sums involve at most $1984$ entries
+of size below $10S$ each. Rational comparisons outside the array
+operations use unbounded integers.
+
+All lower tests were strictly positive and all designated upper
+tests strictly negative at the stated fabrication endpoints.
+The adverse faces are, in increasing $n$, on horizontal edges
+$6,7,10,16,35$, all on axis two with $\alpha=-1$.
+The resulting intervals are in \texttt{hidden\_threshold.csv}.
+For \texttt{hidden\_voltage.csv} take the minimum in~\eqref{safe}
+(return zero if any $z_-\le0$), and the minimum in~\eqref{bad}.
+Convert to nV by rounding the lower end down and the upper end up.
+These checks give Theorem~\ref{finite}. A zero lower certificate on
+its own makes no assertion of failure; at $n=32$, $T=0.01$, failure
+follows already from the strict noiseless upper test at $0.008128$.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Boundary} E.~Choudhary, Boundary diagnosis of resistive meshes:
+sharp noise scales for one and two damaged bonds, 2026.
+\href{https://github.com/evch40/Math-Research/blob/941f09e682a2e677daccfe53fa94bc74c80298ec/resistive-mesh/Boundary.pdf}{Archived preprint, commit 941f09e6}.
+\bibitem{Current} E.~Choudhary, Noise budgets for one-drive diagnosis of
+resistive meshes, 2026.
+\href{https://github.com/evch40/Math-Research/blob/4fe8460a131ffa473cd2e45cbf05e0488196f746/resistive-mesh/current-design/CurrentDesign.pdf}{Archived preprint, commit 4fe8460a}.
+\bibitem{Hidden} E.~Choudhary, Hidden component tolerances in one-drive
+diagnosis of resistive meshes, 2026.
+\href{https://github.com/evch40/Math-Research/blob/9c180ae5d638fe62618a2d6dd9d63817589ab540/resistive-mesh/tolerance/HiddenTolerance.pdf}{Archived preprint, commit 9c180ae5}.
+\end{thebibliography}
+\end{document}

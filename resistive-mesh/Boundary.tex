@@ -1,0 +1,1068 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title[Boundary diagnosis of resistive meshes]{Boundary diagnosis of resistive meshes:\\sharp noise scales for one and two damaged bonds}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+How accurately must a boundary instrument read voltages to distinguish
+two possible damage locations on a resistive grid? For an intact unit
+$n$ by $n$ square with one unknown conductance loss of at least $\tau_0$,
+one distributed boundary current and three weighted voltage differences
+give worst-case separation of order $\tau_0 n^{-3}$. This order is
+optimal even with the full perimeter response under the same current and
+readout budgets. Using only two fixed scalar outputs, or using a single
+source--sink pair with our three weights, loses a power of $n$ when
+the loss varies over a fixed nontrivial interval.
+For up to two losses, two programmable drives with six real summaries
+per drive attain the optimal order $n^{-5}$ at every fixed
+$0<\tau_0<1$, provided the damaged network remains connected.
+If $\tau_0\le 1/4$, no single drive achieves this order, even with all
+boundary voltages. These are deterministic separation results for
+an ideal network. A simulation with resistor tolerances illustrates why
+the improvement in worst-case separation need not improve mean localization.
+\end{abstract}
+\maketitle
+
+\section{Problem and measurement model}
+An isolated conductive grid can be tested without probing each
+intersection. A useful question for a test fixture is whether two
+locations can be told apart even if the amount of damage is unknown.
+We study this question for one prescribed circuit model. There are $n^2$
+vertices, $n\ge2$, with unit conductances between nearest neighbours and
+no connections across the perimeter. On each damaged edge $e$ the
+conductance changes from $1$ to $1-\tau_e$, with
+$0<\tau_0\le\tau_e\le1$. An open circuit on that edge is allowed.
+There are no other changes in the theorem model. The target is the set
+of damaged bonds, not the stable estimation of all their conductances.
+In particular no lower bound on the separation of the two damaged bonds
+is imposed.
+
+Currents are prescribed only at perimeter vertices. A drive is one
+simultaneously applied vector of currents. The voltages may be read
+at all $4n-4$ perimeter vertices. A scalar output is a fixed linear
+combination of them with zero total weight, not necessarily the voltage
+at a single pair. The normalized positive and negative current totals
+are at most one each; the same convention applies to each readout
+weight vector. Physical units are restored by multiplying normalized
+voltages by the nominal branch resistance and current scale.
+For example, $1\,\mathrm{mA}$ and $100\,\Omega$ give a voltage unit of
+$100\,\mathrm{mV}$. The worst-case results bound additive error
+\emph{per normalized scalar output}; if instead each electrode reading
+has absolute error at most $\eta$, the output error is at most $2\eta$.
+A difference of two noisy scans must allow for both errors.
+
+The design uses fields harmonic on the intact grid. Their boundary
+currents are explicit and cause constant or affine voltage drops at
+every branch. In the one-fault case the sign of a single summary
+encodes orientation; the other two divided by its magnitude encode the
+midpoint. For two faults the exact circuit interaction is a positive
+matrix, not a sum of independent signatures. A badly approximable
+slope in the second drive prevents parallel branches from having
+nearly proportional responses at the same scale at which the readout
+moments lose resolution. The converse constructs two distinct pairs
+whose first-order location terms agree for \emph{every} normalized
+boundary experiment.
+
+\subsection{Relation to earlier work}
+Products of gradients of harmonic functions are classical in finite
+network inversion; see Lawler and Sylvester~\cite{LS} for the
+small-perturbation setting. Hanke~\cite{Hanke} studies location
+estimates for an inclusion in a continuum conductor from a single
+boundary experiment, including an effective dipole method. Algebraic
+reconstruction from moments is also established in inverse dipole
+problems; for another setting see El Badia and Nara~\cite{EN}.
+The point here is the combination of exact, finite-amplitude bond
+updates, an explicit design and matching adversarial error exponents
+on a discrete square. We do not claim the dipole or moment principle
+itself as new.
+
+Fiedorowicz and Basu~\cite{FB} study combinatorial identification by
+selected \emph{effective-resistance pairs}. Our drive and output counts
+are different and do not give the minimum noiseless pair count for
+a grid. Shin et al.~\cite{Shin} study a conductive grid coating with
+boundary voltages and numerical inverse analysis for detecting cracks.
+Our point defects do not model an arbitrary crack, and the simulations
+below are a separate circuit experiment, not a replication of theirs.
+
+\subsection{Conventions}
+The intact Laplacian is $L$, with diagonal degree and entries $-1$
+between neighbours. $L^+$ denotes its inverse on the mean-zero
+subspace and zero on constants. Branch columns have one $+1$ and
+one $-1$ at their endpoints. Simultaneously reversing signs of these
+columns and the corresponding drops does not change the circuit.
+Constants denoted by $c,C$ may change from line to line and are
+absolute unless a dependence is indicated. The asymptotic
+statements concern $n\to\infty$.
+
+\section{Kernel estimates for the converses}
+
+
+\subsection{Finite Green estimates on the open square}
+\label{sub:finite-green}
+Use cell centres $\Lambda_n=\{\tfrac12,\tfrac32,\ldots,n-\tfrac12\}^2$ as vertices.
+Write $N=2n$, $\mathbb T_N=(\mathbb Z/N\mathbb Z)^2$ and $|z|_N$ for the
+distance to $N\mathbb Z^2$ in the maximum norm. Let $G_N$ be the mean-zero
+inverse kernel of the positive combinatorial Laplacian on $\mathbb T_N$.
+Write $D_i^\pm f(z)=f(z\pm e_i)-f(z)$; a string $D$ of $p$ such operators
+may use either sign and either coordinate at each step.
+
+\begin{lemma}[Uniform difference bound]\label{lem:finite-green}
+For each $p\ge1$ there is $C_p<\infty$ such that, for all $n\ge2$,
+\[
+                         |D G_N(z)|\le C_p(1+|z|_N)^{-p}.
+\]
+The inverse $L^+$ of the open square on mean-zero vectors has kernel
+\begin{equation}\label{eq:mirror-green}
+       K(x,a)=\sum_{\sigma\in\{\pm1\}^2}G_N(x-\sigma a),
+       \qquad x,a\in\Lambda_n ,
+\end{equation}
+where $\sigma$ multiplies coordinates separately. The right side extends
+evenly across the four walls. Every order-$p$ mixed difference of this
+extension in $x,a$ at points of $\Lambda_n$ is bounded by
+$4C_p(1+\|x-a\|_\infty)^{-p}$.
+\end{lemma}
+\begin{proof}
+On the frequency torus $[-1/2,1/2]^2$ the multiplier for $D G_N$ is
+\[
+      M(\xi)=
+      \frac{\prod_{\nu=1}^p(\exp(\pm2\pi\mathrm i \xi_{j_\nu})-1)}
+           {4\sum_{j=1}^2\sin^2(\pi\xi_j)}, \qquad M(0)=0 .
+\]
+For $\xi\ne0$ its derivatives of order $a$ are bounded in modulus by
+$C_{p,a}|\xi|^{p-2-a}$, with $|\xi|$ the Euclidean norm. Indeed, each
+numerator factor vanishes linearly; the denominator is comparable with
+$|\xi|^2$ and its derivatives of order $b$ are $O_b(|\xi|^{2-b})$.
+Apply the product rule and differentiate the reciprocal by induction.
+The inverse sum has weights $N^{-2}$ at $\xi=k/N$,
+$k\in\mathbb T_N$. Absolute summation gives $O_p(1)$ since the shell
+$|k|_N=j>0$ has at most $8j$ points.
+
+Put $r=|z|_N$ and suppose $r\ge 8$. Choose a smooth cutoff equal to one
+on $|\xi|\le 1/r$ and zero on $|\xi|\ge2/r$, by dilation of a fixed one.
+The low-frequency part contributes
+\[
+          O_p\left(N^{-p}\sum_{1\le j\le 2N/r}j^{p-1}\right)
+          =O_p(r^{-p}).
+\]
+The high-frequency multiplier $M_>$ is smooth periodic and its
+order-$m$ derivatives, $m=p+1$, are bounded by
+$C_p(|\xi|+1/r)^{-3}$. Take $m$ forward differences at step $1/N$
+in a coordinate $j$ where $|z_j|_N=r$. The mean absolute value of these
+differences on the frequency mesh is at most $C_pN^{-m}r$:
+the iterated fundamental theorem of calculus bounds each by
+$C_pN^{-m}(|k|_N/N+1/r)^{-3}$ since $m/N\le m/(2r)$, and the shell sum
+after normalization is $O(r)$ (split at $N/r$).
+Periodic summation by parts divides this bound by
+$|\exp(2\pi\mathrm i z_j/N)-1|^m\ge(4r/N)^m$, proving the assertion.
+
+For \eqref{eq:mirror-green} reflect a source to its four images.
+Sign symmetry of $G_N$ gives equal values on each boundary cell and
+the adjacent exterior cell. Thus the open Laplacian equals the periodic
+Laplacian there. Its right side is $\mathbf1_{x=a}-4/N^2$ on the square,
+and the mean is zero by the fourfold reflection symmetry. This proves the
+identity. Finally $|x-\sigma a|_N\ge\|x-a\|_\infty$, and a source
+difference is a signed-direction difference in the argument of $G_N$.
+\end{proof}
+
+Let $e$ have midpoint $u$ and direction $i$, so its endpoints are
+$u\pm e_i/2$. Write
+$\rho_e=b_e^\top L^+b_e$ for its intact effective resistance, with
+$b_e$ the endpoint difference vector. Then
+\begin{equation}\label{eq:mirror-self}
+ \rho_e=\sum_{\sigma\in\{\pm1\}^2}\sigma_i
+             (2G_N(z_\sigma)-G_N(z_\sigma+e_i)-G_N(z_\sigma-e_i)),
+ \quad z_\sigma=u-\sigma u .
+\end{equation}
+This follows by taking the endpoint difference in each variable in
+\eqref{eq:mirror-green}. If the $j$-th coordinate of $u$ is at distance
+at least $R$ from both parallel walls in that coordinate, all terms
+with $\sigma_j=-1$ are $O((1+R)^{-2})$; the others do not depend on
+$u_j$. Consequently moving $u$ arbitrarily in that coordinate while keeping
+both positions at least $R$ from the walls changes $\rho_e$ by at most
+$C(1+R)^{-2}$, and moving by one changes it by at most $C(1+R)^{-3}$,
+by telescoping the step of length two. All constants are absolute.
+
+
+\subsection{An infinite-grid comparison}
+On $\mathbb Z^2$ put
+\[
+ G_\infty(z)=\int_{[-1/2,1/2]^2}
+ \frac{\exp(2\pi\mathrm i z\cdot\xi)-1}{4\sum_{j=1}^2\sin^2(\pi\xi_j)}\,
+                d\xi.
+\]
+
+For every fixed string $D$ of $p\ge1$ differences,
+\begin{align}
+ |D(G_N-G_\infty)(z)|&\le C_p N^{-p}
+                       &&(\|z\|_\infty\le N/3),\label{eq:corner-alias}\\
+ |D G_\infty(z)|&\le C_p(1+\|z\|_\infty)^{-p}
+                       &&(z\in\mathbb Z^2).\label{eq:corner-log}
+\end{align}
+For \eqref{eq:corner-alias}, multiply the multiplier $M$ of that lemma by
+a smooth cutoff that vanishes for $|\xi|\le1/(2N)$ and equals one for
+$|\xi|\ge1/N$. This leaves every sample unchanged. The integral changes
+by $O_p(N^{-p})$. Derivatives of order $m=p+3$ of the modified multiplier
+have $L^1$ norm $O_p(N^{m-p})$ by the derivative estimates in that lemma.
+Thus its Fourier coefficients at $z+Nl$, $0\ne l\in\mathbb Z^2$, are
+$O_p(N^{-p}|l|^{-m})$ by integration by parts. Summing its absolutely
+convergent Fourier series on the frequency mesh shows that precisely those
+coefficients contribute the sampling error.
+
+The second bound follows by letting $N$ tend to infinity in
+Lemma~\ref{lem:finite-green} at each fixed $z$.
+
+
+\section{One distributed current and three null readings}\label{sec:perimeter}
+
+For a balanced vector $a$ supported on the perimeter write
+$\|a\|_*=\frac12\sum_v|a_v|$. Both a drive $b$ and a voltage weighting $a$
+have norm at most one unless we explicitly give their unnormalized forms.
+Physically the budget is one unit of total injected current; the output
+is a difference of two weighted voltage averages, possibly scaled down.
+It is unaffected by the voltage reference. This section counts such
+scalar outputs, \emph{not} independent terminal pairs. All the boundary
+contacts are potentially available. In particular, one programmable drive
+does not mean a single current source connected across two pads.
+
+Let $L$ denote the intact positive Laplacian of the unit $n\times n$ square.
+The vertices have coordinates
+$(x,y)\in\{\tfrac12,\tfrac32,\ldots,n-\tfrac12\}^2$.
+Use the same notation for an edge midpoint, and put
+\[
+ X=(x-n/2)/n,\qquad Y=(y-n/2)/n,\qquad Z=X+\mathrm iY .
+\]
+For any test potential $\phi$ harmonic at the interior vertices the
+weighting $L\phi$ is available at the perimeter. The four fields we use are
+\begin{equation}\label{eq:fields-one}
+ \phi_0=X+Y,\qquad
+ \phi_1=X-Y,\qquad \phi_2=(X^2-Y^2)/2,\qquad \phi_3=XY,
+ \qquad b_j=L\phi_j .
+\end{equation}
+Each has zero interior Laplacian, including next to the boundary.
+All four weights have $\|b_j\|_*\le2$: equivalently, the boundary
+entries are sums of the omitted differences to the exterior neighbours
+of the harmonic polynomial, up to sign. There are $4n$ omitted
+differences, each of magnitude at most $1/n$.
+
+For a drive $b$ and weighting $a$, write the output as $a^\top v$, where
+$v$ solves the post-fault Kirchhoff equations with right side $b$.
+Define the \emph{margin} as the infimum of the $\ell^\infty$ distances between
+output vectors for different faulty supports, minimizing independently
+over all permitted loss values. Include the empty support unless specified.
+For a closed bounded family of responses, guaranteed classification under
+arbitrary output errors of magnitude at most $\varepsilon$ is possible
+exactly when the margin exceeds $2\varepsilon$, by disjointness of the
+closed error boxes. For noncompact families one can always use this as a
+strict sufficient condition, and failure follows below $2\varepsilon$.
+
+\begin{theorem}[One-drive rule]\label{thm:one}
+For one loss $\tau\in[\tau_0,1]$, $0<\tau_0\le1$, drive with $b_0/2$
+and measure the three sums $(b_j/2)^\top v$, $1\le j\le3$.
+The intact outputs are zero. In the presence of the fault the vector is
+\begin{equation}\label{eq:code-one}
+ \frac{\tau}{4n^2(1-\tau\rho_e)}
+ \begin{cases}
+ (1,X,Y), & e\text{ horizontal},\\
+ (-1,-Y,X), & e\text{ vertical}.
+ \end{cases}
+\end{equation}
+Here $\rho_e$ is the intact resistance across the branch and $(X,Y)$
+denotes its rescaled midpoint. The margin is at least
+$\tau_0/(6n^3)$. No collection of perimeter-supported drives and
+voltage weightings with the stated norm bounds, however numerous, has
+margin greater than $C\tau_0 n^{-3}$, for an absolute $C$.
+\end{theorem}
+
+\begin{proof}
+The unperturbed cross readings vanish: interchange of the two coordinates
+fixes $\phi_0$ and negates $\phi_1,\phi_2$; central inversion negates
+$\phi_0$ and fixes $\phi_3$. The Laplacian respects both symmetries.
+If $\nabla_e$ denotes the positive-coordinate endpoint value minus
+the negative-coordinate value, on the mean-zero subspace rank-one
+inversion gives
+\[
+ (L\psi)^\top(L_{\rm fault}^+-L^+)(L\phi)
+   =\alpha_e(\tau)\nabla_e\psi\,\nabla_e\phi,\qquad
+ \alpha_e(\tau)=\frac{\tau}{1-\tau\rho_e}.
+\]
+A shunt of three edges around a unit square gives $\rho_e\le3/4$.
+Taking the four exact finite differences gives \eqref{eq:code-one}.
+For the same orientation and two different midpoints there are entries
+$u,u'$ in the normalized patterns (up to a fixed sign) with
+$|u-u'|\ge1/n$, $|u'|\le1/2$. If their amplitudes are $A,A'$
+and the output distance is $d$, then
+$A/n\le|Au-A'u'|+|u'||A-A'|\le3d/2$.
+The first entry suffices between orientations and against the intact case.
+
+For the converse choose two horizontally adjacent vertical branches in the
+central third (small $n$ can be absorbed into the constant). By the
+finite difference estimate of Lemma~\ref{lem:finite-green}, the transfer
+at either branch from any normalized perimeter drive is $O(n^{-1})$,
+and the difference of the transfers is $O(n^{-2})$; the estimates follow
+by summing against the absolute drive weights. The same holds for every
+perimeter weighting by reciprocity. The two self-resistances differ by
+$O(n^{-3})$ by \eqref{eq:mirror-self}. Applying rank-one inversion with
+loss $\tau_0$ on each branch proves the asserted upper bound.
+\end{proof}
+
+In exact data the sign of the first reading selects the orientation.
+Divide the other two readings by the absolute value of the first and
+undo the indicated signs and permutation. Common positive gain cancels.
+Even an unknown common factor on all branch resistances requires no new
+healthy reading: the triple merely scales by that factor. A linear
+contact contribution $Cb_0$ to the sensed voltage also cancels if $C$
+commutes with both coordinate interchange and central inversion. This
+includes constant series resistance at the driven electrodes, not
+arbitrary spatial contact errors. With the stated calibration one
+bounded-error implementation is to test the healthy box first, then
+select the sign and round the ratios to the nearest allowed midpoint.
+Indeed for $A\ge\tau_0/(4n^2)$ each ratio error is at most
+$3\varepsilon/(2(A-\varepsilon))$, so
+$\varepsilon<\tau_0/(4n^2(3n+1))$ suffices. The sharper half-margin bound
+uses a fit to the allowed segments rather than independent rounding.
+
+\begin{proposition}[Why three scalar outputs]\label{prop:three}
+For each fixed $\tau_0\in(0,1)$ the margin of any two fixed normalized
+perimeter outputs, even with separate drives, is at most
+$C_{\tau_0} n^{-4}$. This count concerns two real linear voltage
+summaries; it is not a limit on post-processing a complete voltage trace.
+\end{proposition}
+\begin{proof}
+Subtract the intact data. For each of at least $c n^2$ central branches
+the output segment is radial, with outer radius at most $C/n^2$ by
+Lemma~\ref{lem:finite-green}. Its inner radius divided by its outer radius
+is $\tau_0(1-\rho_e)/(1-\tau_0\rho_e)\le\tau_0$. A zero segment gives
+zero margin against the intact grid. Otherwise, with margin $d>0$, all
+outer radii are at least $d$, in Euclidean norm as well.
+Partition these radii into intervals $(\tau_0 R,R]$, starting at $C/n^2$
+and multiplying $R$ by $\tau_0$ at each step. Each segment in a given
+interval meets the circle of radius $\tau_0 R$. Separation on this circle
+allows at most $1+2\pi R/d$ segments. In nonempty intervals $R\ge d$,
+so summing the geometric series gives $c n^2\le C_{\tau_0}/(d n^2)$.
+\end{proof}
+
+\medskip
+One can implement the same tests from all two-terminal perimeter
+resistances, though not with the same readout count. If $R_{uv}$ is the
+effective-resistance table, then for balanced $a,b$,
+\[
+ a^\top L_{\rm fault}^+ b=-\tfrac12\sum_{u,v}a_u b_v R_{uv}.
+\]
+A uniform error $\varepsilon$ in the table gives at most $2\varepsilon$
+in each normalized output. Thus the best separation allowed by
+\emph{any} choice of perimeter pairs is of order $\tau_0/n^3$.
+Conversely, a four-terminal transfer with a unit current pair and a
+voltage difference is covered by the upper bound of Theorem~\ref{thm:one}.
+
+\subsection{Full current normalization}
+The intact drive $b_0$ has positive current $2(n-1)/n$.
+Indeed its lower and left sides contribute negative unit steps divided
+by $n$, its upper and right sides the opposite, with cancellation at
+two corners. Thus $b_0/(2-2/n)$ gives a drop $1/[2(n-1)]$ on every
+positive-coordinate branch. No drive of unit positive budget can have
+a larger minimum \emph{signed} drop: cut immediately above the
+anti-diagonal $i+j=n-1$ in zero-based node indices. Exactly $2(n-1)$
+edges cross, and the signed sum is the net current on one side,
+at most one. This argument concerns the illumination, not a claim of
+an optimal finite-$n$ constant for the output margin.
+
+
+\subsection{A conventional two-pad drive with the same readout}
+\label{sub:two-pad}
+In this comparison the three summaries are fixed (given here before division by two):
+\[
+ b_j=L\phi_j,\qquad
+ (\phi_1,\phi_2,\phi_3)=(X-Y,(X^2-Y^2)/2,XY),\qquad
+ (X,Y)=\frac1n(x-n/2,y-n/2).
+\]
+A drive $b$ has unit source current and unit sink current. Let $M_e(b,\tau)$
+be the vector of changes in the three summaries of voltage for a fault
+on $e$ with conductance loss $\tau$. Define the margin to be the infimum
+of the maximum-norm distance between changes for two distinct locations,
+allowing losses independently in $[\tau_0,1]$ and optionally including
+the healthy response. No other voltage observations are used here.
+
+\begin{theorem}[Single-pair drive benchmark]\label{thm:two-pad}
+On the uniform mesh, the best margin over drives of the form
+$\mathbf1_a-\mathbf1_{a'}$ is of order $\tau_0 n^{-4}$, with absolute
+constants. The opposite-corner drive
+$b_{\rm diag}=\mathbf1_{(n-1/2,n-1/2)}-\mathbf1_{(1/2,1/2)}$ attains this
+order and all three of its intact summaries vanish. The upper bound applies
+also when each drive has its known intact readings subtracted.
+\end{theorem}
+
+\begin{proof}
+First we prove a quantitative estimate on every branch. Set $s=(1/2,1/2)$,
+$s'=(n-1/2,n-1/2)$ and set $g_e(u)=b_e^\top L^+\mathbf1_u$. Here $b_e$ uses lower minus upper endpoint differences,
+in either coordinate direction. If the branch crosses between levels
+$d-1$ and $d$ in its direction (levels numbered from zero), then
+\begin{equation}\label{eq:diagonal-gradient}
+ g_e(s)-g_e(s')\ \ge\
+    c_0\frac{\min(d,n-d)}{n^2},
+ \qquad c_0=\frac{4\exp(-\pi^2/6)}{\pi^2}.
+\end{equation}
+
+Let $h_j(t)=(\exp(-tL_{\rm path}))_{j,0}$ for the unit path of length
+$n-1$, and $D_d(t)=h_{d-1}(t)-h_d(t)$. The $h_j$ are nonnegative and
+$D_d\ge0$: the differences solve
+$\dot D_d=D_{d-1}-2D_d+D_{d+1}$ with zero boundary at $0,n$ and
+initial point mass at $1$. Nonnegativity follows in both cases by adding
+a scalar multiple of the identity to the generator to make its entries
+nonnegative and expanding the exponential. With
+$\theta_m=\pi m/n$ and $\lambda_m=4\sin^2(\theta_m/2)$ we have
+\begin{align*}
+ h_j(t)&=\frac1n+\frac2n\sum_{m=1}^{n-1}
+        e^{-\lambda_m t}\cos((j+1/2)\theta_m)\cos(\theta_m/2),\\
+ D_d(t)&=\frac2n\sum_{m=1}^{n-1} e^{-\lambda_m t}
+                         \sin(d\theta_m)\sin\theta_m.
+\end{align*}
+These are the cosine eigenvectors of the path, verified by substitution,
+with squared norm $n/2$ for the nonconstant modes by summing cosines.
+
+For $t\ge n^2/6$,
+\[
+ h_j(t)\ge\frac1{2n},\qquad
+ D_d(t)\ge\frac1n e^{-\lambda_1 t}\sin(d\theta_1)\sin\theta_1 .
+\]
+Indeed, for $n\ge3$ one has
+$n^2\lambda_1\in[9,\pi^2]$, $n^2\lambda_2\ge27$ by monotonicity of
+$\sin(u)/u$, and $n^2\lambda_m\ge4m^2$. Thus the sum of the absolute
+mode weights in the first formula, before the prefactor $2/n$, is at most
+\[
+          e^{-3/2}+e^{-9/2}+
+               \sum_{m\ge3}e^{-2m^2/3}<1/4.
+\]
+For the second formula, $|\sin(mv)|\le m\sin v$ on $0\le v\le\pi$,
+so the ratio of the absolute tail to the first term is at most
+\[
+    4e^{-17/6}+\sum_{m\ge3} m^2 e^{-(4m^2-10)/6}<1/2 .
+\]
+In both series starting at $3$ each successive term is less than $1/40$
+of the preceding term. For $n=2$ the estimates follow directly from the
+single nonconstant mode, $h_1(t)=(1-e^{-2t})/2$.
+
+The square heat kernel is a product. Integrating the semigroup on the
+mean-zero subspace gives, for transverse index $j$,
+\[
+   g_e(s)-g_e(s')
+       =\int_0^\infty\!
+       \left[D_d(t)h_j(t)+D_{n-d}(t)h_{n-1-j}(t)\right]dt .
+\]
+Keep only $t\ge n^2/6$. Using both lower bounds gives at least
+$\sin(d\theta_1)\sin\theta_1\,e^{-n^2\lambda_1/6}/(n^2\lambda_1)$,
+which implies \eqref{eq:diagonal-gradient}.
+
+For any drive, rank-one inversion gives
+\begin{equation}\label{eq:two-pad-change}
+  M_e(b,\tau)
+  =\frac{\tau}{1-\tau\rho_e}
+       (b_e^\top L^+b)\,(b_e^\top\phi_j)_{j=1}^3 .
+\end{equation}
+For $b=b_{\rm diag}$ the intact values vanish because
+$\phi_j(s)=\phi_j(s')$ for each $j$. Write $(X,Y)$ now for the scaled
+midpoint, and
+$w=\tau(g_e(s)-g_e(s'))/(n(1-\tau\rho_e))$.
+The vectors in \eqref{eq:two-pad-change} are respectively
+\[
+       w(1,X,Y) \quad\text{and}\quad w(-1,-Y,X)
+\]
+for horizontal and vertical edges. Here $w\ge c_0\tau_0/n^3$.
+The first coordinate distinguishes orientations and the healthy state.
+For two edges of the same orientation, some normalized coordinate
+$u,v$ differs by at least $1/n$. If $D$ is the maximum-norm distance,
+then $w|u-v|\le D+|v|D\le3D/2$. Thus the margin is at least
+$2c_0\tau_0/(3n^4)$.
+
+Conversely, for any pair $a,a'$ and all sufficiently large $n$, choose
+two consecutive abscissae in the central third of the bottom side both
+of horizontal distance at least $n/32$ from both pads. This is possible
+since the two forbidden intervals have combined length at most $n/8$.
+Consider the first inward vertical edge at each abscissa.
+The normal difference at the wall itself vanishes by even reflection. Differencing once in the normal direction, and once more tangentially for the second estimate, Lemma~\ref{lem:finite-green} gives
+\[
+     |b_e^\top L^+b|=O(n^{-2}),\qquad
+     |(b_e-b_{e'})^\top L^+b|=O(n^{-3}).
+\]
+Also $|\rho_e-\rho_{e'}|=O(n^{-3})$ by \eqref{eq:mirror-self}.
+The three moment differences have size $O(n^{-1})$ and change by
+$O(n^{-2})$ on translating the branch. Substitution into
+\eqref{eq:two-pad-change}, taking both losses equal to $\tau_0$, gives
+distance at most $C\tau_0 n^{-4}$. The finitely many smaller sizes are
+covered by increasing $C$, since $1-\tau_0\rho_e\ge 1/4$.
+\end{proof}
+
+This is a bound for the specified smooth summaries. It does not upper-bound
+the information obtainable from a different family of boundary voltage
+measurements.
+
+
+\section{Two simultaneous losses without a spacing condition}\label{sec:two}
+The response need not be a sum of the corresponding single-branch
+responses. We will not approximate it by such a sum. In this section
+subtract the intact outputs, assumed known, and assume the remaining
+network is connected. In particular we do not use an inverse for the
+case when removal of both bonds at a corner disconnects it. All loss
+values are independently in $[\tau_0,1]$.
+
+Use drives $L f_0,L f_1$ with
+\[
+ f_0=X+Y,\qquad
+ f_1=\tfrac12(X^2-Y^2)+\sqrt2\,XY+4Y .
+\]
+For each drive take six linear summaries $L h_j$, where $h$ is the
+real and imaginary parts, in order, of
+\begin{equation}\label{eq:moment-basis}
+               Z,\quad Z^2/2,\quad Z^3/3.
+\end{equation}
+They are exactly harmonic in the interior: second differences of a cubic
+equal its second derivatives at step one. Every pattern has bounded norm
+independently of $n$, by the omitted differences at the perimeter.
+Accordingly we give formulas before division by fixed constants to meet
+the norm budgets.
+
+\begin{theorem}[Two-drive decoding]\label{thm:two-drive}
+These two currents and twelve scalar outputs distinguish all supports of size
+at most two leaving the grid connected, including the intact mesh. The margin
+after fixed normalization is at least $c\tau_0 n^{-5}$ for an
+absolute $c>0$. There is a decoder for this noise scale which neither
+searches over loss values nor solves a spatial inverse problem.
+For every fixed $0<\tau_0<1$ the exponent five is best possible even
+when all bounded perimeter drives and linear summaries are allowed.
+\end{theorem}
+
+\begin{proof}
+Use positive-coordinate column differences for $B$, the incidence matrix
+on the true support $S$. On the mean-zero subspace the inverse update
+has middle factor
+\[
+   A=\big(\operatorname{diag}(1/\tau_e)-B^\top L^+ B\big)^{-1}.
+\]
+The inverse exists and $A\succeq \tau_0 I$. Indeed, in the block matrix
+with diagonal blocks $L$ and $\operatorname{diag}(1/\tau_e)$ and
+off-diagonal block $B$, one Schur complement is the connected post-fault
+Laplacian, hence the other is positive definite and at most $I/\tau_0$.
+With $U_S=(n\nabla_e h)_{e\in S}$ and
+$T_S=(n\nabla_e(f_0,f_1))_{e\in S}$, columns indexed by edges, the
+unnormalized changes form the $6$ by $2$ matrix
+\begin{equation}\label{eq:two-matrix}
+                   M_S=n^{-2} U_S A T_S^\top .
+\end{equation}
+For the empty support set $M_\varnothing=0$.
+
+Write $z=X+\mathrm iY$ for an edge midpoint, $\kappa=1/(12n^2)$.
+Grouping the real rows into three complex rows, the columns of the two
+factors are
+\[
+\begin{array}{lll}
+ \text{horizontal:}& (1,z,z^2+\kappa)^\top,&
+               (1,X+\sqrt2\,Y)^\top,\\[1mm]
+ \text{vertical:}& \mathrm i(1,z,z^2-\kappa)^\top,&
+               (1,4-Y+\sqrt2\,X)^\top.
+\end{array}
+\]
+In particular the two orientation ranges in the last column are
+separated by an absolute constant. For parallel edges at lattice
+separation $d=n|z-z'|$, the difference of their last entries is at least
+$c/(nd)$. This follows from $|p+\sqrt2 q||p-\sqrt2 q|=|p^2-2q^2|\ge1$
+for a nonzero integer displacement $(p,q)$ and the bound
+$|p-\sqrt2 q|\le\sqrt3\,d$; the vertical case interchanges signs and axes.
+Since all entries are bounded, it follows by the determinant formula
+that the least singular value of $T_S$ is at least $c/(nd)$ for two
+parallel edges, and is bounded below by an absolute constant for a
+mixed pair or singleton.
+
+We exhibit a test of each candidate support $S'$ with $|S'|\le |S|$ and
+$S'\ne S$. In each case a fixed-norm row $\ell$, real or complex,
+annihilates $U_{S'}$ but has
+\[
+      \|\ell M_S\|_2
+        \ \ge\ n^{-2}\tau_0\,\sigma_{\min}(T_S)
+                     \|\ell U_S\|_2\ \ge\ c\tau_0 n^{-5}.
+\]
+Here and below the constants can be decreased uniformly. If an orientation
+is absent from $S'$ but present in $S$, select that coordinate of the
+first two real rows. For two mixed supports, take one of the next two
+real rows and subtract the linear combination of the first two that
+matches its values on the two candidate edges. At least one such
+difference has magnitude at least $1/n$ on an actual edge. These tests
+also handle a mixed support against a parallel candidate when the
+mixed support is the true one.
+
+In the remaining nonempty cases where $S$ is parallel and $S'$ is mixed,
+use the same mixed-candidate test just described: its two rows read the
+coordinate differences from the candidate edge of the appropriate
+orientation. At least one has magnitude at least $1/n$, sufficient if
+the two parallel edges are far apart only after retaining the separation
+factor. In fact for parallel true edges a distance $d$ apart, one of
+the two edges is at least $d/2$ lattice units from that candidate edge.
+One coordinate therefore has magnitude at least $d/(2\sqrt2 n)$.
+
+Finally suppose both supports use the same single orientation. Subtract
+the corresponding $\pm\kappa$ times the first complex row from the third,
+and undo the factor $\mathrm i$ if necessary, so the three rows are
+$1,z,z^2$. Apply the coefficients of
+\[
+             P(z)=\prod_{u\in S'}(z-z_u).
+\]
+Its coefficients are uniformly bounded. With $d=1$ for a singleton
+or the true lattice separation for a pair, some true edge satisfies
+$|P(z_e)|\ge c d/n^2$. For degree one this follows from the lattice gap
+and $d\le\sqrt2 n$. For degree two, two true and two candidate points
+are involved. If they share a point, the other true point is $d/n$
+from it and at least $1/n$ from the other root. Otherwise at least one
+true point is at least $d/(2n)$ from a fixed root, and its distance from
+the other is at least $1/n$. This proves the test bound in every case.
+
+For decoding, reject a candidate if any one of its annihilating rows
+has residual larger than its propagated error bound. The tests for an
+absent orientation, for a mixed candidate, and for a single orientation
+use only the candidate itself, not the true edge locations. The correct
+support passes all of them. Return a smallest passing support. For
+sufficiently small constant times $\tau_0 n^{-5}$ noise, the bounds above
+reject every distinct support of no larger size. This is a finite
+support test, with no fit to a continuum of severities.
+The matching obstruction is Theorem~\ref{thm:twin} below.
+\end{proof}
+
+The irrational slope is not a precision assumption. For example,
+take $b=\lceil\log_2(16n^2)\rceil$ fractional bits and round $\sqrt2$
+to the closest multiple of $2^{-b}$. The resulting error in a projected
+integer separation before division by $n$ is at most $d/(16n^2)$,
+less than half of $1/(\sqrt3\,d)$ for $d\le\sqrt2 n$.
+One must use the implemented coefficient in the intact reference.
+The analysis does not permit unmodelled arbitrary errors on every
+electrode at this same tolerance.
+
+\begin{remark}
+With exact data the residual test can be replaced by elementary
+linear algebra. The first two rows distinguish absent orientations;
+for two different orientations their $2$ by $2$ block is invertible
+and right division gives both midpoint columns. With a single orientation
+use the corrected complex rows $r_0,r_1,r_2$ above. If $r_0,r_1$
+are linearly dependent, the support is a singleton and $r_1=z r_0$.
+Otherwise the coefficients in $r_2-s r_1+p r_0=0$ give the two roots
+of $z^2-sz+p$. In either case $U_S,T_S$ have full column rank, so
+\eqref{eq:two-matrix} subsequently determines $A$ and hence both loss
+values. No stability claim for this last severity inversion is needed.
+\end{remark}
+
+
+\subsection{A two-branch obstruction for arbitrary perimeter measurements}
+\label{sub:two-barrier}
+Use the open uniform $n$ by $n$ square. For a zero-sum current drive $v$
+and a zero-sum voltage summary $w$ supported on perimeter nodes, write
+$D(v,w)$ for the change in $w^\top L^+ v$ after the fault, using the
+new inverse in the post-fault reading. Equivalently the two terminals
+of a unit current pair or of a voltage difference have weights $+1,-1$.
+We bound each bilinear reading, not its average over a design.
+
+\begin{theorem}[Two indistinguishable pairs up to bounded error]\label{thm:twin}
+For all sufficiently large $n$ and $0<\tau_0\le1$ there are two disjoint
+two-branch fault supports, with losses in $[\tau_0,1]$, such that
+simultaneously for all perimeter-supported $v,w$ as above,
+\begin{equation}\label{eq:twin}
+ |D_1(v,w)-D_2(v,w)|
+ \ \le\ C\|v\|_1\|w\|_1\tau_0
+         \min\{n^{-4},(1-\tau_0)^{-2}n^{-5}\}.
+\end{equation}
+The second term is omitted when $\tau_0=1$. The constant and the
+threshold on $n$ are absolute. The $n^{-4}$ bound alone holds with all
+four losses fixed at $\tau_0$.
+\end{theorem}
+\begin{proof}
+Normalize both norms to one by homogeneity, ignoring a zero functional.
+Use horizontal branches with lower minus upper coordinate orientation
+and midpoints in the central half of the square. Write $U_v(u)$ for
+$b_e^\top L^+v$ at midpoint $u$. For $j=0,1,2,3$ every order-$j$ unit
+difference is bounded by $C n^{-1-j}$ by Lemma~\ref{lem:finite-green}.
+The same holds for $U_w$.
+
+For two branches write $B=(b_{e_1},b_{e_2})$, $M=B^\top L^+B$,
+$S=\operatorname{diag}(1/\tau_1,1/\tau_2)$ and $A=(S-M)^{-1}$.
+In both constructions the branches belong to edge-disjoint unit squares.
+For any potential, the squared difference across a branch is at most
+three times the sum of squared differences along the three-edge detour.
+Thus it is at most three quarters of the energy on its square. Adding
+gives $BB^\top\preceq 3L/4$, whence $M\preceq 3I/4$ by conjugating on
+the mean-zero subspace and taking the operator norm.
+Consequently $S-M\succeq S/4$, and the two-branch update gives
+\begin{equation}\label{eq:pair-update}
+ D(v,w)=(B^\top L^+ w)^\top A(B^\top L^+v),\qquad
+        \|A\|_2\le 4\max_i\tau_i .
+\end{equation}
+This follows by multiplying out the inverse of $L-BS^{-1}B^\top$ on
+the mean-zero subspace. Reflecting the two midpoints across the central
+vertical axis and transporting both losses preserves $A$ in the
+transported order, as both columns reverse their signs.
+
+First take a pair of antipodal midpoints about the centre of the square,
+with displacement vectors $\pm(1,1/2)$ for even $n$ or $\pm(1/2,1)$ for
+odd $n$. The other pair is the reflection just described. Use equal
+loss $\tau_0$. A half-turn interchanges the branches, so
+$\mathbf1^\top A(1,-1)^\top=0$ with $\mathbf1=(1,1)^\top$.
+For either field, the vector of two samples is its average times
+$\mathbf1$ plus a multiple of $(1,-1)^\top$ of size $O(n^{-2})$.
+The averages for the two pairs differ by $O(n^{-3})$: twice the difference
+is a mixed rectangular difference over sides of lengths one and two.
+Since the averages are $O(n^{-1})$, expanding \eqref{eq:pair-update}
+gives the $C\tau_0 n^{-4}$ bound.
+
+Now let $\delta=1-\tau_0>0$. We may suppose
+$\delta\ge n^{-1/2}$, since otherwise the first bound suffices.
+Choose $a$ to be the smallest integer for even $n$, or half-integer in
+$\mathbb Z+1/2$ for odd $n$, with $a\ge32/\delta$. Put $b=a+1$.
+On the row of branch midpoints nearest to the central horizontal axis,
+take abscissae relative to the centre $t=(-a,b)^\top$ and compare to
+$-t$. For all sufficiently large $n$ these four edges are distinct and
+in the central half since $a\le32\sqrt n+1$. Each pair has disjoint
+unit square detours. Denote the diagonal entries of $M$ by
+$\rho_1,\rho_2$ and its off-diagonal by $z$. Reflection and
+\eqref{eq:mirror-self} imply $|\rho_1-\rho_2|\le Cn^{-3}$:
+the reflection of the first edge is one step from the second.
+
+The losses can be chosen to enforce the exact first-moment identity
+\begin{equation}\label{eq:twin-centre}
+                       \mathbf1^\top A t=0 .
+\end{equation}
+Indeed put $T=1/\tau_0$ and take the diagonal entries of $S$ to be
+\[
+       S_1=(1+T)/2,\qquad
+       S_2=S_1+\rho_2-\rho_1+(S_1-\rho_1+z)/a .
+\]
+Then $|S_2-S_1|\le Cn^{-3}+3T/a\le\delta T/4$ for large $n$.
+Thus $S_i\in[1,T]$, $S_i\ge T/4$ and $\|A\|_2\le16\tau_0$.
+The two row sums of $A$ are proportional to
+$S_2-\rho_2+z,\ S_1-\rho_1+z$, proving \eqref{eq:twin-centre}.
+
+For either field write $f(x)$ for its samples along this row.
+Let $P(x)=(f(x)+f(-x))/2$ and $Q(x)=(f(x)-f(-x))/2$.
+For $x=a,b$ one has
+\begin{align*}
+ |P(x)|&\le C n^{-1}, & |P(b)-P(a)|&\le C a n^{-3},\\
+ |Q(x)|&\le C a n^{-2},&
+        |Q(b)/b-Q(a)/a|&\le C a n^{-4}.
+\end{align*}
+The second estimate follows by differencing the first differences of
+$f$ a distance $2a+1$ apart. For the last estimate,
+$Q(x)/x$ is the average of the $2x$ first differences from $-x$ to $x$.
+Pair increments at symmetric midpoints. The pair sum at midpoint
+distances $u,u+1$ changes by at most $C(2u+1)n^{-4}$, by telescoping
+the third difference between the two corresponding second differences.
+The symmetric average at zero, when present, is interpreted as the
+single central increment. Hence the range of paired averages is
+$O(a^2 n^{-4})$; the new pair in passing from $a$ to $b$ has relative
+weight $1/b$. This proof works on either translated integer lattice.
+
+It follows that, for each drive, the two samples on $t$ have even and odd
+parts
+\[
+ P_v=P(a)\mathbf1+O(a n^{-3}),\qquad
+ Q_v=(Q(a)/a)t+O(a^2 n^{-4}).
+\]
+The samples on $-t$ have the same even part and the negative odd part.
+Subtracting the responses in \eqref{eq:pair-update} leaves just
+$2(P_w^\top A Q_v+Q_w^\top A P_v)$.
+In each product the leading term vanishes by \eqref{eq:twin-centre}.
+Using $\|Q_v\|_2+\|Q_w\|_2=O(a n^{-2})$ gives the bound
+$C\tau_0 a^2 n^{-5}$, as required.
+\end{proof}
+
+In particular, a bounded per-reading additive error at least one half of
+the right side of \eqref{eq:twin} under fixed norm budgets permits an
+identical midpoint transcript for these two supports. This remains true
+for adaptive choices of bounded drives and summaries, since the two
+fault scenarios are fixed before any reading is chosen.
+
+
+\subsection{Why one boundary drive cannot match this rate}
+\label{sub:one-drive-barrier}
+
+\begin{theorem}[One-drive obstruction]\label{thm:one-drive-barrier}
+Let $0<\tau_0\le1/4$ and allow any one fixed perimeter drive
+$\|b\|_*\le1$. Even using \emph{all} normalized linear perimeter
+voltage readings, its margin for at most two losses is at most
+$C\tau_0 n^{-7}$, with an absolute $C$. This upper bound on the margin
+does not purport to give the exact one-drive exponent.
+\end{theorem}
+
+\begin{proof}
+Write $v=L^+b$. Orient edges as convenient, denote the incidence
+columns by $b_e$, and put
+\[
+        d_e=b_e^\top v,\quad R_{ef}=b_e^\top L^+b_f,\quad
+        \rho_e=R_{ee},\quad g_e=L^+b_e.
+\]
+All faults used below are in the middle half of the mesh, and the
+constructed networks stay connected. By Lemma~\ref{lem:finite-green},
+$|d_e|\le C/n$ there, and the restriction of $g_e$ to the perimeter,
+and its first and second unit differences in edge position, are bounded
+respectively by $C/n,C/n^2,C/n^3$. It suffices to work for large $n$,
+since for bounded $n$ a single loss $\tau_0$ versus the intact network
+gives the assertion after increasing $C$.
+
+For a support $S$ with one or two edges, the voltage change is
+$\sum_{e\in S}w_e g_e$ up to a constant. The weights solve
+\[
+            d_e=(1/\tau_e-\rho_e)w_e
+                     -\sum_{f\in S\setminus\{e\}}R_{ef}w_f ,
+            \qquad e\in S .
+            \tag{*}
+\]
+Indeed this is exactly the inverse update of
+Theorem~\ref{thm:two-drive}. Thus if any central $|d_e|\le n^{-6}$,
+one loss $\tau_0$ versus healthy suffices. Assume otherwise.
+
+\emph{Cross couplings.}
+Use integer lattice coordinates after translation, with $f$ directed
+from $(0,0)$ to $(0,1)$ and $e_k$ from $(-k,1-k)$ to $(1-k,1-k)$,
+$k\ge1$. For these edges in the middle half and $k\le c_* n$,
+\begin{equation}\label{eq:one-cross}
+ \rho_e=\tfrac12+O(n^{-2}),\qquad R_{e_k f}=-a_k+O(n^{-2}),
+ \qquad
+ a_k=\frac1\pi\int_0^1 t^{2k-2}\frac{1-t^2}{1+t^2}\,dt .
+\end{equation}
+In fact \eqref{eq:mirror-green}, Lemma~\ref{lem:finite-green}
+and \eqref{eq:corner-alias} reduce the calculation to $G_\infty=:G$:
+the other images are a distance $\gtrsim n$ away and the error uses
+two differences. The self term follows from the equation at zero and
+symmetry. For the cross term one needs
+\[
+ a_k=G(k,k)+G(k-1,k-1)-2G(k,k-1).
+\]
+To verify the integral, set $D_k=G(k-1,k-1)-G(k,k)$.
+In the Fourier integral for this difference substitute
+$(2\pi\xi_1,2\pi\xi_2)=(u+v,u-v)$ on the torus, which preserves
+normalized Haar measure. Averaging $(1-\cos u\cos v)^{-1}$ in $v$
+gives $1/|\sin u|$ by the half-angle substitution. Hence
+\[
+ D_k=\frac1{8\pi}\int_0^{2\pi}
+       \frac{\cos(2(k-1)u)-\cos(2ku)}{|\sin u|}\,du
+       =\frac1{\pi(2k-1)} .
+\]
+Harmonicity at $(k,k)$ gives $a_k+a_{k+1}=D_k-D_{k+1}$.
+The integral in \eqref{eq:one-cross} has the same property and both
+sequences tend to zero, proving equality.
+
+In particular $a_k\asymp k^{-2}$ by bounding $1+t^2$ between one and
+two. The sequence decreases and is log-convex by Cauchy--Schwarz, so
+\[
+     a_k/a_{k+1}\le a_1/a_2<6,\qquad a_1=1/2-1/\pi>0.18 ,
+\]
+where the strict ratio uses $\pi<22/7$. Choose $c_*>0$ sufficiently
+small that for $k\le c_*n$ the error on the cross term is at most
+$0.01a_k$. The same estimate applies, with opposite main sign, if
+the horizontal edge is reflected across the horizontal line through
+the midpoint of $f$. All these facts are local and hold after signed
+coordinate permutations.
+
+\emph{A patch at the requisite scale.}
+We recall an elementary interior estimate. If $u$ is lattice harmonic
+on a square of radius $r$ in maximum norm, each first difference on
+the concentric half-square is bounded by $C\sup|u|/r$.
+For $r$ larger than a fixed constant, take a smooth lattice cutoff
+$\chi$ identically one on the inner two thirds and vanishing outside
+the inner five sixths, with differences of orders one and two bounded
+by $C/r,C/r^2$. Express the desired difference of $\chi u$ using a
+first difference $H$ of $G_\infty$ and the Laplacian of $\chi u$.
+Since $Lu=0$ on the support, after interchanging the two neighbours
+the result is
+\[
+            \sum_q u(q)\sum_{p\sim q}H(p)(\chi(p)-\chi(q)).
+\]
+On the cutoff shell $H=O(r^{-1})$ and its first differences are
+$O(r^{-2})$ by \eqref{eq:corner-log}. Subtracting and adding $H(q)$
+in the inner sum bounds it by $O(r^{-3})$, as required.
+
+Both coordinate drops, indexed by the lower endpoints, are harmonic
+in the interior. Start at the centre and let $M$ be the larger
+absolute drop there. Give this point the radius
+\[
+           r=\left\lceil c_1(M n^4)^{1/3}+(\log n)^2\right\rceil .
+\]
+If either drop exceeds $2M$ in modulus within this radius, move there
+and repeat with the new $M$. The number of moves is $O(\log n)$ since
+$n^{-6}<M\le C/n$. All tested squares stay in the middle half: the
+sum of radii, including the last, is bounded by
+$C' c_1 n+O(\log^3 n)$ by geometric growth, and $c_1$ is taken small
+enough. This also proves the claim by induction up to any hypothetical
+first exit. At termination the interior estimate supplies a square of
+radius $4R$ on which both drops differ from their central values by
+at most $0.01M$, where $R$ is an integer comparable to $r$ with a
+sufficiently small fixed ratio. In particular,
+\[
+               R\le c_* n,\qquad R\gtrsim(\log n)^2,\qquad
+                         M/R^3\le C n^{-4}.
+\]
+After orienting the coordinates we can take the central horizontal drop
+to be $M$. Shifts by one site when reversing coordinates fit inside
+the spare width of this square.
+
+\emph{Balanced drops give a circulation ambiguity.}
+If the absolute central vertical drop exceeds $0.28M$, choose both
+directions for positive drops. On one unit square take the two distinct
+paths from one corner to the opposite corner, each following one step
+in each chosen direction. Use each path as a two-fault support.
+For both edges of each path prescribe $w=M/3$ in $(*)$. Indeed,
+$\rho_e+R_{ef}=1/\pi+O(n^{-2})$ for consecutive path edges by
+\eqref{eq:one-cross}, while $d_e/w$ lies in $[0.81,3.03]$.
+Thus $1/\tau_e=\rho_e+R_{ef}+d_e/w$ lies in $[1,4]$.
+The weighted incidence sums coincide by telescoping, so all voltages
+coincide.
+
+\emph{A moderately weak edge can be shielded.}
+Otherwise take any vertical edge $f$ in the concentric square of
+radius $R$ and direct it for a positive drop. Set
+$\lambda=d_f/M\le0.29$. If $\lambda\ge C_0 R^{-3}$, for a sufficiently
+large absolute $C_0$, we can choose an oriented horizontal edge $e$
+in our patch such that
+\begin{equation}\label{eq:one-shield}
+               1\le \rho_e+(-R_{ef})d_e/d_f\le 4 .
+\end{equation}
+Indeed, in local coordinates adapted to the directions take the largest
+$k\le R$ such that $a_k\ge0.56\lambda$; this exists by $a_1>0.18$.
+If $k<R$, then $a_k<3.36\lambda$. The one-percent bounds on the
+cross coupling and horizontal drop, and $0.49\le\rho_e\le0.51$, give
+\eqref{eq:one-shield} since
+\[
+   0.49+0.56(0.99)^2>1,\qquad 0.51+3.36(1.01)^2<4.
+\]
+If $k=R$, move $e_R$ vertically, in unit steps, to its reflection
+across the horizontal line through the midpoint of $f$. The value
+of $-R_{ef}$ starts above $0.55\lambda$ and ends negative.
+Its step size is at most $CR^{-3}$ by the third-difference bound of
+Lemma~\ref{lem:finite-green}, since horizontal separation is $\asymp R$.
+Thus for $C_0$ sufficiently large it visits $[0.54,0.55]\lambda$,
+which also suffices for \eqref{eq:one-shield}.
+
+Set $1/\tau_e$ equal to the middle expression of
+\eqref{eq:one-shield}. After this single loss, the voltage drop on $f$
+is $d_f+R_{ef}d_e/(1/\tau_e-\rho_e)=0$.
+Any further allowed loss on $f$ is completely invisible.
+
+\emph{The remaining drops yield a second-difference ambiguity.}
+Only the case $|d_f|\le C n^{-4}$ throughout the inner vertical-edge
+patch remains. Repeat the doubling procedure for this signed harmonic
+drop alone, starting at the patch centre, this time using a sufficiently
+large \emph{fixed} radius. Since there are $O(\log n)$ moves and
+$R\gtrsim(\log n)^2$, all fit. By the interior estimate there are
+five consecutive horizontal translates of a vertical branch, indexed
+by $j=-2,\ldots,2$, with drops within one percent of a common positive
+$T\le C n^{-4}$ after a common choice of orientation.
+
+Use the two supports $\{-1,1\}$ and $\{-2,2\}$ and prescribe
+$w=2\tau_0 T$ on all four edges in $(*)$. These choices are feasible:
+$|\rho_e-1/2|<0.01$, $|R_{ef}|\le\sqrt{\rho_e\rho_f}\le0.51$, and
+\[
+       1\le-0.02+\frac{0.99}{2\tau_0}
+       \le\rho_e+R_{ef}+d_e/w
+       \le1.02+\frac{1.01}{2\tau_0}\le1/\tau_0 .
+\]
+The two voltage vectors differ on the perimeter by
+$w(g_{-2}+g_2-g_{-1}-g_1)$. This is a bounded combination of second
+differences, hence has maximum norm at most $Cw n^{-3}$ there.
+Every normalized voltage weighting gives at most twice this bound.
+This proves the theorem.
+\end{proof}
+
+
+
+\section{Simulation: detection and location are different objectives}
+The accompanying reproducible experiment concerns \emph{single}
+faults only. Both drives use the full positive current budget, using
+$b_0/(2-2/n)$ for the distributed drive rather than the slightly smaller
+$b_0/2$ of Theorem~\ref{thm:one}. The comparison is against the
+opposite-corner pair, not an optimized stochastic design.
+The full perimeter is sampled before taking any summaries.
+
+At the principal operating point $n=32$, use $24$ independent synthetic
+devices, each with independent uniform $\pm1\%$ branch \emph{resistance}
+variation. An additional common uniform $\pm1\%$ resistance multiplier
+applies after the reference measurement. No local drift or current
+mismatch is imposed in this comparison. A simulated scan returns $124$
+voltage channels with independent Gaussian errors of standard deviation
+$10\,\mu\mathrm V$ after polarity reversal at the
+$100\,\mathrm{mV}$ scale. The instrument has an ideal high-impedance
+sense connection inside each force contact. Reference and post scans
+use independent noise; the same reference is retained across trials
+on each device. Each of its $1,984$ edges is separately tested at
+each severity. This requires $248$ channel-polarity readings per scan,
+not three voltage samples. The hidden device values are not supplied
+to the decoder.
+
+For the calibrated comparison let $r,x,y$ be the nominal healthy,
+measured healthy and measured post-test voltage vectors, respectively,
+each with its common offset removed. Use
+$z=y-x(r^\top y)/(r^\top x)$ to remove a common gain. One decoder
+applies the three weights to $z$, thresholds the first summary for
+detection and rounds the midpoint ratios. A second projects the nominal
+single-branch signatures off $r$, normalizes each to unit Euclidean
+length, and takes the largest signed correlation with $z$ above a
+threshold. The accompanying protocols specify the thresholds, reference
+reuse, seeds, alternative operating points and drift tests. They are
+empirical screening rules, not Gaussian guarantees after calibration.
+
+With half conductance remaining, the distributed and corner drives
+localized respectively $52.62\%$ and $59.03\%$ by the full-template
+rule, and $4.38\%$ and $13.16\%$ by ratios. With an open bond, the
+corresponding rates were $87.46\%$ and $95.28\%$ by templates, and
+$27.55\%$ and $50.88\%$ by ratios. Misses count as localization failures.
+The paired full-template differences, in percentage points, were
+$-6.41$ and $-7.82$ (approximate $95\%$ Student intervals across
+devices $[-7.02,-5.80]$ and $[-8.46,-7.18]$).
+Yet at half conductance the ratio rule missed \emph{detection} in
+$0\%$ and $8.53\%$ of trials respectively. On $500$ healthy repetitions
+per device its false-alarm fraction was $0.99\%$ in each arm.
+Removing the measured reference despite the hidden $1\%$ variation
+raised these false-alarm fractions to $47.43\%$ and $83.22\%$.
+Hence the no-reference cancellation on an exactly uniform grid is not
+a substitute for device calibration with local tolerances.
+
+The ideal guarantee optimizes the order of the smallest separation,
+not mean accuracy. Programmable boundary currents require more
+hardware than a single pair. Fixture loading, leakage, current-source
+compliance, settling and thermal effects still require physical tests.
+There is no hardware validation or two-fault noise benchmark here.
+
+\section*{Verification and acknowledgment}
+The analytic results are written proofs. The accompanying Lean files
+check selected finite algebra, separation and decoding steps; they do
+not verify the complete network arguments, the analytic estimates or
+the simulation. The simulated results are reproducible numerical
+calculations, not proofs. ChatGPT 6.3 Astra was used in the development
+of this research.
+
+\begin{thebibliography}{9}
+\bibitem{EN} A.~El Badia and T.~Nara, Inverse dipole source problem
+for time-harmonic Maxwell equations: algebraic algorithm and
+H\"older stability, \emph{Inverse Problems} \textbf{29} (2013),
+015007. \href{https://doi.org/10.1088/0266-5611/29/1/015007}{doi:10.1088/0266-5611/29/1/015007}.
+\bibitem{FB} B.~Fiedorowicz and A.~Basu, Identifying faulty edges in
+resistive electrical networks,
+\href{https://arxiv.org/abs/2512.23527v3}{arXiv:2512.23527v3} (2026).
+\bibitem{Hanke} M.~Hanke, On real-time algorithms for the location search
+of discontinuous conductivities with one measurement,
+\emph{Inverse Problems} \textbf{24} (2008), 045005.
+\href{https://doi.org/10.1088/0266-5611/24/4/045005}{doi:10.1088/0266-5611/24/4/045005}.
+\bibitem{LS} G.~F.~Lawler and J.~Sylvester, Determining resistances from
+boundary measurements in finite networks, \emph{SIAM J. Discrete Math.}
+\textbf{2} (1989).
+\href{https://doi.org/10.1137/0402019}{doi:10.1137/0402019}.
+\bibitem{Shin} K.-J.~Shin et al., Two-dimensional crack monitoring in
+concrete structures using conductive grid patterns and inverse analysis:
+theoretical investigation, \emph{Int. J. Concrete Structures and Materials}
+\textbf{20} (2026), 92.
+\href{https://doi.org/10.1186/s40069-026-00955-9}{doi:10.1186/s40069-026-00955-9}.
+\end{thebibliography}
+\end{document}

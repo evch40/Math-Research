@@ -3,6 +3,12 @@
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
+## [Boundary diagnosis of resistive meshes](resistive-mesh/)
+
+For an ideal square resistor grid with unknown loss magnitude, one programmable perimeter current and three weighted voltage summaries locate a single damaged bond. Two drives and twelve summaries locate up to two faults that leave the grid connected. The respective worst-case separation rates $n^{-3}$ and $n^{-5}$ are optimal at fixed nontrivial severity range. A simulated study reports the tradeoff between detection and mean localization under component tolerances. No hardware validation is claimed.
+
+[Paper](resistive-mesh/Boundary.pdf) · [Simulation](resistive-mesh/simulation/SingleReadout.md) · [Supporting Lean checks](resistive-mesh/Lean/)
+
 ## [Sharp cost ratios for greedy Kirchhoff-index augmentation](kirchhoff/)
 
 For a fixed number of new unit links, how far can the network chosen by greedy resistance minimization be from optimal? The worst-case cost factor grows as $n^{1/4}$ for two links and $\sqrt n$ for every fixed budget of three or more. The notes prove these rates, characterize the bounded-degree tree case, and resolve Conjecture 1 of [Balić (2026)](https://arxiv.org/abs/2612.14559).

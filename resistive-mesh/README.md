@@ -1,0 +1,22 @@
+# Boundary diagnosis of resistive meshes
+
+**Evyavan Choudhary**  
+Georgia Institute of Technology
+
+[Paper (14 pages)](Boundary.pdf) · [LaTeX](Boundary.tex) · [Simulation and replay](simulation/SingleReadout.md) · [Lean scope](Lean/)
+
+Consider an isolated, uniform $n$ by $n$ grid of unit conductances. The task is to locate damaged bonds when the conductance lost on each is unknown in $[\tau_0,1]$. The empty support is included. Currents and sensed voltages are confined to the perimeter, with at most one unit of total positive current per drive and one unit of positive weight per balanced voltage summary. A programmable drive can energize many electrodes simultaneously. A weighted summary is not a two-terminal measurement.
+
+For **one damaged bond**, the sign and two ratios of three weighted voltage summaries give orientation and midpoint, without an intact scan on the ideal uniform grid. The ideal minimum separation is at least $\tau_0/(6n^3)$ in the stated normalization, of optimal order even versus the entire boundary response. At fixed $0<\tau_0<1$, two fixed linear outputs cannot match this order. The best single source–sink pair with the same three weights has order $\tau_0/n^4$.
+
+For **up to two damaged bonds**, use two programmable drives, six real summaries per drive, and known intact readings. The remaining grid must be connected. The worst-case separation is of optimal order $n^{-5}$ at fixed $0<\tau_0<1$, with no spacing assumption. When $\tau_0\le 1/4$, every single fixed drive has separation at most $C\tau_0 n^{-7}$ even with all perimeter voltage differences. This last bound does not identify the exact best single-drive rate.
+
+Separation is measured in maximum norm over fixed outputs. Per-output errors below half the margin admit exact support recovery; this is not an accuracy guarantee for unknown component tolerances. The proofs are on paper, with selected algebraic steps checked in Lean.
+
+## What the simulation shows
+
+On 24 synthetic 32 by 32 grids with hidden ±1% resistance variation, a measured pristine scan and 10 µV channel noise at a 100 mV scale, the distributed drive detected all simulated half-conductance faults by the three summaries; the opposite-corner drive missed 8.53%. But the corner drive localized **more** half-loss faults on average by full-boundary template matching (59.03% vs 52.62%). Without device calibration the local tolerances produced frequent false alarms. The simulation samples all perimeter voltages for a single fault. There is no hardware test or two-fault simulation here.
+
+The [protocol](simulation/SingleProtocol.md) and [replay notes](simulation/SingleReadout.md) identify the current patterns, electrical assumptions, failures, controls, and scope of the numerical comparisons. The theorem does not assume that the three moments have independent electrode errors. No guarantee is made for an arbitrary conducting sheet, crack geometry or contact pattern.
+
+ChatGPT 6.3 Astra was used in the development of this research.

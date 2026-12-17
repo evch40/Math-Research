@@ -13,4 +13,10 @@ The recovery results allow absolute errors of order $\tau_0/n^3$ per electrode o
 
 The impossibility examples use correlated hidden conductance patterns with the same intact voltage field everywhere. They are worst-case statements, not manufacturing yield estimates. These are written proofs, not hardware tests or proof-assistant results.
 
+## How many voltage sums are necessary?
+
+[Five weighted sums](FiveWeights.pdf) · [Source](FiveWeights.tex)
+
+With the same ramp drive, unknown gain and unknown severity, five fixed real linear readouts from each scan are sufficient and four are not for order $1/n$ hidden tolerance at a small fixed positive multiple of the ideal channel noise scale. In contrast, if the four original sums must be retained, six in total are necessary and sufficient. The five-sum design uses two complex polynomial primitives with a common nonvanishing derivative factor. It is an order result, not a finite-size noise comparison. The lower bound is for fixed linear readouts after electrode noise, not for unrestricted nonlinear storage or another drive.
+
 ChatGPT 6.3 Astra was used in the development of this research.

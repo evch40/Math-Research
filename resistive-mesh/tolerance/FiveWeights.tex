@@ -1,0 +1,793 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\avg}{\operatorname{avg}}
+\title[Five weighted sums for mesh diagnosis]{Five weighted voltage sums suffice and four do not for a square mesh with hidden conductance errors}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+How many real numbers should be retained from a perimeter voltage
+scan to locate one damaged bond? We consider a prescribed
+uniform-gradient drive on an $n$ by $n$ resistor grid, hidden static
+conductance errors, an unknown common gain and a fractional loss
+of unknown size. At a small fixed multiple of $n^{-3}$ bounded
+noise per electrode, five fixed linear sums suffice at conductance
+tolerance $c/n$. We construct them from a pair of complex polynomial
+primitives with a nonvanishing common derivative factor.
+For any four sums the tolerance is at most $C/(n\log n)$, even
+with the exact intact voltage field. A thin boundary modification
+and an interior circulation produce the lower bound on the finite
+mesh. If the four original reference and moment weights are
+retained, one additional sum cannot improve the tolerance order;
+two are necessary and sufficient. The same counts hold for
+independent Gaussian electrode noise at the $n^{-5/2}$ scale.
+\end{abstract}
+\maketitle
+
+\section{Model and results}
+
+A single drive can require many raw voltages even when the final
+diagnostic uses few numbers. Here a readout is one fixed real
+linear combination of the voltages from a single scan, formed
+\emph{after} channel noise. We count readouts, not accessible
+terminals, drives or arithmetic operations. We ask whether the
+cost of retaining old readout identities differs from the minimum
+cost of a new design.
+
+We use the acquisition of~\cite{Hidden}. On the nearest-neighbour
+$n$ by $n$ grid with vertices $(x,y)$ at half-integers from $1/2$ to
+$n-1/2$, let $X=(x-n/2)/n$, $Y=(y-n/2)/n$, $Z=X+\ii Y$.
+Write $B$ for the incidence matrix with rightward and upward columns
+(positive at the larger coordinate), $L=BB^\top$, and
+\[
+ b=\frac{L(X+Y)}{2-2/n},\qquad a=L(X-Y),\qquad
+ w=L(Z^2/2).
+\]
+These weights vanish in the interior and are balanced. The applied
+current is $b$ with $\norm b_1=2$. The four real readouts are the
+voltage sums with weights $b,a,\Re w,\Im w$, called the basic list.
+For a complex weight the sum uses ordinary transpose.
+
+Intact bond conductances are $1+d_j$, $|d_j|\le T$.
+With $D=\operatorname{diag} d$ write $G_d=(L+BDB^\top)^+$, where
+$+$ inverts on the mean-zero subspace and vanishes on constants.
+The exact intact field is $x^0=G_db$. The inspection field is
+\[
+     y=g(L+BDB^\top-\tau(1+d_e)B_eB_e^\top)^+ b .
+\]
+Here $e$ is a single damaged bond, $\tau\in[\tau_0,1]$ its fractional
+loss, $0<\tau_0<1$, and $0<g_-<g_+$ bound the unknown
+gain $g\in[g_-,g_+]$. We include the healthy case $\tau=0$.
+The intact conductances are static between scans. Each perimeter
+voltage in both scans has an additive error of magnitude at most
+$\eta$ \emph{before} summation; the potentials are measured up
+to a separate arbitrary common offset for each scan. No weight
+can depend on the measured data, even from the intact scan.
+Any processing of the readouts is allowed. A guarantee means
+correct detection and exact location whenever damage occurs,
+uniformly over the indicated parameters and errors.
+
+\begin{theorem}[Free design]\label{free}
+For all sufficiently large $n$:
+\begin{enumerate}
+\item Five fixed real linear perimeter readouts per scan suffice at
+$T=c/n$ and $\eta=\alpha\tau_0/n^3$ for some $c,\alpha>0$.
+\item For every fixed $\alpha>0$ there is $C<\infty$ such that
+at $T=C/(n\log n)$ and $\eta=\alpha\tau_0/n^3$, no list of at
+most four fixed real linear inspection readouts suffices, even if
+the \emph{entire} intact field at all vertices is supplied exactly.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Retaining the basic list]\label{main}
+For every fixed $\alpha>0$ there is $C<\infty$ such that for every
+sufficiently large $n$, at
+\[
+             T=\frac{C}{n\log n},\qquad
+             \eta=\frac{\alpha\tau_0}{n^3},
+\]
+no augmentation of the basic list by one fixed real linear perimeter
+readout suffices for guaranteed localization, even with the entire
+exact intact field.
+\end{theorem}
+
+In both impossibility statements weights may depend arbitrarily
+on $n$. The two indistinguishable cases have distinct horizontal
+damaged bonds and identical intact fields at all vertices.
+Constants may depend on the fixed gain and severity bounds,
+and in lower bounds on $\alpha$, not on the readouts.
+All counts continue to hold with independent Gaussian noise
+of standard deviation $\alpha\tau_0 n^{-5/2}$ instead and
+required uniform success probability $1-\epsilon$, for fixed
+$0<\epsilon<1/2$, with constants allowed to depend on $\epsilon$.
+
+Theorem~1.1 of~\cite{Hidden} gives sufficiency at smaller constants
+times $1/(n\log n)$ for the basic list, and at order $1/n$ when
+two real sums are added, in both cases for sufficiently small positive
+$\alpha$. Thus five is the minimum total count to reach order
+$1/n$ if the readouts can be changed. Two additions, six in all,
+are necessary and sufficient if the basic list must be retained.
+These are not impossibility statements for noiseless inspection,
+known gain, known loss or other drive patterns.
+
+\section{Designing five readouts}
+
+Put $h=1/[2(n-1)]$ so that $B^\top L^+b=h\mathbf1$.
+For a real or complex weight $v$ write
+\[
+ H_v=B^\top L^+v,\qquad H_v^d=B^\top G_dv,\qquad
+ \mathcal P=H_{LZ}^d,\qquad P=B^\top L^+B .
+\]
+The mixed Green bound~\cite[Lemma 2.1]{Boundary} gives
+\begin{equation}\label{project}
+ |P_{ij}|\le C(1+r_{ij})^{-2},\quad
+ \norm P_{\infty\to\infty}\le C\log n,\qquad
+ H_v^d=(I+PD)^{-1}H_v,
+\end{equation}
+where $r_{ij}$ is midpoint distance in lattice units. The last identity
+follows by applying $B^\top L^+$ to the perturbed equation. For
+$T\log n$ small the Neumann series converges, and from order two on
+its remainder has maximum norm bounded by
+\[
+                 C(T\log n)^2\max_{j\in\operatorname{supp}d}|H_v(j)|.
+\]
+For a damaged bond, rank-one inversion gives
+\begin{equation}\label{rank}
+ y=g(x^0+\lambda_e G_d B_e),\qquad
+ \lambda_e=\frac{\tau(1+d_e)H_b^d(e)}
+                  {1-\tau(1+d_e)B_e^\top G_dB_e}.
+\end{equation}
+For $T\log n$ sufficiently small the denominator is bounded away
+from zero by the parallel three-edge detour around a square and
+$H_b^d(e)=h(1+O(T\log n))$. Thus $\lambda_e\asymp\tau/n$.
+
+\subsection{A polynomial with no zeros and two vanishing averages}
+
+Let $\Omega=(-1/2,1/2)^2$; identify a point with $z=X+\ii Y$.
+Suppose a complex polynomial $M$ satisfies
+\begin{equation}\label{mult}
+ \min_{\overline\Omega}|M|>0,\qquad
+           \int_\Omega M=\int_\Omega zM=0 .
+\end{equation}
+Here the integrals use ordinary area. One explicit example is
+\begin{equation}\label{explicit}
+                      M(z)=(1+2\sqrt3\,z^2)^4.
+\end{equation}
+Indeed $\int_\Omega z^4=-1/60$ and $\int_\Omega z^8=1/720$
+by integration of monomials, and the other positive powers through
+nine have zero integral by quarter-turn symmetry. Hence the first
+integral in~\eqref{mult} equals $1-72/60+144/720=0$ and the second
+vanishes. The real part of $1+2\sqrt3\,z^2$ is at least
+$1-\sqrt3/2$. This example gives an order result, not necessarily
+an attractive noise constant: the minimum modulus is
+$(1-\sqrt3/2)^4\simeq3.22\cdot10^{-4}$.
+
+\begin{proposition}\label{construct}
+Any fixed $M$ satisfying~\eqref{mult} yields a five-readout design
+as in Theorem~\ref{free}(1).
+\end{proposition}
+\begin{proof}
+For $j=0,1$ take the holomorphic polynomial primitive $\Phi_j$ of
+$z^j M(z)$ vanishing at zero. Obtain $\Phi_{j,n}$ by a polynomial
+correction of coefficient size $O(n^{-2})$ making it exactly
+discrete harmonic. To see this, the five-point Laplacian with
+spacing $1/n$, scaled by $n^2$ and with the sign of the ordinary
+Laplacian, acts on polynomials as
+$\Delta+O(n^{-2})$, with every error term lowering total degree by
+at least four. The initial residual has size $O(n^{-2})$. Cancel
+its top homogeneous part with a polynomial of degree two higher,
+using $\Delta=4\partial_z\partial_{\bar z}$ on monomials, then descend
+until no residual remains. All degrees are fixed. In particular
+the correction and its derivatives are uniformly $O(n^{-2})$.
+
+Define two complex weights
+\[
+ v_j=L(\Phi_{j,n}+\gamma_{j,n}Z),\qquad
+           \gamma_{j,n}=-b^\top\Phi_{j,n}/(b^\top Z).
+\]
+Evaluation on the mesh is understood. These weights are balanced,
+supported on the perimeter, and satisfy $v_j^\top L^+ b=0$.
+We have $b^\top Z=(1+\ii)/2$ and $\gamma_{j,n}=O(n^{-1})$:
+indeed $b^\top\Phi_{j,n}=h\mathbf1^\top B^\top\Phi_{j,n}$
+is a Riemann sum for $(1+\ii)\int_\Omega z^jM/2$
+with $O(n^{-1})$ error. Entries of $v_j$ are $O(n^{-1})$ and
+$\norm{v_j}_1=O(1)$. Our five weights are $b$ and the real and
+imaginary parts of $v_0,v_1$.
+
+Put $M_{j,n}(z)=z^j M(z)+\gamma_{j,n}$. If $Z_e$ is a bond midpoint
+in scaled coordinates, then uniformly
+\begin{equation}\label{signal}
+ H_{v_j}^d(e)=M_{j,n}(Z_e)\mathcal P_e+O(n^{-3}+T/n),\qquad
+ n\mathcal P_e=\sigma_e+O(T\log n)
+\end{equation}
+with $\sigma_e=1$ horizontally and $\ii$ vertically.
+For the second claim use~\eqref{project}. At $d=0$ the first
+follows by midpoint Taylor expansion. For general $d$ use the
+commutator argument of~\cite{Hidden}: if $J$ is diagonal with entries
+$M_{j,n}(Z_e)$, then
+\[
+ (I+PD)(H_{v_j}^d-J\mathcal P)
+       = H_{v_j}-J H_{LZ}+(JP-PJ)D\mathcal P .
+\]
+The commutator has bounded row sums in absolute value since
+$|J_{ee}-J_{ff}|\le C r_{ef}/n$ and~\eqref{project} holds.
+Inverting proves~\eqref{signal}.
+
+Write $\widehat x,\widehat y$ for the measured reference and
+inspection scans. Form
+\[
+ S_j=v_j^\top\widehat y-\frac{v_j^\top\widehat x}
+                  {b^\top\widehat x}\,b^\top\widehat y .
+\]
+Suppose every measured sum has absolute error $O(\eta)$, as
+holds under the channel bound. The intact energy $b^\top G_db$
+is comparable to one by comparison with the unperturbed grid.
+Also,
+$v_j^\top G_db=-H_{v_j}^\top D H_b^d=O(T)$
+by nominal orthogonality and the uniform $O(n^{-1})$
+bounds on each factor field. Thus in health $S_j=O(\eta)$,
+and under damage
+\[
+ S_j=g\lambda_e\big(M_{j,n}(Z_e)\mathcal P_e
+                   +O(n^{-3}+T/n)\big)+O(\eta)
+\]
+by~\eqref{rank}--\eqref{signal}. Take $T\le c/n$,
+$\eta\le\alpha\tau_0/n^3$. In fault $|S_0|\gtrsim\tau_0/n^2$
+so a threshold between these orders detects damage.
+For location,
+\[
+ \frac{S_1}{S_0}
+   =\Psi_n(Z_e)+O(n^{-2}+T+n^2\eta/\tau_0),
+ \qquad \Psi_n(z)=\frac{zM(z)+\gamma_{1,n}}{M(z)+\gamma_{0,n}} .
+\]
+Use this \emph{finite} function in the decoder, not its limit.
+By~\eqref{mult} it is the identity plus an $O(n^{-1})$ perturbation
+in $C^1(\overline\Omega)$. Thus its inverse on its image is
+$2$-Lipschitz for sufficiently large $n$, by integration along
+straight segments. Distinct bond midpoints have distance at least
+$1/(\sqrt2 n)$, including pairs of different orientations.
+Rounding to the nearest image therefore succeeds for small fixed
+$c,\alpha>0$. With Gaussian noise each real sum has standard
+deviation $O(\alpha\tau_0 n^{-3})$ by the $O(n^{-1/2})$ Euclidean
+weight norms. A union bound over ten real sums gives the claim at
+any prescribed success probability by reducing $\alpha$.
+\end{proof}
+
+\section{A harmonic identity for the fixed-list obstruction}
+
+The following fact will be needed for Theorem~\ref{main} only.
+
+Let $S=[-1,1]^2$, centred at the origin. Write
+$\mathcal A_h(t)=\avg_{z\in S} h(tz)$ and
+$\mathcal R f=f-z\cdot\nabla f$ in real coordinates.
+
+\begin{lemma}\label{square}
+For a real harmonic $f$ smooth on a neighbourhood of $S$,
+if $h=\mathcal R f\ge0$ on $S$ then
+$\mathcal A_f(1)\ge c h(0)$ for an absolute $c>0$.
+Consequently if $f$ is harmonic and integrable on the open square
+with integral zero, $\mathcal R f$ vanishes somewhere in that open
+square other than the origin. The statements hold on similarly
+centred squares of any side length.
+\end{lemma}
+\begin{proof}
+The function $h$ is harmonic, and
+$\mathcal A_h(t)=\mathcal A_f(t)-t\mathcal A_f'(t)$. Therefore
+\begin{equation}\label{functional}
+ \mathcal A_f(1)=\mathcal L(h):=
+ h(0)-\int_0^1\frac{\mathcal A_h(t)-h(0)}{t^2}\,dt,
+\end{equation}
+by integrating the derivative of $(\mathcal A_f(t)-f(0))/t$.
+We show that the boundary density of $\mathcal L$ is positive
+and dominates a fixed multiple of the density for evaluation at zero.
+
+For data on the top side and zero elsewhere, modes odd in the
+tangential coordinate make no contribution. The even Dirichlet modes
+there are $\cos(kx)$, $k=(m+1/2)\pi$, $m\ge0$, each of squared
+integral one. Their harmonic extensions are
+$\cos(kx)\sinh(k(y+1))/\sinh(2k)$. The centre value and square average
+are respectively
+\[
+        H_m=(2\cosh k)^{-1},\qquad
+        H_m\,\frac{\sin(kt)\sinh(kt)}{(kt)^2}.
+\]
+Thus the density on a side is $\sum_{m\ge0}L_m\cos(kx)$ with $L_m$
+obtained by substituting these values in~\eqref{functional}.
+
+We give elementary bounds to control its sign up to the endpoints.
+For $0\le u\le\pi$,
+\[
+       0\le 1-\frac{\sin u\,\sinh u}{u^2}\le u^4/90 .
+\]
+Indeed the series for the quotient has coefficients
+$(-1)^j 2^{2j+1}/(4j+2)!$ on $u^{4j}$, with decreasing term sizes
+from $j=1$ onward. Hence $L_0\ge H_0>0.19$. For $m\ge1$ split at
+$u=kt=\pi$ and use $H_m\sinh u\le e^{u-k}/2$ to obtain
+\begin{equation}\label{boundL}
+ |L_m|\le (1/\pi+\pi^3/270) k H_m+\frac{J(k)}{2k^3},
+ \qquad J(k)=\int_\pi^k e^{u-k}(k/u)^4\,du .
+\end{equation}
+For $\pi\le k\le16/3$ the integrand is at most $1.2$:
+its maximum is at an endpoint and $e^{\pi-k}(k/\pi)^4$
+is maximal at $k=4$. Thus $J(3\pi/2)<2$ and $J(16/3)<4$.
+For $k\ge16/3$, $J'=1+(4/k-1)J$ gives $J\le4$.
+The first terms in~\eqref{boundL}, weighted by $2m+1$ and summed
+for $m\ge1$, give less than $0.074$: use $H_m\le e^{-k}$,
+$1/\pi+\pi^3/270<0.44$, $e^{-3\pi/2}<0.01$ and successive ratio
+of the resulting bounds at most $(5/3)^2 e^{-\pi}<0.14$.
+The other terms give at most
+\[
+ \pi^{-3}\left(\frac{2}{(3/2)^2}
+               +4\sum_{m\ge2}\frac1{(m+1/2)^2}\right)
+ \le \pi^{-3}(8/9+2)<0.094,
+\]
+by midpoint comparison with $\int_2^\infty x^{-2}\,dx$.
+Since $|\cos(kx)|\le(2m+1)\cos(\pi x/2)$ for $|x|\le1$, the density
+is at least $0.02\cos(\pi x/2)$. The analogous density for evaluation
+at zero has coefficients $H_m$ and is bounded above by
+$C\cos(\pi x/2)$. Symmetry gives the same estimates on every side.
+
+For completeness these boundary representations apply without
+requiring zero values at the corners. On each side approximate the
+boundary values by the Fej\'er sums of their odd extension across the
+endpoints. These are finite Dirichlet sums bounded uniformly by the
+boundary supremum and converging uniformly on compact subintervals
+of the open sides. Their combined harmonic extensions converge
+locally uniformly inside: by the maximum principle the missing corner
+arcs can be majorized by arbitrarily small positive multiples of
+$\sum_{a}\log(4/|z-a|)$, summed over corners $a$, plus an arbitrarily
+small constant on the remaining arcs. Interior derivative estimates
+give $\mathcal A_h(t)-h(0)=O(t^2)$ uniformly for these extensions near
+zero, so dominated convergence applies in~\eqref{functional}.
+The density series converge absolutely. This proves the first claim.
+For the second, if $\mathcal R f$ has no nonzero interior zero,
+change sign if necessary. It is positive on the punctured square
+and then also at zero by the strong minimum principle.
+Apply the first claim on increasing concentric squares and pass
+to the limit, contradicting the zero integral.
+\end{proof}
+
+\section{Compactness of arbitrary readouts}
+
+An unknown common offset means that for any list only the balanced
+part of its real span is useful. Indeed, retain all combinations
+annihilating the constant vector. At most one independent observation
+remains, and it can be matched by choosing an offset.
+For Theorem~\ref{main}, let $V_n$ be the real span of the four basic weights, with vectors
+identified with their perimeter restrictions. If the extra readout is
+not in $V_n$, subtract its nearest vector in $V_n$ in the one-norm and
+divide by the residual norm. Subtract also a multiple of $b$ to make
+the resulting weight $v$ satisfy
+\begin{equation}\label{v}
+ v^\top L^+b=0,\qquad \norm v_1\le C,\qquad
+             \operatorname{dist}_1(v,V_n)=1 .
+\end{equation}
+Indeed $L^+b$ is bounded and $B_0=b^\top L^+b=n/(2(n-1))$.
+If the extra weight was redundant, use $v=0$ and omit the distance
+condition. These operations do not alter equality of observations.
+
+\begin{lemma}\label{right}
+For prescribed corrections of magnitude at most $\sigma$ to all
+basic sums and to the normalized extra sum, there is a single
+perimeter error vector of maximum norm at most $C\sigma$ making
+the corrections simultaneously. Omit any redundant sum.
+\end{lemma}
+\begin{proof}
+The basic weights have maximum entry $O(1/n)$ and their Gram
+matrix divided by $1/n$ has bounded inverse for all large $n$.
+Indeed these scaled Gram matrices converge by Riemann summation to
+the Gram matrix of outward normal derivatives on the unit square of
+\[
+         (X+Y)/2,\quad X-Y,\quad (X^2-Y^2)/2,\quad XY .
+\]
+Corner entries have negligible contribution. This limiting matrix is
+positive definite: a harmonic linear combination with zero normal
+derivative is constant, forcing all coefficients zero.
+The Gram inverse thus gives the basic corrections with perimeter
+errors $O(\sigma)$. This changes the normalized extra sum by only
+$O(\sigma)$. By finite-dimensional norm duality the last condition
+in~\eqref{v} gives a vector of maximum norm one annihilating $V_n$
+and pairing to one with $v$; use it to correct the remaining error.
+\end{proof}
+
+For Theorem~\ref{free}(2), use instead a basis of the balanced
+span consisting of vectors of one-norm at most one that maximize
+the absolute determinant in arbitrary fixed coordinates in that
+span. Such bases exist by compactness. Each coordinate functional
+has norm at most one for the one-norm by column replacement.
+Extend these functionals without increasing norm, by finite-dimensional
+duality. They are represented by vectors of maximum norm at most
+one giving independent unit corrections. Thus Lemma~\ref{right}
+also holds for the resulting basis, with constant at most four.
+When the balanced span is zero there is nothing to prove.
+
+For any real balanced perimeter weight $v$ of bounded one-norm
+and any mesh vertex $p$ with both outgoing bonds present put
+\[
+ F_n(p)=n\big(H_v(p,p+e_1)-\ii H_v(p,p+e_2)\big)
+\]
+where $e_1,e_2$ are unit lattice vectors.
+
+\begin{lemma}\label{compact}
+Along a subsequence of any sequence of these designs, $n\to\infty$,
+$F_n$ converges locally uniformly in $\Omega$ to a holomorphic
+function $F$, with its scaled forward differences converging to
+the corresponding first derivatives. The function $F$ is integrable
+and, if $v^\top L^+b=0$,\begin{equation}\label{average}
+           \int_\Omega \Re((1+\ii)F)=0 .
+\end{equation}
+In that case some $z\in\Omega\setminus\{0\}$ satisfies
+\begin{equation}\label{badpoint}
+        \Re((1+\ii)(F(z)-zF'(z)))=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The open-square Green kernel of $L^+$ has any order-$k$ lattice
+difference, $k\ge1$, bounded by $C_k/(1+r)^k$ at distance $r$,
+including mixed differences in its two arguments~\cite[Lemma 2.1]{Boundary}.
+By the norm bound on $v$, on each interior compact set the values and the first
+two differences of $F_n$, scaled respectively by $1,n,n^2$, are
+uniformly bounded. Linear interpolation on mesh triangles and a
+diagonal subsequence yield locally uniform convergence of both
+values and first scaled differences; telescoping on coordinate
+segments identifies the derivatives. Writing $F=A-\ii B_*$,
+commutation of differences gives $A_y=(B_*)_x$ and harmonicity gives
+$A_x+(B_*)_y=0$. Thus $F$ is holomorphic.
+
+For any set of $M$ bonds, $\sum |H_v|$ on that set is $O(\sqrt M)$.
+For each perimeter pole sum the first-difference estimate to radius
+$\sqrt M$ and bound the remaining terms by $O(1/\sqrt M)$ each.
+Consequently the scaled Riemann sums of the absolute gradient in a
+boundary strip of width $\beta$ are $O(\sqrt{\beta+1/n})$.
+This gives integrability and permits taking the limit of the whole
+sum. In the orthogonal case $B^\top L^+b=h\mathbf1$ with $h=1/(2(n-1))$, and
+$0=v^\top L^+b=h\sum_j H_v(j)$, proving~\eqref{average}.
+Apply Lemma~\ref{square} to $f=\Re((1+\ii)F)$; its radial derivative
+is $\Re((1+\ii)zF')$ in the sense $z\cdot\nabla f$.
+\end{proof}
+
+\section{Controlling the local dipole}
+
+A circulation $Bd=0$ gives $G_db=L^+b$ exactly because
+$B^\top L^+b=h\mathbf1$. We recall the annular control
+of~\cite[Section 4]{Hidden}, including the scaling as the centre
+varies inside any fixed compact subset of $\Omega$.
+
+\begin{lemma}\label{control}
+Suppose the left endpoint $p$ of a horizontal bond $e$ converges
+in scaled coordinates to $z\in\Omega$. Given any fixed real $t$,
+one can choose a circulation supported at distances between $2$
+and $\sqrt n$ from $e$, with
+$\norm d_\infty=O_t(1/(n\log n))$, so that, writing
+$r_e=H_a^d(e)$,
+\begin{equation}\label{dipole}
+ n r_e=1+O_t(n^{-1}),\qquad
+ \frac{\mathcal P_e}{r_e}=1+\frac{(1+\ii)t}{n}+o(n^{-1}).
+\end{equation}
+For every balanced $v$ of bounded one-norm the same controls give
+\begin{equation}\label{local}
+ H_v^d(e)=\Re(F_n(p)\mathcal P_e)+o(n^{-2}).
+\end{equation}
+The corresponding complex identity for $w$ is
+$H_w^d(e)=Z_e\mathcal P_e+o(n^{-2})$, with $Z_e$ taken
+at the midpoint.
+\end{lemma}
+\begin{proof}
+Let $\psi$ be a smooth real bump supported strictly inside
+$1<|(s,y)|<2$. On face centres at displacement $q$ from $e$ put
+$\Psi=R\psi(q/R)$. Give horizontal bonds the values of $\Psi$
+above minus below, and vertical bonds the values to the left minus
+right. These values $u_j(R)$ are uniformly bounded, have zero
+incidence sum at each vertex and are supported in the annulus
+$R<r_{ej}<2R$ for sufficiently large $R$. The vertical part satisfies
+\begin{equation}\label{ann}
+ \sum_{j\ {\rm vertical}}P_{ej}u_j(R)
+      \longrightarrow -\int_{\R^2}
+       \frac{-2sy}{2\pi(s^2+y^2)^2}\,\partial_s\psi(s,y)\,ds\,dy
+       =:J
+\end{equation}
+as $R\to\infty$, $R\le\sqrt n$. Choose $\psi$ with $J\ne0$,
+possible by integration by parts.
+
+For clarity, the three reflected poles contribute $O_z(R^2/n^2)$
+in~\eqref{ann}, and the direct pole may be replaced by the infinite
+lattice with the same error by~\cite[Section 2, (3)]{Boundary}.
+For that lattice, indexing by starting vertices instead of midpoints
+changes the smooth test by $O(1/R)$, negligible since the absolute
+kernel sum on the annulus is bounded. The transfer multiplier is
+\[
+  M(\xi)=\frac{(e^{2\pi\ii\xi_1}-1)(e^{-2\pi\ii\xi_2}-1)}
+                 {4\sum_{j=1}^2\sin^2(\pi\xi_j)}
+\]
+up to reflection of both frequency coordinates. Testing its kernel
+against $q_0(\cdot/R)$ for $q_0=-\partial_s\psi$ gives the integral
+of $M(\xi/R)\widehat q_0(\xi)$ over the plane, up to the same
+reflection, by periodizing the Schwartz transform. The multiplier
+is bounded and tends to $\xi_1\xi_2/|\xi|^2$. Away from zero its
+inverse transform is $-\partial_1\partial_2(-\log |(s,y)|/(2\pi))$,
+as in~\eqref{ann}; equivalently differentiate the planar heat kernel
+twice under its time integral. This proves~\eqref{ann}.
+
+Let $m=\lfloor\log_2\sqrt n\rfloor$, and take a large fixed $j_0$.
+The disjoint annuli allow
+\[
+              d=-\frac{t}{Jnm}\sum_{j=j_0}^{m-1}u(2^j).
+\]
+Since $H_{LZ}$ equals $1/n$ on horizontal and $\ii/n$ on vertical
+bonds,~\eqref{project} gives
+$\mathcal P_e=1/n+O_t(n^{-2})$. By~\eqref{ann} and averaging the
+dyadic scales, $n^2\Im\mathcal P_e\to t$; the Neumann remainder is
+$O_t(n^{-3})$. Now $r_e=\Re\mathcal P_e-\Im\mathcal P_e$,
+proving~\eqref{dipole}. In fact $\Re\mathcal P_e+\Im\mathcal P_e=1/n$
+since the reference is unchanged, so
+\begin{equation}\label{exp}
+         \mathcal P_e=1/n+(\ii-1)t/n^2+o(n^{-2}).
+\end{equation}
+
+For~\eqref{local}, subtract from $H_v$ the field
+$\Re(F_n(p)H_{LZ})$. The residual vanishes at $e$; on the support
+of $d$ it is $O_z(n^{-3/2})$ by the scaled first-difference estimate
+of Lemma~\ref{compact}. Applying $(I+PD)^{-1}$ changes its value
+at $e$ by only $O_{z,t}(n^{-5/2})$, as required. For $w$ use
+$H_w(j)=Z_j H_{LZ}(j)$ at all midpoints and the same argument.
+\end{proof}
+
+\section{Retaining the basic list}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If the assertion fails, there are designs on a sequence $n\to\infty$
+succeeding with $T=C_n/(n\log n)$ where $C_n\to\infty$. We may take
+$n$ as large as needed for each $C_n$, with $T<1$.
+Use the normalization and subsequence of Lemma~\ref{compact}, and fix
+a nonzero $z$ satisfying~\eqref{badpoint}. For any small fixed
+$\beta>0$ choose a nonzero Gaussian integer $p_0$ and a real $t$ with
+\begin{equation}\label{approx}
+                |p_0-(1+\ii)tz|<\beta .
+\end{equation}
+One may approximate the slope by the pigeonhole principle: set the
+larger coordinate of the scaled vector equal to an integer and
+approximate the other modulo one using integer multiples of the
+coordinate ratio. Both $t$ and $p_0$ are fixed before passing to
+large $n$; neither is required to be bounded independently of $\beta$.
+
+Take a horizontal bond $e$ tending to $z$ and its horizontal
+\emph{bond} translate $f$ by the lattice vector $p_0$ (the translation
+need not be horizontal). Consider $f$ on the nominal grid and $e$ on
+the grid of Lemma~\ref{control}. Its tolerance is admissible for all
+large $n$. In particular $d_e=0$. The reference fields coincide.
+The nominal transfers at $f$ are
+\[
+ nH_a(f)=1,\qquad nH_w(f)=Z_e+p_0/n,\qquad
+ nH_v(f)=\Re F_n(p)+\frac{\Re(p_0F'(z))}{n}+o(n^{-1}).
+\]
+The last equation follows by telescoping the fixed lattice translation.
+Thus~\eqref{dipole} and~\eqref{local} imply
+\begin{align*}
+ n\big(H_w^d(e)/r_e-nH_w(f)\big)&=(1+\ii)tz-p_0+o(1),\\
+ n\big(H_v^d(e)/r_e-nH_v(f)\big)
+         &=\Re((1+\ii)tF(z)-p_0F'(z))+o(1).
+\end{align*}
+By~\eqref{badpoint} and~\eqref{approx} both right sides have
+modulus at most $(1+|F'(z)|)\beta+o(1)$.
+
+It remains to realize the transfer comparison on the measured
+potentials, not just in ratios. Under our circulation the post-fault
+field at $e$ before gain, modulo constants, is
+\[
+ L^+b+\lambda_e G_d B_e,\qquad
+ \lambda_e=\frac{\tau h}{1-\tau B_e^\top G_d B_e}.
+\]
+This follows by substitution, since the intact conductance at $e$
+is one. At $f$ use the analogous nominal formula with loss
+$\tau_*=(1+\tau_0)/2$, and gain $g_f$ strictly inside the gain interval.
+Set $\theta=n r_e$ and prescribe
+\[
+       g_e=g_f\left[1+\frac{\lambda_f h}{B_0}(1-1/\theta)\right],
+       \qquad
+       \lambda_e=\frac{g_f\lambda_f}{g_e\theta}.
+\]
+These values are admissible for large $n$: $\theta\to1$ and the
+intact resistances of $e$ and $f$ differ by $o(1)$, by the reflected
+Green estimate~\cite[Section 2]{Boundary} and comparison of the
+perturbed quadratic forms with $(1\pm T)L$. The resistances stay
+uniformly below one by a three-edge detour, so the required loss
+tends to $\tau_*$.
+
+The sum for $b$ now agrees exactly because
+$g_e(B_0+\lambda_e h)=g_f(B_0+\lambda_f h)$.
+All other normalized weights have zero intact sum: for $a,w$ this
+follows by symmetry, and for $v$ by~\eqref{v}. The sum for $a$
+agrees exactly as well. The discrepancies for $w$ and $v$ equal
+the corresponding ratio differences above multiplied by
+$g_f\lambda_f/n$. Thus their magnitudes are bounded by
+\[
+            C(1+|F'(z)|)\beta n^{-3}+o(n^{-3})
+\]
+with leading constant independent of $\beta$. Choose $\beta$
+sufficiently small for the given $\alpha,\tau_0$ and then take
+$n$ sufficiently large. By Lemma~\ref{right} a common vector of
+admissible electrode errors on one of the two post-fault scans
+makes all reported data identical. This contradicts guaranteed
+localization.
+\end{proof}
+
+\section{The lower bound for arbitrary lists}
+
+The basic-list obstruction uses a zero of a specific scalar
+harmonic function. In a completely free design no such relation is
+prescribed. Instead, we first ensure a detectable healthy direction,
+even for a list designed to be wholly null on the nominal grid.
+The remaining obstruction uses rank in three real dimensions.
+
+\begin{proof}[Proof of Theorem~\ref{free}(2)]
+Again suppose designs succeed along $n\to\infty$ at
+$T=C_n/(n\log n)$ with $C_n\to\infty$, $T<1$.
+Use the determinant normalization above, passing to a subsequence
+of constant balanced dimension $1\le r\le4$. Write $\mathbf v$
+for the $r$ normalized columns, and use
+$H_{\mathbf v}^d(e)=\mathbf v^\top G_d B_e\in\R^r$.
+Apply Lemma~\ref{compact} simultaneously to all columns, obtaining
+a holomorphic vector $F$ with approximants $F_n$.
+
+If $F$ vanishes identically, take two neighbouring parallel
+horizontal bonds $e,f$ near the centre of the nominal mesh.
+Then $H_{\mathbf v}(e)-H_{\mathbf v}(f)=o(n^{-2})$ by convergence
+of the scaled differences. Choose the same interior gain for
+both and match $\lambda_e=\lambda_f$ as above, starting at an
+interior loss. The observations differ by $o(n^{-3})$, contradicting
+the bound by Lemma~\ref{right}. We assume henceforth $F\not\equiv0$.
+
+\subsection*{A common background with nonzero readout}
+Fix an open disk $D_0$ about zero compactly contained in $\Omega$.
+Pick a sequence of bonds $e_*$ in this disk for which
+$n H_{\mathbf v}(e_*)$ has a nonzero limit: use a point with
+$F\ne0$ and either a horizontal or a vertical bond. We may choose
+a smooth cutoff on the scaled square which is one at the perimeter
+electrodes and zero outside a narrow boundary collar separated
+by a fixed positive distance from $D_0$. Let $\psi_n$ be
+$nL^+B_{e_*}$ times this cutoff. On the collar the Green estimates
+in Lemma~\ref{compact} give a uniform bound on $nL^+B_{e_*}$
+and $O(1/n)$ on its differences. Thus
+$\norm{B^\top\psi_n}_\infty=O(1/n)$, and
+$\mathbf v^\top\psi_n=nH_{\mathbf v}(e_*)$ by balance and reciprocity.
+
+Put $T_b=1/(n\log n)$ and prescribe
+\[
+ x^0=L^+b\ \pm T_b\psi_n,\qquad
+              1+\widetilde d_j=h/(B_j^\top x^0).
+\]
+The field is understood modulo constants. The new conductances
+are positive, differ from one by $O(T_b)$ only in the collar,
+and realize the prescribed field exactly since the current in
+every bond is $h$. Choose the sign for which the healthy readout
+$C_*=\mathbf v^\top x^0$ has norm at least
+$T_b\norm{\mathbf v^\top\psi_n}\gtrsim T_b$.
+After a further subsequence let $C_*/\norm{C_*}\to\Lambda$
+with $\norm{\Lambda}=1$; vector norms here are Euclidean.
+
+Superpose on this background any circulation $d$ of
+Lemma~\ref{control} centred in $D_0$. Since its support is away
+from the collar, $B^\top x^0=h\mathbf1$ on that support and
+$Bd=0$ ensures the intact field is still $x^0$.
+We claim the collar contributes only $o(n^{-2})$ to the transfers
+at the chosen bond, both with and without this circulation.
+Indeed~\eqref{project} holds also with the one-norm operator bound
+by symmetry. For each column $v$,
+$\norm{H_v^{\widetilde d+d}}_1=O(n)$ by the Neumann series and the
+absolute sum bound of Lemma~\ref{compact}. Consequently
+\[
+ (I+PD)(H_v^{\widetilde d+d}-H_v^d)
+                  =-P\operatorname{diag}(\widetilde d)
+                           H_v^{\widetilde d+d}
+\]
+has right side $O(n^{-2} T_b n)=o(n^{-2})$ on the chosen bond
+and throughout the circulation support by separation.
+Restricting the equation to those indices gives a closed system
+whose inverse has bounded maximum-norm operator bound. This proves
+the claim, also with $d=0$ on any bond in the disk.
+
+\subsection*{The missing direction}
+There exist a point $z\in D_0$, a nonzero complex $\xi$, and reals
+$a_0,b_0,c_0$ such that
+\begin{equation}\label{rankfail}
+ \Re(\xi F'(z))=a_0 A+b_0 B_*+c_0\Lambda,
+ \qquad A=\Re F(z),\quad B_*=\Im F(z).
+\end{equation}
+To see this, project orthogonally to $\Lambda^\perp$, of dimension
+at most three. If at some point the projections of $A,B_*$
+are independent, the further quotient by their span has dimension
+at most one. The map from the two real coordinates of $\xi$
+into this quotient has nonzero kernel. Otherwise the projected
+holomorphic vector has dependent real and imaginary parts everywhere.
+If not identically zero, divide by any nonzero component locally,
+in real orthonormal coordinates on the projection space.
+Every resulting component is real and holomorphic, hence constant.
+Thus the projected derivative already lies in the complex multiples
+of the same fixed real vector, giving~\eqref{rankfail} at any
+point of that neighbourhood. An identically zero projection is
+immediate.
+
+For a small fixed $\beta>0$, approximate $s\xi$ by a nonzero
+Gaussian integer $p_0$ within $\beta$ for some real $s$, as
+in~\eqref{approx}. Write $(a',b',c')=s(a_0,b_0,c_0)$.
+Take a horizontal bond $e$ with left endpoint $p$ tending to $z$,
+and $f=e+p_0$. Use the common collar in both cases, and the
+circulation of Lemma~\ref{control} with $t=-b'$ in case $e$ alone.
+All tolerances are admissible eventually. Neither fault bond is
+perturbed in its own intact grid. With $A_n=\Re F_n(p)$,
+equations~\eqref{local} and~\eqref{exp}, the collar estimate
+and telescoping the fixed translation give
+\begin{align*}
+ H_{\mathbf v}^{\widetilde d+d}(e)
+        &=A_n/n+b'(A+B_*)/n^2+o(n^{-2}),\\
+ H_{\mathbf v}^{\widetilde d}(f)
+        &=A_n/n+\Re(p_0F'(z))/n^2+o(n^{-2}).
+\end{align*}
+
+\subsection*{Matching the readings}
+Take a fixed interior gain and loss at $f$. At $e$ choose
+\[
+ \frac{g_e}{g_f}=1+\frac{\lambda_f c'}{n^2\norm{C_*}},\qquad
+ \frac{g_e\lambda_e}{g_f\lambda_f}=1+\frac{a'-b'}n .
+\]
+These ratios tend to one, the first by the lower bound on
+$\norm{C_*}$. Both reference drops equal $h$, and the intact
+effective resistances differ by $o(1)$ as in the preceding proof,
+so this is feasible for large $n$.
+By~\eqref{rank} the vector of inspection differences, multiplied
+by $n^2/(g_f\lambda_f)$, is
+\[
+ a'A+b'B_*+c'\Lambda-\Re(p_0F'(z))+o(1).
+\]
+Its norm is at most $\norm{F'(z)}\beta+o(1)$
+by~\eqref{rankfail}; the coefficient is independent of $\beta$.
+Since $g_f\lambda_f=O(1/n)$, first choose $\beta$ small, then $n$
+large. Lemma~\ref{right} again yields identical readings under
+admissible raw errors, the required contradiction.
+\end{proof}
+
+\begin{corollary}
+At independent Gaussian channel noise of standard deviation
+$\alpha\tau_0 n^{-5/2}$, the same order of tolerance obstruction
+holds for any fixed required uniform success probability strictly
+greater than $1/2$.
+\end{corollary}
+\begin{proof}
+In both lower-bound proofs the raw shift making the observations match
+can be taken of size $\epsilon n^{-3}$ per electrode, for any fixed
+$\epsilon>0$, with the tolerance constant adjusted accordingly.
+Its Euclidean norm is at most $2\epsilon n^{-5/2}$.
+The two laws of the observed sums are therefore linear images of
+spherical Gaussian laws with means at most this far apart: use one
+noiseless voltage vector and its shifted version as the two means.
+Their optimal average binary testing success under equal priors is
+at most $\Phi(\epsilon/(\alpha\tau_0))$, where $\Phi$ is the standard
+normal distribution function, by projection onto the line of centres.
+Choose $\epsilon$ small. A uniformly successful localization rule
+would distinguish these alternatives at the required probability.
+\end{proof}
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Boundary} E.~Choudhary, Boundary diagnosis of resistive meshes:
+sharp noise scales for one and two damaged bonds, 2026.
+\href{https://github.com/evch40/Math-Research/blob/941f09e682a2e677daccfe53fa94bc74c80298ec/resistive-mesh/Boundary.pdf}{Archived preprint, commit 941f09e6}.
+\bibitem{Hidden} E.~Choudhary, Hidden component tolerances in one-drive
+diagnosis of resistive meshes, 2026.
+\href{https://github.com/evch40/Math-Research/blob/9c180ae5d638fe62618a2d6dd9d63817589ab540/resistive-mesh/tolerance/HiddenTolerance.pdf}{Archived preprint, commit 9c180ae5}.
+\end{thebibliography}
+\end{document}

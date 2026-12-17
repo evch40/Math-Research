@@ -29,6 +29,12 @@ A second algorithm runs in **polynomial time for unrestricted budgets** and give
 
 For the distinct problem of minimizing the **largest** pairwise resistance, [a packing and hub algorithm](kirchhoff/diameter.md) gives a factor of 16 in polynomial time with exactly $k$ new links.
 
+## [Short odd cycles in four-chromatic graphs](odd-order/#two-further-results)
+
+If $\chi(G)\ge4$ and every odd cycle has length at least $2k+1$, then $|V(G)|>(1+10^{-8})k^2$. This gives a strict improvement in the asymptotic coefficient of the short-cycle bound. It does not determine the optimal coefficient. For obstructions to $C_{2\ell+1}$ the same gain over $k^2/\ell$ holds when $k/\ell\ge10^8$.
+
+[Paper (PDF)](odd-order/StrictGap.pdf) · [LaTeX](odd-order/StrictGap.tex) · [Classification through order $4k+1$ (PDF)](odd-order/NearOrder.pdf)
+
 ## [The minimum order of an odd-cycle obstruction](odd-order/)
 
 For $1\le\ell\le k$, let $\eta$ be the least order of a graph of odd girth at least $2k+1$ with no homomorphism to $C_{2\ell+1}$. We prove $k^2+k+1\le\ell\eta\le9k^2$ uniformly and $\eta=4k$ exactly when $2k<3\ell$. These answer the growth and equality questions of [Beaudou, Foucaud and Naserasr, §5](https://doi.org/10.1016/j.dam.2021.08.040). Lean verifies both results, critical attainment and the exact odd-cycle targets of the spanning subdivisions, including permitted extra edges.

@@ -20,6 +20,18 @@ $$
 
 These are the growth and equality questions in [Beaudou, Foucaud and Naserasr, Discrete Applied Mathematics 319 (2022), §5](https://perso.limos.fr/ffoucaud/Publications/Papers/J40_OddCycleHomCritical_DAM_2022.pdf#page=10). Their Corollaries 5 and 7 and Theorem 9 give the $4k$ lower bound and the positive range of equality. Quadratic order for the triangle target was already known. For general fixed targets, the paper also explains how earlier graph-power results give a quadratic lower estimate, with weaker dependence on the target length. The present bounds do not determine a leading asymptotic constant.
 
+## Two further results
+
+**[A strict improvement for short odd cycles in four-chromatic graphs](StrictGap.pdf)** · [LaTeX](StrictGap.tex)
+
+If $\chi(G)\ge4$ and the odd girth is at least $2k+1$, then $|V(G)|>(1+10^{-8})k^2$. This lowers the coefficient $2$ in the asymptotic upper bound for the shortest odd cycle as a function of $\sqrt{|V(G)|}$, without settling the optimal coefficient. The proof shows why near equality in the [bipartite-subgraph estimate](https://doi.org/10.1002/jgt.1006) would force two conflicting counts of the same approximate geodesic. The general version gives $\ell\,\eta(k,C_{2\ell+1})>(1+10^{-8})k^2$ when $k/\ell\ge10^8$.
+
+**[Odd-cycle obstructions one vertex above the tetrahedral bound](NearOrder.pdf)** · [LaTeX](NearOrder.tex)
+
+For $k\ge\ell\ge2$, the $C_{2\ell+1}$-critical graphs of odd girth at least $2k+1$ on at most $4k+1$ vertices are precisely two families of tetrahedral subdivisions with a shortest-thread constraint. A critical graph at order $4k+1$ exists exactly when $2k\le3\ell-2$. In particular, when $2k\ge3\ell$ the minimum is at least $4k+2$.
+
+Both follow-up papers have been reviewed independently within this project. They are separate from the formal results listed below.
+
 ## Proof outline
 
 A minimum set of vertices whose deletion makes the graph bipartite must contain a closed chain of short walks of odd total length. Following the chain in both directions gives a lower bound on its density in successive balls. Replacing the interior of each ball with either choice of the parity colouring forces enough vertices in the next layer.

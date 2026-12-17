@@ -1,0 +1,224 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.1in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Odd-cycle obstructions one vertex above the tetrahedral bound},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\og}{\operatorname{og}}
+\newcommand{\T}{\mathcal T}
+\title[Odd-cycle obstructions one vertex above the bound]{Odd-cycle obstructions one vertex above the tetrahedral bound}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\subjclass[2020]{05C15, 05C60, 05C35}
+\keywords{Odd girth, critical graph, graph homomorphism, odd subdivision}
+\begin{document}
+\begin{abstract}
+For odd $5\le p\le g$, we classify the graphs critical for homomorphisms to $C_p$ with odd girth at least $g$ and at most $2g-1$ vertices.
+They are subdivisions of $K_4$ in two families, of orders $2g-2$ and $2g-1$.
+The latter have three faces of length $g$ and one of length $g+2$.
+In either family criticality is equivalent to the shortest thread having length greater than $g-p$.
+Consequently, if $2k\ge3\ell$ and $\ell\ge 2$ then every graph of odd girth at least $2k+1$ on at most $4k+1$ vertices maps to $C_{2\ell+1}$.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Statement}
+
+A homomorphism to $C_p$ assigns residues modulo $p$ to the vertices, with adjacent labels differing by $\pm1$.
+A graph is $C_p$-critical if it admits no such map but each proper subgraph does.
+All graphs are finite and simple.
+Let $g=2k+1$, $p=2\ell+1$, and assume $5\le p\le g$ unless explicitly stated otherwise.
+
+The minimum order $\eta(k,C_p)$ of an obstruction of odd girth at least $g$ was studied by Beaudou, Foucaud and Naserasr~\cite{BFN}.
+The bound $\eta(k,C_p)\ge 4k$ there uses a structural theorem of Gerards~\cite{Gerards}.
+The precise equality range $2k<3\ell$ is established in~\cite{Order}.
+Here we classify critical graphs through the next order, without assuming that $4k$ is attainable.
+
+For $t\in\{0,1\}$ and positive $a,b,c$ with $a+b+c+t=g$, define $\T_t(a,b,c)$ on four branch vertices $O,X,Y,Z$ by replacing the six edges of $K_4$ with internally disjoint paths, called threads:
+\[
+ \begin{array}{c}
+ A:OX,\quad B:OY,\quad C:OZ\qquad\text{of lengths }a,b,c,\\
+ D:YZ,\quad F:XZ,\quad G:XY\qquad\text{of lengths }a+t,b+t,c+t.
+ \end{array}
+\]
+Subscripts on a thread count steps from its first named end.
+The order is $2g-2+t$. Each triangle through $O$ has length $g$; the other triangle has length $g+2t$. The remaining cycles are even.
+
+\begin{theorem}\label{thm:main}
+The $C_p$-critical graphs of odd girth at least $g$ on at most $2g-1$ vertices are precisely
+\[
+                  \T_t(a,b,c),\qquad \min(a,b,c)>g-p .
+\]
+Equivalently, in this range of orders and odd girths a graph maps to $C_p$ if and only if it contains none of these subdivisions as a subgraph.
+\end{theorem}
+
+\begin{corollary}\label{cor:orders}
+For $k\ge\ell\ge2$, a $C_{2\ell+1}$-critical graph of odd girth at least $2k+1$ exists at order $4k$ if and only if $2k<3\ell$, and at order $4k+1$ if and only if $2k\le3\ell-2$.
+In particular $2k=3\ell-1$ gives a gap immediately above the minimum, whereas $2k\ge3\ell$ implies $\eta(k,C_{2\ell+1})\ge4k+2$.
+\end{corollary}
+\begin{proof}
+Three positive integers with sum $g-t$ can all exceed $g-p$ exactly when $g-t\ge3(g-p+1)$; insert $g=2k+1$ and $p=2\ell+1$.
+\end{proof}
+
+\section{Finding the subdivision}
+
+We adapt the double-cover argument of~\cite{Order}. Its two new cases here are a pair of antipodal marks and a tree with one extra edge.
+
+\begin{lemma}\label{lem:find}
+If $\og(\Gamma)\ge g$, $|V(\Gamma)|\le2g-1$ and $\Gamma\nrightarrow C_p$, then $\Gamma$ contains a $\T_0$ or a $\T_1$ as above.
+\end{lemma}
+\begin{proof}
+Take a shortest odd cycle $R$ with length $s\ge g$. It exists since $\Gamma$ is not bipartite, and it is induced since a chord would split off a shorter odd cycle.
+Number its vertices cyclically modulo $s$.
+A map to $C_s$ would imply a map to $C_p$ by going once around $C_p$ and adding backtracks.
+
+The exterior $\Gamma-V(R)$ has at most $s-1$ vertices and is bipartite.
+In each connected component $Q$ fix a proper bit colouring. For every edge from $x\in Q$ to position $i$ of $R$, add an auxiliary leaf at $x$ with mark in $\Z/(2s)\Z$ congruent to $i$ modulo $s$ and of parity opposite to the bit of $x$.
+The circular distance $L$ between any two marks satisfies
+\[
+                L\le \operatorname{dist}(\text{leaves})\le |Q|+1\le s .
+\]
+Indeed, the leaf distance has the parity of $L$, and a shorter path than $L$, completed along $R$ by the walk of length $s-L$, would yield an odd closed walk shorter than $s$.
+
+If the marks of $Q$ are in a closed semicircle, lift them to integers $m_z$ in an interval of width $s$. Their absolute differences are circular distances.
+On the enlarged component the minimum of $m_z+\operatorname{dist}(v,z)$ over all auxiliary leaves $z$ equals $m_v$ at each leaf $v$.
+It changes by exactly one along edges, by the triangle inequality and parity. This gives a map compatible with the chosen numbering on $R$. A component without leaves can use its two bits.
+Thus some component has marks not contained in a closed semicircle.
+
+Take an inclusion-minimal set of such marks. All successive circular gaps are less than $s$, but the sum of any two successive gaps is at least $s$. Hence there are three or four marks.
+
+If there are four, they form two antipodal pairs. The first pair forces $|Q|=s-1$ and a path of length $s-2$ through all its vertices between the attachment points. The path is induced by minimality of the distance. The second antipodal pair must therefore attach at the very same ends. Thus both ends are adjacent to two common positions of $R$. These positions are two steps apart: at one end their distinct marks have even circular distance at most two. The longer arc on $R$ has length $s-2$. Together with the path in $Q$ and the four attachment edges this gives $\T_0(1,1,s-2)$, up to relabelling. Here $2s-1\le |V(\Gamma)|\le2g-1$, so $s=g$.
+
+For three marks take a minimal tree joining one auxiliary leaf per mark. It has three arms, say of lengths $u,v,w$, and $m=u+v+w\le|Q|+2\le s+1$ edges. The three leaf distances along this tree have sum $2m$, while the three circular distances have sum $2s$. Each difference is nonnegative and even. Thus $s\le m\le s+1$. The tree uses $m-2$ exterior vertices, so $2s-2\le 2g-1$, forcing $s=g$.
+
+The three corresponding positions on $R$ are distinct. Each mark gap $q$ projects to a backwards step of length $g-q$ on $R$; these three lengths are positive and sum to $g$, so they give the three opposite threads.
+If $m=g$ the gaps are $u+v,v+w,w+u$, giving $\T_0(u,v,w)$.
+If $m=g+1$, precisely one gap, say the first, is shorter by two. The opposite lengths are then $u-1,v-1,w+1$, paired with $u,v,w$, respectively.
+These are the edges of $\T_1(u-1,v-1,w)$ after moving the distinguished branch vertex to the end of the $w$-arm on $R$ and reordering the other three vertices.
+\end{proof}
+
+\section{Thread maps and short connections}
+
+First consider a bare subdivision $\T_t$. If it maps to $C_p$, orient its four triangular faces coherently as the boundary of a tetrahedron. Each signed increment sum is an odd multiple of $p$. Two of the three length-$g$ faces through $O$ have the same sign. Their common thread of length $r$ cancels in the sum, so $2p\le 2(g-r)$. This proves
+\begin{equation}\label{eq:min}
+                       \min(a,b,c)\le g-p.
+\end{equation}
+Conversely, when~\eqref{eq:min} holds we will use the following explicit map, also controlling some pairs of opposite threads. Relabel so that $b\le a\le c$, and write $v=b\bmod2$. In particular $p\le g-2$ and $g\ge7$. Put
+\[
+           O=0,\quad X=a,\quad Y=v,\quad Z=a+t+v\pmod p .
+\]
+Use all forward steps on $A,D$. On $B,F$ alternate forward and backward for the first $b$ steps, then use a forward step on $F$ if $t=1$.
+Choose an integer walk $M$ of $c-v$ unit steps from $0$ to $a+t-p$. Indeed $a+c+t-p=g-b-p$ is nonnegative and has parity $v$, so is at least $v$; also $a\le c$ and $v+t\le p$. These are exactly the needed parity and size bounds.
+
+Read $C$ and the reverse of $G$ starting from $O,Y$. Use $M$ and $M+v$, respectively, reduced modulo $p$. Finish $C$ with $v$ forward steps and the reverse of $G$ with $v+t$ backward steps.
+This gives the stated endpoints. We will use the following features:
+\begin{itemize}
+\item If $b=1$, the labels of $A_i,D_i$ are adjacent, as are the labels of $C_i,G_{c+t-i}$, throughout the common ranges. In the latter pair the last aligned step merely reverses the difference.
+\item If $b=2$, the same aligned pairs have equal labels.
+\end{itemize}
+
+\begin{lemma}\label{lem:detour}
+In a graph of odd girth at least $g$ containing $\T_t$, suppose a walk of length $\lambda\in\{1,2\}$ joins $A_i$ to $D_j$. Then
+\[
+ \bigl(b\le\lambda,\ |i-j|=\lambda-b\bigr)
+ \qquad\text{or}\qquad
+ \bigl(c\le\lambda,\ |i+j-(a+t)|=\lambda-c\bigr).
+\]
+The analogous conditions hold on permuting $X,Y,Z$ and reindexing threads accordingly.
+\end{lemma}
+\begin{proof}
+The four routes between the ends using one transverse thread have lengths
+\[
+ (g-c)\pm(i+j-a-t),\qquad (g-b)\pm(i-j).
+\]
+Within each pair the parities agree; across pairs they differ since $a+b+c+t=g$ is odd. Both routes of parity opposite to $\lambda$ must have length at least $g-\lambda$. Their deviations are therefore at most $\lambda-c$ or $\lambda-b$, respectively. The appropriate upper bound is zero or one, and its parity agrees with the deviation, giving equality.
+\end{proof}
+
+\section{The family with a long face}
+
+Suppose $\Gamma$ contains $\T_1$ and no $\T_0$. Then the former uses every vertex. A $g$-face is induced. Any extra edge is therefore either between interiors of opposite threads or a chord of the face $XYZ$ of length $g+2$.
+For such a chord the odd arc must have length three: the other arc is even and has length at least $g-1$. This three-step arc cannot stay within a thread, and it cannot pass through two branch vertices internally since the sides have length at least two. It turns at one vertex, say $X$, with one step on one side and two on the other.
+
+Such a chord would give a $\T_0$. In fact move $X$ one step along the first side. Shorten that side by one, use the chord in place of the first two steps on the other side, and lengthen $OX$ by one using the vacated edge. Opposite lengths now agree and the vertex skipped on the second side is unused. This contradicts our assumption.
+
+Assume~\eqref{eq:min} and use $b\le a\le c$. Extra edges incident with interiors of opposite threads now satisfy Lemma~\ref{lem:detour} for $\lambda=1$. When $b>1$ there are none. When $b=1<a$ all are among the adjacent pairs of Section~3; the $b$-thread has no interior.
+
+If $a=b=1$, only $C,G$ can have extra edges across them. They are of the forms
+\[
+                 C_iG_i,\qquad C_jG_{c+1-j}.
+\]
+The two types cannot coexist: taking the intervening pieces on $C,G$ gives an odd closed walk of length
+\[
+                 |i-j|+|i+j-c-1|+2\le c+1<g
+\]
+since $c$ is even and $1\le i,j\le c-1$. Interchanging $X,Y$ if necessary, we may use only the second type, respected by our map.
+Thus in the absence of $\T_0$, condition~\eqref{eq:min} suffices for the whole graph.
+
+\section{One vertex outside a tight subdivision}
+
+Suppose $\Gamma$ contains $\T_0$ satisfying~\eqref{eq:min}, again with $b\le a\le c$.
+There is at most one vertex $w$ outside it. We must respect extra edges inside the subdivision, as well as pairs of neighbours of $w$ when it exists.
+It suffices to label any two such neighbours equally or two steps apart. Indeed the step-two graph on $\Z/p\Z$ is a cycle of length $p\ge5$, so the distinct labels of all the neighbours form a clique of size at most two in this graph. They therefore admit a common neighbour in $C_p$.
+
+Any two vertices other than interiors of opposite threads lie together on a $g$-face.
+An extra edge on such a face is impossible, and two distinct neighbours of $w$ on the face are two steps apart there: its odd arc between them must have length at least $g-2$. Thus we need check only opposite interiors.
+Call an edge between them a \emph{rung}, and a pair joined through $w$ a \emph{contact}. Each is subject to Lemma~\ref{lem:detour}, with $\lambda=1,2$, respectively.
+
+If $b\ge3$ nothing remains. If $b\le2<a$, the only possible pairs are across $A,D$ or across $C,G$. Read $D$ forwards and $G$ backwards, so that corresponding indices are aligned as in Section~3. For $b=2$ there are only contacts at equal indices, with equal labels. For $b=1$ rungs have equal indices and contacts have indices differing by one. Since every aligned pair has adjacent labels, a contact has labels joined by a walk of length two, as required.
+
+It remains to handle $b\le a\le2$. We record two elementary observations. On a single thread the indices of all interior neighbours of $w$ have the same parity. Otherwise an odd subpath of length at most $g-4$ would close through $w$. Also, opposite interiors on $A,D$ or $B,F$ cause no difficulty in these small cases. A length-one thread has no interior; when $a=2$ the only such possible pair on $A,D$ is $A_1,D_1$, adjacent in our labelling if $b=1$ and equally labelled if $b=2$. On $B,F$ with $b=a=2$, only a contact is possible, and the labels of $B_1,F_1$ differ by two.
+
+\subsection*{Two threads of length two}
+Let $a=b=2$, so $c=g-4$ is odd. No rung is possible. Across $C,G$ contacts must satisfy $i=j$ or $i+j=c$. The two conditions have opposite parities for $i-j$, so they cannot both occur, by the single-thread observation. Swap $X,Y$ if necessary to ensure $i+j=c$ for all such pairs. Section~3 then gives equal labels.
+
+\subsection*{Lengths one and two}
+Let $b=1$, $a=2$, so $c=g-3$ is even.
+Across $C,G$ all rungs satisfy $i+j=c$; contacts satisfy $|i+j-c|=1$ or $i=j$. If only the first kind of contact occurs the map of Section~3 suffices. Otherwise a contact $C_i,G_i$ precludes the first kind by parity. It also precludes every rung $C_jG_{c-j}$, since together they yield an odd closed walk of length
+\[
+                      |i-j|+|i+j-c|+3\le c+1<g.
+\]
+Use instead $O=X=0$, $Y=Z=1$, with $A_1=1$ and $D_1=0$ as labels. Use the same walk from $0$ to $1$ along both $C,G$. This is possible since $c$ is even and $c\ge p-1$. All the stated requirements hold.
+
+\subsection*{Two unit lengths}
+Let $a=b=1$, so $c=g-2$ is odd.
+All rungs and contacts occur between $C,G$. Rungs have $i=j$ or $i+j=c$, and contacts have $|i-j|=1$ or $|i+j-c|=1$. Again the two kinds of contact cannot coexist, so after swapping $X,Y$ we may assume $|i-j|=1$ for every contact. Both types of rung cannot coexist either, since they would give an odd closed walk of length
+\[
+                        |i-j|+|i+j-c|+2\le c <g.
+\]
+If there are no contacts we may therefore arrange all rungs to have equal indices.
+
+Suppose a contact $C_i,G_j$ and a rung $C_tG_{c-t}$ occur. Then
+\[
+                    |i-t|+|j+t-c|+3
+\]
+is odd and at least $g=c+2$. The sum of absolute values is convex in $t\in[1,c-1]$, with endpoint values $c-2+i-j$ and $c-2+j-i$.
+Since $|i-j|=1$, only one endpoint can attain $c-1$. Therefore every such rung lies at the same $t$, either $1$ or $c-1$.
+
+Take a closed walk $P$ of length $c$ at label $0$ with $P_1=1$ and $P_{c-1}=-1$. This is possible by $c\ge p$, going around $C_p$ with any additional backtracks away from the ends. Label $C_i$ by $P_i$ and $G_j$ by $P_j+\delta$, where $\delta=1$ unless a rung has $t=c-1$, in which case take $\delta=-1$. The four unit edges see $0,\delta$. Every equal-index rung and every contact is respected, as is the possible exceptional rung by the two prescribed values of $P$.
+This completes the extension to $w$.
+
+\section{Criticality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:find} and the two preceding sections show that every obstruction in the stated range contains a subdivision violating~\eqref{eq:min}. Each such subdivision is itself an obstruction by the face-increment argument. Finally deleting an edge of any bare subdivision leaves two triangular faces sharing a thread, together with possibly pendant paths. Map the common thread forwards along $C_g$. Complete each of the two faces by going the rest of the way around $C_g$, inserting a backtrack on the complementary path for a face of length $g+2$. Extend to the pendant paths and compose with a map $C_g\to C_p$. Thus every edge deletion admits a homomorphism, which here implies criticality since there are no isolated vertices.
+\end{proof}
+
+\section*{Acknowledgement}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{99}
+\bibitem{BFN}
+L. Beaudou, F. Foucaud and R. Naserasr, \emph{Smallest $C_{2\ell+1}$-critical graphs of odd-girth $2k+1$}, Discrete Appl. Math. \textbf{319} (2022), 564--575.
+\href{https://doi.org/10.1016/j.dam.2021.08.040}{doi:10.1016/j.dam.2021.08.040}.
+\bibitem{Gerards}
+A. M. H. Gerards, \emph{Homomorphisms of graphs into odd cycles}, J. Graph Theory \textbf{12} (1988), no.~1, 73--83.
+\bibitem{Order}
+E. Choudhary, \emph{The minimum order of an odd-cycle obstruction}, 2026.
+\href{https://github.com/evch40/Math-Research/blob/6d7fe7f80c421922cda30b57fbd80c58d9ce1c19/odd-order/OddOrder.pdf}{Research note}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,251 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.1in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A strict improvement for short odd cycles in four-chromatic graphs},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\og}{\operatorname{og}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\m}{\mu}
+\title[A strict improvement for short odd cycles]{A strict improvement for short odd cycles in four-chromatic graphs}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\subjclass[2020]{05C15, 05C38, 05C35, 05C60}
+\keywords{Odd girth, chromatic number, odd-cycle transversal, graph homomorphism}
+\begin{document}
+\begin{abstract}
+Every four-chromatic graph of odd girth at least $2k+1$ has more than $(1+10^{-8})k^2$ vertices. In particular the coefficient $2$ in the asymptotic upper bound on the length of a shortest odd cycle in terms of the square root of the order can be decreased. We prove the same multiplicative gain for obstructions to a homomorphism to $C_{2\ell+1}$ on the scale $k^2/\ell$, provided $k/\ell\ge10^8$. Near equality in the bipartite-subgraph bound would force certain cycles in a transversal to behave locally like metric lines. Exchanging pieces of the transversal for spherical layers at two nearby centres gives incompatible estimates for the number of vertices on approximate geodesics.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction}
+
+Let $\og(G)$ be the length of a shortest odd cycle of a finite simple graph, with value infinity when $G$ is bipartite. Ngoc and Tuza~\cite{NT} asked how short an odd cycle one can guarantee in a four-chromatic graph of order $n$. The generalized Mycielski graphs of order $2k^2+k+1$ and odd girth $2k+1$ give a lower bound of $\sqrt{2}$ on the asymptotic coefficient of $\sqrt n$. Building on Nilli's quadratic estimate~\cite{Nilli}, Jiang~\cite{Jiang} obtained the upper coefficient $2$. Esperet and Stehl\'{\i}k~\cite{ES} obtained the sharp result when every two odd cycles intersect. See also \cite[\S1]{BFN,NPW} for the general question.
+
+\begin{theorem}\label{thm:main}
+If $\chi(G)\ge4$ and $\og(G)\ge2k+1$ for a positive integer $k$, then
+\[
+                         |V(G)|>(1+10^{-8})k^2 .
+\]
+In particular, if $\chi(G)=4$ and $|V(G)|=n$, then $\og(G)<2\sqrt{n/(1+10^{-8})}+1$.
+\end{theorem}
+
+We prove a more general form. Write $G\to C_p$ for a labelling by residues modulo $p$ with adjacent labels differing by $\pm1$. For $p=3$ this is ordinary three-colourability.
+
+\begin{theorem}\label{thm:general}
+Let $k,\ell$ be positive integers with $k/\ell\ge10^8$. If $\og(G)\ge2k+1$ and $G\nrightarrow C_{2\ell+1}$, then
+\[
+                         |V(G)|>(1+10^{-8})k^2/\ell .
+\]
+\end{theorem}
+
+The starting point is the parity-chain bound in~\cite{Order}, which gives $\ell |V(G)|\ge k^2+k+1$ for $1\le\ell\le k$ under these hypotheses on $G$. For $\ell=1$ this already proves Theorem~\ref{thm:main} when $k\le10^8$; the rest follows from Theorem~\ref{thm:general}. We do not determine the optimal leading constant.
+
+The main difficulty with using a largest induced bipartite subgraph is that all the radial lower bounds around one vertex could appear to be simultaneously sharp. We show that, in that event, replacing parts of the complementary transversal by the boundary of a ball produces many new near-minimum transversals. Each has an obstruction cycle which nearly preserves distances along short arcs. A simultaneous-choice argument gives a single region where every low-cost replacement can be tested by such a cycle, even if the original obstruction was not unique. We count the same set twice: first by layers around the middle of a short arc, then by layers around one of its ends. There are no surface or embedding assumptions.
+
+\section{Obstructions and the cost of a layer}
+
+An odd-cycle transversal $S$ is a vertex set with $G-S$ bipartite. Write $\tau$ for the minimum size of such a set. A \emph{chain} in $S$ consists of a cyclic list of distinct vertices in $S$ and, between consecutive vertices, chosen walks in $G$ of length at most $2\ell$. The intermediate vertices are unrestricted. We require the total length to be odd. For clarity we recall why all transversals contain such chains under our hypotheses.
+
+\begin{lemma}\label{lem:chain}
+If $G\nrightarrow C_{2\ell+1}$ then each transversal $S$ contains a chain. With $\og(G)\ge2k+1$ its number of vertices is at least $(2k+1)/(2\ell)$.
+\end{lemma}
+\begin{proof}
+If there is no chain, one can assign bits to $S$ so that every walk of length at most $2\ell$ between two members has parity equal to the difference of their bits. Indeed, propagate bits along such links from a root in each component. A failure of consistency would give a closed sequence of links of odd total length, and a shortest such sequence has distinct cyclic junctions.
+
+Write $S_0,S_1$ for the bit classes. Colour $G-S$ red and blue, and let $T$ consist of $S_0$ together with all red vertices adjacent to $S_1$. Then $G-T$ is bipartite by giving $S_1$ the red colour. There is no odd walk of length at most $2\ell-1$ between two vertices of $T$: extend each end not in $S_0$ by an edge to $S_1$. The new walk violates the bit condition if it has length at most $2\ell$. Otherwise both original ends were red, so the original odd walk visited $S$ internally; split at this visit and apply the bit condition to both pieces.
+
+Label $T$ by zero. For a proper bit colouring $b$ of $G-T$, label any other vertex $v$ by $(-1)^{d+b(v)}d$ modulo $2\ell+1$, where $d$ is its distance from $T$ capped at $\ell$, including unreachable vertices. Equal levels below $\ell$ contain no edge by the odd-walk condition, and opposite signs at level $\ell$ give adjacent residues. Across unequal levels the signs agree unless one level is zero. This is a homomorphism, a contradiction. Finally, an odd closed walk contains an odd cycle no longer than the walk, giving the stated length bound.
+\end{proof}
+
+Fix a transversal $S$ and a proper bit colouring of its complement. Measure distances in units of $k$ edges and sizes in units of
+\[
+               t=k/\ell,\qquad d(x,y)=\dist_G(x,y)/k,
+               \qquad \m(A)=|A|/t .
+\]
+Thus $B(x,r)=\{v:d(x,v)\le r\}$ is a closed ball, and a link has length at most $2/t$ in this metric. For an integer $1\le j\le k$ let $Y_S(x,j,b)$ be the set of vertices outside $S$ of bit $b$ at distance $j/k$ from $x$. For either $b\in\{0,1\}$,
+\begin{equation}\label{eq:exchange}
+ \big(S\setminus B(x,(j-1)/k)\big)\ \cup\ Y_S(x,j,b)
+ \quad\text{is a transversal.}
+\end{equation}
+Indeed, recolour the ball by distance parity, giving the last layer bit $b$. It is bipartite, since a same-level edge there would close an odd walk of length at most $2j-1$. All edges leaving the ball end at distance $j/k$, where the retained vertices have bit $1-b$.
+
+Put $e=(|S|-\tau)/t$ and $s_x(r)=\m(S\cap B(x,r))$. By minimality,
+\begin{equation}\label{eq:shell}
+  \m(Y_S(x,j,b))\ge s_x((j-1)/k)-e .
+\end{equation}
+If $x$ lies on a chain $P$ in $S$, write $I^P_x(r)$ for the segment extending $\lfloor rt/2\rfloor$ links in each direction on $P$ for $0\le r<1$. By Lemma~\ref{lem:chain} the vertices so obtained are distinct. In particular
+\begin{equation}\label{eq:lower}
+ s_x(r)\ \ge\ \m(I^P_x(r))=\frac{1+2\lfloor rt/2\rfloor}{t}\ \ge\ r-1/t .
+\end{equation}
+For a minimum transversal the sum of the resulting bounds over all $k$ layers and both bits is at least $k$, in our size units. In fact, putting $r_0=k\bmod(2\ell)$ and
+\[
+             b_j=\frac{1+2\lfloor(j-1)/(2\ell)\rfloor}{t},
+\]
+summing in blocks of $2\ell$ gives
+\begin{equation}\label{eq:sum}
+                  2\sum_{j=1}^k b_j
+             = k+\frac{r_0(2\ell-r_0)}{k}\ \ge\ k .
+\end{equation}
+This also proves the starting bound quoted above: $\ell\tau\ge k+1$ by Lemma~\ref{lem:chain}.
+
+\section{Near equality forces local metric lines}
+
+For the rest of the proof suppose, contrary to Theorem~\ref{thm:general}, that
+\begin{equation}\label{eq:hyp}
+       t\ge10^8,\quad \m(V(G))\le (1+\eps)k,\quad \eps=10^{-8}.
+\end{equation}
+All terminating decimals below are exact. We work with transversals $S$ satisfying $e\le8\cdot10^{-6}$ and arbitrary chains $P$ in them. For any $x$ on such a chain, the nonnegative function in the integral below satisfies
+\begin{equation}\label{eq:budget}
+ \int_0^1\big(s_x(r)-r+1/t\big)\,dr
+ \ \le\ \eps/2+e+1/t\ <\ 9\cdot10^{-6}.
+\end{equation}
+Indeed $s_x$ is constant on each interval $[(j-1)/k,j/k)$, so the bound follows by summing~\eqref{eq:shell} and using~\eqref{eq:hyp}.
+
+\begin{lemma}\label{lem:geometry}
+Under the preceding conditions the following hold.
+\begin{enumerate}
+\item[(i)] If $0\le b<R<1$, then
+\[
+       \m\big((S\cap B(x,b))\setminus I^P_x(R)\big)
+              \le\frac{9\cdot10^{-6}}{R-b}.
+\]
+\item[(ii)] If an arc of $P$ from $x$ to $y$ has $m$ links with $q=2m/t\le0.60$, then
+\[
+                  q-0.00007\le d(x,y)\le q .
+\]
+\item[(iii)] For $0\le b\le0.30$,
+\[
+                       b-1/t\le s_x(b)\le b+0.00011.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For every $r\in[b,R]$ the points counted in (i) are in the ball but not in the segment $I^P_x(r)$. Use~\eqref{eq:lower} and integrate~\eqref{eq:budget}.
+
+For (ii), if $d(x,y)<q-0.00007$, then for every $r\in[q,0.90]$ the ball includes the entire forward arc up to $\lfloor(r+0.00007)t/2\rfloor$ links. Indeed use the shortcut to $y$ and follow the remaining links. None of the additional vertices is in the backward segment, since the two lengths together use fewer than $t$ links. Compared with~\eqref{eq:lower} this adds at least $0.000035-1/t$ in size units. Its integral over length at least $0.30$ violates~\eqref{eq:budget}. The upper bound is the link bound.
+
+For (iii), use (i) with $R=0.60$. The points of $I^P_x(0.60)$ in the ball are contained in $I^P_x(b+0.00007)$ by (ii). Thus the upper bound is $b+0.00007+1/t+0.00003$, which suffices.
+\end{proof}
+
+\section{Choosing one region for all exchanges}
+
+Fix a minimum transversal $S$ with a bit colouring of its complement. For $x$ on any chain in $S$, call the pair $(j,b)$ \emph{good at $x$} if
+\[
+                    \m(Y_S(x,j,b))\le b_j+10^{-6}.
+\]
+All the excesses over $b_j$ are nonnegative by~\eqref{eq:shell}, and by~\eqref{eq:sum} their sum is at most $\eps k$. Thus at most $0.01k$ pairs are bad. In particular good pairs exist in any of the intervals of radii used below. For future use, if $j/k\le R$ the total size of all bad layers in this range, counting the two bits separately, is at most
+\begin{equation}\label{eq:bad}
+                  0.01k(R+1/t)+\eps k ,
+\end{equation}
+since $b_j\le j/k+1/t$. We also have $\m(S)\le\eps k$ by~\eqref{eq:sum}.
+
+Take a maximal set of vertices $x_1,\dots,x_m$ on chains in $S$ with mutual distances at least $0.70$. The balls of radius $0.34$ around these vertices are disjoint. Each has size greater than $0.115k$ by summing~\eqref{eq:shell} for $j\le\lfloor0.34k\rfloor$ and using $b_j\ge j/k-2/t$. Hence $1\le m\le8$. For each $i$ choose a chain $P_i$ through $x_i$. Mark two vertices $u_i,v_i$ at $\lfloor0.06t\rfloor$ links on either side of $x_i$. In particular, by Lemma~\ref{lem:geometry}(ii),
+\begin{equation}\label{eq:marks}
+  0.1199<d(x_i,u_i),d(x_i,v_i)\le0.12,\qquad
+  0.2399<d(u_i,v_i)\le0.24 .
+\end{equation}
+
+At each $i$ independently allow either of the following exchanges~\eqref{eq:exchange}:
+\begin{itemize}
+\item centre $x_i$ and any good pair with $0.04\le j/k\le0.08$;
+\item centre $u_i$ and any good pair with $0.03\le j/k\le0.20$.
+\end{itemize}
+All changes lie within distance $0.32$ of $x_i$. These regions are disjoint with no edges between them. Thus any choice of one exchange at each index produces a transversal $S'$ by the same local recolourings. Each increases the size by at most $10^{-6}$, so $\m(S')-\tau/t\le8\cdot10^{-6}$.
+
+\begin{lemma}\label{lem:choose}
+There is an index $i$ for which every allowed exchange occurs in some simultaneous choice admitting a chain in $S'$ that meets the layer added at $i$.
+\end{lemma}
+\begin{proof}
+First, every chain $P$ in $S$ meets the deleted part of at least one exchange, irrespective of the choices. Take $y$ on $P$ with $d(y,x_i)<0.70$ for some $i$, using maximality. The segment $I_y^P(0.02)$ lies in $B(x_i,0.72)$ and has size at least $0.02-1/t$. By Lemma~\ref{lem:geometry}(i), with $b=0.72,R=0.80$ at $x_i$, the segment contains a vertex $z$ of $I_{x_i}^{P_i}(0.80)$. Thus $d(z,x_i)\le0.80$.
+
+Let $w$ be the chosen centre, either $x_i$ or $u_i$. Then $I_w^{P_i}(0.01)$ lies in $B(z,0.93)$. This segment has size at least $0.01-1/t$, whereas the part of $S\cap B(z,0.93)$ not in $I_z^P(0.97)$ has size at most $0.000225$ by Lemma~\ref{lem:geometry}(i). Consequently $P$ meets $I_w^{P_i}(0.01)$, which is wholly in the deleted ball.
+
+By Lemma~\ref{lem:chain}, every resulting $S'$ has a chain. Any such chain avoiding all added layers would still be a chain in $S$ avoiding all deleted balls, contrary to what we just proved. If the conclusion failed, choose at each index an exchange whose added layer no chain could meet in any simultaneous choice containing that exchange. Making precisely these choices gives the contradiction.
+\end{proof}
+
+\section{Two counts of an approximate geodesic}
+
+Fix the index furnished by Lemma~\ref{lem:choose}. Drop the subscript and write $x,u,v,P$ for its marked vertices and chain. Put $D=d(u,v)$ and consider the set
+\[
+ \mathcal A=\{y: 0.04\le d(x,y)\le0.08,\ 
+                 d(u,y)+d(y,v)\le D+0.0013\}.
+\]
+
+\begin{lemma}\label{lem:middle}
+We have $\m(\mathcal A)>0.0039k$.
+\end{lemma}
+\begin{proof}
+Take any good layer $Y=Y_S(x,j,b)$ with $0.04\le j/k\le0.08$. Obtain a simultaneous choice, a chain $Q$ in $S'$ and a point $w\in Q\cap Y$ by Lemma~\ref{lem:choose}. The two short segments $I_u^P(0.0003)$ and $I_v^P(0.0003)$ survived in $S'$ by~\eqref{eq:marks} and separation of the regions. Together with $Y$ they lie in $B(w,0.21)$. By Lemma~\ref{lem:geometry}(i) applied to $S',Q,w$ with $R=0.30$, all but at most $0.0001$ in size units are in $I_w^Q(0.30)$. In particular this last segment contains points $u',v'$ within $0.0003$ of $u,v$ respectively, since each short segment has size at least $0.0003-1/t$.
+
+The linear coordinate on $I_w^Q(0.30)$ assigning length $2/t$ per link differs in pairwise distance from the graph metric by at most $0.00007$, by Lemma~\ref{lem:geometry}(ii). Every $y\in Y$ on this segment lies between $u'$ and $v'$ in its linear order. In fact its graph distances to both are at most $0.2003$, whereas $d(u',v')>0.2393$ by~\eqref{eq:marks}. Consequently
+\[
+ \begin{split}
+ d(u,y)+d(y,v)&\le 0.0006 + d(u',y)+d(y,v')\\
+ &\le 0.0006+d(u',v')+0.00007\\
+ &\le D+0.00127 .
+ \end{split}
+\]
+This proves $\m(Y\setminus\mathcal A)\le0.0001$ for every such good layer. The chains used for different good layers need not be the same.
+
+There are at most $0.08k+2$ layers, including both bits, in the stated interval. Their total size before discarding bad layers is at least
+\[
+  2\sum_{0.04k\le j\le0.08k}\!\left(\frac{j}{k}-\frac{2}{t}\right)
+          \ \ge\ (0.08^2-0.04^2)k-1-4k/t\ >\ 0.00479k .
+\]
+Subtract~\eqref{eq:bad} with $R=0.08$ and then $0.0001(0.08k+2)$ to obtain the result.
+\end{proof}
+
+\begin{lemma}\label{lem:end}
+We have $\m(\mathcal A)<0.0028k$.
+\end{lemma}
+\begin{proof}
+Every $y\in\mathcal A$ has $0.03\le d(u,y)\le0.20$ by~\eqref{eq:marks}. Consider any good layer $Y=Y_S(u,j,b)$ at radius $s=j/k$ in this interval. Again find a simultaneous choice, a chain $Q$ in $S'$ and $w\in Q\cap Y$. The segment $I_v^P(0.0003)$ survived, since $D>0.2399$ and $s\le0.20$. It lies in $B(w,0.45)$, so Lemma~\ref{lem:geometry}(i) with $R=0.50$ leaves at most $0.00018$ of its size outside $I_w^Q(0.50)$. We can therefore choose a vertex $v'$ on $Q$ with $d(v,v')\le0.0003$.
+
+For $y\in Y\cap\mathcal A$, the triangle inequality and definition of $\mathcal A$ imply
+\[
+               D-s-0.0003\le d(v',y)\le D-s+0.0016.
+\]
+Both endpoints lie strictly between $0$ and $0.30$. Applying Lemma~\ref{lem:geometry}(iii) at $v'$ in $S'$ to the outer radius and to the inner radius minus $1/k$ gives
+\[
+             \m(Y\cap\mathcal A)\le 0.0019+0.00011+1/t+1/k<0.0021.
+\]
+There are at most $0.34k+2$ layers in this range. Include the bad layers via~\eqref{eq:bad} with $R=0.20$, and also include any members of $S$. We obtain
+\[
+ \m(\mathcal A)\le0.0021(0.34k+2)+0.01k(0.20+1/t)+2\eps k<0.0028k .
+\]
+\end{proof}
+
+Lemmas~\ref{lem:middle} and~\ref{lem:end} are inconsistent. This proves Theorem~\ref{thm:general} and hence Theorem~\ref{thm:main}.
+
+\section*{Acknowledgement}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{99}
+\bibitem{BFN}
+L. Beaudou, F. Foucaud and R. Naserasr, \emph{Smallest $C_{2\ell+1}$-critical graphs of odd-girth $2k+1$}, Discrete Appl. Math. \textbf{319} (2022), 564--575.
+\bibitem{Order}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/6d7fe7f80c421922cda30b57fbd80c58d9ce1c19/odd-order/OddOrder.pdf}{\emph{The minimum order of an odd-cycle obstruction}}, research note, 2026.
+\bibitem{ES}
+L. Esperet and M. Stehl\'{\i}k, \emph{The width of quadrangulations of the projective plane}, J. Graph Theory \textbf{89} (2018), no.~1, 76--88.
+\bibitem{Jiang}
+T. Jiang, \emph{Small odd cycles in $4$-chromatic graphs}, J. Graph Theory \textbf{37} (2001), no.~2, 115--117.
+\href{https://doi.org/10.1002/jgt.1006}{doi:10.1002/jgt.1006}.
+\bibitem{NPW}
+R. Naserasr, C. Pujol and L. Wang, \emph{Winding number and circular coloring}, \href{https://arxiv.org/abs/2606.25644}{arXiv:2606.25644}, 2026.
+\bibitem{NT}
+N. V. Ngoc and Zs. Tuza, \emph{$4$-chromatic graphs with large odd girth},
+Discrete Math. \textbf{138} (1995), 387--392.
+\bibitem{Nilli}
+A. Nilli, \emph{Short odd cycles in $4$-chromatic graphs}, J. Graph Theory \textbf{31} (1999), no.~2, 145--147.
+\end{thebibliography}
+\end{document}

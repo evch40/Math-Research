@@ -1,0 +1,441 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\one}{\mathbf1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\diag}{\operatorname{diag}}
+\title[Diagnosing a one-percent mesh]{Protecting a boundary diagnostic against one-percent resistance errors with five voltage sums}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+For a $32\times32$ resistive grid, the usual calibrated midpoint
+decision can fail with perfect measurements when each link resistance
+is within one percent of its design value. Using the same current and
+the same perimeter, we certify exact fault diagnosis on the entire
+one-percent box. One extra real sum of voltages permits $50$ nV of
+error per channel on both scans; two permit $75$ nV. Redesigning
+five sums gives an $80$ nV guarantee. All use a nominal
+current--resistance product of $100$ mV. The fault is one link losing
+between half and all of its actual conductance, or no loss. The post-scan
+gain is unknown between $0.99$ and $1.01$. Discrete harmonic fields give
+the extra sums. We use different linear comparisons for different
+pairs of candidate locations, with integer certificates and at most
+$991$ location comparisons after detection and orientation. These
+are worst-case circuit-model guarantees at a specified finite size,
+not experimental results.
+\end{abstract}
+\maketitle
+
+\section{What changes in the measurement}
+Consider a square grid with $n=32$ vertices on each side, the
+coordinates in either direction running by ones from $1/2$ to
+$n-1/2$. Consecutive vertices in a row or column are joined by a bond.
+We use the same acquisition as in~\cite{Gate}: apply one prescribed
+pattern of perimeter currents to the intact board, then apply it
+again for inspection. There is no interior access. One can compute
+all sums in this paper from those two sets of $124$ perimeter
+voltages. Only the sums, not the raw data, need be retained.
+
+Measure resistance in units of $100\,\Omega$ and current in units of
+$1\,\mathrm{mA}$. One voltage unit is $10^8$ nV.
+Let $B$ have one incidence column per bond, with the $+1$ at the
+right or upper end and $-1$ at the other. Set $L=BB^\top$,
+$E=2n(n-1)$, $X=(x-n/2)/n$, $Y=(y-n/2)/n$ and $Z=X+\ii Y$.
+The current vector is $b=L(X+Y)/(2-2/n)$, with positive part summing
+to one. The intact resistances are $1+d_f$ with
+$|d_f|\le T=1/100$. Their errors are fixed between scans but
+otherwise arbitrary, without independence or distribution assumptions.
+The inspection board is either unchanged or has lost a fraction
+$\tau\in[1/2,1]$ of the \emph{actual} conductance of exactly one
+bond. The intact and inspection voltage vectors $x,y$ include
+arbitrary common offsets and additive errors of magnitude at most
+$\eta$ on each electrode, with an unknown gain
+$g\in[g_-,g_+]=[0.99,1.01]$ multiplying the true inspection field
+before the addition. The drive pattern is exact. No tap loading,
+spatial calibration drift or additional contact voltage is modelled.
+
+The basic sums on either scan use
+\[
+ b,\qquad a=L(X-Y),\qquad m_1=L\Re(Z^2/2),\qquad
+ m_2=L\Im(Z^2/2).
+\]
+Retain these and use one or both of
+\begin{equation}\label{weights}
+ u=L\Re((1+\ii)P_3),\qquad v=L\Re((1-\ii)P_3),\qquad
+ P_3=\frac{Z^3}3-\frac{\ii(n-1)}{6n^2}Z .
+\end{equation}
+All weights are balanced and supported on the perimeter since the
+fields are harmonic at interior sites. For each weight $w$ other
+than $b$ form the calibrated statistic
+\begin{equation}\label{cal}
+ S_w=w^\top y-\frac{w^\top x}{b^\top x}\,b^\top y.
+\end{equation}
+In particular $S_w$ is linear in $w$ given the observed scans.
+
+\begin{theorem}\label{main}
+Including the case of no fault, there is a correct decision for
+every board, gain and noise realization above with either of the
+following choices:
+\begin{enumerate}
+\item five real sums per scan, using $u$ but not $v$, for
+$\eta=50\cdot10^{-8}$;
+\item six real sums per scan, using both, for $\eta=75\cdot10^{-8}$.
+\end{enumerate}
+The procedure below and the accompanying integer coefficients
+implement the decisions.
+\end{theorem}
+
+If the four nonreference weights can be redesigned, five sums
+per scan suffice at $80$ nV (Theorem~\ref{redesigned}).
+This trades continuity with a previous readout design for a
+larger certified error budget.
+
+By comparison, rounding the basic calibrated moment ratios can
+fail even at $\eta=0$ and $T=0.008128$ on this grid~\cite{Gate}.
+Our comparison changes both the readouts and the rule; it does
+not prove that every rule on the basic sums fails. No
+error bound is claimed optimal. In particular, the theorem does
+not assert a tolerance rate as $n$ increases. The effect of hidden
+errors at growing sizes is studied in~\cite{Hidden}.
+
+\section{A sign test valid for arbitrary combinations}
+Here we give the certificate behind the numerical decisions. Write
+$D=\diag(d_f)$, $\mathcal R=I+D$,
+$G=(B\mathcal R^{-1}B^\top)^+$, with $+$ denoting inverse on
+mean-zero vectors and zero on constants. Put
+\[
+ H_w=B^\top L^+ w,\quad J_w=\mathcal R^{-1}B^\top G w,\quad
+ P=B^\top L^+B,\quad C=I-P,\quad Q=C+\one\one^\top/E.
+\]
+Then $H_b=h\one$, $h=1/(2(n-1))$.
+Let $c,q$ bound the absolute row sums of $C,Q$, respectively.
+We will check $T\max(c,q)<1/2$. Write
+\[
+ r_*=(1-T)Eh^2,\qquad
+ j_-=h\left(1-\frac{cT}{1-cT}\right),\qquad
+ j_+=\frac{h}{1-cT},\qquad
+ \mu_e=\frac{(1-T)j_-}{2-\rho_e(1-T)/(1+T)}
+\]
+where $\rho_e=B_e^\top L^+B_e$ may be replaced by any nonnegative
+lower bound. We use the estimates of~\cite{Gate} with a
+different scaling. For clarity we derive them for the weights here.
+
+For $w$ in the span of $a,m_1,m_2,u,v$ one has
+$\one^\top H_w=0$. This follows from the arrays in
+Section~\ref{check}; the last linear term of~\eqref{weights}
+centres the cubics. Define the scaled gradient $F=nH_w$.
+Use the nonnegative matrix and costs
+\begin{align*}
+ A&=T|Q|+T^2|Q|^2,\qquad
+ \nu_e=\frac{n\eta}{r_*-2\eta}
+          \left(j_++\frac{(1+1/g_-)r_*}{\mu_e}\right),\\
+ \beta_e&=\frac{(Tq)^3}{1-Tq}
+             +\frac{2T\nu_e}{nh(1-Tq)},\\
+ U_e(w)&=(A|F|)_e+\nu_e\norm w_1+\beta_e\norm F_\infty .
+\end{align*}
+Absolute values of matrices are entrywise, while $|Q|^2$ is a
+matrix product. For the alarm set
+\[
+ L_w^+=\norm w_1+\frac{2T\norm F_\infty}{nh(1-Tq)},\qquad
+ t_0=(1+g_+)\eta L_a^+\frac{r_*}{r_*-2\eta}.
+\]
+
+\begin{lemma}\label{sign}
+An intact board has $|S_a|\le t_0$. If the fault is on $e$,
+there exists $M_e\ge\mu_e>0$ independent of $w$ with
+\[
+                \left|\frac{n S_w}{g M_e}-F(e)\right|\le U_e(w).
+\]
+Thus $F(e)>U_e(w)$ certifies a positive sign, and
+$-F(e)>U_e(w)$ a negative one. With $w=a$, add
+$n t_0/(g_-\mu_e)$ to the cost to certify a signed alarm.
+\end{lemma}
+\begin{proof}
+The current $J_w$ satisfies $PJ_w=H_w$ and
+$C\mathcal R J_w=0$, whence $(I+CD)J_w=H_w$. Thus
+$j_-\le J_b(e)\le j_+$. Put $r=b^\top Gb\ge r_*>2\eta$
+by resistance comparison, so $b^\top x>0$. Write
+$k=w^\top Gb/r$, $\widetilde w=w-kb$, $Z_w=J_{\widetilde w}$.
+Then $H_b^\top\mathcal R Z_w=0$ and
+\[
+ (I+QD)Z_w=H_w,\qquad k=H_b^\top D Z_w/(Eh^2).
+\]
+Indeed the second identity follows by taking the $H_b$ component
+of $(I+CD)Z_w=H_w-kH_b$ and using the preceding orthogonality.
+Consequently $\norm{\widetilde w}_1\le L_w^+$, and the Neumann
+series gives
+\[
+ |n Z_w(e)-F(e)|\le (A|F|)_e+
+                  \frac{(Tq)^3}{1-Tq}\norm F_\infty .
+\]
+For the damaged board the rank-one inverse formula gives
+\[
+ M_e=\frac{\tau (1+d_e)J_b(e)}
+              {1-\tau B_e^\top G B_e/(1+d_e)}\ge\mu_e,
+\]
+using $B_e^\top G B_e\ge(1-T)\rho_e$ and connectivity after
+removing a single bond. The change in the voltage vector before
+gain and errors is $M_e G B_e/(1+d_e)$.
+For intact and inspection errors $\xi,\zeta$, direct expansion of
+\eqref{cal} now gives
+\[
+ S_w=g M_e Z_w(e)+\widetilde w^\top\zeta
+ -\frac{\widetilde w^\top\xi}{r+b^\top\xi}
+               \big[g(r+M_e J_b(e))+b^\top\zeta\big].
+\]
+With $M_e=0$ the same identity describes health. The absolute
+error is at most $\eta L_w^+[(1+g)r+g M_e j_+]/(r-2\eta)$.
+As $r/(r-2\eta)$ decreases, this proves the alarm bound.
+Dividing the error by $g M_e/n$ in the damaged case yields the
+remaining costs in the statement.
+\end{proof}
+
+\section{From separators to diagnosis}
+We call $w$ a separator for the ordered pair $(i,j)$ if
+\[
+ F(i)>U_i(w),\qquad -F(j)>U_j(w).
+\]
+For any such pair, the sign of $S_w$ identifies the winner whenever
+one of the two hypotheses is true. This observation does not require
+the two candidates to have identical severity, fabrication errors,
+reference data or gain. The use of the \emph{combined} weight $w$ in
+the error estimate is important. For instance, for an axis comparison
+it bounds the response to a common perturbation of the entire
+network, rather than treating the numerator and denominator errors
+as independently attainable on that network.
+
+First declare health if $|S_a|\le t_0$. Otherwise declare horizontal
+for $S_a>0$ and vertical for $S_a<0$. For a vertical fault, transpose
+both voltage pictures to bring it to horizontal. The ordered sums
+for $a,m_1,m_2,u,v$ transform with signs
+$(-1,-1,1,1,-1)$ and $b$ is unchanged.
+For horizontal bonds, label the $N=n(n-1)=992$ candidates from
+$0$ to $N-1$ in increasing $Y$, then increasing $X$.
+A half-turn, combined with negation of both voltage pictures,
+sends bond $i$ to $N-1-i$, restores the drive and preserves the
+permitted error set. Its signs on those same statistics are
+$(1,-1,-1,1,1)$. It suffices therefore to check
+\[
+                 i<j,\qquad i+j\le N-1 .
+\]
+For other ascending pairs apply the half-turn and reverse the
+result of the comparison. The readout sign rules follow directly
+from the polynomials, using $Z\mapsto\ii\overline Z$ and
+$Z\mapsto-Z$ respectively.
+
+Use a list of common tests first:
+\[
+               k a-2n m_\ell,\qquad
+ \ell=1,2,\quad 4-\ell-n\le k\le n-4+\ell,\quad k\in\mathbb Z .
+\]
+A test or its negative may be used for any pair it separates.
+For every remaining pair the file \texttt{Separators50.csv} or
+\texttt{Separators75.csv} specifies a linear combination of
+$a,m_1,m_2,u,v$, the last coefficient zero for the five-sum scheme.
+The files are part of the design. For perspective, candidate
+coefficients were found by numerical convex minimization of
+$\max(U_i(w)-F(i),U_j(w)+F(j))$ at $F(i)-F(j)=2$, rescaled and
+rounded. No optimality or convergence of that search is used.
+
+To locate damage, start with candidate $0$. Compare the current
+candidate with each successive label $1,\ldots,N-1$, retaining
+the winner and resolving ties arbitrarily. Once the true bond
+has been visited, it cannot be discarded by Lemma~\ref{sign}.
+This is why transitivity on comparisons between \emph{incorrect}
+hypotheses is not required. Undo the transpose in the reported
+location if necessary. The comparison list is prepared before
+acquisition. At inspection only the fixed sums and signs of their
+combinations are needed.
+
+\section{Finite certificate and exact implementation}\label{check}
+We detail the reproducible integer check for Theorem~\ref{main}.
+In this section denote by $F$ the scaled gradient as before.
+Let $D_0=12n^2$. At a bond midpoint write
+$r=2nX_e$, $s=2nY_e$. For a horizontal edge the five columns
+$D_0F$ in order $a,m_1,m_2,u,v$ are
+\[
+ \big(D_0,\ 6nr,\ 6ns,\ 3(r^2-s^2-2rs)+2n-1,\
+                  3(r^2-s^2+2rs)+3-2n\big).
+\]
+For a vertical edge interchange $r,s$ and multiply the columns
+by the transpose signs above. Indeed the horizontal scaled
+difference of $P_3$ is exactly
+$Z_e^2+1/(12n^2)-\ii(n-1)/(6n^2)$. This proves in particular that
+these are gradients, not merely fields having the prescribed
+divergence. The checker also verifies that every plaquette curl
+vanishes. Each column sums to zero, also checked as integers.
+Let $D'$ denote the column $D_0 F$ for a test combination
+and $W'=BD'=nD_0w$ its voltage weights in integer units.
+
+\subsection{Arithmetic}
+Use the residual check in \texttt{HiddenGate.py}~\cite{Gate} for
+$Q$, also supplying $c,q$. More explicitly it returns an integer
+matrix $Q_0$ and an error $\epsilon_0$ at scale $2^{32}$, so
+$|2^{32}Q-Q_0|\le\epsilon_0$ entrywise. A discrete cosine transform
+proposes the approximations to the unit-bond solutions; after
+rounding the nodal potentials at scale $2^{43}$, the residual of
+each solve is computed with integers. A zero-sum residual of
+one-norm $r_1$ produces edge error at most $3r_1/8$ by reciprocity:
+the edge dipole has oscillation at most $3/4$ by the parallel
+three-step detour. The subsequent matrix rounding and rank-one
+addition are included in $\epsilon_0$. In the price $\mu_e$ use
+the lower bound $1+1/E-((Q_0)_{ee}+\epsilon_0)2^{-32}$ for $\rho_e$.
+
+Set $S=2^{32}$ and $J=2^{20}$. Round
+$J(|Q_0|+\epsilon_0)/S$ upwards entrywise to a matrix $U$.
+With all divisions rounded up use
+\[
+ A'=\left\lceil\frac{100 J U+U^2}{10^4 J^2/S}\right\rceil,\quad
+ N_e=\lceil S\nu_e/n\rceil,\quad B'_e=\lceil S\beta_e\rceil,\quad
+ T_e=\lceil S n t_0/(g_-\mu_e)\rceil .
+\]
+Then $A'\ge SA$ entrywise. Check the following integers where
+the last term is used only for the positive horizontal alarm
+test with $w=a$:
+\begin{equation}\label{slack}
+ \pm S D'(e)-(A'|D'|)_e-N_e\norm{W'}_1
+             -B'_e\norm{D'}_\infty
+             -\mathbf1_{\mathrm{alarm}}D_0 T_e .
+\end{equation}
+Strict positivity certifies the corresponding sign or signed alarm.
+All scalar prices use rational arithmetic. For signed 64-bit
+matrix operations, absolute row and column sums of $U$ are at
+most $10J$, so the matrix numerator before division is bounded
+by $1100J^2$. The test coefficient one-norm is at most $32768$;
+single basis entries of $D',W'$ are bounded by $D_0,2D_0$.
+The resulting combined entries of $D'$ have magnitude below $2^{29}$.
+The sum of absolute weights is checked to be at most $2^{36}$
+(the preliminary bound $124\cdot32768\cdot2D_0<2^{37}$ makes
+that check safe). Row sums of $A'$ are below $2^{29}$, and
+$N_e\le2^{21}$, $B'_e,T_e\le2^{30}$. These bounds place the
+products and absolute sums in~\eqref{slack} below $2^{63}$.
+
+\subsection{Results}
+Run \texttt{python -B Protection.py} with assertions enabled in
+the supplied directory. The signed horizontal alarm succeeds on
+all $992$ bonds in each case. The corresponding alarm levels in
+nV are approximately $393.546$ and $590.319$; the decoder uses
+the rational thresholds, not these rounded values.
+There are $246016$ canonical pairs. At $50$ nV the common tests
+leave $559$; the minimum positive and negative sign slacks in
+\eqref{slack} on their supplied separators are respectively
+\[
+                   553842259495296,\qquad 566772059716608 .
+\]
+At $75$ nV the common tests leave $1070$; the corresponding
+minima are
+\[
+                   905381953103772,\qquad 921342133983216 .
+\]
+The checker verifies that the remaining pairs are exactly the
+listed ones and that every comparison is assigned. Lemma~\ref{sign}
+and the reductions above prove Theorem~\ref{main}.
+
+For integer digitizer outputs the included decoder computes
+the sums with weights $b'=2(n-1)b$ and $W'$ using unbounded
+integers. With integer scan vectors $x',y'$ and a positive
+rational voltage unit $\delta$ per tick, the statistic is
+\[
+ S_w=\delta\,
+ \frac{({W'}^\top y')({b'}^\top x')-({W'}^\top x')({b'}^\top y')}
+      {nD_0({b'}^\top x')}.
+\]
+Thus no division is needed for sign comparisons. Quantization
+must be included within the stated channel budget.
+\texttt{ProtectionDemo.py} exercises this implementation on
+synthetic scans. It is not part of the proof.
+
+\section{Five redesigned sums at 80 nV}\label{redesign}
+If the readout identities can all be chosen afresh, the same
+sign principle admits a stronger guarantee with just five sums.
+In particular the previously specified basic readouts need not
+all be retained. Set $\zeta=2nZ$ and
+\[
+ P_4=\frac{\zeta^4-4|\zeta|^2}{64n^4},\qquad
+ P_5=\frac{\zeta^5-10|\zeta|^2\zeta+1321344\zeta}{160n^5}.
+\]
+Use the four replacements
+\begin{align*}
+ a'&=a+\big(-20v+17L\Re((1+\ii)P_5)\big)/32,\\
+ m'_1&=m_1+6L\Im P_4/32,\qquad
+ m'_2=m_2+26L\Re P_4/32,\\
+ u'&=u+6L\Re((1-\ii)P_5)/32.
+\end{align*}
+The linear term in $P_5$ enforces nominal centring and the
+terms involving $|\zeta|^2$ enforce discrete harmonicity.
+These are finite design choices for $n=32$.
+\begin{theorem}\label{redesigned}
+Under the assumptions of Theorem~\ref{main}, the five sums
+with weights $b,a',m'_1,m'_2,u'$ suffice at
+$\eta=80\cdot10^{-8}$ on \emph{both} scans.
+\end{theorem}
+\begin{proof}
+Use \eqref{cal} and the sign test of Lemma~\ref{sign}.
+Its proof for any balanced perimeter weight with
+$\one^\top H_w=0$ is unchanged. For the new alarm use $a'$ with
+threshold $2t_0$ evaluated at the new $\eta$:
+$\norm{a'}_1\le 8(n-1)/n$ and $\norm{nH_{a'}}_\infty\le2$
+ensure the healthy bound.
+In the displayed order of the four new weights the transpose
+and signed half-turn actions are $(-1,-1,1,1)$ and
+$(1,-1,-1,1)$, respectively. Thus the same reduction and
+tournament apply.
+
+Here are the details of the exact certificate.
+Run \texttt{python -B Balanced.py} with assertions enabled.
+Use $D_*=3\cdot2^{26}$ in place of $D_0$.
+The code forms the four integer columns $D_* F$ and
+their divergences $nD_*w$. For instance,
+$D_*n/(32\cdot160 n^5)=3/80$ and the first differences of
+the numerator of $P_5$ are divisible by $80$ in both components.
+The code verifies the zero column sums of the gradients, the
+support, the symmetry rules and the two norm bounds for the
+alarm. It also checks the horizontal alarm on every bond by
+\eqref{slack} with $2D_*T_e$ as its last cost.
+The threshold is approximately $1259.348$ nV.
+
+The common comparisons are $k a'-64w$ for
+$-64\le k\le64$ integral and $w=m'_1,m'_2,u'$.
+The remaining $906$ canonical pairs use
+\texttt{BalancedGuard.csv}. All comparisons use integer coefficient
+vectors of one-norm at most $J_*=2^{22}$ after scaling;
+the common vectors are multiplied by $J_*/128$.
+For a coefficient vector form $D',W'$ as before with $D_*$.
+In \eqref{slack} use $\lfloor\pm D'(e)/J_*\rfloor$ in the
+signed term, and the entrywise ceilings of $|D'|/J_*$ and
+$|W'|/J_*$ in the costs. This bounds the slack divided by $J_*$
+from below; the alarm uses coefficient $J_*$ on $a'$ so that
+its threshold term remains $2D_*T_e$. The minimum positive-
+and negative-side slacks on the supplied comparisons are
+$105877924025473$ and $105476976863028$.
+The coefficient products are safe in signed 64-bit arithmetic:
+the two basis arrays are bounded by $2D_*,4D_*$ in absolute
+value, so raw entries are at most $4D_*J_*<2^{52}$.
+The rounded arrays satisfy the same $2^{29}$ maximum-gradient
+and $2^{36}$ total-weight bounds as before, and
+$2D_*T_e\le 2D_*2^{30}$. These bounds again keep all absolute
+sums below $2^{63}$. The voltage decision itself uses unbounded
+integers and the unrounded readouts.
+\end{proof}
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Gate} E.~Choudhary, Certifying resistance tolerances in
+boundary fault diagnosis by a first-crossing sign test, 2026.
+\href{https://github.com/evch40/Math-Research/blob/f5bb4f352be4b5aca9f3f5ab93a92b592c561ae5/resistive-mesh/finite-tolerance/HiddenGate.pdf}{Archived preprint, commit f5bb4f35}.
+\bibitem{Hidden} E.~Choudhary, Hidden component tolerances in
+one-drive diagnosis of resistive meshes, 2026.
+\href{https://github.com/evch40/Math-Research/blob/9c180ae5d638fe62618a2d6dd9d63817589ab540/resistive-mesh/tolerance/HiddenTolerance.pdf}{Archived preprint, commit 9c180ae5}.
+\end{thebibliography}
+\end{document}

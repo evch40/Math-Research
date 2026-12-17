@@ -63,6 +63,10 @@ At that same positive noise scale, [five fixed voltage sums](tolerance/FiveWeigh
 
 For the basic calibrated nearest-midpoint rule on a 32 by 32 mesh, arbitrary static **resistance** deviations up to ±0.8126% are safe at zero readout error, but ±0.8128% can already cause a wrong decision. At ±0.5%, with 100 Ω nominal, 1 mA, 50–100% conductance loss and 0.99–1.01 common gain, errors below 49 nV per channel on both scans are safe; above 59 nV failure is possible. These are worst-case bounds for this particular decoder.
 
+[Protection against ±1% resistance errors](protection/Protection.pdf) · [Working integer decoder and certificates](protection/)
+
+The same two scans can be used without nearest-midpoint rounding. On the 32 by 32 grid, five redesigned voltage sums per scan and a sequence of pairwise comparisons certify the correct decision for **all 1,984 locations and the healthy case** at ±1% static resistance error and up to 80 nV of bounded additive error per perimeter electrode on both scans. This uses the same nominal 100 Ω, 1 mA, 50–100% loss and 0.99–1.01 inspection gain. If the original four sums must stay, one additional sum gives 50 nV and two give 75 nV. These are sufficient circuit-model bounds, not optimality or hardware claims.
+
 ## Calibration with unknown series contacts
 
 [Strip and contact calibration](calibration/Calibration.pdf) · [Numerical test and data](calibration/)

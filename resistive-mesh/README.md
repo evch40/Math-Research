@@ -13,6 +13,12 @@ For **up to two damaged bonds**, use two programmable drives, six real summaries
 
 Separation is measured in maximum norm over fixed outputs. Per-output errors below half the margin admit exact support recovery; this is not an accuracy guarantee for unknown component tolerances. [Lean verifies the one-fault constructive guarantee](Lean/MeshOneRecovery.lean) from the grid equations and selected steps for two faults. The asymptotic impossibility proofs are on paper.
 
+## How uncertainty in two losses affects the design
+
+[Severity and precision](severity/Severity.pdf) · [Source and rational check](severity/)
+
+A follow-up sharpens the preceding results. For unknown losses in $[\ell,u]$, two distributed drives and eleven readings give optimal separation of order $\ell\min(n^{-4},(1-\ell/u)^{-2}n^{-5})$. Read the second term as infinite for known severity. At least 92% loss on each damaged bond lets one fixed drive attain order $n^{-5}$ for any fixed nontrivial interval of this form ending at one. When $u=1$ and $\ell\le1/4$, every single fixed drive has separation at most $C\ell n^{-8}$. These conclusions do not locate the precise one-drive transition.
+
 ## Voltage-channel noise and current selection
 
 [Noise budgets and certified drives](current-design/CurrentDesign.pdf) · [Code, bounds and replay](current-design/)

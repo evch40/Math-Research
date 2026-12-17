@@ -1,0 +1,876 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\hf}{\tfrac12}
+\newcommand{\calF}{\mathcal F}
+\title[Scalar variation on a resistor grid]{How much scalar variation can calibration tolerate\\ when locating damage on a resistor grid?}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+Consider a square grid with $n$ vertices per side and one
+damaged bond. A spatially varying scalar affects the horizontal and
+vertical conductances alike. At the voltage noise scale that just
+permits exact localization on a known grid, the sharp order of
+tolerable hidden error is $(\log n)/n$ for bounded site errors averaged
+over the ends of each bond. It is $(\log n)^{1+\alpha}/n$ for a scalar
+field of H\"older exponent $0<\alpha\le1$ sampled at the bond
+midpoints, measuring the error in H\"older norm. Order $\log n$
+perimeter currents before damage and one at inspection suffice.
+The proof uses a low-frequency calibration, but estimates a
+specific dipole correction rather than the entire scalar field.
+The converse constructs two backgrounds and adjacent equal-severity
+faults. Packets of angular order three suppress the linear term in
+every calibration experiment while a second cancellation removes
+the cubic signal to arbitrary logarithmic precision. The Gaussian
+obstruction holds for any polynomial in the logarithm of the side
+length as a scan budget. The bounds allow adversarial voltage
+errors or independent Gaussian noise. They concern worst-case
+circuits, not measured hardware.
+\end{abstract}
+\maketitle
+
+\section{Setting and result}
+
+Let $h=1/n$. The vertices are the cell centres of a square grid
+in $(0,1)^2$ at pitch $h$, joined to nearest neighbours. The
+orientation of each bond is right or up, its midpoint is $z_e$,
+and $B_e$ is its incidence column, positive at the head.
+Write $B$ for the incidence matrix. The intact conductance is
+$1+d_e$. We consider two related ways that one scalar can
+affect both directions. In all of them the hidden background is
+fixed between calibration and inspection.
+
+\begin{itemize}
+\item For $0\le\alpha\le 1$ allow a real value $v_p$ at each vertex,
+with $\max_p |v_p|\le T$ and, when $\alpha>0$,
+$|v_p-v_q|\le T|z_p-z_q|^\alpha$, where $z_p$ denotes the
+position of vertex $p$. The bond error is
+$d_{pq}=(v_p+v_q)/2$.
+\item For $0<\alpha\le1$ the same result holds if
+$d_e=f(z_e)$ for a scalar field on the closed square with
+$\norm{f}_\infty\le T$, $[f]_{C^\alpha}\le T$. We then take
+$v_p=f(z_p)$.
+\end{itemize}
+The second description with a mere sup norm would place no
+effective restriction on unrelated bond errors: the midpoints
+are distinct. The averaging convention at $\alpha=0$ matters.
+
+A current $b$ is balanced, supported on the perimeter and has total
+positive part at most one. The voltages are read at all perimeter
+vertices, up to an arbitrary common offset on each scan. Currents,
+gains and the nominal conductance unit are known. There is no series
+contact drop. For $L_d=B(I+\operatorname{diag} d)B^\top$ the
+intact map $N_d b$ is the perimeter restriction of $L_d^+ b$,
+centred to have perimeter mean zero. Here $+$ denotes inversion on
+mean-zero vectors and zero on constants. At inspection there is
+either no damage or one unknown bond $e$ loses a fraction
+$\tau\in[\tau_0,1]$ of its actual conductance, for fixed
+$0<\tau_0\le1$. Write $N_d[e,\tau]$ for the resulting map.
+An open bond does not disconnect the grid. The aim is to identify
+the exact bond or declare the grid healthy. A scan means one
+applied current and all perimeter voltages, not one scalar reading.
+
+\begin{theorem}\label{main}
+Put $T_n=h(\log n)^{1+\alpha}$ and take $n$ sufficiently large.
+For each of the models above the following hold.
+\begin{enumerate}
+\item At $T\le c T_n$, $O(\log n)$ fixed intact scans and
+one inspection scan suffice. Recovery is guaranteed with arbitrary
+errors bounded by $c h^3$ on each recorded voltage. With independent
+centred Gaussian errors of standard deviations at most $c h^{5/2}$
+the probability of success on each instance is at least $1-\beta$
+for any prescribed $0<\beta<1/2$. The positive constant $c$ may
+depend on $\alpha,\tau_0,\beta$.
+\item At $T=C T_n$ for a sufficiently large constant, the same
+orders of per-electrode noise preclude uniform recovery even with
+known severity and all perimeter drives available. For bounded
+errors this holds at any fixed positive multiple of $h^3$ with
+arbitrarily many adaptive scans. With independent Gaussian errors
+of any fixed standard deviation multiple of $h^{5/2}$, no
+$O((\log n)^p)$ adaptive scans, for any fixed $p>0$, achieve probability at least $1-\beta$
+on every instance.
+\end{enumerate}
+\end{theorem}
+
+Here and in the Gaussian converse the standard deviation multiple
+is positive. We do not claim that order $\log n$ commissioning
+patterns are necessary. The noise orders in the theorem are the
+one-inspection scales for a known uniform background~\cite{B}.
+Part 2 is proved by the following stronger statement. Use
+$\|A\|_*=\sup_{b,c}|c^\top A b|$ on response maps, with the
+supremum over allowed drives. This is also the maximum oscillation
+over the perimeter for any allowed $b$, so it bounds every centred
+coordinate.
+
+\begin{theorem}\label{hard}
+There are two admissible intact backgrounds $d^\pm$ at $T=C T_n$
+and adjacent horizontal bonds $e_\pm$ such that for every
+fixed $p>0$,
+\begin{align}
+ \|N_{d^+}-N_{d^-}\|_*+
+ \sup_{0\le\tau\le1}\|N_{d^+}[e_+,\tau]-N_{d^-}[e_-,\tau]\|_*
+ \le C_p h^3(\log n)^{-p}.                           \label{map}
+\end{align}
+Both backgrounds are nominal near the perimeter and on the target
+bonds. Their scalar amplitudes are $O(h\log n)$ even in the
+H\"older models.
+\end{theorem}
+
+Indeed the responses can be replaced on each query by their
+midpoint in the bounded-error problem. In the Gaussian problem,
+even giving the centred signals a known voltage reference, the
+conditional relative entropy per scan is at most
+$C_p n h^6(\log n)^{-2p}/h^5=C_p(\log n)^{-2p}$. Apply the chain
+rule conditional on the past and any random seed. By Pinsker's
+inequality even two-location discrimination with the desired
+success probability requires $\Omega_{p,\beta}((\log n)^{2p})$
+scans, with the constant also depending on the noise multiplier.
+As $p$ is arbitrary, no fixed power of the logarithm suffices.
+The backgrounds and their size bound do not depend on $p$.
+
+\subsection{Why the scalar restriction changes the answer}
+For arbitrary directional bond errors, even smooth ones,
+the tolerance order under such bounded errors is only $1/n$
+for all perimeter drives~\cite{FC}. In the scalar model two
+oppositely oriented complex harmonic fields can probe a
+Fourier coefficient of the background. This is the linearized
+principle of Calder\'on~\cite{Cal}. Uniform discrete stability
+for related inverse problems was studied by Ervedoza and
+de Gournay~\cite{EG} in dimension at least three. Our calibration
+only needs the small-contrast regime and frequencies of order
+$\log n$. We use a basis of ordinary polynomials and perimeter
+currents on the finite square. The crucial extra gain is that
+the error in a location ratio involves a kernel one order less
+singular than that in a dipole strength. The former gains one
+full inverse frequency in the relevant pairing, including at a wall.
+
+Exponential instability in inverse boundary problems, as in
+Mandache~\cite{Man}, motivates a logarithmic scale. But a pair
+of indistinguishable backgrounds need not hide a change in the
+fault location. Here the backgrounds are constructed to translate
+the apparent dipole one lattice step. Both the intact and damaged
+experiments must be controlled for every choice of perimeter
+current. A cancellation between translated copies of a packet
+is needed in our proof because the cubic term of the intact
+response is already at the bounded-error scale.
+
+
+\section{Calibration of low frequencies}
+Write $L=BB^\top$, $G=L^+$, $P=B^\top G B$,
+$H_b=B^\top G b$, and $D=\operatorname{diag}d$.
+The matrix $P$ is an orthogonal projection. We use the following
+finite-square Green estimates from~\cite[Section~2]{B}, with
+distances $r$ in \emph{lattice} units: a difference of total
+order $j\ge1$ of $G$, in either or both variables, is
+$O_j((1+r)^{-j})$. The bounds follow by even reflection on the
+torus of side $2n$. In particular
+\begin{equation}\label{green}
+ |P_{ef}|\le C(1+r_{ef})^{-2},\quad
+ \norm P_{\infty\to\infty}\le C\log n,\quad
+ \norm{B^\top G}_{\infty\to\infty}\le Cn.
+\end{equation}
+The distorted drops and voltage change are
+\begin{align}
+ H_b^d=B^\top L_d^+ b&=(I+PD)^{-1}H_b, \notag\\
+ c^\top(N_0-N_d)b&=H_c^\top D(I+PD)^{-1}H_b .         \label{born}
+\end{align}
+These follow by applying $G$ to the difference of the nodal
+equations. Complex fields below are extended bilinearly; a complex
+experiment is implemented by real linear combinations.
+
+Extend the array $v$ evenly across the four walls to the discrete
+torus of period two, with $2n$ cells in each direction. Use the
+Fourier coefficients against $\exp(\ii\pi k\cdot z)$ with normalized
+counting measure, indexed by $k\in\mathbb Z^2$ at low frequencies.
+The sign convention is immaterial for the even extension: the
+coefficient is the average on the original square against
+$\cos(\pi k_1 x)\cos(\pi k_2 y)$.
+
+\begin{lemma}\label{low}
+For $M=\lfloor c_1\log n\rfloor$ with $c_1>0$ sufficiently small,
+all these coefficients for $|k|_\infty\le 2M$ can be estimated
+to absolute error $o(h M^{-3})$ using $O(M)$ fixed intact scans.
+Here $T\le C T_n$ and voltage errors on these scans need only be
+at most $h^2$ per electrode.
+\end{lemma}
+\begin{proof}
+Let $z=x+\ii y$ in continuous coordinates. For a harmonic
+polynomial $p$, sample it at the vertices, and turn $Lp$ into
+a perimeter current $b_p$ by discarding the interior entries
+and balancing the sum by an equal correction on the perimeter.
+For derivatives through order four and values bounded by $A$
+on the closed square, $Lp=O(Ah^4)$ in the interior by Taylor
+expansion, and $O(Ah)$ at the perimeter. The balancing correction
+is $O(Ah^3)$ per perimeter entry. Thus
+\[
+ \|b_p\|_1\le CA,\qquad
+ H_{b_p}(e)=h\partial_{j(e)}p(z_e)+O(Ah^2)
+\]
+by~\eqref{green}, where $j(e)$ denotes the direction of $e$.
+The construction is linear. Measure the currents for real and
+imaginary parts of $z^j$ through degree $C_2 M$, rescaling each
+to fit the current budget, skipping zero currents. The total
+cost in noise amplification for these rescalings is at most
+$\exp(C M)$ since the polynomial norms are so bounded.
+
+For real $\xi=\pi k\ne0$, put
+$\lambda=(\ii\xi_1+\xi_2)/2$, $\mu=(\ii\xi_1-\xi_2)/2$.
+Use the Taylor polynomials of $\exp(\lambda z)$ and
+$\exp(\mu\overline z)$ through the indicated degree as $p,q$.
+Their gradient product differs from
+$2\lambda\mu\exp(\ii\xi\cdot (x,y))$ by $O(e^{-M})$
+uniformly, by the exponential series and a sufficiently large
+fixed $C_2$. The coefficient one-norms, all required derivatives
+and the drive one-norms are bounded by $e^{CM}$.
+The measured bilinear form $b_q^\top(N_0-N_d)b_p$ thus has error
+at most $C h^2 e^{CM}$, since $N_0$ is known. The higher-order
+terms beyond $H_{b_q}^\top D H_{b_p}$ are at most $C T^2 e^{CM}$
+by~\eqref{born}, the Euclidean contraction of $P$ and
+$\|H_{b_p}\|_2,\|H_{b_q}\|_2\le C e^{CM}$.
+
+The leading term is
+\[
+ h^2 \sum_{p'\ \mathrm{vertex}}v_{p'}\,
+            \nabla p(z_{p'})\cdot\nabla q(z_{p'})
+       +O\big(e^{CM}T(h+\omega)\big),
+\]
+where $\omega=0$ for endpoint averages and $\omega=h^\alpha$
+for midpoint sampling. Indeed transfer half the weight of each
+incident bond to each endpoint, using the derivative bounds for the
+displacement and the H\"older bound in the midpoint case. Missing
+half-weights on the perimeter cost $O(e^{CM}Th)$ in total.
+Divide by $2\lambda\mu$, bounded away from zero in absolute value,
+and combine signs for the cosines. At $k=0$ take $p=q=x$.
+The error is bounded by
+\[
+ C\big[e^{CM}(h^2+T^2+T(h+\omega))+Te^{-M}\big].
+\]
+Choosing $c_1$ small enough (depending on $\alpha$ for midpoint
+sampling) proves the lemma.
+\end{proof}
+
+\section{The correction needed for localization}
+Use the continuous polynomials
+\[
+ X=x,\quad Y=y,\qquad Q=(x^2-y^2)/2,\qquad R=xy .
+\]
+We also denote their grid restrictions by the same letters.
+For any of these $F$ the weight $LF$ is a balanced perimeter
+vector of one-norm $O(1)$ and maximum entry $O(h)$. Its uniform
+drop on $f$ equals $h\partial_{j(f)}F(z_f)$ exactly.
+Write $H_e^d(F)=(H_{LF}^d)_e$.
+For $F=Q,R$, define
+\begin{equation}\label{comm}
+ C_F(e,d)=-\sum_f P_{ef}d_f\,
+ \big(\partial_{j(f)}F(z_f)-\partial_{j(f)}F(z_e)\big).
+\end{equation}
+Two elementary bounds, valid even for unrelated $d_f$, are
+\begin{equation}\label{holder}
+ |C_F(e,d)|\le CT,\quad
+ |C_F(e,d)-C_F(e',d)|\le CT |z_e-z_{e'}|\log n
+               \qquad(j(e)=j(e')) .
+\end{equation}
+For the first use~\eqref{green} and sum over rings, with the
+extra factor $h r_{ef}$. For the second, one lattice step costs
+$O(Th\log n)$ by the third-difference Green bound for the
+change of $P$, and~\eqref{green} for the change of the affine
+gradient. Connect parallel bonds by such steps.
+
+\begin{lemma}\label{jack}
+The intact data of Lemma~\ref{low} suffice to compute numbers
+$\widehat C_F(e)$ with
+\[
+          \max_e|\widehat C_F(e)-C_F(e,d)|
+                 \le C T M^{-1-\alpha}+o(h).
+\]
+\end{lemma}
+\begin{proof}
+Replace $d_f$ by the endpoint average, at cost $O(Th^\alpha)$
+in the midpoint case by~\eqref{holder}. Distribute the weights in
+\eqref{comm} to the endpoints. The result is a pairing
+$\sum_p K(p)v_p$ on the square. Reflect $K$ evenly to the
+period-two torus and divide it by four to keep the same pairing
+there, using \emph{unnormalized} sums. We claim
+\begin{equation}\label{Kest}
+ \norm K_1\le C,\qquad
+ \sum_p |K(p+a)+K(p-a)-2K(p)|\le C h |a|
+\end{equation}
+for every integer shift $a$ of shortest representative length $|a|$.
+
+Indeed in the original square, with $r$ lattice distance to the
+bond $e$, differences of $K$ of orders $j=0,1,2$ along stencils
+in the square are bounded by $C h(1+r)^{-1-j}$.
+This follows by the product rule from Green estimates through
+order four and the affine factor. At a wall include the missing
+incident bond with zero weight: its transfer is zero by even
+reflection of the dipole potential. Thus the same estimates
+apply to stencils ending at the boundary. Across a reflection
+seam the first-difference bound persists; use distance to the
+nearest reflected copy of $e$. Summation proves the one-norm
+bound. For the other, write $a_0=|a|\ge1$. Sites within $10a_0$
+of any copy contribute $O(ha_0)$ by the value bound, including
+the shifts. On each dyadic annulus of radius $r>10a_0$ the
+second-difference bound gives $O(ha_0^2/r^3)$ per site by
+telescoping twice. For the $O(a_0 r)$ sites within $2a_0$ of a
+seam use $O(ha_0/r^2)$ by telescoping once. Either contribution
+is $O(ha_0^2/r)$ on that annulus, proving~\eqref{Kest}.
+
+Let $S$ be averaging by the product of two discrete Jackson kernels.
+In one direction use the even nonnegative weights proportional to
+\[
+         \left|\sum_{j=0}^{M-1} e^{\ii\pi j l/n}\right|^4,
+                  \qquad -n<l\le n .
+\]
+Their frequencies are at most $2M$, and the mean of $h|l|$ is
+$O(1/M)$: the unnormalized weights are bounded by
+$C\min(M,n/|l|)^4$ and have sum at least $c n M^3$ from
+$|l|\le n/(4M)$. Therefore
+\[
+ \norm{(I-S)K}_1\le C/M,\qquad
+ \norm{(I-S)v}_\infty\le C T M^{-\alpha}.
+\]
+For the first estimate use symmetry and~\eqref{Kest}; for the
+second use even reflection and H\"older continuity, or $2T$
+at exponent zero. Compute the pairing with $(2S-S^2)v$ from
+the low coefficients, with total measurement error $o(h)$
+because there are $O(M^2)$ coefficients and the multipliers
+are bounded. The discarded pairing is
+$\sum_p ((I-S)K)(p)((I-S)v)(p)$, since $S$ is self-adjoint.
+This proves the result.
+\end{proof}
+
+\subsection{Decoding}
+Add the intact ramp scan $b=L(X+Y)/(2-2h)$ and repeat this
+single drive at inspection. Form the four differences of the
+readings with weights $LX,LY,LQ,LR$. At a fault $e$ their ideal
+values are
+\begin{equation}\label{update}
+ \frac{\tau(1+d_e)(H_b^d)_e}{1-\tau(1+d_e)B_e^\top L_d^+B_e}
+                           H_e^d(F),\quad F=X,Y,Q,R .
+\end{equation}
+This is the rank-one inverse identity. The denominator is bounded
+below by a positive constant by the three-edge detour.
+For $T\le C T_n$,~\eqref{born} and~\eqref{green} give
+$H_e^d(F)/h=\partial_{j(e)}F(z_e)+O(T\log n)$ for all four
+fields. Thus the larger absolute value among the first two
+changes is at least $c_2\tau_0 h^2$ at a fault, and its index
+gives orientation. Under health all four changes are zero.
+Use threshold $c_2\tau_0 h^2/2$.
+
+Suppose the fault is horizontal; transpose coordinates otherwise.
+Divide the last three changes by the first to obtain estimates
+$\widehat\theta,\widehat q,\widehat r$ of the ratios with common
+denominator $H_e^d(X)$, in order $Y,Q,R$. The ratios obey
+\begin{equation}\label{ratio}
+  q=x_e-y_e\theta+C_Q(e,d)+O(T^2\log^2 n),\qquad
+  r=y_e+x_e\theta+C_R(e,d)+O(T^2\log^2 n).
+\end{equation}
+Indeed subtract the two affine gradients at $e$ before expanding
+$(I+PD)^{-1}$ in~\eqref{born}. The constant term in that
+difference vanishes, the linear term gives~\eqref{comm}, and
+$H_e^d(X)/h=1+O(T\log n)$. This also explains why one must
+keep the measured transverse response rather than set it to zero.
+
+Choose the horizontal midpoint minimizing the Euclidean residual
+of the two equations~\eqref{ratio} with hats and without the
+remainder. The predicted vectors at distinct candidates differ
+by at least $(1-o(1))|z_e-z_{e'}|-2\sqrt2 E$, where
+$E=C T M^{-1-\alpha}+o(h)$ from Lemma~\ref{jack}. Indeed the
+linear map in $x_e,y_e$ has least singular value
+$\sqrt{1+\widehat\theta^2}\ge1$, and use~\eqref{holder}.
+If the four changes have errors at most $c_3\tau_0 h^3$,
+the ratios have errors $O(c_3 h)$ and the true residual is
+$O(c_3 h+E)+o(h)$. Since the spacing is at least $h$, small
+enough constants give exact recovery.
+
+For bounded noise these error conditions follow from the weight
+one-norms. For Gaussian noise the four change errors have standard
+deviations $O(c h^3)$ because the weights have two-norm
+$O(\sqrt h)$. Choose $c$ small for four Gaussian tail bounds.
+The raw $h^2$ condition on the low-frequency scans costs
+vanishing probability by a union bound over $O(n\log n)$
+channels. This proves the sufficient part of Theorem~\ref{main}.
+
+
+\section{A packet invisible to first order}
+We turn to the lower bound. In the rest of the paper $b,c$ are
+arbitrary allowed drives. All modifications will be inside a
+fixed interior square about $(1/2,1/2)$; use, for example, the
+square of side $1/4$. On a slightly larger interior square we
+have the following two regularity statements.
+\begin{enumerate}
+\item The uniform voltage $Gb$ interpolates to a function $U_b$
+with derivatives through any fixed order bounded independently of $n,b$
+after choice of an additive constant. It is annihilated, including
+between lattice points, by the standard five-point difference
+Laplacian at spacing $h$. This is~\cite[Lemma 2.1]{FC}, taking the
+interpolation degree there as large as required: the fixed-order
+Green difference estimates used in its proof hold in every order.
+The interpolants may depend on the requested order. In particular $\Delta U_b=O(h^2)$, and
+$H_b(f)/h$ is the corresponding smooth centred difference quotient
+at the midpoint, within $O(h^2)$ of the directional derivative.
+\item For differences of growing orders $j\le C_3\log n$,
+the uniform drops satisfy, on a fixed smaller square,
+\begin{equation}\label{growth}
+             |\nabla_{\rm lat}^j H_b|\le C h(C j h)^j
+                   \qquad(j\ge1),
+\end{equation}
+where differences are unscaled unit lattice shifts of parallel
+edges. Constants in the bound are absolute for fixed boxes and
+$n$ sufficiently large given $C_3$.
+\end{enumerate}
+For completeness, if $w$ is lattice harmonic in a box of radius
+$2R$ in lattice units, then its central first differences are
+bounded by $C\max|w|/R$. To see this, multiply by a smooth
+cutoff $\chi$ equal to one up to radius $R$ and zero past $3R/2$,
+with differences $O(1/R),O(1/R^2)$. Apply an endpoint difference
+of $G$ to $L(\chi w)$. For the corresponding dipole column $v$,
+the pairing with this source equals
+\[
+ \sum_{p} w_p\sum_{q\sim p}v_q(\chi_q-\chi_p)
+\]
+by harmonicity, up to an immaterial overall sign. On the transition
+ring $|v|=O(1/R)$ and $|v_q-v_p|=O(1/R^2)$ by the Green estimates.
+Splitting $v_q=v_p+(v_q-v_p)$ proves the bound after summation.
+Apply this to the harmonic drops and their successive differences
+on $j$ nested boxes with gaps comparable to $n/j$, starting
+with $|H_b|\le Ch$. This proves~\eqref{growth}.
+
+
+\subsection{An angular profile with a spectral gap}
+Let $\psi$ be nonnegative, smooth, nonzero and supported in
+$(1,2)$. Define the real function
+\begin{equation}\label{profile}
+ F(v)=\int_1^2\psi(\lambda)\int_0^{2\pi}
+         \cos(3t)\sin\big(\lambda\, v\cdot(\cos t,\sin t)\big)
+                               \,\dd t\,\dd\lambda .
+\end{equation}
+It is a Schwartz function since it is a Fourier transform of
+a smooth density supported on an annulus. All polynomial moments
+vanish, since that density vanishes near the origin.
+Writing $v=r(\cos\theta,\sin\theta)$ gives
+\[
+ F(v)=f(r)\cos(3\theta),\qquad
+          f(r)=O(r^3)\quad(r\to0),\qquad
+          \int_0^\infty f(r)\,\dd r\ne0.
+\]
+The first assertion follows by rotation and reflection in the
+angular integral, and the linear term vanishes by orthogonality.
+For the last, take $v=(r,0)$, insert $e^{-\epsilon r}$ and
+integrate in $r$. The integrand in $t$ becomes
+\[
+ \cos(3t)\frac{\lambda\cos t}
+                    {\epsilon^2+\lambda^2\cos^2 t}.
+\]
+Since $\cos(3t)=(4\cos^2 t-3)\cos t$, this is uniformly bounded,
+and its integral tends to $-2\pi/\lambda$. This proves
+nonvanishing by dominated convergence.
+
+Set $a=1/(C_4\log n)$ and $k=\lfloor c_4/a\rfloor$. The
+small constant $c_4>0$ is chosen first and the large constant
+$C_4$ second. Write $\mathcal E$ for a quantity bounded in
+absolute value by $C_p a^p$ for \emph{every} fixed $p>0$.
+Different occurrences may be different quantities. Factors
+polynomial in $1/a$ preserve this notation; in particular
+$h^\sigma$ is of this order for every fixed $\sigma>0$.
+
+Use a smooth cutoff $\chi_k$ supported in a fixed small square
+about zero, invariant under coordinate sign changes and equal to
+one near zero, such that through order $k$
+\[
+        \|\partial^\gamma\chi_k\|_\infty\le (Ck)^{|\gamma|}.
+\]
+For example convolve the indicator of a smaller square with $k$
+copies of a smooth even probability bump at scale $c/k$,
+using a different factor for each derivative. The support can
+be taken in $[-1/32,1/32]^2$, with the region of constancy
+containing $[-1/64,1/64]^2$. For a centre $z_*$ that is a grid
+vertex within distance $1/32$ of the middle, use the packet
+\begin{equation}\label{packet}
+ s_*(z)= F((z-z_*)/a)\exp(-|z-z_*|^2/a)\chi_k(z-z_*).
+\end{equation}
+We use the same notation for its edge values under the specified
+sampling convention. It is odd under the half-turn about $z_*$.
+For every fixed $j\ge0$ it satisfies
+\begin{equation}\label{masses}
+ \|s_*\|_\infty\le C,\qquad \|\nabla s_*\|_\infty\le C/a,\qquad
+ h^2\sum_f |s_*(f)|\,|z_f-z_*|^j\le C_j a^{2+j}.
+\end{equation}
+The last estimate follows by summing the rapid decay on annuli
+of width $a$. Beyond distance $c\sqrt a$ the packet has sup norm
+$\mathcal E$ for any fixed $c>0$.
+
+\begin{lemma}\label{vanish}
+With the indicated choice of constants,
+\[
+                \left|\sum_f s_*(f)H_b(f)H_c(f)\right|\le h^{6}.
+\]
+\end{lemma}
+\begin{proof}
+Fix an orientation, a frequency $\xi=\lambda(\cos t,\sin t)$
+in~\eqref{profile}, and one of the possible offsets of the
+sample from the midpoint. After removing a constant phase,
+the sum uses $\exp(\ii\xi\cdot z_f/a)$ times the amplitude
+consisting of the two drops, the Gaussian and the cutoff.
+In a coordinate with $|\xi_j|\ge1/\sqrt2$ take $k$ unit-step
+differences of the amplitude. Its support and all the shifted
+supports lie in the interior. The result is bounded by
+\[
+         C h^2\big(C h(k+\sqrt{k/a})\big)^k .
+\]
+Indeed~\eqref{growth} applies to each drop. For the Gaussian,
+derivatives of order $l\le k$ in that coordinate have sup norm
+at most $(C\sqrt{k/a})^l$: apply Cauchy's estimate at radius
+$\sqrt{l a}$ for $l>0$, using the bound $e^l$ there. Differences
+are bounded by derivatives times $h^l$. Use the discrete product
+rule and the cutoff bounds.
+
+Summation by parts $k$ times divides by
+$|1-\exp(\ii\xi_j h/a)|^k\ge (c h/a)^k$.
+There are $O(h^{-2})$ terms, so after the frequency integration
+the bound is $C(C(ka+\sqrt{ka}))^k$. Choosing $c_4$ small
+and then $C_4$ large proves the assertion. The constants in
+\eqref{growth} are valid for these fixed choices.
+\end{proof}
+
+\begin{lemma}[Smooth tests on a packet]\label{smooth}
+Suppose $s\asymp\sqrt a$ and retain the packet only at edge
+midpoints within $s/10$ of its centre. If $w$ on one orientation
+satisfies, for each fixed $j\ge 0$, lattice difference bounds
+$C_j(h/s)^j$ out to distance $s/4$, then
+\[
+               h^2\sum_f s_*(f)w(f)=\mathcal E
+\]
+on that orientation. It suffices that the estimates hold to
+arbitrarily large fixed orders as required for each desired power.
+\end{lemma}
+\begin{proof}
+First use normalized monomials in $(z_f-z_*)/a$. With mesh
+$h/a$ their sums, divided by $a^2$, differ by $\mathcal E$
+from integrals of the monomials against
+$F(v)e^{-a|v|^2}$. In fact the cutoff is one on the retained
+region, the discarded tails have rapid decay in $1/\sqrt a$,
+and Riemann errors and shifts for endpoint averaging are
+$O_j(h/a)$ by the integrable rapid-decay bounds for the
+functions and their first derivatives. The integrals are
+$\mathcal E$ by expanding $e^{-a|v|^2}$ to any fixed order
+with remainder bounded by the next absolute power divided by
+its factorial, and using the zero moments of $F$.
+Thus the assertion holds for any fixed-degree polynomial with
+coefficients bounded by a fixed power of $1/a$.
+
+For the general case, expand by the Newton difference formula
+about the nearest bond of that orientation to $z_*$. In each
+of the four coordinate quadrants use the forward or backward
+formula as appropriate, with a \emph{common} polynomial:
+the interpolating polynomial in each coordinate uses the same
+fixed consecutive nodes starting at the chosen bond. The
+remainder in degree $j-1$ is bounded by
+$C_j((|z_f-z_*|+jh)/s)^j$ using differences through order $j$.
+To see the two-sided bound, subtract the polynomial; the
+remainder has $j$ consecutive zero values, so repeated
+summation of its $j$th differences starting there gives the
+bound in either direction. In two coordinates first expand
+along one coordinate and then expand each of the first
+$j$ difference coefficients along the other. The bounds on
+mixed differences through $2j$ give the same remainder,
+since $(|z_f-z_*|+jh)/s$ is bounded. The resulting polynomial
+has coefficients in the scaled variables bounded by powers
+of $1/a$ by the difference bounds. Thus~\eqref{masses} makes
+the remainder cost at most $C_j a^2(a/s)^j$, proving the lemma.
+\end{proof}
+
+\section{Suppressing the intact cubic response}
+Choose a grid vertex $z_0$ nearest the centre of the square.
+Let $s$ be a positive multiple of $h$ nearest $\sqrt a$.
+Use the packets $s_\ell$ at $z_\ell=z_0+\ell s{\bf e}_1$
+for integers $|\ell|\le 1/(64s)$. Let $b_\ell^3$ be the Fourier
+coefficients of a fixed real even smooth periodic function
+vanishing in a neighbourhood of the origin, normalized to have
+mean one; take real cube roots. Thus $b_0=1$, $b_{-\ell}=b_\ell$,
+and $b_\ell$ decreases in absolute bound faster than every
+power. For each fixed $j\ge0$,
+\[
+          \sum_{\ell\in\mathbb Z} b_\ell^3\ell^j=0
+\]
+by differentiating the Fourier series. The coefficients are
+unrelated to the drive $b$. Put
+\begin{equation}\label{choices}
+         S=\sum_{|\ell|\le 1/(64s)} b_\ell s_\ell,\qquad
+                         d^\pm=\pm A(h/a)S
+\end{equation}
+where $A$ is real and bounded uniformly. In defining $S$ we make
+one final local modification: multiply the sum by a smooth radial
+cutoff about $z_0$ vanishing through radius $2h$ and equal to
+one past $3h$. The sum before modification is odd under the
+half-turn about $z_0$ and has gradient $O(1/a)$, so the change
+has size $O(h/a)$ on $O(1)$ samples and leaves the gradient
+bound valid. This ensures nominal values on the target edges.
+All model bounds follow from~\eqref{masses}, since a function
+bounded by $C$ with gradient at most $C/a$ has H\"older
+seminorm at most $C'a^{-\alpha}$.
+
+\begin{lemma}\label{cubic}
+Uniformly for bounded $A$, the intact map difference in
+\eqref{choices} has transfer norm $h^3\mathcal E$.
+\end{lemma}
+\begin{proof}
+Expand~\eqref{born} by the Neumann series in Euclidean norm.
+Only odd powers enter the difference. The linear term is negligible
+by Lemma~\ref{vanish}, absolute summability of $b_\ell$, and a
+cost $O(h^4/a^2)$ for the final cutoff. Terms of degree five
+or more are $O((h/a)^5)$, since $\|P\|_{2\to2}=1$ and the
+two outer fields restricted to the interior have bounded
+Euclidean norms. It suffices to bound
+\begin{equation}\label{triple}
+                         H_c^\top S P S P S H_b
+\end{equation}
+by $\mathcal E$, using $S$ also for its diagonal matrix.
+
+For this estimate only, reverse the local modification and
+truncate each packet to radius $s/10$, at cost $\mathcal E$
+by the sup norm of the discarded terms. Expand into triples of
+packets. In a triple not all of whose indices agree, one of
+the two outside packets is separated from the middle one.
+For each $f$ in the middle packet we then have
+\[
+            \sum_{e\ {\rm outside}}H_c(e)s_\ell(e)P_{ef}
+                      = h\mathcal E ,
+\]
+writing $c$ for the drive at the separated end. Indeed apply
+Lemma~\ref{smooth} on both orientations with
+$w(e)=(H_c(e)/h)(s/h)^2P_{ef}$, using fixed-order Green
+estimates at distance $\gtrsim s/h$. The displayed vector
+restricted to the middle packet has Euclidean norm $\mathcal E$;
+all remaining factors are bounded in the corresponding norms.
+This proves the estimate for mixed triples.
+
+For a triple with equal indices replace both $P$ factors by
+the direct periodic term $P^0$ on the doubled grid. Every
+omitted term has an image interaction at an outer end.
+It costs $\mathcal E$ by the same argument, since the image
+kernel has fixed-order differences bounded by $C_j h^{2+j}$
+throughout our interior square. The direct terms, as
+restrictions of a periodic orthogonal projection, have bounded
+operator norm as well.
+
+In the remaining triple for index $\ell$, translate the packet
+to $z_0$, leaving only the two outer fields translated by
+$\ell s$. The packet and the direct kernels are identical
+after translation. With $b_\ell^3$ removed this is a value
+$W(\ell s)$ of a single function of displacement, using the
+smooth interpolation of the two outer drops. For any required
+fixed order $j$ its derivatives through that order are bounded
+uniformly on the displacement interval: the derivatives of the
+translated drops are $O_j(h)$ and hence have bounded Euclidean
+norms on the square. Taylor expansion to degree $j-1$ gives
+\[
+ \left|\sum_{|\ell|\le 1/(64s)} b_\ell^3 W(\ell s)\right|
+                    \le C_j s^j+\mathcal E
+\]
+by the zero moments, rapid decay of the omitted coefficients
+and summability of $|b_\ell|^3|\ell|^j$. We can take $j$
+arbitrarily large. This proves the lemma.
+\end{proof}
+
+
+\section{Translating the fault}
+
+Let $e_+$ run from $z_0$ one step to the right and $e_-$ run
+from one step to the left up to $z_0$. We choose $A$ to guarantee
+\begin{equation}\label{match}
+        H_b^{d^+}(e_+)-H_b^{d^-}(e_-)=h^2\mathcal E
+\end{equation}
+simultaneously for all drives. The two drops themselves are
+$O(h)$. To see this and expand their difference, restrict the
+Neumann series in~\eqref{born} to the interior square containing
+the supports and target edges. The uniform drops there are
+$O(h)$, and the row-sum norm of $P$ is $O(\log n)$. Thus
+the difference in~\eqref{match} is
+\begin{align}
+ h^2\left[\partial_{xx}U_b(z_0)
+   - \frac{A}{a}\sum_f
+          (P_{e_+f}+P_{e_-f})S(f)\frac{H_b(f)}h\right]
+   + O\big(h^3+h(h/a)^2\log^2 n\big).                 \label{dis}
+\end{align}
+The first term without the sum is the centred second difference
+at $z_0$ up to the displayed error.
+
+\begin{lemma}\label{angular}
+Uniformly in $b$,
+\[
+ \frac1a \sum_f(P_{e_+f}+P_{e_-f}) S(f)\frac{H_b(f)}h
+          = D_a\,\partial_{xx}U_b(z_0)+\mathcal E ,
+ \qquad
+ D_a=-\int_0^\infty f(r)e^{-a r^2}\,\dd r ,
+\]
+where $f(r)$ is the radial factor in~\eqref{profile}.
+\end{lemma}
+\begin{proof}
+As before reverse the local modification and truncate each packet
+to radius $s/10$, here using the row-sum bound for $P$.
+All noncentral packets cost $\mathcal E$ by
+Lemma~\ref{smooth} with the rescaled kernel as in the proof
+of Lemma~\ref{cubic}. Only the central packet with coefficient
+one remains.
+
+Use $v=(z_f-z_0)/a$. We first pass to the continuum kernel
+\[
+                 K(v)=\frac1{2\pi}\nabla^2\log|v| .
+\]
+For lattice distance $r=|z_f-z_0|/h$ greater than a fixed
+absolute constant, on the retained region
+\[
+ P_{e_\pm f}=(h/a)^2 K_{1,j(f)}(v)
+                   +O(r^{-3})+\text{a smooth remainder}.
+\]
+Here are details of the remainder. The second differences
+of the infinite-grid Green kernel differ from the corresponding
+differences of $-(2\pi)^{-1}\log r$ by $O(r^{-4})$; the
+differentiation at opposite endpoints gives the positive
+Hessian of the logarithm, and replacing the stencil by its
+leading derivative centred at $z_0$ costs $O(r^{-3})$.
+The difference of the doubled periodic and infinite-grid
+kernels at the incidence level has further differences of
+order $l$ bounded by $C_l h^{2+l}$. Both estimates follow
+from~\cite[Section~4.3]{Sp}. The three reflected images satisfy
+the same smooth bounds by distance. Thus the smooth remainder
+costs $\mathcal E$ in the sum by applying Lemma~\ref{smooth}
+after division of the remainder by $h^2$.
+
+Replace the packet samples by $F(v)e^{-a|v|^2}$, at cost
+$\mathcal E$ by the derivative bound and the logarithmic
+row sum. On $|v|\le\sqrt h$ the packet is $O(h^{3/2})$;
+this region may be omitted, both in the sum and in the
+continuum integral below. On the remaining sites the total
+$O(r^{-3})$ error is $O(\sqrt h/a)$ before the outside
+factor $1/a$, by summation over lattice rings. Replace
+$H_b(f)/h$ by the directional derivative of $U_b$ at $z_f$,
+also at negligible cost. The result is
+\begin{equation}\label{integral}
+ \frac{2}{a}\int_{|v|\le s/(10a)}
+    F(v)e^{-a|v|^2} (K(v)\nabla U_b(z_0+av))_1\,\dd v
+          +\mathcal E.
+\end{equation}
+In this Riemann sum the mesh is $h/a$ for each orientation.
+Multiplication by $F=O(|v|^3)$ makes the integrand without
+$2/a$ uniformly Lipschitz even at the origin, by differentiating
+away from zero. The domain radius and circumference grow only
+as powers of $1/a$, so the Riemann error is $\mathcal E$.
+
+Expand $U_b$ at $z_0$ to arbitrary fixed degree $k\ge2$;
+we may assume its homogeneous terms are harmonic up to
+coefficient errors $O_k(h^2)$. Indeed $\Delta U_b=O_k(h^2)$
+through the required derivative orders by the exact
+five-point equation and the smooth bounds. Subtract on
+each homogeneous space a fixed linear right inverse on
+the image of the ordinary Laplacian. For the degree-two
+term we take precisely
+$\partial_{xx}U_b(z_0)Q+\partial_{xy}U_b(z_0)R$.
+The resulting coefficient errors cost $\mathcal E$ in
+\eqref{integral}, and the gradient Taylor remainder costs
+$O_k(a^{k-1})$ by rapid decay.
+
+In complex notation the degree-$j$ real harmonic polynomials,
+$j\ge1$, are spanned by $\Re(v_1+\ii v_2)^j/j$ and
+$\Im(v_1+\ii v_2)^j/j$. At $v=r(\cos\theta,\sin\theta)$
+the first component of $K$ times their gradients is respectively
+\[
+ -\frac{r^{j-3}}{2\pi}\cos((j+1)\theta),\qquad
+ -\frac{r^{j-3}}{2\pi}\sin((j+1)\theta).
+\]
+Evaluation of the gradient at $av$ adds the factor $a^{j-1}$.
+Since $F$ has angular mode $\cos(3\theta)$, only $Q$ contributes.
+Its factor is exactly $D_a$ after extending the radial integral
+to infinity at cost $\mathcal E$. Taking $k$ arbitrarily large
+proves the assertion, since the derivatives of order two at
+$z_0$ from any of the interpolants agree up to $O(h^2)$ by
+comparison with the same central differences.
+\end{proof}
+
+By dominated convergence $D_a$ tends to the nonzero negative
+of the integral of $f$ computed in Section~4. Taking $A=1/D_a$
+in~\eqref{choices} establishes~\eqref{match} by~\eqref{dis}.
+
+It remains to check the self resistances
+$\rho_\pm=B_{e_\pm}^\top L_{d^\pm}^+B_{e_\pm}$.
+Their nominal values differ by $O(h^3)$ by the third-difference
+estimate on the reflected terms; the direct terms coincide.
+For either target $e$,
+\[
+ \sum_f |P_{ef}|^2\,|d^\pm_f|\le C(h/a)^2
+\]
+by the gradient bound in~\eqref{masses} and the local modification:
+$|d^\pm_f|\le C(h/a)^2(1+r_{ef})$, and the squared kernel
+decays as $(1+r_{ef})^{-4}$. Apply the bilinear identity
+\eqref{born} to the incidence current at $e$, now using the
+full vertex map before perimeter restriction. The displayed
+sum controls the linear term. Higher powers are $O((h/a)^2)$
+by Euclidean contraction. Thus $|\rho_+-\rho_-|=h\mathcal E$.
+
+Both denominators below are bounded away from zero by the
+three-edge detour. Since the targets have nominal conductance,
+for the two damaged maps the increments over intact in a
+transfer from $b$ to $c$ are
+\[
+      \frac{\tau H_b^{d^\pm}(e_\pm)H_c^{d^\pm}(e_\pm)}
+                       {1-\tau\rho_\pm}.
+\]
+Their difference is $h^3\mathcal E$ by~\eqref{match} and the
+self-resistance bound, uniformly in $\tau\in[0,1]$. Together
+with Lemma~\ref{cubic} this proves~\eqref{map}.
+
+\subsection{Scope}
+The calibration does not estimate arbitrary bond conductances.
+It uses a common scalar model, a known current pattern on
+each scan and a fixed background. The constants in the
+logarithmic laws are not finite-board design specifications.
+In particular the use of polynomial combinations at the
+calibration stage can require high dynamic range. No conclusion
+about unmodelled gain drift, lead impedances or a hardware
+noise floor follows from the asymptotic result.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{B}
+E. Choudhary, \emph{Boundary diagnosis of resistive meshes:
+sharp noise scales for one and two damaged bonds},
+\href{https://github.com/evch40/Math-Research/blob/941f09e682a2e677daccfe53fa94bc74c80298ec/resistive-mesh/Boundary.pdf}{companion manuscript}, 2026.
+\bibitem{FC}
+E. Choudhary, \emph{When full perimeter calibration cannot
+resolve neighbouring faults on a square resistor grid},
+\href{https://github.com/evch40/Math-Research/blob/4da0fe6ec5df8c4d47cbce3f6d7d70cf19a19d41/resistive-mesh/tolerance/FullCalibration.pdf}{companion manuscript}, 2026.
+\bibitem{Sp}
+E. Choudhary, \emph{Contact and probe counts for localizing a
+single damaged bond on a resistive mesh},
+\href{https://github.com/evch40/Math-Research/blob/9fde48531f4dd2e53596494d020780a389e1437a/resistive-mesh/Sparse.pdf}{companion manuscript}, 2026.
+\bibitem{Cal}
+A. P. Calder\'on, \emph{On an inverse boundary value problem},
+1980, reprinted in Computational and Applied Mathematics
+\href{https://www.scielo.br/j/cam/a/fr8pXpGLSmDt8JyZyxvfwbv/?lang=en}{\textbf{25} (2006)}.
+\bibitem{EG}
+S. Ervedoza and F. de Gournay, \emph{Uniform stability
+estimates for the discrete Calderon problems},
+\href{https://arxiv.org/abs/1104.4858}{arXiv:1104.4858}, 2011.
+\bibitem{Man}
+N. Mandache, \emph{Exponential instability in an inverse
+problem for the Schr\"odinger equation}, Inverse Problems
+\textbf{17} (2001), 1435--1444.
+\end{thebibliography}
+\end{document}

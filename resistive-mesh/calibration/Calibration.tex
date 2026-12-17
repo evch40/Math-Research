@@ -1,0 +1,580 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title[Calibrating resistive grids]{Calibrating resistive grids with unknown strip resistances and contact drops}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+We study non-destructive location of a single damaged bond in a rectangular
+resistor grid. Resistances can vary by a fixed factor from strip to strip;
+each perimeter site also has its own unknown series resistance. Two axial
+test currents on the intact grid identify the electrical parameters up to
+one scalar. Measuring the resistance between two neighbouring perimeter
+sites determines this scalar with an inverse Lipschitz bound independent of
+grid size. The proof gives a sum-of-squares identity for the derivative.
+One more current pattern, applied after possible damage, then suffices
+to detect and locate a bond of unknown loss. For comparable side lengths
+of order $N$, we retain the ideal-grid error orders
+$\tau_0 N^{-3}$ per voltage channel for bounded errors and
+$\tau_0 N^{-5/2}$ for independent Gaussian noise, where $\tau_0$ is
+the minimum fractional loss. A common change in voltage scale between
+calibration and inspection is allowed. No interior site is accessed.
+\end{abstract}
+\maketitle
+
+\section{Measurement model}
+In an array of crossing traces, a systematic change in the resistance
+of a strip is different from an arbitrary independent perturbation of
+every bond. So is an apparent voltage drop caused by drawing current
+through an imperfect contact. We give a self-calibration method under
+explicit structural assumptions. The contacts need not be identical.
+A single voltage reading at each terminal includes the series drop;
+we do not assume that a separate voltage lead reaches the grid side
+of that contact.
+
+Let $0\le i<m,\ 0\le j<n$, with $(0,0)$ at the lower left. Put
+$N=\max(m,n)$, $m,n\ge4$. Fix $K\ge1$ and suppose
+$\min(m,n)\ge N/K$. The horizontal and vertical resistances are
+respectively
+\begin{equation}\label{model}
+ R^x_{ij}=a_i/w_j,\quad R^y_{ij}=d_j/v_i ,
+ \qquad K^{-1}\le a_i,d_j,v_i,w_j\le K .
+\end{equation}
+Here $R^x_{ij}$ joins $(i,j)$ to $(i+1,j)$ and $R^y_{ij}$ joins
+$(i,j)$ to $(i,j+1)$. The transverse weights $v_i,w_j$ are \emph{known}.
+The $m-1$ numbers $a_i$ and $n-1$ numbers $d_j$ are unknown.
+For example all transverse weights may be one. Then every column gap
+may have a different resistance, shared across rows, and every row gap
+may have a different resistance, shared across columns. This is not an
+independent-tolerance model.
+
+The grid is isolated. At each perimeter vertex $s$ there is an unknown
+series resistance $r_s\in[0,K]$. For an exactly applied, balanced
+perimeter current $b$ with total positive part at most one, write
+\[
+ V(b)=(L^+ b)|_{\partial}+\operatorname{diag}(r_s)b .
+\]
+Here $L$ is the intact grid Laplacian with conductances reciprocal to
+\eqref{model}, $L^+$ is its inverse on mean-zero vectors, zero on
+constants, and we extend currents by zero off the perimeter. Voltages
+are observed only up to a common additive constant for each scan.
+In particular an inactive terminal is sensed at high impedance. The
+contact model is a lumped series resistor, not a distributed electrode
+or an unknown current injection map.
+
+Put $V=\sum_i v_i$, $W=\sum_j w_j$; the scalar $V$ is distinguished
+from the voltage map by the absence of an argument. Define $b_x$ to
+source $w_j/W$ at each right endpoint and sink $w_j/W$ at each left
+endpoint. Define $b_y$ similarly with $v_i/V$ at top and bottom.
+Our \emph{intact} data are the two full perimeter scans for $b_x,b_y$
+and one additional two-terminal scalar: the voltage difference for one
+unit of current from $(1,0)$ to $(2,0)$, including both contacts. Denote
+this last resistance by $F$. The only post-calibration test is a full
+perimeter scan with
+\[
+                         b=(b_x+b_y)/2 .
+\]
+Between the two stages either nothing changes or one grid conductance
+$c_e$ drops to $(1-\tau)c_e$, with $\tau_0\le\tau\le1$ and
+$0<\tau_0\le1$. The post-test voltages, including contact drops, may
+all be multiplied by one unknown $g\in[K^{-1},K]$ before adding the
+measurement errors. Resistances in the formulas use one common unit;
+a current budget $I$ and resistance unit $R$ give voltage unit $IR$.
+
+\begin{theorem}[One inspection scan]\label{thm:one}
+For $N$ sufficiently large in terms of $K$, a deterministic decoder
+using the data above distinguishes the intact state and locates any
+single damaged bond. There are constants $c,c'>0$, depending only on
+$K$, such that the guarantee holds whenever
+\begin{enumerate}
+\item the two axial scans and the inspection scan have absolute error
+at most $c\tau_0 N^{-3}$ per terminal, and
+\item the extra scalar $F$ has absolute error at most $c'$.
+\end{enumerate}
+Alternatively, for any fixed $0<\beta<1/2$, if the three scans have
+independent centred Gaussian channel errors of standard deviations at
+most $c_\beta\tau_0 N^{-5/2}$ and the same scalar condition holds,
+the success probability on each state is at least $1-\beta$.
+The two orders cannot be uniformly improved, even allowing exact prior
+knowledge of the intact network and contacts, one arbitrary unit-budget
+perimeter inspection drive and its whole perimeter response. The converse
+concerns scan precision; it does not require the scalar condition to be
+sharp.
+\end{theorem}
+
+\section{The one-dimensional ambiguity}
+Let
+\[
+ x_i=W^{-1}\sum_{k<i} a_k,\qquad y_j=V^{-1}\sum_{\ell<j}d_\ell,\qquad
+ X=x_{m-1},\quad Y=y_{n-1}.
+\]
+We also use $x,y$ for the fields $x_i,y_j$ on the grid. Kirchhoff's
+law gives $Lx=b_x,\ Ly=b_y$. In what follows all implicit constants
+may depend on $K$. In particular $X,Y\asymp1$, and neighbouring
+coordinates are spaced by amounts comparable to $1/N$.
+
+For a left or right endpoint index $i=0,m-1$, use signs $s_i=-1,+1$
+respectively and write $A_i=a_0,a_{m-2}$ respectively. For $j=0,n-1$
+use $t_j=-1,+1$ and $D_j=d_0,d_{n-2}$.
+In an intact scan let $U^x,U^y$ denote the measured voltages.
+Ignoring measurement errors for now, passive taps give
+\[
+ a_i=W(U^x_{i+1,0}-U^x_{i,0}),\quad 1\le i\le m-3,\qquad
+ d_j=V(U^y_{0,j+1}-U^y_{0,j}),\quad 1\le j\le n-3 .
+\]
+On the vertical and horizontal sides, respectively, form
+\begin{align*}
+ B^x_{ij}&=s_i W(U^x_{ij}-U^x_{i-s_i,0})=A_i+w_jr_{ij},\\
+ B^y_{ij}&=t_j V(U^y_{ij}-U^y_{0,j-t_j})=D_j+v_ir_{ij}.
+\end{align*}
+At each corner both equations hold, hence
+\[
+                 v_i B^x_{ij}-w_j B^y_{ij}=v_i A_i-w_jD_j .
+\]
+The four constraints are differences on a connected four-cycle.
+Fixing any three forming a tree recovers all four endpoint parameters
+up to simultaneous addition of a scalar to $v_iA_i,w_jD_j$. Either
+side equation now determines its contacts. Conversely, changing
+parameters by
+\begin{equation}\label{gauge}
+ A_i\mapsto A_i+h/v_i,\quad D_j\mapsto D_j+h/w_j,\qquad
+ r_{ij}\mapsto r_{ij}-h/(v_iw_j)
+\end{equation}
+on the respective sides preserves both complete scans modulo constants.
+This is a genuine ambiguity whenever the parameters are interior to
+their ranges. In particular two such scans alone cannot then identify
+\emph{all parameters}; this is not a lower bound for fault location.
+
+\subsection{A uniformly stable third reading}
+Write $P$ for the path Laplacian with conductances $1/a_i$ and $Q$
+for the one with conductances $1/d_j$. Acting on the respective
+coordinates, put
+\[
+ A=\operatorname{diag}(v)^{-1}P,\qquad
+ B=\operatorname{diag}(w)^{-1}Q .
+\]
+They commute and are nonnegative and self-adjoint in the inner product
+$\langle u,z\rangle_\mu=\sum_{ij}v_iw_j u_{ij} z_{ij}$.
+In this notation $Lu=\mu(A+B)u$, where $\mu$ denotes multiplication
+by the product weights.
+
+\begin{lemma}[Local resistance slope]\label{slope}
+Let $p$ be any fixed balanced perimeter current and let $u=L^+p$.
+Along \eqref{gauge}, while grid resistances remain positive,
+\begin{align}
+ -\frac{\dd}{\dd h}\big(p^\top V(p)\big)
+ &=\sum_{i\notin\{0,m-1\},\,j} v_iw_j(Au)_{ij}^2
+   +\sum_{i,\,j\notin\{0,n-1\}} v_iw_j(Bu)_{ij}^2
+   +2\langle Au,Bu\rangle_\mu \ \ge 0 .\label{gradient}
+\end{align}
+For the unit adjacent pair defining $F$, the right hand side is at least
+a positive constant uniformly in $m,n$ whenever the strip parameters
+lie in $[1/(2K),2K]$.
+\end{lemma}
+\begin{proof}
+Differentiation of the inverse on constants' orthogonal complement
+gives the derivative of the grid energy as the sum over bonds of
+current squared times resistance derivative. On the horizontal bonds
+meeting a vertical side, the current up to sign is $v_iw_j(Au)_{ij}$
+at the side vertex and the resistance derivative is $1/(v_iw_j)$.
+The analogous vertical terms use $B$. The contact derivative is
+$-\sum p_{ij}^2/(v_iw_j)=-\norm{(A+B)u}_\mu^2$.
+Subtracting gives \eqref{gradient}; the mixed term is nonnegative by
+the commuting spectral decompositions.
+
+For $p$ injecting at $(1,0)$ and withdrawing at $(2,0)$, the former
+is a maximum of $u$. Its difference from the latter is the grid
+effective resistance, bounded below by the reciprocal of the sum of
+incident conductances, hence by a positive constant. In $(Au)_{1,0}$
+both differences are nonnegative, one bounded below as just shown.
+This term is retained in the first sum because the first index is
+interior. The claim follows, independently of the contact values.
+\end{proof}
+
+
+\subsection{Constructive stability}
+Let the axial and local scalar error bounds be $h_0$ (per terminal)
+and $\zeta$, respectively. The local scalar may be much less precise
+than the two axial scans.
+
+\begin{proposition}\label{calib}
+If $Nh_0$ is sufficiently small, the three calibration measurements
+give estimates of all parameters with maximum error $O(Nh_0+\zeta)$.
+For the cumulative coordinates the stronger estimate is
+\begin{equation}\label{coord}
+ \max_i|\widehat x_i-x_i|+\max_j|\widehat y_j-y_j|
+                    = O(h_0+\zeta/N).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the passive differences, the three tree equations and one
+available side equation per contact, now with the noisy readings.
+Retain $\theta=v_0 A_0$ as a free variable. Setting $\theta$ at its
+true value gives all strip parameters and contacts to $O(Nh_0)$:
+each expression uses a bounded number of differences and the only
+large multipliers are $V,W=O(N)$. The affine family as $\theta$
+varies has exactly the slopes in~\eqref{gauge}.
+
+Restrict $\theta$ to the closed interval where all estimated strip
+parameters are in $[1/(2K),2K]$. This includes the true $\theta$
+for small $Nh_0$. Contact estimates here are algebraic terms; do not
+clip them in computing $F$. At the true $\theta$, the predicted $F$
+differs from the true value by $O(Nh_0)$. Indeed the relative change
+in each grid resistance is $O(Nh_0)$, so the same is true of its
+two-terminal effective resistance by the unit-flow energy minimum.
+The latter resistance is bounded by that of the direct bond. The
+contact contributions have the stated accuracy as well.
+
+Choose the point of the interval whose predicted $F$ is closest to
+the measured one. This is a scalar monotone solve with clipping at
+the endpoints. Lemma~\ref{slope} bounds the resulting error in
+$\theta$ by $O(Nh_0+\zeta)$. The same estimate holds for all parameters.
+To obtain~\eqref{coord}, the interior estimates telescope \emph{before}
+taking absolute values: for example a cumulative sum of consecutive
+passive differences divided by $W$ has error at most $2h_0$.
+At most two end strips occur in a sum, and their contribution to
+the error is $O((Nh_0+\zeta)/N)$.
+\end{proof}
+A scalar optimization error bounded by an additional $\zeta$ in
+predicted resistance is harmless. Thus only fixed absolute precision
+is needed for this step for the recovery theorem, not exact arithmetic.
+
+\section{Three moment weights and a reference}
+Put
+\[
+ \bar x=\sum_i v_i x_i/V,\qquad P_i=\sum_{k\le i}v_k/V,\qquad
+ c_x=1-\bar x/X,
+\]
+and similarly define $\bar y,Q_j,c_y$ using $w,W,Y$. Let $f_0=g_0=0$
+and take discrete increments
+\[
+ f_{i+1}-f_i=(P_i-c_x)(x_{i+1}-x_i),\qquad
+ g_{j+1}-g_j=(Q_j-c_y)(y_{j+1}-y_j).
+\]
+The functions $f$ and $g_j$ here are one-dimensional; $g$ without
+an index continues to denote common voltage scale when used as a
+multiplier. Both end values $f_{m-1},g_{n-1}$ vanish by summation
+by parts. Define
+\[
+ \phi_1=x/X-y/Y,\quad \phi_2=f_i-g_j,\quad
+ \phi_3=(x-\bar x)(y-\bar y),\qquad l_s=L\phi_s,\quad s=1,2,3.
+\]
+
+\begin{lemma}\label{moments}
+Each $l_s$ is balanced, supported on the perimeter and orthogonal
+to $u=(x+y)/2$ in the usual unweighted inner product. Its one-norm
+is $O(1)$ and its largest absolute entry is $O(1/N)$.
+The formulas for computing the weights are
+\begin{align*}
+ l_1&=b_x/X-b_y/Y,\\
+ l_2&=c_x \pi_L+(1-c_x)\pi_R-c_y\pi_B-(1-c_y)\pi_T,\\
+ l_3&=(y-\bar y)b_x+(x-\bar x)b_y.
+\end{align*}
+Here $\pi_L,\pi_R$ are the probability weights $w_j/W$ on the left
+and right sides, and $\pi_B,\pi_T$ the corresponding $v_i/V$
+on the bottom and top. Products of fields with weights are pointwise.
+\end{lemma}
+\begin{proof}
+We have $Lf=-\mu/(VW)+c_x\pi_L+(1-c_x)\pi_R$ by taking consecutive
+differences of the horizontal currents. The same first term occurs for
+the vertical function and cancels. The product identity follows because
+each edge changes only one coordinate. These formulas give the norm
+bounds. Finally $Lu=b$ and $b^\top\phi_s=0$ in each case by the
+endpoint values and the chosen weighted means.
+\end{proof}
+
+In particular the weights do not require a differentiation of noisy
+voltage data. Replacing all cumulative coordinates in the displayed
+formulas by estimates with maximum error $h$ changes each weight
+by $O(h)$ in one-norm, since $X,Y\asymp1$.
+
+\subsection{Removing the unknown gain}
+Let $z^0=V(b)$ be the clean half-sum of the two intact scans, and let
+$z$ be the clean inspection, including its scale $g$. The voltage
+reference level in either vector is arbitrary. Define
+\begin{equation}\label{null}
+ k_s=\frac{l_s^\top z^0}{b^\top z^0},\qquad
+ S_s=l_s^\top z-k_s b^\top z,\qquad s=1,2,3 .
+\end{equation}
+Here $b^\top z^0=(X+Y)/4+\sum r_{ij}b_{ij}^2\asymp1$.
+By Lemma~\ref{moments} only contact drops enter the numerator, so
+$k_s=O(1/N)$. The decision uses three corrected moments, which require
+\emph{four} linear readings from the inspection including the reference
+$b$. The axial calibration itself uses every perimeter voltage.
+
+If healthy, $S=0$. Otherwise write $\nabla_e$ for the difference at
+the increasing endpoint minus the decreasing one, denote its incidence
+vector by $B_e$, and put $\rho_e=B_e^\top L^+ B_e$. Rank-one inversion
+gives, up to constants,
+\[
+ z=g z^0+
+     \frac{g\tau c_e\nabla_e u}{1-\tau c_e\rho_e}
+            (L^+B_e)|_\partial .
+\]
+The intact edge is in parallel with the other three edges of a square,
+so $1-c_e\rho_e$ is bounded below by a positive constant depending
+only on $K$. Also $\nabla_e u\asymp N^{-1}$ and
+$|\nabla_e\phi_1|\asymp N^{-1}$.
+It follows by reciprocity that
+\begin{equation}\label{code}
+ S=A_e(D_e-\lambda_e k),\qquad
+ A_e=\frac{g\tau c_e\nabla_e u\,|\nabla_e\phi_1|}
+               {1-\tau c_e\rho_e}\asymp\tau N^{-2},
+\end{equation}
+where
+\begin{align*}
+ D_e&=\big(1,\ X(P_i-c_x),\ X(y_j-\bar y)\big),
+       &\lambda_e&=X/2 &&\text{horizontal},\\
+ D_e&=\big(-1,\ -Y(Q_j-c_y),\ Y(x_i-\bar x)\big),
+       &\lambda_e&=Y/2 &&\text{vertical}.
+\end{align*}
+For instance the horizontal gradient of $\phi_3$ is
+$(y_j-\bar y)(x_{i+1}-x_i)$. The factor $\lambda_e$ is
+$\nabla_e u/|\nabla_e\phi_1|$, constant within each orientation.
+Within either orientation the second and third coordinates of $D_e$
+form a rectangular code with all consecutive spacings between
+$c_1/N$ and $C_1/N$, for some $c_1,C_1>0$ depending only on $K$.
+
+For $N$ sufficiently large, the first coordinate of $D_e-\lambda_e k$
+has the sign $\sigma$ of $D_{e1}$ and magnitude at least $3/4$.
+Use the sign to select the orientation, hence $\lambda_e$. Then
+compute
+\begin{equation}\label{snap}
+    (\sigma-\lambda_e k_1)\frac{S_s}{S_1}+\lambda_e k_s,
+                   \qquad s=2,3.
+\end{equation}
+In exact data these are the two code coordinates. Round each to
+the nearest coordinate of the appropriate list.
+
+
+\section{Error analysis}
+We give details because using a separate crude bound on each raw
+voltage, without the cancellation in~\eqref{null}, would demand an
+unnecessarily accurate estimate of the end strips.
+
+\begin{lemma}[Endpoint perturbations]\label{end}
+With the estimates of Proposition~\ref{calib}, put $h=h_0+\zeta/N$.
+For each of the three weights,
+\[
+ \norm{\widehat l_s-l_s}_1=O(h),\qquad
+ \left|\nabla_e L^+(\widehat l_s-l_s)\right|
+                         =O(h_0+\zeta/N^2)
+\]
+uniformly on every bond, with the \emph{true} intact Laplacian $L$.
+\end{lemma}
+\begin{proof}
+The first assertion was noted after Lemma~\ref{moments}. For $s=1,2$
+the weight change is a linear combination of $b_x,b_y$ with coefficients
+$O(h)$. The gradients of their intact potentials are $O(1/N)$.
+
+For $s=3$, on the interior indices $1\le i\le m-2$ the errors in
+$\widehat x_i$ are a common shift plus $O(h_0)$ by telescoping; the
+two exceptional indices have total weight $O(1/N)$ in $\bar x$.
+Consequently the maximum error in $\widehat x_i-\widehat{\bar x}$ on
+the interior indices is $O(h_0+h/N)$, and the weighted mean absolute
+error over \emph{all} indices is of the same order. The identical
+argument holds along $y$. The formula for $l_3$ now yields one-norm
+error $O(h_0+\zeta/N^2)$ for this weight. For any balanced error
+vector $q$, reciprocity and the maximum principle give
+\[
+ |\nabla_e L^+q|\le \norm q_1\operatorname{osc}(L^+B_e)
+                  =\norm q_1\rho_e=O(\norm q_1),
+\]
+since $\rho_e$ is at most the direct resistance.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+The decoder uses estimated coordinates and weights everywhere,
+including in the two lists for~\eqref{snap}. Write $e^0,e^1$ for
+the half-sum of the axial noise vectors and the inspection noise
+vector. For a small constant $\gamma>0$ consider the event
+\begin{align}
+ \zeta&\le\gamma,\qquad
+ \text{all three scan errors in maximum norm}\le \gamma\tau_0/N^2,
+                                                        \label{eventa}\\
+ |l^\top e^a|&\le\gamma\tau_0/N^3
+       \quad (a=0,1,\ l=b,l_1,l_2,l_3).                \label{eventb}
+\end{align}
+The uniform assertions below are deterministic on this event.
+Use $h_0=\gamma\tau_0/N^2$. Define
+$\widehat k_s=\widehat l_s^\top(z^0+e^0)/[b^\top(z^0+e^0)]$.
+Then $\widehat k_s-k_s=O(\gamma/N)$ by the norm estimates and the
+bounded oscillation of $z^0$. In particular $\widehat k_s=O(1/N)$.
+
+Define $\widehat S$ by using the measured scans and these estimates
+in~\eqref{null}. Put $z^\Delta=z-gz^0$, taking $\tau=0$ for healthy.
+Cancellation of the measured reference is exact:
+\[
+ \widehat S_s=(\widehat l_s-\widehat k_s b)^\top
+                      (z^\Delta+e^1-ge^0).
+\]
+The pure noise contribution is $O(\gamma\tau_0/N^3)$ by
+\eqref{eventa}--\eqref{eventb} and the one-norm estimate. Now
+$b^\top z^\Delta=O(\tau/N^2)$ by the rank-one identity, and
+$(\widehat l_s-l_s)^\top z^\Delta$ is bounded by $O(\tau/N)$
+times the gradient estimate of Lemma~\ref{end}. Thus
+\begin{equation}\label{perturb}
+               \norm{\widehat S-S}_\infty
+                     \le C\gamma(\tau+\tau_0)/N^3 .
+\end{equation}
+
+For an explicit detection rule let $a_*$ be the minimum over bonds
+of $K^{-1}\tau_0 c_e \nabla_e u\,|\nabla_e\phi_1|$, a lower bound
+for every faulty $A_e$. Form its estimate $\widehat a_*$ by
+substitution of the estimated strip parameters, without any
+effective-resistance solve. It has relative error $O(\gamma)$
+by Proposition~\ref{calib}, since the strip parameters stay
+bounded away from zero and the coordinate increments are the
+corresponding strip parameters divided by $W$ or $V$.
+Report healthy for $|\widehat S_1|\le\widehat a_*/2$.
+By~\eqref{code} and~\eqref{perturb}, for sufficiently small $\gamma$
+and sufficiently large $N$, this gives the correct detection and sign.
+On faults the ratios in~\eqref{snap} have errors $O(\gamma/N)$
+since their denominator has magnitude at least $c\tau/N^2$.
+The errors in $\lambda_e$, in the code coordinates, and in $k$
+are also $O(\gamma/N)$. Taking $\gamma$ small compared with the
+spacing constant therefore gives the correct two indices.
+
+For bounded errors the event follows directly from the one-norm
+bounds. For Gaussian errors each deterministic weight in
+\eqref{eventb} has Euclidean norm $O(N^{-1/2})$, so a union bound over
+the eight projections suffices for that part. For~\eqref{eventa}
+the ratio of threshold to standard deviation is at least
+$\gamma\sqrt N/c_\beta$, and a union bound over $O(N)$ channels
+suffices as well. Choose $c_\beta$ small enough for total failure
+probability at most $\beta$. This proof does not assume independence
+between the estimated weights and the voltages used to compute them.
+
+For the converse restrict to unit weights, unit strips, zero contact
+resistances, $g=1$, $m=n=N$. In this subclass two neighbouring central
+bonds with the same loss $\tau_0$ give perimeter responses differing,
+after centring, by $O(\tau_0/N^3)$ per channel for every allowed drive
+\cite{Boundary}. Thus two admissible bounded-error records may coincide.
+The Euclidean difference is $O(\tau_0/N^{5/2})$; the binary Gaussian
+testing bound gives the second necessity, as in~\cite{Current}. Neither
+alternative can be distinguished by any number of pristine scans.
+\end{proof}
+
+\section{A synthetic calibration test}\label{sim}
+We used the prespecified script and protocol supplied with this note.
+The trial compares the effect of \emph{estimating the strip coordinates}
+on localization, and separately measures the value of the additional
+local scalar. The simulation is not a bound on arbitrarily chosen
+parameters in~\eqref{model}.
+
+There were 64 independently seeded boards of each size
+$16\times16,\ 24\times32,\ 32\times32$. Strip parameters were drawn
+independently uniformly from $[0.5,2]$, and perimeter series resistances
+from $[0,0.25]$. The transverse weights were one on the squares and
+known sinusoidal profiles on the rectangle. With voltage unit
+$100\,\mathrm{mV}$ we used independent Gaussian channel noise of
+$1\,\mu\mathrm V$ standard deviation on all scans, random common offsets
+and independent uniform gains in $[0.99,1.01]$ on inspection. The same
+noisy intact reference on a board served for 512 healthy inspections
+and one inspection per bond at each of $\tau=1/2,1$. These are
+alternative damage scenarios, not cumulative damage. A grounded
+sparse solve gave intact transfers, while a product spectral expansion
+gave self-resistances. In 1,536 separate refactorizations with damage
+inserted directly, the largest voltage discrepancy from the rank-one
+prediction was below $5.5\cdot10^{-14}$ in dimensionless units.
+This compares numerical methods for the same model.
+
+The two main calibration fits used the measured local scalar with
+$10$ or $100\,\mu\mathrm V$ standard deviation, sharing the standardized
+draw. The controls were true strip coefficients (oracle), unit strip
+coefficients (nominal), and the midpoint of the range compatible with
+the end strip and contact bounds after fitting the two axial scans
+alone. The midpoint used contact bounds $[0,2]$, not the narrower
+sampling interval. No fallback was needed. All methods used the same
+noisy reference in~\eqref{null}, not explicit subtraction of estimated
+contacts. The simulation replaced the conservative detection threshold
+of Theorem~\ref{thm:one} by the common empirical rule
+\[
+ 3\sqrt{1+1.01^2/2}\,\sigma
+                 \norm{\widehat l_1-\widehat k_1 b}_2 ,
+ \qquad \sigma=10^{-5}
+\]
+in normalized units. This is not a conditional Gaussian guarantee
+after fitting the weights.
+
+For the $10\,\mu\mathrm V$ fit, board-mean exact-location percentages
+at half loss were $100.00$, $97.44$ and $92.60$ in increasing order
+of size. For opens they were $100.00$, $99.999$ and $99.974$.
+The corresponding nominal half-loss rates were $81.74$, $65.92$
+and $60.78$. On the $32\times32$ board ensemble, the 10th to 90th
+percentile range in half-loss localization was $85.46$--$96.65$\%
+with calibration, compared with $46.02$--$75.51$\% nominally.
+Misses counted as errors. Mean healthy false alarms for the three
+sizes were $0.232$, $0.201$ and $0.247$\%, respectively, for every
+method. The board, not the individual inspection, is the replicate.
+
+At $32\times32$ the oracle achieved $92.602$\% at half loss and the
+two-scan midpoint $92.553$\%, compared with $92.599$\% for either
+local-scalar precision. Thus this trial does \emph{not} establish a
+material localization benefit from the extra scalar over the midpoint.
+The difference was in parameter recovery. The median over boards
+of the largest absolute strip error was $0.11649$ for the midpoint,
+$0.0011782$ for the finer scalar and $0.0012661$ for the coarser one.
+For the contacts these three numbers were $0.11714$, $0.0013235$ and
+$0.0015913$. Full board counts, nuisance parameters of the experiment
+and replay instructions are provided with the script.
+
+
+\section{Relation to boundary reconstruction}
+Lawler and Sylvester~\cite{Lawler} give an identification criterion for
+small network perturbations using boundary data. Simultaneous recovery
+of contact parameters and interior changes has also been studied in
+electrical impedance tomography, for example by Boverman et al.\
+\cite{Boverman}. These are important precedents for the inverse
+problem, but neither the amount of data nor the electrode model should
+be conflated with those here. In particular our contact is a scalar
+series element on one accessible vertex, not a spatially distributed
+electrode. We use the three-moment scheme for a uniform grid in
+\cite{Boundary,Current} as the comparison. The new ingredients here
+are the endpoint ambiguity, a local scalar with a uniform slope in
+its direction, and moments adapted to the recovered strip coordinates.
+The method permits fixed-size variations because of \eqref{model},
+not because general resistance errors can be ignored.
+
+The theorem counts two full commissioning scans, one local resistance
+reading and one inspection scan. It does not optimize this count.
+It assumes calibrated relative current injections, no drift in the
+spatial contact profile, and no parasitic returns. Neither the exact
+grid reduction nor the simulation is physical validation.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Boverman} G.~Boverman and collaborators, Efficient simultaneous reconstruction
+of time-varying images and electrode contact impedances in electrical
+impedance tomography, \emph{IEEE Trans. Biomed. Eng.} \textbf{64}
+(2017), 795--806.
+\href{https://doi.org/10.1109/TBME.2016.2578646}{doi:10.1109/TBME.2016.2578646}.
+\bibitem{Boundary} E.~Choudhary, Boundary diagnosis of resistive meshes:
+sharp noise scales for one and two damaged bonds, 2026.
+\href{https://github.com/evch40/Math-Research/blob/941f09e682a2e677daccfe53fa94bc74c80298ec/resistive-mesh/Boundary.pdf}{Archived preprint, commit 941f09e6}.
+\bibitem{Current} E.~Choudhary, Noise budgets for one-drive diagnosis
+of resistive meshes, 2026.
+\href{https://github.com/evch40/Math-Research/blob/4fe8460a131ffa473cd2e45cbf05e0488196f746/resistive-mesh/current-design/CurrentDesign.pdf}{Archived preprint, commit 4fe8460a}.
+\bibitem{Lawler} G.~F.~Lawler and J.~Sylvester, Determining resistances
+from boundary measurements in finite networks, \emph{SIAM J. Discrete
+Math.} \textbf{2} (1989).
+\href{https://doi.org/10.1137/0402019}{doi:10.1137/0402019}.
+\end{thebibliography}
+\end{document}

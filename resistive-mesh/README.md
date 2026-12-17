@@ -37,7 +37,13 @@ Instead of choosing all pairs in advance, an anchor sweep can select a second sw
 
 Allow hidden static bond-by-bond deviations and a common gain change. With one intact and one inspection scan at the same ramp current, adding two voltage sums to the basic location and gain readings improves the worst-case tolerance order from $1/(n\log n)$ to $1/n$. At a fixed positive multiple of the ideal channel noise scale, the larger order is optimal even with the full perimeter for this drive.
 
-## What the simulation shows
+## Calibration with unknown series contacts
+
+[Strip and contact calibration](calibration/Calibration.pdf) · [Numerical test and data](calibration/)
+
+In a rectangular mesh with unknown strip resistances and separate static contact drops, two intact axial scans leave a scalar ambiguity. One local resistance reading resolves it. One mixed inspection drive then locates a single loss with the ideal noise orders. In synthetic 32 by 32 trials, mean half-loss localization improved from 60.78% with nominal strips to 92.60% with calibration. The extra local reading helped parameter recovery much more than localization.
+
+## What the uniform-grid simulation shows
 
 On 24 synthetic 32 by 32 grids with hidden ±1% resistance variation, a measured pristine scan and 10 µV channel noise at a 100 mV scale, the distributed drive detected all simulated half-conductance faults by the three summaries; the opposite-corner drive missed 8.53%. But the corner drive localized **more** half-loss faults on average by full-boundary template matching (59.03% vs 52.62%). Without device calibration the local tolerances produced frequent false alarms. The simulation samples all perimeter voltages for a single fault. There is no hardware test or two-fault simulation here.
 

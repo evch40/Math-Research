@@ -1,0 +1,734 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Cross-Wigner zeros for arbitrary cubic pairs},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\title[Cross-Wigner zeros for arbitrary cubic pairs]{Cross-Wigner zeros for arbitrary cubic pairs\\ and a uniform separation criterion}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We prove that two nonproportional Hermite sums of highest index
+three have at least two distinct cross-Wigner zeros. The proof
+allows arbitrary complex coefficients. It combines an earlier
+dominant-residue criterion with a finite integer winding calculation
+on the remaining parameter set, including a transverse limit at
+proportional inputs. We also give a degree-independent sufficient
+condition in terms of the sum of inverse squared distances from
+each root to the other root groups of one input. In degree $n$
+this allows groups of up to three roots, of unrestricted diameters,
+separated from one another by $C\sqrt{\log(2n)}$, with an absolute
+constant $C$. No restriction on the roots of the second input is
+needed. The general equal-degree conjecture remains open.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}
+For complex polynomials put
+\begin{equation}\label{cross}
+ C(P,Q)(z)=\sum_{k\ge0}\frac{(-1)^k}{k!}P^{(k)}(z)
+                       \overline{Q^{(k)}(z)},\qquad W_P=C(P,P).
+\end{equation}
+The polynomial of a finite Hermite sum $\sum c_jh_j$ is the
+Bargmann polynomial $\sum c_jz^j/\sqrt{j!}$, with $h_j$ the
+normalized oscillator eigenfunctions. For $f,g$ of polynomials
+$P,Q$ one has
+\[
+ \int_\R f(X+t/2)\overline{g(X-t/2)}e^{-\ii\Xi t}\,dt
+ =2e^{-|z|^2/2}C(P,Q)(z),\qquad z=\sqrt2(X-\ii\Xi).
+\]
+Indeed substitute
+$\sum h_j(x)u^j/\sqrt{j!}
+ =\pi^{-1/4}\exp(-x^2/2+\sqrt2xu-u^2/2)$
+for each signal and compare coefficients after Gaussian integration.
+
+Gr\"ochenig, Jaming and Malinnikova \cite[Introduction, (iv)]{GJM}
+conjecture that among finite Hermite sums only two ground-state
+multiples can have a zero-free cross-Wigner distribution.
+Unequal degrees give nonzero winding on sufficiently large circles.
+The inverse problem for bounded Wigner zero sets is studied
+in \cite{ACDP}. Our problem concerns two inputs and places no
+restriction on their coefficients beyond the hypotheses below.
+
+A \emph{witness} for a continuous complex-valued map on the plane
+is a closed curve on which the map is nonzero with nonzero winding
+about zero. This property is preserved by sufficiently small uniform
+changes on the curve. A witness implies a zero. For $C(P,Q)$ with
+$\deg P=\deg Q$ it implies at least two distinct zeros: if there
+were just one, any curve in its complement would be homotopic there
+to a multiple of a large circle, on which the winding is zero.
+
+\begin{theorem}\label{main}
+Let $P,Q$ be arbitrary complex cubic polynomials. If they are not
+proportional, $C(P,Q)$ has a witness. In particular it has at least
+two distinct zeros. If they are proportional, it has infinitely
+many zeros.
+\end{theorem}
+
+This settles the question through highest index three, in view of
+the lower-degree results of \cite{HW,CW}. Previous cubic cases
+include equal root centroids and a common quadratic divisor
+\cite{CW}, a sufficiently close pair in one input \cite{RC},
+and explicit separation of the roots in one input \cite{Sep}.
+We use the last case, and a modification of the two-chart method
+of \cite{RC} to cover the entire remaining range, not just a
+neighborhood of the discriminant. Our proof is computer-assisted.
+The finite calculation for the remaining range and the one
+used in \cite{Sep} are separate.
+
+\begin{theorem}\label{groups}
+There is an absolute $\eta>0$ with the following property. Let
+$P$ have degree $n\ge1$ and roots $p_1,\ldots,p_n$, listed with
+multiplicities and partitioned into groups $g$ of size at most
+three. Suppose
+\begin{equation}\label{mass}
+ \mathcal E=\max_i\sum_{j:\,g(j)\ne g(i)}
+                   |p_i-p_j|^{-2}<\eta,
+\end{equation}
+where $g(i)$ is the group of $p_i$ and a zero denominator means
+$+\infty$. For every nonzero polynomial $Q$, $C(P,Q)$ has a
+zero. It has a witness unless $Q$ is proportional to $P$.
+In particular, it suffices that the distance between any two
+groups exceed $C\sqrt{\log(2n)}$ for an absolute constant $C$.
+\end{theorem}
+
+There is no upper bound on a group's diameter. The constants
+$\eta,C$ are not made explicit. The method does not address
+general clusters of size four or larger.
+
+\section{The transverse equation}\label{trans}
+For $0\ne S$ with $\deg S<\deg P$, put $H=C(P,S)$ and consider
+\begin{equation}\label{a}
+ A_t=W_P+t\re H+\ii\im H,\qquad 0\le t<\infty.
+\end{equation}
+For $t>0$ this differs from $C(P,P+tS)$ by an
+orientation-preserving scaling of the imaginary coordinate.
+The limit $A_0$ keeps the missing transverse direction.
+
+\begin{lemma}\label{transverse}
+If $1\le \deg P\le3$, then $A_t$ has a witness for every $t\ge0$.
+\end{lemma}
+\begin{proof}
+For a linear polynomial $P$ reduce to $P=z$ by translation and
+normalization. At $t=0$ the unit circle carries a sign-changing
+imaginary coordinate, a nonzero real-linear form. At positive
+$t$ use the same circle for $C(P,P+tS)$, whose restriction there
+winds once. 
+
+For cubics normalize $P$ to be monic, scaling $S$ likewise.
+If the roots of $P$ are at mutual distances at least $4/\sqrt3$,
+\cite[Theorem 1]{Sep} gives a smooth simple closed curve on
+which $W_P=0$, with nonvanishing normal derivative, on which
+$C(P,P+S)=H$ winds once. This works for every $t>0$.
+For $t=0$, choose two points of the curve where $\im H$ has
+opposite strict signs. On a sufficiently thin closed strip along
+an arc between them, the two short ends still have opposite
+strict signs of $\im H$, and the two long sides have opposite
+strict signs of $W_P$. The boundary has winding of absolute
+value one under $A_0$, by straight-line homotopy in strip
+coordinates to the corresponding affine rectangle. This also
+justifies the linear case at $t=0$. The remaining cubic case is
+Lemma~\ref{finite} below.
+
+Here is a direct verification for quadratics, to avoid depending
+on a limiting version of an earlier zero theorem. Translate, rotate
+and normalize so $P=z^2-c$ with $c\ge0$. For $c\le4/3$ use
+Lemma~\ref{finite} with $b=0$ and $\gamma=c$. In chart 1 the
+three columns $R_j$ then read $(2,z,0)$ and in chart 2 they read
+$(0,0,1)$. As the change of basis is invertible, choose the original
+combination of the first two columns to give the desired nonzero
+constant or linear difference and take the third coefficient zero.
+Normalize to the cube boundary by a positive scale. Chart 2 cannot
+provide a witness since its difference is zero and all five segments
+are real-valued there. Chart 1 therefore gives the claim by the
+positive rescalings below.
+
+If $c>4/3$, write $z=x+\ii y$, $r=|z|^2$. Then
+\[
+ W_P=(r-c-2)^2+4cy^2-4c-2.
+\]
+This is positive when $x=0$, as follows by minimizing over $y^2\ge0$.
+Consequently the disk of squared radius $4c+2$ in the coordinates
+$(r-c-2,2\sqrt c\,y)$ lifts to two smooth closed disks in the
+half-planes $\pm x>0$: the computed $x^2$ is positive at their
+coordinate center and cannot vanish in the disk. Each disk contains
+one root in its interior. On either boundary
+$r\ge c+2-\sqrt{4c+2}>1/2$ and
+\[
+ H=P\overline{\alpha U+\beta},\qquad
+ U=z-2\bar z/\bar P,\qquad
+ \re U=x(r+c-1)/(2r-1),\qquad S=\alpha z+\beta.
+\]
+Indeed $|P|^2=4r-2$ there. If $\alpha\ne0$ choose the disk with
+$\re U$ strictly on the opposite side of zero to $\re(-\beta/\alpha)$,
+either if the latter vanishes. The last factor of $H$ then has
+winding zero, as also when $\alpha=0$, and $P$ winds once.
+Thus exactly the same boundary and thin-strip argument applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Lemma~\ref{transverse}]
+Normalize both polynomials to be monic. If $Q\ne P$, take $S=Q-P$
+and $t=1$. For proportional inputs, in every positive degree,
+\[
+ \frac{1}{\pi}\int_{\C} e^{-|w-z|^2}W_P(w)\,dA(w)=|P(z)|^2,
+\]
+where $dA$ is planar area. Indeed Gaussian averaging on polynomials
+is $\exp(\partial_z\partial_{\bar z})$ by the monomial moments,
+and \eqref{cross} applies its inverse to $|P|^2$. At a root of $P$
+this yields zero average against a strictly positive weight. Since $W_P$
+is positive near infinity, it changes sign. The plane minus a
+finite set is connected, so the zero set is infinite.
+\end{proof}
+
+\section{A uniform bound for groups}\label{uniform}
+This part of the argument is independent of how the local witnesses
+are obtained. It works with any fixed upper bound on group sizes
+provided that Lemma~\ref{transverse} holds through that degree.
+
+\subsection*{An exponential gauge}
+On entire functions that are exponentials of linear forms times
+polynomials, continue to use the series \eqref{cross}. For $a\in\C$
+one has
+\begin{equation}\label{gauge}
+ C(e^{az}P,e^{az}Q)(z)
+ =e^{2\re(az)-|a|^2}\, C(P,Q)(z-\bar a).
+\end{equation}
+This follows by expanding the derivatives, or by commuting the
+operators in
+$\exp(-(\partial_z+a)(\partial_{\bar z}+\bar a))$
+on $P\overline Q$. Thus this change of inputs preserves the
+existence of a witness. It will remove the entire linear term
+from the logarithm of a product of distant factors.
+
+We also use the following convergence observation. Suppose
+$F_\nu,G_\nu$ converge locally uniformly to entire limits and satisfy
+\begin{equation}\label{growth}
+ |F_\nu(z)|+|G_\nu(z)|\le C(1+|z|)^m e^{\epsilon_\nu |z|^2},
+ \qquad \epsilon_\nu\longrightarrow0
+\end{equation}
+with fixed $C,m$. Then $C(F_\nu,G_\nu)$ converges locally uniformly
+to the cross series of the limits. Indeed, on a fixed compact set
+use Cauchy estimates on circles of radius $2\sqrt k$ for the
+$k$th derivatives. The bound on the $k$th summand for $k\ge1$ is
+at most a fixed polynomial in $k$ times
+$k!(4k)^{-k}e^{16\epsilon_\nu k}$, times a constant depending on the
+compact set. This is summable uniformly after dropping finitely many
+$\nu$, since $k!\le k^k$.
+
+\subsection*{Locating a nontrivial local difference}
+\begin{proof}[Proof of Theorem~\ref{groups}]
+First consider nonproportional monic inputs of equal degree.
+If there were no absolute $\eta$, there would be examples without
+a witness and with $\mathcal E\to0$, allowing the degrees to vary.
+We suppress the sequence index. Write
+\[
+ \frac{Q}{P}=1+\sum_g R_g,
+\]
+with $R_g$ proper rational and all its poles among the roots in $g$,
+using the corresponding partial fractions. Put
+$d_g(z)=\min_{i\in g}|z-p_i|$ and
+\[
+ T=\max_g\ \sup_{d_g(z)\ge1}|R_g(z)|>0,\qquad r_g=R_g/T.
+\]
+By decay at infinity and the maximum principle a value of modulus
+one is attained by some $r_*$ at distance exactly one from its group.
+Translate a nearest root of this group to $0$, so the corresponding
+point $z_*$ satisfies $|z_*|=1$.
+
+The bounds
+\begin{equation}\label{cauchy}
+ |r_g(z)|\le\frac{6}{d_g(z)},\qquad
+ |r_g(z)-r_g(w)|\le\frac{12|z-w|}{d_g(z)d_g(w)}
+\end{equation}
+hold when the distances in the denominators are at least two.
+Indeed the boundary of the union of the unit pole disks of the
+group has length at most $6\pi$ and $|r_g|\le1$ there. Use the
+exterior Cauchy formula and the difference of its kernels.
+Tangencies can equally be handled by radii decreasing to one
+from above.
+
+For any $z$ choose a nearest root $p_i$. Then
+$|z-p_j|\ge |p_i-p_j|/2$ for every $j$, so
+\begin{equation}\label{packing}
+ \sum_{g\ne g(i)} d_g(z)^{-2}\le4\mathcal E.
+\end{equation}
+For all sufficiently late examples the distances in this sum are
+larger than two. Thus on the complement of all open unit disks,
+\begin{equation}\label{difference}
+ B(z)=r_*(z)+\sum_{g\ne *}\big(r_g(z)-r_g(0)\big)
+ \quad\text{satisfies}\quad
+ |B(z)|\le 3+24\mathcal E|z|.
+\end{equation}
+In fact separate the distinguished group and, if different, the
+group nearest $z$. Apply \eqref{cauchy} and Cauchy--Schwarz to the
+rest, using \eqref{packing} at $z$ and the sharper bound
+$\sum_{g\ne *}d_g(0)^{-2}\le\mathcal E$ at the origin. On every
+fixed compact set the sum in \eqref{difference} excluding $r_*$
+tends uniformly to zero since all other groups escape to infinity.
+
+Pass to a subsequence so the distinguished group has fixed size
+and its roots either stay bounded and converge, or escape to
+infinity. Write $I$ for its bounded roots, including $0$, and
+$p$ for the monic polynomial of their limits. Set
+\[
+ F(z)=\prod_{i\in I}(z-p_i)
+       \prod_{i\notin I}(1-z/p_i)e^{z/p_i},
+ \qquad D(z)=F(z)B(z),
+\]
+where each exponential belongs to its corresponding factor.
+Both functions are entire. Since
+$\sum_{i\notin I}|p_i|^{-2}=o(1)$ and
+$|(1-u)e^u|\le e^{|u|^2/2}$, the first function tends locally
+uniformly to $p$ and satisfies \eqref{growth}. The convergence
+also follows directly by expanding $\log(1-u)+u$ on compact sets.
+The bound \eqref{difference} gives \eqref{growth} for $D$ outside
+the unit disks, with one larger polynomial exponent. It extends to
+their interiors by the maximum principle: each connected component
+has diameter at most six, since distinct groups are separated by
+more than two. Enlarge the constant and double the small exponent
+if needed.
+
+By normal families take $D\to d$ locally uniformly. The limit is
+not identically zero: along a subsequence $z_*\to\zeta$, all bounded
+roots have distance at least one from $\zeta$ in the limit and
+$|D(z_*)|\to |p(\zeta)|$. For fixed $z$ sufficiently far from
+the limiting roots, \eqref{cauchy} implies $d(z)/p(z)=O(1/|z|)$,
+by first passing to the limit and then letting $|z|\to\infty$.
+Hence $d$ is a polynomial of degree strictly less than $\deg p$.
+
+Multiplying the two inputs by the same constant and exponential
+as in \eqref{gauge} has replaced $P,Q$ by
+\[
+ F,\qquad \lambda F+T D,\qquad
+ \lambda=1+\sum_{g\ne *}R_g(0).
+\]
+Multiply the second by a scalar of modulus one so that $\lambda$
+is nonnegative, absorbing this phase in $D$ and passing to another
+subsequence; the conclusions on $d$ persist. If $\lambda/T$ tends
+to a finite $a\ge0$, the cross map divided by $T$ tends locally
+uniformly to $aW_p+C(p,d)$ by \eqref{growth}. This has a witness
+by unequal degrees if $a=0$, and by Lemma~\ref{transverse} if $a>0$.
+If $\lambda/T\to\infty$, divide the real coordinate by $\lambda$
+and the imaginary one by $T$. The limit is
+$W_p+\ii\im C(p,d)$, again with a witness. These cases exhaust
+the possibilities up to subsequences. The witness persists,
+a contradiction. For proportional inputs use the Gaussian average
+in the proof of Theorem~\ref{main}; unequal degrees already have
+a witness at infinity.
+
+Finally, if the intergroup separation is $s$, for a given root
+choose one nearest representative from each other group. These
+representatives have mutual distances at least $s$, and each is
+at distance at least $s$ from the root. Area comparison of disjoint
+disks of radius $s/2$ shows the $k$th smallest distance is at least
+$c s\sqrt k$ for an absolute $c>0$. Allowing at most three roots
+in each group gives $\mathcal E\le C'\log(2n)/s^2$. This proves
+the final assertion.
+\end{proof}
+
+\section{Compactifying the remaining cubics}\label{compactify}
+Both the witness property for $C(P,Q)$ and that for
+\eqref{a} are invariant under a common translation or rotation
+of the variable. Complex conjugation of the coefficients is
+also allowed: it conjugates the outputs at the reflected point.
+Scaling both polynomials of a pair by the same nonzero constant
+multiplies the output by a positive number.
+
+Center a closest pair of roots at the origin and rotate the third
+to $-a$ with $a\ge0$. The roots are $\sqrt\gamma,-\sqrt\gamma,-a$.
+We can assume $\im\gamma\ge0$ by reflection. The parameter set
+we still need satisfies
+\begin{equation}\label{nearest}
+ |\gamma|\le4/3,\qquad
+ a^2\ge 3|\gamma|+2a|\re\sqrt\gamma|.
+\end{equation}
+Indeed the chosen pair has distance $2\sqrt{|\gamma|}$, and the
+second inequality says neither of the two other distances is
+smaller. The upper bound on $|\gamma|$ uses the separated result
+in Lemma~\ref{transverse}.
+
+For $0\le a\le3$ use chart 0:
+\begin{equation}\label{ch0}
+ P=(z^2-\gamma)(z+a),\qquad (R_1,R_2,R_3)=(4,2z,z^2).
+\end{equation}
+For $a\ge3$ write $b=1/a$ and multiply both inputs by $b$.
+Use chart 1:
+\begin{equation}\label{ch1}
+ P=(z^2-\gamma)(1+bz),\qquad
+ (R_1,R_2,R_3)=(2(1+bz),z(1+bz),bz^2).
+\end{equation}
+These are a basis through degree two for $b>0$. Translating the
+variable in chart 1 to $z-1/b$ and multiplying both inputs by $b$
+once more gives chart 2:
+\begin{equation}\label{ch2}
+ \begin{split}
+ P&=z\big((1-bz)^2-b^2\gamma\big),\\
+ (R_1,R_2,R_3)&=(2b^2z,-bz(1-bz),(1-bz)^2).
+ \end{split}
+\end{equation}
+In the last two charts we can use $0\le b\le1/3$ including the
+limiting value 0, dropping the second inequality in \eqref{nearest}
+at $b=0$. A witness in either chart works when $b>0$.
+
+On each coarse tile described below, take any fixed invertible
+complex $3\times3$ matrix $r$ and positive number $M$. Define
+\[
+ T_j=\sum_{\ell=1}^3 r_{j\ell}R_\ell,\qquad
+ S=\sum_{j=1}^3\bar s_jT_j,\qquad
+ W=M W_P,\qquad H=C(P,S)=\sum_{j=1}^3s_j C(P,T_j),
+\]
+where $s$ ranges over the boundary of the real six-cube:
+$\max_j\max\{|\re s_j|,|\im s_j|\}=1$.
+This covers every nonzero difference polynomial up to positive
+scale. The same $s$ is used simultaneously in charts 1 and 2.
+
+Consider the five segments obtained by interpolating between
+the following successive maps:
+\begin{equation}\label{maps}
+ W+\ii\im H,\quad 2W+H,\quad W+H,\quad W+2H,\quad W+4H,\quad H.
+\end{equation}
+Up to positive rescalings of the real and imaginary coordinates,
+these cover $W+\tau\re H+\ii\im H$ for all $\tau\ge0$.
+For instance on the first segment, at interpolation fraction $v$,
+the real part is $(1+v)W+v\re H$ and the imaginary part is
+$\im H$, giving $\tau=v/(1+v)$. The subsequent intervals for
+$\tau$ are $[1/2,1],[1,2],[2,4],[4,\infty)$.
+Positive changes of $M$ or the size of $S$ merely change this
+parametrization and the scales of the target coordinates.
+
+\begin{lemma}[Finite verification]\label{finite}
+For all the stated shape parameters, every map in the five
+segments \eqref{maps} has a witness, in chart 0 for $0\le a\le3$
+and in at least one of charts 1 and 2 for $0\le b\le1/3$.
+Here $r,M$ are chosen as in the calculation below.
+\end{lemma}
+
+By the parametrization just given this proves the remaining case
+in Lemma~\ref{transverse}. We detail the verification, including
+the uniform bounds on grid edges. We need not approximate the
+locations or multiplicities of any zeros.
+
+\section{Angular lifts}\label{lifts}
+The following argument is the integer angular test of \cite{RC}.
+Take the eight integer normals to open half-planes through zero,
+\[
+ (1,0),\ (1,1),\ (0,1),\ (-1,1)
+\]
+and their negatives in the same order, numbered from 0 to 7.
+At each grid vertex attach the list of indices for which the scalar
+product is strictly positive, uniformly over a parameter box and
+one segment. We require the following additional property:
+an edge whose ends carry a common index is entirely in its open
+half-plane. Section~\ref{edges} gives the test guaranteeing this.
+Incomplete lists are allowed.
+
+Join neighboring vertices if they share an index. At vertex $v$
+choose its least index $j_v$, and on a joined edge $vw$ the least
+common index $k$. Write $[b-a]_8$ for the representative in
+$[-4,3]$ modulo eight. Assign the oriented increment
+\[
+ [k-j_v]_8+[j_w-k]_8.
+\]
+Since the normals of intersecting open half-planes are not opposite,
+each summand has absolute value less than four. If the increments
+are inconsistent as differences of integer vertex labels, there is a
+closed walk of nonzero sum. Its image has winding equal to that sum
+divided by eight. Indeed each index fixes a lift of the argument to
+an interval of radius $\pi/2$ about the corresponding normal angle.
+At changes of index one uses the unique compatible translate by
+$2\pi\mathbb Z$; the changes of the lifted normal angles are exactly
+the above summands times $\pi/4$. A closed walk can change the chosen
+argument by a nonzero multiple of $2\pi$ only through this total shift.
+The routine \texttt{loop} tests this by breadth-first search.
+
+\section{Uniform control of edges and parameter boxes}\label{edges}
+The verification source is \texttt{allcubics.cpp}. We describe the
+calculation in terms of scalar arithmetic, including the integer
+reserves that permit most of the tests to use small integers.
+
+\subsection*{Bernstein controls}
+On any of the three charts write $P=P_0-\gamma D_0$,
+where $P_0$ is the input at $\gamma=0$, so $D_0$ is respectively
+$z+a$, $1+bz$ or $b^2z$. On a tile the parameter $a$ or $b$
+has interval $[n/d,(n+1)/d]$; use
+\[
+ \frac{n+(n+1)v}{d(1+v)},\qquad 0\le v\le\infty.
+\]
+Use $z=(Z_0+sZ_1)/(D(1+s))$ on a grid edge of denominator $D$
+with Gaussian integer vertex numerators $Z_0,Z_1$, $0\le s\le\infty$.
+Here $s$ is an edge variable, distinct from the components $s_j$
+of the coefficient vector. The routine \texttt{Patch} computes
+the nine columns, numbered from zero,
+\[
+ \left(W_{P_0},\ C(D_0,P_0),\ W_{D_0},\
+       (C(P_0,R_j))_{j=1}^3,\ (C(D_0,R_j))_{j=1}^3\right).
+\]
+Let $g_{rk}$ be the vector of coefficients of $s^rv^k$ after
+clearing $d^4(1+v)^4D^6(1+s)^6$, $0\le r\le6$, $0\le k\le4$.
+Indeed \texttt{Patch} first clears $d^2(1+v)^2$ in the five inputs.
+The coefficient for $z^{i-j}\bar z^{h-j}$ in $C(z^i,z^h)$ is
+$(-1)^j j!\binom ij\binom hj$. Spatial substitution multiplies six
+linear forms, using $D(1+s)$ for each missing degree.
+The normalized controls $g_{rk}/w_{rk}$ with
+$w_{rk}=\binom6r\binom4k$ combine with nonnegative weights summing
+to one to give the original columns times $d^4D^6$.
+This includes the endpoints at infinity.
+
+At a corner $\gamma=G/q$ of the square
+\[
+ \frac{[x,x+1]+\ii[y,y+1]}q,
+\]
+apply the real-linear map $\mathcal N_G$ to a vector $u$ of nine
+controls, giving
+\begin{align*}
+ u'_0&=M\big(q^2u_0-2q\re(G u_1)+|G|^2u_2\big),\\
+ u'_j&=q\sum_{\ell=1}^3\bar r_{j\ell}
+                 \big(q u_{2+\ell}-G u_{5+\ell}\big),
+                    \qquad 1\le j\le3 .
+\end{align*}
+These are the controls of $W$ and $C(P,T_j)$ with an additional
+common factor $q^2$. In particular $u'_0$ is real. The corner
+identity extends to all $\gamma$ by bilinear interpolation except
+for the squared-modulus term. The bilinear interpolant of
+$|q\gamma|^2$ exceeds its actual value by at most $1/2$, from the
+two one-dimensional errors $t(1-t)\le1/4$.
+
+\subsection*{From the eight corners at a vertex to an entire edge}
+For each $r,k$ form
+\begin{align*}
+ b_{rk}={}&24g_{rk}-w_{rk}\big((6-r)(4-k)g_{00}
+           +(6-r)k g_{04}\\
+         &\hspace{39mm}{}+r(4-k)g_{60}+rk g_{64}\big).
+\end{align*}
+Dividing by $24w_{rk}$ gives the departure of the normalized
+control from bilinear interpolation at fractions $r/6,k/4$
+of the four edge and parameter corners. For each $G$ put
+$u'=\mathcal N_G(b_{rk})$. At both vertices reserve the maxima
+$E_W,E_H$, over all incident edges and all $r,k$, of respectively
+\begin{equation}\label{reserves}
+ \left\lceil\frac{|u'_0|+12M|(g_{rk})_2|}{24w_{rk}}\right\rceil,
+ \qquad
+ \left\lceil\frac{2\sum_{j=1}^3
+           \max(|\re u'_j|,|\im u'_j|)}{24w_{rk}}\right\rceil .
+\end{equation}
+These are computed separately for each $\gamma$ corner.
+The extra term in the first numerator covers precisely the bound
+$1/2$ for squared-modulus interpolation. The second estimate covers
+any one of the eight projections of $H$ or $\ii\im H$ for every
+admissible coefficient vector. Indeed, for $c=a+\ii b$ and complex
+$s_j$ with both coordinates in $[-1,1]$, each such projection of
+$s_jc$ is bounded in absolute value by $2\max(|a|,|b|)$, using
+$|a+b|+|a-b|=2\max(|a|,|b|)$ for the diagonal projections.
+
+Consider an endpoint in \eqref{maps} with multipliers $l,m$ of
+$W$ and $H$ (or of $W$ and $\ii\im H$). Require strict positivity
+of the scalar projection at both spatial vertices, both parameter
+ends and all four $\gamma$ corners, with a margin exceeding
+$l E_W+m E_H$ at each of these tests. The bounds
+\eqref{reserves} then give strict positivity for every normalized
+control by taking convex combinations: the edge and parameter
+corner errors are bounded for each $G$, and the additional
+squared-modulus allowance holds at every $G$ and hence after
+bilinear interpolation. Positivity thus holds over the entire
+edge for all parameters. Testing two successive endpoints covers
+their entire segment by convexity. An imaginary-axis projection
+can instead be tested just on $\im H$, since its multiplier at all
+endpoints is strictly positive.
+
+\subsection*{Compression and the coefficient cube}
+At one spatial vertex and one of its eight choices of parameter end
+and square corner let $t_0,t_1,t_2,t_3$ be the four controls given
+by $\mathcal N_G$ there. Put $R=U=4096$ and
+\[
+ f=\left\lceil\frac{\max(1,\max_j(|\re t_j|+|\im t_j|))}{R}
+                  \right\rceil .
+\]
+Truncate each component of $t_j/f$ toward zero. On these truncated
+coefficients the reserves replacing $E_W,E_H$ are
+\[
+ e=\lceil E_W/f\rceil+1,\qquad h=\lceil E_H/f\rceil+12.
+\]
+The added units account for one real truncation in $W$ and
+up to two per real coordinate of $s$ in $H$. If either reserve
+exceeds $7R$, the code makes all values zero at this corner, so
+no strict test can succeed. Such omissions are harmless.
+
+For a box of coefficient vectors write its six coordinate centers
+and radii as $m_j/U,d_j/U$. The minimum times $U$ of a real affine
+functional of these coordinates with coefficients $a_0,\ldots,a_6$
+is exactly
+\[
+ U a_0+\sum_{j=1}^6(a_jm_j-|a_j|d_j).
+\]
+The routine \texttt{Site::mask} tests this against the corresponding
+multiple $U(l e+m h)$, in parallel for the eight corners. For
+example a truncated complex column $a+\ii b$ contributes real
+coefficients $(a,-b)$ and imaginary coefficients $(b,a)$ on
+the two corresponding coordinates. The diagonal projections
+thus have absolute coefficients $(|a+b|,|b-a|)$ or this pair
+swapped. This accounts for the paired integer multiplications
+and shuffles. A bit is retained only for strict success on the
+whole segment, giving exactly the sufficient condition for
+a common index on an edge.
+
+\section{Traversal and arithmetic bounds}\label{run}
+The program uses no sampled roots or floating-point inequalities.
+The coarse tiles have identifiers $0\le i<512$. Write
+\[
+ i=32k+4(x+4)+y,\qquad -4\le x\le3,\quad 0\le y\le3.
+\]
+Start with $q=3$ and the square above. For $0\le k<12$ use
+chart 0 with $n=k,d=4$; for $12\le k<16$ use both far charts
+with $n=k-12,d=12$. This covers the required range.
+
+\subsection*{Pruning by the nearest pair}
+Let $g=(x+{\bf1}_{x<0})^2+y^2$ and
+$F(j)=\lfloor1024\sqrt j\rfloor$, computed by integer comparisons.
+The square has minimum modulus $\sqrt g/q$, so discard if
+$9g>16q^2$. Otherwise take an upper bound $A=V/E$ for $a$, using
+$(V,E)=(n+1,d)$ or $(d,n)$ respectively, and omit the following
+test if $E=0$. It is necessary that
+\[
+ A^2-3|\gamma|\ge 2A|\re\sqrt\gamma|,
+\]
+since the quadratic in $a$ in \eqref{nearest} is nonnegative
+above its larger root. Use the bounds
+\[
+ |\gamma|\ge F(g)/(1024q),\quad
+ 2|\re\sqrt\gamma|^2=|\gamma|+\re\gamma
+      \ge B/(1024q),\quad B=F(x^2+y^2)+1024x.
+\]
+The last inequality uses monotonicity of
+$\sqrt{u^2+v^2}+u$ in both coordinates for $v\ge0$.
+Thus the routine \texttt{keep} can safely reject a tile unless,
+with $Z=1024V^2q-3E^2F(g)$,
+\[
+ Z\ge0,\qquad Z^2\ge 2V^2E^2 B\cdot 1024q .
+\]
+These tests need not identify every impossible tile.
+
+\subsection*{Subdivisions}
+On a retained coarse tile the matrix $r$ and scale $M$ are given
+by \texttt{Param::make}. These choices affect efficiency only.
+The code checks the integer determinant is nonzero and every
+entry has sum of absolute components less than $128$; $M$ is $26$
+or $32$. All descendants retain the same basis and scale.
+Start on all twelve facets of the coefficient cube and bisect
+the first longest coordinate at each subdivision, carrying only
+the segments not yet certified. At depth 14, for each unresolved
+box halve all three shape intervals ($a$ or $b$, and the two
+coordinates of $\gamma$), apply \texttt{keep} on each child and
+resume on the retained children. Repeat at depth 19, then stop
+at depth 23. Thus there are three levels of shape tiles.
+Tests occur at even depths from six onward, and also at 19 and 23.
+The first test on a refined tile includes its starting depth.
+All coordinates remain exact multiples of $1/U$: the radii are
+halved cyclically among the five free coordinates.
+
+The spatial grids use $D=4,5,7,9$ at depths $6$--$10$, $11$--$14$,
+$15$--$20$, $21$--$23$, respectively. Put $N=LD+1$, with
+$L=6$ on the far charts and $L=7$ on chart 0, increased there
+to $8$ if $4n>9d$. The two grid coordinates before division by
+$D$ range over $j-\lfloor N/2\rfloor$, $0\le j<N$, with a
+horizontal offset $-\lfloor(2n+1)D/(6d)\rfloor$ in chart 0.
+The graph uses horizontal and vertical unit steps in the numerators.
+Different segments can be certified by different grids and charts.
+
+\subsection*{Integer sizes}
+Use signed 128-bit arithmetic for the cleared polynomials and
+reserves. For a complex integer use the sum of absolute components
+as its norm. The run has $d\le48$, $q\le12$, $|G|_1\le32$
+and spatial numerator norms below $96$. In each of the three
+charts the sum of absolute coefficients in each input cleared
+by $d^2(1+v)^2$ is at most $16d^2$ by inspection. Before spatial
+substitution the corresponding bound on each of the nine cross
+columns is
+\[
+ 34(16d^2)^2<2^{38},
+ \qquad \sum_{j=0}^3 j!\binom3j^2=34 .
+\]
+Each monomial contributes spatial coefficients bounded by
+$20\cdot96^6<2^{44}$. Hence each raw control is below $2^{82}$
+and the numerators $b_{rk}$ below $2^{94}$, since
+$24(1+\max w_{rk})=2904$. The maximum row sum bound for
+$\mathcal N_G$ is less than $2^{18}$:
+use $32(12+32)^2$ and $3\cdot128\cdot12(12+32)$.
+Consequently the normalized errors and all their intermediate
+numerators are below $2^{120}$. The determinant and the pruning
+tests are smaller still.
+
+Truncated complex columns have norm at most $R$. The reserves
+are at most $7R=28672$ when stored, within signed 16 bits.
+Every signed 32-bit test is safe: $|m_j|+d_j\le U$,
+and even the largest threshold with four times the column
+radii and five reserve contributions is bounded by
+$(4\cdot6+5\cdot7)RU<10^9$. The paired products themselves
+are smaller. The graph labels start at $10^6$ and change by
+at most six per tree step, with $N^2\le73^2$ vertices.
+Thus the unvisited marker zero cannot be confused with a lift.
+
+\subsection*{Replay}
+Use GNU C++20 on x86-64 with AVX2, 64-bit \texttt{unsigned long}
+and assertions enabled. The AVX operations act on integer data;
+the sign-mask instruction extracts comparison bits.
+\begin{verbatim}
+g++ -std=c++20 -O3 -mavx2 allcubics.cpp -o allcubics
+./allcubics 0 512
+\end{verbatim}
+The optional arguments are a half-open range of coarse identifiers.
+Every retained identifier is followed by three counts of the form
+\texttt{tiles/nodes/remaining}, one per level of the shape
+subdivision. A node is a call to \texttt{Job::run}. An unresolved
+leaf is handed to the next shape subdivision, or reported as
+\texttt{pending} at the final level.
+
+There are $253$ retained coarse identifiers. Summing the counts
+over them at each level gives
+\begin{verbatim}
+253/9628914/667298   1443/7696019/2969   758/24174/0
+\end{verbatim}
+There are $17\,349\,107$ nodes altogether. The final line is
+\begin{verbatim}
+range 0 512 pending 0
+\end{verbatim}
+Thus all surviving parameter boxes are covered. This completes
+the finite verification of Lemma~\ref{finite}.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{ACDP}
+L. D. Abreu, U. Chabaud, N. Costa Dias and J. N. Prata,
+\emph{Inverse problems for the zeros of the Wigner function},
+\href{https://arxiv.org/abs/2504.20324}{arXiv:2504.20324}.
+\bibitem{CW}
+E. Choudhary, \emph{Winding and zeros for cubic Hermite pairs and separated
+root clusters}, 2026, \href{https://github.com/evch40/Math-Research/blob/main/cubic-windows/CubicWindows.pdf}{research manuscript}.
+\bibitem{HW}
+E. Choudhary, \emph{Zeros of Hermite-window spectrograms and higher
+Landau levels}, 2026, \href{https://github.com/evch40/Math-Research/blob/main/hermite-windows/HermiteWindows.pdf}{research manuscript}.
+\bibitem{RC}
+E. Choudhary, \emph{Cross-Wigner zeros near the cubic discriminant},
+2026, \href{https://github.com/evch40/Math-Research/blob/6959d7a88d9f1f5c66228422cc8774f331bc152f/repeated-cubics/Repeated.pdf}{research manuscript}.
+\bibitem{Sep}
+E. Choudhary, \emph{Nodal ovals and residue dominance for cubic Hermite sums},
+2026, \href{https://github.com/evch40/Math-Research/blob/a194f67dfecfc4fc8590ad7c71fa0f4333e23bd8/separated-cubics/Separated.pdf}{research manuscript}.
+\bibitem{GJM}
+K. Gr\"ochenig, P. Jaming and E. Malinnikova,
+\href{https://doi.org/10.1007/s13163-019-00335-w}{\emph{Zeros of the
+Wigner distribution and the short-time Fourier transform}},
+Rev. Mat. Complut. \textbf{33} (2020), 723--744.
+\end{thebibliography}
+\end{document}

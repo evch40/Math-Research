@@ -157,6 +157,8 @@ Every nonzero square-integrable signal on the line has a short-time Fourier zero
 
 [Nodal ovals and residue dominance (PDF)](separated-cubics/Separated.pdf) · [Exact integer checker and Lean inequalities](separated-cubics/). If all three roots are pairwise at least $4/\sqrt 3$ apart, each is surrounded by a smooth Wigner zero oval. On these curves one residue term dominates the others, giving at least two distinct cross-Wigner zeros against every nonproportional cubic partner. The sharp separation threshold for exactly three nodal ovals and no other zeros is $162^{1/6}$.
 
+[Cross-Wigner zeros for arbitrary cubic pairs (PDF)](all-cubics/AllCubics.pdf) · [Integer checker, transcript and supporting Lean lemmas](all-cubics/). Any two finite Hermite sums of highest index three have a cross-Wigner zero, with at least two distinct zeros for nonproportional inputs. This settles [Gröchenig, Jaming and Malinnikova, Introduction (iv)](https://doi.org/10.1007/s13163-019-00335-w) through highest index three. In any degree $n$ it suffices that the roots of one input split into groups of at most three separated by $C\sqrt{\log(2n)}$ for a sufficiently large absolute constant. The proof is computer-assisted; general equal degrees above three remain open.
+
 ## [Two binary homodyne settings for quantum non-Gaussianity](two-bins/)
 
 Every finite-energy non-Gaussian pure state of finitely many modes admits a strict witness against all Gaussian mixtures, with no energy bound on the alternatives. Two target-dependent conjugate settings suffice, with one deterministic bit per joint outcome. One setting cannot give a positive margin, and no fixed conjugate pair works for all inputs.

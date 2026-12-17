@@ -1,0 +1,958 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\title[Four currents tolerate order $1/n$ variation]{Four perimeter currents tolerate order $1/n$ hidden variation in locating two faulty resistors}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+In a square $n$ by $n$ grid, intact conductances may differ arbitrarily
+from one by up to $c/n$. Identify up to two bonds with conductance
+losses above a fixed positive fraction, from calibrated boundary
+measurements of the same specimen before and after damage.
+We give four fixed perimeter currents attaining the uniform grid's
+optimal order $n^{-5}$ of worst-case voltage accuracy for a fixed
+nontrivial interval of losses. The result is uniform as this interval
+shrinks, reaching the optimal order $n^{-4}$ for a known loss.
+With affine currents alone the tolerable
+manufacturing variation for a fixed nontrivial interval is only of order $n^{-3}$.
+For parallel faults a centred rank-one identity extracts their
+unweighted midpoint sum. For perpendicular faults an intact calibration
+removes the logarithmic loss of a pointwise gradient bound. It uses
+a cancellation of a complex pair of singular dipoles and a coded
+combination of quadratic and cubic nominal voltages. A fixed change
+of drive basis also allows a different unknown gain on each scan.
+\end{abstract}
+\maketitle
+
+\section{Setup and result}
+Use the nearest-neighbour grid on the $n$ by $n$ cell centres of
+$(-1/2,1/2)^2$ with mesh size $h=1/n$ and coordinates $X,Y$.
+The nominal conductance of each edge is one; the actual intact value
+is $c_e=1+d_e$ with $|d_e|\le T$. The $d_e$ are unknown and fixed
+throughout. At inspection at most two bonds, forming the support $S$,
+have changed to $(1-\tau_e)c_e$ with $\tau_e\in[\ell,u]$
+for fixed $\ell>0$ and any $\ell\le u\le 1$.
+The upper endpoint can depend on $n$. The remaining grid must be connected.
+We seek the support including health, not the exact losses.
+
+A scan applies a calibrated perimeter current of zero sum and
+$\ell^1$ norm at most two, and records the perimeter voltages
+with arbitrary common offset and additive errors of magnitude
+at most $\eta$ on each site. Voltage gain is calibrated.
+Only ideal voltage sensing is considered, without contact drops
+or unknown applied currents. The sign convention is that a positive
+input current increases potential.
+
+Write $L$ for the nominal unit Laplacian, $Z=X+\ii Y$ and
+\[
+ \Phi_0=Z,\qquad \Phi_1=Z^2/2,\qquad
+ \Phi_2=Z^3/3-h^2\bar Z/12,\qquad U=\Phi_1+\kappa\Re\Phi_2,
+ \qquad \kappa=1/8 .
+\]
+For any field $F$, driving or sensing with $F$ means using
+the balanced weighting $LF$. Use real and imaginary parts separately.
+The harmonicity of these fields on the interior is immediate; their
+perimeter weights are $O(h)$, hence have bounded absolute sum.
+Fixed normalizing divisors to meet the current budget are understood.
+
+Set $H=\min\{n,(1-\ell/u)^{-2}\}$, with $H=n$ when $u=\ell$.
+\begin{theorem}\label{main}
+For all large $n$, the four real currents given by
+\[
+              X,\quad Y,\quad \Re U,\quad \Im U
+\]
+on the intact and inspected grid suffice for exact support recovery
+whenever $T\le c h$ and $\eta\le c H h^5$, for a sufficiently small
+$c>0$ depending only on $\ell$. The inspection data need only be
+sensed with $\Phi_0,\Phi_1,\Phi_2$ on each drive. Using just these
+same summaries of the intact data also suffices at
+$T\le c h/\log n$. For the larger tolerance the intact perimeter
+records are retained for digital recalibration.
+\end{theorem}
+
+We count current patterns, not individual perimeter contacts. The
+protocol is four scans at each stage; no adaptive current is used.
+The voltage accuracy of order $H h^5$ is already necessary in the worst case
+at $T=0$ even allowing arbitrary perimeter currents and all
+voltage taps~\cite[Theorem 3.1]{Severity}. For fixed
+$\ell<u$, with \emph{affine} currents $L(aX+bY)$ the admissible
+tolerance at that accuracy is only of order $h^3$, even with
+exact intact data and arbitrary
+numbers of scans~\cite{Twin}. Thus the two extra nonaffine
+patterns change the tolerable variation by a factor of order
+$n^2$ compared with affine excitation. We do not claim that
+four is the smallest number of patterns.
+
+The approach is a finite-grid comparison, not a continuum inverse
+conductivity reconstruction. We use the nominal Green estimates
+of~\cite{Boundary}, a local gradient cancellation as in~\cite{Hidden},
+and low-order moments. Related resolution guarantees for uncertain
+conductivities in tomography appear in~\cite{HU}.
+The issue here is that knowing a small number of distorted moments
+to absolute error $O(T)$ does not by itself distinguish a close
+pair. We use differences between two nearby dipoles to control
+a secant, and retain absolute intact data to separate the two
+orientations.
+
+\section{Response and error bounds}
+Orient the edges right and up; their incidence columns $B_e$ are
+positive at the larger coordinate. Write $B$ for the matrix of
+columns, $D_0=\diag(d_e)$, $L_c=B(I+D_0)B^\top$ and
+\[
+ G=L^+,\quad G_c=L_c^+,\quad P=B^\top G B,\quad
+ P^c=B^\top G_c B,\quad
+ A=\left(\diag\big(1/(c_e\tau_e)\big)_{e\in S}
+                         -P^c_{S,S}\right)^{-1}.
+\]
+The superscript $+$ denotes inversion on mean-zero vectors
+and zero on constants. By the Schur complement and connectivity,
+$A$ is positive definite when $S$ is nonempty, and
+$A\succeq(1-T)\ell I$. For a field $F$ set
+\[
+ p(F)=h^{-1}B^\top G LF=h^{-1}B^\top F,\quad
+ p^c(F)=h^{-1}B^\top G_c LF=(I+PD_0)^{-1}p(F).
+\]
+By the inverse update formula the voltage change at inspection
+on weighting $LF$ for the drive $LK$, multiplied by $h^{-2}$, is
+\begin{equation}\label{m}
+       M(F,K)=p^c(F)_S^\top A p^c(K)_S .
+\end{equation}
+Use complex bilinear extension, not conjugate transpose.
+The entries with $K=Z,U$ or their conjugates and $F=\Phi_j$
+or their conjugates are thus known up to $O(\eta h^{-2})$.
+We also use intact readings relative to nominal, without
+the factor $h^{-2}$:
+\begin{equation}\label{B}
+ \cB(F,K)=(LF)^\top(G-G_c)LK
+            =h^2\sum_f d_f p(F)_f p^c(K)_f.
+\end{equation}
+For any interior-harmonic $F$ this incurs error $O(\eta\|LF\|_1)$
+on a fixed, bounded combination $K$ of the four drives.
+Offsets do not affect either quantity.
+
+To prove a sufficiently small constant suffices, we work along
+arbitrary sequences
+\[
+                         T=o(h),\qquad \eta=o(H h^5)
+\]
+and prove eventual exact recovery. This implies the uniform statement
+by contradiction, taking constants tending to zero and an unbounded
+sequence of grid sizes. All constants below may depend on $\ell$.
+
+Let $z_e$ denote the complex midpoint of edge $e$ and $\sigma_e=1$
+or $\ii$ according to its orientation. Direct differencing gives
+$p(\Phi_j)_e=\sigma_e z_e^j$ for $0\le j\le2$. For
+$Q(z)=\sum_{j=0}^2q_j z^j$ put $\Phi[Q]=\sum_j q_j\Phi_j$.
+Write $C_e=p^c(Z)_e$. Uniformly for bounded coefficients,
+\begin{align}
+       C_e&=\sigma_e+O(T\log n),                    \label{C}\\
+       p^c(\Phi[Q])_e&=C_e Q(z_e)+O(T).             \label{grad}
+\end{align}
+Indeed, by~\cite[Lemma 2.1]{Boundary},
+$|P_{ef}|\lesssim(1+|z_e-z_f|/h)^{-2}$. Hence absolute row sums
+are $O(\log n)$ and the inverse of $I+PD_0$ differs from the identity
+by $O(T\log n)$ in maximum row-sum norm. With $J=\diag(Q(z_e))$,
+$JP-PJ$ has bounded absolute row sums by the Lipschitz bound and
+summation over rings. Applying $(I+PD_0)^{-1}$ to
+$(JP-PJ)D_0 p^c(Z)$ gives the difference in~\eqref{grad}.
+Also $P^c=P+O(T)$ in operator norm since $P$ is an orthogonal
+projection and $P^c=(I+PD_0)^{-1}P$.
+
+\subsection{Orientation test}
+Put $V=(p^c(X)_S,p^c(Y)_S)$ and let $M_0=V^\top A V$,
+observable by the two affine currents. A mixed support, ordered
+horizontal first, has $V=I+O(T\log n)$ and
+$\lambda_{\min}(M_0)\ge\ell/2$ for large $n$.
+A parallel pair has $A=O(1)$. In fact $\rho_i=P_{ii}\le3/4$
+by a square detour, and
+$|P_{12}|\le5(1-\rho_i)/6$ for each edge $i$ in such a pair
+by the five-edge detour of~\cite[Section 2]{Severity}.
+Thus the diagonal of $A^{-1}$ exceeds the absolute off-diagonal
+by a fixed amount; the single-edge case is immediate.
+In a nonempty single orientation one diagonal of $M_0$ is therefore
+at least $\ell/2$ and the other is $o(1)$.
+Against the threshold $\ell/4$ on the smaller eigenvalue, then
+on the diagonals, these tests distinguish mixed, horizontal, vertical
+and healthy supports with the stated errors.
+
+\section{Parallel supports}
+In this section $\sigma$ is the common orientation. Let
+$x_i=p^c(\Phi_1)_i/C_i$, $y_i=p^c(\Phi_2)_i/C_i$ and
+$u_i=p^c(U)_i/C_i$ on the support.
+Then $x_i=z_i+O(T)$ and $y_i=z_i^2+O(T)$.
+On a pair put $D=|z_1-z_2|\ge h$.
+
+\begin{lemma}[Secant estimate]\label{sec}
+For a parallel pair,
+\[
+ \frac{y_1-y_2}{x_1-x_2}=z_1+z_2+O(T),
+ \qquad |u_1-u_2|\asymp D .
+\]
+\end{lemma}
+\begin{proof}
+The third-difference Green bound of~\cite[Lemma 2.1]{Boundary}
+gives, by telescoping along a lattice path,
+\[
+  |P_{1f}-P_{2f}|\lesssim h^2D/r^3
+       \quad(r=|z_f-z_1|\ge 4D).
+\]
+The absolute sum of these differences in that region is bounded.
+In the near region absolute row sums are $O(\log(2D/h))$.
+This gives $C_1-C_2=O(T\log(2D/h))=o(D)$
+by the equation $p^c=p-PD_0 p^c$ and equality of the orientations.
+
+Take $Q(z)=(z-z_1)(z-z_2)$. The two entries $p^c(\Phi[Q])_i$
+are $O(T)$ by~\eqref{grad}. Their difference is
+$-\sum_f(P_{1f}-P_{2f})d_f p^c(\Phi[Q])_f$.
+In the far region the last factor is $O(r^2+T)$, giving
+$O(TD+T^2)$ after summation.
+In the near region it is $O(D|z_f-z_i|+T)$ when estimating row $i$,
+giving $O(T D^2+T^2\log(2D/h))=O(TD)$.
+Dividing the two entries by $C_i$ preserves this difference bound,
+since the extra error is $O(T^2\log(2D/h))$.
+This gives the ratio on expanding $Q$ and using
+$|x_1-x_2|=(1+o(1))D$.
+Finally $u_i=x_i+\kappa\Re(C_i y_i)/C_i$.
+The absolute difference of the correction terms is at most
+$\kappa(\sqrt2+o(1))D$ by the bound just proved and
+$C_1-C_2=o(D)$. This proves the second assertion.
+\end{proof}
+
+\subsection{Centre and displacement}
+Let $A'=\diag(C_i/\sigma)\,A\,\diag(C_i/\sigma)$,
+$s=M(Z,Z)/\sigma^2=\one^\top A'\one$, and $w=A'\one$.
+Thus $|s|\asymp1$ and $A'=A+o(1)$. Put
+\[
+ \mu=\frac{M(Z,\Phi_1)}{M(Z,Z)}=\frac{w^\top x}{s},\qquad
+ \cC(F,K)=\frac{M(F,K)}{M(Z,Z)}
+ -\frac{M(Z,F)M(Z,K)}{M(Z,Z)^2}.
+\]
+All covariances used with $U$ are measured to $o(Hh^3)$
+by~\eqref{m}. On a singleton they vanish and $\mu=x_1$
+identifies the midpoint by rounding. On two points, for
+$f_i=p^c(F)_i/C_i$, $k_i=p^c(K)_i/C_i$,
+\begin{equation}\label{rankone}
+          \cC(F,K)=\frac{\det A'}{s^2}(f_1-f_2)(k_1-k_2).
+\end{equation}
+This follows by multiplying out. Since $|\det A'|\asymp 1$,
+$|\cC(U,U)|\asymp D^2$, so a threshold $10^{-5}\ell^2 h^2$ separates
+the cases since the measurement errors are $o(h^2)$.
+Indeed $|\det A'|\ge\ell^2/2$, $|s|\le50$ by the detour bound
+on the nominal inverse, and $|u_1-u_2|\ge D/2$ for large $n$. Moreover
+\begin{align}
+  \frac{\cC(U,\Phi_2)}{\cC(U,\Phi_1)}&=z_1+z_2+O(T),\label{centre}\\
+  V_*:=\frac{\cC(U,\Phi_1)^2}{\cC(U,U)}
+                 &=\frac{\det A'}{s^2}(x_1-x_2)^2. \label{V}
+\end{align}
+The first ratio has measurement error $o(Hh^3/D^2)$.
+The second has error $o(Hh^3)$ and modulus comparable to $D^2$.
+This rank-one calculation avoids having to synthesize the missing
+purely quadratic drive.
+
+Put $m=(z_1+z_2)/2$, $d=z_1-z_2$.
+We claim the measured quantities, denoted by hats, satisfy
+\begin{equation}\label{test}
+  \frac{d^2}{4}-(\widehat\mu-m)^2-
+             \widehat V_*(1+\widehat s P_{12})=o(hD).
+\end{equation}
+Indeed $w_1 w_2=\det A'+s A'_{12}$ and
+$A'_{12}/\det A'=P^c_{12}\sigma^2/(C_1 C_2)$.
+Apply the weighted-mean identity to $\mu$ with the $x_i$,
+using $x_i-z_i=O(T)$ to replace $x_i$ by $z_i$ at cost $O(TD)$.
+Replace $P^c_{12}\sigma^2/(C_1 C_2)$ by $P_{12}$ at additional
+cost $O(D^2 T+h^2 T\log n)$ by the Green bound.
+These errors are $o(hD)$, as are the measurement errors.
+
+The decoder imposes a compatibility check as well. For each
+candidate pair define the compact set of nominal triples
+\[
+ \mathcal A=\left\{\left(s_0,\frac{\det A_0}{s_0^2},
+             \frac{(A_0\one)_1-(A_0\one)_2}{2s_0}\right)
+    :\tau_i\in[\ell,u]\right\},
+ \quad A_0=(\diag(1/\tau_i)-P_{S,S})^{-1},\
+ s_0=\one^\top A_0\one .
+\]
+Let $\widehat z_\Sigma$ be the measured ratio in~\eqref{centre}.
+Minimize, with $d,D,m$ from the candidate in a consistent ordering,
+\begin{align*}
+ &\frac{|d^2/4-(\widehat\mu-m)^2-\widehat V_*(1+\widehat s P_{12})|}{hD}
+   +\frac{|\widehat z_\Sigma-2m|}{h(1+Hh^2/D^2)}\\
+ &\hspace{6mm}+\min\{D/h,\sqrt n\}
+ \operatorname{dist}\left(
+     \left(\widehat s,\widehat V_*/d^2,(\widehat\mu-m)/d\right),
+                       \mathcal A\right).
+\end{align*}
+The true score tends to zero by~\eqref{test},~\eqref{centre}
+and~\eqref{V}. In detail, $A'=A_0+O(T\log n)$, $x_i-z_i=O(T)$,
+so the distance in the third term is
+$O(T\log n+T/D)+o(Hh^3/D^2)$; multiplication by the displayed
+minimum gives $o(1)$ since $D\ge h$ and $Hh\le1$.
+Approximating the loss range to mesh $h$ also works by uniform
+boundedness of the nominal inverses.
+
+Suppose a second pair with displacement $d'$ could have score
+tending to zero. Then $|d'|\asymp D$ by the second nominal entry,
+which is bounded above and away from zero. If $D^2\gtrsim Hh^2$,
+the two candidate midpoint sums differ by $o(h)$ and hence agree
+exactly. In this case consider unbounded or bounded $D/h$ after
+taking a subsequence; the remaining regime
+$D^2=o(Hh^2)$ is addressed separately in Section~\ref{narrow}.
+For $D/h\to\infty$ the two tests imply
+$|(d')^2-d^2|=O(h^2)+o(hD)=o(hD)$ by the Green bound.
+One of $|d'-d|,|d'+d|$ is at least $D$, and any nonzero one is
+at least $h$. Thus the pair must be the same.
+
+\subsection{Ruling out a lattice ambiguity}
+For bounded $D/h$, pass to a subsequence with fixed lattice
+displacements and convergent entries in the two sets of nominal
+triples. In particular $\widehat V_*/d^2$ and
+$\widehat V_* /(d')^2$ have positive real limits. Thus, up to order,
+$d=khv$ and $d'=k'hv$ for one primitive Gaussian integer $v$
+and positive integers $k,k'$. The common centre forces the same
+parity since at least one coordinate of $v$ is odd.
+If distinct, relabel so that $k'\ge k+2$.
+
+Let $s_*>0$ be the limit of $\widehat s$, and $R,R'$ the limits
+of the nominal transfers within the two pairs. The two equations
+\eqref{test} in the limit give, for $V_0=\lim\widehat V_* /(hv)^2>0$,
+\[
+ (k')^2-k^2=4s_*V_0(R'-R),\qquad
+               V_0(1+s_*R)\le k^2/4 ,
+\]
+since $(\widehat\mu-m)/(hv)$ has a real limit by the third nominal
+entry. For the first pair write $q_i$ for the limits of
+$1/\tau_i-P_{ii}$ at the compatible nominal parameters.
+Then $q_i\ge1/4$ and $q_i+R>0$ by the detour bound.
+Direct inversion gives
+\begin{equation}\label{need}
+  4(k+1)(1/s_*+R)\le k^2(R'-R),\qquad
+  \frac1{s_*}+R=\frac{(q_1+R)(q_2+R)}{q_1+q_2+2R}
+                         \ge \frac{1/4+R}{2}.
+\end{equation}
+
+We supply the needed bounds even for pairs a bounded distance from
+a corner. Take the orientation horizontal by symmetry. Denote the
+infinite square lattice horizontal transfer at displacement $(a,b)$
+by $J(a,b)$, an even function of each argument. This is the horizontal
+second difference $2G_\infty(a,b)-G_\infty(a+1,b)-G_\infty(a-1,b)$
+of the infinite potential kernel of~\cite[Section 2]{Boundary}.
+Thus $J(a,b)+J(b,a)=0$ away from $(0,0)$.
+It is nonpositive for $a\ge b\ge0$ away from zero. Indeed it is
+harmonic in the sector $a>|b|$ except at $(1,0)$, zero on the
+diagonal rays and tending to zero at infinity; at $(1,0)$ it is
+negative by the formula below. Use the maximum principle.
+For $m=\max(|a|,|b|)\ge1$,
+\[
+ |J(a,b)|\le I_m:=J(0,m)
+   =\frac1\pi\int_0^\pi\tanh(\lambda/2)e^{-m\lambda}\,\dd\theta
+   <.51/m^2,\qquad
+ \lambda=2\operatorname{arsinh}(\sin(\theta/2)).
+\]
+This is the transverse Fourier bound from~\cite[Section 2.2]{Severity}:
+the horizontal multiplier is $4\sin^2(\theta/2)$ times
+$e^{-m\lambda}/(2\sinh\lambda)$, and one interchanges the axes
+using the trace identity when necessary.
+For the integral bound use $\lambda\ge .56\theta$ and
+$\tanh(\lambda/2)\le \theta/2$.
+For $m=1,2,3,4$ the diagonal recurrence and harmonicity
+in the same reference give
+\[
+ I_m=\frac2\pi-\frac12,\quad\frac8\pi-\frac52,\quad
+ \frac{118}{3\pi}-\frac{25}2,\quad
+ \frac{608}{3\pi}-\frac{129}2 ,
+\]
+respectively, less than $.137,.047,.021,.011$.
+
+The reflection formula of~\cite[Section 2]{Boundary} gives
+\[
+             R=J(a,b)+J(a,b')-J(a',b)-J(a',b') ,
+\]
+with $a,b$ the absolute lattice displacements, and
+$a'\ge a+2$, $b'\ge b+1$ the sums of distances from the corresponding
+walls in lattice units. Terms at infinite distance are omitted.
+Indeed a horizontal midpoint has at least unit normal depth and
+half-unit transverse depth. The horizontal reflection changes the
+dipole sign. Passing to this limit is justified by convergence of
+the torus differences at bounded arguments and their uniform decay
+at unbounded arguments.
+
+We have $R\ge -2 I_k$: if $a\ge b$, $-J(a',b)\ge0$, and
+$J(a,b')-J(a',b')\ge-I_a$ by using the sign of the first term
+when $b'\ge a$ and that of the second when $b'<a$.
+If $b\ge a$ the two unreflected-in-$x$ terms are nonnegative.
+For $k=1$ improve the bound to $R\ge-.158$. If
+$\max(a,b)\ge2$ this follows from $2I_2<.094$.
+For $(a,b)=(1,0)$ or $(1,1)$ the second and third terms are
+nonnegative and the last has modulus at most $I_3$.
+For $(a,b)=(0,1)$ only the last term can lower the sum and its
+modulus is at most $I_2$.
+
+Finally $R'\le 4 I_{k+2}$. These bounds contradict~\eqref{need}.
+In detail, with $b_1=.158$, $b_k=2 I_k$ for $k\ge2$, we have
+\[
+                 2(k+1)(.25-b_k)>k^2(b_k+4I_{k+2}).
+\]
+For $1\le k\le4$ substitute the four displayed upper bounds,
+using $.51/m^2$ for $m>4$. For $k=5$ the same inverse-square
+estimate alone suffices. For $k\ge6$ the left side is at least
+$14(.25-1.02/36)>3.06$ and the right is at most $3.06$.
+This completes the proof for parallel supports.
+
+
+\subsection{When the losses are almost known}\label{narrow}
+It remains to consider $D^2/h^2=o(H)$, in which the measured
+centre need not round. Put $k=D/h$. Now $k=o(\sqrt n)$ and
+$k(1-\ell/u)=o(1)$. Both candidates have comparable lattice
+lengths. The nominal triple approximation for each is $o(1/k)$
+in each entry.
+
+We will use a convexity property of the nominal resistance.
+A limiting horizontal self-resistance near a corner is
+\begin{equation}\label{quad}
+               \rho=.5+I_a+I_b-J(a,b),
+\end{equation}
+where $a,b$ are twice the midpoint distances from the two walls
+in lattice units. This follows from the reflection formula used
+above and $J(0,0)=1/2$. For a receding wall delete the corresponding
+$I$ term and $J$.
+Along any lattice line this limiting function is convex, in the
+sense of nonnegative second differences on successive lattice
+points. To see it, at the middle point of a triple take $a\ge b$
+by symmetry, allowing a sign change of $J$.
+For a step $(p,q)$ in the doubled coordinates use the Fourier
+representation of $J(a,b)$ up to sign with integrand
+$\tanh(\lambda/2)e^{-a\lambda+\ii b\theta}$ and take real parts.
+The absolute value of the second-difference multiplier is
+\[
+  |e^{-p\lambda+\ii q\theta}+e^{p\lambda-\ii q\theta}-2|
+       =4\big(\sinh^2(p\lambda/2)+\sin^2(q\theta/2)\big).
+\]
+Since $q$ is integral,
+$|\sin(q\theta/2)|\le |q|\sin(\theta/2)
+=|q|\sinh(\lambda/2)\le|\sinh(q\lambda/2)|$.
+Using $e^{-a\lambda}\le e^{-b\lambda}$ on the second term shows
+that the absolute second difference of $J$ is bounded by the
+second difference of $I_a+I_b$. This proves convexity; in a
+half-plane or full-plane limit it is immediate.
+
+For a nominal pair define
+$\mu_0=m+d((A_0\one)_1-(A_0\one)_2)/(2s_0)$ and
+$V_0=(\det A_0)d^2/s_0^2$ in physical units. The inverse identity
+\begin{equation}\label{point}
+           \frac{(\mu_0-z_i)^2}{s_0 V_0}+\rho_i
+                     =\frac1{\tau_i}-\frac1{s_0}
+\end{equation}
+holds at either endpoint. Indeed, with $q_i=1/\tau_i-\rho_i$
+and $R=P_{12}$, the first term at point $1$ is
+$(q_1+R)^2/(q_1+q_2+2R)=q_1-1/s_0$, and similarly at point $2$.
+The normalized weights $(A_0\one)_i/s_0$ are real and bounded
+below by a positive constant by the detour bound.
+
+Choose the unit complex direction $v=d/D$ of the first candidate.
+For the second, the positivity and lower bounds of the second
+nominal entries, together with their $o(1/k)$ errors, show that
+its unit direction equals $v+o(1/k)$ up to reversal. This follows
+by comparing the doubled angles. The last entries imply that
+for every endpoint of either candidate
+\[
+                z_i=\widehat\mu+h v(t_i+o(1)),\qquad
+ t_i=\Re\big((z_i-\widehat\mu)/(hv)\big)\in\R .
+\]
+On each pair the two $t_i$ have opposite signs and $|t_i|\asymp k$.
+Distinct projected points have gaps at least $1-o(1)$ by lattice
+spacing. Write $s_*=\Re\widehat s$,
+$\Theta=\Re(\widehat V_* /(h^2 v^2))\asymp k^2$.
+The triple errors imply
+$s_0=s_*+o(1/k)$, $\mu_0=\widehat\mu+o(h)$ and
+$V_0/(h^2 v^2)=\Theta+o(k)$. Thus~\eqref{point} becomes
+\begin{equation}\label{project}
+     \frac{t_i^2}{s_*\Theta}+\rho_i
+           = \frac1\ell-\frac1{s_*}+o(1/k)
+\end{equation}
+for all endpoints, using $1/\tau_i=1/\ell+o(1/k)$.
+
+For bounded $k$, pass to fixed relative lattice positions and limits
+of the remaining quantities, including the distances to each wall
+which may tend to infinity. There are at least three distinct points
+on a single lattice line. By~\eqref{quad} the left side
+of~\eqref{project} is strictly convex along that line, a contradiction.
+Indeed strictly increasing consecutive slopes preclude three equal
+values, also at nonconsecutive points.
+
+For $k\to\infty$, a shared endpoint is impossible. The nominal
+mean and variance give on either pair
+\[
+ -(z_1-\mu_0)(z_2-\mu_0)=V_0(1+s_0 P_{12}).
+\]
+Hence $-t_1t_2=\Theta+o(k)$ on each, since
+$P_{12}=O(k^{-2})$. A common point then forces the other two
+projections to differ by $o(1)$. Otherwise order the four points
+by increasing projection, $t_1<t_2<0<t_3<t_4$, reindexing the
+resistances accordingly. By~\eqref{project} and the projection gaps,
+\[
+                  \rho_2-\rho_1\gtrsim 1/k,\qquad
+                  \rho_3-\rho_4\gtrsim 1/k .
+\]
+This contradicts the wall comparison of~\cite[Section 3.5]{Severity}.
+Here are details since the points need not be exactly collinear.
+Choose the dominant coordinate of $v$ first and reflect to measure
+both coordinates from the two nearest walls of the cluster.
+Each coordinate is monotone along the ordered points: the displacement
+in lattice units is the corresponding component of $v$ times the
+projection gap, up to $o(1)$, and each step is integral.
+Order or reverse the list so the dominant coordinate increases.
+The comparison with the quadrant incurs $O(n^{-2})$ error by the
+Green bounds and reflection formula, since the cluster diameter
+is $O(k)=o(n)$ and the opposite walls are far. In a quadrant moving
+away from both walls decreases the resistance weakly, by translation
+and Rayleigh monotonicity. Thus if the second coordinate increases
+weakly the first inequality fails. If it decreases, points $3,4$
+are both at distance $\gtrsim k$ from the first wall, since
+$t_3-t_1\gtrsim k$. Discard that wall at cost $O(k^{-2})$ by
+the image bounds. In the remaining half-plane the resistance
+is weakly larger at point $4$, contradicting the second inequality.
+This exhausts the narrow-interval case.
+
+\section{The mixed case and the needed calibration}
+Let the horizontal edge be first. Since $V$ is invertible,
+for any $\Phi[Q]$ define
+\[
+ \begin{pmatrix}a(Q)\\ \ii b(Q)\end{pmatrix}
+   =M_0^{-1}
+     \begin{pmatrix}M(X,\Phi[Q])\\M(Y,\Phi[Q])\end{pmatrix}
+   = V^{-1} p^c(\Phi[Q])_S.
+\]
+For bounded coefficients this vector is bounded and can be measured
+to $o(Hh^3)$, by subtracting the exact and observed linear systems
+and using the lower bound on $M_0$. This remains true for
+nearly disconnecting corner pairs: no upper bound on $M_0$ is needed.
+Let $a,b$ be the measured values at $Q(z)=z$ and put
+$D=|z_1-z_2|$. By~\eqref{grad} applied to $z$,
+\begin{equation}\label{first}
+         |a-z_1|+|b-z_2|\lesssim T+TD\log n+o(Hh^3).
+\end{equation}
+Indeed the two rows of the system give
+\[
+ V_{11}(a-z_1)=\ii V_{12}(z_1-b)+O(T)+o(Hh^3),\quad
+ \ii V_{22}(b-z_2)=V_{21}(z_2-a)+O(T)+o(Hh^3).
+\]
+Use $V=I+O(T\log n)$ to absorb the small terms.
+This already proves the version at $T=o(h/\log n)$.
+It also proves the larger tolerance if $|a-b|\le1/\log n$,
+since then $D=O(1/\log n)$ and rounding in the two lattices is exact.
+
+Now $|a-b|>1/\log n$, so $D\asymp|a-b|$ and $D\gtrsim1/\log n$.
+In particular $P^c_{12}=O(h^2/D^2+T)=o(h)$.
+Here $A$ and $M_0$ are bounded, and $A_{12}=o(h)$.
+Write $m_{ij}$ for entries of $M_0$. The two row equations give
+\begin{equation}\label{sum}
+  m_{11}z_1+m_{22}z_2=m_{11}a+m_{22}b-\ii(a-b)m_{12}+o(h).
+\end{equation}
+Indeed substitute $a-b$ for $z_1-b$ and $b-a$ for $z_2-a$
+incurring $O(T^2\log^2 n)$, and use
+$m_{12}=m_{11}V_{12}/V_{11}+m_{22}V_{21}/V_{22}+o(h)$
+from $M_0=V^\top A V$.
+Measured entries can replace the exact ones.
+
+For a second equation set $Q(z)=(z-a)(z-b)$ and
+\begin{equation}\label{err}
+       \mathcal R=\sum_f (P_{1f}-\ii P_{2f})d_f\sigma_f Q(z_f).
+\end{equation}
+Then
+\begin{equation}\label{diff}
+   a(Q)+b(Q)=(a-b)(z_1-z_2-a+b)-\mathcal R+o(hD).
+\end{equation}
+To see this, $Q(z_i)=O(h\log n)$ by~\eqref{first}.
+Replace $V^{-1}$ by $I$ in the system for $Q$ at cost
+$O(h^2\log^2 n)$ by~\eqref{grad}. In
+$p^c(\Phi[Q])=p(\Phi[Q])-PD_0 p^c(\Phi[Q])$
+replace $p^c$ on the right by $p$ at the same cost by the
+absolute row sums. Finally
+$Q(z_1)+Q(z_2)=(a-b)(z_1-z_2-a+b)+O(h^2\log^2 n)$.
+All such errors are $o(hD)$.
+
+Thus it remains to recover $\mathcal R$ to $o(hD)$.
+Then~\eqref{diff} identifies $z_1-z_2$ to $o(h)$,
+and~\eqref{sum} identifies both positions to $o(h)$ since
+$m_{11}+m_{22}$ is bounded away from zero. Rounding completes
+the identification. In particular we only need a correction
+at the much larger separations $D\gtrsim1/\log n$.
+
+\section{Recovering the mixed correction from the intact data}
+
+\subsection{Removing the singular dipoles}
+For the next construction use
+$\rho=h^{1/40}$, much smaller than $D$. Choose two nominal edges
+$s,t$ of the corresponding orientations with midpoints within
+$5\rho$ of $a,b$ respectively and at least $2\rho$ from every wall.
+Clamping both coordinates to the inset square, then rounding inward,
+suffices by~\eqref{first}.
+In~\eqref{err} replace the two unknown dipoles by those at $s,t$.
+This costs $O(T\rho\log n)$. For instance, within $40\rho$ of $a$
+we have $|Q(z_f)|\lesssim\rho$, so use the absolute row-sum bound.
+Farther away, at distance $r$ from $a$, the difference of the two
+transfers has size $O(h^2\rho/r^3)$ by the third-difference estimate
+and $|Q(z_f)|\lesssim r$. Summation gives the claim.
+
+Write $G_\infty$ for the infinite square lattice kernel above,
+in \emph{lattice} units, with its values restricted to our sites
+when used as a matrix, and $P^\infty=B^\top G_\infty B$.
+The key point is the sign in the complex combination:
+\begin{equation}\label{plane}
+ \sum_f (P^\infty_{sf}-\ii P^\infty_{tf})d_f\sigma_f Q(z_f)
+       =-\frac1{2\pi}\cB(Z,Z)+O(TD)+o(hD).
+\end{equation}
+Here is a verification. Outside $|z_f-a|\le10D$, put $w=z_f-a$.
+The two differences of the planar logarithmic kernel give
+\begin{equation}\label{dip}
+           P^\infty_{sf}-\ii P^\infty_{tf}
+       =-\frac{h^2 \sigma_f}{2\pi w^2}
+                    +O(h^2 D/|w|^3).
+\end{equation}
+Indeed the transfer of directions $j,k$ is minus the mixed
+second derivative $\partial_j\partial_k$ of $-\log |w|/(2\pi)$
+times $h^2$, up to the stated error. With $k$ horizontal the
+two leading entries are proportional to
+$-\Re(1/w^2),\Im(1/w^2)$, with $k$ vertical to
+$\Im(1/w^2),\Re(1/w^2)$. Replacing the two source positions by
+$a$ costs the stated third-derivative error.
+
+For completeness the second differences of $G_\infty$ at lattice
+radius $R\gg1$ differ from those of the logarithmic kernel by
+$O(R^{-4})$. In the Fourier integral of~\cite[Section 2]{Boundary}
+the multiplier for such differences is the product of two
+$\exp(\pm 2\pi\ii\xi_j)-1$ factors divided by
+$4\sum_j\sin^2(\pi\xi_j)$. The corresponding planar multiplier
+with heat times below one omitted has the same numerator times
+$\exp(-4\pi^2|\xi|^2)/(4\pi^2|\xi|^2)$ on $\R^2$. This follows
+by integrating the Fourier transform of the heat kernel; integrating
+the difference of two heat kernels in space arguments over all
+positive times gives the difference of logarithms with coefficient
+$-1/(2\pi)$, and the omitted part decays exponentially in $R^2$.
+After a common smooth cutoff near frequency zero the tails decay to
+all orders by integration by parts. At zero the multiplier difference
+has derivatives of order $j$ bounded by $C_j|\xi|^{2-j}$ by Taylor
+expansion. Integrate absolutely on a disk of radius $2/R$ and by
+parts five times off a smooth cutoff at that scale, where the
+fifth derivative has $L^1$ norm $O(R)$. This proves the estimate
+and hence justifies~\eqref{dip} by differencing at the midpoints.
+
+Multiplying~\eqref{dip} by $\sigma_f Q(z_f)$ gives
+$-h^2\sigma_f^2/(2\pi)+O(h^2D/|w|)$. The total absolute error
+there is $O(D)$. In the omitted disk each dipole separately costs
+$O(D^2+D\rho\log n)$ in absolute sum after multiplication:
+for the first use
+$|Q(z_f)|\lesssim D(|z_f-z_s|+\rho)$ and sum in rings;
+for the other replace $s$ by $t$. The missing constant terms
+cost $O(D^2)$. Thus after inserting $d_f$ the total error is
+$O(TD)$. Finally $h^2\sum_f d_f\sigma_f^2=\cB(Z,Z)+O(T^2\log n)$
+by~\eqref{B}, proving~\eqref{plane}.
+
+\subsection{A regular harmonic field}
+Set
+\[
+           W=h^{-1}(G-G_\infty)(B_s-\ii B_t).
+\]
+Its nominal drops are $h^{-2}$ times the transfers remaining after
+subtracting the two infinite dipoles. We may ignore any additive
+constant in this field. We show that there are known holomorphic
+and antiholomorphic functions $A_+(z),A_-(\bar z)$ on a
+neighbourhood of the square such that
+\begin{align}
+ p(W)_f &=\sigma_f A_+(z_f)+\bar\sigma_f A_-(\bar z_f)
+                               +O(h^2\rho^{-5}),       \label{W}\\
+              \|A_\pm\|_{C^j}&\lesssim_j \rho^{-2-j}
+                                            \quad(0\le j\le3).
+\end{align}
+Only nominal data are used to construct them.
+
+Extend the finite kernel by even reflection, and use the infinite
+kernel at the actual arguments. On the square enlarged by $\rho/2$
+the sources cancel and no reflected source occurs, so $W$ is
+discrete harmonic. Its order-$j$ lattice differences there have
+size $O_j(h^j\rho^{-1-j})$, including $j=0$.
+In fact the even reflection formula and the infinite-grid comparison
+of~\cite[Section 2]{Boundary} give for the direct term a torus
+minus infinite difference of order $j+1$ bounded by $O_j(h^{j+1})$
+before division by $h$; outside the central comparison range both
+terms obey this estimate separately. Every other image is at least
+$\rho/h$ lattice steps away in the periodic metric.
+These arguments include sources near a side after the inward move.
+
+Use translated smooth interpolation commuting with lattice steps
+as in~\cite[Lemma 2.1]{Full}. More explicitly, blend the tensor
+interpolants on fixed neighbouring stencils of degree six in each
+variable by a translated smooth partition of unity at lattice scale,
+with all stencils containing the lattice sites in their blending
+patches. The interpolant agrees on grid sites and commutes with
+translations by a lattice step, hence is discrete harmonic on a
+slightly smaller enlargement. Its order-$j$ derivatives through
+order four are $O(\rho^{-1-j})$: subtract the local Newton expansion
+of total degree below $j$, which is reproduced, and use the
+order-$j$ lattice difference bound on the fixed remaining stencil.
+Consequently the continuum Laplacian is $O(h^2\rho^{-5})$
+by the centred difference formula.
+Subtract a planar Newtonian potential of this Laplacian cut off
+smoothly outside that enlarged region, keeping a band of width
+$\rho/8$ around the square. The potential and its first derivatives
+are $O(h^2\rho^{-5})$ by integrability of the logarithm and its
+gradient. This gives a harmonic function of size $O(\rho^{-1})$
+on the band and square. Its Wirtinger derivatives $\partial_z$
+and $\partial_{\bar z}$ give $A_+$ and $A_-$; the interior
+harmonic derivative bounds and the midpoint difference formula
+prove~\eqref{W}.
+
+\subsection{Digital synthesis from four intact records}
+Write
+\[
+ J_0(F)=h^2\sum_f d_f F(z_f),\qquad
+ J_2(F)=h^2\sum_f d_f\sigma_f^2 F(z_f),
+\]
+allowing dependence on both $z,\bar z$ in $F$.
+By~\eqref{W} the remaining contribution to~\eqref{err}
+after~\eqref{plane} is
+\begin{equation}\label{target}
+                J_2(A_+Q)+J_0(A_-Q)+o(hD).
+\end{equation}
+We show how to obtain it to the indicated accuracy without
+applying either cubic drive separately.
+
+For any holomorphic $F$ used below, take a primitive and sample
+on the grid, retaining its boundary values and solving the nominal
+discrete Dirichlet problem on the interior. Call the resulting
+field $H_F$. For antiholomorphic $F$ use the corresponding primitive
+in $\bar z$. The functions used are $A_\pm$ times polynomials of
+bounded degree and bounded coefficients in the same variable.
+The stated bounds give
+\[
+ p(H_F)_f=\sigma_f F(z_f)+O(h\rho^{-5})
+        \quad\text{or}\quad
+ \bar\sigma_f F(\bar z_f)+O(h\rho^{-5}),
+ \qquad \|LH_F\|_1=O(\rho^{-2}).
+\]
+Indeed the sampled primitive has interior Laplace residual
+$O(h^4\rho^{-5})$ in the unscaled graph equation by fourth
+derivatives. Its sup norm error against the discrete harmonic
+replacement is $O(h^2\rho^{-5})$ by comparison with a fixed
+positive quadratic barrier of Laplacian comparable to $h^2$.
+Divide differences by $h$ and use centred differencing for the
+primitive. Each perimeter site is incident to a bounded number
+of edges, giving the claimed norm bound.
+
+In~\eqref{B}, using these approximate drops and replacing $p^c(K)$
+by $p(K)$ gives total error, including observation error, bounded by
+\begin{equation}\label{small}
+       O\big(T h\rho^{-5}+ T^2\rho^{-2}\log n+
+                       \eta\rho^{-2}\big)=o(hD).
+\end{equation}
+Thus $J_2(F)$ is available for holomorphic $F$ by
+$\cB(H_F,Z)$, and for antiholomorphic $F$ by
+$\cB(H_F,\bar Z)$ since $\bar\sigma_f^2=\sigma_f^2$.
+This handles the first term of~\eqref{target}.
+For $A_-=A_-(\bar z)$, set $H_-=H_{A_-}$. Up to the
+same errors, we have
+\begin{align*}
+  J_0(A_-)&=\cB(H_-,Z),\\
+  J_0(z A_-)&=2\ii\,\cB(H_-,\Im U)+J_2(\bar z A_-),\\
+  \kappa J_0(z^2 A_-)
+     &=2\cB(H_-,\Re U)-J_0(z A_-)
+                      -J_2((\bar z+\kappa\bar z^2)A_-).
+\end{align*}
+These identities follow by writing the real and imaginary parts
+of the drive drops explicitly. The last line explains the small
+cubic term in the third current. They give $J_0(A_-Q)$.
+Combining~\eqref{plane} and~\eqref{target} with the inward-move
+error recovers $\mathcal R$ to $o(hD)$, as $T=o(h)$.
+This proves Theorem~\ref{main}.
+
+\begin{corollary}[Gaussian readings]
+For any fixed target success probability below one, the same
+four-pattern guarantee at $T\le c h$ holds with independent
+centred Gaussian errors on the recorded perimeter channels
+of standard deviation at most $c\sqrt n\,Hh^5$ for sufficiently
+small $c>0$.
+\end{corollary}
+\begin{proof}
+For a sequence with $T=o(h)$ and standard deviation
+$o(\sqrt n\,Hh^5)$, the fixed summaries in~\eqref{m} have unscaled
+errors $o(Hh^5)$ in probability: the fixed fields have perimeter
+weights of Euclidean norm $O(\sqrt h)$. On the intact data the
+maximum absolute channel error is $O(\sqrt{n\log n}\,Hh^5)$ with
+probability tending to one by the Gaussian tail bound. This
+larger value still suffices in~\eqref{small} and~\eqref{plane}
+even for weightings computed from the same data. Taking deterministic
+bounds holding with probability tending to one gives eventual success
+on those events. The sequence argument then gives the fixed-constant
+version.
+\end{proof}
+
+
+\section{Unknown gain in each scan}
+
+The same tolerance and noise orders survive an arbitrary unknown
+gain on each of the eight scans. This requires a change of current
+basis, not an extra scan. We use reciprocity within a stage and
+the low rank of the voltage change between stages.
+
+\begin{corollary}\label{gain}
+Suppose each scan's voltages are multiplied by an unknown gain
+$g\ge g_->0$, constant across that scan's sites, before adding
+offset and errors. No upper bound is necessary. Replace the drive
+fields, at both stages, by
+\begin{equation}\label{mix}
+ W_0=X,\qquad W_j=X+F_j/4,\qquad
+           (F_1,F_2,F_3)=(Y,\Re U,\Im U).
+\end{equation}
+Use the same six sensing fields and intact records as in
+Theorem~\ref{main}. Its conclusions and the Gaussian guarantee
+hold with the allowed error or standard deviation multiplied
+by $g_-$. In the limited-summary version the summaries from
+the two stages must be stored separately.
+\end{corollary}
+\begin{proof}
+Rescale so $g_-=1$. At either stage let $K(F,W_j)$ denote the
+true response $(LF)^\top L_*^+ LW_j$, with $L_*$ the stage
+Laplacian. Known input normalizations are undone on the records.
+Write $K_{ij}=K(W_i,W_j)$ and $b=K_{00}$. We first show
+\begin{equation}\label{overlap}
+        b\gtrsim1,\qquad K_{0j}=K_{j0}\ge b/3,\qquad
+                     |K(F,W_j)|\lesssim b
+\end{equation}
+for all fixed sensing fields. For the intact stage the response
+is within $O(T)$ of the nominal one by~\eqref{B}.
+The nominal $X$ energy is $1-h$, and nominal energies of
+$F_1,F_2,F_3$ are at most $2$, by the bounds on their nominal
+drops. Thus the middle inequality holds with room by Cauchy--Schwarz.
+The same estimates hold after damage to at most two parallel
+edges since that response change is $O(h^2)$.
+
+For a mixed pair $A_{11}>0$, $A_{22}=O(A_{11})$ by the lower
+and upper bounds on the two diagonals of $A^{-1}$, and
+\[
+      \frac{|A_{12}|}{A_{11}}
+       =\frac{|P^c_{12}|}{1/(c_2\tau_2)-P^c_{22}}\le 2+o(1).
+\]
+Here $|P_{12}|\le1/2$ as $P$ is a projection and $P_{22}\le3/4$.
+The damaged $X$ energy is increased by
+$h^2 A_{11}(1+o(1))$, by $V=I+o(1)$.
+The corresponding increase in $K(X,W_j)$ is
+\[
+ h^2 A_{11}\left(1+\tfrac14
+   (p(F_j)_1+(A_{12}/A_{11})p(F_j)_2)+o(1)\right).
+\]
+For $Y$ the two entries are $0,1$; for the other two $F_j$
+each has magnitude at most $.57$, since $|X|,|Y|\le1/2$
+and $\kappa=1/8$. Thus the parenthesis stays above $1/3$.
+The other entries increase in absolute size by at most
+$O(h^2 A_{11})$, proving~\eqref{overlap} even for a pair approaching
+disconnection.
+
+For the current stage let $g_j$ denote the gain on $W_j$ and
+write $Y_{ij}$ for the observed $g_j K_{ij}$ with error
+$o(Hh^5)$. Multiply column $j\ne0$ of the observations by
+$Y_{j0}/Y_{0j}$. Relative to $g_0/g_j$ this multiplier has
+relative error $o(Hh^5)/b$ by~\eqref{overlap}. Thus the corrected
+array on fixed summaries is
+\[
+                      g_0(K+o(Hh^5))
+\]
+entrywise, with no dependence in the errors on the gain spread
+or the proximity to disconnection. For any balanced perimeter
+weightings $v$ on the intact records, the same correction gives
+error $g_0\,o(Hh^5)\|v\|_1$ for bounded channel errors.
+Indeed the intact voltage oscillations are bounded by
+\eqref{C}--\eqref{grad} on paths of length $O(n)$.
+
+Write $K^0,K^1$ for the true four-by-four matrices on the drive
+basis at the intact and damaged stages. The intact matrix has
+uniformly positive smallest eigenvalue. The nominal energy matrix
+converges by Riemann sums to that of the four continuum gradients,
+which are linearly independent: the quadratic-gradient term in
+$\Re U$ first forces its coefficient zero, then the linear
+gradient of $\Im U$ does the same. The intact perturbation is
+$O(T)$. Also $K^1-K^0$ is positive semidefinite of rank at most
+two by~\eqref{m}. Denote the symmetrized corrected observations
+by $Y^0,Y^1$, and the corresponding reference gains by $g_0^0,g_0^1$.
+It follows that
+\[
+  \lambda=\min_{x\ne0}\frac{x^\top Y^1 x}{x^\top Y^0 x}
+             =\frac{g_0^1}{g_0^0}\big(1+o(Hh^5)\big).
+\]
+For the lower bound use $K^1\succeq K^0$ and the positive lower
+bound on $K^0$; for the upper bound take any nonzero $x$ in the
+kernel of the exact difference. This argument uses no upper
+bound on $K^1$.
+
+Divide all corrected inspected summaries by
+$\lambda Y^0_{00}/(1-h)$ and the corrected intact records by
+$Y^0_{00}/(1-h)$. The result is, up to the same additive error
+orders, a common factor
+\[
+                a=\frac{g_0^1(1-h)}{\lambda Y^0_{00}}
+                       =1+O(T)+o(Hh^5)
+\]
+times both true sets of observations. In this assertion the
+relative discrepancy between the two scalar factors has been
+absorbed on the \emph{intact} records, whose oscillation is bounded.
+After undoing the fixed basis change~\eqref{mix}, the common
+factor is exactly equivalent to changing all intact conductances
+to $c_e/a$ and keeping the same fractional losses. These are
+admissible for the preceding sequence proof, including at
+$T=o(h/\log n)$ in its limited-summary version.
+
+In the Gaussian case apply the same reasoning on the high
+probability events of the preceding corollary. The fixed-summary
+errors are $o(Hh^5)$; the raw intact errors are bounded by
+$O(\sqrt{n\log n}\,Hh^5)$, and after correction their effect
+against $v$ is bounded by this quantity times $O(\|v\|_1)$.
+This suffices for the recalibration step exactly as before.
+\end{proof}
+
+The theorem gives asymptotic orders, not component tolerances in
+percent on a particular grid. The calibration uses the retained
+intact voltages, not just changes; with known gains the limited-summary
+version uses only changes. We do not cover changing fabrication
+errors, unknown current patterns or independent channel gains.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Boundary} E.~Choudhary, Boundary diagnosis of resistive
+meshes: sharp noise scales for one and two damaged bonds, 2026.
+\href{https://github.com/evch40/Math-Research/blob/941f09e682a2e677daccfe53fa94bc74c80298ec/resistive-mesh/Boundary.pdf}{Archived preprint, commit 941f09e6}.
+\bibitem{Full} E.~Choudhary, When full perimeter calibration cannot resolve
+neighbouring faults on a square resistor grid, 2026.
+\href{https://github.com/evch40/Math-Research/blob/4da0fe6ec5df8c4d47cbce3f6d7d70cf19a19d41/resistive-mesh/tolerance/FullCalibration.pdf}{Archived preprint, commit 4da0fe6e}.
+\bibitem{Hidden} E.~Choudhary, Hidden component tolerances in
+one-drive diagnosis of resistive meshes, 2026.
+\href{https://github.com/evch40/Math-Research/blob/9c180ae5d638fe62618a2d6dd9d63817589ab540/resistive-mesh/tolerance/HiddenTolerance.pdf}{Archived preprint, commit 9c180ae5}.
+\bibitem{Severity} E.~Choudhary, How severity uncertainty limits
+two-bond diagnosis in a resistive mesh, 2026.
+\href{https://github.com/evch40/Math-Research/blob/24b52ed1775688b543d91113d291b33c39ee84f2/resistive-mesh/severity/Severity.pdf}{Archived preprint, commit 24b52ed1}.
+\bibitem{Twin} E.~Choudhary, How much hidden variation can two
+affine scans tolerate in locating two faulty resistors?, 2026.
+\href{https://github.com/evch40/Math-Research/blob/d2125d477539ef33a390b539cfc4a38ff8e93c8d/resistive-mesh/tolerance/twin/TwinTolerance.pdf}{Archived preprint, commit d2125d47}.
+\bibitem{HU} B.~Harrach and M.~Ullrich, Resolution guarantees
+in electrical impedance tomography, \emph{IEEE Trans. Med. Imaging}
+\textbf{34} (2015), 1513--1521.
+\href{https://doi.org/10.1109/TMI.2015.2404133}{doi:10.1109/TMI.2015.2404133}.
+\end{thebibliography}
+\end{document}

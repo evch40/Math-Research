@@ -23,6 +23,10 @@ A follow-up sharpens the preceding results. For unknown losses in $[\ell,u]$, tw
 
 [Two faults with hidden background variation](tolerance/twin/TwinTolerance.pdf) gives sharp tolerance orders for calibrated **affine** currents. Repeat two patterns on the intact and inspected board and use twelve changes. At the known-grid noise scale the allowed arbitrary static conductance errors are of order $n^{-3}$ for a fixed nontrivial loss interval, or $n^{-2}$ for known loss. There is a third regime when the minimum loss can be much smaller than the maximum. The negative bound concerns affine currents only.
 
+[Four current patterns](tolerance/four/FourPatterns.pdf) · [Measurement details](tolerance/four/) · [Matching obstruction for arbitrary drives](tolerance/Seventh.pdf)
+
+Two additional nonaffine currents improve that tolerance from order $n^{-3}$ to order $n^{-1}$ for fixed positive severity floor and fixed nontrivial loss interval, without sacrificing the known-grid voltage accuracy. Apply four fixed patterns before damage and repeat them at inspection. Keep all perimeter readings at commissioning and six weighted sums per drive at inspection. The result also covers shrinking intervals and, with a change of drive basis, unknown gains that can differ from scan to scan but are bounded below. The $1/n$ tolerance order is best possible even against adaptive perimeter experiments. Four is a sufficient count, not a proved minimum.
+
 ## Exact two-fault thresholds on eight by eight
 
 [Paper](axes/Axes.pdf) · [Rational certificates and replay](axes/)
@@ -34,6 +38,8 @@ For an ideal 8 by 8 mesh with 100 Ω resistors, 1 mA total positive current and 
 [Noise budgets and certified drives](current-design/CurrentDesign.pdf) · [Code, bounds and replay](current-design/)
 
 For an ideal 32 by 32 grid with 100 Ω branches, 1 mA budget, ±1% common scale and an unknown 50–100% conductance loss, a certified drive permits 1.146511 µV of independent Gaussian noise per channel (standard deviation) while retaining at least 95% correct localization on every bond. The upper bound for the specified drive class and rounding rule is 1.155721 µV. These calculations do not assume hidden local resistor variation; the simulation below deliberately adds it.
+
+[Voltage taps under a fixed ramp](calibration/VoltageTaps.pdf) counts the voltages one must acquire, not the electrodes supplying current. On a nominal grid with bounded static series contacts and a common gain change, order $\sqrt n$ taps preserve the full bounded-error scale for one unknown loss in a fixed nontrivial interval. For a known positive loss, order $n^{1/3}$ suffice and are necessary. Preserving the full independent Gaussian noise scale requires order $n$ taps.
 
 ## Two-terminal tests instead of distributed drives
 
@@ -60,6 +66,8 @@ Allow hidden static bond-by-bond deviations and a common gain change. With one i
 At that same positive noise scale, [five fixed voltage sums](tolerance/FiveWeights.pdf) suffice and four do not if the whole list may be redesigned. Keeping the original four requires six in total. These counts are for the specified ramp drive, unknown gain and unknown severity.
 
 [Limits of full perimeter calibration](tolerance/FullCalibration.pdf) extend the $1/n$ tolerance obstruction to all perimeter drives. For two hidden grids with equal-severity faults one bond apart, the entire intact and damaged response maps differ by at most $O(n^{-5})$. At Gaussian channel noise of order $n^{-5/2}$, even adaptive tests require at least order $n^4$ scans for uniform high-confidence localization. This is a worst-case limitation with noisy calibration, not a failure of exact noiseless uniqueness.
+
+[Seventh-order agreement](tolerance/Seventh.pdf) sharpens this obstruction. Two grids with smooth directional variation of order $1/n$ and adjacent equal-severity faults can agree to $O(n^{-7})$ in **every** perimeter measurement, before and after damage. This gives a lower bound of order $n^8$ scans at Gaussian noise of order $n^{-5/2}$ per channel and rules out uniform recovery even at arbitrarily small fixed multiples of $n^{-5}$ bounded error. No optimality of the seventh power is claimed.
 
 [One scalar field for both directions](tolerance/Isotropic.pdf) gives a different tolerance law. If each bond averages its two endpoint errors, hidden site errors of order $(\log n)/n$ are tolerable. For a scalar field of Hölder exponent $0<\alpha\le1$ sampled at bond midpoints or averaged at endpoints, the corresponding Hölder norm is of order $(\log n)^{1+\alpha}/n$. At the known-grid voltage noise scales these orders are sharp. Order $\log n$ perimeter drives before damage and one at inspection suffice; the lower bound on required precision even allows adaptive calibration. Bounded values at distinct midpoints without a continuity constraint would not impose this structure.
 

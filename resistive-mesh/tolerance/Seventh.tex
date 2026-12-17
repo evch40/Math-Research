@@ -1,0 +1,865 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sg}{\operatorname{diag}}
+\newcommand{\sC}{\mathcal C}
+\newcommand{\sD}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\title[Hidden variation and seventh-order agreement]{Two neighbouring faults with seventh-order agreement\\ of all boundary measurements on resistor grids}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+On the same square grid with $n$ vertices per side, consider two
+backgrounds whose horizontal and vertical conductances differ
+from one by $O(1/n)$. Damage one horizontal bond in each, with
+the same fractional loss, at neighbouring locations. We construct
+examples in which the complete boundary responses, both intact
+and damaged, differ by only $O(n^{-7})$ at unit current. The
+backgrounds may obey any prescribed finite number of smoothness
+bounds. The proof cancels the first dispersive term of the discrete
+energy, matches the local self-resistances through the smooth part
+of the lattice Green function, and corrects a finite list of
+dipole moments on a shrinking annulus. In particular the
+$1/n$ tolerance obstruction persists at every positive multiple
+of the $n^{-5}$ accuracy scale for locating up to two faults,
+even if the experimenter can adaptively choose perimeter currents
+and measure every perimeter voltage.
+\end{abstract}
+\maketitle
+
+\section{The two experiments}
+
+Let $h=1/n$, and take the nearest-neighbour graph on the $n$ by
+$n$ cell centres of the unit square. Orient bonds right and up.
+Write $B$ for the incidence matrix, positive at a head, $B_e$
+for a column, and $L_a=B\sg(a)B^\top$ for conductances $a$.
+An admissible drive $b$ is balanced, supported on the perimeter,
+and has $\norm b_1\le2$. With $+$ denoting the mean-zero inverse,
+the measured map $N_a$ sends $b$ to the restriction of $L_a^+b$
+to the perimeter up to constants. Use the norm
+\[
+             \norm{N}_*=\sup_{b,c}|c^\top N b|
+\]
+over admissible drives. This bounds each coordinate in the
+perimeter-mean-zero convention. Let $a[e,\tau]$ replace $a_e$
+by $(1-\tau)a_e$ and change nothing else.
+
+\begin{theorem}\label{main}
+Fix any integer $k\ge0$. For all sufficiently large $n$ there
+are two backgrounds $a^+,a^-$ and consecutive horizontal bonds
+$e_+,e_-$ in one interior row such that
+\[
+\begin{split}
+           \norm{N_{a^+}-N_{a^-}}_*&\le C_k h^7,\\
+ \sup_{0\le\tau\le1}
+ \norm{N_{a^+[e_+,\tau]}-N_{a^-[e_-,\tau]}}_*&\le C_k h^7 .
+\end{split}
+\]
+Each background is given by midpoint samples of two smooth
+functions, one per direction, with deviations from one at most
+$C_k h$ in $C^k$. Both are nominal near the perimeter. Neither
+the backgrounds nor the two locations depend on the drives
+or severity.
+\end{theorem}
+
+For bounded adversarial errors of size at least $C_k h^7$ per
+channel, any number of intact and inspection scans can be
+answered with the same transcript on the two instances: give
+the average of the two responses at every query. With independent
+Gaussian errors of standard deviation $\sigma$ per channel,
+success probability at least $1-\beta$ on both instances,
+$0<\beta<1/2$, requires at least
+\[
+                        c_{k,\beta}\sigma^2 n^{13}
+\]
+scans. Indeed the squared Euclidean distance per scan is at most
+$(4n-4)C_k^2 h^{14}$. Conditional relative entropies add even for
+adaptive drive selection, and the final decisions have total
+variation distance at least $1-2\beta$. This also covers random
+choices independent of the unknown instance, by including the
+random seed in the transcript.
+
+At fixed positive multiples of $h^3$ bounded error or $h^{5/2}$
+Gaussian standard deviation, the one-bond calibrated scales
+of~\cite{Hidden}, the Gaussian scan lower bound is therefore of
+order $n^8$. At the finer $h^5$ bounded error scale the obstruction
+still holds with \emph{arbitrarily small} positive error multiplier.
+This distinction matters for the task allowing zero, one or two
+damaged bonds in a fixed nontrivial range of positive severities.
+On a known uniform grid that task has optimal voltage separation
+of order $h^5$~\cite{B,Sev}. Since a single fault is allowed, even
+arbitrary perimeter designs cannot tolerate asymptotically more
+than order $h$ of hidden conductance variation at that scale.
+At Gaussian standard deviation proportional to $h^{9/2}$ the
+examples require at least order $n^4$ scans.
+
+\subsection{Background and proof strategy}
+This is a near-indistinguishability result, not nonuniqueness of the
+noiseless inverse problem studied for example in~\cite{CM,LS}.
+The general coordinate invariance of anisotropic conductivities
+has network analogues~\cite{LST}. Here the topology stays fixed,
+there are no diagonal bonds, and the intact conductances approach
+one. The companion construction~\cite{FC} gives $O(h^5)$ agreement
+by a compact change of coordinates with orthogonal gradients. We
+use its elementary interpolation and Green estimates. The new
+steps are as follows.
+
+\begin{enumerate}
+\item We remove the cubic contribution of the leading finite
+difference error to the boundary map. The extra derivative
+needed in the quadratic energy of harmonic functions is
+provided by a small trace-free conductance correction.
+\item At the two translated locations we match the self-resistances
+through order four, and show the remaining voltage-drop defect
+is determined, up to $O(h^6)$, by a finite jet of the nominal
+voltage.
+\item A signed annular correction matches that jet without
+spoiling calibration. The quadratic term of its response is
+too large to discard separately, but is common to the two
+experiments to the required precision.
+\end{enumerate}
+
+We do not assert optimality of the seventh power, nor any
+particular numerical threshold for a physical specimen.
+
+\section{Interior tools and notation}
+
+Use the common vertex of the two faults as origin, taking a vertex
+nearest to the centre. Thus $e_+$ runs from $0$ to $(h,0)$ and
+$e_-$ from $(-h,0)$ to $0$. All functions introduced below have
+their changes supported in a fixed box, symmetric about both axes
+and strictly inside the grid. We may use slightly larger such boxes.
+Set $L=BB^\top$, $G=L^+$, $P=B^\top G B$, and
+\[
+  D_j U(x)=\frac{U(x+h{\bf e}_j/2)-U(x-h{\bf e}_j/2)}h,\qquad
+  \Delta_h=D_1^2+D_2^2 .
+\]
+We use the following facts from~\cite[Section 2]{FC},
+\cite[Lemma 2.1]{B} and~\cite[Section 4.3]{Sp}.
+\begin{itemize}
+\item Order-$l$ lattice differences of $G$ in both indices together
+are $O_l((1+r)^{-l})$ for $l\ge1$, at distance $r$ in lattice
+units. Thus $\|B^\top G\|_{\infty\to\infty}=O(h^{-1})$ and
+$\|P\|_{\infty\to\infty}=O(\log n)$; also $P$ is an orthogonal
+projection. In the interior, after subtracting the direct
+infinite-lattice Green kernel, all positive order differences of
+the remainder are $O_l(h^l)$. This follows by even reflection
+on the doubled torus and the periodic versus infinite comparison
+in~\cite{Sp}. The infinite kernel differs from
+$-(2\pi)^{-1}\log r$ in order-$l$ differences by $O_l(r^{-2-l})$
+away from zero.
+\item Up to its additive constant, $u=Gb$ has a smooth interpolant
+$U$ in the box, with $\Delta_h U=0$ also between lattice points
+and bounded derivatives to any fixed required order. In the
+proof of~\cite[Lemma 2.1]{FC} one simply uses a larger fixed
+Lagrange stencil. The same local interpolation, which commutes
+with lattice translations, gives the corresponding derivative
+bounds for a Green field away from its pole by dividing
+lattice-difference bounds by powers of $h$. In particular
+$\Delta U=O(h^2)$ with any fixed number of derivatives. Constants
+in what follows are uniform over the drives.
+\item A smooth compact integrand and its midpoint sum with
+weight $h^2$ on either staggered grid differ by $O_m(h^m)$
+for any fixed $m$ with sufficiently many bounded derivatives.
+Indeed Taylor expansion on the cells reduces each positive-order
+correction to a sum for a derivative with zero integral; iteration
+gives the assertion. We also use this after rescaling the grid.
+\end{itemize}
+In formulas with $\|\,\cdot\,\|$ and no subscripts we specify
+the norm in words. Write $H^a_b=B^\top L_a^+b$,
+$P^a=B^\top L_a^+ B$. The resolvent identity gives, for diagonal
+$D=\sg(a-1)$,
+\begin{equation}\label{resolve}
+     H^a_b=(I+PD)^{-1}B^\top u,\qquad P^a=(I+PD)^{-1}P .
+\end{equation}
+Whenever the perturbation is $O(h)$ both inverses here are bounded
+in the maximum and Euclidean norms. We may restrict the equations
+to an interior set containing its support.
+
+\section{Compensating the error in the intact map}
+
+\subsection{A family of local changes}
+Choose a smooth compactly supported real $r_0$ in a small
+box with the following properties. It is even in $y$, is
+even in $x$ about the vertical line through the centre of
+the box, and equals $x^5/120$ near the origin, an interior
+point off that line. A cutoff, reflection and a factor
+depending on $y$ alone suffice, with the latter identically
+one on a strip about $y=0$. Write $p_0=\Delta^2 r_0$. For
+one copy of this box define
+\[
+ X=x+t\,\partial_x p_0,\qquad
+ Y_x+(X_y/X_x)Y_y=0,\quad Y=y\text{ on the left}.
+\]
+This is the construction of~\cite[Section 3]{FC}, with a
+different initial polynomial. For small $|t|$, solve along
+the curves of slope $X_y/X_x$. Oddness of the slope about
+the central vertical line makes the curves retrace to their
+original heights. The resulting map $F_t=(X,Y)$ is the
+identity near and outside the box, commutes with reflection
+in $y=0$, and is translation by $t{\bf e}_1$ near the
+origin. It is a diffeomorphism by smooth dependence and
+closeness to the identity. Its coordinate gradients are
+orthogonal.
+
+Use four disjoint copies of the box translated by $j d{\bf e}_1$,
+$j=0,1,2,3$, with $d$ fixed and all four inside the interior
+region. On copy $j$ use parameter $b_j t$ instead of $t$, where
+\[
+                (b_0^3,b_1^3,b_2^3,b_3^3)=(1,-3,3,-1).
+\]
+Use $F_t$ henceforth for the combined map and put
+$r=\sum_j b_j r_0(\,\cdot-j d{\bf e}_1)$. The tensor
+\[
+ A_t(F_t(z))=\frac{DF_t(z)DF_t(z)^\top}{\det DF_t(z)}
+\]
+is diagonal, with
+\begin{equation}\label{shape}
+ F'_0=\xi=(\partial_x p,-\partial_y p),\quad p=\Delta^2 r,
+ \qquad A'_0=\sg(D,-D),\quad D=\Delta p=\Delta^3 r.
+\end{equation}
+Indeed differentiate the transport equation and then the tensor
+formula. In particular $p=x$ in a disk about zero and the
+conductances there are nominal.
+
+For $s=\pm h$, put $t=s/2$ and take the midpoint samples of
+the corresponding components of
+\begin{equation}\label{macro}
+                A_t+s^3\sg(\Delta q,-\Delta q)+s^5 E
+\end{equation}
+as our preliminary conductances $a_s$. Here $q$ is real, smooth,
+compactly supported away from zero, and $E$ is an arbitrary
+smooth compactly supported real diagonal tensor, allowed to
+meet the origin. Both will be fixed independently of $h$
+and of the drive. Let $U_t=U\circ F_t^{-1}$, and $w_t$ its
+samples, unchanged from $u$ outside the interpolation box.
+
+\begin{lemma}\label{station}
+The residual $r_s=L_{a_s}w_t-b$ has maximum norm $O(h^5)$,
+and $r_h+r_{-h}=O(h^6)$ entrywise. Thus
+\[
+   \|H^{a_s}_b-B^\top w_t\|_\infty=O(h^4).
+\]
+Up to $O(h^7)$, the difference $b^\top(N_{a_h}-N_{a_{-h}})b$
+equals the negative of the difference of
+$w_t^\top L_{a_s}w_t$ between $s=h$ and $s=-h$.
+\end{lemma}
+\begin{proof}
+For the $A_t$ term alone, the residual vanishes at zero
+parameter and all its positive derivatives in $t$ to any
+required fixed order are $O(h^4)$. Indeed the negative nodal
+operator divided by $h^2$ is the centred difference
+$\sum D_j((A_t)_{jj}D_j U_t)$, within $O(h^2)$ of the
+divergence, also after differentiation. The divergence, pulled
+back by $F_t$, equals $\Delta U/\det DF_t=O(h^2)$. Outside
+the patch the original equation holds. The two corrections
+in~\eqref{macro} contribute $s^3 O(h^2)$ and $s^5O(h^2)$
+respectively with smooth factors and the same derivative
+bounds on the factors. This proves the two residual estimates.
+Applying $(I+P\sg(a_s-1))^{-1}B^\top G$ proves the drop
+estimate.
+
+Stationarity gives
+\[
+ b^\top N_{a_s} b =
+  2b^\top u-w_t^\top L_{a_s}w_t+r_s^\top L_{a_s}^+r_s .
+\]
+The last term is $O(h^6)$ by $\|B^\top G r_s\|_2=O(h^3)$
+and energy comparison. Replacing $L_{a_s}^+$ by $G$ there
+costs $O(h^7)$ by $a_s=1+O(h)$. The difference of the two
+resulting terms is $O(h^7)$, by pairing the sum and difference
+of $B^\top G r_{\pm h}$, of norms $O(h^4)$ and $O(h^3)$.
+\end{proof}
+
+\subsection{The linear term}
+Use
+\[
+  g=U_x-\ii U_y,\quad W=(D_1-\ii D_2)U,\quad
+  A=\partial_x+\ii\partial_y,\quad A_h=D_1+\ii D_2.
+\]
+Primes on $g$ or its products will mean $\partial_x$. We have
+$Ag=O(h^2)$ and $A_hW=0$, so in expressions modulo $O(h^2)$
+we may use $\partial_y g=\ii g'$. All such estimates include
+any fixed number of derivatives needed below. The transported
+energy derivative with respect to $t$ at zero is
+\[
+             \Re\int D W^2+O(h^6)=O(h^6).
+\]
+The field term in the derivative is zero by the perimeter
+equation. To see the last bound, use
+$A^j W=(A-A_h)^jW=O(h^{2j})$ by commutation, and hence
+$\Delta^3(W^2)=O(h^6)$ by Leibniz. Integrate by parts
+against $r$.
+
+The correction with $q$ instead uses just one Laplacian.
+The centred difference expansion gives
+\[
+ AW=-\frac{h^2}{24}(\partial_x^3+\ii\partial_y^3)g+O(h^4)
+           =-\frac{h^2}{12}g'''+O(h^4).
+\]
+Consequently
+\begin{equation}\label{linear}
+ \Delta(W^2)= -\frac{h^2}{3}(gg''')'+O(h^4)
+     =h^2\left[-\frac{(g^2)''''}{6}
+                   +\frac{((g')^2)''}{2}\right]+O(h^4).
+\end{equation}
+The term in $(g')^2$ makes it possible to remove the next
+energy defect using only diagonal conductances.
+
+\subsection{The cubic term}
+For the energy with $A_t$ alone, write its difference from
+$t=0$ as a sum of compactly supported changes. Up to $O(h^4)$,
+also after any needed fixed number of $t$ derivatives, it is
+\[
+                  h^2\big[J(t)-J(0)\big],\qquad
+ J(t)=\frac1{12}\sum_{j=1}^2
+       \int (A_t)_{jj}(\partial_j U_t)(\partial_j^3 U_t).
+\]
+Here and below integrals can be taken on the fixed interpolation
+box, and only compact changes are differentiated. This formula
+follows from the midpoint rule and
+$D_j=\partial_j+h^2\partial_j^3/24+O(h^4)$, since
+$\int\nabla U_t^\top A_t\nabla U_t=\int|\nabla U|^2$
+exactly. The fifth $t$ derivative of the energy is $O(h^2)$.
+Using the improved first derivative above and $t=\pm h/2$,
+its difference is therefore $h^5 J'''(0)/24+O(h^7)$, now
+with primes on $J$ referring to $t$.
+
+Put $M_q(t)=\int\Delta q((\partial_x U_t)^2-(\partial_y U_t)^2)$.
+Taylor expansion of the two other energy contributions and
+\eqref{linear} show that the full energy difference divided by
+$h^5$ is, to $O(h^2)$,
+\begin{equation}\label{cost}
+ \frac{J'''(0)}{24}
+ +\Re\int q\left[((g')^2)''-\frac{(g^2)''''}{3}\right]
+ +\frac14 M_q''(0)+2\int\nabla U^\top E\nabla U .
+\end{equation}
+In the constant-in-$t$ part of the $s^3$ term one must keep
+the discrete gradients and use~\eqref{linear}; its second
+derivative and the $s^5$ term need only continuum precision.
+
+\begin{lemma}\label{cal}
+There exist fixed $q,E$ as in~\eqref{macro} for which
+$\norm{N_{a_h}-N_{a_{-h}}}_*=O(h^7)$.
+\end{lemma}
+\begin{proof}
+Change variables by $F_t$ before evaluating $J'''$. Only
+derivatives of $U$ of orders one through three occur, with
+total order in each product at most four. Modulo $O(h^2)$
+replace these derivatives by real linear combinations of
+$g,g',g''$ and their conjugates. Integration by parts gives
+\begin{equation}\label{parts}
+ \frac{J'''(0)}{24}
+     =\int c_0|g|^2+\Re\int\big[c_1 g^2+c_2(g')^2\big]+O(h^2)
+\end{equation}
+with smooth compact coefficients, $c_0$ real. In fact
+$gg''=(g^2)''/2-(g')^2$, while products of a derivative
+of $g$ and one of $\bar g$ are derivatives of $|g|^2$
+to the same accuracy, by using
+$(\partial_x\mp\ii\partial_y)/2$ on the respective factors.
+These operations commute with translation. Thus $c_2$ is the
+third translated difference of a single compact coefficient,
+because each copy contributes with multiplier $b_j^3$.
+It has the form $\partial_x^3 C$ for a smooth compact complex
+$C$, by integrating the one-step translation difference three
+times. For $f=(g')^2$,
+\[
+           \Re\int c_2 f
+       = \Re\int(\partial_x\Re C+\partial_y\Im C) f''+O(h^2).
+\]
+We can therefore choose $q$ to cancel this term. We may make
+$q$ even in $y$: average the coefficient identities for $U$
+and $U(x,-y)$, using reflection symmetry of the change of
+coordinates. These are local identities for smooth functions
+with $\Delta U=O(h^2)$, so the reflected function need not
+come from a lattice drive. Finally, $q$ can be made zero near
+zero by subtracting $\Delta v$ for a compact even-in-$y$
+function $v$ with $\Delta v=q$ on a smaller disk. For instance
+cut off the logarithmic potential of $q$ there. This does
+not affect the cancellation since $\Delta f''=O(h^2)$.
+
+In $M_q''(0)$, after the same change of variables, only first
+derivatives of $U$ occur. Integrate the $(g^2)''''$ term in
+\eqref{cost} by parts. What remains to cancel has the form
+$\int a|g|^2+\Re\int c g^2$, with $a$ real even in $y$
+and $c(x,-y)=\overline{c(x,y)}$, by the same averaging.
+Writing $\Im c=\partial_y v$ with compact real $v$ is possible
+by oddness. Then
+$\Re\int \ii(\partial_y v)g^2=-\Re\int(\partial_x v)g^2+O(h^2)$.
+The coefficient of $g^2$ is now real. Both $|g|^2$ and
+$\Re g^2$ are diagonal quadratic forms in $\nabla U$,
+so choose $E$ to cancel them. This proves the lemma by
+Lemma~\ref{station} and polarization of the quadratic forms.
+\end{proof}
+
+\section{The self-resistance at a translated location}
+
+The subscript $\pm$ now corresponds to $s=\pm h$. Write
+$\rho_\pm=P^{a_{\pm h}}_{e_\pm e_\pm}$ and for brevity
+$P^\pm=P^{a_{\pm h}}$. We need
+\begin{equation}\label{rho}
+                           \rho_+-\rho_-=O(h^5).
+\end{equation}
+The first nontrivial term comes from the variation of the
+regular part of the Green function. A separate $O(h^3)$
+estimate for each change would not suffice.
+
+\begin{lemma}\label{self}
+Equation~\eqref{rho} holds, with the same preliminary
+conductances as in Lemma~\ref{cal}.
+\end{lemma}
+\begin{proof}
+The order-$h^5$ tensor in~\eqref{macro} costs $O(h^5)$ by
+the Euclidean operator bound in~\eqref{resolve}. All other
+perturbations are supported a fixed distance from zero; call
+the set of such sites $J$. The restrictions of
+$P_{e_\pm,\cdot}$ to $J$ have Euclidean norm $O(h)$ and
+differ by $O(h^2)$ in that norm. Each additional perturbation
+in the resolvent expansion costs $O(h)$. Terms cubic and higher
+thus cost $O(h^5)$, and the terms of order two in the parameter
+have difference $O(h^5)$ as well: their coefficients are the
+same, and replacing either outer row gains a power of $h$.
+This includes the second derivative of $A_t$. Thus, putting
+$D_f=D(z_f)$ for horizontal and $-D(z_f)$ for vertical
+midpoints $z_f$, we obtain
+\begin{equation}\label{rhob}
+ \rho_+-\rho_- =
+ P_{e_+e_+}-P_{e_-e_-}
+   -h\sum_f D_f\left(\frac{P_{e_+f}+P_{e_-f}}2\right)^2
+                  +O(h^5).
+\end{equation}
+The average of squares may be replaced by the square of the
+average because the squared row difference on $J$ is $O(h^4)$.
+
+Write $G_\infty$ for the direct infinite-lattice kernel. On
+our interior box interpolate the regular field
+\[
+       V=(G-G_\infty)(B_{e_+}+B_{e_-})/(2h).
+\]
+It has uniformly bounded derivatives and is discrete harmonic:
+the constant background in the Green equation cancels. By
+translation invariance of the direct part and symmetry of
+the kernel,
+\begin{equation}\label{nomrho}
+ P_{e_+e_+}-P_{e_-e_-}
+   = 2h[V(h,0)-2V(0,0)+V(-h,0)]
+   = 2h^3 V_{xx}(0)+O(h^5).
+\end{equation}
+On the support of $D$ the direct field has gradient, up to
+$O(h^2)$, that of
+\[
+                         W_0(x,y)=\frac{x}{2\pi(x^2+y^2)} .
+\]
+Indeed the incidence sum uses the centred source difference over
+two steps, and the target uses a centred bond difference. The
+infinite-kernel error in the two differences is $O(h^4)$
+before division by $h^2$. Consequently the sum in~\eqref{rhob}
+is
+\[
+ h^2\int \nabla(V+W_0)^\top A'_0\nabla(V+W_0)+O(h^4).
+\]
+The $V$-only integral is $O(h^2)$ by integration against
+$\Delta p$ and $\Delta V=O(h^2)$ in smooth norms. The
+$W_0$-only integral is zero: the difference of the squared
+partial derivatives is a constant times $\Re z^{-4}$ with
+$z=x+\ii y$, harmonic off zero. Integrating by parts outside
+a small circle gives no boundary contribution by angular
+orthogonality to $p=x$ and its radial derivative.
+
+For the cross term, differentiation of the divergence identity
+in Lemma~\ref{station} gives
+\[
+      \operatorname{div}(A'_0\nabla V)
+       =\Delta(\xi\cdot\nabla V)+O(h^2)
+\]
+with compact error, since $\Delta V=O(h^2)$ with one derivative.
+We have $-\Delta W_0=-\partial_x\delta_0$ in distributions.
+As $W_0$ is locally integrable, this proves
+\[
+      \int\nabla W_0^\top A'_0\nabla V
+       =\partial_x(\xi\cdot\nabla V)(0)+O(h^2)
+       =V_{xx}(0)+O(h^2).
+\]
+Combining the two cross terms with~\eqref{nomrho} proves
+\eqref{rho}.
+\end{proof}
+
+\section{Only finitely many dipole coefficients need correction}
+
+For a drive $b$ define
+\[
+          \mathcal D(b)=H^{a_h}_b(e_+)-H^{a_{-h}}_b(e_-).
+\]
+Lemma~\ref{station} gives $\mathcal D(b)=O(h^4)$: the two
+transported drops agree exactly, since both pull back to the
+endpoints $(\pm h/2,0)$. We refine this when the nominal
+voltage has little variation near zero.
+
+\begin{lemma}\label{jet}
+Suppose in the interior box, with a suitable additive constant,
+$U$ satisfies for $m=5$ or $6$ the bounds
+\[
+  |\nabla^j U(z)|\le C_j(|z|+h)^{m-j}
+\]
+to all needed fixed orders. Then $\mathcal D(b)=O(h^m)$.
+\end{lemma}
+\begin{proof}
+First reduce the defect to the linear part of the uncorrected
+map. In the residual $r_s$ we may discard $s^5E$ with cost
+$O(h^7)$ in nodal norm, hence $O(h^6)$ in drops. In the
+resolvent acting on the residual it costs still less.
+Taylor expansion of what remains gives
+\[
+ r_s=t r_1+t^2 r_2 + s^3 r_3 + s^3 t r_4+O(h^7),
+\]
+where the $r_1,r_2$ from $A_t$ are $O(h^4)$ and
+$r_3,r_4$ from the $q$ correction are $O(h^2)$ entrywise.
+All four are supported a fixed distance from zero, since
+$U_t$ is translated on a disk where $\Delta_h U=0$, and $q$
+vanishes there.
+
+The drop error is $-(I+P\sg(a_s-1))^{-1}B^\top G r_s$.
+The even part of $B^\top G r_s$ has size $O(h^5)$ and differs
+between the two targets by $O(h^6)$ by the second-difference
+Green bound away from the support. In the first resolvent
+correction only the product of the two leading odd parts can
+exceed $O(h^6)$, and this too is even: the two rows of $P$
+on the remote support have absolute sums $O(1)$ and their
+difference has absolute sum $O(h)$. Terms with at least two
+extra perturbations are $O(h^6)$ at the target: use the
+$O(h)$ Euclidean norm of the remote row, the factor $O(h^2)$
+from the two multipliers, and $\|B^\top G r_s\|_2=O(h^3)$.
+Thus it suffices to check the odd terms $t r_1,s^3 r_3$ in
+the first, unperturbed solve.
+
+For $r_3=B\sg((\Delta q)_f)B^\top u$, with the direction
+sign as in~\eqref{rhob}, $(B^\top G r_3)(e)=O(h^3)$
+at either target. Indeed interpolate $V_e=G B_e/h$
+off the pole. Dividing the expression by $h$ gives, up to
+$O(h^2)$, the integral of $\Delta q$ against
+$(D_1U)(D_1V_e)-(D_2U)(D_2V_e)$. The latter factor has
+Laplacian $O(h^2)$ by the discrete harmonic equations there.
+
+For $r_1$ we have
+\[
+            B^\top G r_1
+        = B^\top w'_0 + P\sg(D_f)B^\top u .
+\]
+The first term at either edge is $O(h^{m-1})$ by
+$w'_0=-\xi\cdot\nabla U$. For the second term interpolate
+$V_e$ as above at distances $r'=|z|\ge C h$; its order-$j$
+derivatives are $O_j((r')^{-1-j})$. With
+$W_U=(D_1-\ii D_2)U$ and similarly $W_V$ for $V_e$, the
+term divided by $h$ equals
+\[
+                   \Re\int(\Delta^3 r) W_U W_V+O(h^6).
+\]
+Here $r$ is the compact function in~\eqref{shape}, not
+distance. The quadrature uses only its third Laplacian,
+which vanishes near zero. Multiply the product by a smooth
+cutoff zero for $r'\le C h$, one for $r'\ge 2C h$, at cost
+zero for large $n$. Integrate all three Laplacians onto the
+cutoff product. On the transition annulus, $r=O(h^5)$
+and the differentiated product is $O(h^{m-9})$, costing
+$O(h^{m-2})$ including area. Outside, commutation as in
+Section 3 and Leibniz give
+\[
+          |\Delta^3(W_UW_V)|\le C h^6(r')^{m-15}.
+\]
+Indeed each of three factors $A-A_h$ costs three derivatives
+and contributes $h^2$, and there are three more ordinary
+derivatives. The initial size is $O((r')^{m-3})$.
+Since $|r|\le C(r')^5$, integration costs at most
+$C h^6\int_{Ch}^1 v^{m-9}\,\dd v=O(h^{m-2})$.
+This proves the required $O(h^{m-1})$ bound on $B^\top G r_1$
+and the lemma.
+\end{proof}
+
+We record the precise jet convention. For any fixed $M$,
+real discrete harmonic polynomials of degrees $1$ through
+$M$ have a basis modulo constants
+\[
+        Q_{j,h}(z)=H_j(z)+\sum_{\nu\ge1} h^{2\nu} H_{j-2\nu}^*(z),
+              \qquad 1\le j\le M,
+\]
+with the two choices $H_j=\Re(z^j/j),\Im(z^j/j)$ and
+homogeneous correction polynomials of the indicated degrees.
+In fact $\Delta_h$ has leading part $\Delta$ with the
+subsequent derivatives of order $2\nu+2$ multiplied by
+$h^{2\nu}$. Correct in descending degrees, using surjectivity
+of the ordinary Laplacian on homogeneous polynomials (for
+example use complex monomials). Conversely the highest part
+must be harmonic. These tests are legitimate nominal voltages
+after fixed bounded normalization: $L Q_{j,h}$ vanishes in
+the interior and has perimeter values $O_M(h)$.
+
+For any drive, subtracting a bounded linear combination of
+this basis and a constant leaves the hypothesis of
+Lemma~\ref{jet} with exponent $M+1$, if larger exponents are
+allowed in the hypothesis. To see this, take the degree-$M$
+Taylor polynomial of $U$. In coordinates rescaled by $h$,
+its unit-mesh Laplacian has coefficients $O_M(h^{M+1})$,
+since the exact equation holds and the Taylor remainder
+on each fixed rescaled box is of that size. Apply a fixed
+linear right inverse on the polynomial image to make the
+polynomial discrete harmonic. Scaling back changes coefficients
+of degree $j$ by $O(h^{M+1-j})$, as required. This argument
+also proves the derivative bounds for the remainder, with
+the interpolants chosen of high enough order to reproduce all
+the polynomials. In particular
+\begin{equation}\label{def}
+ \mathcal D(L Q_{j,h})=
+ \begin{cases}
+ O(h^4),&1\le j\le4,\\
+ O(h^5),&j=5,\\
+ O(h^6),&6\le j\le M.
+ \end{cases}
+\end{equation}
+
+\section{The annular correction}
+
+Choose $0<\alpha\le1/8$ with $\alpha(k+3)\le2$. Put
+\[
+       R=h^\alpha,\qquad \lambda=h^3/R^3 .
+\]
+Choose fixed integers $M,J$ with $M\ge 4+2/\alpha$ and
+$J\ge 2+4/\alpha$. The correction is supported on
+$1<|v|<2$ in the variables $v=(z-z_\pm)/R$, where
+$z_\pm=(\pm h/2,0)$ are the two bond midpoints.
+Use the \emph{same} smooth real function $F$ of $v$ on
+both orientations, with opposite signs on the two grids:
+\[
+        a^\pm_f=(a_{\pm h})_f
+                 \ \pm\lambda F((z_f-z_\pm)/R).
+\]
+We will use bounded linear combinations of a fixed finite
+family of smooth compactly supported functions on this annulus
+with
+\begin{equation}\label{mom}
+           \int F(v)\,P_0(v)\,\dd v=0
+              \quad\text{for every polynomial of degree }\le J.
+\end{equation}
+Thus the extra profiles are $O_k(\lambda R^{-k})=O_k(h)$
+in $C^k$, and both are zero on the respective fault bond.
+
+\subsection{Fitting the remaining local measurements}
+Identify the two annuli by the one-step translation. Sums
+over them use this correspondence, indicated by $f_+,f_-$
+when necessary. We write $F_f$ for their common sample.
+For $Q=Q_{j,h}$ from the preceding basis let
+\[
+                    q_f(Q)=h D_{j(f)}Q(Rv_f),
+\]
+where $j(f)$ now denotes the spatial direction. This is
+exactly its transported drop on either annulus. Define the
+following $2M+1$ real linear functionals on $F$:
+\begin{align}
+ \mathcal A_{Q}(F)&=
+ \frac{\sum_f F_f(P^+_{e_+f_+}+P^-_{e_-f_-})q_f(Q)}
+                 {h R^{j-1}},                                      \label{rows}\\
+ \mathcal A_*(F)&=
+ \frac{R^2}{h^2}\sum_f F_f
+     \big[(P^+_{e_+f_+})^2+(P^-_{e_-f_-})^2\big].                 \label{star}
+\end{align}
+All sums and kernels in these definitions use the preliminary
+grids, before adding $F$.
+
+\begin{lemma}\label{solve}
+For all large $n$ one can choose $F$ as above with
+\[
+ \mathcal A_{Q}(F)=
+ \begin{cases}
+    \mathcal D(LQ)/(\lambda h R^{j-1})&1\le j\le5,\\
+    0&6\le j\le M,
+ \end{cases}
+       \qquad \mathcal A_*(F)=0 .
+\]
+The coefficient bounds are independent of $h$.
+\end{lemma}
+\begin{proof}
+All right sides are bounded by~\eqref{def}. In the rescaled
+annulus each preliminary row is
+\[
+      P^\pm_{e_\pm f_\pm}=\frac{h^2}{R^2}
+             \big[K_{1,j(f)}(v_f)+o(1)\big],
+       \qquad K=\frac1{2\pi}\nabla^2\log|v|.
+\]
+For $P$ this follows by the direct kernel and the smooth
+remainder in Section 2. For perturbations supported a fixed
+distance away the two outer rows on that support have
+Euclidean norms $O(h)$, so the resolvent correction is $O(h^3)$.
+The remaining $h^5 E$ term costs $O(h^5)$. Also
+$q_f(Q)/(h R^{j-1})$ converges uniformly to
+$\partial_{j(f)}H_j(v_f)$ by $h/R\to0$. Thus the limiting
+functionals are integration against
+\[
+   2(K\nabla H_j)_1=
+      -\pi^{-1}|v|^{j-3}
+       \begin{cases}
+         \cos((j+1)\theta),\\
+         \sin((j+1)\theta),
+       \end{cases}
+       \qquad
+     2\sum_{l=1}^2 K_{1l}^2=\frac{1}{2\pi^2 |v|^4}
+\]
+in polar coordinates. These are linearly independent modulo
+polynomials. Indeed the angular orders are separate, and the
+radial power in each term is strictly less than its angular
+order, unlike any monomial with that frequency. The moment
+constraints and these functionals are therefore independent
+on smooth test functions in the open annulus (use a monomial
+basis for the constraints). Choose once and for all $2M+1$
+such functions satisfying~\eqref{mom} for which the limiting
+matrix is the identity. Riemann convergence gives invertibility
+and a bounded inverse for large $n$.
+\end{proof}
+
+The two target-to-annulus rows have bounded absolute sums.
+The actual preliminary drops of an arbitrary drive on the translated
+annuli differ from their transported values by $O(h^4)$
+by Lemma~\ref{station}, so replacing them by these values in
+the linear effect of $F$ costs $O(\lambda h^4)=O(h^6)$.
+For the Taylor remainder after the preceding $M$-jet
+decomposition, the transported drops are $O(hR^M)$, giving
+$O(\lambda h R^M)=O(h^6)$. The remaining terms of the
+resolvent expansion of the target drops cost at most
+$O(h\lambda^2\log^2 n)=O(h^6)$, using~\eqref{resolve} and
+the $O(h)$ interior drops. Since the linear term on each grid
+is minus its signed multiplier times the corresponding
+row action in~\eqref{rows}, we obtain
+\begin{equation}\label{aligned}
+           H^{a^+}_b(e_+)-H^{a^-}_b(e_-)=O(h^6).
+\end{equation}
+Likewise the linear term in the self-resistance difference
+vanishes by~\eqref{star}. Higher terms cost at most
+$O(\lambda^2 h^2/R^2)=O(h^5)$ by the $O(h/R)$ Euclidean
+norms of the two rows. Thus~\eqref{rho} still holds.
+
+\subsection{Preserving the intact map}
+We check that adding the shell does not undo the energy
+cancellation. Over either annulus write $H=H^{a_{\pm h}}_b$
+and $S=\sg(F_f)$. For either sign the extra quadratic
+boundary response is
+\begin{equation}\label{extra}
+   \mp\lambda H^\top S H+
+      \lambda^2 H^\top S P^\pm S H+O(\lambda^3 R^2).
+\end{equation}
+Here the Euclidean norm of the restricted $H$ is $O(R)$.
+The remainder is $O(h^7)$.
+
+We specify two smoothness estimates used in this step. For
+purposes of~\eqref{extra} only, discard $h^5 E$ in the
+preliminary grids. The resulting change of the drops in
+maximum norm is $O(h^6\log n)$ on the interior, by
+\eqref{resolve} with the $O(h)$ interior drops. The change
+of $P^\pm$ in Euclidean operator norm is $O(h^5)$.
+These errors cost $O(h^7)$ in~\eqref{extra}.
+\begin{enumerate}
+\item The drops divided by $h$ are then samples, on each
+orientation, of uniformly smooth functions in a fixed disk.
+Indeed they equal the uniform drops divided by $h$ plus
+the action of the remote perturbation on the preliminary
+drops. The perturbation times those drops has bounded
+Euclidean norm. In the nominal kernel acting on it, order-$l$
+lattice differences of $P_{f,\cdot}/h$ on the remote support
+have Euclidean norm $O_l(h^l)$. Use the local interpolation
+of Section 2.
+\item In that disk write $P^\pm=P^0+K^\pm$, where $P^0$
+is the direct periodic incidence kernel on the doubled torus.
+It is translation invariant, and is a restriction of an
+orthogonal projection. The entries of $K^\pm/h^2$ are
+uniformly smooth in either spatial index on each orientation.
+For the uniform grid these are the distant reflections.
+For the remote perturbation use the resolvent with two
+outer rows as above, each of Euclidean norm $O(h)$ and
+gaining $h^l$ for $l$ further differences. The middle factor
+is bounded in operator norm.
+\end{enumerate}
+
+In particular a sum against $F_f$, with a uniformly smooth
+factor on each orientation, is $O((R/h)^2 R^{J+1})$:
+ Taylor expand on the annulus and use~\eqref{mom}, with
+arbitrary fixed quadrature accuracy in $h/R$. It follows
+that the linear terms in~\eqref{extra} cost
+$O(\lambda R^{J+3})=O(h^7)$. The terms using $K^\pm$
+cost $O(\lambda^2 R^{J+5})=O(h^7)$ by the same argument
+in just one index. Finally the two direct quadratic terms
+agree up to $O(\lambda^2 R^2 h^3)=O(h^7)$. Indeed the
+annuli are exact translates on the lattice, the signs
+disappear, and the translated drops differ by $O(h^4)$
+pointwise since the transported ones agree. This proves
+the intact assertion by polarization and Lemma~\ref{cal}.
+
+\section{Inspection}
+
+At each target the conductance is $1+O(h^5)$ and the
+self-resistances differ by $O(h^5)$. The three-edge detour
+around one square gives a fixed upper bound below one for
+$a^\pm_{e_\pm} P^{a^\pm}_{e_\pm e_\pm}$, since all its
+conductances approach one. For either background $a$ and
+its target $e$, the change of a boundary transfer after
+damage is
+\[
+       \frac{\tau a_e}{1-\tau a_e P^a_{ee}}\,
+                       H^a_b(e)H^a_c(e)
+\]
+by the rank-one inverse identity. The prefactors differ by
+$O(\tau h^5)$ uniformly through complete openings. The drops
+are $O(h)$ and agree up to $O(h^6)$ by~\eqref{aligned}.
+This gives $O(\tau h^7)$ for the difference of the changes
+and proves Theorem~\ref{main}.
+
+The examples require coordinated directional variations,
+not a stochastic model of fabrication. The finite smoothness
+index is chosen before the construction. No use is made of
+terminal contact drops or unknown gains, and noise on intact
+calibration is essential to the inference drawn from a bound
+on the difference of maps.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{B} E. Choudhary, Boundary diagnosis of resistive
+meshes: sharp noise scales for one and two damaged bonds,
+\href{https://github.com/evch40/Math-Research/blob/941f09e682a2e677daccfe53fa94bc74c80298ec/resistive-mesh/Boundary.pdf}{companion manuscript}, 2026.
+\bibitem{Sev} E. Choudhary, How severity uncertainty limits two-bond diagnosis
+in a resistive mesh,
+\href{https://github.com/evch40/Math-Research/blob/24b52ed1775688b543d91113d291b33c39ee84f2/resistive-mesh/severity/Severity.pdf}{companion manuscript}, 2026.
+\bibitem{Sp} E. Choudhary, Contact and probe counts for localizing
+a single damaged bond on a resistive mesh,
+\href{https://github.com/evch40/Math-Research/blob/9fde48531f4dd2e53596494d020780a389e1437a/resistive-mesh/Sparse.pdf}{companion manuscript}, 2026.
+\bibitem{FC} E. Choudhary, When full perimeter calibration cannot
+resolve neighbouring faults on a square resistor grid,
+\href{https://github.com/evch40/Math-Research/blob/4da0fe6ec5df8c4d47cbce3f6d7d70cf19a19d41/resistive-mesh/tolerance/FullCalibration.pdf}{companion manuscript}, 2026.
+\bibitem{Hidden} E.~Choudhary, Hidden component tolerances in
+one-drive diagnosis of resistive meshes, 2026.
+\href{https://github.com/evch40/Math-Research/blob/9c180ae5d638fe62618a2d6dd9d63817589ab540/resistive-mesh/tolerance/HiddenTolerance.pdf}{Archived preprint, commit 9c180ae5}.
+\bibitem{CM} E.~B.~Curtis and J.~A.~Morrow, Determining the
+resistors in a network, \emph{SIAM J. Appl. Math.} \textbf{50}
+(1990). \href{https://doi.org/10.1137/0150055}{doi:10.1137/0150055}.
+\bibitem{LS} G.~F.~Lawler and J.~Sylvester, Determining resistances
+from boundary measurements in finite networks, \emph{SIAM J.
+Discrete Math.} \textbf{2} (1989).
+\href{https://doi.org/10.1137/0402019}{doi:10.1137/0402019}.
+\bibitem{LST} M.~Lassas, M.~Salo and L.~Tzou, Inverse problems
+and invisibility cloaking for FEM models and resistor networks,
+2013. \href{https://arxiv.org/abs/1307.1539}{arXiv:1307.1539}.
+\end{thebibliography}
+\end{document}

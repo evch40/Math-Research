@@ -31,9 +31,9 @@ For the distinct problem of minimizing the **largest** pairwise resistance, [a p
 
 ## [Discrete isometric fillings of a cycle](cycle-fillings/)
 
-Every abstract triangulation filling an $n$-cycle without shortening boundary distances has at least $55n^2/432$ vertices. This raises the lower coefficient $1/8$ by a factor $55/54$ in [Briggs and Wells, Question 1.3](https://arxiv.org/pdf/2602.17859#page=2). The same leading bound holds with vanishing boundary distortion. The exact density is open.
+For every $n\ge3$, an abstract triangulation filling an $n$-cycle without shortening boundary distances has at least $(14-\sqrt{2})n^2/96$ vertices. This raises the lower coefficient in [Briggs and Wells, Question 1.3](https://arxiv.org/pdf/2602.17859#page=2) from $1/8$ to about $0.13110$. The finite bound is proved in Lean. The same leading bound holds with vanishing boundary distortion by a separate collar argument. The exact density is open.
 
-[Paper (PDF)](cycle-fillings/Spheres.pdf) · [LaTeX](cycle-fillings/Spheres.tex)
+[Two-sided counting (PDF)](cycle-fillings/DoubleSpheres.pdf) · [Lean theorem](cycle-fillings/Lean/CFComplex.lean) · [First bound and collar argument (PDF)](cycle-fillings/Spheres.pdf)
 
 ## [Short odd cycles in four-chromatic graphs](odd-order/#short-odd-cycles-and-critical-graphs)
 

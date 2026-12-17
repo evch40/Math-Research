@@ -1,0 +1,209 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.1in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two-sided counting on distance spheres in cycle fillings},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\title[Two-sided sphere counting]{Two-sided counting on distance spheres in cycle fillings}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\subjclass[2020]{05C12, 05C10, 52C99}
+\keywords{Isometric filling, abstract triangulation, cycle, graph distance}
+\begin{document}
+\begin{abstract}
+Every isometric filling of an $n$-cycle by an abstract triangulation has at least $(14-\sqrt2)n^2/96$ vertices. The proof counts middle positions on paths in both small and large distance spheres. Each position is tested against a pair of receiving spheres, one at a boundary point and the other at its approximate antipode. Splitting monotone endpoint increments into unit intervals bounds the multiplicity of these tests even when the boundary length is odd.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Statement}
+
+We use the definition of Briggs and Wells~\cite{BW}: an abstract triangulation is a finite two-dimensional simplicial complex in which each edge lies in one or two triangles. Its boundary consists of the edges in exactly one triangle and their endpoints. Suppose this boundary is an $n$-cycle, $n\ge3$, indexed by $\Z/n\Z$ in cyclic order, and that distances between boundary vertices in the $1$-skeleton agree with cycle distances. Such a complex is an \emph{isometric filling}.
+
+\begin{theorem}\label{main}
+Every isometric filling of an $n$-cycle has at least
+\[
+               \frac{14-\sqrt2}{96}\,n^2
+\]
+vertices.
+\end{theorem}
+
+This concerns the vertex question of Briggs and Wells~\cite[Question 1.3]{BW}. Their lower bound was $n^2/8$, improved to $55n^2/432$ in~\cite{Spheres}. The present bound has coefficient approximately $0.13110$. The upper bound of He~\cite{He} has coefficient $1/6+o(1)$. The same new lower coefficient applies to boundary distortion $1-o(1)$ by the collar argument of~\cite{Spheres}. We do not determine the sharp coefficient.
+
+We retain the sphere paths of~\cite{Spheres}, but send from large radii as well as small ones and use two receiving spheres per endpoint. The two directions of motion of the endpoints have a fixed total increment, which controls the extra multiplicity. No passage to a continuum limit is needed.
+
+\section{Paths and excess}
+
+Discard components not containing the boundary and let $V$ be the remaining vertex set. Use $d$ for graph distance and $d_C$ for the metric on the circle of circumference $n$, also allowing nonintegral positions on the latter. Put
+\[
+                 N=n/2,\qquad D=\fl{N}.
+\]
+For each boundary centre $t$ and integer $0\le r\le D$, choose a simple path $P_{t,r}$ in the sphere $S_{t,r}=\{v:d(t,v)=r\}$ from $t-r$ to $t+r$. We recall the argument for existence~\cite{BW,Spheres}. When the endpoints coincide take the one-vertex path. Otherwise mark edges crossing from radius $r-1$ to radius $r$. Every triangle containing a marked edge has exactly two. The graph joining marked edges in common triangles has degree two except at the two marked boundary edges, where the degree is one. Following the path between these nodes and reading the radius-$r$ endpoints gives a walk in the sphere, which can be shortened to a simple path.
+
+Set
+\[
+ R_r=\min(r,N-r),\quad
+ e_{t,r}=|E(P_{t,r})|-2R_r,\quad b_{t,r}=|S_{t,r}|-|V(P_{t,r})|.
+\]
+Both excesses are nonnegative, since $d_C(t-r,t+r)=2R_r$. Define
+\[
+ B_n=\sum_{r=0}^{D}(2R_r+1),\qquad E=|V|-B_n .
+\]
+Writing $f_t$ for the number of vertices at distance greater than $D$ from $t$, we have for every $t$
+\begin{equation}\label{budget}
+           f_t+\sum_{r=0}^{D}(e_{t,r}+b_{t,r})=E .
+\end{equation}
+
+\section{Two tests per endpoint}
+
+Put
+\[
+ c=2+\frac1{\sqrt2},\qquad h_R=\max(0,4R-N).
+\]
+Take a path at centre $t$ and radius $r$ with $0<R=R_r<N/3$. Write $e=e_{t,r}$. A vertex $v$ on this path sends requests precisely when the smaller of its two path distances to the ends, denoted by $q$, satisfies
+\begin{equation}\label{send}
+                       q>h_R+ce+2.
+\end{equation}
+Such a vertex is not on the boundary: the only boundary vertices at distance $r$ from $t$ are the endpoints.
+
+For a fixed $v$ and $\sigma\in\{+1,-1\}$, let
+\[
+        F_\sigma(t)=t+\sigma d(t,v),\qquad t\in\Z ,
+\]
+extending the first argument of $d$ periodically. Each $F_\sigma$ is nondecreasing, $F_\sigma(t+n)=F_\sigma(t)+n$, and their increments sum to two at each step. For each sign and each integer
+\begin{equation}\label{bin}
+                  F_\sigma(t)\le y<F_\sigma(t+1)
+\end{equation}
+send one half-unit to the sphere through $v$ centred at $y$, and one half-unit to the sphere through $v$ centred at $y+D$. A radius above $D$ is also allowed, and is charged to $f_{y+D}$ below. Each sending position therefore accounts for two full units. With $v$ and $\sigma$ fixed, each residue $y$ can arise from at most one $t$ modulo $n$, since these half-open intervals partition the integers. The radius $r$ is then determined, and $v$ occurs at most once on the simple path.
+
+Here is the geometry of one request. Let
+\[
+ y_0=t+\sigma r,\quad z=t-\sigma r,\quad
+ \tau=\begin{cases}\sigma,&r=R,\\-\sigma,&r=N-R.\end{cases}
+\]
+Thus $z=y_0-2\tau R$ on the circle. Write $B_0=d(v,y_0)$ and $A=d(v,z)$. As the path has length $2R+e$,
+\begin{equation}\label{ab}
+                2R\le A+B_0\le2R+e,\qquad q-e\le B_0\le 2R+e-q .
+\end{equation}
+For a receiving centre $Y$ write $s=d(v,Y)$ and use the following parameters:
+\begin{align*}
+ Y=y &: \qquad B'=s,\quad \delta=y-y_0;\\
+ Y=y+D &: \qquad B'=N-s,\quad \delta=y-y_0+D-N.
+\end{align*}
+Use the representatives in~\eqref{bin}, so $y-y_0\in\{0,1\}$. In particular $-1/2\le\delta\le1$. In both cases
+\begin{equation}\label{tilt}
+                       B'\le B_0+|\delta|.
+\end{equation}
+Indeed for $Y=y$ use the triangle inequality. For $Y=y+D$ use $d_C(Y,y_0)=N-|\delta|$ and $s\ge N-|\delta|-B_0$.
+
+By~\eqref{send}--\eqref{tilt}, we have
+\begin{equation}\label{short}
+ 2R+B'+1\le4R+e-q+2<N,\qquad B'<2R-1 .
+\end{equation}
+In particular $2B'<N$. Thus the ordinary receivers have $s<N/2$, and the opposite receivers have $s>N/2$. For fixed $v,Y$ the type and hence $y$ modulo $n$ are determined. By~\eqref{bin} at most one half-unit per sign can arrive there. This gives a bound of one unit per vertex off a receiving path, including the $f_Y$ vertices.
+
+\section{Ranks on a receiving path}
+
+Suppose $s\le D$ and $v$ belongs to the receiving path. Then $B'\ge0$ and $R_s=B'$. The path has length $2B'+e'$, where $e'=e_{Y,s}$. Its endpoints, in one order or the other, are
+\[
+                    y_0+\delta-\tau B',\qquad y_0+\delta+\tau B'.
+\]
+These are actual integer positions even for a half-integral $B'$. Let $i$ be the rank of $v$ measured in edges from the first of these endpoints, and put
+\[
+                   W=B_0-B'+\tau\delta .
+\]
+We have $i>0$ since $v$ is not a boundary vertex.
+
+\begin{lemma}\label{rank}
+For every such request,
+\[
+     q-e+2\min(0,W)\ \le\ i+W\ \le\ e+e'.
+\]
+\end{lemma}
+\begin{proof}
+The boundary distance from $t$ to $y_0+\delta-\tau B'$ is $|R+\tau\delta-B'|$ when $r=R$ and $N-|R+\tau\delta-B'|$ when $r=N-R$. Indeed $y_0$ lies at signed displacement $\tau R$ from $t$ in the first case and from the antipode of $t$ in the second. The absolute value is at most $N$ by~\eqref{short}. In either case the reverse triangle inequality at $t$ gives
+\[
+ i\ge R-|R+\tau\delta-B'|
+       =\min(B'-\tau\delta,2R-B'+\tau\delta).
+\]
+Adding $W$ gives the minimum of $B_0$ and $2R-B_0+2W$. Both $B_0$ and $2R-B_0$ are at least $q-e$ by~\eqref{ab}.
+
+For the other end, $d_C(z,y_0+\delta+\tau B')=2R+B'+\tau\delta$ by~\eqref{short} and $R>1$ from~\eqref{send}. Hence
+\[
+             2B'+e'-i\ \ge\ 2R+B'+\tau\delta-A
+                         \ \ge\ 2B'+W-e ,
+\]
+which is the other inequality.
+\end{proof}
+
+By the lemma and~\eqref{send}, $(c-2)e<e'-2-2\min(0,W)$, and consequently
+\begin{equation}\label{maxrank}
+         i<(1+\sqrt2)e'-W-\sqrt2\bigl(2+2\min(0,W)\bigr).
+\end{equation}
+For $\tau=+1$ we have $W\ge-1$ by~\eqref{tilt} and $\delta\ge-1/2$. For $\tau=-1$ we have $W\ge-2$. Moreover, for any fixed receiving sphere, the value of $\tau$ specifies which end we measure from: these ends are $Y-\tau s$ for an ordinary receiver and $Y+\tau s$ for an opposite receiver.
+
+We therefore have a bound on the total number of units arriving on this path:
+\begin{equation}\label{incoming}
+            2(1+\sqrt2)e'+3+2\sqrt2 .
+\end{equation}
+Indeed from the first end the positive rank is less than $(1+\sqrt2)e'+1$, and from the other less than $(1+\sqrt2)e'+2+2\sqrt2$. For each end each rank carries at most one unit by~\eqref{bin}. A path of length zero receives nothing on the path.
+
+\section{Counting}
+
+Let $m$ be the number of radii with $0<R_r<N/3$ and put
+\[
+        S=\sum_{0\le r\le D} 2\max(0,\min(R_r,N-3R_r)).
+\]
+For each sending path there are at least
+\[
+         2\min(R,N-3R)-(2c-1)e-5
+\]
+sending positions, by discarding the ranks within $h_R+ce+2$ of either end of a path of length $2R+e$. Each sends two units. Summing over paths and centres and using~\eqref{budget}, the total sent is at least
+\[
+                    n\big(2S-10m-(4c-2)E\big).
+\]
+By~\eqref{incoming}, the off-path bound and~\eqref{budget}, the total received is at most
+\[
+                    n\big(2(1+\sqrt2)E+(3+2\sqrt2)(D+1)\big).
+\]
+Thus
+\begin{equation}\label{estimate}
+            (8+4\sqrt2)E\ge 2S-10m-(3+2\sqrt2)(D+1).
+\end{equation}
+
+We include rounding details. Direct summation according to $n$ modulo four gives $B_n\ge n^2/8+n/2$. Also $m\le n/3+1$ by counting the integers in $(0,N/3)$ and $(2N/3,N)$. Finally $S\ge n^2/24-2$. Indeed the summand, extended to the real line using $R=\min(r,N-r)$, consists of two triangular tents with total integral $N^2/6$. The trapezoidal sum with unit mesh is $S$. An upward slope change causes no loss relative to the integral. Each downward slope change has magnitude eight and costs at most one: a change of magnitude $a$ at fractional position $s$ in a unit interval contributes $as(1-s)/2$ in absolute value. This proves the estimate.
+
+Using $D\le n/2$ in~\eqref{estimate} and $|V|=B_n+E$ now gives
+\[
+ (8+4\sqrt2)\left(|V|-\frac{14-\sqrt2}{96}n^2\right)
+ \ge \left(\sqrt2-\frac56\right)n-17-2\sqrt2.
+\]
+The right side is positive for $n\ge35$. For $n<35$ the bound on $B_n$ alone is more than enough. This proves Theorem~\ref{main}.
+
+\section*{Acknowledgement}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{BW}
+J. Briggs and C. Wells,
+\emph{A discrete view of Gromov's filling area conjecture},
+\href{https://arxiv.org/abs/2602.17859}{arXiv:2602.17859} (2026).
+\bibitem{He}
+R. He,
+\emph{An upper bound for discrete isometric filling of cycles},
+\href{https://arxiv.org/abs/2605.08909}{arXiv:2605.08909} (2026).
+\bibitem{Spheres}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/06ba57ef7c044eb425298959fac9305fe8d1023d/cycle-fillings/Spheres.pdf}{\emph{Intersecting distance spheres in discrete fillings of a cycle}}, research note, 2026.
+\end{thebibliography}
+\end{document}
+

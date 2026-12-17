@@ -29,6 +29,12 @@ A second algorithm runs in **polynomial time for unrestricted budgets** and give
 
 For the distinct problem of minimizing the **largest** pairwise resistance, [a packing and hub algorithm](kirchhoff/diameter.md) gives a factor of 16 in polynomial time with exactly $k$ new links.
 
+## [Discrete isometric fillings of a cycle](cycle-fillings/)
+
+Every abstract triangulation filling an $n$-cycle without shortening boundary distances has at least $55n^2/432$ vertices. This raises the lower coefficient $1/8$ by a factor $55/54$ in [Briggs and Wells, Question 1.3](https://arxiv.org/pdf/2602.17859#page=2). The same leading bound holds with vanishing boundary distortion. The exact density is open.
+
+[Paper (PDF)](cycle-fillings/Spheres.pdf) · [LaTeX](cycle-fillings/Spheres.tex)
+
 ## [Short odd cycles in four-chromatic graphs](odd-order/#short-odd-cycles-and-critical-graphs)
 
 If $\chi(G)\ge4$ and every odd cycle has length at least $2k+1$, then $|V(G)|>1.0002\,k^2$. This improves the leading coefficient in the upper bound on the shortest odd cycle without determining the optimum. For obstructions to $C_{2\ell+1}$ the same gain over $k^2/\ell$ holds when $k/\ell\ge2000$.

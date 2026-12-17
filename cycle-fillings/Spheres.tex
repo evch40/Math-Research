@@ -1,0 +1,182 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.1in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Intersecting distance spheres in discrete fillings of a cycle},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\title[Distance spheres in discrete fillings]{Intersecting distance spheres in discrete fillings of a cycle}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\subjclass[2020]{05C12, 05C10, 52C99}
+\keywords{Isometric filling, abstract triangulation, cycle, graph distance}
+\begin{document}
+\begin{abstract}
+We prove that every isometric filling of an $n$-cycle by an abstract triangulation has at least $55n^2/432$ vertices. This improves the coefficient $1/8$ in the discrete problem of Briggs and Wells. A path in a small distance sphere sends its middle vertices to the ends of paths in other spheres. The number of places near these ends is controlled by the total excess over the elementary sphere bounds. The estimate applies without any restriction on topology, and the same leading coefficient holds if the boundary metric is preserved up to a factor $1-o(1)$.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The bound}
+
+Following Briggs and Wells~\cite{BW}, let an \emph{abstract triangulation} be a finite two-dimensional simplicial complex in which each edge belongs to one or two triangles. Its boundary consists of the edges in just one triangle and their endpoints. We use graph distance $d$ in the $1$-skeleton. Suppose the boundary is the cycle $C_n$, labelled by $\Z/n\Z$ in cyclic order. The filling is \emph{isometric} if $d$ on boundary vertices agrees with cycle distance $d_C$.
+
+\begin{theorem}\label{main}
+Every isometric filling $K$ of $C_n$, $n\ge3$, satisfies
+\[
+                   |V(K)|\ \ge\ \frac{55}{432}\,n^2.
+\]
+\end{theorem}
+
+Briggs and Wells~\cite[Question 1.3 and Theorem 2.1]{BW} asked for the asymptotic vertex count and obtained the lower bound $n^2/8$. Theorem~\ref{main} increases the coefficient by a factor $55/54$. He~\cite{He} constructed isometric fillings on $(1/6+o(1))n^2$ vertices. The exact asymptotic problem remains open. The count here concerns vertices, not triangles or the Riemannian area of a surface. We use neither orientability nor a bound on genus, and do not require the complex to be a manifold.
+
+The basic observation is that for each boundary vertex $t$, the sphere of radius $r$ about $t$ contains a path joining $t-r$ and $t+r$. The separate lower bounds on the sizes of these paths already give coefficient $1/8$. We count the incompatibilities between short paths for different centres. If a vertex lies well inside a nearly shortest path at $t$, consider a new sphere centred at one of the two endpoints of that path and passing through the same vertex. The new path must either miss this vertex or incur extra length. To prevent overcounting, we choose the endpoint by looking at how the distance to the vertex changes in one step along the boundary.
+
+\section{Sphere paths}
+
+Work in the component containing the boundary, discarding any other components. Write $D=\fl{n/2}$ and, for $0\le r\le D$, put
+\[
+ S_{t,r}=\{v:d(t,v)=r\},\qquad L_r=d_C(t-r,t+r)=\min(2r,n-2r).
+\]
+
+\begin{lemma}\label{path}
+The sphere $S_{t,r}$ contains a simple path $P_{t,r}$ from $t-r$ to $t+r$.
+\end{lemma}
+\begin{proof}
+This is a special case of the separator principle in~\cite[Lemma 2.2]{BW}. Here is the direct argument. If the endpoints coincide use the one-vertex path. Otherwise call an edge marked when its endpoints have distances $r-1$ and $r$ from $t$. A triangle with a marked edge has all three distances in $\{r-1,r\}$, so it has exactly two marked edges. The only marked boundary edges are the two leading outwards to $t-r$ and $t+r$, by isometry. Make the marked edges into nodes, joining two whenever they occur in a common triangle. The two boundary nodes have degree one and all other nodes have degree two, so the boundary nodes are connected. Reading off the distance-$r$ endpoint at each successive node gives a walk, possibly with repetitions, within the sphere. Erasing repetitions gives the desired path.
+\end{proof}
+
+Fix one such path for each sphere. Write $p_{t,r}$ for its length in edges, and set
+\[
+ e_{t,r}=p_{t,r}-L_r,\qquad
+ b_{t,r}=|S_{t,r}|-(p_{t,r}+1).
+\]
+Both numbers are nonnegative by isometry and simplicity. Put
+\[
+ B_n=\sum_{r=0}^D (L_r+1),\qquad E=|V(K)|-B_n .
+\]
+For every centre $t$ we have
+\begin{equation}\label{budget}
+             \sum_{r=0}^D(e_{t,r}+b_{t,r})\le E.
+\end{equation}
+Vertices farther than $D$ from $t$ account for the possible difference.
+
+\section{Changing the centre}
+
+For a fixed vertex $v$, let $R(t)=d(t,v)$ on the boundary, extended periodically to integer $t$. Both maps
+\[
+                 F_\sigma(t)=t+\sigma R(t),\qquad \sigma\in\{1,-1\},
+\]
+are nondecreasing, since $R$ is $1$-Lipschitz. Their increments at any step sum to two. For each pair $(v,t)$ choose a sign $\sigma$ such that $F_\sigma(t+1)>F_\sigma(t)$, breaking ties by taking $+1$.
+
+\begin{lemma}\label{inject}
+For fixed $v$ and fixed sign $\sigma$, the chosen images $F_\sigma(t)$ for that sign are distinct modulo $n$ as $t$ ranges over distinct residues.
+\end{lemma}
+\begin{proof}
+For $t<t'<t+n$ with both steps chosen for this sign,
+\[
+                F_\sigma(t)<F_\sigma(t')<F_\sigma(t+n)=F_\sigma(t)+n.
+\]
+\end{proof}
+
+Take $1\le r\le\fl{D/3}$. Then $L_r=2r$. Use the abbreviations
+\[
+               p=p_{t,r}=2r+e,\quad e=e_{t,r},\qquad
+               h_r=\max(0,4r-D).
+\]
+For a vertex $v$ at position $j$ on $P_{t,r}$, starting at position zero, write $q=\min(j,p-j)$. We send one request from this position precisely when
+\begin{equation}\label{send}
+                              q>h_r+3e.
+\end{equation}
+Its destination is the sphere at centre $y=t+\sigma r$ and radius $B=d(v,y)$, with the sign chosen as above. We retain $v$ and $\sigma$ as part of the request. For any fixed destination and sign, a vertex can occur in at most one request: Lemma~\ref{inject} determines $t$, then $r=d(t,v)$, and the sending path is simple.
+
+\begin{lemma}\label{arrive}
+At most $4e_{y,B}+2b_{y,B}$ requests arrive at the sphere $S_{y,B}$.
+\end{lemma}
+\begin{proof}
+In a request let $z=t-\sigma r$ be the other endpoint of the sending path and put $A=d(v,z)$. We have
+\[
+     2r\le A+B\le 2r+e,\qquad
+     q-e\le B\le 2r+e-q .
+\]
+Indeed the distances to the two endpoints are bounded by the lengths of the two path segments, each at most $p-q$, and the endpoints are at distance $2r$. In particular $2r+B\le D$ by~\eqref{send}, and $B<2r$. Thus $2B\le D$ as well. The receiving path has length $2B+e'$, with $e'=e_{y,B}$.
+
+If $v$ lies on this path, let $i$ be its position measured from $y-\sigma B$. First,
+\[
+ i\ge d(v,y-\sigma B)\ge r-|r-B|
+       =\min(B,2r-B)\ge q-e>2e .
+\]
+On the other hand the boundary distance between $z$ and $y+\sigma B$ is $2r+B$, as this is at most $D$. Isometry gives
+\[
+ 2B+e'-i\ge d(v,y+\sigma B)
+        \ge 2r+B-A\ge 2B-e .
+\]
+Consequently $2e<i\le e+e'$, and hence $0<i<2e'$. For a fixed sign there are at most $2e'$ such positions. Off the receiving path at most $b_{y,B}$ vertices are available per sign. The asserted bound follows.
+\end{proof}
+
+\section{Counting requests}
+
+Exactly $\max(0,p-2h_r-6e-1)$ requests leave the sending path. This is at least
+\[
+                   2\min(r,D-3r)-1-5e.
+\]
+Define
+\[
+               T_D=\sum_{r=1}^{\fl{D/3}}
+                              \big(2\min(r,D-3r)-1\big).
+\]
+By~\eqref{budget}, at least $n(T_D-5E)$ requests are sent. Lemma~\ref{arrive} and~\eqref{budget} bound the number received by $4nE$. In particular
+\begin{equation}\label{finite}
+                         |V(K)|\ge B_n+\frac{T_D}{9}.
+\end{equation}
+
+For completeness, the elementary rounding estimates are
+\[
+                 B_n\ge\frac{n^2}{8}+\frac n4,\qquad
+                 T_D\ge\frac{D^2}{12}-\frac{5D}{6}.
+\]
+The first follows by splitting the sum at $\fl{n/4}$, or by summing separately in the four residue classes of $n$ modulo four. For the second, the function $x\mapsto 2\max(0,\min(x,D-3x))$ on $[0,\infty)$ has integral $D^2/12$ and maximum $D/2$. Its sum at positive integers is at least the integral minus the maximum: on every positive superlevel interval of length $s$ there are at least $s-1$ integers. Now subtract $\fl{D/3}$. Using $(n-1)/2\le D\le n/2$ in~\eqref{finite} proves Theorem~\ref{main}.
+
+\section{Small boundary distortion}
+
+For $0\le\eps<1$, let $D(n;\eps)$ be the least vertex count when $d\ge(1-\eps)d_C$ on the boundary. The following simple collar construction relates the two versions directly.
+
+\begin{lemma}
+Suppose $d(x,y)\ge d_C(x,y)-a$ for all boundary vertices, $a\ge0$. An isometric filling exists with at most $n\fl{a}$ additional vertices.
+\end{lemma}
+\begin{proof}
+The distance defect is integral, so write $m=\fl{a}$. Glue on a cylinder with levels $0,\ldots,m$, identifying its level zero with the old boundary. Each level is an $n$-cycle, with edges between $(i,j)$ and $(i+1,j)$. Between levels join $(i,j)$ to $(i,j+1)$ and $(i+1,j+1)$, triangulating the squares consistently. When $m=0$ no change is required.
+
+Project the cylinder to the metric circle of circumference $n$ by $(i,j)\mapsto i-j/2\bmod n$. Horizontal edges have projected length one, and every interlevel edge has projected length $1/2$. A walk between two outer vertices that stays in the cylinder cannot be shorter than the prescribed distance. Otherwise look at its first and last visits to level zero. On the initial and final portions together the projection saves at least $m$ in length, from at least $2m$ interlevel edges. Between the two visits, any excursions through the cylinder can be replaced by walks on level zero of no greater length, by the projection bound. Thus this middle portion saves at most $m$ over the boundary distance of its endpoints, by hypothesis on the old filling. The triangle inequality on the metric circle now gives the required lower bound for the whole walk.
+\end{proof}
+
+It follows that $D(n;0)-n\fl{\eps D}\le D(n;\eps)\le D(n;0)$. In the notation of~\cite{He} this proves
+\[
+ D^*=\liminf_{\eps\to0^+}\liminf_{n\to\infty}\frac{D(n;\eps)}{n^2}
+     =\liminf_{n\to\infty}\frac{D(n;0)}{n^2}
+     \ge \frac{55}{432}.
+\]
+
+\section*{Acknowledgement}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{BW}
+J. Briggs and C. Wells,
+\emph{A discrete view of Gromov's filling area conjecture},
+\href{https://arxiv.org/abs/2602.17859}{arXiv:2602.17859} (2026).
+\bibitem{He}
+R. He,
+\emph{An upper bound for discrete isometric filling of cycles},
+\href{https://arxiv.org/abs/2605.08909}{arXiv:2605.08909} (2026).
+\end{thebibliography}
+\end{document}

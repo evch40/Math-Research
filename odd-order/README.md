@@ -30,7 +30,11 @@ $
 $
 Lean verifies this estimate using a grid of paired prefixes. For a second construction, a cubic curve from the orchard problem schedules many simultaneous three-group crossings. This yields $\eta(k,C_{2\ell+1})\le 3k^2/\ell+7k$ and hence an upper factor $3+o(1)$ when $k/\ell\to\infty$. The orchard argument is on paper only.
 
-## Two further results
+## Short odd cycles and critical graphs
+
+**[Antipodal path packings and short odd cycles](Antipodal.pdf)** · [LaTeX](Antipodal.tex)
+
+A graph of chromatic number at least four and odd girth at least $2k+1$ has more than $1.0002\,k^2$ vertices. More generally, $\ell\,\eta(k,C_{2\ell+1})>1.0002\,k^2$ for $k/\ell\ge2000$. The proof packs disjoint paths between opposite lifts of points in a minimum odd-cycle transversal. As the endpoints move, a signed distance changes sign an odd number of times in each half-period. Counting the vertices that can participate in these crossings gives the stronger coefficient.
 
 **[A strict improvement for short odd cycles in four-chromatic graphs](StrictGap.pdf)** · [LaTeX](StrictGap.tex)
 
@@ -40,7 +44,7 @@ If $\chi(G)\ge4$ and the odd girth is at least $2k+1$, then $|V(G)|>(1+10^{-8})k
 
 For $k\ge\ell\ge2$, the $C_{2\ell+1}$-critical graphs of odd girth at least $2k+1$ on at most $4k+1$ vertices are precisely two families of tetrahedral subdivisions with a shortest-thread constraint. A critical graph at order $4k+1$ exists exactly when $2k\le3\ell-2$. In particular, when $2k\ge3\ell$ the minimum is at least $4k+2$.
 
-The strict-gap and near-order papers have been reviewed independently within this project. They are separate from the formal results listed below.
+The antipodal, strict-gap and near-order papers have been reviewed independently within this project. They are separate from the formal results listed below.
 
 ## Proof outline
 

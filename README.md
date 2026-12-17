@@ -29,11 +29,11 @@ A second algorithm runs in **polynomial time for unrestricted budgets** and give
 
 For the distinct problem of minimizing the **largest** pairwise resistance, [a packing and hub algorithm](kirchhoff/diameter.md) gives a factor of 16 in polynomial time with exactly $k$ new links.
 
-## [Short odd cycles in four-chromatic graphs](odd-order/#two-further-results)
+## [Short odd cycles in four-chromatic graphs](odd-order/#short-odd-cycles-and-critical-graphs)
 
-If $\chi(G)\ge4$ and every odd cycle has length at least $2k+1$, then $|V(G)|>(1+10^{-8})k^2$. This gives a strict improvement in the asymptotic coefficient of the short-cycle bound. It does not determine the optimal coefficient. For obstructions to $C_{2\ell+1}$ the same gain over $k^2/\ell$ holds when $k/\ell\ge10^8$.
+If $\chi(G)\ge4$ and every odd cycle has length at least $2k+1$, then $|V(G)|>1.0002\,k^2$. This improves the leading coefficient in the upper bound on the shortest odd cycle without determining the optimum. For obstructions to $C_{2\ell+1}$ the same gain over $k^2/\ell$ holds when $k/\ell\ge2000$.
 
-[Paper (PDF)](odd-order/StrictGap.pdf) · [LaTeX](odd-order/StrictGap.tex) · [Classification through order $4k+1$ (PDF)](odd-order/NearOrder.pdf)
+[Antipodal path packings (PDF)](odd-order/Antipodal.pdf) · [LaTeX](odd-order/Antipodal.tex) · [First strict improvement (PDF)](odd-order/StrictGap.pdf) · [Classification through order $4k+1$ (PDF)](odd-order/NearOrder.pdf)
 
 ## [The minimum order of an odd-cycle obstruction](odd-order/)
 

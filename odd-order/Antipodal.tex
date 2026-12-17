@@ -1,0 +1,301 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.1in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Antipodal path packings and short odd cycles},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\og}{\operatorname{og}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\m}{\mu}
+\title[Antipodal path packings]{Antipodal path packings and short odd cycles}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\subjclass[2020]{05C15, 05C38, 05C35, 05C60}
+\keywords{Odd girth, chromatic number, odd-cycle transversal, graph homomorphism}
+\begin{document}
+\begin{abstract}
+We prove that a graph of chromatic number at least four and odd girth at least $2k+1$ has more than $1.0002\, k^2$ vertices. More generally, if $k/\ell\ge 2000$, a graph of that odd girth not mapping to the cycle $C_{2\ell+1}$ has more than $1.0002\, k^2/\ell$ vertices. Splitting a minimum odd-cycle transversal gives disjoint path packings for every choice of signed terminals. We move the terminals around a cycle and study the signed distance functions of the internal vertices. The key estimate uses the odd number of crossings of a central band in an antiperiodic function.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction}
+
+For a finite simple graph $G$, write $\og(G)$ for the length of a shortest odd cycle, or infinity for a bipartite graph. Write $G\to H$ if a graph homomorphism exists. We prove the following bound, with all decimals exact.
+
+\begin{theorem}\label{main}
+Let $\og(G)\ge 2k+1$ with $k$ a positive integer.
+\begin{enumerate}
+\item If $\chi(G)\ge4$, then $|V(G)|>1.0002\,k^2$.
+\item If $k\ge2000\ell$, $\ell$ is a positive integer and $G\not\to C_{2\ell+1}$, then $\ell |V(G)|>1.0002\,k^2$.
+\end{enumerate}
+\end{theorem}
+
+Ngoc and Tuza~\cite{NT} studied how large the odd girth can be in a four-chromatic graph of order $n$. Their generalized Mycielski constructions have order $2k^2+k+1$ and odd girth $2k+1$. Esperet and Stehl\'{\i}k~\cite{ES} proved optimality when every two odd cycles meet. In general, building on Nilli's quadratic estimate~\cite{Nilli}, Jiang~\cite{Jiang} proved an upper bound $2\sqrt{n}+3$ on the odd girth. See also~\cite{NPW}. Theorem~\ref{main} gives the bound $2\sqrt{n/1.0002}+1$. It does not reach the conjectured asymptotic coefficient $\sqrt2$.
+
+Part (2) concerns the minimum order problem of Beaudou, Foucaud and Naserasr~\cite{BFN}. For $1\le\ell\le k$ the basic estimate of~\cite{Order} gives $\ell |V(G)|\ge k^2+k+1$ under the nonmapping and odd-girth hypotheses. At $\ell=1$ this proves (1) for $k<2000$, so (2) suffices. The two-centre method of~\cite{Gap} gave a factor of $1+10^{-8}$ when $k/\ell\ge10^8$.
+
+We replace the simultaneous exchanges in~\cite{Gap} by a disjoint-path argument. The use of Menger's theorem with moving boundary points is motivated by Briggs and Wells~\cite{BW}, who bound the order of an isometric filling of a cycle. In our setting the boundary comes from doubling a sequence in a transversal. It is not assumed isometric, and the graph need not triangulate any surface. Rather than count the lengths of a single packing, we control the contributions of each internal vertex to all the packings. A vertex with only one substantial sign change in its signed distance profile forces a loss in this count.
+
+\section{Splitting a transversal}
+
+We argue by contradiction to Theorem~\ref{main}(2). We can assume $G$ connected by restricting to a component not admitting the homomorphism. Put
+\[
+ \eps=0.0002,\qquad \gamma=\frac1{2k},\qquad
+ q=\ell\gamma\le0.00025,\qquad
+ q\gamma |V(G)|\le \frac{1+\eps}{4}.
+\]
+Give all edges length $\gamma$. Let $S$ be a smallest set such that $G-S$ is bipartite and put $U=V(G)\setminus S$, $N=q\gamma |U|$. Fix a proper bit colouring of $G[U]$.
+
+By the parity-chain lemma of~\cite[Lemma 2.1]{Gap}, there is a cyclic sequence $P$ of $m$ distinct vertices of $S$ in which consecutive vertices are linked by specified walks of at most $2\ell$ edges, with odd total number of edges. In particular
+\[
+                 L=2qm\ge 1+\gamma.
+\]
+Here $L$ is a parameter length, not the sum of the actual lengths of the walks. Put the vertices of $P$ at equal spacings $2q$ on a circle of circumference $L$.
+
+In the bipartite double cover $\widetilde G$, each vertex has two copies indexed by bits, and every edge lifts to two edges between opposite bits. Write $\bar v$ for the other copy of a lifted vertex $v$. Then
+\[
+               \dist_{\widetilde G}(v,\bar v)\ge1+\gamma,
+\]
+since an odd closed walk projects to an odd cycle or contains one. For every grid point $a\in 2q\Z$, let $p_a$ be a lift of the vertex of $P$ at $a\bmod L$, following the prescribed walks successively in the cover. Thus
+\begin{equation}\label{anti}
+ p_{a+L}=\bar p_a,\qquad
+ \dist_{\widetilde G}(p_a,p_b)\le |a-b|.
+\end{equation}
+Lift each $y\in U$ only once, at its fixed bit, and denote that lift again by $y$.
+
+\begin{lemma}\label{pack}
+For any set of grid points $a$ distinct modulo $L$, there are mutually vertex-disjoint paths in $\widetilde G$ from the set of chosen $p_a$ to the set of their opposite copies, using every terminal, with all internal vertices in the fixed lift of $U$. The pairing of endpoints is unspecified.
+\end{lemma}
+\begin{proof}
+Restrict the cover to the two sets of terminals and the fixed lift of $U$. If the packing fails, by Menger's theorem there is a separating set $T$ smaller than the number of chosen grid points, where terminals can be deleted. In the original graph delete the projections of $T$ and the vertices of $S$ not represented among the terminals. In the cover without $T$, give each vertex its bit in every component meeting a surviving chosen terminal, and the opposite bit in all other components. For every retained terminal pair, the chosen copy and its opposite now have equal colours. Every retained original edge has a lift in the restricted cover without $T$. We have thus made the original graph bipartite by deleting fewer vertices than $|S|$, a contradiction. In a packing using all terminals no terminal can occur internally.
+\end{proof}
+
+\section{Bounding the parameter length}
+
+\begin{lemma}\label{length}
+We have $1<L<1.28$.
+\end{lemma}
+\begin{proof}
+For a vertex $x$ of $P$ put
+\[
+ s_x(r)=q|S\cap B_G(x,r)|,\qquad
+ b(r)=q\big(1+2\fl{r/(2q)}\big),
+\]
+where the ball is closed. For $0\le r<1/2$, the grid points within circular parameter distance $r$ of $x$ give $s_x(r)\ge b(r)$.
+
+At each graph distance $j\gamma$, $1\le j\le k$, there are at least $s_x((j-1)\gamma)/q$ vertices of $U$ of \emph{each} bit. Indeed replace the members of $S$ in the ball of radius $(j-1)\gamma$ by the vertices of $U$ of one bit at distance $j\gamma$. This still gives an odd-cycle transversal: colour the entire smaller ball by distance parity with its outermost layer of the chosen bit, retaining the old colouring outside. There are no same-layer edges in this ball, since they would close odd walks of fewer than $2k+1$ edges. The bound follows by minimality of $S$.
+
+Since $s_x$ is constant on intervals $[(j-1)\gamma,j\gamma)$, we obtain
+\[
+  2\int_0^{1/2}s_x(r)\,dr\le N,\qquad
+  \int_0^{1/2}b(r)\,dr\ge\frac18,\qquad
+  \int_0^{1/2}\big(s_x(r)-b(r)\big)\,dr\le \eps/8 .
+\]
+The middle inequality holds since $b(r)$ is the midpoint of each grid interval of length $2q$, also giving an upper integral estimate for $r$ on a truncated final interval.
+
+Let $y$ on $P$ be at circular distance $\rho$ from $x$, and put $d=\dist_G(x,y)$, $R=\min(\rho,1/2)$. If $d<R$, then for $d<r<R$ the \emph{open} parameter arc about $y$ of radius $\min(r-d,R-r)$ gives additional vertices in $B_G(x,r)$ outside the parameter arc about $x$. Consequently
+\[
+      \eps/8\ \ge\ (R-d)^2/4-q(R-d).
+\]
+Indeed an open arc of radius $s$ gives at least $s/q-1$ grid points. At $R-d=0.011$ the right side is already greater than $\eps/8$, and increasing. Thus $d\ge R-0.011$.
+
+Apply Lemma~\ref{pack} to all the grid points in an interval of length $L$, with the left endpoint included and the right excluded. In coordinates $a,b\in[0,L)$ relative to its left endpoint, the length of a path from the chosen lift at $a$ to the opposite lift at $b$ is at least
+\[
+                  w(a)+w(b)-0.011,\qquad
+                  w(a)=\min(1/4,a,L-a).
+\]
+If $|a-b|\le1/2$, this follows from~\eqref{anti} and the lower bound on distance between opposite copies. Otherwise the preceding estimate for $d$ applies, since $w(a)+w(b)\le\min(1/2,L-|a-b|)$.
+
+The sum of path lengths, multiplied by $q$, is at most $q\gamma(|U|+m)\le(1+\eps)/4$ by disjointness. Averaging over the location of the left endpoint uniformly in a grid interval of length $2q$, we conclude
+\[
+       \frac{1+\eps}{4}\ge
+       \int_0^L w(a)\,da-\frac{0.011L}{2}
+       =\frac{L}{4}-\frac1{16}-\frac{0.011L}{2}.
+\]
+This gives the claim.
+\end{proof}
+
+\section{The moving packings}
+
+For $y\in U$ interpolate $D_y(a)=\dist_{\widetilde G}(y,p_a)$ linearly between grid points $a$. Define the signed distance profile
+\[
+       h_y(t)=\frac{D_y(t)-D_y(t+L)}2,\qquad
+       H=\frac{1+\gamma}{2}.
+\]
+The cover is connected because $G$ is connected and not bipartite. By~\eqref{anti}, $h_y$ is $1$-Lipschitz, $h_y(t+L)=-h_y(t)$ and at grid points
+\begin{equation}\label{distance}
+       D_y(a)\ge H+h_y(a),\qquad
+       D_y(a+L)\ge H-h_y(a).
+\end{equation}
+
+At each $t\in\mathbb R$ take the packing of Lemma~\ref{pack} for grid points in $[t-1/2,t+1/2)$. These are distinct modulo $L$. Take one packing per terminal set, reversing all paths under translation of $t$ by $L$. This can be done measurably: make a piecewise constant choice on $[0,L)$ and extend by reversal. Use $\mathbb E$ for averaging over a uniform $t$ in $[0,L)$. For each path $p_a$ to $\bar p_b$ write
+\[
+     A=|a-t|,\qquad B=|b-t|,\qquad
+     \delta=\lambda-2H+A+B,
+\]
+where $\lambda$ is its length. We have $\delta\ge0$, since $\lambda\ge 2H-|a-b|$. For every bounded measurable function $f$ on $[0,1/2]$ we have
+\begin{equation}\label{density}
+     \mathbb E\,q\sum_{\rm paths} f(A)
+       = \mathbb E\,q\sum_{\rm paths} f(B)
+       =\int_0^{1/2} f(s)\,ds .
+\end{equation}
+This follows by uniform translation of the grid of spacing $2q$ and use of every terminal. The number of internal vertices on one path multiplied by $\gamma$ is $\lambda-\gamma=1-A-B+\delta$. Consequently
+\begin{equation}\label{budget}
+    \frac14+\mathbb E\,q\sum_{\rm paths}\delta\le N,\qquad
+    \mathbb E\,q\sum_{\rm paths}(\delta+\gamma)\le \eps/4.
+\end{equation}
+For the second inequality use $N\le(1+\eps)/4-q\gamma |S|$ and $q|S|\ge L/2$.
+
+Fix the constants
+\[
+                          z=0.005,\qquad u=0.43.
+\]
+Write $Z_y$ for the length of $\{t\in[0,L): |h_y(t)|\le z\}$. We call a vertex \emph{light} if $Z_y<6z$. Let $M$ be $q\gamma$ times the number of light vertices in $U$.
+\begin{lemma}\label{light}
+We have
+\[
+               M\ \ge\ \frac32 N-\frac L4
+                           \left(1-z+\frac{\eps}{4z}\right).
+\]
+\end{lemma}
+\begin{proof}
+On a path at $t$, every internal vertex $y$ at distance $p$ along the path from its start has $h_y(t)\le p-H+A$ by~\eqref{distance}. Thus the number with $h_y(t)<-z$, multiplied by $\gamma$, is at least $(1/2-A-z)_+-\gamma/2$, where $x_+=\max(x,0)$. Indeed the distances $p$ run through the positive multiples of $\gamma$ strictly below $\lambda$, and $H-A-z<\lambda$. Likewise at least $(1/2-B-z)_+-\gamma/2$ in the same units have $h_y(t)>z$. By~\eqref{density},
+\[
+  \frac{q\gamma}{L}\sum_{y\in U} Z_y
+   \le N-(1/2-z)^2+\gamma/2
+   \le z-z^2+\eps/4.
+\]
+Each $Z_y$ is at least $2z$: either the whole profile stays in the band, or a passage from one side to the other is forced in one antiperiod by continuity and takes at least $2z$. Hence the left side is at least $(2zM+6z(N-M))/L$.
+\end{proof}
+
+\section{Crossing intervals}
+
+An internal vertex $y$ on a path at $t$ will be counted only under the conditions below. With $p$ its distance along the path from the start, put $\xi=p-H+A$. We say that $(y,t)$ is \emph{selected} if
+\begin{equation}\label{selected}
+          \delta-z\le\xi\le z,\qquad
+          A>z+\xi,\qquad B>z-\xi+\delta .
+\end{equation}
+Selection is periodic in $t$ with period $L$, since reversal interchanges $A,B$ and changes $\xi$ to $\delta-\xi$.
+
+By~\eqref{distance},
+\[
+ h_y(a)\le \xi-A<-z,\qquad
+ h_y(b)\ge \xi+B-\delta>z .
+\]
+In particular $a,b$ lie on opposite sides of $t$: otherwise $\delta\ge A+B-|a-b|=2\min(A,B)$, whereas~\eqref{selected} implies $A,B>\delta$. Put $\sigma=\operatorname{sign}(b-a)$. For all $w$ between $a$ and $b$, the Lipschitz property from both ends gives
+\begin{equation}\label{ribbon}
+        -z\le\xi-\delta
+             \le h_y(w)-\sigma(w-t)
+             \le \xi\le z .
+\end{equation}
+In particular $|h_y(t)|\le z$.
+
+For a selected pair take the interval from $a$ to $b$, cutting its two arms at distance $u$ from $t$. Thus the clipped interval has length $\widehat A+\widehat B$, where $\widehat s=\min(s,u)$. Within it charge only points $w$ with $\sigma h_y'(w)>0$. Call the length charged $J(y,t)$, setting it to zero if the pair is not selected. The derivative is defined except at finitely many points per period. Integration from $a$ to $b$ shows that the loss from the derivative test on the entire interval is at most $\delta$, since
+\[
+ \int_{\min(a,b)}^{\max(a,b)}\!\!(1-\sigma h'_y(w))\,dw
+      = A+B-\big(h_y(b)-h_y(a)\big)\le\delta.
+\]
+Consequently
+\begin{equation}\label{Jlower}
+       J(y,t)\ge \widehat A+\widehat B-\delta
+                    \quad\text{for each selected pair.}
+\end{equation}
+
+\begin{lemma}\label{armupper}
+For every $y\in U$,
+\[
+        \int_0^L J(y,t)\,dt\le 2zL.
+\]
+For light $y$ this integral is at most $4zu$.
+\end{lemma}
+\begin{proof}
+For a fixed real $w$, all intervals charging it have the same $\sigma$, determined by $h_y'(w)$. By~\eqref{ribbon}, their centres $t$ belong to an interval of length $2z$. The charge relation on $(t,w)$ is invariant under simultaneous translation by $L$ because the path reverses and the profile changes sign. Fubini's theorem therefore gives the first bound: the charge measure over $0\le t<L$, $w\in\mathbb R$ equals that over $t\in\mathbb R$, $0\le w<L$, by translating strips of width $L$.
+
+Now let $y$ be light. If the whole profile lies in the band $[-z,z]$, there can be no selection. Otherwise consider the closed components of $\{w:|h_y(w)|\le z\}$ over one period $L$ of this set. Call a component a crossing if the profile is on opposite sides of the band just before and just after it. There are an odd number of crossings modulo $L$, by antiperiodicity: start outside the band and advance a distance $L$. Each crossing has length at least $2z$, so $Z_y<6z$ forces exactly one. The profile is piecewise linear, hence there are only finitely many components modulo $L$.
+
+Fix a zero $w_0$ in this crossing. Each selected pair uses an interval from $a$ to $b$ containing an entire crossing by the strict endpoint inequalities. Thus it contains $w_0$ modulo $L$. By~\eqref{ribbon}, $t$ is within $z$ of $w_0$ modulo $L$. The selected centres have total measure at most $2z$, and $J(y,t)\le 2u$, as required.
+\end{proof}
+
+\section{The two bounds on the charge}
+
+Set
+\[
+                  F=q\gamma\,\mathbb E\sum_{y\in U} J(y,t).
+\]
+Lemmas~\ref{light} and~\ref{armupper} imply
+\begin{align}
+ \frac{F}{2z}
+ &\le N-(1-2u/L)M \notag\\
+ &\le \frac{1+\eps}{4}
+       -\left(1-\frac{2u}{L}\right)
+        \left(\frac{3(1+\eps)}8-
+          \frac L4\left(1-z+\frac{\eps}{4z}\right)\right)
+         <0.233 .\label{upper}
+\end{align}
+Indeed, after substituting the lower bound on $M$ the coefficient of $N$ is $-1/2+3u/L>0$. The resulting bound is a convex function of $L$ on $[1,1.28]$, a constant plus positive multiples of $L$ and $1/L$; its values at the two ends are $0.2327145$ and $0.232503515625$.
+
+For the opposite inequality we count selected vertices on each path. Define
+\[
+               f(s)=(2z-s)_++(s+z-1/2)_+ .
+\]
+On a given path, $\gamma$ times the number of selected vertices is at least
+\begin{equation}\label{slots}
+                    2z-\delta-\gamma-f(A)-f(B).
+\end{equation}
+To see this, start with the interval $[\delta-z,z]$ of possible $\xi$. The two strict endpoint conditions in~\eqref{selected} discard lengths at most $(2z-A)_+$ and $(2z-B)_+$. The requirements $0<p<\lambda$ amount to
+\[
+                    A-H<\xi<H-B+\delta .
+\]
+They discard at most $(A+z-1/2)_+$ and $(B+z-1/2)_+$. The result is an interval, and counting lattice points of spacing $\gamma$ costs at most $\gamma$ in length. An empty interval causes no difficulty. The same count is at most $2z+\gamma$ before any discards.
+
+Apply~\eqref{Jlower} on each path and sum. The terms $(\delta+\gamma)(\widehat A+\widehat B)$ cost at most $2u\eps/4$ after averaging with weight $q$, by~\eqref{budget}, and the loss from the derivative test is at most $(2z+\gamma)\eps/4$. For the discards involving $f(A)$ or $f(B)$ use~\eqref{density} and
+\[
+ \int_0^{1/2}(\widehat s+u) f(s)\,ds
+ \le\int_0^{2z}(s+u)(2z-s)\,ds+
+      2u\!\int_{1/2-z}^{1/2}(s+z-1/2)\,ds
+ =3uz^2+\frac43 z^3.
+\]
+Finally $\mathbb E q\sum_{\rm paths}(\widehat A+\widehat B)=u-u^2$. We obtain
+\[
+    \frac F{2z}\ge u-u^2-3uz-\frac43z^2
+           -\frac{(2u+2z+\gamma)\eps}{8z}
+                >0.234 ,
+\]
+using $\gamma\le0.00025$. This contradicts~\eqref{upper}, proving Theorem~\ref{main}.
+
+\section*{Acknowledgement}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{99}
+\bibitem{BFN}
+L. Beaudou, F. Foucaud and R. Naserasr, \emph{Smallest $C_{2\ell+1}$-critical graphs of odd-girth $2k+1$}, Discrete Appl. Math. \textbf{319} (2022), 564--575.
+\bibitem{BW}
+J. Briggs and C. Wells, \emph{A discrete view of Gromov's filling area conjecture}, \href{https://arxiv.org/abs/2602.17859}{arXiv:2602.17859}, 2026.
+\bibitem{Order}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/6d7fe7f80c421922cda30b57fbd80c58d9ce1c19/odd-order/OddOrder.pdf}{\emph{The minimum order of an odd-cycle obstruction}}, research note, 2026.
+\bibitem{Gap}
+E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/964b8c2e002e9cf9b4fce2d8d712958d41395b04/odd-order/StrictGap.pdf}{\emph{A strict improvement for short odd cycles in four-chromatic graphs}}, research note, 2026.
+\bibitem{ES}
+L. Esperet and M. Stehl\'{\i}k, \emph{The width of quadrangulations of the projective plane}, J. Graph Theory \textbf{89} (2018), no.~1, 76--88.
+\bibitem{Jiang}
+T. Jiang, \emph{Small odd cycles in $4$-chromatic graphs}, J. Graph Theory \textbf{37} (2001), no.~2, 115--117.
+\href{https://doi.org/10.1002/jgt.1006}{doi:10.1002/jgt.1006}.
+\bibitem{NPW}
+R. Naserasr, C. Pujol and L. Wang, \emph{Winding number and circular coloring}, \href{https://arxiv.org/abs/2606.25644}{arXiv:2606.25644}, 2026.
+\bibitem{NT}
+N. V. Ngoc and Zs. Tuza, \emph{$4$-chromatic graphs with large odd girth},
+Discrete Math. \textbf{138} (1995), 387--392.
+\bibitem{Nilli}
+A. Nilli, \emph{Short odd cycles in $4$-chromatic graphs}, J. Graph Theory \textbf{31} (1999), no.~2, 145--147.
+\end{thebibliography}
+\end{document}
+

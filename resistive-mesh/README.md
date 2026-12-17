@@ -21,6 +21,8 @@ A follow-up sharpens the preceding results. For unknown losses in $[\ell,u]$, tw
 
 [Two scans with independent gains](severity/Drift.pdf) shows how a reciprocal measurement matches the voltage scales of the two drives. Thirteen fixed weighted sums suffice even with independent unknown positive gains bounded away from zero. Twelve suffice for a common unknown gain. These are upper bounds, not minimal counts.
 
+[Two faults with hidden background variation](tolerance/twin/TwinTolerance.pdf) gives sharp tolerance orders for calibrated **affine** currents. Repeat two patterns on the intact and inspected board and use twelve changes. At the known-grid noise scale the allowed arbitrary static conductance errors are of order $n^{-3}$ for a fixed nontrivial loss interval, or $n^{-2}$ for known loss. There is a third regime when the minimum loss can be much smaller than the maximum. The negative bound concerns affine currents only.
+
 ## Exact two-fault thresholds on eight by eight
 
 [Paper](axes/Axes.pdf) · [Rational certificates and replay](axes/)

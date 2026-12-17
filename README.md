@@ -31,9 +31,9 @@ For the distinct problem of minimizing the **largest** pairwise resistance, [a p
 
 ## [Discrete isometric fillings of a cycle](cycle-fillings/)
 
-For every $n\ge3$, an abstract triangulation filling an $n$-cycle without shortening boundary distances has at least $(14-\sqrt{2})n^2/96$ vertices. This raises the lower coefficient in [Briggs and Wells, Question 1.3](https://arxiv.org/pdf/2602.17859#page=2) from $1/8$ to about $0.13110$. The finite bound is proved in Lean. The same leading bound holds with vanishing boundary distortion by a separate collar argument. The exact density is open.
+The asymptotic vertex density of an abstract triangulation filling a cycle without shortening boundary distances is at least $0.1428856$, exceeding $1/7$. This sharpens the lower coefficient $1/8$ in [Briggs and Wells, Question 1.3](https://arxiv.org/pdf/2602.17859#page=2). The proof uses simultaneous distance projections and a finite integer certificate. A separate Lean proof gives at least $(14-\sqrt{2})n^2/96$ vertices for every $n\ge3$. The exact density remains open.
 
-[Two-sided counting (PDF)](cycle-fillings/DoubleSpheres.pdf) · [Lean theorem](cycle-fillings/Lean/CFComplex.lean) · [First bound and collar argument (PDF)](cycle-fillings/Spheres.pdf)
+[Projection paper (PDF)](cycle-fillings/Projections.pdf) · [Integer verifier and weights](cycle-fillings/) · [Two-sided counting (PDF)](cycle-fillings/DoubleSpheres.pdf) · [Lean theorem](cycle-fillings/Lean/CFComplex.lean) · [First bound and collar argument (PDF)](cycle-fillings/Spheres.pdf)
 
 ## [Short odd cycles in four-chromatic graphs](odd-order/#short-odd-cycles-and-critical-graphs)
 

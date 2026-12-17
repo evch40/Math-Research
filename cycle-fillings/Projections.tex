@@ -1,0 +1,210 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.1in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Simultaneous distance projections in discrete cycle fillings},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\title[Distance projections in cycle fillings]{Simultaneous distance projections in discrete cycle fillings}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\subjclass[2020]{05C12, 05C10, 52C99}
+\keywords{Isometric filling, abstract triangulation, cycle, graph distance}
+\begin{document}
+\begin{abstract}
+We show that every isometric filling of an $n$-cycle by an abstract triangulation has at least $0.1428856\,n^2-O(n)$ vertices. In particular the leading coefficient exceeds $1/7$. We extend distances to twelve boundary points simultaneously, with a complementary coordinate for each antipode. Each two-coordinate projection must contain every lattice point of a certain parallelogram. The restrictions on which projected points can come from a common vertex are counted by an integer certificate. The argument is computer-assisted and does not assume a genus bound.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The vertex problem}
+
+An abstract triangulation is a finite two-dimensional simplicial complex in which each edge lies in one or two triangles. Its boundary edges are those in just one triangle. Suppose they form an $n$-cycle $C_n$, with its distances preserved in the graph of the complex. Write $D(n)$ for the least possible number of vertices. Briggs and Wells~\cite[Question 1.3, Theorem 2.1]{BW} asked for the asymptotic behaviour and proved $D(n)\ge n^2/8$. A construction of He~\cite{He} gives $D(n)\le(1/6+o(1))n^2$. The two-sided distance-sphere argument of~\cite{DS} gives $D(n)\ge (14-\sqrt2)n^2/96$ for every $n\ge3$.
+
+\begin{theorem}\label{main}
+For $n\ge3$, let $K=\fl{n/72}$. Then
+\[
+ D(n)\ \ge\ \frac{1\,481\,438\,337\,456}{2\cdot10^9}\, K(K-1).
+\]
+In particular,
+\[
+ \liminf_{n\to\infty}\frac{D(n)}{n^2}\ \ge\
+ \frac{1\,481\,438\,337\,456}{10\,368\cdot10^9}
+ \ >\ 0.1428856\ >\ \frac17 .
+\]
+\end{theorem}
+
+This improves the asymptotic bound, not necessarily the bound at small $n$. By the collar argument in~\cite{S} the same leading coefficient holds when boundary distances are allowed to decrease by a factor $1-o(1)$. The exact constant remains open. The statements concern vertices, not the number of triangles or the area of a Riemannian filling.
+
+For an individual boundary point, one can count vertices by looking at one distance sphere at a time. Instead, we use several distance functions and count all pairs of their values. A vertex must obey a Lipschitz constraint in the index of the distance function. To keep this constraint strong in the interior of the complex, we change the distance functions off the boundary so that the values at opposite indices add to a constant. They need not be distances any more, but the filling argument for each pair of them is unchanged.
+
+The use of antipodal distance coordinates and weights on pairs of coordinates has precedents in continuous filling problems, notably Z\"ust~\cite{Z}, Tang~\cite{T} and Elliott~\cite{E}. In particular the parallelograms below correspond to the regions in~\cite[Section 1]{E}. Here we need integer extensions and a bound on the sum of the weights at a vertex, rather than an estimate involving Jacobians. Neither a signed area bound nor a bound on the number of faces would by itself give the required vertex count in arbitrary topology.
+
+\section{A simultaneous extension}
+
+Let $m\ge2$, $q,K\ge1$ be integers and put $M=mq$, $N=MK$. Suppose $2N\le n$. Map $C_n$ to $C_{2N}$, with vertex set $\Z/(2N)$, by going once around $C_{2N}$ and then staying at $0$ for $n-2N$ more steps. Denote this map by $\pi$. Work in the connected component of the filling containing the boundary, with graph distance $d$. For $i,j\in\Z/(2m)$ put
+\[
+ A_i=iqK\bmod 2N,\qquad
+ \rho(i,j)=d_{C_{2N}}(A_i,A_j).
+\]
+Thus $\rho(i,j+m)=N-\rho(i,j)$.
+
+\begin{lemma}\label{extension}
+The boundary functions $h_i(v)=d_{C_{2N}}(A_i,\pi(v))$ extend to integer functions with values in $[0,N]$ on all vertices of the component, satisfying
+\begin{align}
+ |h_i(v)-h_i(w)|&\le d(v,w),\label{lip}\\
+ |h_i(v)-h_j(v)|&\le\rho(i,j),\qquad h_i(v)+h_{i+m}(v)=N.\label{anchor}
+\end{align}
+\end{lemma}
+\begin{proof}
+The assertions hold on the boundary, using its isometry and the fact that $\pi$ never increases distance. Given values on a set $U$ of vertices, initially the boundary, take a new vertex $v$. Set
+\[
+ L_j=\max\bigl(\{0\}\cup\{h_j(w)-d(v,w):w\in U\}\bigr).
+\]
+The list $L$ is $1$-Lipschitz for $\rho$, with values in $[0,N]$, and $L_j+L_{j+m}\le N$. Indeed if the two positive maxima come from $w,w'$, then $h_j(w)+h_{j+m}(w')\le N+d(w,w')$.
+
+For $i=0,\ldots,m-1$ in turn, replace the whole list by
+\[
+ L'_j=\max\{L_j,N-L_i-\rho(i+m,j)\}.
+\]
+It is still $1$-Lipschitz in the same interval. If exactly one entry of an opposite pair is raised, say $j$, then
+$L_{j+m}\le L_i+\rho(i,j+m)=L_i+\rho(i+m,j)$.
+If both are raised, their sum is $N-2L_i$. Thus no opposite sum exceeds $N$. The pair indexed by $i,i+m$ now sums to $N$, and equality once reached persists because entries never decrease.
+
+Use the final entries for $h_j(v)$. The initial lower bounds give $h_j(v)\ge h_j(w)-d(v,w)$ for each $w\in U$, and applying them at the opposite index gives the other inequality. This proves the induction.
+\end{proof}
+
+\section{Every integral pair occurs}
+
+Fix $0\le i<j<m$ and write $\delta=(j-i)qK$. With $x=h_i(v)$ and $y=h_j(v)$, \eqref{anchor} implies
+\begin{equation}\label{box}
+ 0\le x,y\le N,\qquad |x-y|\le\delta,\qquad |x+y-N|\le N-\delta .
+\end{equation}
+
+\begin{lemma}\label{projection}
+Every integer pair satisfying \eqref{box} occurs at some vertex.
+\end{lemma}
+\begin{proof}
+At a prescribed integer $x$, the lower and upper allowed values of $y$ are
+\[
+ |x-\delta|\quad\text{and}\quad \min(x+\delta,2N-x-\delta).
+\]
+Both occur on the boundary at preimages of $A_i+x$ and $A_i-x$, respectively. For $x=0$ or $x=N$ these coincide.
+
+For $0<x<N$, mark the edges with $h_i$-values $x-1,x$. There are exactly two marked boundary edges, leading outwards to these two positions; a constant part of $\pi$ adds none. By integrality and \eqref{lip}, every triangle incident to a marked edge has exactly two marked edges. Make the marked edges into nodes and join two whenever they lie in a common triangle. Two distinct edges determine at most one triangle. The two marked boundary edges give the only nodes of degree one and the rest have degree two. The former are therefore connected. Following the connection and recording the endpoint of value $x$ at each step gives a walk, allowing repetitions, in the level set $h_i=x$. By \eqref{lip}, $h_j$ changes by at most one per step, so it takes all intermediate integer values.
+\end{proof}
+
+\section{Discretising the profiles}
+
+Assume henceforth that $M$ is even. Assign a symbol $a\in\{0,\ldots,M-1\}$ to each value $x$ of $h_i$ by
+\[
+ a=\begin{cases}
+ \fl{x/K},&x<N/2,\\
+ M-1-\fl{(N-x)/K},&x>N/2.
+ \end{cases}
+\]
+At equality choose either central symbol $M/2-1,M/2$, always making the choices on opposite indices complementary. Write $a_i$ for the symbols at one vertex. Then
+\begin{equation}\label{profile}
+ a_{i+m}=M-1-a_i,\qquad |a_{i+1}-a_i|\le q .
+\end{equation}
+Indeed, if two symbols $a<b$ differ by at least $q+1$, any two corresponding values differ by more than $qK$: the core intervals
+\[
+ I_a=\{aK+\epsilon_a+s:0\le s<K,\ s\in\Z\},\qquad
+ \epsilon_a=\begin{cases}0,&a<M/2,\\1,&a\ge M/2\end{cases}
+\]
+are separated by at least $(b-a-1)K+1+\epsilon_b-\epsilon_a$. The optional midpoint can reduce this distance by one only across the two halves, where $\epsilon_b-\epsilon_a=1$. This proves \eqref{profile} by \eqref{anchor}.
+
+For $d=j-i$ define
+\[
+ s(d,a,b)=\min\{dq-|a-b|,\ (m-d)q-|a+b-M+1|\}.
+\]
+Put $c(d,a,b)=0,1,2$ according as $s$ is negative, zero or positive.
+
+\begin{lemma}\label{count}
+At least $c(d,a,b)K(K-1)/2$ vertices have $a_i=a$ and $a_j=b$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{projection} to $I_a\times I_b$. Write $x=aK+\epsilon_a+u$, $y=bK+\epsilon_b+v$ with $0\le u,v<K$. Then the errors in $x-y$ from $(a-b)K$, and in $x+y-N$ from $(a+b-M+1)K$, are respectively
+\[
+ u-v+\epsilon_a-\epsilon_b,\qquad
+ u+v-(K-1)+\epsilon_a+\epsilon_b-1.
+\]
+Both are at most $K$ in absolute value. A positive slack in either constraint therefore takes care of that constraint throughout the rectangle. Both slacks cannot be zero, since $|a-b|+|a+b-M+1|\equiv M-1\pmod2$. With one zero slack and the other positive, the remaining one-sided inequality holds for at least $K(K-1)/2$ pairs: the unshifted errors $u-v$ and $u+v-(K-1)$ each have exactly that many strictly positive and as many strictly negative values, counted with multiplicity, and the shifts have modulus at most one. Here the opposite side of the same inequality is automatic since $dq,(m-d)q\ge1$. Distinct pairs require distinct vertices.
+\end{proof}
+
+\section{A finite certificate}
+
+Take $m=12$, $q=3$, $M=36$ and $B=10^9$. The supplementary file \texttt{weights.txt} specifies nonnegative integer weights $W(d,a,b)$; each line gives $d,a,b,W$. Fill in all entries obtained by interchanging $a,b$, complementing both symbols, or replacing $(d,a,b)$ by $(m-d,a,M-1-b)$. Unlisted entries after this are zero.
+
+\begin{lemma}[Computer-assisted]\label{check}
+The weights have the following properties:
+\begin{align}
+ \sum_{0\le i<j<m}W(j-i,a_i,a_j)&\le B\quad\text{for every profile \eqref{profile}},\label{max}\\
+ T:=\sum_{d=1}^{m-1}(m-d)\sum_{a,b=0}^{M-1}c(d,a,b)W(d,a,b)&=1\,481\,438\,337\,456.\label{sum}
+\end{align}
+\end{lemma}
+\begin{proof}
+The complete integer verification is in \texttt{ProjectionCheck.cpp}. Here are details of the enumeration, so the check can be replicated independently.
+
+The score in \eqref{max} is unchanged by moving the start of the list one place forward: the pairs that cross the cut change by
+$(d,a,b)\mapsto(m-d,b,M-1-a)$, which preserves the weight. Thus we may put a smallest symbol of the doubled list first. Write $z=a_0$; then $0\le z<M/2$, and all entries lie in $[z,M-1-z]$. Having chosen positions through $i-1$, try every integer in
+\[
+ \max\{z,a_{i-1}-q,M-1-z-(m-i)q\}
+ \ \le\ a_i\ \le\ \min\{M-1-z,a_{i-1}+q\}.
+\]
+The extra lower bound is necessary to reach $a_m=M-1-z$. At $i=m-1$ it enforces the closing step. This checks $439\,476\,556$ lists, including possible repetitions up to symmetry, and gives maximum $999\,999\,900$. The sum \eqref{sum} is evaluated directly.
+
+All weights are at most $B$, each score is at most $66B$ before any test, and $T\le 2\cdot66\cdot36^2 B$. The leaf count is at most $18\cdot7^{11}$. Thus signed $64$-bit arithmetic suffices. A floating-point linear program was used to find the weights, not to verify them.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The result is trivial for $K=0$. Otherwise assign the profiles using $K=\fl{n/72}$. Sum \eqref{max} over the vertices of the boundary component, interchange the order of summation and apply Lemma~\ref{count} to each nonnegative weight. This gives
+\[
+ B\,D(n)\ \ge\ \frac{K(K-1)}2 T
+\]
+for a minimum filling. The asymptotic estimate follows by dividing by $n^2$ and using $K/n\to1/72$.
+\end{proof}
+
+\section*{Acknowledgement}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{BW}
+J. Briggs and C. Wells,
+\emph{A discrete view of Gromov's filling area conjecture},
+\href{https://arxiv.org/abs/2602.17859}{arXiv:2602.17859} (2026).
+\bibitem{S}
+E. Choudhary,
+\emph{Intersecting distance spheres in discrete fillings of a cycle},
+\href{https://github.com/evch40/Math-Research/blob/06ba57ef7c044eb425298959fac9305fe8d1023d/cycle-fillings/Spheres.pdf}{research note} (2026).
+\bibitem{DS}
+E. Choudhary,
+\emph{Two-sided counting on distance spheres in cycle fillings},
+\href{https://github.com/evch40/Math-Research/blob/0f0d1a3823645b7bd7f1b6005e3eb4ed2bd3e883/cycle-fillings/DoubleSpheres.pdf}{research note} (2026).
+\bibitem{He}
+R. He,
+\emph{An upper bound for discrete isometric filling of cycles},
+\href{https://arxiv.org/abs/2605.08909}{arXiv:2605.08909} (2026).
+\bibitem{E}
+R. Elliott,
+\emph{Signed coarea bounds for Gromov's filling area conjecture},
+\href{https://hexagonmath.org/pdf/2611.01488v1}{Hexagon:2611.01488v1} (2026).
+\bibitem{T}
+Q. Tang,
+\emph{A lower bound for the filling area of the circle},
+\href{https://hexagonmath.org/pdf/2611.00218v2}{Hexagon:2611.00218v2} (2026).
+\bibitem{Z}
+R. Z\"ust,
+\emph{Examples of absolutely minimal polyhedral chains in maximum norm spaces},
+\href{https://arxiv.org/abs/2610.29593}{arXiv:2610.29593} (2026).
+\end{thebibliography}
+\end{document}

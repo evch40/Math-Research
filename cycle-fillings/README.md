@@ -1,29 +1,62 @@
-# Two-sided counting on distance spheres in cycle fillings
+# Simultaneous distance projections in discrete cycle fillings
 
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
-[Paper (PDF)](DoubleSpheres.pdf) · [LaTeX](DoubleSpheres.tex) · [Lean theorem](Lean/CFComplex.lean) · [Verification](#verification)
+[Projection paper (PDF)](Projections.pdf) · [LaTeX](Projections.tex) · [Integer verifier](ProjectionCheck.cpp) · [Weights](weights.txt)
 
 ## Question and result
 
-Let a finite simplicial complex be made of triangles, with each edge in either one or two triangles. The edges in only one triangle form its boundary. Suppose the boundary is a cycle of length $n$, and allowing paths through the complex never shortens the distance between two boundary vertices. How few vertices can the complex have?
+Let $D(n)$ be the fewest vertices in a finite abstract triangulation with boundary an $n$-cycle, such that no path in the triangulation shortens the distance between two boundary vertices. Each edge belongs to one or two triangles, and the boundary is exactly the set of edges in just one triangle. No bound on genus, orientability or manifold assumption is needed.
 
-For every $n\ge 3$, every such filling has
-
-$$
-|V|\ \ge\ \frac{14-\sqrt{2}}{96}\,n^2.
-$$
-
-This improves the coefficient $1/8$ in [Briggs and Wells, Question 1.3 and Theorem 2.1](https://arxiv.org/pdf/2602.17859#page=2) to approximately $0.13110$. There is no orientability, manifold or genus assumption. With [He’s upper construction](https://arxiv.org/abs/2605.08909), this puts the asymptotic density in the interval
+With $K=\lfloor n/72\rfloor$, the computer-assisted bound is
 
 $$
-\frac{14-\sqrt{2}}{96}\le D^*\le\frac16.
+D(n)\ge \frac{1\,481\,438\,337\,456}{2\cdot10^9}\,K(K-1).
 $$
 
-The exact constant remains open. This is a discrete vertex bound, not a resolution of Gromov’s filling area conjecture.
+In particular, the asymptotic lower coefficient exceeds $1/7$. Combining this with [He’s construction](https://arxiv.org/abs/2605.08909) gives
 
-## Proof idea
+$$
+0.1428856 < \liminf_{n\to\infty}D(n)/n^2 \le 1/6.
+$$
+
+This sharpens the lower bound $1/8$ in [Briggs and Wells, Question 1.3 and Theorem 2.1](https://arxiv.org/pdf/2602.17859#page=2). The same estimate on the leading coefficient applies to vanishing boundary distortion by the earlier [collar argument](Spheres.pdf). The optimal coefficient is open. This is a discrete vertex bound, not a resolution of Gromov’s filling area conjecture.
+
+### Proof and integer verification
+
+Extend the boundary distances to twelve equally spaced anchors and their antipodes on a slightly shortened cycle. The extensions remain integral and Lipschitz, with opposite entries adding to a constant. Every pair of coordinates must jointly take every integral value in a prescribed parallelogram. Nonnegative weights count the resulting obligations without charging too much to any single vertex. The paper describes the connection to continuous filling methods and why the discrete extension and count differ.
+
+From this directory, with a standard C++17 compiler:
+
+```sh
+c++ -std=c++17 -O3 ProjectionCheck.cpp -o projection-check
+./projection-check < weights.txt
+```
+
+The expected output is
+
+```text
+profiles 439476556
+maximum 999999900
+T 1481438337456
+```
+
+The weights were found using linear programming. Only the integer table and its exhaustive check are needed for the result. An independently written enumeration starting at a crossing of the two central symbols rather than a minimum returned the same maximum and weighted sum. The asymptotic theorem is not formalized in Lean.
+
+## An all-length theorem in Lean
+
+[Two-sided counting (PDF)](DoubleSpheres.pdf) · [LaTeX](DoubleSpheres.tex) · [Lean theorem](Lean/CFComplex.lean) · [Verification](#verification)
+
+For every $n\ge 3$, including small values where the projection bound is weak, the separate estimate
+
+$$
+D(n)\ \ge\ \frac{14-\sqrt{2}}{96}\,n^2
+$$
+
+holds by two-sided counting on distance spheres. This coefficient is approximately $0.13110$.
+
+### Proof idea
 
 Each distance sphere about a boundary point contains a path between two boundary vertices. Counting their lengths separately gives the basic bound. An interior vertex on one path can also be located in spheres centred at a boundary endpoint and its approximate antipode. There, the vertex must either miss the chosen path or occur close to an end. The excess length of the paths controls how many such positions are available. The proof splits the changes of the two endpoint indices into unit steps so that each available position receives only a bounded number of requests.
 

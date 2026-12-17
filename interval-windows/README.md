@@ -47,6 +47,14 @@ For every nonzero $f\in C^\infty(\mathbb R;\mathbb C)\cap L^2(\mathbb R)$ and ev
 
 A finite bound on the number of right-half-plane zeros of moving Laplace integrals rules out a flat onset. Pairing opposite windows whose endpoints have equal modulus keeps that bound uniform through finite-order zeros. This is a paper proof. The fixed-length question for arbitrary complex $H^{1/2}$ signals is not settled here.
 
+## Fixed length at contact between occupied windows
+
+[Contact of occupied windows and zeros of sliding Fourier integrals (PDF)](Contact.pdf) · [LaTeX](Contact.tex)
+
+Fix a length $L$. Call a shift occupied when $f(x)$ and $f(x+L)$ do not both vanish. An occupied component is balanced when the two endpoint moduli agree throughout it. For a nonzero locally absolutely continuous complex signal in $L^2$, there are zeros at bounded shifts and unbounded absolute frequencies if the common-zero set has locally finite components and the union of balanced components is bounded on at least one side. This needs no phase limits at contact.
+
+For continuous signals satisfying the weaker half-derivative difference condition, opposite strict comparisons of the two endpoint moduli also suffice if they occur in one occupied component or two adjacent components. These are written proofs. The case of arbitrary complex signals satisfying the difference condition remains open.
+
 ## Formal proof
 
 `IntervalWindows.lean` proves the first theorem and its interval-window consequence. The declaration `IntervalWindows.interval_counterexample` states square-integrability of the signal and the indicator of any nondegenerate closed interval and nonvanishing of both full-line integral transforms at every real time-frequency pair. The functions are real-valued and the transforms are complex-valued. Endpoint conventions are immaterial for Lebesgue integrals.

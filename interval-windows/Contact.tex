@@ -1,0 +1,481 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\argd}{\Delta\arg}
+\title[Contact of occupied windows]{Contact of occupied windows and zeros\\ of sliding Fourier integrals}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We prove fixed-length cancellation for locally absolutely continuous
+complex signals if the common endpoint zeros have locally finite
+components and completely balanced occupied components do not extend
+arbitrarily far in both directions. There is no phase restriction
+at common zeros. A strict comparison fixes a finite half-plane
+zero count, which persists to contact even for the little-Besov
+condition at half a derivative. To treat a completely balanced
+component we use a different count, in a quadrant. A quantitative
+real-axis selection controls the possible passage of zeros through
+the unbounded edge of that quadrant.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Let $L>0$ and $0\ne f\in C(\R;\C)\cap L^2(\R)$. Write
+\[
+ p(x)=f(x),\quad q(x)=f(x+L),\quad
+ F_x^\pm(z)=\int_0^L f(x\pm t)e^{-zt}\,dt,\qquad
+ G_x(\omega)=e^{-\ii\omega x}F_x^+(\ii\omega).
+\]
+Call the components of $\{x:|p(x)|+|q(x)|>0\}$ occupied. Such a
+component is \emph{balanced} if $|p|=|q|$ throughout it. Two occupied
+components are adjacent if no occupied component lies between them.
+Their intervening closed gap may be a single point.
+
+\begin{theorem}\label{ac}
+Suppose $f$ is locally absolutely continuous. If the common-zero
+set $\{p=q=0\}$ has locally finite components and the union of
+balanced components is bounded on at least one side, then $G_x(\omega)$
+vanishes for unbounded $|\omega|$ and bounded $x$.
+\end{theorem}
+In particular no finiteness or limiting-phase hypothesis is needed
+on the oscillations at any isolated common zero. Even the arguments
+of both endpoints may have unbounded variation and unbounded lifts.
+
+The high-frequency problem at a prescribed length refines the
+interval-window question in \cite[Introduction, item (v)]{GJM}.
+There are counterexamples in general $L^2$ \cite{IW}.
+At the half-derivative threshold \cite{HD,PD,SS} give results for
+nonnegative or signed signals, and for complex signals under extra
+phase hypotheses. For smooth signals \cite{Smooth} allows arbitrary
+zero sets. Our argument uses the moving Laplace estimate of that
+paper but does not require Taylor expansion at contact.
+
+We also use the condition
+\begin{equation}\label{little}
+ \|f(\cdot+h)-f\|_2^2=o(|h|),
+\end{equation}
+satisfied by every $H^{1/2}$ signal by Plancherel.
+\begin{theorem}\label{main}
+Suppose \eqref{little} holds or $f$ is locally absolutely continuous.
+If one occupied component contains both strict inequalities
+$|p|>|q|$ and $|p|<|q|$, or two adjacent occupied components contain
+opposite strict inequalities, then $G_x(\omega)$ vanishes for
+unbounded $|\omega|$ and bounded $x$.
+\end{theorem}
+In particular \eqref{little} suffices if common-zero components are
+locally finite and no occupied component is balanced: both strict
+signs occur by the equality of the integrals of $|p|^2,|q|^2$ and
+the impossibility of a nonzero periodic square-integrable modulus.
+Only finitely many components intervene between two such points.
+
+For the rest of the proof suppose on every compact interval of
+shifts both sufficiently high imaginary rays contain no zero of
+$F_x^+$. In particular no $F_x^\pm$ is identically zero. Set $F_x=F_x^+$.
+\section{Counting complex zeros}
+\begin{lemma}\label{count}
+Suppose an occupied component $I$ contains a point with $|p|>|q|$.
+Then $|p|\ge |q|$ throughout $I$. For every $x\in\overline I$,
+$F_x$ has only finitely many zeros in $\re z>0$, counting
+multiplicity. The analogous conclusion in $\re z<0$ holds with the
+reverse strict inequality.
+\end{lemma}
+\begin{proof}
+For a compact interval of shifts, under \eqref{little}, the moving-endpoint estimate
+of \cite[Section 2]{HD} and uniform convergence of mollifications
+give
+\begin{equation}\label{abel}
+ z F_x(z)=p(x)-e^{-Lz}q(x)+o(1)
+ \qquad (z=\sigma\pm\ii T,\ \sigma\ge0)
+\end{equation}
+uniformly for all but $o(R)$ in measure of $T\in[R,2R]$.
+Indeed at $\omega=\pm T$ the primitives
+\[
+ E(u)=\ii\omega\int_0^u f(x+t)e^{-\ii\omega t}\,dt
+       -p(x)+f(x+u)e^{-\ii\omega u}
+\]
+are uniformly $o(1)$ for $0\le u\le L$. The error in \eqref{abel}
+is $e^{-\sigma L} E(L)+\sigma\int_0^L E(u)e^{-\sigma u}\,du$.
+Also $z F_x(z)=p(x)+o(1)$ uniformly on $\re z=T,\ |\im z|\le T$
+by uniform continuity.
+
+In the locally absolutely continuous case, instead one has
+\begin{equation}\label{ac-exp}
+ z F_x(z)=p(x)-e^{-Lz}q(x)+o(1)
+ \qquad(\re z\ge0,\ |z|\to\infty)
+\end{equation}
+on compact shift intervals by integration by parts. The integral of
+$f'$ against the exponential tends to zero uniformly: approximate
+$f'$ on the relevant compact by step functions in $L^1$. This also
+proves the expansion on each fixed vertical strip.
+
+At a strict anchor $x_0$ with $|p|>|q|$, a continuous lift of the
+argument of $F_{x_0}(\ii\omega)$ stays bounded on each high ray.
+This is the complex-signal bounded phase lemma of \cite[Section 2]{SS},
+using conjugation for the opposite ray; in the locally absolutely
+continuous case it follows immediately from \eqref{ac-exp}. On the other three sides
+of the right half-square
+$0\le\re z\le T,\ |\im z|\le T$, formula \eqref{abel} and the
+vertical estimate keep $zF_{x_0}(z)$ in a disk about $p(x_0)$
+excluding zero at good heights $T$. The argument change there is
+bounded. Remove a fixed closed inner half-disk of sufficiently large
+radius avoiding zeros on the circular boundary. The argument principle
+on the remainder gives bounded counts along unbounded good heights;
+hence the full right-half-plane count is finite.
+
+To transfer this count across $I$, first note that wherever
+$|p|<|q|$ the right count is infinite. Indeed $F_x$ has finite left
+count by the reflected anchor argument, using
+$e^{-Lz}F_x(-z)$ and the reflection $f(t)\mapsto f(-t)$.
+An entire function $F_x$ of exponential type cannot have finitely
+many zeros in total: it would be a polynomial times an exponential
+of degree at most one by Hadamard factorization, contrary to decay
+on both imaginary rays. The imaginary-axis count is finite.
+
+On any segment where $|p|\ge |q|$ and $p\ne0$, the high right
+count is locally constant. More precisely, at any point choose
+a fixed sufficiently large inner radius $\rho$ avoiding zeros on
+the circular arc, still valid in a neighborhood. Choose an open
+interval of phases $\beta$ such that
+$|p-e^{\pm\ii\beta}q|$ is bounded below on the neighborhood.
+Then \eqref{abel} with $LT$ in this interval modulo $2\pi$
+keeps the two horizontal sides zero-free uniformly: for
+$\sigma$ small this follows by continuity, and away from zero
+use $|p|(1-e^{-\sigma L})$. Such good heights are unbounded.
+No boundary zero occurs in the half-square outside the inner disk,
+so its count is constant as the shift varies there. Taking $T$
+to infinity gives the claim, including when the limiting count is
+infinite.
+
+At a first possible boundary point of the weak inequality along
+$I$, the same comparison applies on the preceding closed segment,
+since $p\ne0$ there. In fact it also extends slightly beyond that
+point for these chosen heights: the horizontal lower bound above
+is strict there uniformly for the model expression and is therefore
+preserved by a sufficiently small change of $p,q$.
+Thus finite count continues across the point, excluding the
+opposite strict comparison. Equivalently one may apply this
+neighborhood argument at every point with $|p|\ge|q|$ to see that
+finite right count is both open and closed in $I$ (at strict
+opposite points infinitude is open). This proves the interior claim.
+
+At a finite endpoint $c$ select a compact neighborhood with a common
+imaginary-axis threshold and an inner radius $\rho$ sufficiently large
+to avoid zeros of $F_c$ on the entire circle. Shrink so the circle
+stays free of zeros; the low-disk counts are then uniformly bounded.
+The high right count is locally constant on the connected one-sided
+piece of $I$ by the preceding argument, now with this single radius.
+Thus the total right count is uniformly bounded up to $c$. Hurwitz's
+theorem on compact subsets of the open half-plane transfers the
+finite bound to $F_c$ itself. Reflection gives the other assertion.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The first case is excluded by the lemma. In the second, let $[c,d]$
+be the closed gap. On it $e^{-xz}F_x(z)$ is independent of $x$
+since its $x$-derivative is zero. Thus $F_c,F_d$ have exactly the
+same zeros. The lemma bounds both half-plane counts; the imaginary
+axis contributes only finitely many zeros. This contradicts the
+Hadamard argument.
+\end{proof}
+\section{The empty quadrant of a balanced interval}
+Assume henceforth that $f$ is locally absolutely continuous.
+On a balanced component $I$ write $q/p=e^{\ii L a}$ with $a$
+locally absolutely continuous and real.
+\begin{lemma}\label{quadrant}
+There is a sign $\epsilon\in\{1,-1\}$ such that on each compact
+subinterval of $I$, uniformly in $x$, $F_x$ has no zeros of
+sufficiently large modulus in the closed quadrant
+\[
+ \mathcal Q_\epsilon=\{z:\re z\ge0,\ \epsilon\im z\ge0\}.
+\]
+\end{lemma}
+\begin{proof}
+We give the all-frequencies argument; the density version of the
+motion law in \cite{PD} would not by itself give a finite count.
+On any compact subinterval the expansion \eqref{ac-exp} confines
+all high right-half-plane zeros to small neighborhoods of
+$\ii(\Omega+a(x))$, $\Omega=2\pi n/L$, $n\in\mathbb Z$.
+Rouch\'e's theorem in the extended strip gives exactly one simple
+zero $\ii Z(x)$ there for every sufficiently large $|n|$, with
+$D=Z-\Omega-a=o(1)$ uniformly (the zero may be on the left).
+By the real-axis exclusion $\im D$ has one strict sign on the
+subinterval for each such $n$.
+
+Set $K(x,w)=\ii w F_x(\ii w)$. From
+$K_x=\ii w(K+e^{-\ii Lw}q-p)$ and $K_w(x,Z)=\ii Lp+o(1)$ by
+Cauchy's estimate we have
+\[
+ Z'=\ii\Omega D+o(1)|\Omega D|.
+\]
+We claim $|\Omega|\int |D|=O(1)$ locally.
+For $0\le u\le 2\pi/|\Omega|$, variation of constants gives
+\[
+ |D(x+u)-e^{\ii\Omega u}D(x)|
+ \le o(1)|D(x)|+C\int_x^{x+2\pi/|\Omega|}|a'(y)|\,dy.
+\]
+Indeed one first bounds the supremum of $|D|$ on the short
+interval by $|D(x)|$ plus the integral, up to a bounded factor,
+using Gronwall. The comparison rotation visits the half-plane
+of the wrong sign with imaginary part at least $|D(x)|/2$ in
+modulus. Absorbing the first term and integrating proves the claim.
+In particular $\ii\Omega D\to a'$ in distributions locally.
+
+The lift $a$ cannot be constant throughout $I$. Otherwise at the
+resonance $\Omega+a$ the function $G_x(\Omega+a)$ is constant in $x$.
+At $\Omega+a+\pi/L$, its net argument change from $u$ to $v$
+in $I$ is $-\Omega(v-u)+O(1)$ by \eqref{ac-exp}. But at either
+endpoint a bounded change in frequency costs only $O(1)$ in
+argument here: rotate $K$ by a fixed scalar of modulus one so
+its real part is bounded below at the nonresonant height.
+The holomorphic extension of this real part by reflection is bounded
+on a fixed disk of twice the required radius, by \eqref{ac-exp}.
+Jensen's formula bounds its real zeros, and each intervening
+half-plane costs at most $\pi$. This contradicts the existence of
+a continuous argument on the high rectangle.
+
+Choose a nonnegative smooth test on some compact subinterval
+pairing nontrivially with $a'$, and let $s$ be the sign of the
+pairing. Enlarging each compact subinterval under consideration to
+include that test, we obtain
+$\operatorname{sgn}(-\Omega\im D)=s$ for all large $|n|$.
+Thus $\epsilon=-s$ works.
+\end{proof}
+
+\section{Selection on the positive real ray}
+We record two elementary argument bounds. If a holomorphic function
+is bounded by $M$ in a disk and has modulus at least $b>0$
+at the center, its argument changes by $O_\tau(1+\log(M/b))$
+on any straight segment in the concentric disk of relative radius
+$\tau<1$. Zeros on a segment are detoured on either prescribed side
+by sufficiently small semicircles; the number of these zeros satisfies
+the same bound. Indeed divide out the zeros in an intermediate disk
+by its Blaschke product, using Jensen's formula in the original disk.
+The positive harmonic function given by the logarithm of $M$ divided
+by the modulus of the quotient is controlled by Harnack and the
+interior gradient estimate. Each Blaschke factor costs bounded
+argument on the segment. We use this also on piecewise straight
+paths with boundedly many segments. Suprema on closed half-disks
+or compact sets can always be taken with a small enlargement
+in the domains used below.
+
+\begin{lemma}\label{select}
+Suppose $c$ is a finite left endpoint of an occupied component
+and $p$ is nonzero on $(c,c+\delta)$. Put $m=\int_c^{c+h}|p|$,
+$0<h<\delta$, and $B=\log(1/m)$. For all sufficiently small $h$
+one can choose $x\in(c,c+h)$ such that, for both $W_x=F_x^\pm$,
+\[
+ |p(x)|\ge m,\qquad |W_x(2^j)|\ge m^8
+ \quad(C_0 B\le 2^j\le m^{-6}).
+\]
+Here $C_0$ is a sufficiently large fixed constant. Moreover
+$\sigma W_x(\sigma)=p(x)+o(m)$ for all real $\sigma\ge m^{-5}$,
+and the net argument change from a fixed positive radius
+$\rho$ to $+\infty$ on the real ray costs $O(B^2)$, including
+the number of real zeros. We choose $\rho$ so $W_c(\rho)\ne0$
+for both signs.
+\end{lemma}
+\begin{proof}
+In this proof all estimates involve a fixed compact neighborhood
+of the relevant windows. The set $|p|\ge m$ in the short interval
+has measure at least $c_1m$ with some fixed $c_1>0$, by boundedness
+and $h<1/2$. Discard the set on which the centered maximal function
+of $|f'|$ (cut off to the compact enlargement) exceeds $m^{-2}$;
+it has measure $O(m^2)$. At every remaining point
+$|f(x+v)-f(x)|\le 2m^{-2}|v|$ for $|v|\le L$.
+This gives the assertion for $\sigma\ge m^{-5}$.
+
+For each indicated dyadic $\sigma$ discard points with
+$|p(x)|\ge m$ at which $|W_x(\sigma)|<m^8$. Cover the short
+interval by $O(1/m)$ subintervals of variation of $f$ at most
+$m/4$. On one meeting $|p|\ge m$, project onto the direction of
+such a value. For $W_x=F_x^+$ we have
+\[
+ \partial_x W_x=\sigma W_x-p(x)+e^{-L\sigma}f(x+L);
+\]
+for $F_x^-$ the formula has opposite signs and $f(x-L)$ at
+the remote endpoint. When the projected value of $W_x$ lies
+between $-m^8$ and $m^8$, its derivative therefore has a fixed
+sign and magnitude at least $m/2$. This costs $O(m^7)$ in length
+on each subinterval, so $O(Bm^6)$ in total for both functions and
+all dyadic heights. The selection follows.
+
+Starting at the first good dyadic point, use the preceding disk
+bound on successive dyadic segments in the right half-plane
+(center at the larger endpoint, radius three quarters of it).
+There are $O(B)$ segments, each costing $O(B)$, and above
+$m^{-5}$ the argument stays in a half-plane after rotation.
+The initial segment from $\rho$ to the first dyadic point also
+costs $O(B)$ by using a disk centered at $\rho$, where the values
+are bounded below, and the exponential-type bound on radius $O(B)$.
+\end{proof}
+\section{Excluding the first balanced component}
+\begin{proof}[Proof of Theorem~\ref{ac}]
+Reflection reduces the problem to balanced components bounded on the
+left. If none exist, Theorem~\ref{main} applies. Otherwise local
+finiteness gives a first one $I=(c,d)$.
+Every earlier occupied component has a strict comparison, necessarily
+with $|p|<|q|$ somewhere and hence $|p|\le |q|$ throughout:
+adjacent strict components cannot switch by Theorem~\ref{main},
+and $|f(x)|\ge |f(x+L)|$ on a left half-line would force a
+zero half-line by square-integrability. An interval of length $L$
+on which $f$ vanishes has already been excluded.
+
+Let $b\le c$ be the right endpoint of the last preceding occupied
+component. On the intervening gap both $p,q$ vanish, and
+$D=L+b-c>0$. Consequently
+\begin{equation}\label{contact}
+ F_c(z)=e^{-Dz}V(-z),\qquad V=F^-_{b+L}.
+\end{equation}
+The function $V$ has finite right-half-plane count by
+Lemma~\ref{count}, with a uniform count for the neighboring
+$F^-_{b+L-t}$, $0\le t\le\delta$, for some $\delta>0$.
+Moreover $f(b+L-t)\ne0$ for small positive $t$ by the weak
+dominance of $q$ there. Applying the moving Laplace estimate
+of \cite[Theorem 2]{Smooth} to $g(u)=f(b+L-u)$ gives
+\begin{equation}\label{polynomial}
+ |V(\sigma)|\ge \sigma^{-A}\qquad
+ (\sigma>0\text{ sufficiently large})
+\end{equation}
+for some $A$. The exponential factors from the moving origins
+do not change the zero counts.
+
+Choose $x\in(c,c+h)$ as in Lemma~\ref{select} and let $h$
+decrease to zero. We give two incompatible bounds for the number of
+zeros of $F_x$ in the quadrant of Lemma~\ref{quadrant}.
+
+\subsection*{Upper bound}
+For $y$ just to the right of $c$, the window with left endpoint
+$y-L$ lies in a strict component to the left of $I$ because
+$f(y)\ne0$. Thus $W_y=F_y^-$ has uniformly finite right-half-plane
+count up to $c$ by Lemma~\ref{count}. We claim that a continuous
+argument $\varphi(y)$ of $p(y)$ on this one-sided neighborhood
+satisfies
+\begin{equation}\label{phasebound}
+ |\varphi(x)|=O(B^2).
+\end{equation}
+Choose $\rho$ sufficiently large so the two functions $W_y,F_y$
+have no zeros on the imaginary rays beyond radius $\rho$ or on
+the circle of radius $\rho$, including at $c$; first choose it
+at $c$ and then shrink the neighborhood. On compact subintervals
+to the right of $c$ the high zeros of $W_y$ in the right half-plane
+stay in a bounded disk: their number outside radius $\rho$ is
+constant, and around each parameter all of them persist in a
+compact set by the argument principle.
+
+Form the product $H_y$ of the factors
+$(z-a)/(z+\bar a)$ for these high right-half-plane zeros $a$.
+It depends continuously on $y>c$ locally, including at multiple
+zeros by symmetry. At $\sigma_0=\rho$, $H_y(\sigma_0)$ has a
+continuous bounded argument: for each factor choose the argument
+of $-a/\bar a$ in $(0,2\pi)$ and add the arguments from
+$(1-\rho/a)/(1+\rho/\bar a)$, using right-half-plane branches.
+Along the positive ray each factor costs bounded argument,
+detouring zeros as necessary. The quotient $W_y/H_y$ is
+zero-free there. Its argument can be continued from $\rho$ with
+bounded initial value, continuously also in $y>c$. Indeed the
+values $W_y(\rho)$ are bounded away from zero even at $c$.
+At infinity the lift converges to a continuous argument of $p(y)$:
+on compact subintervals $\sigma W_y(\sigma)\to p(y)$ and
+$H_y(\sigma)\to1$ uniformly. The cost at our selected $x$ is
+$O(B^2)$ by Lemma~\ref{select}, proving \eqref{phasebound}.
+
+Travel now from $\rho$ along the inner arc to $\ii\epsilon\rho$,
+out along the imaginary ray to $\ii\epsilon T$, and back by
+the outer quadrant arc to $T$, taking a bounded initial argument
+of $F_y(\rho)$. By Lemma~\ref{quadrant} on each compact subinterval
+to the right of $c$ this path is zero-free for all sufficiently
+large $T$. Continuing its terminal argument to infinity therefore
+gives another continuous lift of $\arg p(y)$, by
+$T F_y(T)\to p(y)$. It differs from $\varphi(y)$ by a fixed
+multiple of $2\pi$. Closing the contour at our selected $x$
+down the positive real ray costs $O(B^2)$ by Lemma~\ref{select}.
+The argument principle gives the upper bound
+\begin{equation}\label{upper}
+ \#\{z\in\mathcal Q_\epsilon:F_x(z)=0\}=O(B^2).
+\end{equation}
+One may use inward detours on the real ray and then add back
+its zeros. The disk of radius $\rho$ contributes only a bounded
+number by continuity at $c$.
+
+\subsection*{Lower bound}
+For each sufficiently large $R$ one can choose $r\in[R,2R]$
+with
+\begin{equation}\label{good}
+ |V(-\ii\epsilon r)|\ge R^{-A_1}
+\end{equation}
+for some fixed $A_1$. Indeed $V$ is bounded in the right half-plane.
+The Poisson inequality for $\log|V|$ at $R$, together with
+\eqref{polynomial}, gives
+$\int_R^{2R}\log^-|V(-\ii\epsilon u)|\,du=O(R\log R)$.
+The inequality follows also by mapping the disk to the half-plane
+with center sent to $R$ and applying the submean inequality and
+Fatou's lemma to a constant minus the logarithm.
+
+The argument change of $V$ from $-\ii\epsilon\rho$ to
+$-\ii\epsilon r$ on the imaginary axis is $o(R)$, taking $\rho$
+larger if necessary. Here is a useful contour estimate giving
+this claim. For any small fixed $\gamma>0$, the segment from
+$-\ii\epsilon r$ to $\gamma R-\ii\epsilon r$ costs at most
+$C\gamma R+O(\log R)$ by the disk estimate at its first endpoint,
+using \eqref{good} and exponential type. Join its far end to
+$K R$ for a dyadic constant $K>10/\gamma$. This segment lies in
+the disk centered at $KR$ of radius $(K-\gamma/2)R$, compactly
+inside the right half-plane on the rescaled picture.
+The cost is $O_\gamma(\log R)$ by \eqref{polynomial}.
+The real segment from $KR$ down to $\rho$ costs
+$O_\gamma(\log^2 R)$ by the same dyadic estimate.
+Closing by a fixed inner arc and using the finite right count
+proves the assertion on letting $\gamma\downarrow0$.
+By increasing $\rho$ we can and do keep this contour away from all
+right-half-plane zeros of $V$.
+
+Take $R$ dyadic of size $m^{-\eta}$, where $0<\eta<1$
+is fixed with $\eta A_1<1$. By \eqref{contact} and the preceding
+argument estimate the change along the imaginary ray for $F_c$,
+from $\ii\epsilon\rho$ to $\ii\epsilon r$, is
+$-\epsilon Dr+o(R)$. Throughout $c\le y\le c+h$,
+\[
+ |e^{-\ii\epsilon r(y-c)}F_y(\ii\epsilon r)
+             -F_c(\ii\epsilon r)|\le2m,
+\]
+since the removed and added segments have equal modulus profiles
+on $I$. This is $o(R^{-A_1})$, so the same change for $F_x$ is
+$-\epsilon Dr+o(R)$: the lifts are continuous on the rectangle,
+the upper endpoint costs at most $rh+O(1)$, and the lower one
+costs $O(1)$.
+
+Close that ray segment through $\gamma R+\ii\epsilon r$,
+$K R$, $\rho$ and the inner arc, just as above. For $F_x$ the
+first endpoint still has the lower bound $\tfrac12 R^{-A_1}$
+and the dyadic point $KR$ satisfies Lemma~\ref{select} for small
+$h$. Thus the total cost of the added pieces is at most
+$C\gamma R+O_\gamma(B^2)$, with $C$ independent of $\gamma$.
+Zeros on the closing segments can be detoured into the contour,
+with the same bounds. For fixed sufficiently small $\gamma$ the
+argument principle gives at least a positive constant times $R$
+zeros in the quadrant. This contradicts \eqref{upper}.
+\end{proof}
+
+ChatGPT 6.3 Astra was used in the development of this research.
+\begin{thebibliography}{9}
+\bibitem{GJM} K. Gr\"ochenig, P. Jaming and E. Malinnikova,
+\href{https://doi.org/10.1007/s13163-019-00335-w}{\emph{Zeros of the Wigner distribution and the short-time Fourier transform}},
+Rev. Mat. Complut. \textbf{33} (2020), 723--744.
+\bibitem{HD} E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/50aeb6c371162af179a6daa519a15ec3c3a637f8/interval-windows/HalfDerivative.pdf}{\emph{The half-derivative threshold for zeros with interval windows}}, preprint (2026).
+\bibitem{IW} E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/eb2752a8bd73b220804ea2366fd3cd4aebbec8e9/interval-windows/IntervalWindows.pdf}{\emph{Zero-free short-time Fourier transforms with interval windows}}, preprint (2026).
+\bibitem{PD} E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/4c29bdfd744da9c309442676326fedc0788755b5/interval-windows/PhaseDrift.pdf}{\emph{Phase drift at equal endpoints of sliding Fourier integrals}}, preprint (2026).
+\bibitem{SS} E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/c995993e97faa9b5f1293cec980d313dfcf748eb/interval-windows/SignedSignals.pdf}{\emph{Rectangular-window zeros for signed signals at half a derivative}}, preprint (2026).
+\bibitem{Smooth} E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/cfee2b078d054cbe8ce8f8d539fb7587270f5b9b/interval-windows/SmoothSignals.pdf}{\emph{Zeros of rectangular-window transforms for all smooth complex signals}}, preprint (2026).
+\end{thebibliography}
+\end{document}

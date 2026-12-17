@@ -87,9 +87,17 @@ The same two scans can be used without nearest-midpoint rounding. On the 32 by 3
 
 Keeping the 124 channel readings from each scan raises the certified budget to **190 nV** in this same model. At 204.276 nV two different damaged boards can give identical data, so the decoder attains over 93% of the best possible guaranteed margin for that current. With the particular five redesigned sums in the preceding paper, ambiguity is possible at 103.227 nV. These limits are specific to the drive and, in the second case, to those weights.
 
+[Nine streaming sums](raw-margin/NineSums.pdf) · [C and Python implementation](raw-margin/NineGuide.md)
+
+Nine fixed integer summaries per scan suffice for **150 nV** under the same conditions, without a raw-data buffer. The packed coefficients and decision graph occupy 11,308 bytes. The same summaries admit ambiguous integer records at 177.5 nV, even if gain and severity are known. These sums save storage and computation, not perimeter contacts.
+
 [Simultaneous current, contact and voltage errors](fixture/Fixture.pdf) · [Fixed five-sum decoder and replay](fixture/)
 
 On the same 32 by 32 grid, allow 1% static current mismatch on active sites, 1 ppm relative interscan current change, initial series resistances up to 1 Ω and changes up to 1 mΩ. The five-sum rule still tolerates **25 nV** of additional error per channel on both scans. Tightening setup to 0.1% permits 50 nV. These require the stated sign, active-site and total-current constraints. A 1 ppm change is about 16 pA at a typical active site. This is a demanding model guarantee, not a hardware test.
+
+[Near-optimal raw fixture margin](fieldwork/Fieldwork.pdf) · [Two-array decoder, example and exact checks](fieldwork/)
+
+With all those imperfections and the same drive, keeping the raw records permits **165 nV**. Two different fault locations can produce identical data at 172.271 nV, bounding any decoder in this model. The same classifier allows 100 nV with 6 ppm repeat-current variation and 1 mΩ contact change. These are conditional guarantees for the stated error budgets, not demonstrated instrument performance.
 
 ## Calibration with unknown series contacts
 

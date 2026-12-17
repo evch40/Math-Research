@@ -1,0 +1,613 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\pkg}[1]{\texttt{#1}}
+\title[Two-scan fixture margins]{Two scans on a one-percent resistor mesh:\\
+bracketed voltage tests and a near-optimal fixture margin}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+On a $32\times32$ grid of nominal $100\,\Omega$ bonds we bound the
+worst-case allowable voltage error for diagnosing one loss of
+conductance of at least one half. A fixed perimeter drive is used
+once before and once after possible damage. The two records may have
+different offsets, an unknown relative gain, and errors from static
+bond and source mismatch, current changes and series contacts.
+We certify $165$ nV per tap per scan and exhibit ambiguity at
+$172.271$ nV, for these same bounds on the other errors.
+The decision uses pairs of voltage weightings with opposite signs
+on the intact record. Interpolation between the two removes the
+unknown gain, without a common reference channel and without
+changing the excitation. An integer-array implementation returns
+a label and a checkable lower bound on the distance to any record
+consistent with a different label. All claims refer to a specified
+circuit model, not a hardware test.
+\end{abstract}
+\maketitle
+
+\section{A fixed-drive question}
+
+How much voltage error can be tolerated when neither the intact
+board nor the individual current errors are known? In the model
+of~\cite{Fixture}, five prescribed sums per record suffice at
+$25$ nV with all the imperfections below. With the raw records,
+\cite{Raw} achieves $190$ nV but assumes exact drive currents and
+no contact drop. Here we keep the loaded fixture of~\cite{Fixture}
+and use the two raw perimeter records. The gain over the $25$ nV
+certificate is a comparison of guarantees, not a bound on every
+five-output design.
+
+Use $n=32$, $N=n(n-1)=992$ and $E=2N$. Vertex $(i,j)$ has index
+$n j+i$, starting at zero. The columns of $B$ are incidence vectors
+positive at the right or upper endpoint; the horizontal bonds come
+first, with index $31j+i$ for left endpoint $(i,j)$. The vertical
+bond with lower endpoint $(i,j)$ has index $N+32j+i$. There are
+$124$ perimeter sites, ordered by increasing vertex index.
+Write $L=BB^\top$, $h=1/62$ and
+\[
+ b=hB\one,\qquad b_{ij}=h(\pi_i+\pi_j),\qquad
+ \pi_k=\mathbf1_{k=31}-\mathbf1_{k=0}.
+\]
+The total positive current is one. The two passive corners are
+read too. Units are $1$ mA, $100\,\Omega$ and $100$ mV ($10^8$ nV).
+
+Bond resistances are $1+d_e$, with $|d_e|\le T=1/100$, fixed apart
+from the damage. At inspection there is either no damage or one
+bond $i$ loses a fraction $\tau\in[1/2,1]$ of its \emph{actual}
+conductance. Let $D=\diag(d_e)$ and
+$G=(B(I+D)^{-1}B^\top)^+$, and let $G'$ denote the corresponding
+inverse at inspection. The superscript means inversion off the
+constants and zero on them. Even loss of the whole bond leaves
+the graph connected. The scans, restricted to the perimeter and
+modulo independent additive constants, are
+\begin{equation}\label{model}
+ x=(G+\Gamma)(b+u)+\xi,\qquad
+ y=g(G'+\Gamma')(b+u+v)+\zeta .
+\end{equation}
+The inspection gain $g\in[.99,1.01]$ is common to all taps.
+Each entry of $\xi,\zeta$ has magnitude at most $\eta$ after
+gain, including rounding. The series contacts are diagonal with
+$0\le\Gamma\le .01I$, $\Gamma'\ge0$ and
+$|\Gamma'_s-\Gamma_s|\le 10^{-5}$: initially at most one ohm,
+with change at most one milliohm. Each of $u,v$ has zero sum
+\emph{separately} on the positive and negative groups of $b$, and
+\[
+ |u_s|\le .01|b_s|,\qquad |v_s|\le 10^{-6}|b_s|.
+\]
+Thus the static and repeat errors are distinct. At an ordinary
+active site they allow about $161$ nA and $16$ pA respectively.
+The currents are prescribed despite the contacts. There is no
+assumption of independence or randomness.
+
+\begin{theorem}\label{main}
+In~\eqref{model} let $\eta_*$ be the supremum, in nV, of the
+per-channel error at which some decision rule always identifies
+health or the exact bond. Then
+\[
+                 165\ \le\ \eta_*\ \le\ 172.271 .
+\]
+The lower endpoint is achieved. At the upper endpoint two
+different locations already admit identical records at known
+loss $\tau=1/2$ and known gain $g=.99$.
+\end{theorem}
+
+This is more than $95.7\%$ of the best possible guarantee
+\emph{for this drive and model}. The decoder does not require
+the hidden specimen parameters. The proof is computer-assisted:
+\pkg{Fieldwork.py} checks the lower certificate,
+\pkg{Twins.py} checks the upper one independently, and
+\pkg{Probe.py} reads two arrays of integer codes. We describe the
+checks, including the observation-dependent part of the classifier.
+All files needed for replay accompany this paper.
+
+\section{A comparison without a gain estimate}
+
+A mask $w$ is a balanced perimeter weight, extended by zero
+elsewhere. We use two masks $w_-,w_+$ with
+\begin{equation}\label{br}
+ X_-=w_-^\top x<0<X_+=w_+^\top x.
+\end{equation}
+Write $Y_\pm=w_\pm^\top y$. The sign used for localization is that of
+\[
+                Z=X_+Y_--X_-Y_+ .
+\]
+Indeed if $w_-^\top(y/g-x)$ and $w_+^\top(y/g-x)$ are positive,
+then so is $Z$, and likewise for negative. The multiplier $g$
+is not needed to evaluate $Z$. Equivalently the intact record
+chooses a convex combination of the masks with zero intact
+response. Rescaling either mask by a positive number preserves
+the sign. This is why it is enough to certify two \emph{fixed}
+one-sided tests. Their nominal responses need not be zero.
+Different pairs of competing labels may use different brackets.
+
+\subsection{Prices for the two stages}
+Use the following nominal and actual edge fields:
+\[
+ H_w=B^\top L^+w,\qquad J_w=(I+D)^{-1}B^\top G w,
+ \qquad C=I-B^\top L^+B .
+\]
+Here $C$ is an orthogonal projection, $H_b=h\one$ and
+$J_w=(I+CD)^{-1}H_w$, by current balance and zero voltage sum
+around cycles. Our finite check gives $\norm C_{\infty\to\infty}
+\le c\le5.14$ and $C_{ii}\le1/2$. Hence
+\[
+     j_-=h\left(1-\frac{Tc}{1-Tc}\right)\le J_b(i)
+       \le j_+=\frac{h}{1-Tc}.
+\]
+In the rest of the lower-bound proof $\eta=165/10^8$.
+
+For a balanced $w$ let $m_w$ be the sum of the two within-group
+weighted absolute deviations of $(L^+w)_s$ about its respective
+weighted medians, with weights $|b_s|$. A \emph{unit error} $p$
+obeys the same group constraints as $u$ with $|p_s|\le |b_s|$.
+Thus $|w^\top L^+p|\le m_w$. From the nominal fields we check,
+uniformly in these errors,
+\begin{equation}\label{feed}
+ \norm{H_p}_\infty<.054,\quad
+ \norm{H_p}_2<.928,\qquad
+ \osc(L^+p)<.86 .
+\end{equation}
+Set
+\[
+ \begin{split}
+ M_w&=m_w+.0094\norm{H_w}_2,\qquad
+ R_w=\sum_s |w_s b_s|,\qquad R_w^+=(R_w+|w^\top b|)/2,\\
+ K_w&=T j_+\norm{H_w}_1+.01M_w+.0101R_w^++\eta\norm w_1,\\
+ V_w&=10^{-6}M_w+1.012\cdot10^{-5}R_w
+                       +\eta(1+1/.99)\norm w_1.
+ \end{split}
+\]
+The two prices satisfy
+\begin{align}
+ |w^\top x-w^\top L^+b|&\le K_w, \label{price1}\\
+ |w^\top(y/g-x)-w^\top(G'-G)(b+u+v)|&\le V_w .\label{price2}
+\end{align}
+Indeed $w^\top(G-L^+)p=H_w^\top D J_p$, so $|w^\top Gp|\le M_w$
+by $T(.928)/(1-T)<.0094$, and the corresponding correction
+for $b$ is bounded by $Tj_+\norm{H_w}_1$. The nominal contact
+products retain their signs under $u$; their larger signed mass
+is at most $1.01 R_w^+$. For the second scan subtract the first,
+leaving $Gv+\Gamma v+(\Gamma'-\Gamma)(b+u+v)$ in addition to the
+damage term and errors. The contact cost uses
+$.01\cdot10^{-6}+1.011\cdot10^{-5}=1.012\cdot10^{-5}$.
+This proves both inequalities.
+
+\subsection{Attenuation at the damaged bond}
+For damage at $i$, write
+\[
+ A_i=1+C_{ii},\quad
+ M_i=\frac{\tau(1+d_i)J_b(i)}
+          {1-\tau B_i^\top G B_i/(1+d_i)},\qquad
+ M_i'=M_i\,\frac{J_{b+u+v}(i)}{J_b(i)} .
+\]
+The rank-one inverse update gives
+$w^\top(G'-G)(b+u+v)=M'_i J_w(i)$. The denominator is positive
+by the intact detour, and the resistance order
+$G\succeq(1-T)L^+$ gives
+\[
+ M_i\ge\frac{(1-T)j_-}{2-(1-T)/(2(1+T))}>.008 .
+\]
+Keep the local bound $m_{B_i}$ rather than the global $.054$:
+\begin{equation}\label{chi}
+ \chi_i=1-\frac{.010001}{j_-}
+      \left(m_{B_i}+.054\,\frac{Tc}{1-Tc}\right)>.962,
+ \qquad M'_i\ge\chi_i M_i.
+\end{equation}
+In fact $\norm{J_p-H_p}_\infty\le .054Tc/(1-Tc)$, and
+$u+v$ is $.010001$ times a unit error.
+
+\subsection{Health and orientation}
+Let $a_{ij}=(\pi_i-\pi_j)/32$, so $H_a$ is $1/32$ on horizontal
+bonds and $-1/32$ on vertical ones. Use $w_\pm=a\pm b/10$.
+We have $w_\pm^\top L^+b=\pm Eh^2/10$,
+$\norm{w_\pm}_1\le4.2$, $\norm{H_{w_\pm}}_2\le1.5$.
+For any mask $\norm{H_w}_2\le4\norm w_1$ by decomposition into
+dipoles of effective resistance at most $62$, and
+$m_w\le .43\norm w_1$ by~\eqref{feed} and weighted-median duality
+(or the direct centred bound in Section~\ref{audit}).
+Consequently $M_w\le .47\norm w_1$.
+For these two masks, replace the first term of $K_w$ by
+$T(1.5)(.72)/(1-T)$ using $\norm{H_b}_2<.72$.
+The resulting price is less than $Eh^2/10$, proving~\eqref{br}.
+
+Also $J_{w_\pm}(i)$ has the sign of $H_a(i)$ with magnitude
+at least
+\[
+ 1/32-h/10-(1/32+h/10)Tc/(1-Tc)>.027.
+\]
+Compute $Z/(X_+-X_-)$ in nV. Its magnitude is strictly below
+$5000$ for health and strictly above $5000$ for a fault, with
+positive sign for horizontal and negative for vertical. In fact
+this is a convex combination of the two $g\,w_\pm^\top(y/g-x)$
+in the stated units. Using $V=\max V_{w_\pm}$ gives
+$1.01V<5000/10^8$ and
+$.99(.962\cdot .008\cdot .027-V)>5000/10^8$.
+
+\section{Certifying a bracket}
+
+We now restrict to horizontal labels $0,\ldots,N-1$ and normalize
+each mask to one-norm one for the sign checks. For a mask $w$ put
+\[
+ F=nH_w,\qquad Z_w=nJ_w=(I+CD)^{-1}F,\qquad
+             \lambda=\frac{nV_w}{h\chi_i}.
+\]
+We may round $\lambda$ upwards. By~\eqref{price2} and~\eqref{chi},
+a sufficient condition for $w^\top(y/g-x)>0$ is
+\begin{equation}\label{pos}
+                  (Z_w)_i>\lambda h/M_i.
+\end{equation}
+For a negative sign apply this to $-w$. We recall the signed
+test of~\cite[Section 3]{Raw} and specify its use here. In
+particular the projection in the field equation here is $C$
+itself: gain is removed by the bracket, not by projecting off $b$.
+
+Let $\beta_{ij}=A_i C_{ij}-\mathbf1_{i=j}-C_{ij}^2$.
+The reciprocal amplitude bound of~\cite[Lemma 3.1]{Raw} is
+\begin{equation}\label{amp}
+       h/M_i\le A_i+\sum_j\beta_{ij}d_j+.010
+                         \le A_i+.09 .
+\end{equation}
+For clarity, write $C'=(I+CD)^{-1}C$, $x_0=1-J_b(i)/h$.
+Then $B_i^\top G B_i=(1+d_i)(1-C'_{ii}(1+d_i))$
+by the current equation, and
+$h/M_i\le [(1+d_i)^{-1}+C'_{ii}]/(1-x_0)$.
+In the expansion of $C'_{ii}$ every term of degree $j\ge1$
+has magnitude at most $T^j/2$ since $\norm{C e_i}_2^2=C_{ii}\le1/2$.
+For $t=.0514$ we have $|x_0|\le t/(1-t)$ and
+$|x_0-(Cd)_i|\le t^2/(1-t)$.
+The numerator $Y$ differs from $A_i$ by at most $1.5T/(1-T)$;
+its terms after degree one sum in absolute value to at most
+$2T^2/(1-T)$. Expanding
+$Y/(1-x_0)=Y+A_i x_0+(Y-A_i+A_i x_0)x_0/(1-x_0)$,
+the remainder after degree one is bounded by
+\[
+       \frac{2T^2}{1-T}+\frac{1.5 t^2}{1-t}
+             +\left(\frac{2T}{1-T}+1.5t\right)\frac{t}{1-2t}
+                        <.010
+\]
+using $1.5t^2/(1-t)\le .5T/(1-T)$. This gives the first inequality.
+For the second put $d=C_{ii}\in[0,1/2]$. The diagonal contribution
+to $\sum_j|\beta_{ij}|$ is $1-d$, the rest is at most
+$(1+d)(5.14-d)+d-d^2$ by projection. This sums to less than $8$.
+
+Use enclosures $\norm{F-f}_\infty\le\epsilon_F$ and
+$|Z_w-f|\le U$ entrywise. The coarse test is
+\begin{equation}\label{coarse}
+              f_i>U_i+\lambda(A_i+.09).
+\end{equation}
+A more precise test couples the amplitude and voltage. For any
+row $r$ and signs $\sigma_j=\pm1$, set
+\[
+ p=C_{i,\cdot}-r-T(r\diag\sigma)C,\qquad
+ u_j=\sigma_j(r_j f_j+\lambda\beta_{ij}).
+\]
+The refined sufficient test is
+\begin{align}
+ f_i&>\epsilon_F+\lambda(A_i+.010)+T\left[
+  \sum_j \max(u_j,2|r_j|U_j-u_j)\right.\notag\\
+ &\hspace{43mm}\left.{}+\norm p_1\norm{|f|+U}_\infty
+                         +\epsilon_F\norm r_1\right].            \label{sharp}
+\end{align}
+Indeed $C_{i,\cdot}DZ_w=rDZ_w+T\sum_j\sigma_j r_j(F_j-(Z_w)_j)+pDZ_w$.
+Replace $F$ by $f$ here at cost $T\epsilon_F\norm r_1$.
+Adding the linear loss in~\eqref{amp} multiplied by $\lambda$
+leaves, apart from the priced residual,
+\[
+ (r_j f_j+\lambda\beta_{ij})d_j+
+            r_j(d_j-T\sigma_j)((Z_w)_j-f_j)
+\]
+at coordinate $j$. Majorize the last term by
+$|r_j|U_j|d_j-T\sigma_j|$ and take the maximum at the two endpoints
+of the interval for $d_j$. This proves~\eqref{sharp}.
+We require no optimization claim for the masks, dual rows or signs.
+
+\section{Finite verification}\label{audit}
+
+The lower certificate uses \pkg{Fieldwork.json} for $430$
+broad pairs of masks and $50$ targeted pairs. The lists are sparse
+integer coefficients on the $124$ taps. The code checks each
+mask $v$ has sum zero and $0<\norm v_1\le 2^{29}$, and uses
+$w=v/\norm v_1$ for the proof. We found broad masks by shifting
+nominal comparison rows in the transverse direction. For difficult
+pairs we searched for two independent separating weights by cutting
+planes, one constrained to have a positive and the other a negative
+intact response, penalizing adverse first-order resistance changes,
+contact costs and median deviations. These steps propose masks
+only; the supplied integers are the complete input to the proof.
+
+Run \pkg{Fieldwork.py} with assertions enabled. It calls the
+matrix enclosure and signed-row routines of the accompanying
+\pkg{Raw.py}~\cite{Raw}; no nominal comparison bank is needed.
+Cosine transforms and approximate dual updates supply guesses.
+The proof uses integer checks and exact rational inequalities.
+
+\subsection{Fields and median costs}
+Here are the scales of the checks, following~\cite[Section 4]{Raw}:
+\[
+ M=2^{43},\quad S=2^{32},\quad R=2^{28},\quad
+ D_0=2^{26},\quad H=2^{24},\quad J=2^{33}.
+\]
+Proposals $a_i$ for $ML^+B_i$ have zero-sum integer residuals
+$La_i-MB_i$ with one-norm bounded by $e_0=1124$ in our run.
+At any bond the resulting drop error is at most $3e_0/(8M)$
+by reciprocity: the dipole has oscillation at most $3/4$ by
+a three-edge detour. Thus the matrix $C_0$ of rounded $C$ at
+scale $S$ has entrywise error at most $\epsilon/S$ after
+rescaling, $\epsilon=\lceil3e_0 S/(8M)\rceil+2$. This
+checks the row and diagonal bounds. The matrix $Z_0$ stores
+each $n a_i/M$ on the perimeter relative to its first tap,
+rounded down at scale $R$. By the same residual argument
+with maximum path length $62$,
+\[
+      \epsilon_F=64/D_0\ge 31 n e_0/M+1/R+1/D_0.
+\]
+Hence $Z_0w/R$ rounded down at scale $D_0$ gives the required
+$f$. Similarly each row of $Z_0/(n R)$ gives the nominal
+potential of $B_i$ up to a constant within $\epsilon_F/n$.
+
+To price the unit errors, apply the two-group median functional
+to these rows with allowance $2\epsilon_F/n$. This bounds
+$m_{B_i}$ and hence the first part of~\eqref{feed}. To recover
+vertex potentials, integrate the row differences along grid
+paths of length at most $62$ from site zero, then subtract the
+result for site $495$. At each vertex the median functional
+of that row plus $248\epsilon_F/n$ is less than $.43$.
+Thus for any unit error $p$ the voltage relative to site $495$
+has magnitude less than $.43$ everywhere. The oscillation is
+less than $.86$ and
+$\norm{H_p}_2^2=p^\top L^+p<.86<.928^2$.
+For general $w$ the same relative-to-$495$ rows bound $m_w$
+by $.43\norm w_1$ by subadditivity and reciprocity.
+For a sharper $m_w$, integrate the entries of $f/n$ instead
+along the paths from site zero, with median allowance
+$124\epsilon_F/n$. Weighted medians are evaluated by repeating
+a tap $|b_s|/h$ times: per group the cost is $h$ times the
+difference of the sums of the largest and smallest $31$ entries.
+For $\norm{H_w}_1,\norm{H_w}_2$ use $(|f|+\epsilon_F)/n$,
+rounding the square root upwards.
+
+For~\eqref{br}, the nominal response of $w$ is
+$h\sum w_{ij}(i+j)$. All checked slacks after~\eqref{price1}
+are at least $27687/10^9$ in voltage units in our run.
+For the enclosure $U$, round $T(|C_0|+\epsilon)/S$ upwards at
+scale $J$ to form a matrix $K$ of row sums at most $.052$.
+Starting at zero take five iterations
+$Y\gets K(|f|+\epsilon_F\one+Y)$ rounding up at scale $D_0$.
+Add $\epsilon_F$ and the rounded-up tail
+$25(.052)^6/(1-.052)$ to $Y$ to obtain $U$. This follows from
+the Neumann series and the checked bound $|F|\le25$.
+
+\subsection{Signs, exact replay and symmetry}
+For the coarse test round $n V_w/h$ and $(A_i+.09)/\chi_i$
+upwards at scale $D_0$, then their product upwards again.
+Each bracket has a positive and negative set: both masks
+must certify the same sign at a label for it to enter the set.
+Every positive-negative pair is thereby distinguished. Use also
+the negative half-turn, reversing both arrays and negating them.
+This preserves the model, because the half-turn negates $b$,
+and sends horizontal label $i$ to $N-1-i$.
+After that symmetry and exchange of the competitors, $41$
+unresolved representatives remain.
+
+The targeted list includes them all. Each targeted bracket
+checks~\eqref{sharp} at the first label and with the negated
+masks at the second. Use $\lambda$ rounded up at scale $S$.
+This is \pkg{Raw.sharper} with both matrix arguments equal to
+$C_0$, and the reference charges $\kappa=\nu=0$.
+In particular $\beta_{ij}$ has error at most $5\epsilon/S$
+and its envelope in~\eqref{sharp} is one-Lipschitz in $u_j$.
+For $r_0=Hr$ integral the residual price uses
+\[
+ \norm p_1\le
+ \frac{\norm{100(H(C_0)_{i,\cdot}-S r_0)
+                  -(r_0\diag\sigma)C_0}_1+
+                   E\epsilon(100H+\norm{r_0}_1)}
+              {100HS}.
+\]
+The smallest positive refined slack was at least $86360/10^9$
+in the scaled field. All $\binom{992}{2}=491536$ pairs are
+covered and the sign sets are compared with \pkg{Routes.json}.
+Transposition preserves $b$ and gives the same conclusion for
+vertical labels.
+
+For clarity about integer ranges, the kernel and field operations
+use the checks of~\cite[Section 4]{Raw}: the mask dot products use
+at most $2^{29}\cdot25R$, each iteration at most
+$2^{31}\cdot .052J$, the dual residual matrix product at most
+$6HS$, all below $2^{63}$. In the additional path and median
+operations each of the at most $124$ summands is bounded by
+$124\cdot25R$ in magnitude; coarse rescaled products use
+at most $2D_0^2$. Sums of squares and remaining scalar prices
+use arbitrary-precision integers or rationals.
+
+The deployed routine evaluates every bracket on the given
+arrays after any needed transpose, using both direct and
+negative half-turn forms. A positive score excludes the negative
+set, a negative score excludes the positive set, and a zero
+excludes both. The true label survives every test, whereas
+every other label is excluded by a test separating it from
+the true one. This proves the lower bound in Theorem~\ref{main}.
+
+\section{What can be certified for an observed pair?}
+
+The deployed code returns an additional certificate. Equip pairs
+of arrays with the maximum absolute channel distance, in nV,
+allowing a separate additive constant on each array. Given data
+consistent with~\eqref{model} at the lower endpoint, the certificate
+gives a positive radius such that \emph{no other label admits
+model-consistent data at distance strictly below this radius}.
+It does not assert that a submitted record satisfies the model.
+
+Here are the details, now in nV and using the unnormalized
+integer masks. Write $\ell_\pm=\norm{w_\pm}_1$ and
+\[
+ B_*=\ell_-(|X_+|+|Y_+|)+\ell_+(|X_-|+|Y_-|)
+                            +2000\ell_-\ell_+ .
+\]
+Changing each reading by at most $\varepsilon\le1000$ changes
+the determinant $Z$ by at most $\varepsilon B_*$, by expanding
+the two products; offsets have no effect. Thus $|Z|/B_*$
+capped at $1000$ is an exclusion radius for labels removed
+by a strict sign. In the alarm we multiply both weights by
+$A=4960$ for integrality, and use the radius
+\[
+ \min\left\{1000,\
+ \frac{\big|\,|Z|-5000 A(X_+-X_-)\,\big|}
+                 {B_*+5000 A(\ell_++\ell_-)}\right\}.
+\]
+This suffices for both alarm boundaries, since every feasible
+record has the indicated intact bracket. A move from positive
+fault to negative fault or conversely must cross the nearer
+boundary as well. For each competing label one may use the best
+strict test excluding it. Sorting tests by descending radius
+and keeping those that eliminate new competitors implements
+this choice. The returned radius is the minimum over the alarm
+and the selected tests. The guaranteed separation of all pairs
+ensures strict tests suffice on every admissible record.
+The ordered exclusion list and all rational quantities can be
+recomputed by \pkg{Probe.py} from just the two integer arrays
+and their common positive tick in nV.
+
+
+\subsection{Exchanging readout precision for repeatability}
+The same classifier and exclusion certificate allow a smaller
+voltage error to compensate for larger changes in current and
+contact resistance. No new bank is needed.
+
+\begin{corollary}\label{exchange}
+Keep the initial conditions and gain bound fixed. Let the
+per-feed change bound be $(1+p)$ ppm of its nominal magnitude
+and the per-contact change bound $(1+q)$ milliohms, $p,q\ge0$.
+A sufficient condition is
+\[
+                      10^8\eta+13p+12q\le165 .
+\]
+For example, $100$ nV allows $6$ ppm and $1$ milliohm, or
+$4$ ppm and $3$ milliohms, simultaneously.
+\end{corollary}
+\begin{proof}
+We have $p+q\le13.75$ and the contact multiplier $1.011$ in
+the error estimate is still valid. The initial bracket bounds
+only improve. Denote the revised attenuation by $\chi'_i$:
+in~\eqref{chi} replace $.010001$ by $.010001+10^{-6}p$.
+Thus $0\le\chi_i-\chi'_i\le4\cdot10^{-6}p$, since $\chi_i>.962$.
+For every normalized localization mask the same median and norm
+checks verify $M_w\le.256$ and $R_w\le.023$.
+The corresponding change in the price $V_w$, in nV, is at most
+\[
+  25.6p+.023(p+1011q)-(1+1/.99)(13p+12q)
+                    \le -.5p-.8q .
+\]
+Since the original price in nV is below $500$, the ratio
+$V_w/\chi_i$ cannot increase. Thus all previous values of
+$\lambda$ still apply. For the alarm masks, use instead
+$M_w\le .47\norm w_1$, $R_w\le\norm w_1/31$.
+In nV their prices are at most
+$4.2(412+48(p+q))<4600$, even ignoring the savings in
+readout precision. This and $\chi'_i>.961$ preserve the
+two strict alarm tests. All decisions and exclusion arguments
+therefore apply throughout the stated region.
+\end{proof}
+
+\section{Two different boards with one possible reading}
+
+For the upper certificate, \pkg{Twins.json} specifies one board
+with horizontal loss on bond $480$ and two rational potential
+proposals. The other board is its half-turn, with loss on bond
+$511$, and currents reversed as well as rotated. The records
+are therefore negatives of one another after reversing the
+perimeter order, up to offsets. Both losses are halves and both
+inspection gains are $.99$. We give a direct independent check
+in \pkg{Twins.py}; no floating optimization is required.
+
+Write $Q=10^{12}$, $V=10^{16}$. The first four arrays $d^*,u^*,v^*,c^*$
+give the initial bond and fixture parameters
+\[
+ d_e=\frac{d_e^*}{100Q},\quad
+ u_s=\frac{u_s^*}{62\cdot100Q},\quad
+ v_s=\frac{v_s^*}{62\cdot10^6Q},\quad
+ \Gamma_s=\frac1{200},\quad
+ \Gamma'_s=\frac1{200}+\frac{c_s^*}{10^5 Q}.
+\]
+The bounds and group sums are checked exactly.
+At each stage the remaining corresponding array $p$ gives the
+candidate node potentials $p/V$ before contact drop and gain.
+If $R_i$ denotes the actual resistance at that stage (twice
+the initial one on the inspected damaged bond), take
+$J_i=\lfloor B_i^\top p/R_i\rfloor$. For the full actual current
+vector $s$ the true residual one-norm is bounded by
+\[
+                  \epsilon=\frac{\norm{BJ-Vs}_1+2E}{V}.
+\]
+Its entries sum to zero. Any two sites are connected by a path
+of resistance at most $63\cdot1.01<64$. By reciprocity with a
+dipole the voltage error therefore has oscillation at most
+$32\epsilon$. Modulo a constant this gives error at most
+$17\epsilon$ even after gain. Add the contact drop and apply
+the exact stage gain to form the proposed perimeter record $a$.
+The per-channel bound needed for the two records to be made
+identical, using offsets and their midpoint, is at most
+\[
+        \frac{\osc(a+\operatorname{reverse}a)}{4}+17\epsilon .
+\]
+Indeed after centring, the nominal difference has maximum
+magnitude half its oscillation. Each exact record can then
+move to the common midpoint of the proposed records at the
+stated cost. In nV the checks give upper bounds $172.270168$
+and $172.270169$ for the two stages, rounding upwards. This
+proves the upper bound of Theorem~\ref{main}.
+
+\subsection{A raw-array example}
+\pkg{NearPair.py} uses those same potential proposals. Centre
+the sum of a record and its reversal at each stage by subtracting
+a common offset from the record. Move toward the midpoint with
+the negative reversal, clipping the per-site move to $164.8$ nV.
+Round to the nearest $.2$ nV. These are synthetic records:
+the residual certificate adds less than $.01$ nV and rounding
+adds at most $.1$ nV, so each is within the model allowance.
+The result is \pkg{example.json}. Its negative reversal is
+also feasible and the two records differ by at most $15.2$ nV
+per channel. They decode to bonds $480$ and $511$ respectively;
+the reported exclusion radii both exceed $7.44$ nV. These are
+local bounds at the observed records, not an increase in the
+uniformly tolerated error.
+
+\subsection{Scope}
+The upper bound is for the specified pattern, not a limit on
+new drives or further observations. The lower procedure keeps
+all $124$ readings at both stages and uses an offline verified
+bank; it is not a claim of minimal storage or real-time operation.
+The \pkg{FieldDemo.py} optional direct sparse circuit tests
+are illustrative and are not used in the proof. No sensor
+hardware has been tested. In particular drift in the sheet,
+loading, unmodelled spatial gain, more than one changed bond,
+or insufficient repeatability of the source can invalidate the
+certificate. Rejecting an algebraically inconsistent record is
+not a substitute for checking these conditions independently.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Fixture}
+E. Choudhary, \emph{A joint budget for current mismatch, contact
+changes and voltage errors in diagnosing a one-percent mesh},
+\href{https://github.com/evch40/Math-Research/blob/d875149e4fa215bde34cd6110a8be5f287bf7c6d/resistive-mesh/fixture/Fixture.pdf}{companion manuscript}, 2026.
+\bibitem{Raw}
+E. Choudhary, \emph{A 190 nV noise margin for single-fault location on a one-percent resistor mesh},
+\href{https://github.com/evch40/Math-Research/blob/d875149e4fa215bde34cd6110a8be5f287bf7c6d/resistive-mesh/raw-margin/RawMargin.pdf}{companion manuscript}, 2026.
+\end{thebibliography}
+\end{document}

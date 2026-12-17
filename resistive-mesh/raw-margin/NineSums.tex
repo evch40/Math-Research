@@ -1,0 +1,337 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\ii}{\mathrm i}
+\title[Nine voltage sums]{Nine voltage sums and an integer decision graph\\ for locating a damaged resistor}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+Consider a $32\times32$ resistor mesh driven on its perimeter,
+with unknown static resistance errors up to one percent.
+We give nine fixed integer sums of the $124$ perimeter voltages
+to retain from each of two scans. They distinguish health and
+all $1\,984$ possible damaged bonds for conductance losses between
+one half and one, with unknown one-percent inspection gain error
+and arbitrary additive errors up to $150$ nV on each tap at a
+$100$ mV scale. For the same sums we exhibit indistinguishable
+integer records at $177.5$ nV, even with known gain and loss.
+The decoder uses $11\,308$ bytes of packed coefficients and
+decision data, and at most fourteen eight-term sign tests after
+a health and orientation test. The guarantees use exact finite
+certificates, not a sample of parameter values.
+\end{abstract}
+\maketitle
+
+\section{Model and result}
+In a calibrated baseline scan the shape of the applied current is
+known, but the individual resistances are not. We ask what the
+acquisition system should retain from that scan and how to make
+the comparison after a possible fault. Although a single voltage
+difference can be formed later from two stored voltages, here we
+will need many different linear functionals. We require \emph{all}
+of them to be synthesizable from a small set of fixed sums.
+
+We use the model of~\cite{Raw}. On the square grid with
+$n=32$ sites per side, site $(i,j)$ has index $32j+i$,
+$0\le i,j<32$. A horizontal bond from $(i,j)$ to $(i+1,j)$
+has index $31j+i$; a vertical bond from $(i,j)$ to $(i,j+1)$
+has index $992+32j+i$. Write $B$ for the incidence matrix,
+positive at the head, and $E=1984$, $N=E/2$. Use resistance,
+current and voltage units of $100\,\Omega$, $1$ mA and
+$10^8$ nV, respectively. Write
+\[
+ L=BB^\top,\quad X=(i+1/2)/n-1/2,\quad Y=(j+1/2)/n-1/2,\quad
+ h=1/62 .
+\]
+With $\one$ denoting the vector of ones, the imposed drive is
+$b=hB\one$, supported on the perimeter, with positive part of
+total one. Nominally $L^+b$ is proportional to $X+Y$, where
+$+$ means inverse on the orthogonal complement of the constants
+and zero on them.
+
+Each intact resistance is $1+d_e$, where $|d_e|\le T=0.01$.
+The same resistances apply at inspection, except that one bond
+may lose any fraction $\tau\in[1/2,1]$ of its actual conductance.
+On each occasion apply exactly $b$ and measure all $124$
+perimeter voltages in increasing site order. Call these records
+$x$ and $y$. The intact scan has unit gain; the inspection has
+unknown common gain $g\in[0.99,1.01]$. Both have arbitrary,
+possibly different common offsets and an additive error after
+gain on every tap bounded by $\eta$ in voltage units. There
+is no independence or distribution assumption on these errors.
+
+For a matrix $W$ of nine balanced rows let $\eta_W$ be the
+supremum, in nV, of the per-tap errors at which the location,
+including health, can always be recovered from $Wx,Wy$ only.
+A sum is a digital operation on noisy voltages, not an additional
+physical measurement.
+\begin{theorem}\label{main}
+For the integer matrix $W$ in the accompanying certificate,
+\[
+                      150\le\eta_W\le177.5.
+\]
+The lower endpoint is achieved. The upper endpoint admits
+ambiguity even with integer nV records, known loss $1/2$ and
+known inspection gain $0.99$.
+\end{theorem}
+
+On the same model, keeping all the individual voltages permits
+$190$ nV, while a particular five-sum design permits $80$ nV and
+already has ambiguity at $103.227$ nV~\cite{Protection,Raw}.
+In particular the nine sums strictly improve upon that five-sum
+design, but provably discard some information available in the
+individual voltages. There is no claim of optimality over all
+choices of nine sums, or of a minimum number of sums.
+
+\section{Compression and comparison}
+Write $W$ with first row $(B\one)^\top$ and eight other rows
+$v_0,\ldots,v_7$ forming $V$. Restriction of weights to the
+perimeter or extension by zero is understood. Write
+$\mathcal T$ for transposition of the grid and $\mathcal J$
+for the half-turn. On perimeter lists $\mathcal J$ is reversal.
+The certificate checks
+\begin{align*}
+ &V\one=V(X+Y)=0,\qquad v_0=7000\,n\,a^\top,\qquad a=L(X-Y),\\
+ &V\mathcal T=\diag(t)V,\qquad -V\mathcal J=\diag(r)V,\\
+ &t=(-1,-1,1,-1,1,-1,1,-1),\quad r=(1,-1,-1,1,1,-1,-1,1).
+\end{align*}
+The minus sign occurs because the drive reverses under the
+half-turn. Thus both transformations, with that sign included,
+preserve the model and the first sum.
+
+Let $p=(B\one)^\top x$ and $p'=(B\one)^\top y$. Since
+$b^\top x\ge (1-T)E h^2-2\eta>0$ at the proposed error level,
+$p>0$. Form
+\[
+   z=pVy-p'Vx,\qquad S_w=w^\top y-
+             \frac{b^\top y}{b^\top x}w^\top x.
+\]
+For any row $c\in\mathbb Z^8$ with $cV\ne0$, the sign of
+$c z$ is exactly the sign of $S_w$ for $w^\top=cV/\norm{cV}_1$.
+Take $\eta=150/10^8$. By the alarm estimate of~\cite[Section~2]{Raw},
+valid even at $190$ nV,
+\[
+       |S_a|\le5000/10^8
+\]
+holds precisely for health. Otherwise the sign is positive for
+horizontal faults, negative for vertical. This requires just
+$z_0$ and $p$. For a vertical fault replace $z$ by $\diag(t)z$.
+It now suffices to locate one of $N$ horizontal candidates.
+
+\subsection{Sign certificates}
+We detail the estimate used to route these candidates. Put
+\begin{align*}
+ P&=B^\top L^+ B,\qquad C=I-P,\qquad Q=C+\one\one^\top/E,\\
+ F&=n B^\top L^+w,\qquad Z=(I+Q\diag(d))^{-1}F.
+\end{align*}
+Let $c_*,q_*$ bound the absolute row sums of $C,Q$,
+respectively, and take $0\le\rho_i\le P_{ii}$. Set
+\begin{align*}
+ r_*&=(1-T)E h^2,\quad j_+=h/(1-c_*T),\quad
+ j_-=h\left(1-\frac{c_*T}{1-c_*T}\right),\\
+ \mu_i&=\frac{(1-T)j_-}{2-\rho_i(1-T)/(1+T)},\qquad
+ \nu=\frac{2T}{n E h(1-q_*T)},\\
+ \kappa&=\frac{n\eta j_+}{r_*-2\eta},\qquad
+ \lambda=\frac{n\eta(1+1/0.99)r_*}{h(r_*-2\eta)} .
+\end{align*}
+For damage at $i$, the comparison estimate
+of~\cite[Lemma~2.1]{Raw} gives a positive scalar $M_i\ge\mu_i$
+such that
+\[
+     \left|\frac{n S_w}{g M_i}-Z_i\right|
+       \le (\kappa+\lambda h/\mu_i)(1+\nu\norm F_1).
+\]
+Indeed that lemma bounds the contribution from the two noisy
+scans after subtracting the voltage component in the direction
+of $b$; its proof applies with the error level used here.
+Given $|F-f|\le\epsilon_F\one$ and $|Z-f|\le U$ entrywise, a
+strictly positive sign is forced at $i$ whenever
+\begin{equation}\label{cost}
+ f_i>U_i+(\kappa+\lambda h/\mu_i)
+                (1+\nu(\norm f_1+E\epsilon_F)).
+\end{equation}
+For a negative sign replace $f_i$ on the left by $-f_i$.
+Otherwise allow \emph{both} decisions, even though not every
+combination of such outcomes need be realizable.
+
+\subsection{Decision graph}
+The first row for a sign test is
+\[
+                    c_*^{\,\rm fold}=(0,-26000,369,0,0,13978,10584,0).
+\]
+If its result is negative apply $z\gets\diag(r)z$. Record that
+the label must be reversed at the end: a horizontal index $i$
+becomes $N-1-i$. A zero result does not reverse. Propagating
+both outcomes for uncertain signs leaves $507$ possible labels
+after this fold.
+
+Now start at node $N$ of a directed acyclic graph. Nodes
+$0,\ldots,N-1$ are output labels. Every other node specifies
+one of $457$ rows $c$ and a flag. Test the sign of $cz$, or
+$c\diag(r)z$ if the flag is set. This latter transformation is
+local to the test. Follow the first child for a negative value
+and the second otherwise. Upon reaching a label, undo the fold
+if used, then the transposition if used. The inverse transpose
+on a horizontal index $i$ is $N+32(i\bmod31)+\lfloor i/31\rfloor$.
+
+For verification propagate each possible folded label down the
+graph. Use \eqref{cost} at that label, or at its half-turn for
+a flagged node. At every leaf check equality with the propagated
+label. The check visits all $866$ internal nodes and $6\,890$
+distinct node-label pairs including leaves. The maximum depth
+from node $N$ is $13$. By induction on the traversal, every
+possible transcript leads to its correct label. In particular
+one need not reconstruct the severity, fit the intact network,
+or assume that ambiguous signs were rounded in a favourable
+direction.
+
+\section{Arithmetic and implementation}
+\subsection{Offline verification}
+The supplied files \texttt{Nine.json} and \texttt{Nine.py}
+specify the matrix, fold and graph. Run \texttt{NineCheck.py}
+with assertions enabled, NumPy and SciPy, and with
+\texttt{Raw.py} from~\cite{Raw}. Each coefficient before
+summing comparisons has absolute value below $2^{15}$.
+The choices of the rows and graph are not hypotheses: all
+identities and the permitted sign outcomes are checked from
+the supplied integers. We record the rounding rules.
+
+Use the routine \texttt{kernel} of~\cite[Section~4]{Raw}, which
+proposes nominal dipoles by cosine transform but bounds their
+equation residuals in integers. The scales of $C,Q$, the
+centred perimeter map and the fields $f$ are respectively
+$2^{32}$, $2^{28}$ and $D_0=2^{26}$. The check gives
+$c_*\le5.14$, $q_*\le5.20$, the lower diagonal bounds $\rho_i$
+and $\epsilon_F=64/D_0$. For clarity, the integer approximation
+to $nB^\top L^+$ on the perimeter at scale $2^{28}$ is applied
+first to the eight columns of $V^\top$, then combined with $c$,
+then divided by $4\norm{cV}_1$ rounding down to give $D_0 f$.
+Each entry of the perimeter map is bounded by $25\cdot2^{28}$.
+The first product thus fits signed 64-bit arithmetic; the second
+uses arbitrary precision. Computing $cV$ and its absolute sum
+takes at most $124\cdot8\cdot 2^{30}$ in magnitude.
+
+Let $K$ bound $T|Q|$ entrywise by using the certified upper
+entries and rounding up at scale $2^{33}$. Its row sums are
+checked to be at most $0.052$. Start $Y_0=0$ and set
+\[
+      Y_{j+1}=K(|f|+\epsilon_F\one+Y_j),\qquad 0\le j<5,
+\]
+rounding up at scale $D_0$ in each step. The Neumann series
+and the check $|f|+\epsilon_F\one<25\one$ give
+\[
+ U=Y_5+\left(\epsilon_F+
+     \frac{\lceil 25D_0(0.052)^6/(1-0.052)\rceil}{D_0}\right)\one .
+\]
+For these products the scaled input entries are below $2^{31}$
+and the scaled row sums below $2^{29}$. Round both
+$\kappa+\lambda h/\mu_i$ and $\nu(\norm f_1+E\epsilon_F)$
+up at scale $D_0$, and their product up again at this scale.
+Both factors are below one. These products and sums thus fit
+signed 64-bit arithmetic. This completes the verification of
+the lower bound.
+
+\subsection{Online arithmetic}
+The packed image starts with two 16-bit counts. The lower side
+of the square stores $32$ columns of eight signed 16-bit
+coefficients; the other sides follow from the two symmetries.
+The normalization row has entries in $\{0,\pm1,\pm2\}$ known
+from the site coordinates. Store the fold row and the $457$
+test rows at $16$ bytes each. Each node takes a 32-bit word:
+nine bits for the row number, one for the flag and eleven for
+each child. In total this takes
+\[
+         4+32\cdot16+458\cdot16+866\cdot4=11\,308
+\]
+bytes, excluding program code. All multibyte data are
+little-endian. No graph search is needed online.
+
+For integer nV readings of signed 32-bit range, nine signed
+64-bit accumulators suffice per scan. The first sum is bounded
+in magnitude by $124\cdot2^{31}<2^{38}$ since $\norm{B\one}_1=124$.
+The others are below $124\cdot2^{15}\cdot2^{31}<2^{53}$.
+Thus each entry of $z$ is below $2^{92}$ in magnitude and
+each sign test below $2^{110}$. Signed 128-bit arithmetic
+suffices. The two scans require $144$ bytes to store their
+summaries, and the vector $z$ uses another $128$ bytes if kept
+separately, excluding loop variables, code and stack overhead.
+No buffer of the $124$ readings is needed. The reference code
+\texttt{NineC.c} implements this option. Each scan can be
+processed in any order provided each perimeter site occurs once.
+Any input quantization error must be included in the total
+$150$ nV budget.
+
+\section{An ambiguity for the same compression}
+The file \texttt{NineAmbiguity.json} specifies one background,
+with inspection gain $0.99$ and a loss of $1/2$ at horizontal
+bond $480$. Compare with its half-turn, damaged at $511$.
+For each scan the file gives a vector $v$ of signed integer
+nV reports on the first board. Use $-\mathcal Jv$ on the
+second. The check in \texttt{NineAmbiguity.py} verifies
+\[
+                 W(v+\mathcal Jv)=0
+\]
+in integers. This is equality of all retained observations,
+not just agreement of the signs used in our decoder.
+
+For completeness, we explain how to check the required error
+on the first board. The second has the same bound by signed
+rotation. Write $p_0$ for a proposed nodal voltage before gain
+in ticks, $10^{16}$ ticks per voltage unit. The resistance
+$R_i$ includes doubling at the damaged bond on the second
+scan. Set
+\[
+ u_i=\left\lfloor62 B_i^\top p_0/R_i\right\rfloor-10^{16},
+ \qquad e(p_0)=\frac{17}{62}(\norm{Bu}_1+2E).
+\]
+The gain-applied proposal differs from exact voltages by at
+most $e(p_0)$ ticks up to an offset. Indeed the unrounded
+nodal residual has one-norm at most $(\norm{Bu}_1+2E)/62$.
+A path of length at most $62$ between any two sites has
+resistance at most $63(1.01)<64$ even after damage.
+Pairing the balanced residual with a unit dipole therefore
+bounds the oscillation of the error by $32$ times that
+one-norm. Midrange centring and gain at most $1.01$ give
+the bound as in~\cite[Section~5]{Raw}.
+The exact check, using \texttt{field} of \texttt{Collisions.py}
+from that reference, gives
+\[
+ \frac{\norm{10^8 v-g_s p_0|_{\partial}}_\infty+e(p_0)}{10^8}
+ <177.5
+\]
+at each stage, where $g_s=1$ or $0.99$ and the restriction is to
+the perimeter. This proves the upper bound in Theorem~\ref{main}.
+
+\section*{Scope and acknowledgment}
+These comparisons concern retention of noisy readings for a
+fixed drive, not a reduction in the number of installed taps.
+There is no experimental claim. Current errors, contact drops,
+spatial gain changes and drift of intact components are not
+included in the guarantee.
+
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Protection}
+E. Choudhary,
+\emph{Protecting a boundary diagnostic against one-percent
+resistance errors with five voltage sums},
+\href{https://github.com/evch40/Math-Research/blob/b6ba956e22d3ed700088e5eb6adaa7d180304529/resistive-mesh/protection/Protection.pdf}{companion manuscript}, 2026.
+\bibitem{Raw}
+E. Choudhary, \emph{A 190 nV noise margin for single-fault
+location on a one-percent resistor mesh},
+\href{https://github.com/evch40/Math-Research/blob/d875149e4fa215bde34cd6110a8be5f287bf7c6d/resistive-mesh/raw-margin/RawMargin.pdf}{companion manuscript and certificates}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,371 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\argd}{\Delta\arg}
+\title[The little-Besov condition on balanced windows]{The little-Besov condition on balanced windows:\\ regularity without a phase law}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For continuous signals we show that high-frequency noncancellation
+on sliding intervals of equal positive endpoint moduli improves the
+little-Besov condition at order one half to local Sobolev regularity
+strictly above one half. In combination with the half-derivative
+result this gives local Besov regularity of order three halves.
+The proof requires no phase transport estimate at the initial
+regularity. It averages the physical difference energy over window
+origins to control the cost of exceptional frequencies without
+a loss at shrinking interval margins.
+\end{abstract}
+\maketitle
+
+\section{Statements and notation}
+Fix $L>0$, let $f\in C(\R;\C)\cap L^2(\R)$ and suppose
+\begin{equation}\label{little}
+ \|f(\cdot+h)-f\|_2^2=o(|h|).
+\end{equation}
+Set $p(x)=f(x)$, $q(x)=f(x+L)$ and
+\[
+ G_x(w)=\int_x^{x+L} f(t)e^{-\ii wt}\,dt.
+\]
+Say that the high real frequencies are zero-free on an open interval
+$I$ if for each compact $J\subset I$ there is an $M_J$ such that
+$G_x(w)\ne0$ for $x\in J$, $w\in\R$, $|w|\ge M_J$.
+
+\begin{theorem}\label{reg}
+If $|p|=|q|>0$ on $I$ and the high real frequencies are zero-free
+there, each point of $I+[0,L]$ has a neighborhood on which
+$f\in H^{1/2+\epsilon}$ for some $\epsilon>0$. In particular
+$f\in B^{3/2}_{2,\infty,\mathrm{loc}}(I+[0,L])$.
+\end{theorem}
+
+\begin{corollary}\label{cancel}
+Let $f\ne0$. Call the components of $\{|p|+|q|>0\}$ occupied,
+and those with $|p|=|q|$ throughout balanced. If the components
+of $\{p=q=0\}$ are locally finite and the union of balanced
+components is bounded on at least one side, $G_x(w)$ vanishes
+for unbounded real $|w|$ and bounded $x$.
+\end{corollary}
+
+This is the prescribed-length rectangular-window question
+related to \cite[Introduction, (v)]{GJM}. For the distinction
+from general $L^2$, see \cite{IW}. Under the stronger hypothesis
+$f\in H^{1/2}$ rather than \eqref{little}, the local regularity
+and global cancellation assertions follow from \cite{Balanced}.
+The monotonicity used there comes from a phase transport estimate
+at half a derivative. Here only a continuous lift of the relative
+phase is available initially. We replace the estimate for its
+variation by a moving-endpoint maximal estimate on short strips.
+The geometric restrictions of the global assertion remain.
+
+\section{Lattice estimates without monotonicity}
+Lift $q/p=e^{\ii L a}$ on $I$ with $a$ continuous real.
+Fix a small compact interval $J_*$ with $0<|J_*|<L/2$ inside $I$
+on which $L a$ varies by less than $\pi/2$. Fix $\gamma\in\R$
+so that
+\begin{equation}\label{anchor}
+ |p(x)-e^{-\ii L\gamma}q(x)|\ge c>0,\qquad x\in J_*.
+\end{equation}
+Let
+\[
+ \Omega_n=2\pi n/L,\quad w_n(x)=\Omega_n+a(x),\quad
+ A_n(x)=w_n(x)G_x(w_n(x)).
+\]
+We use dyadic $R\ge1$, $n\sim R$ meaning $R\le|n|<2R$.
+For intervals $D$ on the signal line and $J\subset J_*$ on
+the shift line put
+\begin{align*}
+ D(J)&=J+[0,L],&
+ E_R(D)&=R^2\int_{|h|\le1/R}\int_{t,t+h\in D}
+           |f(t+h)-f(t)|^2\,dt\,dh,\\
+ e_R(J)&=\int_J E_R([x,x+L])\,dx,&
+ S_R(J)&=\frac1R\sum_{n\sim R}\int_J |A_n(x)|^2\,dx .
+\end{align*}
+Thus $E_R(\R)\to0$. Denote a modulus of continuity of $f$ on
+a fixed compact enlargement of $D(J_*)$ by $\omega_f$.
+Constants are uniform in subintervals, including their insets.
+
+\begin{lemma}\label{key}
+Take compact $A\subset J\subset J_*$. Set $E=E_R(D(J))$ and
+\[
+ h_g=C_1\log R/R,\qquad h_b=C_1(\log R/R+E).
+\]
+For a sufficiently large fixed $C_1$, if $A+[0,h_b+1/R]\subset J$
+and $R$ is sufficiently large, then
+\begin{equation}\label{estimate}
+ S_R(A)\le C\left(R^{-1/2}+E^2+\omega_f(h_b)^2 e_R(J)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the one-sided mollification
+$P(t)=\int_0^1 f(t+u/R)\phi(u)\,du$ with a nonnegative
+$\phi\in C_c^\infty(0,1)$ of integral one. On every interval $B$,
+\begin{equation}\label{moll}
+ \int_B\big(|P'|^2+R^2|f-P|^2\big)
+ \le C R E_R(B+[0,1/R])
+\end{equation}
+by Cauchy--Schwarz and cancellation of the differentiated kernel.
+For a fixed block radius $C_0>1+\sup_{J_*}|a|+|\gamma|$ let
+\[
+ M_n(B)=\sup_{\substack{[u,v]\subset B\\
+                    w\in\R,\ |w-\Omega_n|\le C_0}}
+ \left(\left|\int_u^v P'(t)e^{-\ii wt}\,dt\right|
+    +C_L R\left|\int_u^v (f-P)(t)e^{-\ii wt}\,dt\right|\right),
+\]
+where $C_L R\ge |w|$ on the blocks in question.
+For $B$ inside the fixed compact enlargement we have
+\begin{equation}\label{max}
+ \sum_{n\sim R}M_n(B)^2\le
+ C\int_B \left(|P'|^2+R^2|f-P|^2\right).
+\end{equation}
+This is the lattice form of the continuous Carleson--Hunt
+inequality \cite{OSTTW}, as used in \cite[Section 2]{Balanced}:
+the $L^2(dw)$ norm of the supremum over partial intervals for
+the Fourier integral of $b$ is at most $C\|b\|_2$.
+Apply also to $tb$ and use the one-dimensional Sobolev inequality
+on the frequency blocks, which have bounded overlap. In particular
+integration by parts gives
+\begin{equation}\label{approx}
+ \left|\ii w\int_u^v f(t)e^{-\ii wt}dt
+               -P(u)e^{-\ii wu}+P(v)e^{-\ii wv}\right|
+       \le M_n(B)
+\end{equation}
+for these choices of $u,v,w$.
+
+\subsection*{An exceptional set for each origin}
+Fix $x\in A$ and take $B_x=[x,x+L+h_b]$.
+Call $n\sim R$ bad at $x$ if $M_n(B_x)>c/4$, and good otherwise.
+The sets are measurable by continuity and the use of compact
+suprema. The bad count $b(x)$ satisfies
+\begin{equation}\label{bad}
+ b(x)\le C R E,\qquad
+ \frac1R\int_A b(x)\,dx\le C e_R(J).
+\end{equation}
+Indeed \eqref{moll} and \eqref{max} bound the count by $C R$
+times the difference energy on $[x,x+L+h_b+1/R]$. Every pair
+there of separation $\le1/R$ lies in one of the two windows of
+length $L$ starting at $x$ and $x+h_b+1/R$, since the overlap
+is longer than $1/R$. Integration proves the second estimate.
+This placement of the exceptional-set estimate is essential:
+the second bound involves an average with no inset factor.
+
+\subsection*{Winding cost}
+Use $h_n(x)=h_g$ for the good indices at $x$, and $h_b$ otherwise.
+At fixed real $w=w_n(x)$ and with $K(y,w)=\ii w e^{\ii wy}G_y(w)$,
+we have
+\[
+ |\argd_y K(y,w)|\le C_2(\log R+{\bf1}_{n\text{ bad at }x} R E)
+        \qquad (x\le y\le x+h_n(x)).
+\]
+Here and below the change is net change from the starting point.
+To verify this, choose a good index $k$ of the same sign, taking
+$k=n$ when possible and otherwise $|k-n|\le C R E$ by
+\eqref{bad} and $E=o(1)$. At height $\Omega_k+\gamma$,
+\eqref{approx}, uniform $P\to f$ and \eqref{anchor} give a
+uniform modulus lower bound $c/2$ and bounded argument change
+along the row. At either endpoint the vertical argument cost to
+$w$ is $O(\log R+H)$ where $H$ is the distance of those heights:
+on the disk of radius $2(1+H)$ the entire function $K$ is bounded
+by $C R \exp(2L(1+H))$. Rotate by a constant phase so the value
+at the center is positive, extend the real part holomorphically
+by reflection and count real crossings by Jensen's formula.
+These bounds transfer to the row at $w$ by a continuous argument
+on the high zero-free rectangle. All bounds are independent of
+$C_1$ once the windows fit. In particular, for $C_1$ sufficiently
+large,
+\begin{equation}\label{short}
+ |A_n(x)|\le 2\sup_{0\le v\le h_n(x)}
+             |w(G_{x+v}(w)-G_x(w))|.
+\end{equation}
+Otherwise the change of argument of $K$ has modulus at least
+$|w|h_n(x)-\pi$.
+
+\subsection*{Estimating the short strips}
+Put $h=h_g$ or $h_b$ according to the class being estimated.
+Apply \eqref{approx} to the removed and added segments in
+\eqref{short}. At $x$ the true endpoint terms cancel since
+$p(x)-e^{-\ii L w} q(x)=0$. Thus $|A_n(x)|$ is bounded by a
+constant times the sum, for $t=x,x+L$, of
+\begin{equation}\label{terms}
+ |P(t)-f(t)|+
+ \sup_{0\le v\le h}|P(t+v)-P(t)|+M_n([t,t+h]).
+\end{equation}
+After squaring and summing with weight $1/R$ over the indices
+of the given class at $x$, then integrating over $A$, the first
+terms cost $O(E/R)$ by \eqref{moll}. For the last terms use
+\eqref{max} on the short strips, enlarging to all indices, and
+integrate in $x$. By Fubini and \eqref{moll} their cost is
+$O(h E)$ since each point is covered for a set of origins of
+length at most $h$ per strip.
+For good rows the middle terms cost $O(h_g^2 R E)$ by
+Cauchy--Schwarz applied to the integral of $P'$ and then Fubini.
+For bad rows these terms are bounded pointwise by $\omega_f(h_b)$;
+the second estimate in \eqref{bad} gives a cost at most
+$C\omega_f(h_b)^2 e_R(J)$. These estimates prove \eqref{estimate}.
+\end{proof}
+
+\section{Iteration in averaged energies}
+As in \cite[Section 3]{Balanced}, for each origin $x$ consider the
+periodic extension of $g_x(u)=e^{-\ii a(x)u}f(x+u)$ on $[0,L]$.
+Its $n$th coefficient has modulus $|G_x(w_n(x))|/L$.
+Parseval, integrating periodic differences and dropping the
+restriction against wrap-around, gives for all sufficiently large
+dyadic $S$
+\begin{equation}\label{period}
+ e_S(A)\le C\left(S^{-1}
+      +\sum_{R\ge R_0}\min(R/S,S/R) S_R(A)\right)
+\end{equation}
+with fixed dyadic $R_0$ and dyadic summation. Indeed demodulation
+and the finitely many low Fourier modes cost $O(S^{-1})$;
+otherwise $|w_n|\asymp R$, the squared difference multiplier
+is bounded by $C\min(1,R^2/S^2)$, and the normalization after
+integration over $|h|\le1/S$ contributes $2S$.
+The point here is that no interval enlargement or margin loss
+occurs in \eqref{period}. On the other hand if $J$ lies inside
+$K\subset J_*$ with inset at least $d$ at both ends, then for all
+large $R$
+\begin{equation}\label{cover}
+ E_R(D(J))\le d^{-1} e_R(K).
+\end{equation}
+Each pair of separation $\le1/R$ in $D(J)$ lies in a window of
+length $L$ for a set of origins in $K$ of length at least $d$;
+use $|J_*|<L/2$, $1/R<L/2$.
+
+Fix $J_0$ compactly inside $J_*$ with nonempty interior. Write
+\[
+ B(T,A)=\sup_{R\ge T}\max(e_R(A),S_R(A))
+\]
+over dyadic $R$. We have $B(T,J_0)\to0$: for $S_R$ use
+Lemma~\ref{key} with $J=J_*$, and for $e_R$ use \eqref{little}.
+In particular all those energies are bounded also for
+$R\ge R_0$.
+
+Take nested $J_0\supset J_1\supset\cdots$ shrinking to a
+nondegenerate compact interval strictly inside $J_0$, with each
+endpoint inset by at least $2d_j$ at step $j\ge1$, $d_j\asymp j^{-2}$.
+We claim that for some $\delta>0$, dyadic $\rho>2$ and dyadic
+$T_0$ sufficiently large, with $T_j=T_0\rho^j$,
+\begin{equation}\label{ind}
+ B(T_j,J_j)\le\delta\,2^{-j}.
+\end{equation}
+First choose $\delta$ small, then $\rho$ large depending also on
+$\delta$, then $T_0$ large so the base case holds.
+
+Suppose \eqref{ind} holds through $j-1$. Use Lemma~\ref{key}
+with $A=J_j$ and $J$ intermediate between $J_j$ and $J_{j-1}$
+with both insets at least $d_j$. For $R\ge T_{j-1}$ we have
+$E_R(D(J))\le C j^2\delta\,2^{1-j}$ by \eqref{cover},
+so $h_b+1/R\le d_j$ with the stated choices. Given any fixed
+small $\kappa>0$ we can ensure, uniformly for all such $R,j$,
+\begin{equation}\label{high}
+ S_R(J_j)\le \kappa\delta\,2^{-j}.
+\end{equation}
+Indeed the quadratic term divided by $\delta\,2^{-j}$ is
+$O(j^4\delta\,2^{-j})$, the modulus term is controlled by
+uniform continuity as $\sup h_b$ is small, and $R^{-1/2}$
+is harmless with $\rho\ge4$ and large $T_0$.
+
+For $S\ge T_j$ the terms $R\ge T_{j-1}$ in \eqref{period}
+contribute at most $C\kappa\delta\,2^{-j}$, with $C$ independent
+of $\rho,\delta,T_0,j$. Use the uniform coarse bound below
+$T_0$, and the earlier inductions on $[T_k,T_{k+1})$,
+$0\le k\le j-2$, since $J_j\subset J_k$. Together with $S^{-1}$
+these terms cost at most
+\[
+ C\rho^{-j}+C\sum_{k=0}^{j-2}\rho^{k+1-j}\delta\,2^{-k}
+ \le C\rho^{-j}+C'\rho^{-1}\delta\,2^{-j}
+\]
+for $\rho\ge4$. Take $\kappa$ small enough first and $\rho$
+large as above. This proves \eqref{ind}.
+
+On the limiting interval $J_\infty$ we conclude
+$S_R(J_\infty)=O(R^{-\eta})$ for $\eta=\log 2/\log\rho>0$.
+Thus for $0<2\epsilon<\eta$, the series
+$\sum R^{2\epsilon}S_R(J_\infty)$ converges. By the periodic
+Fourier coefficient formula, $g_x\in H^{1/2+\epsilon}$
+for almost every $x\in J_\infty$. The interiors of these windows
+cover the interior of $D(J_\infty)$; undoing the modulation gives
+the claimed local regularity. We may center the construction at
+any point of $I$, so the conclusion holds throughout $I+[0,L]$.
+
+Finally, on each compact window family strictly inside this open
+set, multiply $f$ by a smooth compact cutoff equal to one on a
+neighborhood of the swept region. The result is in $H^{1/2}$
+and the window integrals have not changed. Apply
+\cite[Theorem 1]{Balanced} on the corresponding open range of
+shifts. This proves the last assertion of Theorem~\ref{reg}.
+
+\section{Common-zero selection}
+\begin{proof}[Proof of Corollary~\ref{cancel}]
+The argument of \cite[Section 4]{Balanced} applies once the same
+real-ray selection has been verified. Indeed the half-plane count
+and adjacency theorem of \cite[Section 2]{Contact} require only
+\eqref{little} and continuity; absolute continuity on all compact
+families inside a balanced component follows under high-frequency
+exclusion by Theorem~\ref{reg}.
+
+For clarity let $c$ be a left endpoint of a balanced component,
+$m=\int_c^{c+h}|f|$, $B=\log(1/m)$, and
+$W_x^\pm(\sigma)=\int_0^L f(x\pm t)e^{-\sigma t}\,dt$.
+The half-derivative integral in the selection proof can be replaced
+by the one at $s=9/20$, finite since \eqref{little} implies
+$f\in H^s$. Of the points $x\in(c,c+h)$ with $|f(x)|\ge m$,
+a set of measure $\gtrsim m$ by local boundedness, discard those
+where
+\[
+ \int_{-L}^L |f(x+v)-f(x)|^2 |v|^{-1-2s}\,dv>m^{-2}.
+\]
+This costs $O(m^2)$ in measure. At each remaining point we have
+\[
+ \int_0^u |f(x\pm t)-f(x)|\,dt\le C m^{-1}u^{1+s},\quad
+ |\sigma W_x^\pm(\sigma)-f(x)|\le C m^{-1}\sigma^{-s}
+               +e^{-L\sigma}|f(x)|
+\]
+by Cauchy--Schwarz for $0<u\le L$, $\sigma>0$. In particular
+$\sigma W_x^\pm(\sigma)=f(x)+o(m)$ for $\sigma\ge m^{-5}$.
+
+For each dyadic $\sigma$ from $C B$ to $m^{-5}$, with $C$
+large, partition $(c,c+h)$ into $O(m^{-5})$ cells of length
+at most $m^5$. Two remaining points $x<y$ of one cell where
+$|W^\pm(\sigma)|<m^8$ for the same sign satisfy $y-x\le C'm^7$.
+Indeed integrate
+$\partial_x W^\pm=\pm(\sigma W^\pm-f(x)+e^{-L\sigma}f(x\pm L))$
+with integrating factor $e^{\mp\sigma(t-x)}$ on $[x,y]$.
+The constant term $f(x)$ contributes at least $m(y-x)/e$ in
+modulus. The error is at most
+$C''m^{-1}(y-x)^{1+s}+O(e^{-L\sigma})(y-x)=o(m)(y-x)$.
+This proves the distance bound and the total bad measure
+$O(B m^2)=o(m)$. The larger dyadics up to $m^{-6}$ already
+satisfy $|W^\pm(\sigma)|\ge m^8$ by the tail estimate.
+This gives exactly the real-ray selection of
+\cite[Section 4]{Balanced}, completing the proof.
+\end{proof}
+
+ChatGPT 6.3 Astra was used in the development of this research.
+\begin{thebibliography}{9}
+\bibitem{Balanced} E. Choudhary,
+\href{https://github.com/evch40/Math-Research/blob/239ce441b5a2bd4250019cff7cb6a4792f3a2fb6/interval-windows/Balanced.pdf}{\emph{A full derivative of local regularity from zero-free balanced windows}}, preprint (2026).
+\bibitem{Contact} E. Choudhary,
+\href{https://github.com/evch40/Math-Research/blob/3df5ab9ec4a54e3d399337bbbcfa5790f9df3ffa/interval-windows/Contact.pdf}{\emph{Contact of occupied windows and zeros of sliding Fourier integrals}}, preprint (2026).
+\bibitem{GJM} K. Gr\"ochenig, P. Jaming and E. Malinnikova,
+\href{https://doi.org/10.1007/s13163-019-00335-w}{\emph{Zeros of the Wigner distribution and the short-time Fourier transform}},
+Rev. Mat. Complut. \textbf{33} (2020), 723--744.
+\bibitem{IW} E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/eb2752a8bd73b220804ea2366fd3cd4aebbec8e9/interval-windows/IntervalWindows.pdf}{\emph{Zero-free short-time Fourier transforms with interval windows}}, preprint (2026).
+\bibitem{OSTTW} R. Oberlin, A. Seeger, T. Tao, C. Thiele and J. Wright,
+\href{https://doi.org/10.4171/JEMS/307}{\emph{A variation norm Carleson theorem}},
+J. Eur. Math. Soc. \textbf{14} (2012), 421--464.
+\end{thebibliography}
+\end{document}
+

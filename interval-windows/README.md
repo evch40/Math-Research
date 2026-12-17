@@ -63,6 +63,14 @@ Let $f$ be continuous and in $H^{1/2}(\mathbb R)$. Assume $|f(x)|=|f(x+L)|>0$ fo
 
 For nonzero $f$, the conclusion of *Contact* on fixed-length cancellations therefore holds at this regularity without the assumption of local absolute continuity. The common-zero set must still have locally finite components and the union of balanced components must be bounded on at least one side. Neither phase limits nor sign restrictions are needed. This is a written proof; the unrestricted complex endpoint remains open.
 
+## The little-Besov endpoint
+
+[Paper (PDF)](Little.pdf) · [LaTeX](Little.tex)
+
+For continuous, square-integrable complex signals it suffices that $\|f(\cdot+h)-f\|_2^2=o(|h|)$. On any open shift interval where the two endpoint moduli are equal and positive, local uniform nonvanishing at high real frequencies still forces $B^{3/2}_{2,\infty}$ regularity throughout the swept region. The proof averages difference estimates over window origins before localizing. This yields regularity above half a derivative without assuming an initial phase law, after which *Balanced* applies.
+
+For nonzero signals under this weaker regularity hypothesis, the same fixed-length cancellation conclusion follows if common-zero components are locally finite and the union of balanced components is bounded on at least one side. Arbitrary arrangements of components remain open. This is a written proof.
+
 ## Formal proof
 
 `IntervalWindows.lean` proves the first theorem and its interval-window consequence. The declaration `IntervalWindows.interval_counterexample` states square-integrability of the signal and the indicator of any nondegenerate closed interval and nonvanishing of both full-line integral transforms at every real time-frequency pair. The functions are real-valued and the transforms are complex-valued. Endpoint conventions are immaterial for Lebesgue integrals.

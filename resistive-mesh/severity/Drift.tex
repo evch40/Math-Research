@@ -1,0 +1,425 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title[Two scans with independent gains]{Two-bond localization from perimeter scans\\ with independent unknown gains}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+Two distributed current scans of a uniform resistive grid locate
+up to two damaged bonds without a prior intact scan, even if the
+voltage scale changes by an arbitrary positive factor between scans.
+Thirteen real linear readouts retain the sharp noise margin of a
+calibrated instrument, up to constants and the minimum gain. With
+one common unknown gain, twelve suffice. The decoder fits a fixed
+number of real variables per support by linear inequalities. We use
+a reciprocal voltage to match scales and a degree-five harmonic field
+combined with an alternating boundary signal to distinguish uniform
+rescaling from damage. The argument remains uniform as the damaged
+network approaches disconnection.
+\end{abstract}
+\maketitle
+
+\section{Model and guarantee}
+
+Consider the isolated $n$ by $n$ square grid with unit nominal
+conductances and at most two losses as in~\cite{Severity}. Each affected
+conductance changes to $1-\tau_e$, independently with
+$\ell\le\tau_e\le u$, where $0<\ell\le u\le1$. The remaining graph
+must be connected. The support, including the empty set, is the
+unknown of interest. It and all conductances remain fixed throughout
+the test. No intact voltage scan is supplied.
+
+Write $L$ and $L'$ for the nominal and damaged Laplacians, and
+use $+$ for inversion on the mean-zero subspace, zero on constants.
+A drive $b$ and a voltage weighting $v$ are balanced perimeter vectors
+of one-norm at most two. For scan $j$ the noiseless scalar is
+\[
+                        g_j v^\top (L')^+ b_j .
+\]
+The unknown $g_j\ge g_->0$ is common to all channels in this scan.
+No upper bound or relation between the two gains is needed.
+An arbitrary additive constant per scan is immaterial. We do not
+allow a change of the relative currents or of the spatial voltage
+calibration within a scan. Such changes are not scalar gain errors.
+
+Define $H=\min(n,(1-\ell/u)^{-2})$, taking $H=n$ for $\ell=u$.
+The margin is the infimum of the maximum absolute scalar difference
+between explanations with different supports, each with its own
+admissible losses and gains.
+
+\begin{theorem}\label{main}
+For all sufficiently large $n$, two affine drives and thirteen scalar
+readings have margin at least
+\[
+                           c g_-\ell H n^{-5}
+\]
+for an absolute $c>0$. Twelve suffice with a common unknown gain.
+Support recovery below a sufficiently small constant multiple of
+this scale needs only linear feasibility tests in a bounded number
+of variables per enumerated support. The order is optimal even over
+all perimeter experiments.
+\end{theorem}
+
+With gains fixed at $g_-$ the upper bound follows from the common
+pair of hard alternatives in~\cite[Section~3.1]{Severity}, independently
+of drive or weighting. The calibrated two-drive scheme there takes
+eleven readings. Its common-gain extension takes twenty-one. Here we
+use two Cartesian coordinates rather than an irrational projection,
+and keep only one combined extra moment beyond the first four complex
+moments. In particular the new readout for matching the two scales is
+a reciprocal measurement, not a separate current pattern. Our counts
+are numbers of weighted sums, not terminals, and no minimality of
+the counts is asserted.
+
+\section{The readouts}
+
+Use vertices $(x,y)$ at half-integer coordinates $1/2$ through
+$n-1/2$ and write $X=(x-n/2)/n$, $Y=(y-n/2)/n$, $Z=X+\ii Y$.
+Drive with $L(X+Y)$ and $LY$. A real sense field $p$ denotes the
+weight $Lp$; a complex one denotes its real and imaginary parts.
+We suppress known fixed normalizations of all drives and weightings
+to meet the one-norm budgets. Use
+\[
+ \Phi_0=Z,\qquad\Phi_1=Z^2/2,\qquad\Phi_2=Z^3/3,\qquad
+ \Phi_3=(Z^4-|Z|^2/n^2)/4
+\]
+on the first drive. In addition take the single real field
+\[
+ J=\Re\Phi_4+F,\qquad
+ \Phi_4=Z^5/5-|Z|^2 Z/(2n^2).
+\]
+Here $F$ is the alternating field from~\cite[Section~3.2]{Severity}:
+for zero-based vertex indices $i,j$ and $a=3-2\sqrt2$, set
+\[
+  f(i,j)=(-1)^i(a^j+a^{n-1-j}),\qquad
+  F(i,j)=(f(i,j)+\sqrt3 f(j,i))/n .
+\]
+On the second drive take $Y$ and $\Phi_1$. If the gains can differ,
+take $X$ there as well. All fields are harmonic at interior vertices,
+and their boundary weights have entries $O(1/n)$. For example, the
+neighbour sum minus four times the central value on $Z^5$ is $20Z/n^4$
+and on $|Z|^2Z$ is $8Z/n^2$; for $F$ use $a+a^{-1}=6$.
+
+Let $B$ have the damaged incidence columns $b_e$ oriented right or
+up, positive at the larger coordinate. Set
+\[
+ R=B^\top L^+ B,\quad \rho_e=R_{ee},\quad
+ q_e=1/\tau_e-\rho_e,\quad
+ A=(\diag(1/\tau_e)-R)^{-1}.
+\]
+Let $E$ be the two-row matrix whose columns are the corresponding
+horizontal or vertical coordinate vectors. The exact response formula
+of~\cite[Section~1.1]{Severity} is
+\[
+ (L')^+ b=L^+b+L^+BA B^\top L^+b,\qquad A\succeq\ell I .
+\]
+For an affine drive $L(d_1X+d_2Y)$ the scaled dipole weights are
+$AE^\top d$. Write $\nabla_e p=b_e^\top p$. The change from the nominal
+reading, before gain, is
+\begin{equation}\label{out}
+             n^{-2}\sum_e (AE^\top d)_e\, n\nabla_e p .
+\end{equation}
+In this expression and throughout, sums over an empty support are zero.
+
+\section{A linear description for testing supports}
+
+For a common gain $g$, include $g\ge g_-$ as an unknown. The intact
+component on every field is its known nominal response times $g$.
+For a support in just one orientation take the first-drive weights
+$w=gA\one$ as additional unknowns. They are positive by the
+parallel-pair bound in~\cite[Section~3.4]{Severity}. The second-drive
+weights are identical for the vertical orientation and zero for the
+horizontal. Impose the linear restrictions
+\[
+       w_e>0,\qquad w_e/u\le g+(Rw)_e\le w_e/\ell.
+\]
+These are exactly the physical equations for this support, since
+$g+(Rw)_e=w_e/\tau_e$ and two parallel losses leave the grid connected.
+
+For a mixed support, consisting of one horizontal and one vertical
+bond in that order, we will use a relaxation. Put $r=R_{12}$ and
+use a symmetric unknown matrix $M$ in place of $gA$. The weighted
+changes are given by~\eqref{out} with $AE^\top d$ replaced by $Md$.
+Require
+\begin{align}
+ M_{ii}&\ge g\ell,\qquad
+ |M_{12}|\le \frac{|r|}{1-\rho_j}M_{ii}\quad (i\ne j),\label{relax}\\
+ M_{11}+M_{22}-2|M_{12}|&\ge2g\ell .\nonumber
+\end{align}
+These are linear inequalities, necessary by inversion of the two
+by two matrix and $A\succeq\ell I$. We recall the elementary bounds
+from~\cite[proof of Theorem~2.2]{Severity}:
+$\rho_i\le3/4$, $|r|\le1-\rho_i$. In particular $M$ is diagonally
+dominant. It satisfies $M\succeq c g\ell I$. Indeed if
+$|M_{12}|\le g\ell/2$ this follows directly. Otherwise subtract
+$|M_{12}|vv^\top$ with $v=(1,\operatorname{sgn}M_{12})^\top$;
+the remainder is nonnegative diagonal with at least one entry
+$\ge g\ell$. Adding back the rank-one term gives the claim.
+
+Two further properties of~\eqref{relax} will be useful.
+\begin{enumerate}
+\item Unless the two edges are precisely the pair incident to a corner,
+$|r|\le(5/6)(1-\rho_i)$ for either $i$. Indeed each edge has a
+detour of length at most five avoiding both. Take a square whenever
+possible. If the only square is blocked by the perpendicular edge,
+take one more step along the wall away from the edge being bypassed,
+then go one step inward and back around; this fails only at a corner.
+The regular-level current bound in~\cite[proof of Theorem~2.2]{Severity}
+gives the stated ratio. Consequently
+\begin{equation}\label{mult}
+                   D(M)=\diag(M\one) M^{-1}
+\end{equation}
+is uniformly bounded except possibly on a corner pair: invert the
+matrix explicitly using
+$\det M\ge(1-(5/6)^2)M_{11}M_{22}$.
+\item If the two normalized midpoints stay separated by a positive
+distance as $n\to\infty$, then $D(M)\to I$ and
+$(M\one)_i/M_{ii}\to1$. Indeed $r=O(n^{-2})$ by
+the mixed Green difference estimate of~\cite[Section~2]{Boundary};
+use~\eqref{relax}.
+\end{enumerate}
+
+The decoder enumerates supports, enforcing these restrictions and
+the linear measurement error inequalities on each. For the empty
+support there is only $g$. We show that even the relaxed set admits
+no two different supports at small enough errors.
+
+\section{A gain mismatch forces a central cluster}
+
+\subsection{When the scale is already matched}
+Suppose two explanations on different supports have discrepancies
+at most $\gamma=o(g_-\ell H n^{-5})$, along a sequence of increasing
+$n$. If $|g-g'|=O(\gamma)$, subtract their respective scaled intact
+readings. The changes still differ by $O(\gamma)$ since all intact
+responses are bounded. We give the details that allow use of the
+calibrated proof in~\cite{Severity}.
+
+For a single orientation or empty support let $M=gEAE^\top$, with
+$M=0$ if empty. Use the preceding relaxed $M$ for a mixed support.
+The first two real changes on drive one and the $Y$ change on
+drive two give $M\one$ and $M_{22}$ after multiplication by $n^2$,
+hence the full symmetric $M$. A missing orientation has zero diagonal;
+a present one has diagonal at least $g_-\ell$. Thus orientation
+sets agree. For a mixed pair with normalized complex midpoints
+$z_1,z_2$, the $\Phi_1$ changes on both drives give
+$M(z_1,\ii z_2)^\top$ after the same scaling and subtraction.
+The lower spectral bound from~\eqref{relax} then forces the two pairs
+of midpoints to differ by $O(n^2\gamma/(g_-\ell))=o(n^{-2})$,
+impossible for distinct pairs.
+
+For a common single orientation divide by the first gain. By the
+parallel path bound, $A\one/\ell=O(1/\ell)$, so the relative
+gain error $o(\ell H n^{-5})$ changes the normalized weights by
+$o(H n^{-5})$. Thus we have precisely the four moment estimates
+of~\cite[eq.~(4)]{Severity}. Only those estimates enter the proof
+in Sections~3.4--3.6 of that paper up to the final alternating-mode
+test: the only remaining case is a bounded cluster of four points
+in lattice units with bounded signed normalized weights of sum
+$o(1)$. The scaled extra term $n\nabla_e\Re\Phi_4$ varies by
+$O(1/n)$ across such a cluster in a single orientation and is bounded.
+It therefore contributes $o(1)$ to that test. The same nonzero
+alternating-mode limit rules out the cluster, as required.
+
+\subsection{An unmatched scale}
+It remains to exclude $|g-g'|/\gamma\to\infty$; we may take positive
+bounds $\gamma$ even for exact equalities. Call the smaller-gain
+support $S$ and the larger-gain support $T$. Set
+\[
+ \kappa=1-1/n,\quad \Delta=\kappa n^2(g_T-g_S),\quad
+ C_S=M_S/\Delta,\quad C_T=M_T/\Delta .
+\]
+Since the nominal response matrix on $X,Y$ is $\kappa I$, the raw
+readings give
+\begin{equation}\label{C}
+          M_S-M_T=\Delta I+O(n^2\gamma),\qquad
+          C_S-C_T=I+o(1).
+\end{equation}
+Both orientations must occur in $S$. If $T$ lacks an orientation $i$,
+then $\Delta\ge g_-\ell/2$ for large $n$. The intact $\Phi_1$ readings
+are zero by symmetry. The response of $T$ to the pure drive in
+direction $i$ on this field is also zero; that drive's reading is
+available by subtraction if necessary. By~\eqref{C} row $i$ of $M_S$
+is $\Delta$ times the corresponding coordinate row up to $O(n^2\gamma)$.
+Thus the midpoint on edge $i$ in $S$ has modulus
+$O(n^2\gamma/\Delta)=o(n^{-2})$, impossible since one coordinate of
+any midpoint is at least $1/(2n)$ in absolute value. Hence $T$ too is mixed.
+
+Write $x_i,y_i$ for the \emph{complex} normalized midpoints of
+the two edges in $S,T$ respectively, $\sigma_1=1,\sigma_2=\ii$,
+and $p(x)=(x_1,\ii x_2)^\top$, and similarly for $y$. Put
+$U=C_S\one$, $V=C_T\one$. The first-moment equations are
+\begin{equation}\label{first}
+ \begin{split}
+ C_S(p(y)-p(x))&=p(y)+o(1),\\
+ C_T(p(y)-p(x))&=p(x)+o(1),\qquad U-V=\one+o(1).
+ \end{split}
+\end{equation}
+Pass to limits $x_i\to X_i$, $y_i\to Y_i$. We claim that
+$U_i(y_i-x_i)$ are bounded, and their subsequential limits $b_i$
+satisfy
+\begin{equation}\label{pin}
+                  X_1=X_2=0,\qquad b_i=Y_i .
+\end{equation}
+
+First, suppose $X_1\ne X_2$ or $Y_1\ne Y_2$. For the support
+with separated midpoints, multiply the corresponding line
+of~\eqref{first} by $D(C_S)$ or $D(C_T)$ from~\eqref{mult}, which
+tends to $I$. This gives
+\[
+ U_i(y_i-x_i)\to Y_i,\qquad V_i(y_i-x_i)\to X_i
+\]
+using also $U_i-V_i\to1$. It follows that
+$X_i=s_iY_i$ with $0\le s_i\le1$:
+indeed $V_i\ge0$, and after taking a subsequence each $V_i$ tends to
+a finite nonnegative number or infinity, giving $s_i=\lim V_i/(1+V_i)$.
+
+Next suppose $X_1=X_2=X_*$ and $Y_1=Y_2=Y_*$ with $X_*\ne Y_*$.
+The real and imaginary parts of $p(y)-p(x)$ converge to a basis of
+$\mathbb R^2$. Equation~\eqref{first} thus gives a bounded $C_S$
+with limit taking $(1,\ii)^\top$ to
+$Y_*/(Y_*-X_*)$ times itself. A real symmetric matrix with that
+eigenvector is scalar; the scalar is real and at least one
+by~\eqref{C}. Again $b_i=Y_i$ and $X_i=s_iY_i$ with $0\le s_i\le1$.
+
+Finally suppose all four limits equal $q$. At least one support is not
+the exceptional corner pair for all sufficiently large $n$: two
+different corner pairs cannot converge to the same point. Use the
+bounded $D$ for that support in~\eqref{first}. Both weighted
+displacements are therefore bounded. Taking the sum of the first
+two component equations for $C_S$ gives
+$\sum_i\sigma_i b_i=(1+\ii)q$.
+
+To finish the claim use the $\Phi_j$ readings on drive one, $j=2,3$.
+The nominal values tend to zero by the square integral of $Z^j$.
+In orientation $i$, $n\nabla_e\Phi_j=\sigma_i Z_e^j+O(n^{-2})$,
+where the error is also $O(n^{-2})$ in first derivatives as a
+polynomial in the midpoint. Subtracting the raw readings and multiplying
+by $n^2/\Delta$, write the changes as a difference with weights
+$U_i$ plus a term with weights $U_i-V_i$. Since
+$U_i|y_i-x_i|=O(1)$, the corrected terms cost $o(1)$ even when the
+weights are large. We obtain
+\begin{equation}\label{moment}
+ \sum_{i=1}^2\sigma_i
+ \left(Y_i^j-b_i\sum_{k=0}^{j-1}Y_i^{j-1-k}X_i^k\right)=0,
+                  \qquad j=2,3 .
+\end{equation}
+In the all-equal case $j=2$ gives $(1+\ii)q^2=0$, whence $q=0$.
+In this case the same bounded $D$ in~\eqref{first} gives $b_i=0$
+as well. In the first two cases the equations reduce to
+\[
+ X_1Y_1+\ii X_2Y_2=0,\qquad
+ X_1Y_1(X_1+Y_1)+\ii X_2Y_2(X_2+Y_2)=0.
+\]
+If neither product is zero then $X_1+Y_1=X_2+Y_2$. Both $Y_i$
+therefore have the same complex direction, by $X_i=s_iY_i$ with
+$s_i\ge0$, contradicting the first equation. Thus both products
+are zero, and $X_i=s_iY_i$ gives~\eqref{pin}.
+
+\subsection{The combined reading}
+The nominal value of $J$ on drive one tends to $-1/60$:
+$F=O(1/n)$, and the other term has limiting value
+\[
+ \Re\left((1+\ii)\int_{[-1/2,1/2]^2}(s+\ii t)^4\,ds\,dt\right)
+ =-1/60
+\]
+by direct integration. On the other hand let $J_i(z)=n\nabla_e J$
+in orientation $i$ at normalized midpoint $z$. These numbers are
+uniformly bounded. We show
+\[
+                  U_i J_i(x_i)-V_i J_i(y_i)\longrightarrow0 .
+\]
+If $Y_i\ne0$, then $U_i\to1$ and $V_i\to0$ by~\eqref{pin}, while
+$J_i(x_i)\to0$ because $x_i\to0$ and the alternating contribution
+decays exponentially in the central region. If $Y_i=0$ also, both
+sites approach zero. The polynomial part is uniformly Lipschitz.
+On the central quarter the alternating part is $O(a^{n/4-2})$ and
+hence Lipschitz on the same-orientation lattice with constant
+$O(n a^{n/4-2})$. Use $U_i(y_i-x_i)\to0$, $U_i-V_i\to1$ and
+$J_i(y_i)\to0$ to conclude. The raw $J$ equation after multiplication
+by $n^2/\Delta$ would therefore give $0=(-1/60)/\lim\kappa$,
+a contradiction. This proves the common-gain result, including
+the linear feasibility decoder.
+
+\section{One extra reading for independent gains}
+
+Denote the two unnormalized nominal drives by $b_1,b_2$. On the
+actual damaged network put
+\[
+          r_0=b_2^\top (L')^+ b_1=b_1^\top (L')^+ b_2 .
+\]
+Both reciprocal readings are now available since $X$ is also
+read on the second drive. We need the following bound on the
+\emph{physical} responses, not the linear relaxation:
+\begin{equation}\label{ratio}
+ r_0\ge\kappa,\qquad
+ |v^\top (L')^+ b_1|\le C r_0
+             \quad\text{for every listed weighting on drive one}.
+\end{equation}
+On a single orientation the scaled weights $A\one$ are positive and
+bounded by the parallel path bound. On a mixed pair put $w=A\one$.
+Both entries are nonnegative by $|r|\le\min q_i$ and inversion,
+and $r_0=\kappa+w_2/n^2$. Furthermore
+$q_1w_1=1+rw_2$ gives $w_1\le4+w_2$.
+All $n\nabla_e p$ in~\eqref{out} are bounded, as are the intact
+readings, proving~\eqref{ratio}.
+
+Let the measured reciprocal readings be $a_1=g_1r_0+O(\epsilon)$
+and $a_2=g_2r_0+O(\epsilon)$ at scalar error level $\epsilon\ll g_-$.
+Multiply scan one by $a_2/(a_1+a_2)$ and scan two by
+$a_1/(a_1+a_2)$. Regard the common gain as
+\[
+                      g_*=\frac{a_1g_2}{a_1+a_2}\gtrsim g_- .
+\]
+The resulting second scan has errors $O(\epsilon)$ without any bound
+on its signal amplitude. The mismatch on the first scan is at most
+\[
+             C r_0\frac{|a_2g_1-a_1g_2|}{a_1+a_2}=O(\epsilon)
+\]
+by~\eqref{ratio}. Thus the same common-gain decoder applies, with
+a fixed reduction in the lower bound on gain and an absolute
+inflation of the error bounds. This proves Theorem~\ref{main}.
+
+\begin{corollary}
+For $K\ge2$ scans with arbitrary gains $g_j\ge g_-$ and independent
+centred Gaussian errors of common standard deviation $\sigma$ on
+each perimeter voltage, the optimal order of $\sigma$ for uniform
+$95\%$ recovery is $g_-\ell H n^{-9/2}\sqrt K$.
+\end{corollary}
+\begin{proof}
+Split repetitions as evenly as possible between the two drives
+and average separately, giving two unknown average gains. Before
+matching the gains, each readout has noise standard deviation
+$O(\sigma/\sqrt{nK})$ since the weights have size $O(1/n)$ on
+$O(n)$ terminals. A union bound and the deterministic theorem
+give sufficiency. Fixing all gains at $g_-$ gives the converse even
+with adaptive drives by~\cite[Section~4]{Severity}.
+\end{proof}
+
+These results concern absolute additive voltage noise. No claim is
+made about saturation near a disconnected limit, arbitrary local
+calibration errors, or an experimentally validated implementation.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Boundary} E.~Choudhary,
+Boundary diagnosis of resistive meshes: sharp noise scales for one
+and two damaged bonds, 2026.
+\href{https://github.com/evch40/Math-Research/blob/941f09e682a2e677daccfe53fa94bc74c80298ec/resistive-mesh/Boundary.pdf}{Archived preprint, commit 941f09e6}.
+\bibitem{Severity} E.~Choudhary,
+How severity uncertainty limits two-bond diagnosis in a resistive mesh,
+2026. \href{https://github.com/evch40/Math-Research/blob/24b52ed1775688b543d91113d291b33c39ee84f2/resistive-mesh/severity/Severity.pdf}{Archived preprint, commit 24b52ed1}.
+\end{thebibliography}
+\end{document}

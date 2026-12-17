@@ -19,6 +19,8 @@ Separation is measured in maximum norm over fixed outputs. Per-output errors bel
 
 A follow-up sharpens the preceding results. For unknown losses in $[\ell,u]$, two distributed drives and eleven readings give optimal separation of order $\ell\min(n^{-4},(1-\ell/u)^{-2}n^{-5})$. Read the second term as infinite for known severity. At least 92% loss on each damaged bond lets one fixed drive attain order $n^{-5}$ for any fixed nontrivial interval of this form ending at one. When $u=1$ and $\ell\le1/4$, every single fixed drive has separation at most $C\ell n^{-8}$. These conclusions do not locate the precise one-drive transition.
 
+[Two scans with independent gains](severity/Drift.pdf) shows how a reciprocal measurement matches the voltage scales of the two drives. Thirteen fixed weighted sums suffice even with independent unknown positive gains bounded away from zero. Twelve suffice for a common unknown gain. These are upper bounds, not minimal counts.
+
 ## Voltage-channel noise and current selection
 
 [Noise budgets and certified drives](current-design/CurrentDesign.pdf) · [Code, bounds and replay](current-design/)

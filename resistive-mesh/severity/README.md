@@ -8,6 +8,12 @@ For relative uncertainty δ = 1 − ℓ/u, the sharp separation order under boun
 
 Section 4 removes the need to know a common multiplicative voltage gain by adding ten readings, without an intact scan. It also gives the adaptive minimax order for independent Gaussian errors in the individual perimeter channels. The analyses assume a static fault pattern, ideal actuation and a known uniform baseline shape. This is a mathematical model, not a hardware demonstration or a guarantee under arbitrary manufacturing errors.
 
+## Independent gains between scans
+
+[Two scans with independent gains](Drift.pdf) · [Source](Drift.tex)
+
+A follow-up uses twelve real weighted sums for a common unknown positive gain or thirteen for gains that may differ arbitrarily between scans, assuming a known positive lower bound. One extra reciprocal voltage combination matches the two scales. There is no need for an intact scan, but the nominal grid shape is still assumed known and uniform. This is a sufficiency result, not an output-count lower bound.
+
 ## Files and reproducibility
 
 - [Severity.pdf](Severity.pdf): paper and proofs.

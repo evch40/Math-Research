@@ -69,6 +69,14 @@ For the basic calibrated nearest-midpoint rule on a 32 by 32 mesh, arbitrary sta
 
 The same two scans can be used without nearest-midpoint rounding. On the 32 by 32 grid, five redesigned voltage sums per scan and a sequence of pairwise comparisons certify the correct decision for **all 1,984 locations and the healthy case** at ±1% static resistance error and up to 80 nV of bounded additive error per perimeter electrode on both scans. This uses the same nominal 100 Ω, 1 mA, 50–100% loss and 0.99–1.01 inspection gain. If the original four sums must stay, one additional sum gives 50 nV and two give 75 nV. These are sufficient circuit-model bounds, not optimality or hardware claims.
 
+[Raw perimeter data: guaranteed margin and explicit ambiguity](raw-margin/RawMargin.pdf) · [Decoder, certificates and test](raw-margin/)
+
+Keeping the 124 channel readings from each scan raises the certified budget to **190 nV** in this same model. At 204.276 nV two different damaged boards can give identical data, so the decoder attains over 93% of the best possible guaranteed margin for that current. With the particular five redesigned sums in the preceding paper, ambiguity is possible at 103.227 nV. These limits are specific to the drive and, in the second case, to those weights.
+
+[Simultaneous current, contact and voltage errors](fixture/Fixture.pdf) · [Fixed five-sum decoder and replay](fixture/)
+
+On the same 32 by 32 grid, allow 1% static current mismatch on active sites, 1 ppm relative interscan current change, initial series resistances up to 1 Ω and changes up to 1 mΩ. The five-sum rule still tolerates **25 nV** of additional error per channel on both scans. Tightening setup to 0.1% permits 50 nV. These require the stated sign, active-site and total-current constraints. A 1 ppm change is about 16 pA at a typical active site. This is a demanding model guarantee, not a hardware test.
+
 ## Calibration with unknown series contacts
 
 [Strip and contact calibration](calibration/Calibration.pdf) · [Numerical test and data](calibration/)

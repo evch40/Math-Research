@@ -1,0 +1,411 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\osc}{\operatorname{osc}}
+\title[Current and contact budgets]{A joint budget for current mismatch, contact changes and voltage errors in diagnosing a one-percent mesh}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+On a $32\times32$ square grid of nominal $100\,\Omega$ bonds, a test
+applies one nominal $1$ mA perimeter pattern before and after possible
+damage and stores five real sums per scan. We certify correct diagnosis
+despite simultaneous one-percent bond errors, one-percent static errors
+on the active current channels, initial contacts up to one ohm, one-part-per-million
+current changes and one-milliohm contact changes, with $25$ nV of
+additional error per measured channel on each scan. The possible
+damage is a loss of half to all of the actual conductance of any
+one bond. A single fixed rule also gives a linear tradeoff: tightening
+current setup to $0.1$ percent permits $50$ nV, and eliminating
+current and contact changes adds $20$ nV. The gain at inspection
+can differ from one by one percent. These guarantees are for
+a static resistor model, not measured performance.
+\end{abstract}
+\maketitle
+
+\section{The two scans}
+We use the five redesigned sums of~\cite[Section 5]{Protect} without
+changing the voltage acquisition. In that work the drive is exact and
+series drops are absent. Here a shift of the \emph{actual} pattern
+between scans can directly imitate a fault. A much larger common
+departure from the programmed pattern has a different effect: it
+changes the voltage combination that cancels gain, and the strength of
+the fault signal. We account for these effects separately.
+
+Set $n=32$, $E=2n(n-1)$, $h=1/62$. Index vertices by $(i,j)$,
+$0\le i,j<n$. Put $B$ for the incidence matrix with columns
+$B_e$, positive at the right or upper endpoint, $L=BB^\top$ and
+\[
+        b=hB\one,\qquad b_{ij}=h(\pi_i+\pi_j),
+        \qquad \pi_i=\mathbf1_{i=n-1}-\mathbf1_{i=0}.
+\]
+The drive $b$ has total positive part one. The two opposite
+corners with zero current are sensed also. All currents below
+are in units of $1$ mA, resistances in $100\,\Omega$, and
+voltages in $100$ mV, i.e.\ $10^8$ nV.
+
+The initial resistance of bond $e$ is $1+d_e$, where $|d_e|\le
+T=1/100$, with no distribution assumption. There is no background
+change. At inspection the grid is intact or one bond loses a
+fraction $\tau\in[1/2,1]$ of its initial conductance. Write
+\[
+  D=\diag(d_e),\quad G=(B(I+D)^{-1}B^\top)^+,\quad
+  G'=\text{the corresponding inverse at inspection},
+\]
+using inverse on the mean-zero subspace and zero on constants.
+The measured voltages are
+\begin{equation}\label{scan}
+ x=(G+\Gamma)(b+u)+\xi,\qquad
+ y=g(G'+\Gamma')(b+u+v)+\zeta ,
+\end{equation}
+restricted to the perimeter and modulo arbitrary constants. Here
+$0.99=g_-\le g\le g_+=1.01$; $\Gamma,\Gamma'$ are nonnegative
+diagonal series resistances. The contacts carry the actual prescribed
+currents. In a Kelvin idealization one takes both diagonals zero.
+The errors $\xi,\zeta$ are arbitrary of magnitude at most $\eta$
+per channel after gain, including any rounding.
+
+The actual drives are balanced and have total positive part
+one at both scans. More explicitly, $u,v$ vanish at inactive
+sites, sum to zero separately on the positive and negative
+groups of $b$, and satisfy
+\[
+ |u_s|\le a|b_s|,\quad |v_s|\le t|b_s|,\qquad
+ 0\le\Gamma_s\le L_0=0.01,\quad
+ |\Gamma'_s-\Gamma_s|\le d .
+\]
+We write $\Gamma_s$ for a diagonal entry. Factors in the total
+current are not per-channel deviations; the inspection factor
+can be included in $g$ provided the combined scale remains
+in its stated interval. Individual voltage gains are not allowed.
+
+\begin{theorem}\label{main}
+One and the same decision rule detects health or reports the
+correct bond under the above assumptions, whenever
+\[
+ \begin{split}
+   &0.001\le a\le0.01,\qquad 0\le\lambda\le1,\quad
+       t\le 10^{-6}\lambda,\qquad d\le 10^{-5}\lambda,\\
+   &10^8\eta\le 70-25\,\frac{a-0.001}{0.009}-20\lambda .
+ \end{split}
+\]
+The rule uses just the two groups of five sums in~\cite[Section 5]{Protect}.
+It does not require estimates of $u,v,\Gamma,\Gamma',g$ or $\tau$.
+\end{theorem}
+
+Smaller setup errors use $a=0.001$. For example, a nominal
+noncorner active site carries $1/62$ mA in magnitude. At
+$a=0.01,\lambda=1$ its static error can be about $161$ nA, but
+the change can only be about $16$ pA. This distinction matters
+more than the small channel count of the decoder. No claim
+is made that a particular multiplexer or fixture meets these
+requirements.
+
+\section{Currents and voltages on the intact grid}
+
+Put
+\[
+ H_w=B^\top L^+w,\quad J_w=(I+D)^{-1}B^\top G w,\quad
+ P=B^\top L^+B,\quad C=I-P,\quad Q=C+\one\one^\top/E.
+\]
+Then $H_b=h\one$, and $C,Q$ are orthogonal projections since
+$C\one=0$. Let $c,q$ bound their respective maximum absolute
+row sums. We use $c,q\le 5.2$, checked in~\cite{Protect} and
+in the accompanying calculation. For a balanced weight $w$ write
+\[
+ m_w=\min_{\gamma_+,\gamma_-}
+      \sum_{s:\ b_s\ne0}|b_s|\,
+       |(L^+w)_s-\gamma_{\operatorname{sign}(b_s)}|.
+\]
+If $p$ is allowed as a current error with budget $a=1$,
+meaning the support, balance and bounds for $u$ at that budget,
+then $|w^\top L^+p|\le m_w$. Each minimizing constant is a weighted
+median in its group. In particular $m_b\le 1/4$ by evaluation on
+$h(i+j)$.
+
+\begin{lemma}\label{source}
+For all such $p$ we have $\norm{H_p}_\infty\le0.054$ and
+$\norm{H_p}_2\le0.928$.
+\end{lemma}
+\begin{proof}
+Let $I_\partial$ be the perimeter inclusion and $M=2^{38}$.
+For an integer matrix $V$ approximating $M L^+ I_\partial$,
+the routine \texttt{boundary} checks that every column of
+\[
+          LV-M(I-\one\one^\top/n^2)I_\partial
+\]
+has one-norm at most $10^5$. The check is exact, independently of
+how the approximate inverse is obtained. For each row of $V/M$
+and of $B^\top V/M$, the weighted absolute deviation from separate
+group medians is less than $0.429$ and $0.053$, respectively.
+Indeed one repeats each active entry $62|b_s|$ times, takes the
+sum of the upper half minus the sum of the lower half within
+each group of $62$, adds the two results and divides by $62M$.
+
+The error in $V p_\partial/M$ has oscillation at most
+$62\cdot10^5/M<0.001$: the residual for this combination has
+one-norm at most $2\cdot10^5/M$, and the unit-grid resistance
+diameter is at most $62$ by paths. For this implication, a
+unit pair current produces oscillation at most that diameter
+by the maximum principle; decompose the residual into pairs.
+Consequently the gradient bound follows and
+$\osc(L^+p)\le 2(0.429)+0.001$. Since
+$\norm{H_p}_2^2=p^\top L^+p\le\osc(L^+p)$, this suffices.
+\end{proof}
+
+We next control an \emph{unmeasured} tilt of the voltage weights.
+Let $w$ be any combination of the four nonreference weights
+of~\cite[Section 5]{Protect}. They are balanced and
+$\one^\top H_w=0$. Set
+\[
+ r=b^\top G b,\qquad k=w^\top G b/r,\qquad
+ z=w-kb,\qquad Z_w=J_z,\qquad F=nH_w.
+\]
+By the projection identities of~\cite[Lemma 2.1]{Protect},
+\begin{equation}\label{proj}
+   (I+CD)J_w=H_w,\quad (I+QD)Z_w=H_w,\qquad
+   k=\frac{H_b^\top D Z_w}{Eh^2}.
+\end{equation}
+Indeed $PJ_w=H_w$ and $C(I+D)J_w=0$; for $Z_w$ use also
+$H_b^\top(I+D) Z_w=0$. Thus
+\[
+   |k|\le K_w:=0.0142\norm{H_w}_2,\qquad
+   \norm z_1\le L_w:=\norm w_1+2K_w,
+\]
+since $\sqrt E h\ge0.717$ and
+$\norm{Z_w}_2\le\norm{H_w}_2/(1-T)$. For a unit-budget
+current error $p$ of Lemma~\ref{source},
+\[
+ |z^\top Gp|\le M_w:=m_w+K_w/4+0.0094\norm{H_w}_2,\qquad
+ |b^\top Gp|\le 0.257 .
+\]
+In fact $z^\top Gp=H_p^\top(I+D)Z_w=H_p^\top H_z+
+H_p^\top D Z_w$ by the projection identity. Bound the two parts
+using the medians and $T(0.928)/(1-T)<0.0094$.
+For $b$ use $J_b$ instead of $Z_w$ and
+$\norm{H_b}_2\le0.720$.
+
+For series resistance define
+\begin{align*}
+ C_w&=\sum_s|b_s w_s|+0.034K_w,\\
+ C_w^+&=\tfrac12\left(\sum_s|b_s w_s|+|b^\top w|\right)+0.034K_w.
+\end{align*}
+Here $\sum_s b_s^2<0.034$.
+Then $|z^\top\Gamma(b+u)|\le 1.01 L_0 C_w^+$:
+positive and negative products $b_s w_s$ can be bounded separately
+because the drive signs are fixed and $\Gamma_s\ge0$.
+For the residual
+\[
+       V_1=Gv+\Gamma v+(\Gamma'-\Gamma)(b+u+v)
+\]
+it follows that
+\begin{align*}
+ |z^\top V_1|&\le t M_w+(L_0 t+1.011d)C_w,\\
+ |b^\top V_1|&\le 0.257t+(L_0 t+1.011d)0.034.
+\end{align*}
+We used $1+a+t\le1.011$.
+
+\section{A single family of decision inequalities}
+Form
+\[
+ k_x=\frac{w^\top x}{b^\top x},\qquad
+ S_w=(w-k_x b)^\top y .
+\]
+This statistic is linear in $w$ for fixed data. Use the following
+two nonnegative, affine functions of $a,t,d,\eta$:
+\begin{align}
+ \delta_w
+ &=\frac{a M_w+1.01 L_0 C_w^++\eta L_w}{0.508},
+          \label{delta}\\
+ D_w
+ &=t M_w+(L_0 t+1.011d) C_w+(1+1/g_-)\eta L_w
+                 +4\cdot10^{-6}\delta_w .                 \label{loss}
+\end{align}
+Resistance comparison gives $r\ge(1-T)Eh^2$.
+Thus $b^\top x\ge r-0.257a-2\eta>0.508$ by nonnegativity
+of $b^\top\Gamma(b+u)$. As $z^\top Gb=0$, the preceding estimates give
+\[
+       |k_x-k|=\frac{|z^\top x|}{b^\top x}\le\delta_w.
+\]
+Put $W_1=V_1+\zeta/g-\xi$. Then
+\[
+ |b^\top W_1|\le0.257t+(L_0 t+1.011d)0.034
+                 +2(1+1/g_-)\eta\le4\cdot10^{-6}
+\]
+using even $\eta=80\cdot10^{-8}$. Consequently
+$|(w-k_x b)^\top W_1|\le D_w$.
+
+For a fault on bond $e$ the rank-one inverse formula gives
+\begin{equation}\label{change}
+       y/g=x+W_1+M'_e\frac{G B_e}{1+d_e},\qquad
+       M'_e=\frac{\tau(1+d_e)J_{b+u+v}(e)}
+                    {1-\tau B_e^\top G B_e/(1+d_e)} .
+\end{equation}
+This identity is modulo constants. The denominator is positive
+by connectivity. For nonnegative lower bounds
+$\rho_e\le B_e^\top L^+ B_e$ put
+\[
+ j_-=h\left(1-\frac{cT}{1-cT}\right),\qquad j_+=\frac h{1-cT},
+ \qquad
+ \mu_e=\frac{(1-T)j_-}{2-\rho_e(1-T)/(1+T)} .
+\]
+Equation~\eqref{proj} gives
+$j_-\le J_b(e)\le j_+$. Lemma~\ref{source} and~\eqref{proj}
+give
+\[
+ J_{b+u+v}(e)\ge j_- -\frac{0.054(a+t)}{1-cT}
+               \ge 0.962 j_- .
+\]
+Using $\tau\ge1/2$ and resistance comparison in~\eqref{change}
+therefore gives $M'_e\ge0.962\mu_e$.
+
+\begin{lemma}\label{compare}
+In health $|S_w|\le g_+ D_w$. In damage,
+\begin{align}
+ \left|\frac{n S_w}{g M'_e}-F(e)\right|
+ &\le U_e(w),\notag\\
+ U_e(w)
+ &:=\big((T|Q|+T^2|Q|^2)|F|\big)_e
+    +\frac{(Tq)^3}{1-Tq}\norm F_\infty
+    +n\left(j_+\delta_w+\frac{D_w}{0.962\mu_e}\right).
+                                                        \label{price}
+\end{align}
+Here $|Q|$ is entrywise absolute value and $|Q|^2$ is a matrix product.
+\end{lemma}
+\begin{proof}
+Apply $w-k_x b$ to~\eqref{change}. It kills $x$, leaving the residual
+just bounded and $M'_e[Z_w(e)-(k_x-k)J_b(e)]$, the latter absent
+in health. To compare $nZ_w$ to $F$, expand $(I+QD)^{-1}$ in
+\eqref{proj}. Bound the first two orders entrywise and the tail
+by the geometric series in maximum row-sum norm.
+\end{proof}
+
+\section{Certificate and deployment}
+
+Call the first nonreference weight in~\cite[Section 5]{Protect}
+$w_0$. Use the fixed threshold $t_*=2500\cdot10^{-8}$ on
+$|S_{w_0}|$. At or below threshold report health. Above it
+declare horizontal for positive and vertical for negative.
+Transpose for vertical as in~\cite{Protect}, and locate on the
+horizontal lattice. For a pair of labels $e,f$ use a
+combination $w$ with
+\[
+               F(e)>U_e(w),\qquad -F(f)>U_f(w).
+\]
+Its sign gives the winner whenever one of these labels is correct.
+Start with the first label and compare the incumbent with each
+successive one, breaking ties arbitrarily. The true label cannot
+be discarded. This takes $991$ comparisons.
+
+It suffices to check the four endpoint instances:
+$a=0.001,0.01$ crossed with $\lambda=0,1$, with $t,d,\eta$ at
+their permitted maxima. All bounds used in Lemma~\ref{compare}
+are affine in these four budgets, and their coefficients are
+nonnegative. A common sign and alarm certificate therefore works
+throughout the region of Theorem~\ref{main}. The transposition
+and simultaneous half-turn and voltage negation of~\cite{Protect}
+preserve the new assumptions also, since they preserve both the
+drive profile up to the stated signs and the contact bounds.
+
+The accompanying \texttt{Fixture.py} checks the inequalities and
+implements the decisions. It uses the $387$ common and $906$
+supplementary weights of \texttt{Balanced.py} as a pool, permitting
+each for any pair it separates, and includes four more combinations
+specified by integers in the script. Their selection is not a
+hypothesis of the proof. All are linear combinations of the
+\emph{same} stored sums. The code checks the alarm and the signs
+for all four parameter instances. It finds a common test for
+each of $246016$ half-turn representative pairs. Here are the
+details of the finite verification.
+
+\subsection{Units and integer checks}
+Write $B_0=3\cdot 2^{26}$, $S=n B_0$, $A_0=2^{32}$.
+For the four original columns the integers returned by
+\texttt{Balanced.basis} are $S H_w$ and $S w$.
+For any combined test the coefficients have denominator
+$2^{22}$ and one-norm at most one. Taking signed floors in
+units $1/S$ gives lower bounds on $H_w$ and on $-H_w$.
+Ceilings of the magnitudes give an integer vector
+$u_*\ge S|H_w|=B_0|F|$, and corresponding ceilings of
+the absolute perimeter coefficients. The latter bound the
+one-norm and the absolute sums in $C_w,C_w^+$. For the signed
+sum in $C_w^+$ take absolute value after summing.
+
+The script integrates the four integer gradients on paths
+and checks every gradient of the resulting potentials. It floors
+the combined potential in units $1/S$ before taking the two
+medians; the added $124$ before division by $62$ covers the
+rounding errors since $\norm b_1=2$. For $S\norm{H_w}_2$
+it uses
+\[
+          128\left(1+\left\lfloor
+           \sqrt{\sum_i\lceil u_{*,i}/128\rceil^2}
+                 \right\rfloor\right).
+\]
+Thus the rational expressions~\eqref{delta} and~\eqref{loss}
+computed from these inputs majorize $S\delta_w$ and $S D_w$
+respectively; call them $\delta^*,D^*$.
+
+Use the rounded matrix from~\cite[Section 4]{Protect} above
+$A_0(T|Q|+T^2|Q|^2)$, and its lower bounds on $\rho_e$.
+An upper bound on $A_0B_0 U_e(w)$ is its row applied to $u_*$
+plus
+\[
+ \left\lceil A_0\left(j_+\delta^*
+             +\frac{(Tq)^3}{1-Tq}\norm{u_*}_\infty\right)\right\rceil
+ +\left\lceil 2^{16} D^*\right\rceil
+                \left\lceil \frac{2^{16}}{0.962\mu_e}\right\rceil.
+\]
+Subtract this from the signed floor bound times $A_0$
+to certify each sign. For the first weight the code verifies
+$g_+D^*<S t_*$ and verifies that the least positive signed
+margin over horizontal edges, times $g_-\,0.962\min_e\mu_e$,
+exceeds $A_0 S t_*$. The transpose reverses the alarm sign.
+These are precisely the strict inequalities needed for detection
+and orientation.
+
+All reported tests use integers or fractions. The floating
+solve used in Lemma~\ref{source} only proposes $V$ and the earlier
+kernel computation is checked as in~\cite{Protect}. To record
+signed $64$-bit bounds: $|V_{ij}|\le4M$ keeps the sum of absolute
+residuals in a column below $1024\cdot34M$, and the median
+calculations on rows and differences, even with the test factor
+$1000$, below $1000\cdot124\cdot8M$. The basis entries for the
+gradient and boundary weights before combination have magnitudes
+at most $2B_0,4B_0$; the potential entries are at most $124B_0$.
+Thus their dot products with the coefficient numerators, the
+weighted sums with the wall integers of one-norm $124$, and
+median operations after dividing the potential numerator by
+$2^{22}$ all fit. The sum under the square root is at most
+$E(2B_0/128)^2$. The matrix applied to $u_*$ is bounded by
+$2B_0 A_0/8$ from its row sum, and the two remaining integer
+terms are checked below $2^{57}$ and $2^{58}$. Together with
+the signed signal of magnitude at most $2B_0 A_0$, these
+fit as well.
+
+The decision routine uses unbounded integer arithmetic for the
+products of the measured sums and accepts rational voltage ticks.
+A failure of a verification assertion is not success. All steps
+above are sufficient tests: failing them for other fixtures need
+not mean that diagnosis is impossible.
+
+\section*{Acknowledgment}
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Protect}
+E.~Choudhary, \emph{Protecting a boundary diagnostic against
+one-percent resistance errors with five voltage sums},
+\href{https://github.com/evch40/Math-Research/blob/b6ba956e22d3ed700088e5eb6adaa7d180304529/resistive-mesh/protection/Protection.pdf}{companion manuscript and code}, 2026.
+\end{thebibliography}
+\end{document}

@@ -141,7 +141,9 @@ Every nonzero square-integrable signal on the line has a short-time Fourier zero
 
 [Paper (PDF)](hermite-windows/HermiteWindows.pdf) · [LaTeX](hermite-windows/HermiteWindows.tex) · [Lean: magnetic current and covariance estimates](hermite-windows/MagneticCurrent.lean)
 
-[Winding for cubic Hermite pairs (PDF)](cubic-windows/CubicWindows.pdf) · [Integer certificate and scope](cubic-windows/). A cross-Wigner zero is forced for cubic Bargmann polynomials sharing their root centroid or a quadratic factor, and in neighborhoods of those pairs. In any fixed degree it suffices that the roots of one input split into well-separated groups of at most two, with no restriction on distances inside a group. The general cubic case remains open.
+[Winding for cubic Hermite pairs (PDF)](cubic-windows/CubicWindows.pdf) · [Integer certificate and scope](cubic-windows/). A cross-Wigner zero is forced for cubic Bargmann polynomials sharing their root centroid or a quadratic factor, and in neighborhoods of those pairs. In any fixed degree it suffices that the roots of one input split into well-separated groups of at most two, with no restriction on distances inside a group.
+
+[Cross-Wigner zeros near the cubic discriminant (PDF)](repeated-cubics/Repeated.pdf) · [Integer verifier, transcript and supporting Lean lemmas](repeated-cubics/). Two sufficiently close roots in either cubic suffice, with a uniform threshold independent of the third root and of the entire other cubic. The proof is computer-assisted. It does not cover all cubic pairs.
 
 ## [Two binary homodyne settings for quantum non-Gaussianity](two-bins/)
 

@@ -1,6 +1,6 @@
 name = "OddOrder"
-version = "1.0.0"
-defaultTargets = ["BFOrder"]
+version = "1.1.0"
+defaultTargets = ["BFOrder", "BFCutoff", "BFSpectrum"]
 
 [[require]]
 name = "mathlib"
@@ -42,3 +42,51 @@ name = "BFUpper"
 
 [[lean_lib]]
 name = "BFOrder"
+
+[[lean_lib]]
+name = "BFCycle"
+
+[[lean_lib]]
+name = "BFFrame"
+
+[[lean_lib]]
+name = "BFMarks"
+
+[[lean_lib]]
+name = "BFTree"
+
+[[lean_lib]]
+name = "BFGeometry"
+
+[[lean_lib]]
+name = "BFBand"
+
+[[lean_lib]]
+name = "BFSpan"
+
+[[lean_lib]]
+name = "BFEdges"
+
+[[lean_lib]]
+name = "BFRungs"
+
+[[lean_lib]]
+name = "BFDiagonal"
+
+[[lean_lib]]
+name = "BFPaint"
+
+[[lean_lib]]
+name = "BFChart"
+
+[[lean_lib]]
+name = "BFBox"
+
+[[lean_lib]]
+name = "BFBalanced"
+
+[[lean_lib]]
+name = "BFCutoff"
+
+[[lean_lib]]
+name = "BFSpectrum"

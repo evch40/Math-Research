@@ -3,7 +3,7 @@
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
-[Paper (PDF)](OddOrder.pdf) · [LaTeX](OddOrder.tex) · [Lean proof of the growth theorem](Lean/BFOrder.lean)
+[Paper (PDF)](OddOrder.pdf) · [LaTeX](OddOrder.tex) · [Lean: growth](Lean/BFOrder.lean) · [Lean: exact cutoff](Lean/BFCutoff.lean)
 
 ## Problem and results
 
@@ -30,11 +30,13 @@ The equality argument uses a separate structural observation. At order $4k$ an o
 
 ## Formal scope and replay
 
-The 12 Lean modules verify the two-parameter growth estimate and its attainment by a critical graph. The exact $4k$ cutoff is a paper result in this version. These are internal mathematical and machine checks, not external peer review.
+The 28 Lean modules verify both the two-parameter growth estimate and the exact $4k$ cutoff, as well as attainment by a critical graph. These are internal mathematical and machine checks, not external peer review.
 
 - [BFOrder.lean](Lean/BFOrder.lean): `BFN.quadratic` bounds the minimum itself. `BFN.critical_attained` proves that a graph attaining it can be chosen critical with respect to arbitrary proper subgraphs.
 - [BFLower.lean](Lean/BFLower.lean): `BFN.lower_split` retains the remainder term in the lower estimate.
 - [BFUpper.lean](Lean/BFUpper.lean): `BFN.witness` gives an explicit family for the upper estimate. [BFWinding.lean](Lean/BFWinding.lean) proves the obstruction on the unsubdivided graph.
+- [BFCutoff.lean](Lean/BFCutoff.lean): `BFN.cutoff` proves $\eta\ge4k$ and the exact criterion for equality. The argument uses [BFSpan.lean](Lean/BFSpan.lean) to extract a spanning subdivision and [BFBalanced.lean](Lean/BFBalanced.lean) to construct an obstruction in the equality range.
+- [BFSpectrum.lean](Lean/BFSpectrum.lean): `BFN.frame_spectrum` gives the complete list of odd cycles to which such a graph maps. For a spanning frame of order $4k$ with opposite paths of lengths $b\le a\le c$ and $a+b+c=2k+1$, a graph of odd girth at least $2k+1$ containing the frame maps to $C_{2\ell+1}$ exactly when $b+2\ell+1\le 2k+1$. This includes graphs with additional edges, not only the subdivision.
 
 Use Lean 4.36.0 and the Mathlib revision pinned in [lakefile.toml](Lean/lakefile.toml). From this directory:
 
@@ -42,8 +44,10 @@ Use Lean 4.36.0 and the Mathlib revision pinned in [lakefile.toml](Lean/lakefile
 cd Lean
 lake update
 lake exe cache get
-lake build BFOrder
-lake env lean -DwarningAsError=true BFOrder.lean
+lake build
+for file in BFOrder BFCutoff BFSpectrum; do
+  lake env lean -DwarningAsError=true "$file.lean"
+done
 ```
 
 Independent strict builds passed. The final declarations use only `propext`, `Classical.choice` and `Quot.sound`.

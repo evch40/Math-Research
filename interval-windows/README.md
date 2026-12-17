@@ -55,6 +55,14 @@ Fix a length $L$. Call a shift occupied when $f(x)$ and $f(x+L)$ do not both van
 
 For continuous signals satisfying the weaker half-derivative difference condition, opposite strict comparisons of the two endpoint moduli also suffice if they occur in one occupied component or two adjacent components. These are written proofs. The case of arbitrary complex signals satisfying the difference condition remains open.
 
+## Regularity of balanced windows
+
+[Paper (PDF)](Balanced.pdf) · [LaTeX](Balanced.tex)
+
+Let $f$ be continuous and in $H^{1/2}(\mathbb R)$. Assume $|f(x)|=|f(x+L)|>0$ for every $x$ in an open interval $I$. If the sliding transforms have no real zeros at sufficiently large absolute frequencies, locally uniformly in $I$, then $f$ belongs locally to $B^{3/2}_{2,\infty}$ on $I+[0,L]$. In particular it has a locally square-integrable first derivative there.
+
+For nonzero $f$, the conclusion of *Contact* on fixed-length cancellations therefore holds at this regularity without the assumption of local absolute continuity. The common-zero set must still have locally finite components and the union of balanced components must be bounded on at least one side. Neither phase limits nor sign restrictions are needed. This is a written proof; the unrestricted complex endpoint remains open.
+
 ## Formal proof
 
 `IntervalWindows.lean` proves the first theorem and its interval-window consequence. The declaration `IntervalWindows.interval_counterexample` states square-integrability of the signal and the indicator of any nondegenerate closed interval and nonvanishing of both full-line integral transforms at every real time-frequency pair. The functions are real-valued and the transforms are complex-valued. Endpoint conventions are immaterial for Lebesgue integrals.

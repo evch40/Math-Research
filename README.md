@@ -141,6 +141,8 @@ The same square-integrable signal $f(t)=|t|^{-5/11}e^{-|t|}$ has nonvanishing sh
 
 [Contact of occupied windows (PDF)](interval-windows/Contact.pdf) · For rougher complex signals, the geometry of the shifts where both endpoints vanish gives further sufficient conditions for fixed-length cancellation. No phase limits are assumed.
 
+[Regularity of balanced windows (PDF)](interval-windows/Balanced.pdf) · For continuous complex $H^{1/2}$ signals, equal positive endpoint moduli and the absence of high-frequency zeros force a full derivative of extra local regularity throughout the swept interval. The cancellation theorem in *Contact* then extends to this Sobolev class under the same conditions on the locations of the zeros and balanced windows.
+
 ## [Zeros of Hermite-window spectrograms and higher Landau levels](hermite-windows/)
 
 Every nonzero square-integrable signal on the line has a short-time Fourier zero for every Hermite window of positive index. Equivalently, every square-integrable eigenfunction in a higher planar Landau level has a zero. For finite Hermite sums the paper also covers two arbitrary quadratics and separated clusters of Bargmann roots. The general [Gröchenig–Jaming–Malinnikova conjecture](https://doi.org/10.1007/s13163-019-00335-w) remains open.

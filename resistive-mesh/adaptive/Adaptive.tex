@@ -1,0 +1,187 @@
+\section{Resistance changes as squared distances}\label{sec:ad-model}
+
+Let a calibrated, finite, connected network have positive branch conductances
+and $p\ge2$ designated vertices, called pads. Some conductances decrease,
+possibly to zero, without disconnecting the network. Write $D_{ij}$ for
+the resulting \emph{increase} in effective resistance between pads $i,j$.
+A probe of this unordered pair returns $D_{ij}$ with absolute error at most
+$\varepsilon$. This bound includes any uncertainty in subtracting the intact
+reading. Errors can be adversarial, depending on earlier readings. We keep
+each measurement, using the same number in both orders; no benefit from
+repeated measurement is assumed. A sweep centred at a pad queries the
+pairs incident to it not previously measured. Thus $m$ distinct centres
+cost $mp-m(m+1)/2$ probes. This is a count of successive two-terminal
+resistance tests, not of simultaneous current patterns.
+
+On the orthogonal complement of the constants let $L$ be the intact Laplacian
+and $L'=L-BWB^\top$ the damaged one. The columns of $B$ are the signed
+incidences of the changed edges and $W$ is diagonal with the positive
+conductance losses. In this subspace both Laplacians are positive definite.
+The two Schur complements of the block matrix with diagonal blocks $L,W^{-1}$
+and upper off-diagonal block $B$ give
+\[
+ (L')^{-1}-L^{-1}
+ =L^{-1}B(W^{-1}-B^\top L^{-1}B)^{-1}B^\top L^{-1}\succeq0 .
+\]
+This difference has rank at most the number of losses. Extend it by zero
+on constants and take a Gram factorization. Evaluating on pad incidence
+vectors gives
+\begin{equation}\label{eq:ad-distances}
+      D_{ij}=\|v_i-v_j\|_2^2,\qquad v_i\in\mathbb R^r,
+\end{equation}
+if at most $r$ conductances decrease. This includes the zero table of the
+healthy device. It does not cover arbitrary signed changes.
+
+For a specified family of hypotheses let $\Delta$ be the infimum of
+$\|D-D'\|_{\max}=\max_{i,j}|D_{ij}-D'_{ij}|$ over hypotheses with
+different labels. A label may specify just a support; magnitudes need
+not be fixed. With all pairs available, the strict conditions
+$2\varepsilon<\Delta$ and $2\varepsilon>\Delta$ give respectively
+possibility and impossibility of uniform identification, by disjoint
+error boxes and by a common midpoint. We require $\Delta>0$ for a
+positive identification guarantee. No sampling algorithm can undo
+an exact collision of the full tables. A table approximation, however,
+makes sense even when the supports are not identifiable.
+
+\section{One loss: one fixed and one adaptive sweep}\label{sec:ad-one}
+
+Fix a pad $o$. After the first sweep centred at $o$, choose any pad $a\ne o$
+maximizing the \emph{observed} increase against $o$. Sweep at $a$.
+No network dictionary is needed to choose these $2p-3$ probes.
+
+\begin{theorem}\label{thm:ad-one}
+Any two squared distance tables on the line consistent with the same
+transcript of the two sweeps differ everywhere by at most
+$12\varepsilon$. In particular, for at most one loss the rule identifies
+the label whenever $12\varepsilon<\Delta$.
+\end{theorem}
+\begin{proof}
+Represent the tables by $g_i,h_i\in\mathbb R$ with $g_o=h_o=0$ and
+$g_a,h_a\ge0$, reflecting independently if needed. Let $M$ be the largest
+first-sweep reading. If $M\le2\varepsilon$ every squared radius is at most
+$3\varepsilon$, so every squared distance lies in $[0,12\varepsilon]$.
+For zero error and $M>0$, the common anchor value is $\sqrt M$, and
+subtracting the two squared distances at each site recovers its signed
+coordinate.
+
+Now $M>2\varepsilon>0$. Set
+\[
+ v=g_a+h_a,\qquad z_i=(g_i+h_i)/v,\qquad
+ u_i=(g_i-h_i)v/(2\varepsilon),\qquad c=u_a .
+\]
+Since $v\ge2\sqrt{M-\varepsilon}$, the first sweep gives
+$|z_i|\le\sqrt{(M+\varepsilon)/(M-\varepsilon)}\le\sqrt3$.
+The two sweeps give
+\[
+ |u_i z_i|\le1,\qquad |(u_i-c)(z_i-1)|\le1,\qquad |c|\le1.
+\]
+It suffices to bound $|(u_i-u_j)(z_i-z_j)|$ by $6$, since multiplication
+by $2\varepsilon$ gives the desired absolute difference.
+
+If both $|z|$'s are at most $1/2$, both $|u|$'s are at most $3$.
+If both $|z|$'s are at least $1/2$, the product is at most
+$2+R+1/R<6$, where $R\in[1,2\sqrt3]$ is the ratio of the larger
+absolute value to the smaller. Otherwise take $|z_i|\ge1/2\ge|z_j|$.
+For $z_i<0$, use the bounds on $u-c$: the product is at most
+$R-1/R$ with $R=(1-z_i)/(1-z_j)\in[1,2(1+\sqrt3)]$.
+For $z_i>0$ and $z_j\ge0$, we have $|u_j|\le 8/3$, using the
+bound on $u_j-c$ up to $z_j=3/8$ and that on $u_j z_j$ thereafter.
+Hence the product is at most $1+8\sqrt3/3$. Finally if $z_i>0>z_j$,
+then $|u_j|\le2$, and $(z_i+1/2)(1/z_i+2)$ is less than $6$ on
+$[1/2,\sqrt3]$. This proves the diameter bound. Only one label can
+then be consistent if $12\varepsilon<\Delta$.
+\end{proof}
+
+\subsection{The exact noise radius for a prescribed dictionary}
+The pivot choice contains information. Using the minimum over all
+second sweeps without accounting for \emph{why} a pivot can be chosen
+can underestimate the guaranteed radius. For $i\ne o$ put $x_i=D_{oi}$
+and $y_i=D'_{oi}$, and let $T_a$ be the union of the two probe stars.
+Define
+\begin{align}
+ \gamma_a(D,D')&=\max\left\{\max_{ij\in T_a}|D_{ij}-D'_{ij}|,
+         \ \max_{i\ne o}\max(x_i,y_i)-\min(x_a,y_a)\right\},
+         \label{eq:ad-gamma}\\
+ \Gamma&=\inf_{D,D'\ \mathrm{differently\ labelled}}\min_{a\ne o}
+            \gamma_a(D,D').\nonumber
+\end{align}
+The supremal uniformly tolerable error is $\Gamma/2$, with no claim
+at the endpoint. More precisely, $2\varepsilon<\Gamma$ suffices and
+$2\varepsilon>\Gamma$ is impossible. For necessity of the collision
+conditions, any common transcript has differences at most
+$2\varepsilon$ on $T_a$; each first-sweep observation is at least
+$\max(x_i,y_i)-\varepsilon$ and at most the winning observation,
+itself at most $\min(x_a,y_a)+\varepsilon$. Conversely if
+$\gamma_a<2\varepsilon$, choose the common first-sweep readings
+at those lower endpoints except at $a$, where we choose the upper
+endpoint. This forces a strict win regardless of tie handling.
+Use common midpoints on the new pairs. These arguments do not require
+a rank hypothesis. For rank one, Theorem~\ref{thm:ad-one} and
+comparison with full observation yield
+\[
+                       \Delta/6\le\Gamma\le\Delta .
+\]
+
+For a unit branch $e$ with incidence $b_e$, put $h_e=L^+b_e$,
+$\rho_e=b_e^\top h_e$, where $L^+$ is the inverse on the mean-zero
+subspace, zero on constants. If opening $e$ leaves the network
+connected and the fractional loss is in $[\tau_0,1]$, $\tau_0>0$,
+the response ranges over
+\[
+ D_{ij}=s\frac{(h_e(i)-h_e(j))^2}{1-\rho_e},\qquad
+ \frac{\tau_0(1-\rho_e)}{1-\tau_0\rho_e}\le s\le1.
+\]
+This follows by the inverse formula with $W=(\tau)$.
+Thus compatibility with the observed pairs for a possible edge amounts
+to intersection of scalar intervals. The healthy hypothesis uses zero.
+To compute \eqref{eq:ad-gamma}, fix two hypotheses and a pivot. The
+objective is a maximum of homogeneous linear forms in their two positive
+multipliers. It is nonnegative. Scaling toward the origin therefore
+reduces the search to the two faces where one multiplier has its lower
+allowed value, counting a fixed multiplier $1$ for the healthy state.
+On each face only the maximum of affine functions of one variable
+needs to be minimized.
+
+\subsection{A reproducible grid comparison}\label{sec:ad-data}
+Use the uniform $n$ by $n$ nearest-neighbour grid and include every
+single bond as a possible location, in addition to the healthy state.
+Take $p=4n-4$ pads from each of three specified lists: perimeter,
+augmented square lattice, and farthest-point sampling. These are the
+\texttt{rim}, \texttt{sq+} and \texttt{far} records of
+\texttt{pairs1.jsonl}; the lists themselves specify the experiments,
+not just an informal description of placement. Use the upper left
+corner (site zero in row-major order) as $o$ throughout. Consider
+opens only, then a continuously variable loss from one half to one.
+
+At $n=32$ the two sweeps use $245$ probes instead of $7626$.
+For the variable loss, the three $\Gamma$ values, in the above order,
+are approximately $4.52451\cdot10^{-5}$, $5.14639\cdot10^{-4}$ and
+$1.68522\cdot10^{-4}$, retaining $69.28\%$, $99.72\%$ and $40.87\%$
+of the respective full margins. For opens only they are
+$1.57782\cdot10^{-4}$, $2.04110\cdot10^{-3}$ and $5.40111\cdot10^{-4}$,
+retaining $77.36\%$, $45.14\%$ and $40.87\%$. The percentages are
+ratios of supremal radii as well as of margins. These are not average
+success rates. In fact, in the variable-loss instances an offline
+design using the known dictionary can do better with fewer probes:
+the exact fixed subsets in the accompanying data attain the full
+margin with at most $p$ pairs. The two-sweep guarantee instead applies
+without such a design search.
+
+The finite checks cover all three lists for $n=7,8,10,16,32$.
+The checker \texttt{check\_adaptive.py} uses exact integer potentials
+from \texttt{verify\_mesh.py}, which checks the Kirchhoff equations by
+incidence at every vertex. For each instance it verifies a feasible
+upper witness in \eqref{eq:ad-gamma}, then excludes every strictly
+smaller value by testing the two faces for every competing pair,
+including healthy. A first-sweep peak can rule out a comparison
+before testing every pivot; the early test rounds a lower bound down
+and an upper bound up. Otherwise, at each pivot the strict affine
+inequalities must have a common point in the allowed interval.
+A positive-width interval with only strict additional restrictions
+can have nonempty intersection only with positive remaining width;
+fixed multipliers are tested directly. The two full-data controls
+are certified by \texttt{check\_open.py} (direct comparisons for
+opens) and \texttt{verify\_mesh.py} (continuous loss, matching a
+full-data upper witness with a selected-subset lower bound).
+Only displayed decimals are rounded.
+

@@ -25,6 +25,12 @@ For an ideal 32 by 32 grid with 100 Ω branches, 1 mA budget, ±1% common scale 
 
 With noiseless effective-resistance measurements, the exact minimum number of contacts for one unknown positive loss is four on even grids and five on odd grids. This is a count of sites, not pair readings. The paper also gives matching orders for both budgets with bounded errors and interior access. For 15 fixed layouts with loss in $[1/2,1]$, exact certificates show how a small subset of pair readings retains the full table's worst-case margin.
 
+## Adaptive sweeps on general networks
+
+[Paper](adaptive/AdaptiveSweeps.pdf) · [Proof sources and finite checks](adaptive/)
+
+Instead of choosing all pairs in advance, an anchor sweep can select a second sweep. For one loss these $2p-3$ tests on $p$ accessible sites retain at least one sixth of the full table's adversarial error radius for identification. For up to $r$ decreases, a regularized procedure recovers the full change table to $O(r\varepsilon)$ entrywise error in $O(pr\log\log(4r))$ pair tests. The error dependence on $r$ is necessary in general weighted networks with hidden nodes. Reconstructing the table need not identify the fault set.
+
 ## What the simulation shows
 
 On 24 synthetic 32 by 32 grids with hidden ±1% resistance variation, a measured pristine scan and 10 µV channel noise at a 100 mV scale, the distributed drive detected all simulated half-conductance faults by the three summaries; the opposite-corner drive missed 8.53%. But the corner drive localized **more** half-loss faults on average by full-boundary template matching (59.03% vs 52.62%). Without device calibration the local tolerances produced frequent false alarms. The simulation samples all perimeter voltages for a single fault. There is no hardware test or two-fault simulation here.

@@ -1,0 +1,318 @@
+\section{Uniform error with several losses}\label{sec:ad-multi}
+
+The following result concerns the full table itself, not a list of
+candidate supports. The relevant rank is the dimension in
+\eqref{eq:ad-distances}, not the rank of $D$.
+
+\begin{theorem}\label{thm:ad-linear}
+For $r\ge1$ a deterministic adaptive procedure returns a table $\widehat D$
+satisfying
+\[
+ \|\widehat D-D\|_{\max}\le\big[5+240(r+1)\big]\varepsilon
+\]
+using at most
+\[
+ 1+\big(10+2\lceil\log_2\log_2(2r)\rceil\big)r
+\]
+sweeps. It uses no lower bound on a nonzero eigenvalue, no upper bound
+on the signal size and no repeated samples of a pair. The output may be
+kept in factored form with the directly observed rows.
+\end{theorem}
+In particular one may compare the resulting table to a response library
+whenever $\Delta$ exceeds twice the error bound. A nearest compatible
+model search might still be computationally expensive. The lower bound
+in Section~\ref{sec:ad-lower} shows that, over general networks, the
+linear dependence on $r$ in this error bound cannot be replaced by
+$o(r)$ with the given query order. It does not show sharpness of the
+number of sweeps.
+
+\subsection{Algorithm and stability}
+After a sweep at $o$, omit $o$ from the indices and translate $v_o$ to
+zero. For the analysis complete unobserved readings by their true values.
+Write
+\[
+ G_{ij}=(D_{oi}+D_{oj}-D_{ij})/2,\qquad
+ \widetilde G=G+E,\qquad \|E\|_{\max}\le\rho:=3\varepsilon/2,
+\]
+where the tilde applies the same formula to the readings, taking
+$D_{ii}=0$ exactly. The diagonal of $\widetilde G$ is already known.
+No unobserved off-diagonal is used by the algorithm.
+For $\varepsilon=0$, ordinary positive-diagonal pivoting on $G$
+suffices: sweep at each pivot, subtract the outer product of the
+pivot column divided by its diagonal, and stop when the residual
+diagonal vanishes. Each positive pivot removes one dimension, and
+a positive semidefinite residual with zero diagonal is zero. This
+uses at most $r+1$ sweeps including $o$.
+
+Suppose henceforth $\varepsilon>0$ and put
+\[
+ \lambda=4(2r+2)\rho,\qquad K=I+G/\lambda,\qquad
+ H=I+\widetilde G/\lambda .
+\]
+Every principal block of order at most $2r+2$ satisfies
+\begin{equation}\label{eq:ad-order}
+                    \tfrac34 K\preceq H\preceq\tfrac54 K
+\end{equation}
+on that block, since its error in operator norm is at most $1/4$
+and $K\succeq I$. We do not require that $H$ itself be positive
+semidefinite.
+
+Maintain an active set $S$ of at most $2r$ swept indices, initially empty.
+For $i\notin S$ use the available Schur diagonals
+\[
+ \tilde d_i=H_{ii}-H_{iS}H_{SS}^{-1}H_{Si}.
+\]
+Empty products involving $S$ are zero. Stop if there is no index left
+outside $S$ or $\max_{i\notin S}\tilde d_i\le10$. Otherwise take a
+maximizer $i$ and observe its row. If $|S|=2r$, discard from $S$
+a maximizer $j$ of $(H_{SS}^{-1})_{jj}$ before inserting $i$.
+An index removed from $S$ may be selected again, always reusing the
+old measurements. Resolve ties by the smallest index.
+
+At termination, use $\widetilde G$ on the diagonal and on directly
+observed entries. On remaining off-diagonals use
+\[
+              \widehat G_{ij}=\lambda H_{iS}H_{SS}^{-1}H_{Sj}.
+\]
+The Schur complement in the block $S\cup\{i,j\}$ is positive semidefinite
+by \eqref{eq:ad-order}. Its off-diagonal is bounded in absolute value by
+the geometric mean of its diagonals, hence by $10$. Thus
+$|\widehat G_{ij}-G_{ij}|\le10\lambda+\rho$. Use the observed anchor
+distances and recover the rest by $\widehat G_{ii}+\widehat G_{jj}
+-2\widehat G_{ij}$. This gives error at most
+$2\varepsilon+2\rho+20\lambda$, as claimed.
+
+\subsection{Counting the sweeps}
+Write $w_i=v_i/\sqrt\lambda$ and put
+\[
+ C_S=I_r+\sum_{i\in S}w_iw_i^\top,\qquad
+ F(S)=\det C_S=\det K_{SS}.
+\]
+For $i\notin S$ let $d_i=F(S\cup\{i\})/F(S)=1+w_i^\top C_S^{-1}w_i$,
+the Schur diagonal for $K$. Put $m_S=\max_{i\notin S}d_i$ when this
+set is nonempty. By minimization over coefficients on $S$ in the
+quadratic-form inequality~\eqref{eq:ad-order},
+$\tfrac34d_i\le\tilde d_i\le\tfrac54d_i$. Therefore a selected $i$
+satisfies $d_i\ge3m_S/5$ and $d_i>8$.
+
+When a deletion is needed, $K_{SS}^{-1}$ has at least $r$ eigenvalues
+equal to one, so its largest diagonal is at least $1/2$.
+Inverting~\eqref{eq:ad-order} and using the selection of $j$ gives
+\[
+ \frac{F(S\setminus\{j\})}{F(S)}
+    =(K_{SS}^{-1})_{jj}\ge\tfrac34\cdot\tfrac45\cdot\tfrac12
+    =\tfrac3{10}.
+\]
+Deleting $j$ only increases the insertion ratio for $i$. Consequently
+for each update $S\longrightarrow S'$ we have
+\begin{equation}\label{eq:ad-gain}
+ F(S')/F(S)\ge 9m_S/50,\qquad F(S')/F(S)>12/5.
+\end{equation}
+Before the first deletion the stronger lower bound $3m_S/5$ holds.
+
+Let $S_s$ denote the state after $s$ updates. Assume there are at
+least $2r$ updates, otherwise the count is immediate.
+We first compare the volume of any $r$ indices $J$ with the greedy
+prefix:
+\begin{equation}\label{eq:ad-volume}
+                      F(J)\le(5r/3)^r F(S_r).
+\end{equation}
+Indeed $K$ is the Gram matrix of the augmented vectors $(e_i,w_i)$,
+where $e_i$ are distinct coordinate vectors. Make the $r$ vectors
+indexed by $J$ the rows of a matrix. For $0\le s<r$, project the rows
+onto the span associated to $S_s$. The squared residual of each row
+is zero or at most $m_{S_s}$, by the Schur formula for projection
+distance. Its $(s+1)$st singular value before projection, in decreasing
+order, is thus at most $\sqrt{r m_{S_s}}$ by the rank-$s$ approximation
+and the Frobenius norm bound. Multiplying the squared bounds and using
+the actual insertion ratios proves~\eqref{eq:ad-volume}.
+
+For any $2r$-set $T$, the principal-minor expansion of
+$\det(I+G_{TT}/\lambda)$ contains only nonnegative terms indexed by
+subsets of size at most $r$. Each occurs in $F(J)$ for at least one
+$r$-subset $J\subset T$. Hence
+\[
+ F(S_{2r})/F(S_r)\le\binom{2r}r(5r/3)^r\le(20r/3)^r .
+\]
+The next $r$ insertions after $S_r$ had no deletions, so at some
+$s\in[r,2r-1]$ we have $m_{S_s}\le100r/9\le12r$.
+
+To pass from this estimate to a constant, compare any later active
+set $T$ with the current set $S$, writing $M=m_S$. By monotonicity
+under addition of positive semidefinite summands,
+\[
+ \frac{F(T)}{F(S)}
+ \le\det\left(I_r+\sum_{i\in T\setminus S}
+             C_S^{-1/2}w_iw_i^\top C_S^{-1/2}\right)
+ \le(1+2(M-1))^r\le(2M)^r .
+\]
+The second bound is the arithmetic--geometric mean inequality for
+eigenvalues: the sum has at most $2r$ terms of trace at most $M-1$.
+If the next $2r$ updates occur, \eqref{eq:ad-gain} shows that at
+one of their starting states the maximum true diagonal is at most
+$(50/9)\sqrt{2M}<8\sqrt M$. Apply this argument
+$k=\lceil\log_2\log_2(2r)\rceil$ times, unless termination occurs
+earlier. Within $2kr$ further steps we reach a state with maximum at most
+\[
+                 64(12r/64)^{1/2^k}\le128 .
+\]
+From there fewer than $8r$ more updates can occur because
+$(12/5)^{8r}>256^r$. Counting the initial anchor proves
+Theorem~\ref{thm:ad-linear}.
+
+\subsection{Two shorter schedules}
+If the threshold $10$ is replaced by $9r$, the same regularized
+method uses at most $2r$ sweeps including $o$, with error at most
+$[5+216r(r+1)]\varepsilon$. Indeed $2r$ updates would force all the
+last $r$ growth factors to exceed $36r/5$, contradicting the upper
+bound $(20r/3)^r$ on their product. The completion estimate is
+unchanged except for the stopping threshold.
+
+One can instead retain the noiseless count of $r+1$ sweeps and allow
+a larger error $[3(16/3)^r-1]\varepsilon$. Here use the unregularized
+noisy Gram matrix. After $s$ pivots put $\rho_s=(16/3)^s\rho$. If
+$s=r$ or the largest remaining noisy Schur diagonal $B$ is at most
+$3\rho_s$, stop and use zero for the remaining residual. Otherwise
+observe the maximizing row and perform the ordinary rank-one Schur
+update. Stop also if all indices are used.
+
+For completeness, compare to exact elimination on the true matrix in
+the \emph{same} pivot order. The remaining residuals differ entrywise by
+at most $\rho_s$ initially and inductively. At a nonstopping step the
+true pivot $d$ is positive. Its true residual column $v$ satisfies
+$|v_i|\le\sqrt{d(B+\rho_s)}\le B+\rho_s$ by positivity. Writing
+$v+e$ for the observed residual column, the two rank-one corrections
+differ entrywise by at most
+\[
+ \left\|(v+e)(v+e)^\top/B-vv^\top/d\right\|_{\max}
+ \le\frac{3(B+\rho_s)+\rho_s}{B}\rho_s
+ \le \frac{13}3\rho_s .
+\]
+Here the denominator perturbation uses $|v_iv_j|/d\le B+\rho_s$.
+This proves the induction. Sum the noisy corrections, extending each
+by zero on previously eliminated indices. At $s=r$ the true residual
+is zero by the rank bound. If stopped early it is bounded by $4\rho_s$,
+again by positivity. Thus the total entrywise error on the Gram matrix
+is at most $\rho_r-\rho$, since $\rho_s-\rho+4\rho_s\le\rho_r-\rho$
+when $s<r$. Overwrite the diagonal by the measured radii. Returning
+to squared distances gives the claimed error.
+
+\section{A necessary loss on general networks}\label{sec:ad-lower}
+
+We use an exact realization to keep a distance-table obstruction
+within the circuit model. It allows hidden nodes and arbitrary positive
+conductances; it is not an obstruction specific to the uniform square.
+
+\begin{lemma}\label{lem:ad-realize}
+For a finite collection of squared distance tables on $p$ points of
+dimension at most $r$, there is one connected weighted network with
+$p$ pads and a common scale $\kappa>0$ in which each scaled table
+is the change from the intact measurements upon opening at most $r$
+branches. The post-fault networks are connected.
+\end{lemma}
+\begin{proof}
+Let $\Pi=I-\mathbf1\mathbf1^\top/p$ be the desired intact pad
+Laplacian after eliminating internal vertices. Write $G$ for a Gram
+matrix of the target vectors translated to have centroid zero.
+To add $\kappa G$ to the pad inverse on the mean-zero subspace we
+must subtract
+\[
+                    C_G=\Pi-(\Pi+\kappa G)^+
+\]
+from the pad Laplacian. This matrix is positive semidefinite of rank at
+most $r$, with all eigenvalues $O(\kappa)$ as $\kappa\downarrow0$.
+
+For each positive spectral term $\lambda vv^\top$ write
+$v=m(P-Q)$, where $m$ is the sum of its positive entries and
+$P,Q$ are probability vectors obtained from its two signs. Attach
+two private vertices to the pads by respective conductances
+$sP_i,sQ_i$ (omit zeros) and join these two vertices by a removable
+branch of conductance $s=3\lambda m^2$. At fixed pad potentials $u$,
+the two uncoupled stars have central potentials $P^\top u,Q^\top u$.
+Completing squares in their energies leaves two terminal springs of
+conductance $s$ centred at those potentials. The removable link between
+them gives a series conductance $s/3$. Removing it therefore subtracts
+exactly $(s/3)(P-Q)(P-Q)^\top=\lambda vv^\top$ from the pad Laplacian.
+
+Build disjoint internal modules for every term of every target.
+Their total intact pad Laplacian is $O(\kappa)$ entrywise. For sufficiently
+small common $\kappa>0$ a complete positive pad graph supplies the
+difference from $\Pi$, whose off-diagonals are $-1/p$ and whose row
+sums are zero. Opening just the private links of the specified target
+now has the desired effect. Connectivity holds because the pad clique
+and all star attachments remain.
+\end{proof}
+
+For instance, in rank one no fixed list omitting a pair $ij$ can
+work for every such dictionary, even without noise. Use two line
+configurations zero away from $i,j$ with coordinates $(1,3)$ and
+$(1,-3)$ there. The only changed entry is $ij$. Include these
+configurations for every pair in the same realization; for $p\ge3$
+they give distinct tables. In particular a fixed list that works for
+this one finite dictionary needs all pairs, in contrast with the two
+adaptive sweeps.
+
+\begin{theorem}\label{thm:ad-lower}
+For arbitrarily large $r$ and $p=r^2/4$ there are known weighted networks,
+finite promised families of at most $r$ opens and an error budget
+$\varepsilon>0$ with the following property. Every deterministic adaptive
+procedure using fewer than $\binom p2$ probes in the worst case has
+worst-case full-table error at least $r\varepsilon/60$. Even identification
+of the promised supports can be impossible although their full tables
+are separated by at least $r\varepsilon/60$.
+\end{theorem}
+\begin{proof}
+Let $q\ge101$ be an odd prime, $r=2q$ and $p=q^2$.
+Take the $q^2$ unit vectors
+\[
+ u_{a,b}=q^{-1/2}
+ \left(\exp(2\pi\mathrm i (a x^2+b x)/q)\right)_{x\in\mathbb F_q},
+ \quad a,b\in\mathbb F_q ,
+\]
+viewed in $\mathbb R^{2q}$ by realification. Their real inner products
+between distinct vectors have magnitude at most $\gamma=1/\sqrt q$.
+Indeed a linear phase sums to zero for a nonzero coefficient; squaring
+the modulus of a nonconstant quadratic-phase sum and grouping by
+the index difference leaves only the zero difference, giving $q$.
+
+Take these vectors as the base configuration and construct one variant
+for every unordered pair $ij$. In the span of $u_i,u_j$ let $a,b$ be
+their dual basis, so $\langle a,u_i\rangle=\langle b,u_j\rangle=1$
+and the two opposite products vanish. Put
+\[
+   t=1/10,\qquad M=I+t(ab^\top+ba^\top).
+\]
+The two dual vectors have norms at most $(1-\gamma^2)^{-1/2}$.
+Consequently $\|M-I\|_{\rm op}\le2t/(1-\gamma^2)$, $M$ is positive
+definite and $\|M^{-1}-I\|_{\rm op}<3t$. Apply $M^{1/2}$ to $u_i,u_j$
+and $M^{-1/2}$ to all outsiders. The two distinguished norms and all
+distinguished-to-outsider inner products are unchanged. The distinguished
+pair's inner product increases by $t$, changing its squared distance
+by $-2t$.
+
+The squared projection of every outsider onto this plane is at most
+$2\gamma^2/(1-\gamma)$ by the smallest eigenvalue of the two-vector
+Gram matrix. Thus its squared norm changes by at most $3t$ times
+this bound. For two outsiders use the same quadratic form on their
+difference, increasing the bound by at most a factor four. It follows
+that every other squared distance changes by at most $30t/q$.
+
+Realize all of these tables by Lemma~\ref{lem:ad-realize} and set
+$\varepsilon=30\kappa t/q$. Any two configurations are at least
+$\kappa t=r\varepsilon/60$ apart on a distinguished pair, also
+if the healthy state is included (all base squared distances off the
+diagonal are at least $2-2\gamma$). Run the procedure with the exact
+base transcript. Some pair was not measured. The same responses are
+admissible for its variant, despite a difference of $2\kappa t$ on
+that pair. This proves both assertions.
+\end{proof}
+
+The restriction to a promised family is important: we have not required
+all other subsets of links in the realization to be distinguishable.
+For randomized procedures, with the variant chosen uniformly from the
+$\binom p2$ possibilities, return the base readings until the distinguished
+pair is queried. Under a budget of $m$ probes, fixing the random seed
+allows at most $m$ variants to be hit and at most one unhit variant to
+be identified on the common transcript. Thus some variant has success
+probability at most $(m+1)/\binom p2$ against admissible errors.
+

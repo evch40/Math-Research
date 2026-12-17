@@ -1,0 +1,113 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title[Adaptive resistance sweeps]{Adaptive resistance sweeps with bounded errors:\\sharp rank dependence for table recovery}
+\author{Evyavan Choudhary}
+\address{Georgia Institute of Technology}
+\date{December 17, 2026}
+\begin{document}
+\begin{abstract}
+A calibrated network has $p$ accessible pads and at most $r$ decreases
+in branch conductance. Can one recover the changes in all pairwise
+effective resistances without measuring all pairs?
+With absolute error at most $\varepsilon$ per queried change,
+a deterministic adaptive method attains maximum entrywise error
+$O(r\varepsilon)$ from $O(pr\log\log(4r))$ distinct pair tests.
+No condition number or independence assumption is needed.
+For arbitrarily large $r$ there is a weighted network with hidden nodes
+where omitting even one pair can force error at least
+$r\varepsilon/60$. For a single loss, two sweeps use $2p-3$ pairs
+and preserve at least one sixth of the full table's adversarial
+noise radius for identification. We compute the exact radius of this
+rule for specified square-grid layouts with fixed or unknown severity.
+\end{abstract}
+\maketitle
+
+A resistance test fixture may access many contact sites but have time for
+only a short list of measurements. We ask when the choice of the next
+test can exploit the preceding readings. Our objective is to approximate
+the entire change in the table of pair readings, even when the inverse
+problem of identifying the damage from that table is not uniquely
+solvable. A second objective, when full measurements do permit
+identification, is to preserve their tolerance to worst-case error.
+
+\subsection*{Relation to earlier methods}
+Fiedorowicz and Basu~\cite[Definition 1.2]{FB} study identification
+of failed branches with nonadaptive resistance tests. Here the choice of
+pairs can depend on measured values. The basic geometry is familiar:
+a positive semidefinite inverse update gives a squared-distance table,
+and noiseless completion by successive pivots is ordinary linear algebra.
+Arias-Castro, Javanmard and Pelletier~\cite[Theorem 2]{AJP} analyze
+trilateration with perturbed landmark positions and dissimilarities.
+Their position bound involves the landmark pseudoinverse. Our target
+is the squared distances, not the stability of the embedding coordinates.
+
+Bhargava, Ganti and Nowak~\cite[Model 3.1]{BGN} give adaptive
+Nystr\"om methods for positive semidefinite matrix completion with
+exact or stochastic (Bernoulli) queries. Bounded deterministic noise
+has also been studied in online matrix completion~\cite{BZ};
+for instance, Ramazanli~\cite[Theorem 1]{R} considers unit-norm
+columns with columnwise Euclidean perturbations.
+The determinant comparisons and pivot selection below are related
+to maximum-volume cross approximation~\cite{M} and pivoted
+Cholesky methods~\cite{CETW}. The latter's trace-error criterion for
+approximating a given positive semidefinite kernel is different from
+our maximum-entry error against a latent kernel whose measured
+entries need not even extend to a positive semidefinite matrix.
+We use a shift and exchanges on a bounded active set to control the
+effect of entrywise errors with no resampling. The lower construction
+uses standard quadratic-phase vectors, as in mutually unbiased
+bases~\cite{WF}; its other ingredients are a perturbation targeted at
+one unobserved distance and its realization by branch removals.
+
+\input{Adaptive}
+\input{MultiSweep}
+
+\section*{Scope and acknowledgment}
+The upper bounds use calibrated pair readings while the damage stays
+fixed. They are mathematical guarantees for an ideal resistive network,
+not a hardware validation. The lower bound allows arbitrary hidden
+circuitry. It does not preclude a much better distortion bound on
+a prescribed topology or a shorter design using a known fault library.
+The analytic arguments are written proofs. The finite-grid comparisons
+use the supplied integer and rational checks, not a formal proof assistant.
+ChatGPT 6.3 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{AJP} E.~Arias-Castro, A.~Javanmard and B.~Pelletier,
+Perturbation bounds for Procrustes, classical scaling, and trilateration,
+with applications to manifold learning,
+\href{https://www.jmlr.org/papers/v21/18-720.html}{\emph{J. Mach. Learn. Res.}
+\textbf{21} (2020), 1--37}.
+\bibitem{BZ} M.-F.~Balcan and H.~Zhang,
+Noise-tolerant life-long matrix completion via adaptive sampling,
+\href{https://proceedings.neurips.cc/paper/2016/hash/dc09c97fd73d7a324bdbfe7c79525f64-Abstract.html}{\emph{Adv. Neural Inf. Process. Syst.} \textbf{29} (2016)}.
+\bibitem{BGN} A.~Bhargava, R.~Ganti and R.~Nowak,
+Active positive semidefinite matrix completion: algorithms, theory and
+applications, \href{https://proceedings.mlr.press/v54/bhargava17a.html}{\emph{Proc. Mach. Learn. Res.} \textbf{54} (2017), 1349--1357}.
+\bibitem{CETW} Y.~Chen, E.~N.~Epperly, J.~A.~Tropp and R.~J.~Webber,
+Randomly pivoted Cholesky: practical approximation of a kernel matrix
+with few entry evaluations, \href{https://doi.org/10.1002/cpa.22234}{\emph{Comm. Pure Appl. Math.} \textbf{78} (2025), 995--1041}.
+\bibitem{FB} B.~Fiedorowicz and A.~Basu,
+Identifying faulty edges in resistive electrical networks,
+\href{https://arxiv.org/abs/2512.23527v3}{arXiv:2512.23527v3} (2026).
+\bibitem{M} S.~Massei, Some algorithms for maximum volume and cross
+approximation of symmetric semidefinite matrices,
+\href{https://doi.org/10.1007/s10543-021-00872-1}{\emph{BIT Numer. Math.}
+\textbf{62} (2022), 195--220}.
+\bibitem{R} I.~Ramazanli, Adaptive noisy matrix completion,
+\href{https://arxiv.org/abs/2203.08340}{arXiv:2203.08340} (2022).
+\bibitem{WF} W.~K.~Wootters and B.~D.~Fields,
+Optimal state-determination by mutually unbiased measurements,
+\href{https://www.sciencedirect.com/science/article/pii/0003491689903229}{\emph{Ann. Physics} \textbf{191} (1989), 363--381}.
+\end{thebibliography}
+\end{document}
+

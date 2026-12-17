@@ -11,7 +11,7 @@ For **one damaged bond**, the sign and two ratios of three weighted voltage summ
 
 For **up to two damaged bonds**, use two programmable drives, six real summaries per drive, and known intact readings. The remaining grid must be connected. The worst-case separation is of optimal order $n^{-5}$ at fixed $0<\tau_0<1$, with no spacing assumption. When $\tau_0\le 1/4$, every single fixed drive has separation at most $C\tau_0 n^{-7}$ even with all perimeter voltage differences. This last bound does not identify the exact best single-drive rate.
 
-Separation is measured in maximum norm over fixed outputs. Per-output errors below half the margin admit exact support recovery; this is not an accuracy guarantee for unknown component tolerances. The proofs are on paper, with selected algebraic steps checked in Lean.
+Separation is measured in maximum norm over fixed outputs. Per-output errors below half the margin admit exact support recovery; this is not an accuracy guarantee for unknown component tolerances. [Lean verifies the one-fault constructive guarantee](Lean/MeshOneRecovery.lean) from the grid equations and selected steps for two faults. The asymptotic impossibility proofs are on paper.
 
 ## What the simulation shows
 

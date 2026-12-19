@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\pdfmapfile{+lm.map}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\mean}{\mathcal E}
+\DeclareMathOperator{\dist}{dist}
+\title{Sharp slow mean-square rates for periodic inputs to first-order sigma--delta quantization}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The deterministic first-order one-bit sigma--delta modulator need not have cubic decay of its long-time mean-square reconstruction error, even for a fixed nonconstant periodic input. For each integer \(r\geq 1\) we exhibit a real trigonometric polynomial, strictly inside the quantizer range and in a fixed frequency band, for which the error is of order \(\lambda^{-2-2/(2r+1)}\) at every sufficiently large integral oversampling ratio \(\lambda\). The result is independent of the initial integrator state and applies to any fixed smooth bandlimited reconstruction kernel with the usual unit passband. A rational-valued extremum of order \(2r\) produces a slowly decaying Fourier line of the integrator state; differencing the state supplies only one additional inverse power of \(\lambda\) in amplitude. This gives a nonconstant periodic counterexample to the per-input long-time cubic conjecture and to a published near-cubic bound for all periodic inputs. We also distinguish this behavior from averaging over a range of fixed input offsets, which restores the cubic order for periodic inputs.
+\end{abstract}
+
+\section{Model and statements}
+For frequency in cycles per unit time write \(\ee(t)=\exp(2\pi i t)\) and \(\widehat g(\nu)=\int_{\R}g(t)\ee(-\nu t)\,dt\). Let \(g\) be a fixed real Schwartz function with compactly supported transform and \(\widehat g(\nu)=1\) on \([-1/2,1/2]\). This is the normalization of Daubechies--DeVore~\cite[Eq.~(6)]{dd} after converting angular frequency and their Fourier prefactor. For all sufficiently large \(\lambda\) it meets their Nyquist support condition. Given a real input \(f\) with \(|f|<1\), the signed greedy recursion is
+\begin{equation}\label{eq:signed}
+q_n=\operatorname{sgn}(u_{n-1}+f(n/\lambda)),\qquad
+u_n=u_{n-1}+f(n/\lambda)-q_n,\qquad \operatorname{sgn}(0)=1 .
+\end{equation}
+We use the bilateral bounded solution driven by \(u_0\in[-1,1)\); it is unique with this half-open range, as shown below. The initial states in \cite{dd} lie in \((-1,1)\). Define
+\begin{equation}\label{eq:em}
+\mean_\lambda(f,g,u_0)=
+\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}
+\left|f(t)-\frac1\lambda\sum_{n\in\Z}q_n g(t-n/\lambda)\right|^2\,dt
+\end{equation}
+when the limit exists. For finite trigonometric polynomials supported in \([-1/2,1/2]\), the sampling identity \cite[Eq.~(5)]{dd} reconstructs \(f\) itself from \(f(n/\lambda)\) for sufficiently large \(\lambda\). Thus the integrand in \eqref{eq:em} is the square of the reconstruction from the discrete error \(f(n/\lambda)-q_n\).
+
+\begin{theorem}[Sharp periodic examples]\label{thm:sharp}
+Fix an integer \(r\geq1\), an integer \(P\geq4r\), and an irrational number \(\epsilon\) with \(0<2^{r+1}\epsilon<1/2\). Set
+\[
+ f(t)=2\epsilon(1-\cos(2\pi t/P))^r,\qquad d=2r+1 .
+\]
+The input is a nonconstant real trigonometric polynomial supported in \([-1/2,1/2]\), with \(0\leq f<1/2\). Whenever \(N=\lambda P\) is an integer greater than \(r\) and \(\lambda\) is sufficiently large, the limit in \eqref{eq:em} exists and is independent of \(u_0\). There are constants \(0<c\leq C<\infty\), independent of \(u_0\) and \(\lambda\), such that
+\[
+ c\lambda^{-2-2/d}\leq\mean_\lambda(f,g,u_0)\leq C\lambda^{-2-2/d}.
+\]
+The lower bound still holds if \(g\) is allowed to depend on \(\lambda\) but satisfies the same unit passband and is admissible for exact sampling at that \(\lambda\).
+\end{theorem}
+
+In particular \(r=1\) gives an ordinary sinusoid with fixed bias and an exact exponent \(8/3\). The exponents approach \(2\) as \(r\to\infty\), without increasing the admissible signal band. Thus no exponent strictly greater than \(2\) is valid for every fixed nonconstant input in the class, even with an input-dependent constant. The upper endpoint \(O(\lambda^{-2})\) for the squared error already follows from the first-order pointwise estimate \cite[Prop.~2.3]{dd}. The conclusions concern this deterministic quantizer and the stated reconstruction, not dithered or higher-order loops.
+
+\section{Periodic inputs and an exact formula for the energy}
+Write \(x_n=(1+f(n/\lambda))/2\), \(v_n=(1+u_n)/2\), and let \(\fr{y}=y-\lfloor y\rfloor\). Directly from \eqref{eq:signed},
+\begin{equation}\label{eq:modrec}
+ v_n=\fr{v_{n-1}+x_n},\qquad f(n/\lambda)-q_n=2(v_n-v_{n-1}).
+\end{equation}
+Indeed the signed threshold is equivalent to \(v_{n-1}+x_n\geq1\). Rotations are invertible on \([0,1)\), so these equations also specify all negative indices and agree with the backward rule in \cite[Eq.~(9)]{dd}.
+
+Suppose \(x_{n+N}=x_n\) and put \(S_0=0\), \(S_j-S_{j-1}=x_j\) for \(j\in\Z\), and \(\alpha=S_N\). Then \(S_{j+N}=S_j+\alpha\). From initial state \(v_0=z\), \(v_j(z)=\fr{z+S_j}\). For the rest of this section assume \(\alpha\) is irrational and \(P=N/\lambda\). Denote the continuous error by \(E(t,z)\). Uniform absolute convergence of the reconstruction sum on \([0,P]\times[0,1)\) follows from bounded states and Schwartz decay. By shifting the index \(N\) samples,
+\[
+ E(t+kP,z)=E(t,\fr{z+k\alpha})\qquad (k\in\Z).
+\]
+For \(0\leq t\leq P\) a finite truncation in the sample index has only finitely many jumps as a function of \(z\), independent of \(t\). Hence \(J(z)=P^{-1}\int_0^P|E(t,z)|^2dt\) is a uniform limit of Riemann-integrable functions. Equidistribution of the irrational rotation gives the limit in \eqref{eq:em} as \(\int_0^1 J(z)\,dz\), regardless of \(z\); partial periods at the ends have no effect. Here and below all energy formulas apply when the ideal sample reconstruction of the input is exact.
+
+For \(m\in\Z\setminus\{0\}\) and \(\ell\in\Z\) set
+\begin{equation}\label{eq:freq}
+ \nu_{m,\ell}=\frac{m\alpha+\ell}{P},
+ \qquad
+ A_{m,\ell}=\frac1N\sum_{j=0}^{N-1}\ee\!\left(mS_j-\nu_{m,\ell}j/\lambda\right).
+\end{equation}
+The nonzero Fourier coefficient of \(z\mapsto \fr{z}\) at \(m\) is \(-1/(2\pi i m)\). In the \(m\)-th \(z\)-mode the state sequence is therefore a constant multiple of \(\ee(mS_j)\), and its reconstructed mode becomes periodic in \(t\) after multiplication by \(\ee(-m\alpha t/P)\). To compute the ordinary period Fourier coefficients, write \(n=j+kN\) and unfold \(t\in[0,P]\) using \(t-kP-j/\lambda\). The multiplier from the block shift is \(\ee(k(m\alpha-\nu_{m,\ell}P))=1\); the resulting integral over \(\R\) gives \(\widehat g(\nu_{m,\ell})\), times \(A_{m,\ell}\). In the shifted state \(v_{n-1}\) the reconstruction is translated by \(1/\lambda\), giving the factor \(\ee(-\nu_{m,\ell}/\lambda)\). The factor \(2\) in \eqref{eq:modrec} and the absence of a zero mode give, by Parseval in \(z\) and then in \(t\),
+\begin{equation}\label{eq:energy}
+ \mean_\lambda =
+ \sum_{m\ne0}\ \sum_{\ell\in\Z}
+ \frac{1}{\pi^2m^2}
+ |\widehat g(\nu_{m,\ell})|^2
+ |1-\ee(-\nu_{m,\ell}/\lambda)|^2\,|A_{m,\ell}|^2 .
+\end{equation}
+All interchanges above are justified by the bounded states, uniform Schwartz tail, and \(L^2\) Parseval on the two finite intervals. The physical frequencies are distinct: equality between two of them would give \((m-m')\alpha=\ell'-\ell\), and hence \(m=m'\), \(\ell=\ell'\). In particular the term from one chosen frequency cannot be canceled by another. No claim of a uniform gap between lines is required.
+
+\section{A single line with sharp slow decay}
+In Theorem~\ref{thm:sharp}, let \(h(s)=(1-\cos(2\pi s))^r\). For \(N>r\), discrete averaging of the degree-\(r\) trigonometric polynomial \(h\) gives its constant coefficient
+\[
+ \mu_h=2^{-r}\binom{2r}{r}, \qquad \alpha=N/2+\epsilon N\mu_h.
+\]
+The formula for \(\mu_h\) follows by taking the constant coefficient of \(2^{-r}(1-\ee(s))^r(1-\ee(-s))^r\). Thus \(\alpha\) is irrational. Set
+\[
+ m=2,\qquad \kappa_N=1+\fr{2\alpha},\qquad \nu_N=\kappa_N/P .
+\]
+This is one of the frequencies in \eqref{eq:freq}. It lies in \([1/P,2/P)\subseteq (0,1/2]\), where every admissible filter has gain one, and is bounded away from zero. Subtracting the integer \(j\) from the phase \(2S_j-\kappa_Nj/N\) does not change the exponential. Define signed partial sums \(B_j\) by \(B_0=0\), \(B_j-B_{j-1}=h(j/N)\), and put
+\[
+ \theta_N(j)=2\epsilon B_j-\kappa_N j/N .
+\]
+Because \(\kappa_N\equiv 2\alpha\pmod1\), the sequence \(\ee(\theta_N(j))\) is \(N\)-periodic. Its mean may be computed on the centered consecutive set \(-\lfloor N/2\rfloor\leq j <N-\lfloor N/2\rfloor\).
+
+We use a simple exponential-sum estimate. If consecutive phase increments \(\delta_j=\theta(j+1)-\theta(j)\) are monotone and stay in \([k+\eta,k+1-\eta]\) for an integer \(k\) and \(0<\eta\leq1/2\), then
+\begin{equation}\label{eq:onediff}
+ \left|\sum_{j=a}^b\ee(\theta(j))\right|\leq C_0/\eta
+\end{equation}
+with an absolute constant. Write each term as \((\ee(\theta(j+1))-\ee(\theta(j)))/(\ee(\delta_j)-1)\) and sum by parts. The reciprocal equals \(-1/2-(i/2)\cot(\pi\delta_j)\), whose variation and endpoint magnitudes are \(O(1/\eta)\) on this interval. A last term without a tested increment can be removed at cost at most one. This is the usual first-difference (Kusmin--Landau) estimate.
+
+Let \(H=N^{1-1/d}\) and \(a=2\epsilon(2\pi^2)^r/d\). For every fixed \(M<\infty\), uniformly for integers \(|j|\leq MH\),
+\begin{equation}\label{eq:local}
+ \theta_N(j)=a(j/H)^d+o(1).
+\end{equation}
+In fact \(h(s)=(2\pi^2)^r s^{d-1}+O(s^{d+1})\) near zero. Summation of the leading power gives \(j^d/d+O((1+|j|)^{d-1})\) with the signed convention even for \(j<0\), since \(d-1\) is even. The higher terms give \(O_M(N^{-2/d})\) and the term \(-\kappa_N j/N\) is \(O_M(N^{-1/d})\). Thus the corresponding normalized sum, divided by \(H\), tends to \(\int_{-M}^M \ee(a y^d)\,dy\) by Riemann sums. On either of the two remaining half-period tails, the increments \(2\epsilon h((j+1)/N)-\kappa_N/N\) are monotone and, for large \(N\) at each fixed \(M\geq1\), are at least \(c_0 M^{d-1}/H\) and at most \(1/2\). One may discard a bounded number of samples adjoining the cuts. The total omitted sum divided by \(H\) is \(O(M^{1-d})\) by \eqref{eq:onediff}. It follows that
+\begin{equation}\label{eq:constant}
+ N^{1/d} A_{2,\ell_N}\ \longrightarrow\
+ \int_{\R}\ee(a y^d)\,dy
+ =
+ \frac{2\Gamma(1/d)}{d(2\pi a)^{1/d}}\cos\!\left(\frac{\pi}{2d}\right)>0 .
+\end{equation}
+The integral is the symmetric oscillatory limit. The evaluation follows by substituting \(s=2\pi a y^d\) on the positive half and taking the real part of the Abel-damped Gamma integral. In particular the two sides of the stationary phase add, rather than cancel. Since \(|1-\ee(-\nu_N/\lambda)|\) is bounded above and below by positive multiples of \(1/\lambda\) for large \(\lambda\), the single term in \eqref{eq:energy} proves the lower bound. The same calculation uses only the passband value when \(g\) varies with \(\lambda\).
+
+\section{Uniform bound for all contributing lines}
+We prove for the same input, for every \(m\ne0\) and every real \(\nu\) used in \eqref{eq:freq},
+\begin{equation}\label{eq:up}
+ |A_{m,\ell}|\leq C_r\min\{1,(|m|/N)^{1/d}\},
+\end{equation}
+where \(C_r\) can also depend on \(\epsilon\). The trivial bound is one. The increments of the phase in \eqref{eq:freq} are values of
+\[
+ D(s)=m(1/2+\epsilon h(s))-\nu/\lambda
+\]
+at grid points. This is monotone on each of the two half-periods. Outside neighborhoods of radius \(b\) of the extrema its derivative has magnitude at least \(c_r |m| b^{d-2}\), for \(0<b\leq1/8\). This follows from the order \(d-2\) of \(h'\) at zero and its simple zero at \(1/2\). Where \(\dist(D(s),\Z)<\eta\), the total length outside these neighborhoods is at most \(C\eta/b^{d-2}\): the preimage of each interval of width \(2\eta\) is bounded by the inverse derivative, and \(D\) meets \(O(|m|)\) integers on each monotonic part. Together the discarded intervals have \(O(|m|)\) components, so discarding their grid points costs \(O(N(b+\eta/b^{d-2})+|m|)\) in the unnormalized sum. On the remaining \(O(|m|)\) consecutive runs the increments stay at distance \(\eta\) from all integers and are monotone, giving \(O(|m|/\eta)\) by \eqref{eq:onediff}. The bounded endpoint adjustment for each run is absorbed. For \(|m|/N\) small choose
+\[
+ b=(|m|/N)^{1/d},\qquad \eta=b^{d-1}.
+\]
+All terms after division by \(N\) are \(O(b)\). Where \(b>1/8\) the trivial bound suffices by enlarging the constant, proving \eqref{eq:up}.
+
+For each \(m\), the compact support of \(\widehat g\) contains a bounded number of \(\nu_{m,\ell}\), independently of \(N\). On that support \(|1-\ee(-\nu/\lambda)|\leq2\pi|\nu|/\lambda\). Inserting \eqref{eq:up} into \eqref{eq:energy} yields the upper bound, since
+\[
+ \sum_{m\ne0}|m|^{-2+2/d}<\infty\qquad(d\geq3),\qquad N=P\lambda .
+\]
+
+\section{Cubic order after averaging fixed offsets}
+The preceding result concerns one fixed waveform, including its offset. A different conclusion holds for a range of offsets selected once per input, not fresh noise at each sample.
+
+\begin{theorem}[Averaging a fixed offset]\label{thm:offset}
+Let \(f_a(t)=2(a+y(t))-1\), where \(y\) is a fixed real trigonometric polynomial of period \(P>0\), with frequencies in \([-1/2,1/2]\). Let \(a\) have a probability density \(w\), supported in a bounded interval \(I\) of admissible offsets on which \(0<a+y(t)<1\) for all \(t\). If \(w\) is bounded above, then \(\int \mean_\lambda(f_a,g,u_0)w(a)\,da=O(\lambda^{-3})\) as \(N=\lambda P\to\infty\) through integers. If \(w\) is also bounded below by a positive constant on a nondegenerate subinterval of \(I\), the rate is \(\Theta(\lambda^{-3})\). The exceptional offsets where the time-mean formula may not apply are null.
+\end{theorem}
+
+\begin{proof}
+Let \(Y_j=\sum_{i=1}^j y(i/\lambda)\). Then \(S_j=ja+Y_j\), and substitution into \eqref{eq:freq} gives
+\[
+ \nu_{m,\ell}(a)=\frac{m(Na+Y_N)+\ell}{P},\qquad
+ A_{m,\ell}=\frac1N\sum_{j=0}^{N-1}
+ \ee\!\left(m(Y_j-jY_N/N)-\ell j/N\right).
+\]
+Thus \(A_{m,\ell}\) does not depend on \(a\), is periodic in \(\ell\) modulo \(N\), and \(\sum_{\ell=0}^{N-1}|A_{m,\ell}|^2=1\) by finite Fourier orthogonality. For each \(N\), \(Na+Y_N\) is irrational except at countably many \(a\), so \eqref{eq:energy} holds almost everywhere. Denote \(W_\lambda(\nu)=|\widehat g(\nu)|^2|1-\ee(-\nu/\lambda)|^2\). For each \(m,\ell\), changing variables from \(a\) to \(\nu_{m,\ell}(a)\) gives the Jacobian \(P/(|m|N)\). At any fixed \(\nu\), the integers \(\ell\) giving \(a\in I\) lie in an interval of length \(|m|N|I|\), so their squared amplitudes sum to at most \(|m||I|+2\). With a bounded density, integration of \eqref{eq:energy} is therefore at most a constant times \(N^{-1}\int W_\lambda\), using \(\sum_{m\ne0}m^{-2}<\infty\). The fixed compact band gives \(\int W_\lambda=O(\lambda^{-2})\).
+
+For the lower bound, apply the same change of variables on a subinterval where \(w\geq w_*>0\). Fix one nonzero integer \(m\) large enough that \(|m|\) times this subinterval's length is at least two. The resulting interval of \(\ell\) at every \(\nu\) includes a full residue system modulo \(N\), so its squared amplitudes sum to at least one. The corresponding term is bounded below by a positive constant times \(N^{-1}\int W_\lambda\). The unit passband on any fixed interval bounded away from zero gives \(\int W_\lambda\geq c_g\lambda^{-2}\), completing the proof.
+\end{proof}
+
+\section{Relation to prior bounds}
+Daubechies and DeVore explicitly distinguish the per-input conjecture from input averaging \cite[Eq.~(14), Sec.~2.3]{dd}. Exact spectra of deterministic loops, including DC and sinusoidal stimuli, are classical \cite{graydc,graysin}. In particular G\"unt\"urk and Thao already establish exceptional constant inputs with slow decay \cite[Thm.~8.2]{gt}. Thao also reported departures from the white-noise exponent for time-varying inputs in studies of asymptotic modulators and gave a spectral framework for stationary time-varying inputs \cite{thao02,thao07}. These precedents preclude attributing the first observation of slow rates or of tonal error to this work. The new point here is the sharp family of \emph{nonconstant} finite-Fourier examples over every sufficiently large synchronized oversampling rate. G\"unt\"urk's pointwise improved estimate away from stationary points \cite{gunturk} is of a different form.
+
+Chen and Tellambura \cite[Cor.~1, p.~IV--466]{ct} state a near-cubic bound \(O_{x,\delta}(\lambda^{-3+\delta})\) for each periodic bandlimited input in \([1,2]\). To compare exactly, replace \(f\) in \eqref{eq:signed} by the input \(3/2+f/2\) in their normalization, send \(q\) to \(3/2+q/2\), and send \(u\) to \((1+u)/2\). Their modulo recurrence has the same rotations, and the rescaling divides the squared error by four. Their reconstruction passband includes the selected frequency for every sufficiently large \(\lambda\). Thus the lower bound for \(r=1\) contradicts their stated rate for any \(0<\delta<1/3\). A longer Chen--Han preprint \cite[Cor.~3]{ch} also states the near-cubic conclusion. In its derivation before (3.13) and again before (3.17), the decaying factor used for a partial sum of \(k^{-1-a/2}\) with \(a>0\) would bound a tail rather than the sum from \(k=1\); that sum does not tend to zero.
+
+The offset average here is not dither and does not establish the conjecture for every possible ensemble. Nor does an asymptotic infinite-time line imply the spur is uniformly resolvable in a finite FFT; the frequency in the proof varies with \(\lambda\). These are results for an ideal noiseless deterministic loop and matched reconstruction, not measurements or SNDR specifications for a converter.
+
+\paragraph{Acknowledgment.} ChatGPT was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{dd} I. Daubechies and R. DeVore, Approximating a bandlimited function using very coarsely quantized data: a family of stable sigma-delta modulators of arbitrary order, \emph{Ann. of Math.} 158 (2003), 679--710. \href{https://doi.org/10.4007/annals.2003.158.679}{doi:10.4007/annals.2003.158.679}.
+\bibitem{graydc} R. M. Gray, Spectral analysis of quantization noise in a single-loop sigma-delta modulator with DC input, \emph{IEEE Trans. Commun.} 37 (1989), 588--599. \href{https://doi.org/10.1109/26.31143}{doi:10.1109/26.31143}.
+\bibitem{graysin} R. M. Gray, W. Chou, and P. W. Wong, Quantization noise in single-loop sigma-delta modulation with sinusoidal inputs, \emph{IEEE Trans. Commun.} 37 (1989), 956--968. \href{https://doi.org/10.1109/26.35376}{doi:10.1109/26.35376}.
+\bibitem{gt} C. S. G\"unt\"urk and N. T. Thao, Ergodic dynamics in sigma-delta quantization: tiling invariant sets and spectral analysis of error, \emph{Adv. Appl. Math.} 34 (2005), 523--560. \href{https://doi.org/10.1016/j.aam.2003.11.004}{doi:10.1016/j.aam.2003.11.004}.
+\bibitem{thao02} N. T. Thao, MSE behavior and centroid function of \(m\)th-order asymptotic sigma-delta modulators, \emph{IEEE Trans. Circuits Syst. II} 49 (2002), 86--100. \href{https://doi.org/10.1109/TCSII.2002.1002511}{doi:10.1109/TCSII.2002.1002511}.
+\bibitem{thao07} N. T. Thao, Formal spectral theory for ideal sigma-delta quantization with stationary time-varying inputs, \emph{IEEE ICASSP} (2007), III--1481--III--1484. \href{https://doi.org/10.1109/ICASSP.2007.367128}{doi:10.1109/ICASSP.2007.367128}.
+\bibitem{gunturk} C. S. G\"unt\"urk, Approximating a bandlimited function using very coarsely quantized data: improved error estimates in sigma-delta modulation, \emph{J. Amer. Math. Soc.} 17 (2004), 229--242. \href{https://cims.nyu.edu/~gunturk/improved.pdf}{Author PDF}.
+\bibitem{ct} W. Chen and C. Tellambura, Time average MSE analysis for the first order sigma-delta modulator with the inputs of bandlimited signals, \emph{IEEE ICASSP} (2005), IV--465--IV--468. \href{https://doi.org/10.1109/ICASSP.2005.1416046}{doi:10.1109/ICASSP.2005.1416046}.
+\bibitem{ch} W. Chen and B. Han, Improving the accuracy estimate for the first order sigma-delta modulator, author-posted preprint, 28 February 2003. \href{https://www.researchgate.net/publication/254229266_IMPROVING_THE_ACCURACY_ESTIMATE_FOR_THE_FIRST_ORDER_SIGMA-DELTA_MODULATOR}{Author copy}.
+\end{thebibliography}
+\end{document}
+

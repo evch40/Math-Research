@@ -3,6 +3,12 @@
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
+## [When does first-order sigma-delta quantization miss the cubic error rate?](periodic-sigma-delta/PeriodicSigmaDelta.pdf)
+
+For fixed periodic inputs to the ideal deterministic one-bit loop, the long-time mean-square error can decay as slowly as $\lambda^{-2-2/(2r+1)}$, with matching upper and lower bounds. A fixed biased sinusoid gives exponent $8/3$, contradicting a published near-cubic claim for every periodic input. Averaging over a range of fixed offsets instead recovers cubic decay under the stated assumptions. Written proof; not Lean-verified or hardware-tested.
+
+[Paper (PDF)](periodic-sigma-delta/PeriodicSigmaDelta.pdf) · [LaTeX source](periodic-sigma-delta/PeriodicSigmaDelta.tex)
+
 ## [Can repeated wafer tests spread out probe contacts?](repeated-wafer-probing/)
 
 On a published 31×31 wafer model, alternating two individually optimal probe charts lowers the worst cumulative count from four contacts to three in two passes without increasing touchdowns. The exact lower bound is ⌈3r/2⌉ for every r passes. One equally good first chart cannot be repaired by any second pass at cap three; the authors’ archived chart can. This qualifies modeled contact counts, not measured wafer damage or tester time.

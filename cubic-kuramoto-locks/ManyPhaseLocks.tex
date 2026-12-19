@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\pdfmapfile{+lm.map}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\VV}{\mathcal V}
+\title{Many robust phase-locked states\\in random cubic oscillator networks}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Prior work shows that the number of uniformly stable nonsynchronous states in the homogeneous Kuramoto model on a random simple cubic graph diverges in probability, without a graph-order rate. We give such a rate: there are at least \(\exp(cn/((\log n)^4\log\log n))\) distinct stable phase locks, modulo global rotation, with high probability. The same graph supports this many locks for every centered frequency perturbation and symmetric coupling perturbation in a common box of radius \(c'/\log n\). All the constructed states have uniform positive weighted-Laplacian gaps. The proof packs disjoint cycle neighborhoods and continues all signed assignments of a known local oscillator profile using a sup-norm Green bound for weighted expanders. We also show that the worst-case linearized detuning-to-edge-angle norm is of order \(\log n\) uniformly across the constructed branches. This is a local sensitivity result, not a bound on nonlinear lock existence or on basin volume.
+\end{abstract}
+
+\section{Model and result}
+Orient each undirected edge of a connected graph \(G=(V,E)\) arbitrarily and let \(B\) be the incidence matrix with a row \(e_u-e_v\) for the oriented edge \(uv\). For positive symmetric couplings \(w=(w_e)\) and intrinsic frequencies \(\omega\), consider the continuous-time model
+\[
+\dot\theta=\omega-\Phi_w(\theta),\qquad
+\Phi_w(\theta)=B^\mathsf{T}\operatorname{diag}(w)\sin(B\theta)
+\]
+on \((\mathbb R/2\pi\mathbb Z)^V\). The sine acts coordinatewise. Since \(\one^\mathsf{T}\Phi_w=0\), a frequency-locked solution has common frequency \(n^{-1}\sum_v\omega_v\). In its rotating frame put \(f=\omega-(n^{-1}\sum_v\omega_v)\one\). A phase lock solves \(\Phi_w(\theta)=f\); it is considered modulo common rotation. Its harmonic stiffness matrix is
+\[
+H_w(\theta)=D\Phi_w(\theta)
+ =B^\mathsf{T}\operatorname{diag}\!\big(w_e\cos((B\theta)_e)\big)B.
+\]
+At a lock, a positive gap on \(\VV=\one^\perp\) gives local exponential stability modulo rotation. At \(f=0,w_e=1\) such locks are strict local minima of the Kuramoto energy on the rotation quotient. Angles on edges are taken in the principal interval \((-\pi,\pi]\).
+
+\begin{theorem}\label{thm:main}
+Let \(G_n\) be uniformly distributed over the labeled simple 3-regular graphs on even \(n\). There are positive constants \(c_0,c_1,c_2,c_3\), independent of \(n\), with the following property with probability tending to one. For \emph{every} \(f\in\VV\) and symmetric edge weights \(w\) with
+\begin{equation}\label{eq:scope}
+ \|f\|_\infty+\|w-\one\|_\infty\le \frac{c_0}{\log n},
+\end{equation}
+the network has at least \(\exp(c_1n/((\log n)^4\log\log n))\) phase locks modulo rotation with every edge cosine at least \(c_2\) and \(H_w|_{\VV}\succeq c_3 I\). Each has an attracting Euclidean ball of fixed positive radius in a local rotation-quotient chart. At most the all-inactive label can be synchronized.
+\end{theorem}
+
+DeVille and Ermentrout~\cite{DE} studied multiplicity numerically in random cubic graphs. Colbrook's public solution~\cite{C,CS} gives a nonsynchronous stable state with high probability; its companion note~\cite{CM} already gives a deterministic many-minima theorem using disjoint neighborhoods and proves that the number tends to infinity in probability, without a graph-order growth rate. Carvallo, Groisman and Mitsche~\cite{CGM} independently proved single-state existence in their first preprint version, later withdrawn after they found the earlier result. We use the cycle-and-tree profile appearing in both treatments. The change is to use a max-norm continuation whose required depth is independent of the number of simultaneously activated neighborhoods, and to pack explicitly growing neighborhoods. General counting and winding-cell methods~\cite{Ferg,JHSB} do not by themselves give the stated random-graph lower bound.
+
+In an ideal reciprocal oscillator-array phase model with nominal coupling \(K\), time can be rescaled by \(K\); thus the detuning in \eqref{eq:scope} is relative to \(K\). A common-frequency measurement need not distinguish any of these relative phases. The theorem concerns the ideal deterministic phase-only model, not circuit validation, delay, stochastic noise, or the probability that a random initial phase lands in any particular basin. Electronic phase-model realizations under separate assumptions are discussed in~\cite{Frei}.
+
+\section{A uniform continuation bound}
+Write \(L=B^\mathsf{T}B\) and assume \(L|_\VV\succeq \gamma I\). If \(H\) is a weighted graph Laplacian with all edge conductances at least \(h>0\), then \(H|_\VV\succeq h\gamma I\). For \(g\in\VV\),
+\begin{equation}\label{eq:heat}
+ \|H^\dagger g\|_\infty
+ \le \int_0^\infty\min(1,\sqrt n\, e^{-h\gamma s})\,ds\,\|g\|_\infty
+ =\frac{1+\tfrac12\log n}{h\gamma}\,\|g\|_\infty.
+\end{equation}
+Indeed \(e^{-sH}\) has nonnegative entries and row sums one, while its restriction to \(\VV\) has Euclidean operator norm at most \(e^{-h\gamma s}\). Integrating \(e^{-sH}g\) gives \(H^\dagger g\), the inverse on \(\VV\).
+
+\begin{lemma}\label{lem:continue}
+Let \(u_0\in\VV,\ b>0\) and suppose all \(w_e\cos((Bu)_e)\ge h>0\) for \(\|u-u_0\|_\infty\le b,\ u\in\VV\). Put \(M=(1+\tfrac12\log n)/(h\gamma)\). If \(f\in\VV\) and \(M\|f-\Phi_w(u_0)\|_\infty\le b/2\), there is a lock \(u_*\in\VV\) with \(\|u_*-u_0\|_\infty\le b/2\).
+\end{lemma}
+\begin{proof}
+Continue in the target current, solving the ordinary differential equation on \(\VV\)
+\[
+ u'(s)=\bigl(H_w(u(s))|_\VV\bigr)^{-1}
+                       \bigl(f-\Phi_w(u_0)\bigr),
+ \qquad u(0)=u_0.
+\]
+The vector field is smooth in the open region containing the indicated ball. By \eqref{eq:heat} the speed in the max norm is at most \(b/2\) while in the ball. On \(0\le s\le1\), the path therefore stays in the smaller compact ball; the local solution extends to \(s=1\). The chain rule gives \(\Phi_w(u(s))=(1-s)\Phi_w(u_0)+sf\).
+\end{proof}
+
+This continuation uses a single factor \(M\), without the squared inverse norm needed by a direct Newton ball estimate. It works deterministically for every input satisfying the same residual bound.
+
+\section{The profiles and their independent labels}
+The radius-\(R\) neighborhood of a cycle of length \(\ell\equiv0\pmod4\) is \emph{clean} if its induced graph consists of the cycle with one outward edge per cycle vertex and a complete binary branch down to depth \(R\), with no additional internal edges. In a cubic graph, edges to the outside can then leave only from depth \(R\). For \(\eta\in(0,\pi/2)\) let
+\[
+ t=\pi-\eta/2,\qquad
+ \delta_j=\arcsin(2^{-j}\sin\eta),\quad j\ge0.
+\]
+Assign the cycle values \(t,t,-t,-t\) periodically in a chosen orientation. For a vertex of sign \(\sigma\in\{+1,-1\}\), assign \(\sigma(t-\sum_{j=0}^{k-1}\delta_j)\) at depth \(k\) along its branch. Choose the unique \(\eta_R\) that makes the value at depth \(R\) zero. To verify existence and uniform bounds for \(R\ge4\), the scalar equation is
+\[
+ \pi-\tfrac32\eta-\sum_{j=1}^{R-1}\arcsin(2^{-j}\sin\eta)=0.
+\]
+The left side is strictly decreasing on \([0,\pi/2]\). At \(\eta=\pi/4\) it is positive, using \(\arcsin z\le(\pi/2)z\) for \(0\le z\le1\). At \(\eta=\pi/2\) and \(R=4\) it is negative, since \(\pi/6+1/4+1/8>\pi/4\). Consequently \(\pi/4<\eta_R\le\eta_4<\pi/2\); write \(\kappa=\cos\eta_4>0\).
+
+For unit weights this profile has zero torque at all nonleaves. A cycle vertex has one cycle neighbor at the same phase and one at opposite phase; the nonzero cycle sine term cancels the first branch sine term. Within a branch the identity \(\sin\delta_{j+1}=\tfrac12\sin\delta_j\) balances its parent with its two children. Every principal difference has magnitude at most \(\eta_R\). On edges leaving the neighborhood both endpoint phases are zero when the outside is set to zero, and the absolute residual at a depth-\(R\) leaf is at most \(2^{1-R}\).
+
+Now take \(k\) clean cycle neighborhoods at pairwise cycle distance exceeding \(2R+1\). Give each one a label in \(\{0,+1,-1\}\) and multiply its profile by the label. Phases off their neighborhoods are zero. After subtracting their common mean, denote the resulting vector by \(u_0\in\VV\). The bound on edge cosines is \(\kappa\) and \(\|\Phi_{\one}(u_0)\|_\infty\le2^{1-R}\) uniformly for all \(3^k\) labels. In each cycle choose an oriented edge crossing the sign change in the reference profile. Its principal difference has the three possible values \(0,\eta_R,-\eta_R\), perhaps with the last two interchanged. This is an edge signature, not the winding of this marked cycle: its successive nonzero phase increments in the reference profile cancel.
+
+Fix \(b>0\) sufficiently small that \(2b\le\kappa/2,\ b<\pi/32\). For all \(\|u-u_0\|_\infty\le b\), the cosines are at least \(\kappa/2\), by the Lipschitz bound for cosine. For \(w\) in \eqref{eq:scope} and large \(n\), the edge weights are at least \(1/2\), so we can take \(h=\kappa/4\) in Lemma~\ref{lem:continue}. In degree three,
+\[
+ \|f-\Phi_w(u_0)\|_\infty
+ \le 2^{1-R}+\|f\|_\infty+3\|w-\one\|_\infty.
+\]
+With \(\gamma>0\) fixed, choose \(R=\lceil\log_2\log n\rceil+R_0\) with a sufficiently large fixed \(R_0\), and then take \(c_0\) sufficiently small. The residual satisfies the condition in the lemma for every label and every allowed parameter. The corrected states are distinct modulo rotations: corrections move each marked edge by at most \(b\), so the three intervals around \(0,\eta_R,-\eta_R\) are disjoint and do not cross the principal-angle boundary. Any state with an active label is not synchronized.
+
+All locks have edge cosines at least \(\kappa/2\) and Hessian gap at least \(\kappa\gamma/4\). Moreover, in a sufficiently small fixed Euclidean ball around a lift of a lock, mean-zero displacement \(z\) changes an edge angle by at most \(\sqrt2\|z\|_2\). Throughout that ball \(H_w|_\VV\succeq(\kappa\gamma/8)I\), by decreasing the radius if needed. If a trajectory starts there, the integral of \(H_w\) on the segment between the lock and the current point gives
+\[
+ \frac{d}{dt}\|z\|_2^2
+ =-2\big\langle z,\Phi_w(u_*+z)-\Phi_w(u_*)\big\rangle
+ \le -(\kappa\gamma/4)\|z\|_2^2.
+\]
+The ball is invariant and attracted exponentially. Its radius is not a lower bound on any dimension-free fraction of the phase torus.
+
+\section{Packing logarithmic cycles in the random graph}
+Use the uniform pairing of \(3n\) labeled half-edges in groups of three. Take \(R=\lceil\log_2\log n\rceil+R_0\) as above. Let \(\ell\) be the largest multiple of four not exceeding
+\[
+ \log_2 n-3\log_2\log n-\log_2\log\log n,
+\]
+where a logarithm with no displayed base is natural. Thus
+\(
+ 2^\ell=\Theta(n/((\log n)^3\log\log n))
+\)
+and \(\ell=\Theta(\log n)\). In this section a cycle specification uses distinct labeled vertices and the half-edge pairs on the cycle, identifying rotations and reversal.
+
+Let \(X\) count specified cycles that occur. Put \(D_m=\prod_{j=0}^{m-1}(3n-2j-1)\). Counting cyclic vertex sequences and the \(6\) choices of entering and leaving stubs per vertex gives
+\[
+ \mu=\mathbb E X=\frac{(n)_\ell 6^\ell}{2\ell D_\ell}
+       \sim \frac{2^\ell}{2\ell}.
+\]
+The expected count of ordered pairs of vertex-disjoint cycles is
+\[
+ \frac{(n)_{2\ell}6^{2\ell}}{(2\ell)^2D_{2\ell}}=(1+O(\ell^2/n))\mu^2.
+\]
+
+For overlapping, distinct cycles, condition on a specified \(C\) occurring. A distinct simple cycle meeting \(C\) must use a departure along one of the at most \(\ell\) free stubs at a vertex of \(C\), and return to \(C\) in at most \(\ell\) steps. For each departure, encode a complete length-\(\ell\) candidate walk by a word of at most \(\ell-1\) binary choices, using a fixed order of the two stubs distinct from its arrival stub at each step. Such a word specifies at most one simple cycle in any fixed matching. To upper-bound its chance, expose only until the first return to \(C\), aborting if an outside vertex repeats. Before stopping, an outgoing stub at a newly visited outside vertex is unpaired, and at most \(\ell\) still-free stubs at \(C\) can cause return. Per step the conditional chance is \(O(\ell/n)\). Thus the expected number of distinct intersecting cycles conditional on \(C\) is \(O(\ell^3 2^\ell/n)\). A cycle may have more than one encoding, which only increases this upper bound. It follows that the overlap contribution is \(o(\mu^2)\), that \(\operatorname{Var}(X)=o(\mu^2)\), and hence \(X=(1+o_{\mathbb P}(1))\mu\).
+
+Given a specified cycle \(C\), explore its outward branches through depth \(R\), including pairings of remaining stubs at the boundary to check the induced graph. This exposes \(O(\ell 2^R)\) pairings. At every reveal, a partner at an already encountered vertex is chosen with conditional probability \(O(\ell 2^R/n)\); before such a collision the graph has exactly the required branches. The conditional failure probability for cleanliness is \(O(\ell^2 2^{2R}/n)\). For two disjoint specified cycles conditioned to occur, explore to distance \(2R+1\) from the first one, stopping if the second cycle is reached. There are \(O(\ell 2^{2R})\) pairings to expose; until the hit, at most \(\ell\) free stubs at the second cycle lead to a hit in any step, so close proximity has conditional probability \(O(\ell^2 2^{2R}/n)\).
+
+The expected number of bad individual cycles is \(o(\mu)\). The expected number of ordered pairs of vertex-disjoint close cycles divided by \(\mu\) is \(O(\mu\ell^2 2^{2R}/n)=O(1/\log\log n)=o(1)\). The expected intersecting-pair count divided by \(\mu\) is \(O(\ell^3 2^\ell/n)=o(1)\) as well. By Markov's inequality, remove \(o_{\mathbb P}(\mu)\) cycles to eliminate all bad cycles and at least one endpoint of every conflicting pair. There remain \(\Omega(n/((\log n)^4\log\log n))\) clean neighborhoods pairwise at cycle distance more than \(2R+1\).
+
+Simplicity of this configuration model has probability tending to \(e^{-2}>0\)~\cite{Boll}, and conditioning on simplicity gives the uniform labeled simple graph. Hence the packing event holds there with high probability. Independently of any assertion of probabilistic independence between events, Friedman's bound~\cite[Thm.~1]{Bor} gives \(L|_\VV\succeq\gamma I\) with high probability for \(\gamma=(3-2\sqrt2)/2>0\). Intersect the events. The deterministic construction on their intersection works for every allowed \(f,w\), so it proves Theorem~\ref{thm:main} without a union bound over labels or perturbations.
+
+\section{Linearized edge-angle sensitivity}
+At any of the constructed locks, the Jacobian taking centered detuning to edge angles is \(BH_w^\dagger|_\VV\), by implicit differentiation with \(w\) fixed. At synchrony with unit couplings it is \(BL^\dagger|_\VV\). Estimate \eqref{eq:heat} bounds these max-norms by \(O(\log n)\). The following lower bound is simultaneous over the admissible linearized Hessians.
+
+\begin{proposition}\label{prop:sensitivity}
+Fix \(0<a_-\le a_+<\infty\). With probability tending to one, for every weighted graph Laplacian \(H=B^\mathsf{T}\operatorname{diag}(a)B\) on \(G_n\) with \(a_e\in[a_-,a_+]\),
+\[
+ c\log n\ \le\ \|BH^\dagger|_\VV\|_{\infty\to\infty}\ \le\ C\log n
+\]
+for positive constants \(c,C\) depending only on \(a_-,a_+\).
+\end{proposition}
+\begin{proof}
+With high probability all but \(o(n)\) edges have a tree neighborhood about the edge to depth \(J=\lfloor(\log_2 n)/5\rfloor\). In the pairing model the expected fraction of exceptions is \(O(2^{2J}/n)=o(1)\): from a uniform edge expose its endpoints and outward branches, with \(O(2^J)\) reveals and collision probability \(O(2^J/n)\) per reveal. Condition on simplicity and intersect with the gap event, which also gives the upper bound by \eqref{eq:heat}. For any of the stated conductances, the edge leverages \(\lambda_e\) satisfy
+\[
+ \sum_{e=\{u,v\}}\lambda_e
+ =\operatorname{tr}(H H^\dagger)
+ =n-1,\qquad
+ \lambda_e=a_e(e_u-e_v)^\mathsf{T}H^\dagger(e_u-e_v).
+\]
+Since \(\lambda_e\ge0\), a fixed positive fraction of cubic edges has \(\lambda_e\le5/6\). Choose one such edge \(e=\{u,v\}\) having the indicated tree neighborhood. Let \(g=H^\dagger(e_u-e_v)\). The flux of this unit current through \(uv\) is \(\lambda_e\). For the outward layers of the tree on the \(u\)-side, write \(A_j\) for the sum of \(|g|\) on level \(j\), with \(u\) at level zero and the branch through \(v\) omitted. Summing \(Hg=e_u-e_v\) inside levels \(0,\ldots,j\) gives outward flux \(1-\lambda_e\ge1/6\) across the layer edges other than \(uv\). Its absolute value is bounded by \(a_+(2A_j+A_{j+1})\), since each parent has two children there. Summing for \(0\le j<J\) gives \(\|g\|_1\ge J/(18a_+)\). Let \(z=(\operatorname{sgn}g-\overline{\operatorname{sgn}g}\,\one)/2\), where the overline denotes the vertex average. Then \(z\in\VV,\ \|z\|_\infty\le1\), and by symmetry of \(H^\dagger\),
+\[
+ (e_u-e_v)^\mathsf{T}H^\dagger z=g^\mathsf{T}z=\tfrac12\|g\|_1.
+\]
+This proves the lower bound.
+\end{proof}
+Related logarithmic inverse-Laplacian bounds are classical in electrical routing~\cite{KM}. Florescu et al.~\cite[Claim~5.5]{FKGS} use the long bypass of a unit edge demand to obtain logarithmic absolute flow on deterministic high-girth expanders. Here the leverage average selects a locally tree-like edge in the random cubic ensemble for each comparable weight array; the estimate controls the corresponding linearized edge angle. It neither rules out nonlinear locks at larger detuning nor determines the total stable-state count or the sizes of its basins.
+
+\paragraph{Acknowledgment.}
+ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{DE} L. DeVille and B. Ermentrout, Phase-locked patterns of the Kuramoto model on 3-regular graphs, \emph{Chaos} \textbf{26} (2016), 094820, \href{https://doi.org/10.1063/1.4961064}{doi:10.1063/1.4961064}.
+\bibitem{C} M. J. Colbrook, Global synchronization of a random cubic graph (MD-06), public \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/matrix-discrepancy-and-optimization/MD-06}{research record}, September 2026.
+\bibitem{CS} M. J. Colbrook and G. Stepaniants, Numerical Linear Algebra, Explained: Twenty Problem Resolutions, Sec.~13, \href{https://arxiv.org/abs/2611.40370}{arXiv:2611.40370}, 2026.
+\bibitem{CM} M. J. Colbrook, MD-06: a supplementary multiplicity consequence, \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/c8a2b995bf46d55991b938441be462403afef435/references/colbrook-discrepancy-2026-09-11/submitted/research_notes/md06_many_minima.md}{research note}, 2026.
+\bibitem{CGM} C. Carvallo, P. Groisman and D. Mitsche, Random 3-regular graphs are not globally synchronizing, \href{https://arxiv.org/abs/2610.09135v1}{arXiv:2610.09135v1}, 2026; withdrawn in v2.
+\bibitem{Ferg} T. Ferguson, Topological states in the Kuramoto model, \emph{SIAM J. Appl. Dyn. Syst.} \textbf{17} (2018), 484--499, \href{https://doi.org/10.1137/17M112484X}{doi:10.1137/17M112484X}.
+\bibitem{JHSB} S. Jafarpour, E. Y. Huang, K. D. Smith and F. Bullo, Flow and elastic networks on the \(n\)-torus: geometry, analysis, and computation, \emph{SIAM Rev.} \textbf{64} (2022), 59--104, \href{https://doi.org/10.1137/18M1242056}{doi:10.1137/18M1242056}.
+\bibitem{KM} J. A. Kelner and P. Maymounkov, Electric routing and concurrent flow cutting, ISAAC (2009), \href{https://arxiv.org/abs/0909.2859}{arXiv:0909.2859}.
+\bibitem{FKGS} C. Florescu, R. Kyng, M. Probst Gutenberg and S. Sachdeva, Optimal electrical oblivious routing on expanders, ICALP (2024), article 65, \href{https://doi.org/10.4230/LIPIcs.ICALP.2024.65}{doi:10.4230/LIPIcs.ICALP.2024.65}.
+\bibitem{Frei} L. Freitas et al., Experimental Kuramoto platform, \emph{Phys. Rev. E} \textbf{114} (2026), L022202, \href{https://doi.org/10.1103/jpwn-hcwx}{doi:10.1103/jpwn-hcwx}.
+\bibitem{Boll} B. Bollob\'as, A probabilistic proof of an asymptotic formula for the number of labelled regular graphs, \emph{European J. Combin.} \textbf{1} (1980), 311--316, \href{https://doi.org/10.1016/S0195-6698(80)80030-8}{doi:10.1016/S0195-6698(80)80030-8}.
+\bibitem{Bor} C. Bordenave, A new proof of Friedman's second eigenvalue theorem and its extension to random lifts, \emph{Ann. Sci. \'Ec. Norm. Sup\'er.} \textbf{53} (2020), 1393--1439, \href{https://arxiv.org/abs/1502.04482}{arXiv:1502.04482}.
+\end{thebibliography}
+\end{document}

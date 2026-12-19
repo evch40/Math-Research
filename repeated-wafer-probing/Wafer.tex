@@ -1,0 +1,78 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,microtype}
+\hypersetup{hidelinks,pdftitle={Joint contact limits for repeated wafer probing},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.5em}
+\title{Joint contact limits for repeated wafer probing}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A multisite probe plan can be optimal on each electrical test pass and still concentrate repeated mechanical contacts on the same dies. We study repeated full covers with a fixed legal footprint and a cap on cumulative contacts at each required die. On Deckert, Reichelt and Holland-Moritz's published \(31\times31\) complete wafer model with the \(2\times8\) card, the least peak after \(r\) passes is exactly \(\lceil3r/2\rceil\), even if additional touchdowns are allowed. It is attained at the minimum \(42r\) touchdowns with each stage individually optimal at score \(558\) under that budget. A five-die inequality proves the lower bound. Fixed reuse gives \(2r\), and one individually optimal first chart cannot be extended to a two-pass cap of three, even with optimal re-planning. The authors' own archived chart \emph{can} be extended. We also give sharp formulas for fully required strips and two rectangular regimes; strips attain both minimum touchdown count and every uniform nondecreasing convex cumulative contact penalty. Mechanical contact counts in a modeled chart are not measurements of pad damage, yield, or tester time.
+\end{abstract}
+
+\section{What a pass must cover}
+Let \(D\subseteq\mathbb Z^2\) be the required dies, \(O\) the optional but physically contactable sites, and \(P\) a fixed probe footprint. A touchdown at \(a\) contacts every site of \(a+P\), and is legal if \(a+P\subseteq D\cup O\). A pass \(S\) is a set of legal anchors covering all \(D\). There is no rotation, overhang outside that chart or skipping required dies. The stages are distinct physical landings on the same registered chart. Write \(d_i(S)=|\{a\in S:i\in a+P\}|\). We distinguish the placement count \(|S|\), the benchmark's one-pass score \(V(S)=\sum_{i\in D}2^{d_i(S)-1}\), and the joint peak
+\[
+ H(S_1,\ldots,S_r)=\max_{i\in D}\sum_{p=1}^{r}d_i(S_p).
+\]
+Optional sites govern legality but do not share this cap unless expressly specified.
+
+Deckert et al.\ \cite{deckert} formulate the single-pass problem and identify repeated tests conditioned on earlier contact counts as a follow-on. Per-die caps and placement/route tradeoffs are already applied to single passes \cite{gore,lo}. We do not propose a new one-pass objective or general covering solver. We determine the exact repeated frontier for one published layout and a structured family, and show why choosing a first pass by its isolated optimum can fail to preserve later margin.
+
+\section{Exact decision on the published chart}
+Use zero-based file row and column coordinates. The chart has 517 required dies. The footprint is two consecutive rows by eight consecutive columns. There are 472 legal anchors, including eight touching only optional sites. Optional-only anchors cannot improve required coverage. The companion checks finite integer witnesses from the pinned published input without an optimization solver.
+
+\begin{theorem}
+For this chart the minimum required-die peak after \(r\ge1\) full passes is \(\lceil3r/2\rceil\). It is achieved with 42 touchdowns in each pass, the global minimum, and each pass has the minimum score 558 among plans with at most 42 touchdowns.
+\end{theorem}
+\begin{proof}
+In row 6 put lower markers at columns \(6,14,24\) and upper markers at columns \(11,19\). All five are required. An eight-column interval touching row 6 can start only between columns 4 and 19. It contains at most one lower marker. If it contains 6, it also contains 11. If it contains 14, a start at most 11 contains 11 and a later start contains 19. If it contains 24, it contains 19. Every legal anchor therefore hits at least as many upper markers as lower markers; anchors missing row 6 contribute zero to both. Sum over all passes to obtain \(3r\le2H\), independently of the touchdown budget.
+
+The companion replays two different covers, each with 42 anchors, 476 required dies contacted once and 41 twice. Their sets of doubly contacted required dies are disjoint. Repeat the pair \(\lfloor r/2\rfloor\) times, adding one of its plans when \(r\) is odd, to attain the lower bound.
+
+For placement minimality, 42 marked required dies are verified to meet each legal footprint in at most one die. For score minimality, let \(c_a=|(a+P)\cap D|\). The companion's nonnegative integer weights \(y_i,\beta\) satisfy
+\[
+ c_a\ge\sum_{i\in(a+P)\cap D}y_i-\beta
+ \quad\text{for every legal anchor},\qquad
+ \sum_{i\in D}y_i-42\beta=558 .
+\]
+A pass with at most 42 anchors therefore has \(\sum_i d_i(S)=\sum_{a\in S}c_a\ge558\). Since \(2^{k-1}\ge k\) for positive integers \(k\), its score is at least 558. Both witnessed plans attain it.
+\end{proof}
+For two passes the witnessed cumulative histogram (435 dies at two, 82 at three) also minimizes any uniform nondecreasing discrete convex penalty under these per-pass budgets: the total is at least \(2\cdot558\), and the witnessed loads balance that minimum over 517 dies. We do not assert analogous convex optimality on this chart for arbitrary \(r\).
+
+The authors' archived one-pass optimum has 42 touchdowns and score 558. The optional archive replay transposes its coordinates into the stated orientation on this symmetric input and checks the full contact array. It extends at the same 42-touchdown, 558-score budgets to cap three; fixed reuse peaks at four. A different independently found first plan has the same 42 touchdowns and score 558, but cannot be extended to cap three at any second-pass budget. The companion checks a second inequality: every footprint hits at least as many of three upper markers as of four lower markers. The locked first plan has already contacted each upper marker twice. The second pass must touch all four lower markers and may add only three upper-marker contacts. Reusing that plan attains four, so four is its exact best extension. This is a choice among equal optima, not a failure of all history-aware policies.
+
+\section{Sharp strip and band formulas}
+Consider a fully required row of \(n\ge k\) dies and a fixed \(1\times k\) footprint, no overhang. Write \(n=qk+t\), \(0\le t<k\). If \(t=0\), repeat the exact tiling: the peak is \(r\) and the minimum total is \(rq\) touchdowns. If \(t>0\), set \(s=k-t\).
+
+\begin{theorem}
+In the nondivisible case the least peak is \(r+\lceil r/q\rceil\), attained with \(r(q+1)\) touchdowns. The same schedules minimize \(\sum_i\phi(\sum_p d_i(S_p))\) for every uniform nondecreasing discrete convex \(\phi\), even if additional touchdowns are allowed.
+\end{theorem}
+\begin{proof}
+Each pass needs at least \(q+1\) intervals. In left-to-right order the first starts at 1, the last at \(n-k+1\), and consecutive starts have gaps \(g_j\le k\). Put \(S_0=0\), \(S_j=\sum_{h\le j}(k-g_h)\). The \((q+1)\)-st start is \(1+qk-S_q\le n-k+1\), hence \(S_q\ge s\). For \(\ell=1,\ldots,s\), choose the first index \(j\le q\) where \(S_j\ge\ell\). The overlap between these two consecutive footprints is \([jk-S_j+1,jk-S_{j-1}]\), which includes \(jk-\ell+1\). For each \(\ell\) the \(q\) possible marked dies therefore collect at least \(r\) extra hits. The \(s\) marker sets are disjoint. Pigeonhole proves the peak bound, while convexity and monotonicity lower bound the total penalty by distributing the \(r\) extras as equally as possible in each group (every other die receives at least \(r\)).
+
+Use \(q\) placement gaps in each pass, all \(k\) except one of length \(k-s\). The only repeated dies form the associated \(s\)-die block \([jk-s+1,jk]\). Use each junction \(j\) equally often up to one pass. This attains all the bounds at once.
+\end{proof}
+On a fully required \(m\)-row rectangle with an \(h\times k\) card, if \(h\mid m\) use the strip construction independently in disjoint \(h\)-row bands. Each physical row supplies the strip cap and convex-sum lower bound; one row per band proves the product touchdown lower bound. If \(h<m<2h\), the extreme rows force disjoint sets of top and bottom anchors. A shared middle row sees the resulting \(2r\) effective strip covers; their lower bound is valid even if further anchors are allowed. Assign the \(2r\) optimal strip covers to the top and bottom sets to attain it. The exact peak is \(2r\) if \(t=0\) and \(2r+\lceil2r/q\rceil\) otherwise, at the corresponding minimum touchdown count. These are narrow geometry results, not an algorithm for arbitrary footprints.
+
+Optional sites can create a tradeoff. In a seven-die row with \(1\times3\) footprint and just die 6 optional, \([1,3]\) and \([5,7]\) are forced. The unique minimum one-pass required-contact sum chooses \([4,6]\) as its middle, costing seven and touching required die 5 twice. Repeating gives total 14 and cap four. At the same six touchdowns, cap three requires at least 15 required contacts. Using \([2,4]\) instead as the middle in one pass attains it, with disjoint overlap sets. This is a tradeoff between peak and total required contacts, not between peak and placement count.
+
+\section{Limits of the engineering interpretation}
+The benchmark is a public modeled geometry, not records of electrical sort, measured scrub, contact failures, or wafer yield. Disabling an electrical site does not remove its mechanical contact on a rigid card. Chart coordinates must correspond to the same physical die across landings; a change of card or a probe landing on a different pad is a different exposure problem. Pad-stack, scrub alignment, depth and direction affect actual damage \cite{hunter}; no product damage threshold is inferred. Route distance, stage changeovers, intentionally repeated contacts, and tester runtime are not modeled. Less overlap at fixed touchdowns need not imply the same route cost or faster testing \cite{lo}. The outcome is exact qualification of a declared contact count under a stipulated chart, not production signoff.
+
+\paragraph{Reproducibility.}
+The repository supplies a fresh exact checker and certificate indices for lawful local copies of the pinned input and optional historical output. No upstream map, plan or code is redistributed.
+
+\paragraph{Acknowledgment.}
+ChatGPT was used in the development of this research.
+
+\begin{thebibliography}{10}
+\bibitem{deckert} D.\ Deckert, D.\ Reichelt, and P.\ Holland-Moritz, \emph{Introducing Covering Problems for the Electronic Wafer Test}, Operations Research Forum, vol.\ 6, art.\ 109, 2025, esp.\ Sec.\ 5. \href{https://doi.org/10.1007/s43069-025-00504-2}{doi:10.1007/s43069-025-00504-2}.
+\bibitem{gore} B.\ J.\ Gore and M.\ R.\ Allen, \emph{Method for optimizing probe card design}, U.S.\ patent 7,355,423, 2008. \href{https://patents.google.com/patent/US7355423B2/en}{US7355423B2}.
+\bibitem{lo} K.\ Lo, \emph{Integer Linear Programming Optimization for Wafer Sort Touchdown Reduction and Mechanical Risk Mitigation}, SWTest, 2026. \href{https://www.swtest.org/library/2026proc/pdf/T04_03_LO_SWTest-2026.pdf}{Author presentation}.
+\bibitem{hunter} S.\ Hunter, J.\ L.\ Clark, D.\ Hornberger, and L.\ Rubio, \emph{Use of Wire Bonding to Study Bond Pad Damage from Wafer Probe}, IMAPSource Proceedings, pp.\ 384--395, 2012. \href{https://doi.org/10.4071/isom-2012-TP41}{doi:10.4071/isom-2012-TP41}.
+\end{thebibliography}
+\end{document}

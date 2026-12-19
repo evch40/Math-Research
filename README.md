@@ -3,6 +3,12 @@
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
+## [Can repeated wafer tests spread out probe contacts?](repeated-wafer-probing/)
+
+On a published 31×31 wafer model, alternating two individually optimal probe charts lowers the worst cumulative count from four contacts to three in two passes without increasing touchdowns. The exact lower bound is ⌈3r/2⌉ for every r passes. One equally good first chart cannot be repaired by any second pass at cap three; the authors’ archived chart can. This qualifies modeled contact counts, not measured wafer damage or tester time.
+
+[Paper (PDF)](repeated-wafer-probing/Wafer.pdf) · [Reproduce the exact certificates](repeated-wafer-probing/)
+
 ## [Can a decoupling design be certified between frequency samples?](pdn-impedance-qualification/)
 
 An exact passive-circuit qualification procedure that distinguishes a proved pass, a feasible antiresonant failure, and an unresolved case. On an open PCB simulation with a 50 mΩ mask, the original grid misses a legal tolerance-case violation. A conditional damping certificate also quantifies how little added path inductance the model can tolerate. Not a measured board result or transient signoff.

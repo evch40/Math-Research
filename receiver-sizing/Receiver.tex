@@ -1,0 +1,94 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,microtype}
+\hypersetup{hidelinks,pdftitle={Sizing an Ordered Dual-Feed Receiver},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}{Proposition}
+\title{Sizing an Ordered Dual-Feed Receiver:\\A Single-Datagram Certificate for Memory and Service Rate}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A redundant receiver may see traffic in order on each of two feeds yet exhaust its working memory when just one datagram is absent. We study finite-trace qualification, not a probabilistic guarantee about future traffic. Each feed carries the same ordered records, possibly with different datagram boundaries. A receiver admits the first available copy and serves records in sequence at a finite deterministic rate. We prove that the largest resident charge over arbitrary omissions confined to one feed is attained after omitting at most one physical datagram. The resulting exact peak-memory and minimum-rate algorithms do not replay each omission and return directly verifiable witnesses. On a ten-minute paired archival sample with 3.78 million matched records across six independent lanes, full-feed replay misses a 64 KiB payload-buffer failure on one lane, whereas a safe global-skew bound is inconclusive for a different lane that fits. Both decisions are only for the stated receiver model.
+\end{abstract}
+\section{Engineering question}
+An engineer qualifying a dual-feed listener can replay both feeds together, then one at a time. Those tests answer what happens without a loss and during a full feed disconnect. They do not exhaust intermediate conditions: a late record can stall the consumer while later records continue to arrive on the faster feed. We ask how much memory and service capacity suffice on a fixed paired trace when other ingress times remain unchanged.
+ 
+The blocking phenomenon itself is known. Mohammadpour and Le Boudec~\cite{rbo} characterize instantaneous resequencing by time and byte offsets and give tight traffic-envelope bounds; the proof of their Theorem~6 explicitly places a delayed record in front of an early burst. Thomas, Mifdaoui and Le Boudec~\cite{rep} bound delay in networks with replicated packets. RFC~9550~\cite{pof} describes ordering functions with gap timers; design of adaptive and path-dependent timers has been studied separately~\cite{pinero}. Neither timeout behavior nor receiver-side recovery is within our model. Denholm et al.~\cite{fpga} implement time-, count- and hybrid-window arbitration on an FPGA. Our contribution is not a replacement for a timeout, nor a new longest-path algorithm: it is an exact paired-trace qualification for a specified finite-rate receiver under physical-datagram omissions, including differently bundled feeds and an attaining witness.
+
+\section{Receiver and omission contract}
+There is one sequence space of $n$ records. Each record appears once per feed, whose physical datagrams partition the records into contiguous blocks. A datagram's records share one availability time; different datagrams need not arrive in sequence. Unless otherwise stated, both copies are finite, the receiver starts empty, and the cohort drains completely. Omissions can be any subset of datagrams on one feed; there is no skipping, feedback, retransmission, or change to surviving timestamps. Thus any contiguous one-feed outage in this model is covered. Attainment for a narrower outage family requires that the witness datagram can be omitted on its own; a minimum outage duration or inseparable group of timestamps can invalidate that condition.
+
+Write $a_i$ for the first surviving arrival, $w_i>0$ for its memory charge and $s_i>0$ for its processing time. The work-conserving in-sequence server completes record $i$ at
+\[
+ C_i=\max(a_i,C_{i-1})+s_i,\quad C_0=-\infty,\qquad
+ C_j=S_j+\max_{k\le j}(a_k-S_{k-1}),
+\]
+where $S_j=\sum_{i\le j}s_i$, $W_j=\sum_{i\le j}w_i$, and empty prefixes vanish. The pool holds $w_i$ over $[a_i,C_i)$, \emph{including} the record in service. Simultaneous release and admission are atomic. Logical payload storage, fixed per-record slots and work can have different sizes. Pre-elimination queues, memory freed at service start, and physical pages pinned by multiple records are different contracts.
+
+\begin{theorem}[One physical datagram suffices]\label{single}
+The maximum resident charge over the allowed omission sets and all times is attained with at most one omitted physical datagram. The same holds for each record's latest completion.
+\end{theorem}
+\begin{proof}
+In a replay at a time $t$ with positive occupancy, let $j$ be the first uncompleted record, and take a maximizing $k$ in the expression for $C_j$. Restore every omitted datagram except the one, if any, withholding a copy of $k$. Its first surviving arrival stays unchanged, and every other admission can only move earlier. The maximizing term still attains the old $C_j$. Records before $j$ have completed, and $j$ and its successors still have not. Every former resident is therefore still resident, and others may now be present. The reverse inequality follows by inclusion. The same argument for the maximizing index gives the assertion about completion.
+\end{proof}
+
+\begin{proposition}[Summarizing the feeds separately loses information]
+For every $m\ge2$, two paired traces can have identical pristine arrivals, inter-feed-delay histograms, pristine peaks and both whole-feed-only peaks, but have robust peaks of one versus $m$ unit records.
+\end{proposition}
+\begin{proof}
+Use $m$ isolated records followed by a burst of $m$ records two time units apart, one unit of memory and service apiece, and singleton datagrams. Separate isolated records and the two blocks by more than $D+2$, where $D=2m+2$. Use this trace for A. In instance I delay only the isolated B copies by $D$; in II delay only the burst B copies by $D$. Both feeds individually remain ordered and can clear each record before the next arrival. In I, delaying any one record cannot span a following arrival and the burst copies coincide, so the peak is one by Theorem~\ref{single}. In II, omit the first A copy of the burst: the other $m-1$ are already waiting by the time the missing record's B copy arrives.
+\end{proof}
+
+\section{Computing peak memory}
+First take one record per physical unit. Write $A_i,B_i$ for the nominal feed times, $f_i=\min(A_i,B_i)$, $g_i=\max(A_i,B_i)$, and $F(t)=\sum_{f_i<t}w_i$ for the \emph{strict} cumulative first arrivals. Put $C_j^*=S_j+\max_{k\le j}(g_k-S_{k-1})$.
+\begin{theorem}[Atomic-unit formula]\label{atomic}
+The exact peak equals $\max_j[F(C_j^*)-W_{j-1}]$.
+\end{theorem}
+\begin{proof}
+At $t$ with first unfinished record $j$, admitted records have pristine time $\le t<C_j\le C_j^*$, giving the upper bound. Conversely, omit the earlier copy of a maximizing $k$ in $C_j^*$. The alternate arrives strictly before $C_j^*$, since $s_k>0$. Immediately before $C_j^*$ every pristine arrival counted by $F$ has thus been admitted, and only records before $j$ can have completed. The bound is attained. Counting arrivals at the completion timestamp would be incorrect.
+\end{proof}
+Now let $p=[l,u]$ denote one physical datagram, with time $t_p$ and opposite-feed times $b_i^p$ for $i\in p$. Denote pristine completions by $C_j^0$. After omitting $p$ the completions and strict cumulative admissions are
+\begin{align}
+ C_j^p&=\max\{C_j^0, S_j+\max_{i\in p,\,i\le j}(b_i^p-S_{i-1})\},\label{gc}\\
+ F_p(t)&=F(t)-{\bf1}_{t_p<t}\sum_{i\in p:\,b_i^p\ge t}w_i.\label{gf}
+\end{align}
+The peak is $\max_j[F_p(C_j^p)-W_{j-1}]$: occupancy between two consecutive completions can only increase. Sweep $j$. Groups beginning after $j$ cannot worsen this expression. If $u\le j$, all affected records arrive strictly before $C_j^p$, so no subtraction is needed there. Keep the largest prefix term of Eq.~\eqref{gc} for these finished groups and its identifier. At most two groups containing $j$ extend beyond it. For these use precomputed group-prefix maxima in Eq.~\eqref{gc} and sorted alternate times with cumulative weights for Eq.~\eqref{gf}. Along with the pristine replay this computes the exact robust peak in $O(n\log n)$ time and $O(n)$ storage. Saving the group and target record permits an ordinary FIFO witness replay. Erasing individual logical records instead can give a strictly pessimistic bound when an entire datagram must be absent.
+
+\section{Inverting the memory budget}
+Let $s_i=h_i/R$ with positive work $h_i$ and prefix $H_j$. For cap $M$ and optional absolute deadline $d_j$, set $\tau_j^p$ to the smaller of $d_j$ and the first time the \emph{inclusive} admitted charge after omitting $p$ exceeds $M+W_{j-1}$. Absent constraints contribute $+\infty$. By the strict left counting rule, equality at $\tau_j^p$ is safe. The cap and deadlines hold iff $C_j^p\le\tau_j^p$ for every $p,j$, including the pristine case. With atomic units Theorem~\ref{atomic} directly gives
+\[
+ R_{\min}=\max_{\substack{k\le j\\\tau_j^0<\infty}}
+ \frac{H_j-H_{k-1}}{\tau_j^0-g_k}.
+\]
+A finite nonpositive denominator makes the target infeasible at finite rate; if all constraints are vacuous the infimum is zero.
+
+For physical groups, check the pristine inequalities with $f_k$ in place of $g_k$. For groups finished by $j$, Eq.~\eqref{gc} must meet the pristine threshold because $F_p(C_j^p)=F(C_j^p)$. Query the ratios for $b_k^p$, $k\in p$, against $\tau_j^0$. For the at most two groups still active at $j$, use $\tau_j^p$ instead and restrict to $l\le k\le j$. Pristine terms are redundant here since $\tau_j^p\ge\tau_j^0$. These inequalities are necessary and sufficient. A ratio is a slope from $(b_k^p,H_{k-1})$ to $(\tau,H_j)$. In increasing-$k$ insertion order a candidate with no larger time and no smaller prefix work than a previously inserted candidate is dominated. Undominated points have increasing coordinates; maintain their lower convex hull and binary-search a maximizing tangent, checking nonpositive denominators first. Maintain one finished-group hull per feed and prefix hulls for the current groups. Each point is inserted a constant number of times. An altered weighted quantile can be found by binary search over recorded timestamps with the inclusive counterpart of Eq.~\eqref{gf}. This gives $O(n\log^2 n)$ worst-case time and $O(n)$ storage. Integer ratio comparisons avoid rounding a near-cap acceptance. Deadlines defined on a sender clock require an actual timebase relation; internal latency from the copy actually admitted subtracts $a_i^p$, not the nominal $f_i$.
+
+\section{Historical paired-trace engineering check}
+We replayed two public Databento archive samples~\cite{db} of the same ten-minute receive window. The capture pair contains six independent sequence spaces. MoldUDP64 framing~\cite{mold} provides a sequence number and message count; we paired on logical record identity and checked lengths and source timestamp agreement. Matching by datagram position would be incorrect: 61,897 of 3,781,027 matched records (about 1.64\%) were grouped differently on the two feeds. Two unmatched boundary records were not scored; the common cohorts retained complete datagrams in each feed. The paired timing follows the archive's file timestamps, not an independently calibrated timestamp at the target receiver's complete-record admission boundary. No omission in this study is a reported actual outage.
+
+At 1 Gbit/s of simulated processing of logical-message bytes, each logical byte counts once toward both work and resident memory. We compare three capacity predictions in bytes (six lanes in the same order):
+\begin{itemize}\renewcommand{\labelitemi}{$\bullet$}
+ \item The largest nominal or full-single-feed replay: 8,580; 10,465; 7,605; 10,920; 7,605; 6,695.
+ \item Exact under any one-feed omission set: 45,973; 55,315; 56,420; \textbf{69,127}; 47,726; \textbf{53,547}.
+ \item A safe uniform-skew envelope: 46,040; 55,315; 56,485; 69,192; 47,726; 118,895.
+\end{itemize}
+The last comparator is a deterministic upper bound for this trace: let $G=\max_i|A_i-B_i|$. Then $C_j^p\le C_j^0+G$ and $F_p\le F$, implying $\max_j[F(C_j^0+G)-W_{j-1}]$. It is not a claim about the sizing used by any particular product. At 64 KiB per dedicated lane, whole-feed-only qualification misses a failure on lane 4 (over by 3,591 bytes); the safe envelope cannot certify lane 6 although its exact replay fits (margin 11,989 bytes). Every exact maximum listed was attained on a replay of a legal datagram omission or the pristine case. Per-event identifiers, packet bytes, event times and application contents are not distributed with this study; the source and two archived input files are identified in the reproduction notes.
+
+These two decisions apply only to the stated payload accounting. Counting a hypothetical extra 16 bytes of fixed storage per resident record, with the same work, changes the exact requirements on lanes 4 and 6 to 86,135 and 66,683 bytes: lane 6 would no longer fit. These are sensitivity controls, not measured descriptor sizes. At the displayed rate, replacing the physical omissions by an artificial ability to erase arbitrary individual records is exact on five lanes and adds 65 bytes on lane 4. The reason to preserve grouping is correctness rather than a large systematic savings claim. For instance, three unit records can arrive via A as a two-record datagram at 0 and a singleton at 5, and via B as singletons at 10, 100, and 101. A two-record pool works at unit service under any single physical datagram loss. If only A's first logical record were independently erasable, an impossible omission on this datagram map, all three would be simultaneously resident even at arbitrarily high finite service rates.
+
+We also replayed a separately sourced public B3 developer PCAP example~\cite{b3} using matched transport headers. At 100 MB/s of UDP data bytes (counted for both memory and service, a different accounting unit and file), nominal, worst full-single-feed and exact one-datagram peaks were 5,008, 6,256 and 378,144 bytes respectively. The published sample's two file clocks were not independently calibrated and its timestamps do not establish production timing. It serves as an independent format and file-clock replay control, not evidence of any incident or hardware behavior.
+\section{Interpretation and limits}
+A hardware qualification must fix the admission reference point and characterize its uncertainty: a start-of-frame stamp is not the availability of a complete validated frame. Calibrate both feeds to a common monotonic receiver clock, verify the offered record inventory and physical omission units, then measure the service, occupancy and release of each memory charge on the selected lab replays. A machine that must stage simultaneous arrivals before reclaiming memory needs separate space. Winner-dependent zero-copy page lifetimes, shared pools, load-dependent service and recovery require separately validated models. 
+This is a finite-input qualification, not a traffic forecast, end-to-end latency claim, or nonblocking prescription for an operating venue. Unseen or right-censored duplicates are not known losses; a record truly lost on both feeds needs recovery. Unknown initial backlog and clipping at datagram boundaries matter. Separate channel maxima size dedicated partitions, and need not occur simultaneously in a shared pool. Packet timestamp reference, physical memory lifetimes, service variability and the input path before first-copy elimination all require independent characterization for a deployment. The receiver does not instrument, send, suppress, or alter live traffic.
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra was used in the development of this research.
+\begin{thebibliography}{9}
+\bibitem{rbo} E. Mohammadpour and J.-Y. Le Boudec, On Packet Reordering in Time-Sensitive Networks, \emph{IEEE/ACM Transactions on Networking}, 30(3), 1045--1057, 2022. \url{https://doi.org/10.1109/TNET.2021.3129590}
+\bibitem{rep} L. Thomas, A. Mifdaoui and J.-Y. Le Boudec, Worst-case Delay Bounds in Time-Sensitive Networks with Packet Replication and Elimination, \emph{IEEE/ACM Transactions on Networking}, 2022. \url{https://doi.org/10.1109/TNET.2022.3180763}
+\bibitem{pof} IETF, \emph{Deterministic Networking (DetNet): Packet Ordering Function}, RFC 9550, 2024. \url{https://www.rfc-editor.org/rfc/rfc9550}
+\bibitem{fpga} S. Denholm, H. Inoue, T. Takenaka, T. Becker and W. Luk, Network-Level FPGA Acceleration of Low Latency Market Data Feed Arbitration, \emph{IEICE Transactions on Information and Systems}, 98-D(2), 2015. \url{https://doi.org/10.1587/transinf.2014RCP0011}
+\bibitem{pinero} J.-C. Pi\~nero, A. Blanc, J. I. Alvarez-Hamelin and G. Z. Papadopoulos, Deterministic Networking (DetNet): Performance evaluation of the Packet Ordering Functions, \emph{Computer Communications}, 2025. \url{https://doi.org/10.1016/j.comcom.2025.108171}
+\bibitem{db} Databento, historical packet capture samples and capture architecture. \url{https://databento.com/pcaps}
+\bibitem{b3} B3, \emph{Binary UMDF}: PCAP examples, Equities Incremental Stream feeds A and B. \url{https://www.b3.com.br/en_us/solutions/platforms/puma-trading-system/for-developers-and-vendors/binary-umdf/}
+\bibitem{mold} Nasdaq, \emph{MoldUDP64 Protocol Specification}. \url{https://nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/moldudp64.pdf}
+\end{thebibliography}\end{document}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "source": {
+    "provider": "B3",
+    "label": "Binary UMDF paired Equities Incremental PCAP developer examples",
+    "landing_page": "https://www.b3.com.br/en_us/solutions/platforms/puma-trading-system/for-developers-and-vendors/binary-umdf/",
+    "header_specification": "https://www.b3.com.br/data/files/5C/B7/2E/07/C706F910CEC024F9AC094EA8/BinaryUMDF-MessageReference-v.2.3.1-enUS.pdf",
+    "source_license_status": "Anonymous download verified; redistribution rights for archive bytes not established. No archives included.",
+    "archive_sha256": {
+      "feed_a": "170101ee17edf631cef96c28aa27c2be73e70e34cbd04b0469f8c6df24bdb245",
+      "feed_b": "d675358cdb33798e19d4cce7d909c22780ba1269db6014913303193bcaf89b8b"
+    }
+  },
+  "scope": {
+    "sample": "Paired contiguous interior segment from the first 250000 capture records per leg",
+    "capture_tick_us": 1,
+    "clock_status": "Capture clock synchronization and acquisition/replay provenance are not independently validated.",
+    "model": "Observed file-clock receive order, immediate first-copy admission, noiseless work-conserving FIFO serialization with bytes resident through completion, atomic ties. Packet omissions are offline counterfactuals, not observed outages."
+  },
+  "input_aggregates": {
+    "paired_records": 249776,
+    "observed_internal_unmatched_records": 0,
+    "udp_payload_bytes_total": 31529284
+  },
+  "peaks_bytes_by_serializer_rate_MB_per_s": [
+    {
+      "serializer_rate_MB_per_s": 100,
+      "nominal_first_copy": 5008,
+      "only_A": 5008,
+      "only_B": 6256,
+      "worst_single_datagram_omission": 378144,
+      "independent_witness_replay": 378144
+    },
+    {
+      "serializer_rate_MB_per_s": 500,
+      "nominal_first_copy": 1876,
+      "only_A": 1876,
+      "only_B": 1880,
+      "worst_single_datagram_omission": 378144,
+      "independent_witness_replay": 378144
+    },
+    {
+      "serializer_rate_MB_per_s": 1250,
+      "nominal_first_copy": 1864,
+      "only_A": 1864,
+      "only_B": 1504,
+      "worst_single_datagram_omission": 378144,
+      "independent_witness_replay": 378144
+    }
+  ],
+  "fixed_100_MB_per_s_comparators": {
+    "same_sample_arrival_envelope_plus_nominal_bytes": 2154741,
+    "one_millisecond_peak_rate_times_maximum_copy_skew_heuristic_bytes": 3428138
+  },
+  "validation": {
+    "direct_witness_replays_on_full_b3_sample": 3,
+    "deterministic_synthetic_partition_and_service_cases": 544,
+    "all_synthetic_cases_match_exhaustive_omissions_and_nominal": true
+  }
+}

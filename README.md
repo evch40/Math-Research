@@ -3,6 +3,12 @@
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
+## [How much working memory does a redundant receiver need?](receiver-sizing/)
+
+Exact finite-trace sizing for an ordered dual-feed receiver with different datagram boundaries. A worst-case omission on one feed has a single-datagram witness. On two lanes of a paired historical replay, a 64 KiB payload pool is respectively too small and sufficient under the stated service model. These are hypothetical offline omissions, not measurements of an actual outage or of hardware RAM.
+
+[Paper (PDF)](receiver-sizing/Receiver.pdf) · [Exact solver and reproducibility](receiver-sizing/)
+
 ## [How much converter capacity does a voltage-control specification require?](regulated-collectors/)
 
 Exact steady-state capability envelopes for regulated radial collectors, including a setpoint-independent lower bound. In a synthetic seven-turbine study using public cable parameters, one 10 MW junction needs over 19.50 MVA of terminal apparent-power capability under any admissible static schedule; a checked schedule needs below 19.92 MVA there. The result tests a local voltage-control specification, not a general wind-plant or equipment rating.

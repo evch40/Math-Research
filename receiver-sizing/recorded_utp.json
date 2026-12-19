@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "study": "Offline paired historical transport receiver sizing",
+  "scope": "Aggregate engineering replay results only. Anonymous lanes are listed in fixture pairing order. No individual message or packet identifiers, timestamps, contents, or maximizing-witness fields are included.",
+  "sources": {
+    "public_listing": "https://sample-pcaps-dl.databento.com/utp/20260921/",
+    "A": {
+      "file": "ny4-utp-utdf-a-20260921T133000.pcap.zst",
+      "bytes": 146006057,
+      "sha256": "b508a810a9358d48e4523766a346f5099239704a3bb4146330b49b853bc50da2"
+    },
+    "B": {
+      "file": "ny4-utp-utdf-b-20260921T133000.pcap.zst",
+      "bytes": 146129187,
+      "sha256": "86c5f62f6006224cc65278b04954539abfa1ad3f2c529fce59f54a5701001f80"
+    }
+  },
+  "observed_frame_counts": {
+    "logical_lanes": 6,
+    "A_datagrams": 3526949,
+    "B_datagrams": 3529992,
+    "A_multi_message_datagrams": 156946,
+    "B_multi_message_datagrams": 153885,
+    "matched_logical_messages": 3781027,
+    "matched_logical_messages_with_different_A_B_datagram_grouping": 61897,
+    "single_leg_rows_inside_common_time_and_sequence_ranges": 0,
+    "B_only_edge_rows": 2
+  },
+  "boundary_accounting": {
+    "leading_matched_but_unsized_rows": 0,
+    "trailing_matched_but_unsized_rows": 0,
+    "fully_paired_complete_group_rows": 3781027,
+    "unpaired_edge_unsized_rows": 2
+  },
+  "models": {
+    "rates": "Decimal Mbit/s. Storage weights and serialized work are logical payload bytes; the +16 case adds resident bookkeeping bytes only.",
+    "exact_scope": "The declared finite fully paired receiver-only model; protected budget is one abstract received datagram omission, not a measured operational outage.",
+    "sums": "Sums provision each lane independently and are not shared-memory peaks.",
+    "controls": "Pristine denotes neither-side omission; the worst-whole-route comparison also includes pristine. Other fields are model upper bounds."
+  },
+  "by_anonymous_lane_at_1000_decimal_mbit_s": [
+    {
+      "lane": "L1",
+      "paired_complete_groups_logical_messages": 394863,
+      "payload_only": {
+        "exact_bytes": 45973,
+        "pristine_bytes": 8320,
+        "worst_whole_route_bytes": 8580,
+        "independent_record_upper": 45973,
+        "global_lag_upper": 46040
+      },
+      "payload_plus_16_resident_bytes": {
+        "exact_bytes": 57285,
+        "pristine_bytes": 10368,
+        "worst_whole_route_bytes": 10692,
+        "independent_record_upper": 57285,
+        "global_lag_upper": 57368
+      }
+    },
+    {
+      "lane": "L2",
+      "paired_complete_groups_logical_messages": 496695,
+      "payload_only": {
+        "exact_bytes": 55315,
+        "pristine_bytes": 10465,
+        "worst_whole_route_bytes": 10465,
+        "independent_record_upper": 55315,
+        "global_lag_upper": 55315
+      },
+      "payload_plus_16_resident_bytes": {
+        "exact_bytes": 68931,
+        "pristine_bytes": 13041,
+        "worst_whole_route_bytes": 13041,
+        "independent_record_upper": 68931,
+        "global_lag_upper": 68931
+      }
+    },
+    {
+      "lane": "L3",
+      "paired_complete_groups_logical_messages": 620032,
+      "payload_only": {
+        "exact_bytes": 56420,
+        "pristine_bytes": 7540,
+        "worst_whole_route_bytes": 7605,
+        "independent_record_upper": 56420,
+        "global_lag_upper": 56485
+      },
+      "payload_plus_16_resident_bytes": {
+        "exact_bytes": 70308,
+        "pristine_bytes": 9396,
+        "worst_whole_route_bytes": 9477,
+        "independent_record_upper": 70308,
+        "global_lag_upper": 70389
+      }
+    },
+    {
+      "lane": "L4",
+      "paired_complete_groups_logical_messages": 763658,
+      "payload_only": {
+        "exact_bytes": 69127,
+        "pristine_bytes": 10855,
+        "worst_whole_route_bytes": 10920,
+        "independent_record_upper": 69192,
+        "global_lag_upper": 69192
+      },
+      "payload_plus_16_resident_bytes": {
+        "exact_bytes": 86135,
+        "pristine_bytes": 13527,
+        "worst_whole_route_bytes": 13608,
+        "independent_record_upper": 86216,
+        "global_lag_upper": 86216
+      }
+    },
+    {
+      "lane": "L5",
+      "paired_complete_groups_logical_messages": 807049,
+      "payload_only": {
+        "exact_bytes": 47726,
+        "pristine_bytes": 6370,
+        "worst_whole_route_bytes": 7605,
+        "independent_record_upper": 47726,
+        "global_lag_upper": 47726
+      },
+      "payload_plus_16_resident_bytes": {
+        "exact_bytes": 59470,
+        "pristine_bytes": 7938,
+        "worst_whole_route_bytes": 9477,
+        "independent_record_upper": 59470,
+        "global_lag_upper": 59470
+      }
+    },
+    {
+      "lane": "L6",
+      "paired_complete_groups_logical_messages": 698730,
+      "payload_only": {
+        "exact_bytes": 53547,
+        "pristine_bytes": 6565,
+        "worst_whole_route_bytes": 6695,
+        "independent_record_upper": 53547,
+        "global_lag_upper": 118895
+      },
+      "payload_plus_16_resident_bytes": {
+        "exact_bytes": 66683,
+        "pristine_bytes": 8181,
+        "worst_whole_route_bytes": 8343,
+        "independent_record_upper": 66683,
+        "global_lag_upper": 147231
+      }
+    }
+  ],
+  "by_rate": [
+    {
+      "rate_decimal_mbit_s": 100,
+      "descriptor_bytes_per_resident_message": 0,
+      "largest_individual_lane_bytes": {
+        "exact_bytes": 268679,
+        "pristine_bytes": 261956,
+        "worst_whole_route_bytes": 261956,
+        "independent_record_upper": 268679,
+        "global_lag_upper": 269408
+      },
+      "dedicated_per_lane_sum_bytes": {
+        "exact_bytes": 792162,
+        "pristine_bytes": 753875,
+        "worst_whole_route_bytes": 753875,
+        "independent_record_upper": 792162,
+        "global_lag_upper": 836193
+      }
+    },
+    {
+      "rate_decimal_mbit_s": 250,
+      "descriptor_bytes_per_resident_message": 0,
+      "largest_individual_lane_bytes": {
+        "exact_bytes": 141811,
+        "pristine_bytes": 125044,
+        "worst_whole_route_bytes": 125044,
+        "independent_record_upper": 141811,
+        "global_lag_upper": 143593
+      },
+      "dedicated_per_lane_sum_bytes": {
+        "exact_bytes": 510199,
+        "pristine_bytes": 420178,
+        "worst_whole_route_bytes": 420245,
+        "independent_record_upper": 510264,
+        "global_lag_upper": 580476
+      }
+    },
+    {
+      "rate_decimal_mbit_s": 1000,
+      "descriptor_bytes_per_resident_message": 0,
+      "largest_individual_lane_bytes": {
+        "exact_bytes": 69127,
+        "pristine_bytes": 10855,
+        "worst_whole_route_bytes": 10920,
+        "independent_record_upper": 69192,
+        "global_lag_upper": 118895
+      },
+      "dedicated_per_lane_sum_bytes": {
+        "exact_bytes": 328108,
+        "pristine_bytes": 50115,
+        "worst_whole_route_bytes": 51870,
+        "independent_record_upper": 328173,
+        "global_lag_upper": 393653
+      }
+    },
+    {
+      "rate_decimal_mbit_s": 10000,
+      "descriptor_bytes_per_resident_message": 0,
+      "largest_individual_lane_bytes": {
+        "exact_bytes": 69127,
+        "pristine_bytes": 1690,
+        "worst_whole_route_bytes": 1690,
+        "independent_record_upper": 69192,
+        "global_lag_upper": 118895
+      },
+      "dedicated_per_lane_sum_bytes": {
+        "exact_bytes": 328108,
+        "pristine_bytes": 9490,
+        "worst_whole_route_bytes": 9555,
+        "independent_record_upper": 328173,
+        "global_lag_upper": 393653
+      }
+    },
+    {
+      "rate_decimal_mbit_s": 1000,
+      "descriptor_bytes_per_resident_message": 16,
+      "largest_individual_lane_bytes": {
+        "exact_bytes": 86135,
+        "pristine_bytes": 13527,
+        "worst_whole_route_bytes": 13608,
+        "independent_record_upper": 86216,
+        "global_lag_upper": 147231
+      },
+      "dedicated_per_lane_sum_bytes": {
+        "exact_bytes": 408812,
+        "pristine_bytes": 62451,
+        "worst_whole_route_bytes": 64638,
+        "independent_record_upper": 408893,
+        "global_lag_upper": 489605
+      }
+    }
+  ]
+}

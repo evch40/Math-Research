@@ -1,0 +1,147 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,geometry,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1.02in}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ellp}{\ell}
+\newcommand{\eps}{\varepsilon}
+\title{Power meters or embedded thermometers?\\ Sharp buried-temperature guarantees for a three-tier chip model}
+\author{Evyavan Choudhary\\ \small Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much can a buried logic tier heat up without a change in the available thermal and power readouts? We consider three independently powered sheets in a homogeneous diffusive stack. Even if both bounding tier temperature histories and the average middle-tier power in each square of side $\ell$ are known exactly, some nonnegative workload pairs are indistinguishable. We characterize the exact minimax error for a specified site as the time-integrated distance of a heat kernel from tilewise constants. If $h$ is the middle-to-outer separation, $\alpha$ the diffusivity, $t$ the observation horizon and $H=\min\{h,\sqrt{\alpha t}\}$, this error is, to absolute factors, $(Q/\kappa)\min\{H,\ell[1+\log_+(H/\ell)]\}$, where $Q$ is the local power-density half-range. By contrast, a square grid of embedded temperature probes at the same pitch gives a worst-site error of order $(Q/\kappa)\min\{H,\ell\}$, even for arbitrary time variation. The distinction arises from the difference between measuring a spatial average of the heat input and interpolating measured temperatures. Our statements concern information available in an idealized stack, not an accuracy specification for a fabricated part.
+\end{abstract}
+
+\section{Design question and relation to existing work}
+A rail meter can report the power of an entire die or block without reporting where inside it the power was dissipated. A thermometer measures the result of diffusion, rather than its input. Comparing these instruments by their number of channels alone obscures this distinction.
+We ask for the smallest possible \emph{worst-case absolute error} over all admissible workload histories, not an average error over a training set. The primary target is the temperature at one specified site and time on the buried tier. We separately identify what the bounds imply for the maximum across that tier.
+
+Thermal sensor placement in 3-D ICs, including comparisons on workload traces, predates this work \cite{kashfi}. Vectorless thermal verification already accounts for bounds on local powers and groups of powers \cite{vectorless}; our use of bounded-power duality is not a new verification principle. Experimental and inverse heat-transfer research has established limitations arising from depth and resolution \cite{groz}. Recent 3-D package prediction uses spatial power information together with thermal data \cite{ml}; knowing the power map is different from knowing its integral in each block. Our contribution is a pair of sharp resolution laws under the \emph{same explicitly stated observation model}, together with indistinguishable cold-start histories under nonnegative, bounded heating. We make no claim that typical workloads attain a worst case.
+
+\section{Forward and observation models}
+The lateral domain is the plane for the local analytical limit, or a periodic square of side $L$ tiled by whole $\ell$-squares for a finite-area model. Three active sheets lie at $z=-h,0,h$; the intervening material is homogeneous, of thermal conductivity $\kappa>0$, volumetric heat capacity $c>0$, and diffusivity $\alpha=\kappa/c$. The sheets in the main theorem have negligible heat capacity and lateral sheet conductance. Temperatures satisfy the linear heat equation with a sheet source $q_j(x,t)\delta(z-jh)$ at each tier $j=-1,0,1$. Heat flow across a source sheet has a flux jump equal to its power density. Initial temperatures and the linear, laterally uniform external cooling law are known and shared between candidate histories. We compare temperature \emph{changes}, so their initial difference is zero. External passive layers may be added for the lower constructions.
+
+In the sensor model granting the most information, the complete \emph{temperature maps on both outer active sheets} are measured for the entire interval. Other observations are specified below. One can also observe both entire exterior surfaces farther away and all per-tier total powers in the lower-bound examples. For the upper bounds we either observe the outer active-sheet temperatures directly or assume these are known. Measurements only outside further passive layers, subject to noise or unknown convection, are \emph{not} interchangeable with exact guard-sheet data. The measured temperatures provide boundary values for the interior forward calculation; this does not mean the temperatures are fixed by a thermostat in the lower-bound experiment.
+
+The middle load has a known pointwise half-range $Q$ W/m$^2$: it can differ in either direction by $Q$ from a specified nominal level. For attainability we may take a laterally uniform nominal load at least $Q$ and upper limit at least nominal plus $Q$. Each outer active sheet has local modulation headroom at least $Q/2$ on either side of its nominal, with sufficient nonnegative baseline and upper bound. For example, middle and outer power densities may respectively vary in $[0,2Q]$ and $[0,Q]$. No chipwide actuator able to realize these exact maps is assumed; the lower bound is for this uncertainty class. Tight local activity maps, correlated or slew-limited workloads, low outer headroom, nonhomogeneous materials, or known outer block powers can change it. Perfect precision, continuous histories and an exact thermal model deliberately favor the estimator.
+
+Let $Y$ denote the prescribed observations and $\theta_*(t)$ the temperature at $(x_*,0)$. The radius is
+\[
+ {\cal R}(x_*,t)=\inf_{\widehat\theta}\sup_{\text{allowed histories}}
+       |\widehat\theta(Y)-\theta_*(t)|.
+\]
+For scalar estimation this is half the supremum of the diameters of the fibers of $Y$: the conditional midpoint attains the upper bound, and two histories with identical readings give the lower. Both arguments below also supply simple forward-model estimators. Positive measured powers can have \emph{signed differences}; no negative heater is used.
+
+\section{What an exterior thermal history cannot distinguish}
+Use diffusivity-scaled time $s=\alpha(t-t')$. The planar kernel is
+\[
+ g_s(x)=(4\pi s)^{-1}e^{-|x|^2/(4s)} .
+\]
+On a periodic square it is summed over its period lattice. The vertical kernel for a unit-diffusivity interval $(-h,h)$ killed at either end, evaluated at the middle, is
+\[
+ d_h(s)=\frac1h\sum_{j=0}^{\infty}
+        \exp[-((j+1/2)\pi/h)^2s].
+\]
+For a middle-sheet power perturbation $f$ and \emph{zero difference} in the temperatures of the two bounding sheets, the buried temperature change is
+\begin{equation}\label{eq:convolution}
+ u(x,0,t)=\frac1\kappa\int_0^{\alpha t}d_h(s)
+       (g_s*f(\cdot,t-s/\alpha))(x)\,ds .
+\end{equation}
+This follows by separation of the Dirichlet heat kernel and Duhamel's formula. With nonzero measured boundary histories one first subtracts the solution due to those histories, the initial state, and any known nominal power.
+
+\begin{lemma}[A physically admissible invisible family]\label{lem:flux}
+For any middle modulation $|f|\le Q$ with zero lateral integral at every time, the zero-guard solution in \eqref{eq:convolution} is realizable by two outer sheet modulations, each of magnitude at most $Q/2$ and each of zero lateral integral. Throughout the experiment the change in both guard temperatures, exterior temperatures and exterior fluxes is zero. On the plane the integral statement applies to integrable modulations; alternatively it applies per period on a finite torus.
+\end{lemma}
+\begin{proof}
+Start with the interior zero-Dirichlet solution and extend it by zero into both exterior regions. The needed additional powers of the outer sheets cancel the outward heat fluxes of the interior solution. The flux-to-each-face impulse response to nonnegative interior heating is nonnegative by the heat equation's positivity and the sign of the inward normal derivative. By translation invariance, its space-time mass gives the heat flux from a unit uniform source switched on at zero. This step response increases to $1/2$ at each face: in the steady one-dimensional problem symmetry and energy balance split the unit sheet source equally. Consequently convolution with \emph{any} bounded signed input has absolute value at most $Q/2$ on each face. The transverse mean of the flux depends only on the transverse mean history of $f$, so it vanishes when $f$ has zero mean. The extended solution satisfies the flux jumps, starts at zero and satisfies the external homogeneous difference boundary conditions. Uniqueness of the forward problem finishes the construction. Adding these modulations, or their negatives, to the nominal loads gives nonnegative histories.
+\end{proof}
+
+\section{Sharp radius with regional power measurements}
+Suppose the middle-tier power integral in each square tile of side $\ell$ is known at each time. The exterior rail totals can be included. Write
+\[
+ D_\ell(f;x_*)=\sum_B\min_{a\in\R}\int_B|f(x_*-y)-a|\,dy .
+\]
+\begin{theorem}[Exact optimal recovery]\label{thm:exact}
+For a specified middle-tier site, the minimax error is
+\[
+ {\cal R}_P(x_*,t)=(Q/\kappa)\int_0^{\alpha t}d_h(s)D_\ell(g_s;x_*)\,ds .
+\]
+On a finite torus the kernel is periodized; on the whole plane this is a supremum approximable with integrable perturbations.
+\end{theorem}
+\begin{proof}
+Take half the difference of any two inputs consistent with the data. It has magnitude at most $Q$, integral zero in each tile, and zero guard-temperature differences. Subtract a tile constant from the kernel in \eqref{eq:convolution} and minimize over these constants. This proves the upper bound. For a direct estimator, after removing nominal and boundary responses, multiply the median kernel value in each tile by the measured power integral minus its nominal value there and integrate in time.
+
+For equality choose the sign of the difference between the kernel and its tile median, multiplied by $Q$. Choose signs on a median level of positive area to split the tile equally. The zero-mean pattern pairs with the kernel to attain the displayed integral. Lemma~\ref{lem:flux} realizes both signs, with the same total outer powers throughout. On the plane a single static middle pattern works for every time and horizon: assign $+Q$ to the half of each tile nearest the target and $-Q$ elsewhere, since every Gaussian is strictly decreasing in the same radius. Truncate to whole tiles in progressively larger boxes to approach the same supremum with finite aggregate perturbations; baselines dominating the compensating fluxes can be taken from the flux of the absolute truncated input. The extremizer need not be static on a torus, where the exact kernel is not radial.
+\end{proof}
+Set $H=\min\{h,\sqrt{\alpha t}\}$ on the plane, and $H=\min\{h,\sqrt{\alpha t},L\}$ on a torus of side $L$. Write $\log_+v=\max\{0,\log v\}$.
+\begin{theorem}[Meter pitch law]\label{thm:pitch}
+Uniformly over target positions and square grid offsets,
+\[
+ {\cal R}_P(x_*,t)\asymp(Q/\kappa)\min\{H,\ell[1+\log_+(H/\ell)]\}.
+\]
+The comparison constants are numerical. On the plane, as $\ell/H\to0$,
+\[
+ {\cal R}_P=(Q/\kappa)\left[C_\square\,\ell\log(H/\ell)+O(\ell)\right],
+ \qquad C_\square=\frac{\sqrt2+\log(1+\sqrt2)}{6\pi}.
+\]
+\end{theorem}
+\begin{proof}
+The zero constant gives $D_\ell(g_s)\le1$. The square $L^1$ Poincar\'e inequality applied with the tile means gives $D_\ell(g_s)\le C\ell\|\nabla g_s\|_1\le C\ell/\sqrt{s}$. For the reverse estimate use the product of one-dimensional Gaussians. A one-dimensional median-sign test with zero integral on every grid interval, extended constantly in the other coordinate, gives a valid test on every square. For $\ell\le\sqrt{s}/4$, at least $\sqrt{s}/(2\ell)$ complete intervals lie between $\sqrt{s}$ and $2\sqrt{s}$ from the center. On each the absolute Gaussian slope is at least $c_0/s$, so the integrated error from a median is at least $c_0\ell^2/(4s)$. For larger $\ell$, refine every tile to subtiles with side between $\sqrt{s}/8$ and $\sqrt{s}/4$; refinement can only reduce the error. Thus $D_\ell(g_s)\asymp\min\{1,\ell/\sqrt{s}\}$. The vertical kernel satisfies $d_h(s)\asymp s^{-1/2}$ for $s\le h^2$, and $d_h(s)\le(C/h)e^{-c_1s/h^2}$ thereafter, by its series or the heat-kernel images. Split the time integral at $\ell^2$ to obtain the claim on the plane. On the torus, for $s<c_2L^2$, the nearest Gaussian dominates the derivative of the one-dimensional images on the test intervals above, for sufficiently small numerical $c_2$. For $s\ge L^2$ the Fourier series gives $\|\nabla g_s\|_1\le (C/L)e^{-c_3s/L^2}$. The intermediate interval changes only the constants.
+
+For the coefficient put $M(v)=\int_{[-1/2,1/2]^2}|v\cdot y|\,dy$. Median error for an affine function of gradient $v$ on one tile equals $\ell^3M(v)$. Subtract the affine function with the same mean and mean gradient as $f$ on each tile. Two $L^1$ Poincar\'e bounds, the Lipschitz property of $M$, and the Lipschitz property of distance to the constants in $L^1$ give
+\[
+ |D_\ell(f)-\ell\int M(\nabla f)|\le C\ell^2\|D^2f\|_1 .
+\]
+By rotational symmetry $\int M(\nabla g_s)=\mathbb E|U|/\sqrt{\pi s}$ for $U$ uniform in the centered unit square: the angular average of $|v\cdot U|/|v|$ is $2|U|/\pi$ and $\|\nabla g_s\|_1=\sqrt{\pi}/(2\sqrt{s})$. Integration on the square gives $\mathbb E|U|=(\sqrt2+\log(1+\sqrt2))/6$. Also $\|D^2g_s\|_1\le C/s$. For $\ell^2<s<H^2$, the vertical images give $d_h(s)=(4\pi s)^{-1/2}[1+O(e^{-c h^2/s})]$. The integrated Hessian and image errors are $O(\ell)$, as are ages outside this interval. Integrating $1/s$ gives $2\log(H/\ell)$, proving the formula.
+\end{proof}
+
+\section{Embedded temperature probes}
+Place middle-tier thermometers at the vertices of a square lattice with pitch $\ell$, retaining the outer guard maps. Now take the supremum of the site-wise radius over $x_*$; call it $\mathcal R_{T,\max}$. Error at a known probe location is zero, so a lower bound uniform in the target offset cannot hold here.
+\begin{theorem}[Temperature rather than power observations]\label{thm:therm}
+$\mathcal R_{T,\max}\asymp (Q/\kappa)\min\{H,\ell\}$.
+The lower bound still holds if all $\ell$-tile power readings are also provided. For the upper bound only the four vertices of the square containing the target at the specified time, plus the guard-temperature histories, are needed. If only those four thermometer values have absolute errors at most $\eps$, add $\eps$ to the upper estimate.
+\end{theorem}
+\begin{proof}
+After subtracting the response to known initial, nominal and boundary data, bilinearly interpolate the four residual readings. The interpolation error of a translated Gaussian in $L^1$ is bounded by $C\min(1,\ell^2/s)$, because the weights are nonnegative and sum to one, the interpolant reproduces linear functions, and $\|\partial_{ii}g_s\|_1\le C/s$. In one dimension the remainder is bounded by $\frac12 a(1-a)\ell^2\|\partial_{ii}g_s\|_1$ at fractional position $a$; apply this once in each coordinate. Periodization preserves the bound. Integration against $Qd_h(s)/\kappa$ yields the stated order. The convex interpolation weights add at most $\eps$ for bounded readout errors.
+
+Choose a static middle modulation $Q\sin(2\pi x_1/\ell)$ aligned with the probe lattice. Every tile integral is zero and all probe temperature differences vanish throughout the experiment. At a quarter-cell site the amplitude is
+\begin{equation}\label{eq:sine}
+ A(t)=\frac Q\kappa\int_0^{\alpha t}d_h(s)e^{-(2\pi/\ell)^2s}\,ds,\qquad
+ A(\infty)=\frac{Q\ell}{4\pi\kappa}\tanh(2\pi h/\ell).
+\end{equation}
+The second equality follows by solving the stationary Helmholtz equation on the two half-slabs. Integrating over $0<s<c_4\min\{\alpha t,h^2,\ell^2\}$ gives the matching lower order. Both signs are feasible by Lemma~\ref{lem:flux}; the periodic pattern has finite rail totals on a finite die model.
+\end{proof}
+
+\paragraph{A buried-tier maximum is not a fixed site.}
+Opposite sinusoidal modulations may have \emph{equal} spatial maxima. Instead, for a uniform-in-plane nominal solution, compare that nominal to just its positive invisible perturbation: the buried-tier maximum differs by at least the positive change at the target, despite identical readouts. This shows a lower bound for estimating the maximum of the buried tier of at least half the witness amplitude. Conversely a uniform reconstruction bound controls the maximum. A maximum over \emph{all layers} requires knowing which layers may dominate.
+
+\paragraph{What changes in a real stack.}
+Directly measuring two complete guard planes is more informative than a few package sensors. The lower constructions remain invisible outside passive covers under known linear cooling; a numerical upper certificate inferred from distant noisy surface images would require its own stability analysis. In homogeneous transversely anisotropic material one can rescale the vertical coordinate: replace $h$ in the lateral length scale by $h\sqrt{\kappa_\parallel/\kappa_z}$, take lateral diffusivity $\kappa_\parallel/c$, and replace the prefactor $Q/\kappa$ by $Q/\sqrt{\kappa_\parallel\kappa_z}$. A bonded stack with different conductivities, finite sheet capacities, thermal interface resistances, or nonuniform cooling is not described by this rescaling in general.
+
+The logarithmic separation matters when the pitch is \emph{smaller} than the relevant lateral diffusion length. In the opposite regime both instruments can miss an unresolved middle-tier pattern of the same order as the no-data error; channel density alone is not a specification. Equal density does not imply equal instrument area, bandwidth, calibration burden or cost. Measured microbump and bonded-interface resistances differ substantially across processes \cite{ibm,imec}, and stacked IC temperature estimation using calibrated virtual sensors has been demonstrated in hardware \cite{mag}. One ring-oscillator sensor reports a microsecond-scale conversion time and a statistical accuracy specification \cite{sensor}; such a specification should not be substituted for the deterministic $\eps$ in the theorem. A uniformly bounded but spatially arbitrary unresolved workload is a modeling choice, not a statement about normal operation of a particular processor.
+
+\section{Model checks and an example in kelvins}
+The simplest exact replay uses \eqref{eq:sine}: for each time, integrate its positive series or check the stationary answer by solving the one-dimensional boundary-value problem. For example, take $Q=0.25$~W/mm$^2$, $\kappa=130$~W/(m K), $h=80$~$\mu$m and $\ell=500$~$\mu$m. The stationary hidden quarter-cell amplitude is approximately $0.0584$~K. This is a hypothetical homogeneous silicon-like slab, not a measured part. It illustrates why specifying material, flux \emph{half-range} and length matters: the logarithm in a fine-pitch asymptotic cannot be advertised as a multi-degree error in an arbitrary chip. The accompanying code tests the flux bound, the closed-form amplitude, and two-temperature-history nonidentifiability on a separate finite-dimensional model.
+
+\paragraph{Layered simulation with nonuniform thermal resistance.}
+For comparison we constructed a second, physically dimensioned but synthetic, finite-volume model of a $10$ mm square stack. The model uses three $50\,\mu$m active silicon slabs, passive outer layers, effective interface resistance, symmetric cooling $h_\mathrm{cool}=20{,}000$ W/(m$^2$K), and nonnegative heating capped at $0.25$ W/mm$^2$. Each active tier draws $12.5$ W. The microbump resistance in the baseline is anchored to a published measurement \cite{ibm}; geometry, heat capacities, source profiles and cooling are modeling choices, not a reproduction of a measured device. At $64\times64$ lateral cells and 0.2 s, two workloads sharing all simulated exterior-temperature histories differed in peak active-stack temperature by $0.7996$ K with $2\times2$ middle-tier power meters and $0.7277$ K with $4\times4$ meters. These are \emph{two-history separations}, so the implied lower bounds on a worst-case estimate are one half as large. Refinement from three to nine subcells per silicon and bond layer changed the former from $0.79953$ to $0.79957$ K. On replacing bottom cooling with $20$ W/(m$^2$K), the middle-site difference persisted but the whole-stack peak difference was essentially zero: another tier determined the maximum. Model parameters, sparse and modal cross-checks, numerical tolerances and a small rational LP fixture are supplied in the accompanying benchmark. This calculation illustrates model sensitivity; it is not a verification of the homogeneous asymptotic on hardware.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra was used in the development of this research.
+\begin{thebibliography}{99}\small
+\bibitem{kashfi} F.~Kashfi and J.~Draper, Thermal sensor distribution method for 3D integrated circuits using efficient thermal map modeling, \emph{THERMINIC}, 2012. \href{https://minghsiehece.usc.edu/wp-content/uploads/2017/08/kashfi_fatemeh1.pdf}{Authors' project poster.}
+\bibitem{vectorless} Z.~Zhao and Z.~Feng, \href{https://past.date-conference.com/proceedings-archive/2020/pdf/0157.pdf}{A spectral approach to scalable vectorless thermal integrity verification}, \emph{Design, Automation and Test in Europe}, 2020.
+\bibitem{groz} M.-M.~Groz et al., Three-dimensional reconstruction of thermal volumetric sources from surface temperature fields measured by infrared thermography, \emph{Applied Sciences} 9 (2019), 5464. \href{https://doi.org/10.3390/app9245464}{doi:10.3390/app9245464}.
+\bibitem{ml} \href{https://www.sciencedirect.com/science/article/pii/S0017931026006125}{Real-time 3D thermal prediction for advanced packaging via machine learning}, \emph{International Journal of Heat and Mass Transfer}, 2026.
+\bibitem{ibm} \href{https://research.ibm.com/publications/measurement-of-microbump-thermal-resistance-in-3d-chip-stacks}{Measurement of microbump thermal resistance in 3D chip stacks}, IBM Research.
+\bibitem{imec} H.~Oprins et al., \href{https://ieeexplore.ieee.org/document/9190392}{3D wafer-to-wafer bonding thermal resistance comparison: hybrid Cu/dielectric bonding versus dielectric via-last bonding}, IEEE ITherm, 2020.
+\bibitem{mag} F.~Beneventi et al., \href{https://www.research-collection.ethz.ch/server/api/core/bitstreams/d59fcb49-df84-4caa-854c-ccd0ebf8dca5/content}{Thermal analysis and interpolation techniques for a logic + WideIO stacked DRAM test chip}, IEEE TCAD 35 (2016), 623--636.
+\bibitem{sensor} \href{https://ieeexplore.ieee.org/document/9093007}{Ultra miniature $1850\,\mu$m$^2$ ring oscillator based temperature sensor}, IEEE Access, 2020.
+\end{thebibliography}
+\end{document}

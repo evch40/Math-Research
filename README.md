@@ -3,6 +3,12 @@
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
+## [Power meters or embedded thermometers?](stacked-chip-thermal/)
+
+A three-tier heat-diffusion model gives sharp worst-case bounds on buried logic temperatures. At fine pitch, internal thermometers avoid a logarithmic error penalty that remains with regional power meters. A separate layered simulation tests what the same exterior temperatures and power totals can conceal. These are model and simulation results, not measurements on a chip.
+
+[Paper](stacked-chip-thermal/thermal.pdf) · [Reproduce the simulation](stacked-chip-thermal/BENCHMARK.md)
+
 ## [Boundary diagnosis of resistive meshes](resistive-mesh/)
 
 For an ideal square resistor grid with unknown loss magnitude, one programmable perimeter current and three weighted voltage summaries locate a single damaged bond. Two drives and twelve summaries locate up to two faults that leave the grid connected. The respective worst-case separation rates $n^{-3}$ and $n^{-5}$ are optimal at fixed nontrivial severity range. A simulated study reports the tradeoff between detection and mean localization under component tolerances. No hardware validation is claimed.

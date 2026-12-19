@@ -3,6 +3,12 @@
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
+## [Can a decoupling design be certified between frequency samples?](pdn-impedance-qualification/)
+
+An exact passive-circuit qualification procedure that distinguishes a proved pass, a feasible antiresonant failure, and an unresolved case. On an open PCB simulation with a 50 mΩ mask, the original grid misses a legal tolerance-case violation. A conditional damping certificate also quantifies how little added path inductance the model can tolerate. Not a measured board result or transient signoff.
+
+[Paper (PDF)](pdn-impedance-qualification/PDN.pdf) · [Reproduce the certificates](pdn-impedance-qualification/)
+
 ## [How much working memory does a redundant receiver need?](receiver-sizing/)
 
 Exact finite-trace sizing for an ordered dual-feed receiver with different datagram boundaries. A worst-case omission on one feed has a single-datagram witness. On two lanes of a paired historical replay, a 64 KiB payload pool is respectively too small and sufficient under the stated service model. These are hypothetical offline omissions, not measurements of an actual outage or of hardware RAM.

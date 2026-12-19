@@ -1,0 +1,185 @@
+{
+  "detuned_undamped": {
+    "C_factors": [
+      0.9,
+      0.9,
+      0.9,
+      0.9
+    ],
+    "ESR_factors": [
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "common_damping_ohm": 0,
+    "refined_peak_mohm": 50.36505353828927,
+    "refined_peak_frequency_hz": 1900248.996597901,
+    "spice_grid_peak_mohm": 50.36488941532354,
+    "spice_grid_peak_frequency_hz": 1899164.507795595,
+    "band_endpoint_mohm": [
+      10.098406342428763,
+      40.0042162017693
+    ],
+    "points": 4955,
+    "max_spice_complex_disagreement_ohm": 3.444551083035439e-16
+  },
+  "damped_low_resonance_same_case": {
+    "C_factors": [
+      0.9,
+      0.9,
+      0.9,
+      0.9
+    ],
+    "ESR_factors": [
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "common_damping_ohm": 0.01,
+    "refined_peak_mohm": 41.15587363516145,
+    "refined_peak_frequency_hz": 14506815.521343658,
+    "spice_grid_peak_mohm": 41.15586904651317,
+    "spice_grid_peak_frequency_hz": 14507941.9866467,
+    "band_endpoint_mohm": [
+      10.095479771778228,
+      40.19623549182476
+    ],
+    "points": 4955,
+    "max_spice_complex_disagreement_ohm": 1.2908254446085147e-16
+  },
+  "damped_high_resonance_corner": {
+    "C_factors": [
+      0.9,
+      1.1,
+      1.1,
+      1.1
+    ],
+    "ESR_factors": [
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "common_damping_ohm": 0.01,
+    "refined_peak_mohm": 42.088533049371,
+    "refined_peak_frequency_hz": 14469694.457615526,
+    "spice_grid_peak_mohm": 42.088445202778495,
+    "spice_grid_peak_frequency_hz": 14474573.01448486,
+    "band_endpoint_mohm": [
+      10.097620886514575,
+      40.291227298451545
+    ],
+    "points": 4955,
+    "max_spice_complex_disagreement_ohm": 1.1780803309511844e-16
+  },
+  "damped_30mhz_corner": {
+    "C_factors": [
+      1.1,
+      1.1,
+      1.1,
+      1.1
+    ],
+    "ESR_factors": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "common_damping_ohm": 0.01,
+    "refined_peak_mohm": 41.928351456626835,
+    "refined_peak_frequency_hz": 30000000,
+    "spice_grid_peak_mohm": 41.92835145661823,
+    "spice_grid_peak_frequency_hz": 29999999.99999508,
+    "band_endpoint_mohm": [
+      10.097396174817545,
+      41.928351456626835
+    ],
+    "points": 4955,
+    "max_spice_complex_disagreement_ohm": 7.650504213196889e-17
+  },
+  "damped_high_resonance_corner_rd_low": {
+    "C_factors": [
+      0.9,
+      1.1,
+      1.1,
+      1.1
+    ],
+    "ESR_factors": [
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "common_damping_ohm": 0.009,
+    "refined_peak_mohm": 42.435526349374335,
+    "refined_peak_frequency_hz": 14514996.822911842,
+    "spice_grid_peak_mohm": 42.435332227144954,
+    "spice_grid_peak_frequency_hz": 14507941.9866467,
+    "band_endpoint_mohm": [
+      10.098058861064658,
+      40.24952152923034
+    ],
+    "points": 4955,
+    "max_spice_complex_disagreement_ohm": 1.484988143495895e-16
+  },
+  "fixed_10mohm": {
+    "numeric_joint_best_found_mohm": 42.08853303692817,
+    "at_hz": 14469690.816159537,
+    "validated_point": {
+      "C_factors": [
+        0.9000000000368752,
+        1.0999999991225382,
+        1.099999998491117,
+        1.0999999991527845
+      ],
+      "ESR_factors": [
+        0.80000000000942,
+        0.8000000094001296,
+        0.8000000004733526,
+        0.8000000056354581
+      ],
+      "common_damping_ohm": 0.01,
+      "refined_peak_mohm": 42.088533036977324,
+      "refined_peak_frequency_hz": 14469694.45650621,
+      "spice_grid_peak_mohm": 42.08844519034486,
+      "spice_grid_peak_frequency_hz": 14474573.01448486,
+      "band_endpoint_mohm": [
+        10.097620886495426,
+        40.29122729928807
+      ],
+      "points": 4955,
+      "max_spice_complex_disagreement_ohm": 9.934984129320279e-17
+    }
+  },
+  "damping_9_to_11mohm": {
+    "numeric_joint_best_found_mohm": 42.43552633152264,
+    "at_hz": 14514990.44121266,
+    "validated_point": {
+      "C_factors": [
+        0.9000000000569559,
+        1.0999999989232427,
+        1.099999999511511,
+        1.0999999962490066
+      ],
+      "ESR_factors": [
+        0.8000000000645454,
+        0.8000000016604928,
+        0.8000000032041746,
+        0.8000000022385654
+      ],
+      "common_damping_ohm": 0.009000000009670217,
+      "refined_peak_mohm": 42.4355263316784,
+      "refined_peak_frequency_hz": 14514996.821807213,
+      "spice_grid_peak_mohm": 42.435332209510264,
+      "spice_grid_peak_frequency_hz": 14507941.9866467,
+      "band_endpoint_mohm": [
+        10.098058861038258,
+        40.24952152987582
+      ],
+      "points": 4955,
+      "max_spice_complex_disagreement_ohm": 1.645337435932006e-16
+    }
+  }
+}

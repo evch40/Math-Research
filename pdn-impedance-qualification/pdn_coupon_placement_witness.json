@@ -1,0 +1,632 @@
+[
+  {
+    "assignment": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "omega_rad_per_s": 11927814,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "omega_rad_per_s": 12090943,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      0,
+      0,
+      0,
+      2
+    ],
+    "omega_rad_per_s": 12074530,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "omega_rad_per_s": 12107378,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "omega_rad_per_s": 12173342,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      0,
+      0,
+      2,
+      2
+    ],
+    "omega_rad_per_s": 12025425,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "omega_rad_per_s": 95573063,
+    "capacitance_factors": [
+      "0.9",
+      "1.1",
+      "1.1",
+      "1.1"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      0,
+      1,
+      1,
+      2
+    ],
+    "omega_rad_per_s": 12090943,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      0,
+      1,
+      2,
+      2
+    ],
+    "omega_rad_per_s": 12041771,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      0,
+      2,
+      2,
+      2
+    ],
+    "omega_rad_per_s": 94283608,
+    "capacitance_factors": [
+      "0.9",
+      "1.1",
+      "1.1",
+      "1.1"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "omega_rad_per_s": 11944027,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "omega_rad_per_s": 12107378,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      1,
+      0,
+      0,
+      2
+    ],
+    "omega_rad_per_s": 12090943,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "omega_rad_per_s": 12090943,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      1,
+      0,
+      1,
+      2
+    ],
+    "omega_rad_per_s": 12173342,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      1,
+      0,
+      2,
+      2
+    ],
+    "omega_rad_per_s": 12041771,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "omega_rad_per_s": 11927814,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "omega_rad_per_s": 12074530,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      1,
+      1,
+      2,
+      2
+    ],
+    "omega_rad_per_s": 12025425,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "omega_rad_per_s": 94283608,
+    "capacitance_factors": [
+      "0.9",
+      "1.1",
+      "1.1",
+      "1.1"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      2,
+      0,
+      0,
+      0
+    ],
+    "omega_rad_per_s": 11944027,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      2,
+      0,
+      0,
+      1
+    ],
+    "omega_rad_per_s": 12107378,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      2,
+      0,
+      0,
+      2
+    ],
+    "omega_rad_per_s": 12074530,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      2,
+      0,
+      1,
+      1
+    ],
+    "omega_rad_per_s": 12107378,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      2,
+      0,
+      1,
+      2
+    ],
+    "omega_rad_per_s": 12156817,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      2,
+      0,
+      2,
+      2
+    ],
+    "omega_rad_per_s": 12009101,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      2,
+      1,
+      1,
+      1
+    ],
+    "omega_rad_per_s": 11944027,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      2,
+      1,
+      1,
+      2
+    ],
+    "omega_rad_per_s": 12074530,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      2,
+      1,
+      2,
+      2
+    ],
+    "omega_rad_per_s": 12009101,
+    "capacitance_factors": [
+      "0.9",
+      "0.9",
+      "0.9",
+      "0.9"
+    ],
+    "esr_factors": [
+      "0.8",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  },
+  {
+    "assignment": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "omega_rad_per_s": 179987963,
+    "capacitance_factors": [
+      "1.1",
+      "1.1",
+      "1.1",
+      "1.1"
+    ],
+    "esr_factors": [
+      "1.0",
+      "0.8",
+      "0.8",
+      "0.8"
+    ]
+  }
+]

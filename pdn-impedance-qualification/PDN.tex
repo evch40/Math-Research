@@ -1,0 +1,92 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdftitle={Certificate-based impedance-mask qualification},pdfauthor={Evyavan Choudhary}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Certificate-Based Impedance-Mask Qualification\\for Passive Decoupling Networks}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+When a passive power-delivery model is checked against a frequency-domain impedance mask, a grid sweep or a minimum/maximum component sweep is not by itself a certificate. We combine exact scalar projections of uncertain branch admittance with outward circuit composition and rational frequency intervals. The procedure either proves a model-level pass, returns a feasible violating circuit, or leaves the case unresolved. On a published open PCB simulation model with a pre-existing 50 m$\Omega$ target, the upstream frequency grid misses an off-grid violation in a declared low-ESR scenario. Within the same tolerance model all 30 reallocations of the same four selected capacitors across the three allowable vias fail a robust check, whereas adding 9--11 m$\Omega$ of common series damping to the chosen bank certifies at most 44 m$\Omega$ across the full band at zero added inductance. At most 50 pH of added inductance is certified for the 50 m$\Omega$ mask, while a legal scenario with 70 pH fails. We also give a certified component-interior miss on a historical three-capacitor model. These are passive circuit model qualifications, not measurements or transient-voltage guarantees.
+\end{abstract}
+
+\section{Decision and prior work}
+Some power-integrity flows specify a frequency-dependent board impedance target over the band where PCB decoupling is expected to act; AMD's Versal guide is one example~\cite{amd}. Other product guides prescribe post-layout time-domain simulations, such as Altera Agilex~\cite{altera}. A pass in this paper addresses only the stated \emph{small-signal driving-point impedance} of a specified passive network. It does not establish voltage drop or recovery under an unrestricted waveform, regulator loop stability, multiport coupling, or device compliance.
+
+Circuit tolerance analysis is established. Novak evaluated the endpoint combinations of capacitance, ESR and ESL for three parallel capacitor models~\cite{novak}. Moreno--Mojica and Rayas--S\'anchez optimized statistical yield considering impedance, droop and regulator response~\cite{yield}. Sawant et al.\ study the mean and variance of PDN impedance under decap uncertainty~\cite{sawant}. Guaranteed frequency-point Taylor/Bernstein bounds~\cite{taylor}, robust-performance branch-and-bound~\cite{robust}, and complex arc/set arithmetic~\cite{arcs} are existing tools. Neither circular admittance geometry nor between-grid surprises are claimed new. The contribution is a small auditable circuit-specific qualification procedure and a documented change of decision on a fixed open design model, with an attainable violation of the declared circuit model rather than a certificate failure alone.
+
+\section{Exact branch projection}
+Let $\omega>0$ be angular frequency. A series branch has $z=r+jx$ with $r>0$ and $x=\omega\ell-1/(\omega c)$; pure series $RL$ is handled by omitting the capacitor term. Given positive intervals for $c,\ell$ (or a fixed nonnegative $\ell$), and a band $[\omega_-,\omega_+]$, the branch is contained in the rectangle
+\[
+ r\in[r_-,r_+],\quad
+ x\in\big[\omega_-\ell_- -1/(\omega_-c_-),
+            \omega_+\ell_+ -1/(\omega_+c_+)\big].
+\]
+This follows by monotonicity. At a fixed frequency independent component boxes give all reactance values in the interval; across a band using each branch rectangle independently can relax the shared frequency. It therefore supplies a lower bound to each chosen admittance projection, not a feasible worst-case circuit by itself.
+
+For a unit normal $\nu=u+jv$ define $s_\nu(r,x)=\mathrm{Re}(\overline{\nu}/(r+jx))=(ur-vx)/(r^2+x^2)$.
+\begin{lemma}[Finite exact support]
+On a positive-real rectangle, the minimum of $s_\nu$ occurs among its corners and the interior stationary points of its edges. For a constant-$r$ edge with $v\ne0$ the candidates are $x=r(u\pm1)/v$. For a constant-$x$ edge with $u\ne0$ the candidates are $r=x(v\pm1)/u$. Retain only candidates within the corresponding edge. When $v=0$ the constant-$r$ stationary candidate is $x=0$; when $u=0$ the constant-$x$ edge has no additional isolated candidate.
+\end{lemma}
+\begin{proof}
+The function is harmonic away from its pole at the origin, which is not in the rectangle. The minimum principle reduces the calculation to the boundary; in degenerate cases it is a segment or point directly. Differentiating the two one-variable rational edge functions gives the stated quadratic equations. Because $u^2+v^2=1$ their roots have the stated forms. Constant edges need only their endpoints.
+\end{proof}
+In particular $\nu=((1-t^2)+2jt)/(1+t^2)$ for rational $t$ makes this test rational over rational enclosures. The proposal of $t$ may be numerical: the validity of the resulting inequalities does not depend on direction selection or on an optimizer converging.
+
+\begin{theorem}[Band certificate]
+For parallel branches represented by conservative impedance rectangles, choose any unit $\nu$ and sum the exact lower projections of the branch admittances and any fixed-background projection bound. If the result is at least $1/Z_{\rm max}>0$, then $|Z_{\rm in}(\omega)|\le Z_{\rm max}$ throughout the band for every admissible component choice.
+\end{theorem}
+\begin{proof}
+Projections add, each interval term is enclosed for the same physical frequency, and $|Y_{\rm in}|\ge\mathrm{Re}(\overline{\nu}Y_{\rm in})$. Induction over a finite covering of the specified band proves the piecewise test. Loss of precision from independent rectangles or a poor normal can give an unresolved band, never a violation by itself.
+\end{proof}
+
+\section{Shared spreading path}
+A bank of several capacitors at a single site is not equivalent to adding the same spreading inductance to each capacitor. We sum the bank admittances and insert the \emph{one} common path before adding its input admittance at the port:
+\[
+  Y_{\rm port}=Y_{\rm VRM}+j\omega C_{\rm plane}
+       +\sum_k \frac{1}{Z_{{\rm spread},k}+1/Y_{{\rm site},k}},
+  \qquad Y_{{\rm site},k}=\sum_{i\text{ at }k}1/z_i .
+\]
+The rectangle implementation uses four projections per reciprocal to enclose real and imaginary components, adds the series impedance box, then uses the lemma for the final chosen projection. The real parts at reciprocal inputs are strictly positive for the stated circuit. This is a containment procedure; nesting can lose dependence. For a site with one branch, its series path can instead be combined before the first reciprocal.
+
+A separate tighter checker keeps an outer convex representation of the bank. With fixed ESR, the variable-reactance branch is a circular arc; for identical branches the uncertain-bank set is contained in the scaled convex hull of one branch's arc. A polygon enclosure can be constructed by certified directions under independent ESR. For a fixed series $Z$, the transformed bank admittance $T_Z(Y)=Y/(1+ZY)$ has no pole in the positive-real enclosure for $\mathrm{Re}Z\ge0$; the real projection is harmonic there. For a proposed lower projection $h$, on a chord $Y=Y(s)$, $0\le s\le1$, multiply by the positive squared denominator:
+\[
+ \mathrm{Re}\{\overline{\nu}Y(s)\overline{1+ZY(s)}\}
+       - h |1+ZY(s)|^2\ge0 .
+\]
+For fixed $Z$ this is an exact quadratic in $s$. For varying series impedance it has at most degree two in each normalized edge, reactance and resistance variable, also for signed $h$. Nonnegative Bernstein coefficients give a rigorous sufficient test. The checker takes the minimum coefficient ratio where all denominator coefficients are positive, or refines. Arc pieces are treated by their reciprocal branch form. This extension retains more directional information and is tested against independent rectangular composition; we do not assume the convexified site is exactly attainable.
+
+\section{Predeclared 50 m$\Omega$ coupon decision}
+The open MIT-licensed PDN-CoSimulation project specifies a reconstructed 30\,mm $\times$ 20\,mm board coupon, a 100\,kHz--30\,MHz band and 50\,m$\Omega$ target~\cite{coupon}. We use its \emph{fast-plane model} and four-capacitor choice, not its different two-port lumped check that places all capacitors at one site. The latter cannot validate this placement model. The selected three $1\,\mu$F capacitors share one series spreading path; one $100$\,nF capacitor uses another. The model uses the source's rounded constant ESR/ESL values $12$\,m$\Omega$/0.85\,nH and $30$\,m$\Omega$/0.68\,nH respectively, a $10$\,m$\Omega$/$2$\,nH VRM equivalent, and a small plane capacitance. Nominal calculations and the separate ngspice calculation use the same circuit topology. None is a measurement.
+
+We declare independent capacitance uncertainty of $\pm10\%$. The extended stress box permits each component ESR to be independently $0.8$ to $1$ times its nominal model value, fixed capacitor ESL, and geometry intervals enclosing the model's analytic spread inductances and plane capacitance. The ESR interval is a scenario, not a manufacturer assurance. The two spreading inductance enclosures are $[0.130,0.133]$ and $[0.184,0.187]$\,nH for the chosen sites, and the plane capacitance enclosure is $[0.119,0.121]$\,nF. The replay encloses the logarithms in the geometry formula and the band conversion from hertz.
+
+\begin{itemize}\renewcommand{\labelitemi}{$\bullet$}
+\item \textbf{C tolerance alone:} with nominal fixed ESR/ESL and the original placement, the independent tightened verifier bounds the full-band peak below $49.448$\,m$\Omega$, using 17 verified bands and narrow outward-enclosed geometry. This conclusion does not extend to the independent low-ESR box.
+\item \textbf{Failure in the extended scenario:} one feasible choice takes all $C$ at $0.9$ nominal and all ESR at $0.8$ nominal. The source's exact 81-point frequency schedule observes only $49.149$\,m$\Omega$ inside the target band, whereas the peak near $1.90025$\,MHz is about $50.365$\,m$\Omega$ in the same circuit (confirmed by an independently reconstructed ngspice AC circuit and sweep). Our rational replay certifies all 50 in-band samples below 49.25\,m$\Omega$ at that component choice across the wider geometry. At $\omega=11\,939\,617$\,rad/s it instead proves $|Z|>50.33$\,m$\Omega$ for every geometry in the declared wider intervals for that component choice. Thus a sampled pass is not robust, without needing a model-form comparison.
+\item \textbf{Placement-only control:} within the finite three-site catalog, the original $100$\,nF plus three $1\,\mu$F parts have 30 count assignments with repeated $1\,\mu$F parts treated as interchangeable and multiple caps per site allowed. For each assignment a rational replay checks at least one admissible frequency and tolerance combination exceeding the mask. This only excludes the stated catalog under these assumptions, not redesigning the layout or changing the capacitor types.
+\item \textbf{Resistance-only alternative and parasitic limit:} add $9$--$11$\,m$\Omega$ in the common series path of the three $1\,\mu$F capacitors. With the original four capacitors and placements, the exact rational rectangle verifier covers the whole band in 29 intervals and proves $|Z| \le44$\,m$\Omega$ over the entire extended box; a tighter independent checker agrees. This is an ideal common series resistance, not a qualified resistor part or a change to each capacitor's ESR. The capacitor-only branch carries no steady DC load in this model. Route and component inductance, pulse and thermal ratings, additional part and routing costs, and transient headroom require separate checks. In the same tolerance box the 50 m$\Omega$ limit still holds with an extra series inductance anywhere in $[0,50]$ pH (28 rational tiles). With 70 pH instead, a legal component combination at $\omega=89.543\times10^6$ rad/s and 9 m$\Omega$ gives more than 50.47 m$\Omega$. These are a sufficient budget and a separate counterexample, not an exact inductance threshold. A conventional part cannot be inferred to realize this path; for context, one manufacturer lists family inductances starting at 0.5 nH~\cite{part}.
+\end{itemize}
+
+\section{A component-interior control}
+To separate frequency discretization from sampling only component endpoints, we apply the rational support calculation to Novak's three parallel series RLC branches using his Table~1 component values. We choose a diagnostic band $\omega\in[48,53.5]\times10^6$\,rad/s (approximately 7.64--8.51 MHz), not the full frequency axis of that publication. All 512 endpoint combinations over this entire band are certified below $0.562\,\Omega$. Yet a legal interior capacitor value, with the other components in their intervals, gives more than $0.65368015\,\Omega$ at one frequency. The rational upper bound over the full joint box and band is $0.65368018\,\Omega$. Thus a hypothetical $0.60\,\Omega$ limit would pass even a continuous corner check and fail the true box. For a separate hypothetical $0.70\,\Omega$ limit the support certificate passes while an independent real/imaginary enclosure cannot certify it. These limits isolate the two decision errors; they are not device specifications or a correction to the reported overall peak.
+
+\section{What a hardware qualification still needs}
+The certificate is conditional on the topology, the mask at the port, and bounded component models valid in the stated band and at the operating bias. Correlated temperature or shared lot shifts are not freely independent. An independent outer box that passes is safe on its modeled subsets; an optimizer in that box only supplies a physical failure if the proposed parameter combination is attainable. Mounting parasitics cannot be double-counted, and measured bias-dependent component and board/package behavior may require a multiport or regulator model outside the present scope. Validate the candidate with matched-layout extraction or measurements and separate transient checks on the target hardware before relying on it for signoff. All calculations here distinguish rigorous enclosures from sampled and simulated responses; generic deterministic robust methods are not claimed slower or weaker on all circuits.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra was used in the development of this research.
+\begin{thebibliography}{9}
+\bibitem{amd} AMD, Versal Adaptive SoC PCB Design User Guide (UG863), Target Impedance. \url{https://docs.amd.com/r/en-US/ug863-versal-pcb-design/Target-Impedance}
+\bibitem{altera} Altera, Agilex 3 PCB Design Guidelines, Board PDN Simulations. \url{https://docs.altera.com/r/docs/853726/current/pcb-design-guidelines/board-pdn-simulations}
+\bibitem{novak} I. Novak, Tolerance Calculations in Power Distribution Networks, \emph{Xcell Journal}, no.\ 49, 2004, pp.\ 40--43. \url{https://www.xilinx.com/content/dam/xilinx/publications/archives/xcell/Xcell49.pdf#page=40}
+\bibitem{yield} A. E. Moreno--Mojica and J. E. Rayas--S\'anchez, Frequency- and Time-Domain Yield Optimization of a Power Delivery Network Subject to Large Decoupling Capacitor Tolerances, \emph{IEEE TCAD}, 2022. \url{https://doi.org/10.1109/TCAD.2022.3163673}
+\bibitem{sawant} S. Sawant et al., PDN Impedance Qualification With the Uncertainties From Decoupling Capacitor Specifications, \emph{IEEE Transactions on Signal and Power Integrity}, 2026. \url{https://doi.org/10.1109/TSIPI.2026.3711396}
+\bibitem{taylor} R. Trinchero, P. Manfredi, T. Y. Ding and I. S. Stievano, Combined Parametric and Worst Case Circuit Analysis via Taylor Models, \emph{IEEE Transactions on Circuits and Systems I}, 63(7), 1067--1078, 2016. \url{https://biblio.ugent.be/publication/8124558}
+\bibitem{robust} L. Ravanbod, D. Noll and P. Apkarian, Branch and Bound Algorithm With Applications to Robust Stability, \emph{Journal of Global Optimization}, 67(3), 553--579, 2017. \url{https://www.math.univ-toulouse.fr/~noll/PAPERS/bandb.pdf}
+\bibitem{arcs} G. Ger\'eb and A. S\'andor, Polyarc bounded complex interval arithmetic, 2024. \url{https://arxiv.org/abs/2402.06430}
+\bibitem{part} Vishay Dale, WSL Power Metal Strip Resistors, family datasheet. \url{https://www.vishay.com/docs/30100/wsl.pdf}
+\bibitem{coupon} M. Mijatovic, PDN-CoSimulation, open source design/simulation project. \url{https://github.com/markomij12/PDN-CoSimulation/tree/497c349ce1c4d89a4fbc4f5329fc9539f5625670}
+\end{thebibliography}
+\end{document}

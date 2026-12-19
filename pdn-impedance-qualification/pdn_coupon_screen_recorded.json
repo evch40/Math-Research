@@ -1,0 +1,134 @@
+{
+  "C_-10pct_ESR_-20pct": {
+    "frequency_at_peak_hz": 1900248.9965976563,
+    "max_ngspice_complex_disagreement_ohm": 3.133325520603907e-16,
+    "ngspice_grid_peak_frequency_hz": 1899164.507795595,
+    "ngspice_grid_peak_mohm": 50.364889415323546,
+    "ngspice_samples": 4955,
+    "numerical_refined_peak_mohm": 50.36505353828926,
+    "scenario_factor_ordered": [
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.8,
+      0.8,
+      1,
+      1,
+      1,
+      1
+    ],
+    "upstream_default_grid_peak_mohm": 49.148921834288124,
+    "upstream_grid_peak_frequency_hz": 1995262.3149688789
+  },
+  "C_-10pct_ESR_-20pct_Lvrm_+20pct": {
+    "frequency_at_peak_hz": 1771407.2018935326,
+    "max_ngspice_complex_disagreement_ohm": 4.0969232836225493e-16,
+    "ngspice_grid_peak_frequency_hz": 1772397.451446409,
+    "ngspice_grid_peak_mohm": 61.057558692481344,
+    "ngspice_samples": 4955,
+    "numerical_refined_peak_mohm": 61.057782834950814,
+    "scenario_factor_ordered": [
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.8,
+      0.8,
+      1,
+      1,
+      1,
+      1.2
+    ],
+    "upstream_default_grid_peak_mohm": 61.04699629006398,
+    "upstream_grid_peak_frequency_hz": 1778279.410038923
+  },
+  "C_-10pct_only": {
+    "frequency_at_peak_hz": 1895830.404728564,
+    "max_ngspice_complex_disagreement_ohm": 2.434800425099963e-16,
+    "ngspice_grid_peak_frequency_hz": 1894796.337061957,
+    "ngspice_grid_peak_mohm": 47.81882219686996,
+    "ngspice_samples": 4955,
+    "numerical_refined_peak_mohm": 47.8189491102374,
+    "scenario_factor_ordered": [
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "upstream_default_grid_peak_mohm": 46.68678170721809,
+    "upstream_grid_peak_frequency_hz": 1995262.3149688789
+  },
+  "C_0.765_illustrative_temperature": {
+    "frequency_at_peak_hz": 2066113.5219303134,
+    "max_ngspice_complex_disagreement_ohm": 3.061430632633736e-16,
+    "ngspice_grid_peak_frequency_hz": 2065686.31427643,
+    "ngspice_grid_peak_mohm": 55.474897671256485,
+    "ngspice_samples": 4955,
+    "numerical_refined_peak_mohm": 55.47492270016801,
+    "scenario_factor_ordered": [
+      0.765,
+      0.765,
+      0.765,
+      0.765,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "upstream_default_grid_peak_mohm": 54.79704840209598,
+    "upstream_grid_peak_frequency_hz": 1995262.3149688789
+  },
+  "ESR_-20pct_only": {
+    "frequency_at_peak_hz": 1796633.4059297054,
+    "max_ngspice_complex_disagreement_ohm": 2.552579429343006e-16,
+    "ngspice_grid_peak_frequency_hz": 1797055.17142074,
+    "ngspice_grid_peak_mohm": 45.77362385803417,
+    "ngspice_samples": 4955,
+    "numerical_refined_peak_mohm": 45.77364647339359,
+    "scenario_factor_ordered": [
+      1,
+      1,
+      1,
+      1,
+      0.8,
+      0.8,
+      1,
+      1,
+      1,
+      1
+    ],
+    "upstream_default_grid_peak_mohm": 45.73087879298573,
+    "upstream_grid_peak_frequency_hz": 1778279.410038923
+  },
+  "nominal": {
+    "frequency_at_peak_hz": 1791983.2114327059,
+    "max_ngspice_complex_disagreement_ohm": 2.581858509803167e-16,
+    "ngspice_grid_peak_frequency_hz": 1792921.857126843,
+    "ngspice_grid_peak_mohm": 43.482064265743865,
+    "ngspice_samples": 4955,
+    "numerical_refined_peak_mohm": 43.4821595833883,
+    "scenario_factor_ordered": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "upstream_default_grid_peak_mohm": 43.461852985701285,
+    "upstream_grid_peak_frequency_hz": 1778279.410038923
+  }
+}

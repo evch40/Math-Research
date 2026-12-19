@@ -3,6 +3,12 @@
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
+## [How much converter capacity does a voltage-control specification require?](regulated-collectors/)
+
+Exact steady-state capability envelopes for regulated radial collectors, including a setpoint-independent lower bound. In a synthetic seven-turbine study using public cable parameters, one 10 MW junction needs over 19.50 MVA of terminal apparent-power capability under any admissible static schedule; a checked schedule needs below 19.92 MVA there. The result tests a local voltage-control specification, not a general wind-plant or equipment rating.
+
+[Paper](regulated-collectors/collector.pdf) · [Reproduce the certificates](regulated-collectors/)
+
 ## [Power meters or embedded thermometers?](stacked-chip-thermal/)
 
 A three-tier heat-diffusion model gives sharp worst-case bounds on buried logic temperatures. At fine pitch, internal thermometers avoid a logarithmic error penalty that remains with regional power meters. A separate layered simulation tests what the same exterior temperatures and power totals can conceal. These are model and simulation results, not measurements on a chip.

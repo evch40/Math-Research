@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm,geometry,microtype}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ch}{\mathcal C}
+\newcommand{\subt}{\mathcal T}
+\newcommand{\clip}{\operatorname{clip}}
+\title{Sizing converters on voltage-regulated radial collectors:\\exact capability envelopes and an impedance-mismatch limit}
+\author{Evyavan Choudhary\\[-2pt]\small Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+When a converter holds its junction voltage constant, its reactive output can depend on real-power injections several lines away. We compute the required active--reactive power region of every non-slack regulator over independent injection intervals: each boundary consists of only linearly many circular pieces in the number of incident lines. This gives exact current and modulation-limit checks in near-linear time on a balanced radial AC model. A second result applies before choosing the voltage targets. A mismatch of adjacent cable resistance-to-reactance ratios creates a reactive-power swing that cannot be removed by a constant voltage offset. We bound the finite-impedance correction explicitly and derive simultaneous optimal limiting ratings as the line lengths shrink. On a synthetic seven-turbine, 66 kV collector with published cable parameters, every admissible set of fixed voltage targets requires more than 19.50 MVA of terminal apparent-power capacity at one 10 MW junction. An explicit fixed schedule needs less than 19.92 MVA there. These are steady-state design calculations, not measurements of a plant.
+\end{abstract}
+
+\section{The planning question}
+Given a voltage target at each converter junction, which converter current and internal voltage limits accommodate \emph{every} modeled active-power mix? Could selecting different fixed voltage targets make a smaller converter sufficient? Maximum plant generation need not place the largest demand on a particular junction. Conversely, a bound that combines maximum active and reactive powers separately may combine incompatible operating states.
+
+Baran and Wu's branch-flow equations express line losses through squared current~\cite{dist}. Two-terminal injection geometry and tree convexification are established~\cite{lavaei}; monotonicity yields fixed-voltage power-flow uniqueness in broader graph families~\cite{park}. Molzahn and Roald treat robust AC feasibility with uncertain injections and PV buses through optimization bounds~\cite{robust}. Martin and Hiskens study the reactive support available at the grid connection of a wind farm~\cite{martin}; Nazir, Almassalkhi and Hiskens use convex inner approximations to assess that aggregate capability~\cite{nazir}. Here we compute the exact \emph{required} marginal locus at each regulator under independent generation intervals, not a range the plant controller can freely dispatch. We then bound the best performance over \emph{all} static voltage schedules. Independent setpoint regulation is not the default layout of every wind plant; fixed reactive commands, droop sharing and a single point-of-interconnection voltage objective are different architectures~\cite{wecc}.
+
+\section{Model and attainable intervals}
+The network is a rooted tree. Fix the slack magnitude and reference phase. At each other bus $i$, fix $V_i>0$ and specify a net active injection $p_i\in[l_i,u_i]$, independently of all other buses; reactive injections adjust. Positive $p_i,q_i$ mean injection into the network. We take one converter per junction and no untracked local loads: where loads are fixed, translate between net injection and the actual converter's terminal powers before testing its rating. Bus powers are balanced three-phase per-unit quantities or consistently scaled phase quantities.
+
+Direct edge $i$ from $i$ to its parent $j$. Its series admittance is $g-\mathrm ib$ with $g\ge0,b>0$. Let $C=V_iV_j$, $R=C\sqrt{g^2+b^2}$, and $\delta=\theta_i-\theta_j$. The sending active power $s$ and the active power delivered at the parent $t$ are
+\begin{align}
+s=gV_i^2+C(b\sin\delta-g\cos\delta),\qquad
+t=-gV_j^2+C(b\sin\delta+g\cos\delta).\label{pflow}
+\end{align}
+Specify a closed permissible angle interval strictly inside $|\delta|<\operatorname{atan2}(b,g)$; thus both active maps increase. We do not exclude other AC branches or deduce dynamic stability. The reactive powers injected \emph{into} the series line at the two ends are
+\begin{align}
+H_i(s)=bV_i^2-\sqrt{R^2-(s-gV_i^2)^2},\qquad
+K_i(t)=bV_j^2-\sqrt{R^2-(t+gV_j^2)^2}.\label{arcs}
+\end{align}
+The roots are $C(b\cos\delta+g\sin\delta)$ and $C(b\cos\delta-g\sin\delta)$ on the chosen chart. Fixed $\pi$ charging adds constant reactive offsets at the specified magnitudes.
+
+Suppose that each child $c$ of $i$ can deliver every $t_c$ in $[L_c,U_c]$. Its subtrees have independent injections. The exact sending interval at $i$ is therefore $[l_i+\sum L_c,u_i+\sum U_c]$. If either endpoint lies outside the allowed sending chart, that extreme certifies a scenario that is infeasible on the declared branch. Otherwise invert~\eqref{pflow} at these two endpoints and map to the parent-end active transfer. Repeating this calculation from the leaves proves feasibility and uniqueness for all injections on that chart; the phases integrate along tree paths.
+
+The squared series current is $(g^2+b^2)(V_i^2+V_j^2-2C\cos\delta)$; its maximum is at an endpoint of the attained angle interval. For fixed $\pi$ lines check \emph{both} end currents, each a fixed complex-linear combination of the two terminal phasors. Its squared magnitude has form $A+B\cos\delta+D\sin\delta$; check endpoints and any interior maximum. This does not predict a distributed cable's temperature. A fixed ideal transformer can be handled in these fixed-voltage calculations by referring the magnitude, phase and current on the physical tap side to the line. All setpoint-design results and the examples below assume ordinary untapped lines.
+
+\section{The exact region required by a regulator}
+At one non-slack bus write $p$ for the local injection and $d$ for its number of children. With a fixed offset $h$, the required local $q$ is
+\begin{equation}
+q(p,\mathbf t)=h+H\!\left(p+\sum_jt_j\right)+\sum_j K_j(t_j),
+\qquad L_j\le t_j\le U_j.\label{reg}
+\end{equation}
+Each $H,K_j$ is a translated lower semicircle $F(x)=B-\sqrt{R^2-(x-A)^2}$. For fixed $p$ the image of the independent child box is a closed interval by continuity and connectedness.
+
+\begin{theorem}\label{locus}
+The upper and lower endpoints $q_+(p)$ and $q_-(p)$ of this interval each consist of $O(d+1)$ circular arcs over the local $p$ interval. All non-slack loci can be computed in $O(n\log(\Delta+2))$ real-arithmetic operations on a tree with $n$ buses and largest child count $\Delta$. These are exact marginal projections, not a Cartesian product of jointly attainable device outputs.
+\end{theorem}
+\begin{proof}
+Absorb singleton intervals as constants. Order the others by decreasing chord slope $\sigma_j=[K_j(U_j)-K_j(L_j)]/(U_j-L_j)$. At a maximizer let $\lambda=H'(p+\sum t_j)$. The tangent lower support of $H$ implies the same $\mathbf t$ maximizes $\sum_j[\lambda t_j+K_j(t_j)]$: a strict increase in this supported quantity would increase the original value. Each summand is convex, and its upper endpoint is preferred iff $\lambda+\sigma_j>0$. Either endpoint is admissible in a tie: the supported value stays unchanged and the original cannot exceed its global maximum. Thus only $d+1$ prefix corners must be considered, each giving a curve $C_k+H(p+w_k)$. As $k$ increases $w_k$ strictly increases; strict monotonicity of $H'$ implies that the difference of a later and earlier curve is strictly increasing. The winning index can only increase. Insert curves in order, discarding those that never win and popping a previous last winner if it is already dominated at its left endpoint. Each curve is pushed and popped at most once. Crossings are intersections of equal-radius translated circles; choose the crossing on both lower arcs within the interval. This constructs the upper boundary after a sort.
+
+The lower endpoint minimizes a convex function. Write $s=p+\sum t_j$ and $z=H'(s)/\sqrt{1+H'(s)^2}$. Inverting the derivatives and enforcing endpoints gives
+\[
+s=A_H+R_H z,\qquad t_j=\clip(A_j-R_j z,[L_j,U_j]).
+\]
+The equation $p=A_H+R_Hz-\sum t_j$ is continuous and strictly increasing in $z$ and affine between the $2d$ clipping breakpoints. Sort and sweep those breakpoints. On a piece, $p=p_0+D z$ and $q_-=q_0-D\sqrt{1-z^2}$ with $D=R_H+\sum_{\rm free}R_j$. These are the lower arcs. To recover an extremizing scenario, invert each requested child transfer, distribute the resulting active sum among its local and child intervals, and recurse. Constructing many full dispatch vectors costs additional time.
+\end{proof}
+
+\begin{corollary}\label{disk}
+Disk and polygonal tests of fixed complexity for converter capability need only a constant number of checks per arc. These include a terminal current limit and an internal-voltage limit for a fixed series filter.
+\end{corollary}
+\begin{proof}
+A convex norm or linear form at fixed $p$ takes its maximum at an endpoint of the feasible $q$ interval. On each circular arc, a squared distance from a test center is maximized at an arc endpoint or at the outward radial point if it belongs to the arc. A coincident center gives constant distance. Linear forms have the corresponding support-direction test. For a filter $E=V+(r_f+\mathrm ix_f)I$, $p+\mathrm iq=V\overline I$, one has
+\[
+ |E|^2=V^2+2(r_f p+x_f q)+(r_f^2+x_f^2)(p^2+q^2)/V^2.
+\]
+Its limit is a translated disk; the terminal current limit is a centered disk. These are specified steady-state constraints, not all limits of any particular inverter.
+\end{proof}
+
+\section{A bound before selecting voltage targets}
+Assume ordinary untapped impedances $r_e+\mathrm ix_e$, $x_e>0$, and fixed capacitive shunts. Now $W_i=V_i^2$, $B_i$ is total local shunt susceptance, and $J_e$ is \emph{squared series current}. Put $a_e=r_e/x_e$, $d_e=(r_e^2+x_e^2)/(2x_e)$. Write $P_c^\Sigma=\sum_{k\in\subt_c}p_k$ for injection in subtree $c$. A terminal ampacity is not itself a series-current bound on a charged line: use $|I_{\rm series}|\le I_{\rm term}^{\max}+|y_{\rm sh}|V_{\max}$ at either terminal.
+
+\begin{proposition}\label{rotate}
+Let
+\begin{equation}
+ b_i=(W_i-W_{\rm par})/(2x_i)-\sum_c(W_c-W_i)/(2x_c)-B_i W_i .
+\end{equation}
+For every scenario one has
+\begin{align}
+ q_i &= b_i-a_i p_i+\sum_c(a_c-a_i)P_c^\Sigma+\rho_i,\label{rotation}\\
+ \rho_i &=d_i J_i+\sum_c d_c J_c-\sum_c(a_c-a_i)
+                                      \sum_{e\in\subt_c} r_e J_e.\label{rho}
+\end{align}
+Here the edge from $c$ to $i$ belongs to the edge sum of $\subt_c$. At fixed magnitudes $b_i$ is independent of the injections.
+\end{proposition}
+\begin{proof}
+Let $s_i,q_i^s$ denote child series-terminal powers. The exact branch voltage drop gives $W_i-W_{\rm par}=2(r_i s_i+x_iq^s_i)-(r_i^2+x_i^2)J_i$. A child edge contributes $-q^s_c+x_cJ_c$ to the parent's reactive injection and delivers $t_c=s_c-r_cJ_c$ of real power. Substitute in the local balance $s_i=p_i+\sum t_c$; since $a_cr_c+x_c=2d_c$, each child's current term reduces to $+d_cJ_c$. Finally $t_c=P_c^\Sigma-\sum_{e\in\subt_c}r_eJ_e$ by real-power conservation. Thus the familiar branch-flow rotation~\cite{dist,rotate} separates the across-branch $r/x$ mismatch from an explicit loss remainder.
+\end{proof}
+
+Combine like terms in~\eqref{rho}, say $\rho_i=\sum_e\nu_e J_e$. Substitute $0\le J_e\le\overline J_e$ coefficientwise to get bounds $L\le\rho_i\le U$. Their half-width is $E_i=(U-L)/2$. Let $D_i=\frac12\sum_c|a_c-a_i|(\max P_c^\Sigma-\min P_c^\Sigma)$. The term $D_i$ measures how much uncertainty in descendant generation passes through a change of impedance ratio. It persists even when all impedances are scaled toward zero. If adjacent ratios match, this leading downstream term vanishes; it does not follow that all reactive power vanishes.
+
+\begin{theorem}\label{size}
+For a converter with own range $[l,u]$, every fixed magnitude schedule supporting all injection scenarios and the assumed cable-current and voltage limits requires an apparent-power ceiling $S$ satisfying
+\begin{align}
+S&\ge\max(|l|,|u|),\quad
+w_p=\sqrt{S^2-p^2}+E_i-D_i\ge0\quad(p=l,u),\label{test}\\
+w_l+w_u&\ge |a_i|(u-l).\label{interval}
+\end{align}
+For the zero-remainder affine model these conditions are sufficient when the local offset $b_i$ can be chosen freely. Scale every series impedance and cable charging susceptance by $\epsilon>0$ while keeping all $a_e$ fixed. Let the slack magnitude lie in the interior of every allowed bus magnitude band, and assume every permitted angle interval contains a neighbourhood of zero. The zero-remainder optimum can be attained simultaneously at all non-slack converters to $O(\epsilon)$ without line caps, and with line caps if the constructed limiting design has strict margins. Any qualifying design family with uniformly bounded currents must conversely obey the zero-remainder bounds to $O(\epsilon)$.
+\end{theorem}
+\begin{proof}
+At either own-power endpoint $p$ the exact range of the descendant affine term in~\eqref{rotation} has half-width $D_i$ by subtree independence. Absorb its midpoint and the midpoint of the current remainder into one constant $c$. Some scenario then has $|q_i|\ge(D_i+|c-a_i p|-E_i)_+$. The allowed intervals $|c-a_i p|\le w_p$ at the two endpoints intersect precisely when~\eqref{test}--\eqref{interval} hold. In the affine model, having selected $c$, maximizing squared apparent power over own $p$ needs only its two endpoints: for each descendant endpoint it is a convex quadratic. This gives sufficiency in the zero-remainder case.
+
+Choose optimal local offsets in the affine model and solve the defining equations for $b_i$ in the unknown squared magnitudes. At zero charging this matrix is the reduced weighted tree Laplacian, edge weights $1/(2x_e)$, hence invertible. Under the given scaling, multiplying the linear equations by $\epsilon$ gives the unscaled Laplacian plus an $O(\epsilon^2)$ diagonal perturbation from charging, so the solution has $W_i=W_0+O(\epsilon)$. Each branch then has $V_i-V_j=O(\epsilon)$. Induct from the leaves: bounded sending $s_i$ is attained with $\delta_i=O(\epsilon)$ because the zero-angle sending value is bounded and the derivative is of order $1/\epsilon$ uniformly near zero. The phasor difference is $O(\epsilon)$; series current is bounded and received power remains bounded. This gives a solution on any permitted chart containing an open neighbourhood of zero for sufficiently small $\epsilon$, uniformly on the compact box. The current remainder is $O(\epsilon)$ by~\eqref{rho}; a strict limiting current margin persists. Conversely, bounded current makes the same remainder uniformly $O(\epsilon)$ in every design under comparison. With a positive voltage floor, fixed tree and bounded ratings at all non-slack buses, bounded currents also follow from Kirchhoff current balance starting at its leaves. This proves the stated limiting comparison.
+\end{proof}
+
+Two qualifications are useful for design. First, the bounds are on the largest apparent power at the specified terminals; to compare with a fixed hardware \emph{current}, the terminal voltage factor must be included. For example a nominal-voltage MVA rating that denotes a fixed current $I_{\max}$ allows $V_i I_{\max}$ at the actual bus voltage; it is not identical to a fixed $S$ constraint as the targets vary. Second, if even the magnitude \emph{policy} may vary with the scenario, write $W=W^0+\delta W$, $|\delta W_j|\le\eta_j$. The offset is linear, $b_i(W)=b_i(W^0)+\sum_j A_{ij}\delta W_j$, with $A_{ij}$ from Proposition~\ref{rotate}. Substituting $E_i+\sum_j|A_{ij}|\eta_j$ for $E_i$ in the necessary test is valid for any such policy, but can weaken it sharply on stiff lines. This does not make uncertain setpoints a minor calibration detail.
+
+\section{A synthetic sizing decision}
+The example has seven independent $0$--$10$ MW turbines, a 66 kV line-to-line base, a 10 MVA three-phase base and 50 Hz frequency. Its topology is invented: in index order, parent buses are $(0,1,2,2,1,5,5)$ and line lengths in kilometres are $(3.4,1.7,1.1,1.4,2.2,1.2,1.6)$. Use fixed targets within $0.95$--$1.05$ per unit and nominal slack voltage. The first line uses the 630 mm$^2$ ORBIT reference cable, with $0.040$ $\Omega$/km, $0.350$ mH/km, $300$ nF/km and 775 A. The other lines use its 185 mm$^2$ entry: $0.128$ $\Omega$/km, $0.443$ mH/km, $163$ nF/km and 445 A~\cite{orbit}. These are ORBIT model parameters, not a manufacturer qualification at 50 Hz. We compute reactance and charging from inductance and capacitance at the stipulated frequency; the stated resistance and ampacity are carried over unchanged. Charging is split equally. We test the model's receiving and sending current ratings, not cable thermal performance on a real site.
+
+At the first junction the parent $r/x$ is approximately $0.364$, versus $0.920$ on its two child lines. Here $a_1\simeq0.363783$, $D_1\simeq1.667817$, and $E_1\simeq0.0373561$ per unit. Set $K=a_1+2(D_1-E_1)>1$. For $l=0,u=1$, \eqref{interval} requires $S+\sqrt{S^2-1}\ge K$, hence $S\ge(K+1/K)/2$. The rational certificate gives a lower bound exceeding $19.50294$ MVA for \emph{every} static target schedule satisfying the voltage and current limits. One explicit feasible target vector, in order from slack to the seven converters, is
+\begin{align*}
+ &(1,\ 1.00378261,\ 1.00531292,\ 1.00563864,\\[-2pt]
+ &\hspace{17mm}1.00572894,\ 1.00577051,\ 1.00612611,\ 1.00624687).
+\end{align*}
+This schedule was obtained from the linear offsets with a loss correction, then checked against the nonlinear equations. Directed interval bounds on the \emph{whole} active-power box give $19.91655$--$19.91656$ MVA at the first junction and less than $10.00012$ MVA at each other junction. All line-terminal currents remain below their stated limits; the largest is below 632.69 A on the 775 A line. Thus 12.5 MVA of terminal apparent-power capacity cannot suffice at that junction under any such static plan, whereas 20 MVA suffices at the exhibited targets for this constraint. The exhibited terminal apparent-power requirement is within $2.13\%$ of the lower bound. For hardware current expressed as nominal-voltage MVA, the corresponding lower bound is only $19.50294/1.05>18.57$ MVA; the exhibited requirement is below $19.91656/1.00378261<19.842$ nominal-voltage MVA. The tighter percentage does not apply to the current objective. This is not a universal converter selection: current, DC link/modulation, availability and control-mode requirements must be checked separately. The ability to supply or absorb reactive power also at zero active generation is assumed, not inferred from a turbine specification.
+
+A second fixture uses 630 mm$^2$ on all seven lines. Fix junction magnitudes at those induced by full active output and zero reactive injection. For filter $r_f=0.005$, $x_f=0.12$ per unit, full output alone needs a largest $|E|$ of $1.01544$ per unit. Across independent generation the modeled maximum is $1.046875$; combining separately extreme $p$ and $q$ predicts about $1.05843$. On this model $1.040$ is insufficient even though the full-output test passes; $1.050$ is sufficient although the rectangle rejects it. The all-low scenario also attains the maximum at the limiting unit in this fixture; this is not a claim that the pair of all-low/all-high tests always misses it. A voltage-target sensitivity check demonstrates why the small nominal headroom does not imply a field guarantee: a tested set of changes of only $10^{-5}$ per unit at the junctions raised required $|E|$ above $1.06$. These are synthetic calculations at precisely specified operating targets; the converter and cable models were not fitted to plant measurements.
+
+\section{Scope and engineering use}
+An electrical balance-of-plant or converter-controls engineer could use this as an early screen: decide whether a proposed individual-junction voltage specification is compatible with the power range, or test a less demanding target schedule before commissioning a detailed study. The modeled 12.5 versus 20 MVA separation is a reason to reconsider the specification at a cable transition, not a prescription to buy a larger inverter. Before a plant decision, replace the catalog entries, ideal tracking and independent box by plant impedances, control tolerances and operational dispatch envelopes; obtain voltage-dependent manufacturer current/modulation limits and zero-output availability; and validate the surviving candidates in an independent detailed AC and control simulation. No such field validation was performed.\par
+The converter loci are required states, not freely dispatchable flexibility at the slack. A plan for correlated injection scenarios can use a box as a conservative outer model, but not every mathematical worst case must be realized by a correlated weather field. We do not claim feasibility of arbitrary PQ junctions, networks with loops, variable taps, or simultaneous PCC and individual-voltage commands. Time-domain control, faults, temperature-dependent current ratings and site-specific engineering validation are independent questions. Box feasibility assumes individual reactive support whenever the model requires it. Real-arithmetic complexity is not an error guarantee for floating-point decisions at a capability boundary; the example includes a separate directed interval check.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{dist} M. E. Baran and F. F. Wu, Optimal sizing of capacitors placed on a radial distribution system, \emph{IEEE Transactions on Power Delivery} 4 (1989), 735--743. \href{https://doi.org/10.1109/61.19266}{doi:10.1109/61.19266}.
+\bibitem{lavaei} J. Lavaei, D. Tse and B. Zhang, Geometry of power flows and optimization in distribution networks. \href{https://arxiv.org/abs/1204.4419}{arXiv:1204.4419}.
+\bibitem{park} S. Park, R. Y. Zhang, J. Lavaei and R. Baldick, Uniqueness of power flow solutions using monotonicity and network topology. \href{https://experts.illinois.edu/en/publications/uniqueness-of-power-flow-solutions-using-monotonicity-and-network/}{Publication record}.
+\bibitem{robust} D. K. Molzahn and L. A. Roald, Towards an AC optimal power flow algorithm with robust feasibility guarantees. \href{https://molzahn.github.io/pubs/molzahn_roald-acopf_robust2018.pdf}{Authors' manuscript}.
+\bibitem{martin} J. A. Martin and I. A. Hiskens, Reactive power limitation due to wind-farm collector networks. \href{https://web.eecs.umich.edu/~hiskens/publications/07232809.pdf}{Authors' manuscript}.
+\bibitem{nazir} N. Nazir, M. Almassalkhi and I. A. Hiskens, Exploring reactive power limits on wind farm collector networks with convex inner approximations, IREP 2022. \href{https://arxiv.org/abs/2207.04131}{arXiv:2207.04131}.
+\bibitem{rotate} P. Buason and D. K. Molzahn, Analysis of Fast Decoupled Power Flow via Multiple Axis Rotations. \href{https://molzahn.github.io/pubs/buason_molzahn-fdpf_rotated.pdf}{Authors' manuscript}.
+\bibitem{wecc} Western Electricity Coordinating Council, Wind Power Plant Power Flow Modeling Guide. \href{https://escholarship.org/uc/item/99k3736h}{Archive}.
+\bibitem{orbit} ORBIT, Reference cable library, entries \texttt{XLPE\_185mm\_66kV} and \texttt{XLPE\_630mm\_66kV}. \href{https://github.com/NLRWindSystems/ORBIT/tree/ed8f76cb6c68901ca4f52bae8fb6e10b3b165cd3/library/cables}{Pinned parameter files}.
+\end{thebibliography}
+\end{document}

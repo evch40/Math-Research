@@ -1,0 +1,125 @@
+[
+  {
+    "n_lines": 74,
+    "n_over_limit": 10,
+    "name": "Modified synthetic IEA-Wind-740-10-ROWP irregular import: original cable classes, 10 MW each, compensated fixed targets, fails cable check",
+    "over_limit": [
+      {
+        "a_hi": 313.62171471935284,
+        "a_lo": 313.6217147193527,
+        "child": "T066",
+        "passes": false,
+        "rating_a": 300,
+        "ratio_hi": 1.0454057157311762
+      },
+      {
+        "a_hi": 313.20884335330686,
+        "a_lo": 313.20884335330675,
+        "child": "T047",
+        "passes": false,
+        "rating_a": 300,
+        "ratio_hi": 1.0440294778443562
+      },
+      {
+        "a_hi": 310.2327161264157,
+        "a_lo": 310.2327161264156,
+        "child": "T006",
+        "passes": false,
+        "rating_a": 300,
+        "ratio_hi": 1.034109053754719
+      },
+      {
+        "a_hi": 312.43401806078174,
+        "a_lo": 312.4340180607816,
+        "child": "T027",
+        "passes": false,
+        "rating_a": 300,
+        "ratio_hi": 1.0414467268692724
+      },
+      {
+        "a_hi": 314.0109168009587,
+        "a_lo": 314.01091680095857,
+        "child": "T037",
+        "passes": false,
+        "rating_a": 300,
+        "ratio_hi": 1.0467030560031956
+      },
+      {
+        "a_hi": 314.5560719441038,
+        "a_lo": 314.5560719441037,
+        "child": "T016",
+        "passes": false,
+        "rating_a": 300,
+        "ratio_hi": 1.0485202398136793
+      },
+      {
+        "a_hi": 316.2079969713845,
+        "a_lo": 316.2079969713844,
+        "child": "T018",
+        "passes": false,
+        "rating_a": 300,
+        "ratio_hi": 1.0540266565712815
+      },
+      {
+        "a_hi": 312.89986744767583,
+        "a_lo": 312.8998674476757,
+        "child": "T008",
+        "passes": false,
+        "rating_a": 300,
+        "ratio_hi": 1.0429995581589195
+      },
+      {
+        "a_hi": 314.4385308622668,
+        "a_lo": 314.4385308622667,
+        "child": "T053",
+        "passes": false,
+        "rating_a": 300,
+        "ratio_hi": 1.048128436207556
+      },
+      {
+        "a_hi": 315.5998045769984,
+        "a_lo": 315.5998045769983,
+        "child": "T041",
+        "passes": false,
+        "rating_a": 300,
+        "ratio_hi": 1.0519993485899946
+      }
+    ],
+    "worst": {
+      "a_hi": 316.2079969713845,
+      "a_lo": 316.2079969713844,
+      "child": "T018",
+      "passes": false,
+      "rating_a": 300,
+      "ratio_hi": 1.0540266565712815
+    }
+  },
+  {
+    "n_lines": 74,
+    "n_over_limit": 0,
+    "name": "Modified synthetic IEA-Wind-740-10-ROWP irregular import: original cable classes, 9.4 MW each, compensated fixed targets",
+    "over_limit": [],
+    "worst": {
+      "a_hi": 297.8793278705127,
+      "a_lo": 297.8793278705126,
+      "child": "T018",
+      "passes": true,
+      "rating_a": 300,
+      "ratio_hi": 0.992931092901709
+    }
+  },
+  {
+    "n_lines": 74,
+    "n_over_limit": 0,
+    "name": "Modified synthetic IEA-Wind-740-10-ROWP irregular import: ten modeled class upgrades, 10 MW each, compensated fixed targets",
+    "over_limit": [],
+    "worst": {
+      "a_hi": 611.9287711576592,
+      "a_lo": 611.928771157659,
+      "child": "T072",
+      "passes": true,
+      "rating_a": 655,
+      "ratio_hi": 0.9342423987139834
+    }
+  }
+]

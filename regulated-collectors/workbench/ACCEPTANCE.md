@@ -1,0 +1,7 @@
+# Independent collector CLI acceptance
+
+Black-box tests run from a clean temporary directory on the local wrapper, published radial solver and witness code; no external services or live grid data. All 10 tests passed, including many invalid cases. Two-bus golden figures and 3-bus assignment are independently derived. Tests cover both status error types, exit code 3 for unresolved numerical margins, warning for absence of limits, physical base invariance, Q and filter polarity, charging asymmetry, and two test cases where naive methods give opposite bad decisions.
+
+Expected paper-vs-failure distinction: the failing mixed-gauge reference uses full-output-calibrated magnitudes and different declared filter/current limits, and is not the optimized paper design. For the optimized case the candidate terminal apparent-power limit is 20 MVA at T1, not a universal purchasing declaration; the illustrative filter test is in the all-630 example. ORBIT report 77081 table 2 describes reference AC resistance at 90 °C / 60 Hz. The synthetic 50 Hz case holds its tabulated resistance fixed and scales only modeled x/B from inductance/capacitance; thermal cable qualification is not tested.
+
+The 10 groups executed in 44.435 s in the test workspace with Python + NumPy. PYPOWER interop was checked independently by the physics audit in a different suite and deliberately held PV buses fixed with limit switching disabled.

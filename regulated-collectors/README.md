@@ -6,6 +6,10 @@ A collector-system engineer specifying individual turbine-junction voltage targe
 
 This paper derives the entire **required active–reactive power region** at each regulated non-slack junction of a balanced radial AC network with prescribed voltage magnitudes and independent real-power ranges. It also gives a bound **before the voltage targets are chosen**: a change in cable resistance-to-reactance ratio can force downstream power variation into a local reactive-power swing.
 
+### Try the offline workflow
+
+[Regulated Collector Workbench](workbench/) accepts physical-unit JSON, returns attainable operating-point witnesses and checks cable and converter constraints. Try the seven-turbine examples, replay witnesses in PYPOWER, or test the published synthetic 74-turbine topology. The [dispatch-policy example](workbench/DISPATCH_POLICY.md) demonstrates when a 12.5 MVA terminal limit can and cannot be met.
+
 ### Checked example
 
 On a hypothetical seven-turbine, 66 kV collector using [public ORBIT cable parameters](https://github.com/NLRWindSystems/ORBIT/tree/ed8f76cb6c68901ca4f52bae8fb6e10b3b165cd3/library/cables), a 10 MW turbine at the cable transition needs **more than 19.50294 MVA of terminal apparent-power capability** under every admissible static voltage schedule. One explicit schedule requires **at most 19.91656 MVA** there and **at most 10.00012 MVA** at each other junction. Both ends of every modeled cable pass their specified current limits. The exhibited requirement is within 2.13% of the lower bound; this does not identify the exact optimum. A 12.5 MVA terminal limit cannot be rescued by retuning constant voltage targets here.

@@ -7,7 +7,7 @@ Georgia Institute of Technology
 
 Exact steady-state capability envelopes for regulated radial collectors, including a setpoint-independent lower bound. In a synthetic seven-turbine study using public cable parameters, one 10 MW junction needs over 19.50 MVA of terminal apparent-power capability under any admissible static schedule; a checked schedule needs below 19.92 MVA there. The result tests a local voltage-control specification, not a general wind-plant or equipment rating.
 
-[Paper](regulated-collectors/collector.pdf) · [Reproduce the certificates](regulated-collectors/)
+[Offline collector workbench](regulated-collectors/workbench/) · [Paper](regulated-collectors/collector.pdf) · [Reproduce the certificates](regulated-collectors/)
 
 ## [Power meters or embedded thermometers?](stacked-chip-thermal/)
 

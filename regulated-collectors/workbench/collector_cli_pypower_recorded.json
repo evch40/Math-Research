@@ -1,0 +1,463 @@
+{
+  "suite": "generic CLI end-to-end",
+  "environment": "Python 3.12.16, PYPOWER 5.1.21, NumPy 2.3.5, SciPy 1.17.0",
+  "assertion_policy": {
+    "NewtonDefaultAbsMismatchPu": 1e-12,
+    "NewtonRetryAbsMismatchPu": 1e-10,
+    "independentlyCheckedKCLandHeldPuGuard": 5e-9,
+    "comparedWitnessScaleRelativeToDeclaredBase": 5e-8,
+    "angleRangeCheckDegrees": 2e-7
+  },
+  "pipeline_checks": [
+    {
+      "fixture": "All630",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "case": "Seven-turbine synthetic collector, all 630 cables",
+      "engine": "PYPOWER.runpf (AC Newton; Q-limit switching off)",
+      "pypower_version": "5.1.21",
+      "source_commit_label": "183df85333e2c26aad1aa23c5f4311253e99942e",
+      "bus_count_including_slack": 8,
+      "checked_cli_witnesses": 8,
+      "plus_separate_all_full_replay": true,
+      "measurements": [
+        {
+          "target": "T1",
+          "objective": "q_min",
+          "unit": "Mvar",
+          "expected": -0.24163311290976708,
+          "actual": -0.2416331129061291,
+          "abs_difference_in_declared_units": 3.637978807091713e-12,
+          "pointwise_line_overloads": []
+        },
+        {
+          "target": "T3",
+          "objective": "q_max",
+          "unit": "Mvar",
+          "expected": 3.6364975283322565,
+          "actual": 3.6364975283213425,
+          "abs_difference_in_declared_units": 1.0913936421275139e-11,
+          "pointwise_line_overloads": []
+        },
+        {
+          "target": "T1",
+          "objective": "s_max",
+          "unit": "MVA",
+          "expected": 10.00291890206326,
+          "actual": 10.002918902063174,
+          "abs_difference_in_declared_units": 8.704148513061227e-14,
+          "pointwise_line_overloads": []
+        },
+        {
+          "target": "T7",
+          "objective": "filter_max",
+          "unit": "p.u.",
+          "expected": 1.0468746834857205,
+          "actual": 1.0468746834857205,
+          "abs_difference_in_declared_units": 0,
+          "pointwise_line_overloads": []
+        },
+        {
+          "target": "T1",
+          "objective": "current_child",
+          "unit": "A",
+          "expected": 611.3208822851951,
+          "actual": 611.3208822852745,
+          "abs_difference_in_declared_units": 7.935341272968799e-11,
+          "pointwise_line_overloads": []
+        },
+        {
+          "target": "T1",
+          "objective": "current_parent",
+          "unit": "A",
+          "expected": 612.0524410635073,
+          "actual": 612.0524410635841,
+          "abs_difference_in_declared_units": 7.673861546209082e-11,
+          "pointwise_line_overloads": []
+        },
+        {
+          "target": "root",
+          "objective": "q_min",
+          "unit": "Mvar",
+          "expected": -30.281446745481993,
+          "actual": -30.28144674547366,
+          "abs_difference_in_declared_units": 8.334666290465975e-12,
+          "pointwise_line_overloads": []
+        },
+        {
+          "target": "root",
+          "objective": "q_max",
+          "unit": "Mvar",
+          "expected": -4.678376281774184,
+          "actual": -4.678376281779492,
+          "abs_difference_in_declared_units": 5.3086424145476485e-12,
+          "pointwise_line_overloads": []
+        }
+      ],
+      "numerical_checks": {
+        "newton_relaxed_tolerance_retries": 0,
+        "worst_kcl_pu": 3.345897356494379e-12,
+        "worst_specified_P_residual_pu": 0,
+        "worst_held_voltage_residual_pu": 6.661338147750939e-16,
+        "greatest_abs_theta_deg": 0.3353129154751002,
+        "smallest_margin_to_declared_strict_angle_deg": 11.123842987141364
+      },
+      "status": "verified_pointwise",
+      "scope": "Checks supplied witnesses only; it does not certify completeness, hardware, or a passing cable rating.",
+      "case_sha256": "1371dcfbfe482f0d000fa77c2c49cdffea5ebf4e95e4ff3d87e515b81f83b79a",
+      "report_sha256": "6b61e18411046f172624d6fefc821f9d9dee8acfb3db12bd5020f630ed6ab5e9"
+    },
+    {
+      "fixture": "Mixed",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "case": "Seven-turbine mixed collector, optimized fixed target schedule (terminal MVA only)",
+      "engine": "PYPOWER.runpf (AC Newton; Q-limit switching off)",
+      "pypower_version": "5.1.21",
+      "source_commit_label": "183df85333e2c26aad1aa23c5f4311253e99942e",
+      "bus_count_including_slack": 8,
+      "checked_cli_witnesses": 5,
+      "plus_separate_all_full_replay": true,
+      "measurements": [
+        {
+          "target": "T1",
+          "objective": "q_min",
+          "unit": "Mvar",
+          "expected": -17.22408498254481,
+          "actual": -17.224084982532077,
+          "abs_difference_in_declared_units": 1.2732925824820995e-11,
+          "pointwise_line_overloads": []
+        },
+        {
+          "target": "T1",
+          "objective": "q_max",
+          "unit": "Mvar",
+          "expected": 19.886808999769983,
+          "actual": 19.88680899979954,
+          "abs_difference_in_declared_units": 2.955857780762017e-11,
+          "pointwise_line_overloads": []
+        },
+        {
+          "target": "T1",
+          "objective": "s_max",
+          "unit": "MVA",
+          "expected": 19.916553504206636,
+          "actual": 19.916553504195626,
+          "abs_difference_in_declared_units": 1.1009859690602752e-11,
+          "pointwise_line_overloads": []
+        },
+        {
+          "target": "T1",
+          "objective": "current_child",
+          "unit": "A",
+          "expected": 629.5123953322857,
+          "actual": 629.5123953323578,
+          "abs_difference_in_declared_units": 7.207745511550456e-11,
+          "pointwise_line_overloads": []
+        },
+        {
+          "target": "T1",
+          "objective": "current_parent",
+          "unit": "A",
+          "expected": 632.6881356529273,
+          "actual": 632.6881356529951,
+          "abs_difference_in_declared_units": 6.787104211980477e-11,
+          "pointwise_line_overloads": []
+        }
+      ],
+      "numerical_checks": {
+        "newton_relaxed_tolerance_retries": 0,
+        "worst_kcl_pu": 2.653685433414172e-12,
+        "worst_specified_P_residual_pu": 0,
+        "worst_held_voltage_residual_pu": 4.440892098500626e-16,
+        "greatest_abs_theta_deg": 0.30850500123293045,
+        "smallest_margin_to_declared_strict_angle_deg": 11.150650901383534
+      },
+      "status": "verified_pointwise",
+      "scope": "Checks supplied witnesses only; it does not certify completeness, hardware, or a passing cable rating.",
+      "case_sha256": "00718bef29f40b7aa2ff62cf7b32bf3fa5ad31476158a8744b8da57cf615d44d",
+      "report_sha256": "9e0344b0f637849c75d7fefa0e807178f5e0c01701726d61bc155183c4e1f2da"
+    },
+    {
+      "fixture": "IEA",
+      "exit_codes": [
+        1,
+        0
+      ],
+      "case": "Modified synthetic IEA-Wind-740-10-ROWP irregular import: original cable classes, 10 MW each, compensated fixed targets, fails cable check",
+      "engine": "PYPOWER.runpf (AC Newton; Q-limit switching off)",
+      "pypower_version": "5.1.21",
+      "source_commit_label": "183df85333e2c26aad1aa23c5f4311253e99942e",
+      "bus_count_including_slack": 75,
+      "checked_cli_witnesses": 6,
+      "plus_separate_all_full_replay": true,
+      "measurements": [
+        {
+          "target": "T026",
+          "objective": "q_min",
+          "unit": "Mvar",
+          "expected": -0.15382561889055069,
+          "actual": -0.15382561887963675,
+          "abs_difference_in_declared_units": 1.0913936421275139e-11,
+          "pointwise_line_overloads": [
+            {
+              "line_child": "T008",
+              "terminal": "child",
+              "actual_a": 311.14960831575706,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T008",
+              "terminal": "parent",
+              "actual_a": 312.8998674476737,
+              "rating_a": 300
+            }
+          ]
+        },
+        {
+          "target": "T029",
+          "objective": "q_max",
+          "unit": "Mvar",
+          "expected": 4.778244011713468,
+          "actual": 4.778244011700735,
+          "abs_difference_in_declared_units": 1.2732925824820995e-11,
+          "pointwise_line_overloads": [
+            {
+              "line_child": "T018",
+              "terminal": "child",
+              "actual_a": 302.79703418618647,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T018",
+              "terminal": "parent",
+              "actual_a": 301.38230548130485,
+              "rating_a": 300
+            }
+          ]
+        },
+        {
+          "target": "T026",
+          "objective": "s_max",
+          "unit": "MVA",
+          "expected": 10.001183046071453,
+          "actual": 10.001183046071285,
+          "abs_difference_in_declared_units": 1.687538997430238e-13,
+          "pointwise_line_overloads": [
+            {
+              "line_child": "T008",
+              "terminal": "child",
+              "actual_a": 311.14960831575706,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T008",
+              "terminal": "parent",
+              "actual_a": 312.8998674476737,
+              "rating_a": 300
+            }
+          ]
+        },
+        {
+          "target": "T026",
+          "objective": "current_child",
+          "unit": "A",
+          "expected": 608.5663182256814,
+          "actual": 608.56631822557,
+          "abs_difference_in_declared_units": 1.1141310096718371e-10,
+          "pointwise_line_overloads": [
+            {
+              "line_child": "T008",
+              "terminal": "child",
+              "actual_a": 304.70144484594664,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T008",
+              "terminal": "parent",
+              "actual_a": 303.7928298444084,
+              "rating_a": 300
+            }
+          ]
+        },
+        {
+          "target": "T026",
+          "objective": "current_parent",
+          "unit": "A",
+          "expected": 609.5405861291209,
+          "actual": 609.5405861290045,
+          "abs_difference_in_declared_units": 1.1641532182693481e-10,
+          "pointwise_line_overloads": [
+            {
+              "line_child": "T008",
+              "terminal": "child",
+              "actual_a": 304.70144484594664,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T008",
+              "terminal": "parent",
+              "actual_a": 303.7928298444084,
+              "rating_a": 300
+            }
+          ]
+        },
+        {
+          "target": "OSS",
+          "objective": "q_max",
+          "unit": "Mvar",
+          "expected": -48.94568605731358,
+          "actual": -48.94568605731183,
+          "abs_difference_in_declared_units": 1.7479351299698465e-12,
+          "pointwise_line_overloads": [
+            {
+              "line_child": "T041",
+              "terminal": "child",
+              "actual_a": 306.15297033258895,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T041",
+              "terminal": "parent",
+              "actual_a": 304.8243557711599,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T053",
+              "terminal": "child",
+              "actual_a": 304.6542126340426,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T053",
+              "terminal": "parent",
+              "actual_a": 303.5523775378661,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T008",
+              "terminal": "child",
+              "actual_a": 304.70144484586194,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T008",
+              "terminal": "parent",
+              "actual_a": 303.7928298443128,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T018",
+              "terminal": "child",
+              "actual_a": 302.7970341863507,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T018",
+              "terminal": "parent",
+              "actual_a": 301.38230548145054,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T016",
+              "terminal": "child",
+              "actual_a": 302.80469322783523,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T016",
+              "terminal": "parent",
+              "actual_a": 301.6315411678281,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T037",
+              "terminal": "child",
+              "actual_a": 303.6168643659946,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T037",
+              "terminal": "parent",
+              "actual_a": 302.34899491556257,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T027",
+              "terminal": "child",
+              "actual_a": 303.8258264043301,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T027",
+              "terminal": "parent",
+              "actual_a": 302.7615326879302,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T006",
+              "terminal": "child",
+              "actual_a": 303.842452242112,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T006",
+              "terminal": "parent",
+              "actual_a": 302.924047608735,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T047",
+              "terminal": "child",
+              "actual_a": 302.1913554688977,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T047",
+              "terminal": "parent",
+              "actual_a": 300.902983073248,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T066",
+              "terminal": "child",
+              "actual_a": 305.23702626602494,
+              "rating_a": 300
+            },
+            {
+              "line_child": "T066",
+              "terminal": "parent",
+              "actual_a": 304.1161683066712,
+              "rating_a": 300
+            }
+          ]
+        }
+      ],
+      "numerical_checks": {
+        "newton_relaxed_tolerance_retries": 1,
+        "worst_kcl_pu": 2.3321346995808767e-12,
+        "worst_specified_P_residual_pu": 0,
+        "worst_held_voltage_residual_pu": 4.440892098500626e-15,
+        "greatest_abs_theta_deg": 0.639282040688613,
+        "smallest_margin_to_declared_strict_angle_deg": 9.360717959311387
+      },
+      "status": "verified_pointwise",
+      "scope": "Checks supplied witnesses only; it does not certify completeness, hardware, or a passing cable rating.",
+      "case_sha256": "d156f3b02d6edbd5bdc99dcabc9721412632e763e7c066831690076103e5d6c6",
+      "report_sha256": "8a7477bf4f7cf26c9728964a9a232e5c3e9857ea45d018c12b1f4b8385acf12a"
+    }
+  ],
+  "negative_controls": [
+    "wrong_case collector_cli_pypower: case name mismatch",
+    "bus_order collector_cli_pypower: report bus order or identifier mismatch",
+    "vector_shape collector_cli_pypower: witness bus shape mismatch",
+    "mapping_mismatch collector_cli_pypower: witness active MW/p.u. mismatch",
+    "wrong_units collector_cli_pypower: report witness unit or verified flag mismatch",
+    "consistent_but_wrong_amperes collector_cli_pypower: independent measurement differs from CLI replay",
+    "empty_witnesses collector_cli_pypower: need a nonempty bounded witness list"
+  ]
+}

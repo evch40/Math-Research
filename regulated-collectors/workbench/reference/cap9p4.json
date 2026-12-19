@@ -1,0 +1,1275 @@
+{
+  "schema_version": 1,
+  "name": "Modified synthetic IEA-Wind-740-10-ROWP irregular import: original cable classes, 9.4 MW each, compensated fixed targets",
+  "base": {
+    "voltage_kv_ll": 66,
+    "apparent_mva_3ph": 10,
+    "frequency_hz": 50
+  },
+  "buses": [
+    {
+      "id": "OSS",
+      "voltage_pu": 1
+    },
+    {
+      "id": "T026",
+      "voltage_pu": 1.00406778,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T029",
+      "voltage_pu": 1.00182603,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T034",
+      "voltage_pu": 1.00378688,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T040",
+      "voltage_pu": 1.00174376,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T042",
+      "voltage_pu": 1.00251133,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T050",
+      "voltage_pu": 1.00413389,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T055",
+      "voltage_pu": 1.0049737,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T056",
+      "voltage_pu": 1.00079963,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T061",
+      "voltage_pu": 1.00281054,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T071",
+      "voltage_pu": 1.00614137,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T072",
+      "voltage_pu": 1.00159375,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T043",
+      "voltage_pu": 1.00477997,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T054",
+      "voltage_pu": 1.00337917,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T046",
+      "voltage_pu": 1.00682147,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T064",
+      "voltage_pu": 1.00397711,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T052",
+      "voltage_pu": 1.00442055,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T031",
+      "voltage_pu": 1.0070762,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T074",
+      "voltage_pu": 1.00647914,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T041",
+      "voltage_pu": 1.00214437,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T060",
+      "voltage_pu": 1.00478129,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T068",
+      "voltage_pu": 1.00808354,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T065",
+      "voltage_pu": 1.00278343,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T009",
+      "voltage_pu": 1.00557803,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T030",
+      "voltage_pu": 1.0051707,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T013",
+      "voltage_pu": 1.00773984,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T070",
+      "voltage_pu": 1.00552304,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T038",
+      "voltage_pu": 1.00658478,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T057",
+      "voltage_pu": 1.00799433,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T069",
+      "voltage_pu": 1.00827811,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T058",
+      "voltage_pu": 1.00284346,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T019",
+      "voltage_pu": 1.00555961,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T053",
+      "voltage_pu": 1.00589095,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T023",
+      "voltage_pu": 1.01032115,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T062",
+      "voltage_pu": 1.00394156,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T003",
+      "voltage_pu": 1.00619206,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T017",
+      "voltage_pu": 1.00690051,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T004",
+      "voltage_pu": 1.00846672,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T063",
+      "voltage_pu": 1.00753538,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T021",
+      "voltage_pu": 1.00816042,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T032",
+      "voltage_pu": 1.0086605,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T033",
+      "voltage_pu": 1.01094346,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T073",
+      "voltage_pu": 1.00316698,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T012",
+      "voltage_pu": 1.00598893,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T028",
+      "voltage_pu": 1.00667046,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T045",
+      "voltage_pu": 1.0112686,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T059",
+      "voltage_pu": 1.00485777,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T008",
+      "voltage_pu": 1.00709901,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T018",
+      "voltage_pu": 1.00834106,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T016",
+      "voltage_pu": 1.00965033,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T037",
+      "voltage_pu": 1.00880774,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T005",
+      "voltage_pu": 1.00863652,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T035",
+      "voltage_pu": 1.00912189,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T027",
+      "voltage_pu": 1.00971871,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T006",
+      "voltage_pu": 1.01184382,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T039",
+      "voltage_pu": 1.00704312,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T047",
+      "voltage_pu": 1.012555,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T066",
+      "voltage_pu": 1.00598163,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T044",
+      "voltage_pu": 1.00773503,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T025",
+      "voltage_pu": 1.00937616,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T022",
+      "voltage_pu": 1.01052298,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T036",
+      "voltage_pu": 1.00960423,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T002",
+      "voltage_pu": 1.00958768,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T014",
+      "voltage_pu": 1.01036871,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T010",
+      "voltage_pu": 1.01235012,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T051",
+      "voltage_pu": 1.01356548,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T048",
+      "voltage_pu": 1.00636651,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T049",
+      "voltage_pu": 1.00623138,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T024",
+      "voltage_pu": 1.00805801,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T011",
+      "voltage_pu": 1.00993023,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T067",
+      "voltage_pu": 1.01104078,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T007",
+      "voltage_pu": 1.00998861,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T015",
+      "voltage_pu": 1.01068677,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T020",
+      "voltage_pu": 1.0125385,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    },
+    {
+      "id": "T001",
+      "voltage_pu": 1.01389197,
+      "active_mw": [
+        0,
+        9.4
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "parent": "OSS",
+      "child": "T026",
+      "r_ohm": 0.2398709046,
+      "x_ohm": 0.508365215,
+      "charging_uf": 1.38020957,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "OSS",
+      "child": "T029",
+      "r_ohm": 0.1046241395,
+      "x_ohm": 0.2217329078,
+      "charging_uf": 0.6020039774,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "OSS",
+      "child": "T034",
+      "r_ohm": 0.21520018,
+      "x_ohm": 0.4560798483,
+      "charging_uf": 1.2382550039,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "OSS",
+      "child": "T040",
+      "r_ohm": 0.0995355488,
+      "x_ohm": 0.2109485131,
+      "charging_uf": 0.5727243878,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "OSS",
+      "child": "T042",
+      "r_ohm": 0.1427492514,
+      "x_ohm": 0.3025325393,
+      "charging_uf": 0.8213746606,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "OSS",
+      "child": "T050",
+      "r_ohm": 0.2362595341,
+      "x_ohm": 0.500711535,
+      "charging_uf": 1.3594298587,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "OSS",
+      "child": "T055",
+      "r_ohm": 0.2818237461,
+      "x_ohm": 0.5972770625,
+      "charging_uf": 1.6216048883,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "OSS",
+      "child": "T056",
+      "r_ohm": 0.113408349,
+      "x_ohm": 0.1372170383,
+      "charging_uf": 0.2528699675,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "OSS",
+      "child": "T061",
+      "r_ohm": 0.1694612489,
+      "x_ohm": 0.3591440337,
+      "charging_uf": 0.9750746464,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "OSS",
+      "child": "T071",
+      "r_ohm": 0.3463748907,
+      "x_ohm": 0.7340821351,
+      "charging_uf": 1.9930301252,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "OSS",
+      "child": "T072",
+      "r_ohm": 0.0938544273,
+      "x_ohm": 0.198908351,
+      "charging_uf": 0.5400353949,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "T026",
+      "child": "T043",
+      "r_ohm": 0.0497405744,
+      "x_ohm": 0.1054166109,
+      "charging_uf": 0.2862056861,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "T029",
+      "child": "T054",
+      "r_ohm": 0.1039470495,
+      "x_ohm": 0.2202979318,
+      "charging_uf": 0.5981080231,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "T034",
+      "child": "T046",
+      "r_ohm": 0.2061086625,
+      "x_ohm": 0.4368119372,
+      "charging_uf": 1.1859427008,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "T040",
+      "child": "T064",
+      "r_ohm": 0.1495265057,
+      "x_ohm": 0.3168957667,
+      "charging_uf": 0.8603707669,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "T042",
+      "child": "T052",
+      "r_ohm": 0.1274791878,
+      "x_ohm": 0.2701702602,
+      "charging_uf": 0.7335111996,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "T050",
+      "child": "T031",
+      "r_ohm": 0.2015749354,
+      "x_ohm": 0.4272034807,
+      "charging_uf": 1.1598557789,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "T055",
+      "child": "T074",
+      "r_ohm": 0.1014006755,
+      "x_ohm": 0.2149013291,
+      "charging_uf": 0.5834562678,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "T056",
+      "child": "T041",
+      "r_ohm": 0.3136692824,
+      "x_ohm": 0.1739468013,
+      "charging_uf": 0.2139256297,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T061",
+      "child": "T060",
+      "r_ohm": 0.1417616851,
+      "x_ohm": 0.3004395621,
+      "charging_uf": 0.8156922359,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "T071",
+      "child": "T068",
+      "r_ohm": 0.13151598,
+      "x_ohm": 0.2787255485,
+      "charging_uf": 0.7567387739,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "T072",
+      "child": "T065",
+      "r_ohm": 0.0818977143,
+      "x_ohm": 0.17356815,
+      "charging_uf": 0.4712368482,
+      "angle_limit_deg": 10,
+      "rating_a": 655
+    },
+    {
+      "parent": "T043",
+      "child": "T009",
+      "r_ohm": 0.0867996043,
+      "x_ohm": 0.1050221145,
+      "charging_uf": 0.1935396582,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T054",
+      "child": "T030",
+      "r_ohm": 0.1895991461,
+      "x_ohm": 0.2294031568,
+      "charging_uf": 0.4227548527,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T046",
+      "child": "T013",
+      "r_ohm": 0.0991874429,
+      "x_ohm": 0.1200106277,
+      "charging_uf": 0.2211611904,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T064",
+      "child": "T070",
+      "r_ohm": 0.1642745012,
+      "x_ohm": 0.198761914,
+      "charging_uf": 0.3662877392,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T052",
+      "child": "T038",
+      "r_ohm": 0.2294225398,
+      "x_ohm": 0.2775869827,
+      "charging_uf": 0.5115502577,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T031",
+      "child": "T057",
+      "r_ohm": 0.0998822263,
+      "x_ohm": 0.1208512723,
+      "charging_uf": 0.2227103694,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T074",
+      "child": "T069",
+      "r_ohm": 0.1915113994,
+      "x_ohm": 0.2317168643,
+      "charging_uf": 0.4270186609,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T041",
+      "child": "T058",
+      "r_ohm": 0.2450769053,
+      "x_ohm": 0.1359085704,
+      "charging_uf": 0.1671449333,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T060",
+      "child": "T019",
+      "r_ohm": 0.2726173196,
+      "x_ohm": 0.1511812389,
+      "charging_uf": 0.185927775,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T060",
+      "child": "T053",
+      "r_ohm": 0.2594951403,
+      "x_ohm": 0.1439042716,
+      "charging_uf": 0.1769783157,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T068",
+      "child": "T023",
+      "r_ohm": 0.2406524594,
+      "x_ohm": 0.291174486,
+      "charging_uf": 0.5365899433,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T065",
+      "child": "T062",
+      "r_ohm": 0.1249682687,
+      "x_ohm": 0.151203821,
+      "charging_uf": 0.278645464,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T009",
+      "child": "T003",
+      "r_ohm": 0.0879550637,
+      "x_ohm": 0.1064201484,
+      "charging_uf": 0.1961160203,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T030",
+      "child": "T017",
+      "r_ohm": 0.2424268006,
+      "x_ohm": 0.2933213282,
+      "charging_uf": 0.5405462445,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T013",
+      "child": "T004",
+      "r_ohm": 0.103257261,
+      "x_ohm": 0.124934854,
+      "charging_uf": 0.2302357847,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T070",
+      "child": "T063",
+      "r_ohm": 0.2837859065,
+      "x_ohm": 0.3433632702,
+      "charging_uf": 0.6327658726,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T038",
+      "child": "T021",
+      "r_ohm": 0.2214316373,
+      "x_ohm": 0.2679184884,
+      "charging_uf": 0.4937327047,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T057",
+      "child": "T032",
+      "r_ohm": 0.0954943269,
+      "x_ohm": 0.1155421873,
+      "charging_uf": 0.2129265398,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T069",
+      "child": "T033",
+      "r_ohm": 0.3790665358,
+      "x_ohm": 0.4586468968,
+      "charging_uf": 0.8452159245,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T058",
+      "child": "T073",
+      "r_ohm": 0.2279087702,
+      "x_ohm": 0.1263878989,
+      "charging_uf": 0.1554360912,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T019",
+      "child": "T012",
+      "r_ohm": 0.3023460732,
+      "x_ohm": 0.1676674614,
+      "charging_uf": 0.2062030863,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T053",
+      "child": "T028",
+      "r_ohm": 0.2737459902,
+      "x_ohm": 0.1518071485,
+      "charging_uf": 0.1866975397,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T023",
+      "child": "T045",
+      "r_ohm": 0.1350120199,
+      "x_ohm": 0.1633561344,
+      "charging_uf": 0.3010403147,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T062",
+      "child": "T059",
+      "r_ohm": 0.1305148989,
+      "x_ohm": 0.1579148981,
+      "charging_uf": 0.2910129504,
+      "angle_limit_deg": 10,
+      "rating_a": 480
+    },
+    {
+      "parent": "T003",
+      "child": "T008",
+      "r_ohm": 0.2128786652,
+      "x_ohm": 0.1180528822,
+      "charging_uf": 0.1451854072,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T017",
+      "child": "T018",
+      "r_ohm": 0.3355732535,
+      "x_ohm": 0.1860937532,
+      "charging_uf": 0.22886436,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T004",
+      "child": "T016",
+      "r_ohm": 0.2767631175,
+      "x_ohm": 0.1534803109,
+      "charging_uf": 0.1887552512,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T063",
+      "child": "T037",
+      "r_ohm": 0.2981316579,
+      "x_ohm": 0.1653303372,
+      "charging_uf": 0.2033288123,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T021",
+      "child": "T005",
+      "r_ohm": 0.3356871002,
+      "x_ohm": 0.1861568874,
+      "charging_uf": 0.2289420046,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T021",
+      "child": "T035",
+      "r_ohm": 0.3371456242,
+      "x_ohm": 0.1869657189,
+      "charging_uf": 0.2299367327,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T032",
+      "child": "T027",
+      "r_ohm": 0.2488972535,
+      "x_ohm": 0.1380271627,
+      "charging_uf": 0.1697504495,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T033",
+      "child": "T006",
+      "r_ohm": 0.2130552803,
+      "x_ohm": 0.118150825,
+      "charging_uf": 0.1453058605,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T028",
+      "child": "T039",
+      "r_ohm": 0.2631358678,
+      "x_ohm": 0.1459232544,
+      "charging_uf": 0.1794613288,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T045",
+      "child": "T047",
+      "r_ohm": 0.3022603464,
+      "x_ohm": 0.1676199212,
+      "charging_uf": 0.2061446197,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T059",
+      "child": "T066",
+      "r_ohm": 0.2631834636,
+      "x_ohm": 0.1459496489,
+      "charging_uf": 0.1794937896,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T008",
+      "child": "T044",
+      "r_ohm": 0.2241037167,
+      "x_ohm": 0.1242777883,
+      "charging_uf": 0.1528410061,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T018",
+      "child": "T025",
+      "r_ohm": 0.3619935387,
+      "x_ohm": 0.2007452488,
+      "charging_uf": 0.2468832623,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T016",
+      "child": "T022",
+      "r_ohm": 0.3061364802,
+      "x_ohm": 0.1697694498,
+      "charging_uf": 0.2087881823,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T037",
+      "child": "T036",
+      "r_ohm": 0.2803605749,
+      "x_ohm": 0.1554752981,
+      "charging_uf": 0.1912087536,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T035",
+      "child": "T002",
+      "r_ohm": 0.328818779,
+      "x_ohm": 0.1823480271,
+      "charging_uf": 0.2242577399,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T027",
+      "child": "T014",
+      "r_ohm": 0.2296131512,
+      "x_ohm": 0.1273330715,
+      "charging_uf": 0.1565984963,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T006",
+      "child": "T010",
+      "r_ohm": 0.1800261479,
+      "x_ohm": 0.0998343616,
+      "charging_uf": 0.1227796574,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T047",
+      "child": "T051",
+      "r_ohm": 0.3570854345,
+      "x_ohm": 0.1980234361,
+      "charging_uf": 0.2435358854,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T066",
+      "child": "T048",
+      "r_ohm": 0.2714894828,
+      "x_ohm": 0.1505557916,
+      "charging_uf": 0.1851585789,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T066",
+      "child": "T049",
+      "r_ohm": 0.1768313482,
+      "x_ohm": 0.0980626702,
+      "charging_uf": 0.1206007717,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T044",
+      "child": "T024",
+      "r_ohm": 0.2286090207,
+      "x_ohm": 0.1267762262,
+      "charging_uf": 0.1559136691,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T025",
+      "child": "T011",
+      "r_ohm": 0.3902738299,
+      "x_ohm": 0.2164282196,
+      "charging_uf": 0.2661707075,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T022",
+      "child": "T067",
+      "r_ohm": 0.3654853724,
+      "x_ohm": 0.2026816618,
+      "charging_uf": 0.2492647282,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T036",
+      "child": "T007",
+      "r_ohm": 0.2720835789,
+      "x_ohm": 0.1508852504,
+      "charging_uf": 0.1855637584,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T014",
+      "child": "T015",
+      "r_ohm": 0.2257227029,
+      "x_ohm": 0.1251756048,
+      "charging_uf": 0.1539451711,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T010",
+      "child": "T020",
+      "r_ohm": 0.1344471311,
+      "x_ohm": 0.0745582998,
+      "charging_uf": 0.0916943061,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    },
+    {
+      "parent": "T051",
+      "child": "T001",
+      "r_ohm": 0.2323625472,
+      "x_ohm": 0.1288577623,
+      "charging_uf": 0.1584736122,
+      "angle_limit_deg": 10,
+      "rating_a": 300
+    }
+  ]
+}

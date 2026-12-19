@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "name": "Seven-turbine synthetic collector, all 630 cables",
+  "base": {
+    "voltage_kv_ll": 66,
+    "apparent_mva_3ph": 10,
+    "frequency_hz": 50
+  },
+  "buses": [
+    {
+      "id": "root",
+      "voltage_pu": 1
+    },
+    {
+      "id": "T1",
+      "voltage_pu": 1.002538358613609,
+      "active_mw": [
+        0,
+        10
+      ],
+      "mva_limit": 11,
+      "filter": {
+        "r_ohm": 2.178,
+        "x_ohm": 52.272,
+        "e_limit_pu": 1.05
+      }
+    },
+    {
+      "id": "T2",
+      "voltage_pu": 1.0030633538260656,
+      "active_mw": [
+        0,
+        10
+      ],
+      "mva_limit": 11,
+      "filter": {
+        "r_ohm": 2.178,
+        "x_ohm": 52.272,
+        "e_limit_pu": 1.05
+      }
+    },
+    {
+      "id": "T3",
+      "voltage_pu": 1.0031702966898068,
+      "active_mw": [
+        0,
+        10
+      ],
+      "mva_limit": 11,
+      "filter": {
+        "r_ohm": 2.178,
+        "x_ohm": 52.272,
+        "e_limit_pu": 1.05
+      }
+    },
+    {
+      "id": "T4",
+      "voltage_pu": 1.0032016296308792,
+      "active_mw": [
+        0,
+        10
+      ],
+      "mva_limit": 11,
+      "filter": {
+        "r_ohm": 2.178,
+        "x_ohm": 52.272,
+        "e_limit_pu": 1.05
+      }
+    },
+    {
+      "id": "T5",
+      "voltage_pu": 1.0032299169248347,
+      "active_mw": [
+        0,
+        10
+      ],
+      "mva_limit": 11,
+      "filter": {
+        "r_ohm": 2.178,
+        "x_ohm": 52.272,
+        "e_limit_pu": 1.05
+      }
+    },
+    {
+      "id": "T6",
+      "voltage_pu": 1.0033471839441261,
+      "active_mw": [
+        0,
+        10
+      ],
+      "mva_limit": 11,
+      "filter": {
+        "r_ohm": 2.178,
+        "x_ohm": 52.272,
+        "e_limit_pu": 1.05
+      }
+    },
+    {
+      "id": "T7",
+      "voltage_pu": 1.003389575274612,
+      "active_mw": [
+        0,
+        10
+      ],
+      "mva_limit": 11,
+      "filter": {
+        "r_ohm": 2.178,
+        "x_ohm": 52.272,
+        "e_limit_pu": 1.05
+      }
+    }
+  ],
+  "lines": [
+    {
+      "parent": "root",
+      "child": "T1",
+      "r_ohm": 0.136,
+      "x_ohm": 0.3738495257771854,
+      "charging_uf": 1.02,
+      "angle_limit_deg": 11.459155902616464,
+      "rating_a": 775
+    },
+    {
+      "parent": "T1",
+      "child": "T2",
+      "r_ohm": 0.068,
+      "x_ohm": 0.1869247628885927,
+      "charging_uf": 0.51,
+      "angle_limit_deg": 11.459155902616464,
+      "rating_a": 775
+    },
+    {
+      "parent": "T2",
+      "child": "T3",
+      "r_ohm": 0.044000000000000004,
+      "x_ohm": 0.12095131716320705,
+      "charging_uf": 0.33,
+      "angle_limit_deg": 11.459155902616464,
+      "rating_a": 775
+    },
+    {
+      "parent": "T2",
+      "child": "T4",
+      "r_ohm": 0.055999999999999994,
+      "x_ohm": 0.15393804002589986,
+      "charging_uf": 0.42,
+      "angle_limit_deg": 11.459155902616464,
+      "rating_a": 775
+    },
+    {
+      "parent": "T1",
+      "child": "T5",
+      "r_ohm": 0.08800000000000001,
+      "x_ohm": 0.2419026343264141,
+      "charging_uf": 0.66,
+      "angle_limit_deg": 11.459155902616464,
+      "rating_a": 775
+    },
+    {
+      "parent": "T5",
+      "child": "T6",
+      "r_ohm": 0.048,
+      "x_ohm": 0.13194689145077132,
+      "charging_uf": 0.36,
+      "angle_limit_deg": 11.459155902616464,
+      "rating_a": 775
+    },
+    {
+      "parent": "T5",
+      "child": "T7",
+      "r_ohm": 0.064,
+      "x_ohm": 0.17592918860102844,
+      "charging_uf": 0.48,
+      "angle_limit_deg": 11.459155902616464,
+      "rating_a": 775
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "engine": "PYPOWER.runpf, AC Newton, flat angles, Q-limit switching off",
+  "engine_version": "5.1.21",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "commit": "183df85333e2c26aad1aa23c5f4311253e99942e",
+  "witnesses_total": 584,
+  "fixtures": [
+    {
+      "id": "all_630",
+      "replays": 170,
+      "extremum_witnesses": 42,
+      "max_abs_error_pu": {
+        "q": 7.1787575883774934e-12,
+        "voltage": 6.661338147750939e-16,
+        "current": 3.0627722580334193e-12,
+        "objective": 4.6384007745814415e-12,
+        "kcl": 3.0342744710853996e-12,
+        "p_error": 0.0,
+        "held_voltage_error": 6.661338147750939e-16
+      },
+      "maximum_observed_converter_MVA": 10.002918902063524,
+      "maximum_observed_filter_voltage_pu": 1.0468746834860694,
+      "maximum_observed_terminal_current_A": 612.0524410636026,
+      "terminal_current_maxima_by_edge_A_child_parent": [
+        [
+          611.3208822852935,
+          612.0524410636026
+        ],
+        [
+          261.76369187775623,
+          262.0406743723114
+        ],
+        [
+          87.20086091293551,
+          87.29031511150899
+        ],
+        [
+          87.19813737324458,
+          87.3430035099123
+        ],
+        [
+          261.75691884075053,
+          262.17365924130564
+        ],
+        [
+          87.1854876492077,
+          87.29199128962817
+        ],
+        [
+          87.18180422562547,
+          87.371073857719
+        ]
+      ],
+      "replayed_witness_exceeds_terminal_current_cap": false,
+      "independently_recalibrated_Q_zero_voltage_error_pu": 1.3322676295501878e-15,
+      "explicit_nameplate_cap_mva": 11.0,
+      "replayed_witness_exceeds_nameplate_cap": false
+    },
+    {
+      "id": "mixed_630_185",
+      "replays": 170,
+      "extremum_witnesses": 42,
+      "max_abs_error_pu": {
+        "q": 2.259681330940566e-11,
+        "voltage": 2.6645352591003757e-15,
+        "current": 6.151856801750455e-12,
+        "objective": 2.4101831641587523e-12,
+        "kcl": 2.751156528296841e-12,
+        "p_error": 0.0,
+        "held_voltage_error": 2.6645352591003757e-15
+      },
+      "maximum_observed_converter_MVA": 35.02136722177948,
+      "maximum_observed_filter_voltage_pu": 1.114687826315329,
+      "maximum_observed_terminal_current_A": 610.517069054181,
+      "terminal_current_maxima_by_edge_A_child_parent": [
+        [
+          610.0914682822331,
+          610.517069054181
+        ],
+        [
+          261.389194296377,
+          261.46922450184985
+        ],
+        [
+          87.10771571246153,
+          87.13400146706182
+        ],
+        [
+          87.09987574855312,
+          87.14246005902017
+        ],
+        [
+          261.2739998432444,
+          261.39432509350195
+        ],
+        [
+          87.0654445093281,
+          87.09677179102468
+        ],
+        [
+          87.05497029831882,
+          87.11067242290073
+        ]
+      ],
+      "replayed_witness_exceeds_terminal_current_cap": false,
+      "independently_recalibrated_Q_zero_voltage_error_pu": 1.5543122344752192e-15,
+      "explicit_nameplate_cap_mva": 11.0,
+      "replayed_witness_exceeds_nameplate_cap": true
+    },
+    {
+      "id": "mixed_630_185_fixed_certificate",
+      "replays": 170,
+      "extremum_witnesses": 42,
+      "max_abs_error_pu": {
+        "q": 5.356493026908993e-12,
+        "voltage": 8.881784197001252e-16,
+        "current": 2.9135582835237983e-12,
+        "objective": 3.274180839646368e-12,
+        "kcl": 2.4821711336581503e-12,
+        "p_error": 0.0,
+        "held_voltage_error": 8.881784197001252e-16
+      },
+      "maximum_observed_converter_MVA": 19.916553504208206,
+      "maximum_observed_filter_voltage_pu": 1.2415645494595928,
+      "maximum_observed_terminal_current_A": 632.6881356530292,
+      "terminal_current_maxima_by_edge_A_child_parent": [
+        [
+          629.5123953323866,
+          632.6881356530292
+        ],
+        [
+          261.02914656760254,
+          261.1112346674042
+        ],
+        [
+          86.9868263116612,
+          87.01336846409828
+        ],
+        [
+          86.97901645850541,
+          87.02207881863461
+        ],
+        [
+          260.9153525721253,
+          261.0389373256914
+        ],
+        [
+          86.94468125896194,
+          86.97637431922467
+        ],
+        [
+          86.93424734386547,
+          86.99060327842287
+        ]
+      ],
+      "replayed_witness_exceeds_terminal_current_cap": false,
+      "explicit_nameplate_cap_mva": 11.0,
+      "replayed_witness_exceeds_nameplate_cap": true
+    },
+    {
+      "id": "mixed_corners",
+      "replays": 22,
+      "extremum_witnesses": 18,
+      "max_abs_error_pu": {
+        "q": 2.1176393971700236e-12,
+        "voltage": 2.220446049250313e-16,
+        "current": 8.104628079763643e-15,
+        "objective": 7.17287340634698e-13,
+        "kcl": 2.1087163831138056e-12,
+        "p_error": 5.551115123125783e-17,
+        "held_voltage_error": 2.220446049250313e-16
+      },
+      "maximum_observed_converter_MVA": 5.20830512246218,
+      "maximum_observed_filter_voltage_pu": 1.0182969275967013
+    },
+    {
+      "id": "strict_interior_q_min",
+      "replays": 14,
+      "extremum_witnesses": 12,
+      "max_abs_error_pu": {
+        "q": 1.1429971552567864e-12,
+        "voltage": 2.220446049250313e-16,
+        "current": 5.717648576819556e-15,
+        "objective": 6.24389429049188e-13,
+        "kcl": 1.1428861343024406e-12,
+        "p_error": 0.0,
+        "held_voltage_error": 2.220446049250313e-16
+      },
+      "maximum_observed_converter_MVA": 4.758293038206957,
+      "maximum_observed_filter_voltage_pu": 1.0463785641320487
+    },
+    {
+      "id": "strict_interior_s_max",
+      "replays": 8,
+      "extremum_witnesses": 6,
+      "max_abs_error_pu": {
+        "q": 7.237266341775239e-13,
+        "voltage": 0.0,
+        "current": 2.220446049250313e-16,
+        "objective": 7.23643367450677e-13,
+        "kcl": 7.238376586085631e-13,
+        "p_error": 0.0,
+        "held_voltage_error": 0.0
+      },
+      "maximum_observed_converter_MVA": 20.0,
+      "maximum_observed_filter_voltage_pu": 0.7816576846619309
+    },
+    {
+      "id": "interior_shifted_filter_max",
+      "replays": 8,
+      "extremum_witnesses": 6,
+      "max_abs_error_pu": {
+        "q": 1.833089235958596e-12,
+        "voltage": 2.220446049250313e-16,
+        "current": 1.2083667400020204e-12,
+        "objective": 3.517186542012496e-13,
+        "kcl": 1.827094031628914e-12,
+        "p_error": 6.938893903907228e-18,
+        "held_voltage_error": 2.220446049250313e-16
+      },
+      "maximum_observed_converter_MVA": 120.00854315009839,
+      "maximum_observed_filter_voltage_pu": 0.4469800042998921
+    },
+    {
+      "id": "affine_consuming_leaf",
+      "replays": 22,
+      "extremum_witnesses": 14,
+      "max_abs_error_pu": {
+        "q": 1.6339707364920741e-12,
+        "voltage": 1.34781075189494e-13,
+        "current": 3.946287741030119e-13,
+        "objective": 6.042276054496476e-13,
+        "kcl": 1.5894508087143042e-12,
+        "p_error": 0.0,
+        "held_voltage_error": 2.220446049250313e-16
+      },
+      "maximum_observed_converter_MVA": 7.203228316764356,
+      "maximum_observed_filter_voltage_pu": 1.0499678260037022
+    }
+  ],
+  "negative_controls": {
+    "wrong_total_pi_charging": "Witness reference mismatch: {'q': 0.07530500887198477, 'voltage': 4.440892098500626e-16, 'current': 0.03498476110885651}",
+    "wrong_fixed_voltage": "Witness reference mismatch: {'q': 2.4874105654396255, 'voltage': 0.0009999999999996678, 'current': 2.47621166987578}",
+    "mislabeled_extremum": "Target extremum was not realized",
+    "witness_outside_active_box": "Witness outside its stated active box",
+    "engine_nonconvergence": "PYPOWER Newton convergence failure",
+    "overlimit_Q_still_holds_original_PV_magnitudes": true
+  },
+  "scope": "Independent pointwise replay on modeled fixtures, not a new global optimum or hardware validation."
+}

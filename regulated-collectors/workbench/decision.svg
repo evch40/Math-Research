@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 306" role="img" aria-labelledby="title desc">
+<title id="title">A dispatch rule changes the sizing decision</title>
+<desc id="desc">On a synthetic seven-turbine 66 kV collector, an independent 5 to 10 MW range at each turbine requires more than 12.78 MVA at junction T1 under any static voltage plan. Under a common generation command with up to 0.25 MW deviation an exhibited plan needs less than 12.09 MVA. Only the second fits a 12.5 MVA terminal limit.</desc>
+<rect width="950" height="306" fill="#f5f7f7"/>
+<g font-family="system-ui, sans-serif" fill="#14272b">
+<text x="24" y="30" font-size="13" font-weight="650" fill="#406063" letter-spacing="1.1">REGULATED COLLECTOR WORKBENCH</text>
+<text x="24" y="62" font-size="25" font-weight="700">A dispatch rule changes the sizing decision</text>
+<text x="24" y="85" font-size="13">Synthetic 66 kV collector · seven turbines · 5–10 MW per turbine · fixed voltage targets</text>
+<path d="M47 182H111" stroke="#006780" stroke-width="6"/>
+<path d="M115 182L173 144 M115 182L173 220 M173 144L234 117 M173 144L234 164 M173 220L234 201 M173 220L234 246" fill="none" stroke="#6e8587" stroke-width="2.6"/>
+<g fill="#fff" stroke="#334e53" stroke-width="2"><rect x="34" y="170" width="24" height="24" rx="2"/><circle cx="115" cy="182" r="14" fill="#d1edf0"/><circle cx="173" cy="144" r="8"/><circle cx="173" cy="220" r="8"/><circle cx="234" cy="117" r="7"/><circle cx="234" cy="164" r="7"/><circle cx="234" cy="201" r="7"/><circle cx="234" cy="246" r="7"/></g>
+<g font-size="12"><text x="26" y="213">Slack</text><text x="103" y="209" font-weight="700">T1</text><text x="143" y="132">T2</text><text x="143" y="244">T5</text><text x="250" y="121">T3</text><text x="250" y="168">T4</text><text x="250" y="205">T6</text><text x="250" y="250">T7</text><text x="25" y="281">630 mm² trunk · 185 mm² branch cables</text></g>
+<line x1="320" y1="101" x2="320" y2="275" stroke="#bccbcc"/>
+<text x="351" y="119" font-size="14" font-weight="650">At T1: would a 12.5 MVA terminal limit suffice?</text>
+<text x="351" y="149" font-size="15" font-weight="650">Independent commands</text><text x="351" y="169" font-size="13">No. All admissible static plans need more than 12.78 MVA.</text>
+<text x="351" y="204" font-size="15" font-weight="650">One common command, ±0.25 MW deviation</text><text x="351" y="224" font-size="13">Yes in the model. One checked static plan requires under 12.09 MVA.</text>
+<text x="351" y="256" font-size="12" fill="#415356">Conditional steady-state result; not a field, controller or hardware qualification.</text>
+</g></svg>

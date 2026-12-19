@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "name": "Seven-turbine mixed collector, optimized fixed target schedule (terminal MVA only)",
+  "base": {
+    "voltage_kv_ll": 66,
+    "apparent_mva_3ph": 10,
+    "frequency_hz": 50
+  },
+  "buses": [
+    {
+      "id": "root",
+      "voltage_pu": 1
+    },
+    {
+      "id": "T1",
+      "voltage_pu": 1.00378261,
+      "active_mw": [
+        0,
+        10
+      ],
+      "mva_limit": 20
+    },
+    {
+      "id": "T2",
+      "voltage_pu": 1.00531292,
+      "active_mw": [
+        0,
+        10
+      ],
+      "mva_limit": 11
+    },
+    {
+      "id": "T3",
+      "voltage_pu": 1.00563864,
+      "active_mw": [
+        0,
+        10
+      ],
+      "mva_limit": 11
+    },
+    {
+      "id": "T4",
+      "voltage_pu": 1.00572894,
+      "active_mw": [
+        0,
+        10
+      ],
+      "mva_limit": 11
+    },
+    {
+      "id": "T5",
+      "voltage_pu": 1.00577051,
+      "active_mw": [
+        0,
+        10
+      ],
+      "mva_limit": 11
+    },
+    {
+      "id": "T6",
+      "voltage_pu": 1.00612611,
+      "active_mw": [
+        0,
+        10
+      ],
+      "mva_limit": 11
+    },
+    {
+      "id": "T7",
+      "voltage_pu": 1.00624687,
+      "active_mw": [
+        0,
+        10
+      ],
+      "mva_limit": 11
+    }
+  ],
+  "lines": [
+    {
+      "parent": "root",
+      "child": "T1",
+      "r_ohm": 0.136,
+      "x_ohm": 0.3738495257771854,
+      "charging_uf": 1.02,
+      "angle_limit_deg": 11.459155902616464,
+      "rating_a": 775
+    },
+    {
+      "parent": "T1",
+      "child": "T2",
+      "r_ohm": 0.2176,
+      "x_ohm": 0.23659334274184732,
+      "charging_uf": 0.2771,
+      "angle_limit_deg": 11.459155902616464,
+      "rating_a": 445
+    },
+    {
+      "parent": "T2",
+      "child": "T3",
+      "r_ohm": 0.1408,
+      "x_ohm": 0.15308981000943062,
+      "charging_uf": 0.17930000000000001,
+      "angle_limit_deg": 11.459155902616464,
+      "rating_a": 445
+    },
+    {
+      "parent": "T2",
+      "child": "T4",
+      "r_ohm": 0.1792,
+      "x_ohm": 0.19484157637563895,
+      "charging_uf": 0.2282,
+      "angle_limit_deg": 11.459155902616464,
+      "rating_a": 445
+    },
+    {
+      "parent": "T1",
+      "child": "T5",
+      "r_ohm": 0.2816,
+      "x_ohm": 0.30617962001886123,
+      "charging_uf": 0.35860000000000003,
+      "angle_limit_deg": 11.459155902616464,
+      "rating_a": 445
+    },
+    {
+      "parent": "T5",
+      "child": "T6",
+      "r_ohm": 0.1536,
+      "x_ohm": 0.1670070654648334,
+      "charging_uf": 0.1956,
+      "angle_limit_deg": 11.459155902616464,
+      "rating_a": 445
+    },
+    {
+      "parent": "T5",
+      "child": "T7",
+      "r_ohm": 0.2048,
+      "x_ohm": 0.22267608728644456,
+      "charging_uf": 0.26080000000000003,
+      "angle_limit_deg": 11.459155902616464,
+      "rating_a": 445
+    }
+  ]
+}

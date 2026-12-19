@@ -1,0 +1,101 @@
+{
+  "harness": {
+    "cases": 32,
+    "invalid": [
+      "collector_cli: witness has no applicable rated model for root:s_max",
+      "collector_cli: unknown witness target or objective: t1:filter_max",
+      "collector_cli: cannot combine witness selectors and --no-witness",
+      "collector_cli: base.voltage_kv_ll must be a finite JSON number",
+      "collector_cli: base.apparent_mva_3ph must be a finite JSON number",
+      "collector_cli: base.frequency_hz must be a finite JSON number",
+      "collector_cli: lines[0].charging_uf must be a finite JSON number",
+      "collector_cli: lines[0].r_ohm out of supported numeric range",
+      "collector_cli: lines[0].x_ohm out of supported numeric range",
+      "collector_cli: lines[0].angle_limit_deg out of supported numeric range",
+      "collector_cli: lines[0].angle_limit_deg out of supported numeric range",
+      "collector_cli: lines[0].rating_a out of supported numeric range",
+      "collector_cli: buses[3].active_mw lower bound exceeds upper bound",
+      "collector_cli: buses[3].active_mw[0] must be a finite JSON number",
+      "collector_cli: buses[3].voltage_pu out of supported numeric range",
+      "collector_cli: buses[3].mva_limit out of supported numeric range",
+      "collector_cli: buses[3] unsupported field(s): q_dispatch_mode",
+      "collector_cli: duplicate bus id: root",
+      "collector_cli: buses[0] unsupported field(s): mva_limit",
+      "collector_cli: lines[1] parent must precede its non-root child in buses",
+      "collector_cli: Box violates strict jointly monotone phase interval on edge 1"
+    ],
+    "valid": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      3,
+      0,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  "scaled_import": {
+    "balance_error_pu": 4.3298697960381105e-13,
+    "buses": 75,
+    "lines": 74,
+    "status": "exceeds_supplied_limits"
+  },
+  "extra_fixtures": [
+    {
+      "name": "Seven-turbine synthetic collector, mixed 630/185 cables, affine-compensated targets",
+      "status": "within_supplied_limits",
+      "buses": 8,
+      "lines": 7,
+      "rated_line_breaches": 0,
+      "worst_line_percentage": 81.6371787939261,
+      "worst_line_child": "T1",
+      "peak_converter_MVA": 19.916553504206636,
+      "peak_MVA_bus": "T1",
+      "no_filter": true,
+      "balance": 6.112887973586112e-13
+    },
+    {
+      "name": "Modified synthetic IEA-Wind-740-10-ROWP irregular import: original cable classes, 10 MW each, compensated fixed targets, fails cable check",
+      "status": "exceeds_supplied_limits",
+      "buses": 75,
+      "lines": 74,
+      "rated_line_breaches": 10,
+      "worst_line_percentage": 105.40266565713556,
+      "worst_line_child": "T018",
+      "peak_converter_MVA": 36.43439798589388,
+      "peak_MVA_bus": "T060",
+      "no_filter": true,
+      "balance": 6.719069745031447e-13
+    },
+    {
+      "name": "Modified synthetic IEA-Wind-740-10-ROWP irregular import: original cable classes, 9.4 MW each, compensated fixed targets",
+      "status": "within_supplied_limits",
+      "buses": 75,
+      "lines": 74,
+      "rated_line_breaches": 0,
+      "worst_line_percentage": 99.29310929017957,
+      "worst_line_child": "T018",
+      "peak_converter_MVA": 34.24393580168306,
+      "peak_MVA_bus": "T060",
+      "no_filter": true,
+      "balance": 1.4231948952669882e-12
+    },
+    {
+      "name": "Modified synthetic IEA-Wind-740-10-ROWP irregular import: ten modeled class upgrades, 10 MW each, compensated fixed targets",
+      "status": "within_supplied_limits",
+      "buses": 75,
+      "lines": 74,
+      "rated_line_breaches": 0,
+      "worst_line_percentage": 93.42423987138757,
+      "worst_line_child": "T072",
+      "peak_converter_MVA": 22.25050891370037,
+      "peak_MVA_bus": "T060",
+      "no_filter": true,
+      "balance": 9.039435866498025e-13
+    }
+  ]
+}

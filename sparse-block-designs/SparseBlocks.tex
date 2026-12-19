@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\pdfmapfile{+lm.map}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathcal R}
+\title{Asymptotically optimal sparse block designs:\\a sharp treatment-resistance bound}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Johnson and Walters asked which collections of fixed-size blocks minimize mean effective resistance in their concurrence multigraph. For every fixed block size \(r\ge3\) and integral mean replication \(d\ge2\), except \((r,d)=(3,2)\), we determine the asymptotic minimum over all designs, without imposing equal replication: it is \(2(d-1)/\{d[(r-1)(d-1)-1]\}\). Random biregular incidence graphs attain the bound, and asymptotic equality forces almost every treatment-rooted bounded-radius incidence neighborhood to be biregular and acyclic. The proof uses a one-sided polynomial inequality for currents at each block of a grounded incidence cover. At the exceptional pair, we construct an irregular design sequence strictly beating the best equireplicate limit of \(1\); its exact unrestricted optimum is not determined.
+\end{abstract}
+
+\section{Problem and normalization}
+A design on \(n\) treatments is a list of \(m\) subsets of size \(r\) of the treatments. Subsets may repeat, but a treatment occurs at most once within a block. Its \emph{incidence graph} has the treatments and the indexed blocks on opposite sides and a unit resistor per incidence. Its \emph{concurrence multigraph} puts a unit resistor between every pair in each block, with multiplicity. Let \(A\) be the mean concurrence resistance between distinct treatment pairs, and let \(A'=n^{-2}\sum_{i,j}\R(i,j)=(n-1)A/n\). Disconnected designs have infinite objective. The mean replication is \(rm/n\).
+
+Johnson and Walters~\cite{JW}, Question~4, posed the fixed-size block problem for arbitrary \(n,m,r\). The result below concerns its fixed-mean-replication sparse regime, not its finite version. In the usual additive model with a separate unknown offset for each block and uncorrelated equal-variance errors \(\sigma^2\), treatment-contrast variances are \(\sigma^2\) times the corresponding incidence resistances~\cite{BS,BC}. Eliminating a block node grounds no terminal: its potential is the mean of its \(r\) neighboring potentials, yielding conductance \(1/r\) per clique edge. Thus incidence resistance is \(r\) times concurrence resistance. For example, at \(r=d=3\) the optimal limiting mean contrast variance is \(4\sigma^2/3\), or mean concurrence resistance \(4/9\). This model does not assert that the resulting design is optimal with time-dependent drift, correlated errors, or a physical routing constraint.
+
+\begin{theorem}\label{thm:main}
+Let \(r\ge3\) be fixed and let \(m_n\) be integers with \(rm_n/n\to d\), where \(d\ge2\) is an integer. If \((r,d)\ne(3,2)\), the minimum of \(A\) over designs with \(n\) treatments and \(m_n\) blocks tends to
+\[
+a_r(d)=\frac{2(d-1)}{d[(r-1)(d-1)-1]} .
+\]
+For any sequence attaining this limit, for every fixed radius all but \(o(n)\) treatment-rooted incidence balls are the corresponding balls of the \((d,r)\)-biregular tree. At \((r,d)=(3,2)\), the best equireplicate limit (along admissible sizes) is \(1\), but the unrestricted limsup of the minima is at most
+\[
+\frac{59+5\sqrt{73}}{108}<1.
+\]
+\end{theorem}
+
+\section{A grounded cover and a block inequality}
+Ground one treatment \(\rho\). The \(n\) other treatments have incidence grounded mean \(B\). The universal cover used below is taken after deleting \(\rho\), with conductance-one ground stubs reinstated at every lifted copy of each incident block. All vertex degrees and incidence labels are retained. Effective resistances to ground on this tree are defined by wiring the cut edges of finite exhaustions to ground.
+
+For clarity, the cover comparison follows from the killed walk. At a vertex of degree \(D\), the probability of using each incident edge is \(1/D\), with killing along a ground stub. The diagonal resistance is the sum of the return probabilities, divided by the starting degree, by inversion of the finite Dirichlet Laplacian and then exhaustion. These sums are finite on the cover: a base vertex has a path to ground of bounded length with positive probability, and one can lift such a path at every copy. Taking the minimum probability over the finitely many types gives geometric survival in bounded-length blocks. Returning labeled walks on the cover project injectively into those on the base, preserving their weights. Thus each cover diagonal \(R_v\) is bounded above by its corresponding base resistance. The diagonals of a given type and all oriented incidence quantities depend only on the projected labels.
+
+On a cover incidence joining a treatment \(T\) and block \(J\), let \(G\) be the adjacent transfer Green entry and write \(p=R_T-G\) and \(q=R_J-G\). Removing the edge leaves independent sides with effective shunt conductances \(a,b\ge0\); the reduced admittance on the two endpoints is
+\[
+\begin{pmatrix}1+a&-1\\-1&1+b\end{pmatrix}.
+\]
+This formula applies first on finite wired subtrees on both sides, then in the limit. From its inverse, with determinant \(a+b+ab\), we obtain \(p,q,G\ge0\) and
+\[
+pq=G(1-p-q),\qquad p+q\le1.
+\]
+Write \(t=R_J>0\). Substituting \(G=t-q\) gives the identity \(tp=(1-q)(t-q)\), without division by \(1-p-q\). For a ground stub use \(R_T=p=G=0,\ q=t\), so the same formulas apply. These quantities are outward edge currents for a unit injection at the relevant endpoint. In particular \(\sum_{i=1}^r q_i=1\) at every block and \(\sum p=1\) at each ungrounded treatment. The contribution charged to one incidence is \(W=pR_T\). Then at a block,
+\begin{equation}\label{eq:xp}
+0\le q_i\le t,\quad
+p_i=(1-q_i)(1-q_i/t),\quad
+W_i=p_i(p_i+t-q_i).
+\end{equation}
+Summing \(W_i\) over the base incidence labels (with the lifted values) gives exactly \(\sum_T R_T\) over nonroot treatments.
+
+\begin{lemma}\label{lem:block}
+Put \(y=1/r\), \(x=1/d\) and \(h(P)=P^2(1-P)/(1-y-P)\) for \(0\le P<1-y\). For \(r\ge3,d\ge3\), or \(r\ge4,d\ge2\) (also for real \(d\) in these ranges), let \(\mu=h'(x)\). At every block as in \eqref{eq:xp},
+\begin{equation}\label{eq:gap}
+\sum_{i=1}^r (W_i-\mu p_i)
+\ \ge\ r[h(x)-\mu x]
+      +\kappa_r \sum_{i=1}^r\bigl((p_i-x)^2+(q_i-y)^2\bigr)
+\end{equation}
+for some \(\kappa_r>0\) independent of \(t,d\).
+\end{lemma}
+
+\begin{proof}
+Set \(v=t-y\), \(u=t-q\); both are nonnegative. From \eqref{eq:xp},
+\[
+t^2(W-\mu p)=F(u):=u(u+1-t)\bigl(u(u+1)-\mu t\bigr).
+\]
+Expansion of the quartic gives
+\[
+\begin{aligned}
+F(u)-F(v)-F'(v)(u-v)&=(u-v)^2\left[R_0+u(u+t+2-2y)\right],\\
+R_0&=t^2+(3-4y-\mu)t+(1-y)(1-3y).
+\end{aligned}
+\]
+The linear terms sum to zero. At \(q=y\) one has \(p=P=(1-y)(1-y/t)\) and \(W=h(P)\). Also \(h(P)=P^2+yP^2/(1-y-P)\), so \(h''\ge2\). The constant term after comparison with the supporting line at \(x\) therefore gives at least \(r(P-x)^2\).
+
+The expression
+\[
+h'(x)=2x+\frac{yx(2(1-y)-x)}{(1-y-x)^2}
+\]
+increases in \(x\) and \(y\) (write the fraction as \(y[(1-y)^2/(1-y-x)^2-1]\)). For \(r,d\ge3\), this yields \(\mu\le5/3\), so \(R_0\ge t^2\). For \(r\ge5,d\ge2\), \(\mu\le20/9\), \(3-4y-\mu\ge-1/45\) and \((1-y)(1-3y)\ge8/25\), so \(R_0\ge t^2/2\). In both cases the quartic remainder contributes at least \(\tfrac12\sum_i(q_i-y)^2\).
+
+For \(r=4,\ 2\le d<3\), use \(\mu\le3\) and \(R_0\ge(t-1/4)(t-3/4)\). Let \(z_i=q_i-y\), \(D_2=\sum_i z_i^2\), and \(M=\max_i z_i\). When \(D_2>0\), \(M>0\) and Cauchy's inequality gives \(D_2\ge rM^2/(r-1)\). Expanding \(\sum_i(M-z_i)(z_i+D_2/(rM))^2\ge0\) gives
+\[
+\sum_i z_i^3\le M D_2-\frac{D_2^2}{rM}
+\le \frac{r-2}{r-1}(t-y)D_2.
+\]
+Hence \(\sum_i z_i^2 u_i\ge(t-y)D_2/(r-1)\), also true when \(D_2=0\). Discarding the nonnegative \(u_i^2\) terms in the Taylor remainder gives a lower bound
+\[
+\frac{(t-1/4)(4t/3-1/4)}{t^2}D_2.
+\]
+It is nonnegative, and at least \(2D_2/9\) for \(t\ge3/8\), by writing the coefficient as \((1-1/(4t))(4/3-1/(4t))\). For \(t<3/8\), \(P<1/4\). If \(d\ge 3\) the previous case already applies; otherwise \(x>1/3\), so \(4(P-x)^2\ge1/36\). As \(D_2\le3/4\) (because \(q_i\ge0\) sum to 1), half of this constant-term bound pays at least \(D_2/54\). This gives a uniform positive multiple of \(D_2+r(P-x)^2\) throughout. Finally \(|\partial p/\partial q|=|-1-1/t+2q/t|\le1+r\) on \([0,t]\) since \(t\ge y\) and \(q/t\in[0,1]\). Thus the same slack controls \(\sum_i(p_i-x)^2\) by the triangle inequality and \((a+b)^2\le2(a^2+b^2)\).
+\end{proof}
+
+\section{Lower bound and local rigidity}
+Writing \(\gamma=h(x)-\mu x<0\) (strict convexity and \(h(0)=0\)), sum \eqref{eq:gap} over all blocks. With \(n\) nonroot treatments and \(m\) blocks this gives
+\begin{equation}\label{eq:finite}
+nB\ \ge\ \sum_T R_T\ \ge\ \mu n+\gamma rm
+  +\kappa_r\sum_{\mathrm{incidences}}\bigl((p-x)^2+(q-y)^2\bigr).
+\end{equation}
+At limiting replication \(d\), \(\mu+d\gamma=d h(1/d)=r(d-1)/\{d[(r-1)(d-1)-1]\}\).
+
+To transfer from an ungrounded design we adapt the anchoring argument of Johnson and Walters~\cite[Thm.~2]{JW}. In this paragraph \(A'\) is measured in the incidence network. Independently sample \(s\) old treatments \(U_i\) uniformly, introduce a new root and \(r-2\) common new filler treatments, and add a block consisting of the root, \(U_i\), and the fillers for each sample. Repeated blocks are legitimate. In the space of edge flows on the old network, let \(f_v\) be the electrical unit flow from \(v\) to a fixed old treatment. Linearity and the energy principle give \(\|f_u-f_v\|^2=\R(u,v)\). To send a unit \(v\)-flow to the new root, first use \(f_v-s^{-1}\sum_i f_{U_i}\); then send \(1/s\) on each of the edge-disjoint two-edge paths \(U_i\)-new block-root. The latter costs \(2/s\). Averaging old energy over \(v\) and the sample gives \((1+1/s)A'/2\), by independence and \(\mathbb{E}\|X-X'\|^2=2\mathbb{E}\|X-\mathbb{E}X\|^2\). There is a sample with mean resistance of the old treatments at most this sum. Each shared filler has resistance at most \(2/s\). Choosing \(s\to\infty,\ s=o(n)\) therefore costs \(o(n)\) blocks and gives \(B\le A'/2+o(1)\) along any bounded-objective sequence. Dividing the resulting incidence lower bound by \(r\) proves the concurrence lower bound. In the reverse direction, the triangle inequality for effective resistance gives \(A'\le2B\) if the root is retained as one treatment and the grounded graph is viewed as ungrounded.
+
+For a sequence approaching the stated lower bound, apply this rooting. Both the cover gap in \eqref{eq:finite} and the sum of squares there are \(o(n)\). Ground stubs have \(p=0\), so their number is \(o(n)\). At a treatment of degree \(D\), the sum of \((p-x)^2\) is at least \((1-D/d)^2/D\) since its outgoing currents sum to one. For integral \(d\) this is bounded below by a positive constant times \(D\) whenever \(D\ne d\). Thus the total number of stubs at treatments of the wrong degree is \(o(n)\). For any fixed radius the union of neighborhoods affected by these stubs or the root has only \(o(n)\) treatments: start at the exceptional stubs and then use the fixed degrees \(d,r\) outside the exceptional set.
+
+If any remaining radius-\(L\) treatment ball contains an incidence cycle, choose a breadth-first tree there and an edge off that tree. Traversing the tree path from the center, that edge and the return tree path gives a base closed walk of length at most \(2L+1\) whose reduction is not trivial, so it does not return to its starting lift. Its contribution to the base diagonal minus the cover diagonal is at least \(\max(d,r)^{-2L-2}\). This follows by multiplying its transition weights and dividing by the starting degree; all the traversed vertices have the prescribed degrees. The \(o(n)\) total cover gap excludes more than \(o(n)\) such balls. Removing the added root, its blocks and fillers changes only \(o(n)\) of the fixed-radius balls, by the same stub-neighborhood count. This proves the necessary local structure; local acyclicity alone is not used as a sufficient condition.
+
+For nonintegral \(d\) in the ranges of Lemma~\ref{lem:block}, the same rational expression is a lower bound but is strictly below the limiting inferior of the minima. In fact the sum of squares in \eqref{eq:finite} pays at least \(n\min_{j\ge1}(1-j/d)^2/j>0\), with \(j\) ranging over positive integers. Rooting transfers this positive gap as above; no exact formula for these nonintegral optima is claimed.
+
+\section{Matching upper bounds and the exceptional pair}
+We use a trace observation for connected bounded-degree graphs with a uniform positive combinatorial Laplacian gap. Set \(K=I-L/C\) with \(C\) at least twice the maximum degree, and let \(\Pi\) project onto constants. Then \(L^\dagger=C^{-1}\sum_{j\ge0}(K^j-\Pi)\), with uniformly geometrically small operator-norm tails. For any treatment set \(S\) with \(|S|\to\infty\),
+\[
+|S|^{-2}\sum_{i,j\in S}\R(i,j)
+=\frac{2}{|S|}\sum_{i\in S}(L^\dagger)_{ii}
+ -\frac{2}{|S|^2}{\bf1}_S^\mathsf{T}L^\dagger{\bf1}_S .
+\]
+The second term is \(O(1/|S|)\) by the gap. For each fixed \(j\), the diagonal of \(K^j\) is determined by a bounded neighborhood. If treatment neighborhoods tend in proportion to specified tree types, the first term converges to twice their mean resistance to infinity: on each tree the limiting diagonal series is the wired Green series, obtained by counting the nonnegative lazy-walk returns inside increasing balls. These moment and tail arguments explain why local convergence is paired with expansion.
+
+For \(r,d\ge3\), use simple random \((d,r)\)-biregular incidence graphs for admissible sizes. The nontrivial singular values of their biadjacency matrices are at most \(\sqrt{d-1}+\sqrt{r-1}+o(1)<\sqrt{dr}\) with high probability by Brito, Dumitriu and Harris~\cite{BDH}. This yields a uniform normalized and therefore combinatorial Laplacian gap. Fixed-radius tree neighborhoods occur at all but \(o(n)\) treatments with high probability: in the bounded-degree pairing model a bounded exploration has collision probability \(O(1/n)\), and conditioning on simplicity preserves the assertion because simplicity has probability bounded away from zero~\cite[Sec.~4.1]{BDH}. For \(d=2\), subdivide every edge of a simple random \(r\)-regular graph on the blocks, using the new vertices as treatments. The regular graph gap follows from Friedman's theorem as presented in~\cite{Bor}; bounded subdivisions preserve a positive gap by edge expansion, or by the variance argument below. Its local tree convergence follows by the same pairing argument.
+
+With \(\Delta=(d-1)(r-1)-1\), the two unit-edge cavity resistances excluding the parent edge are \(r/\Delta\) at treatments and \(d/\Delta\) at blocks. Indeed the recurrences are \(X=(1+Y)/(d-1)\) and \(Y=(1+X)/(r-1)\); the iterated wired limit solves them with finite values since \((d-1)(r-1)>1\). The full treatment diagonal is \((1+Y)/d=r(d-1)/(d\Delta)\). The trace observation and the incidence-to-concurrence factor give the claimed upper bound. In the equireplicate class the matching lower bound also follows by truncating the return sum: each local tree return projects injectively to a finite-graph return of the same weight. Subtracting the constant projector for each of finitely many steps costs \(O(1/n)\), and the tail on the finite graph is nonnegative since \(K\) is positive semidefinite. The contrast-average cross term is still \(O(1/n)\) without a uniform gap: \({\bf1}_S\) lies in the invariant span of the two incidence-side indicators, on which the only Laplacian eigenvalues are \(0\) and \(d+r\). Taking the truncation to infinity proves the equireplicate lower bound, including \((3,2)\).
+
+The regular construction fits any sequence of exact block counts in the theorem. Start with an admissible \(n_0=n-k\), where \(k=o(n)\), such that \(m_n-dn_0/r\ge\lceil k/(r-1)\rceil\). This is possible as \(m_n=dn/r+o(n)\) and \(d/r>1/(r-1)\), with bounded divisibility adjustment. Use the available blocks to attach groups of up to \(r-1\) new treatments to old ones, filling each set to size \(r\) with distinct old treatments. Extra blocks do not increase resistances. Old pair resistances were uniformly bounded by the gap, and every new treatment has a unit concurrence edge to the old network, so pairs involving new treatments contribute \(o(1)\) to the mean.
+
+For an irregular construction at \(r=3,d=2\), first take large random lifts of \(K_4\) and subdivide precisely the edges lifting a chosen triangle. The three triangle vertex types are block types; the fourth type is a degree-three treatment, and the three new subdivision types are degree-two treatments. A lift with \(N\) copies per vertex has \(4N\) treatments and \(3N\) blocks. The lift gap follows from the new-eigenvalue bound for fixed regular bases~\cite[Cor.~24]{Bor}. For the subdivision claim used here and above, restrict a function on the subdivided graph to the original vertices. Each old edge difference squared is at most twice the sum of the corresponding new edge energies. For a new vertex pick an old endpoint; its squared difference from a constant is at most twice its own incident edge energy plus twice the old endpoint squared difference. Old vertices have bounded degree, so summing and minimizing over the constant gives a bounded multiple of the new energy by the original gap. Local neighborhoods converge to the tree obtained by the same marked subdivisions of the universal cover: exposing finitely many entries of the random lift's matchings has vanishing collision probability.
+
+Write \(H(z)=z/(1+z)\). The conductances along an edge from a block into a degree-two or degree-three treatment are \(a,c\), respectively, and those from these treatments into an adjacent block are \(b,e\). Each block has two degree-two and one degree-three neighbor on the tree. Thus
+\[
+a=H(b),\qquad b=H(a+c),\qquad
+c=H(2e),\qquad e=H(2a).
+\]
+Positive conductances follow, for example, since this tree subdivides some edges of the \(3\)-regular tree at most once, increasing each of its original edge resistances by at most two. The relations give \(6a^2+5a-2=0\). The treatment diagonals are \(1/(2b)\) and \(1/(3e)\), in proportions \(3/4,1/4\), so their mean is \(5/(12a)-7/24=(11+5\sqrt{73})/48\).
+
+Ground this construction by the anchor-block argument above, adding \(s=o(N)\) blocks with \(s\to\infty\). Then add \(N+3s\) root-centered triples with two fresh treatments each; each such treatment has incidence resistance \(2\) to the root. The block count is \(4N+4s\), and the treatment count including the new root and the common filler is \(6N+6s+2\). Thus the mean replication is at most \(2\), and approaches \(2\). The proportions of core and fresh treatments tend to \(2/3,1/3\). Forgetting the root and using \(A'\le2B\) in incidence units, then dividing by \(3\), gives the bound \((59+5\sqrt{73})/108\). To obtain the same limsup for arbitrary \(m_n\) with \(3m_n/n\to2\), use such a constructed design on \(n-o(n)\) treatments and pad as before. One may take \(s=\lceil\sqrt N\rceil\); the displayed treatment counts have bounded gaps, and every pair in the constructed design has uniformly bounded resistance: the core has a uniform resistance diameter and a two-edge path from at least one core vertex to the root, and all fresh treatments and the filler are within two edges of the root. The padding then adds \(o(1)\) to the mean. This establishes strict nonequireplicate improvement, not the exact optimum in this case.
+
+\paragraph{Relation to earlier work.}
+The incidence-resistance interpretation and the characterization of A-optimality are classical~\cite{BS,BC}. Bailey and Sajjad give exact results near minimum replication, where the number of independent cycles in the incidence graph is small. Here that number is linear in \(n\). Saha and Panda~\cite{SP} give bounds for the same clique-expansion Kirchhoff index, including the dense complete-hypergraph extremum. Biregular spectral results supply comparison designs, but the lower bound above permits arbitrary treatment replications, including hub treatments. The key new ingredient is the block inequality \eqref{eq:gap}, which takes advantage of fixed block size on just one side of the incidence graph. The result does not address the general nonintegral optimum or finite optimal designs.
+
+\paragraph{Acknowledgment.}
+ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{JW} J. R. Johnson and M. Walters, Optimal resistor networks, \emph{Mathematika} (2024), \href{https://doi.org/10.1112/mtk.12278}{doi:10.1112/mtk.12278}.
+\bibitem{BS} R. A. Bailey and A. Sajjad, Optimal incomplete-block designs with low replication: a unified approach using graphs, \emph{J. Stat. Theory Pract.} \textbf{15} (2021), article 84, \href{https://doi.org/10.1007/s42519-021-00215-x}{doi:10.1007/s42519-021-00215-x}.
+\bibitem{BC} R. A. Bailey and P. J. Cameron, Using graphs to find the best block designs, \href{https://arxiv.org/abs/1111.3768}{arXiv:1111.3768}.
+\bibitem{SP} S. S. Saha and S. K. Panda, On the Kirchhoff index of hypergraphs, \emph{Czechoslovak Math. J.} \textbf{75} (2025), 567--583, \href{https://doi.org/10.21136/CMJ.2025.0308-24}{doi:10.21136/CMJ.2025.0308-24}.
+\bibitem{BDH} G. Brito, I. Dumitriu and K. D. Harris, Spectral gap in random bipartite biregular graphs and applications, \emph{Combin. Probab. Comput.} \textbf{31} (2022), 229--267, \href{https://doi.org/10.1017/S0963548321000249}{doi:10.1017/S0963548321000249}.
+\bibitem{Bor} C. Bordenave, A new proof of Friedman's second eigenvalue theorem and its extension to random lifts, \emph{Ann. Sci. \'Ec. Norm. Sup\'er.} \textbf{53} (2020), 1393--1439, \href{https://arxiv.org/abs/1502.04482}{arXiv:1502.04482}.
+\end{thebibliography}
+\end{document}

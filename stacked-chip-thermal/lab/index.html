@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive engineering lab on blind spots in thermal monitoring for three-tier chips.">
+  <title>Thermal Telemetry Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="thermal-model.js" defer></script>
+  <script src="thermal-examples.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#lab">Skip to simulation</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#top" aria-label="Thermal Telemetry Lab, back to top">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m16 3 13 6.5L16 16 3 9.5 16 3Z" stroke="currentColor" stroke-width="2"/><path d="m3 15.5 13 6.5 13-6.5M3 21.5 16 28l13-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Thermal Telemetry Lab</span>
+      </a>
+      <nav aria-label="Page"><a href="#lab">Simulation</a><a href="#evidence">Benchmarks</a><a href="#method">Method</a></nav>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow"><span aria-hidden="true"></span> Stacked-chip thermal monitoring</p>
+      <h1 id="intro-title">Same readings.<br>Different temperatures.</h1>
+      <p>Can two chips send the same temperature readings and power totals while one runs hotter inside? Change the workload and move a buried probe to see what the telemetry misses.</p>
+    </section>
+    <noscript><p class="notice">This lab needs JavaScript to calculate the illustrative model. The benchmark scope and math notes are still available below.</p></noscript>
+    <section id="lab" class="lab section-jump" aria-labelledby="lab-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Interactive model</p><h2 id="lab-title">Build a blind spot</h2></div>
+        <span class="tag">Idealized silicon slab</span>
+      </div>
+      <p id="model-error" class="notice" role="alert" hidden>The local model could not be loaded. Keep the lab files together and reopen index.html.</p>
+      <div class="workspace">
+        <aside class="rail" aria-labelledby="controls-title">
+          <form id="controls">
+            <div class="rail-heading"><h3 id="controls-title">Experiment setup</h3><button id="reset" type="button" class="secondary small">Reset</button></div>
+            <div class="sliders">
+              <div class="control">
+                <div class="label-row"><label for="halfSpacingUm">Middle-to-flank spacing</label><output id="value-halfSpacingUm" for="halfSpacingUm">80 µm</output></div>
+                <input id="halfSpacingUm" aria-describedby="hint-halfSpacingUm" name="halfSpacingUm" type="range" min="10" max="500" step="5" value="80">
+                <p id="hint-halfSpacingUm">Distance from the buried tier to either bordering source plane.</p>
+              </div>
+              <div class="control">
+                <div class="label-row"><label for="pitchUm">Power-meter pitch</label><output id="value-pitchUm" for="pitchUm">500 µm</output></div>
+                <input id="pitchUm" aria-describedby="hint-pitchUm" name="pitchUm" type="range" min="20" max="4000" step="10" value="500">
+                <p id="hint-pitchUm">One full spatial wave fits in each meter tile.</p>
+              </div>
+              <div class="control">
+                <div class="label-row"><label for="horizonMs">Elapsed time</label><output id="value-horizonMs" for="horizonMs">1.00 ms</output></div>
+                <input id="horizonMs" name="horizonMs" type="range" min="0" max="25" step="0.01" value="1">
+                <div class="button-row time-presets" aria-label="Elapsed time presets"><button id="time-early" type="button" class="secondary">10 µs</button><button id="time-mid" type="button" class="secondary">0.10 ms</button><button id="time-default" type="button" class="secondary">1.00 ms</button></div>
+              </div>
+              <div class="control">
+                <div class="label-row"><label for="qWmm2">Local power modulation</label><output id="value-qWmm2" for="qWmm2">0.25 W/mm²</output></div>
+                <input id="qWmm2" aria-describedby="hint-qWmm2" name="qWmm2" type="range" min="0" max="2" step="0.01" value="0.25">
+                <p id="hint-qWmm2">Amount of power added at a crest or removed at a trough.</p>
+              </div>
+            </div>
+            <fieldset class="probe-controls">
+              <legend>Buried probe</legend>
+              <div class="button-row" aria-label="Probe presets">
+                <button id="probe-node" type="button" class="secondary" aria-pressed="false">Place at node</button>
+                <button id="probe-quarter" type="button" class="secondary" aria-pressed="true">Place at ¼ pitch</button>
+              </div>
+              <div class="control probe-slider">
+                <div class="label-row"><label for="offset">Probe position</label><output id="value-offset" for="offset">25% of pitch</output></div>
+                <input id="offset" name="offset" type="range" min="0" max="1" step="0.01" value="0.25">
+              </div>
+            </fieldset>
+            <details class="advanced">
+              <summary>Advanced model inputs</summary>
+              <div class="control">
+                <div class="label-row"><label for="kWmK">Thermal conductivity</label><output id="value-kWmK" for="kWmK">130 W/(m·K)</output></div>
+                <input id="kWmK" name="kWmK" type="range" min="10" max="300" step="1" value="130">
+              </div>
+              <div class="control">
+                <div class="label-row"><label for="alphaMm2S">Thermal diffusivity</label><output id="value-alphaMm2S" for="alphaMm2S">80 mm²/s</output></div>
+                <input id="alphaMm2S" name="alphaMm2S" type="range" min="0.5" max="200" step="0.5" value="80">
+              </div>
+              <div class="control">
+                <div class="label-row"><label for="footprintUm">Probe width</label><output id="value-footprintUm" for="footprintUm">0 µm</output></div>
+                <input id="footprintUm" aria-describedby="hint-footprintUm" name="footprintUm" type="range" min="0" max="500" step="1" value="0">
+                <p id="hint-footprintUm">Zero is a point. Larger values average over a symmetric window.</p>
+              </div>
+            </details>
+          </form>
+        </aside>
+        <div class="results">
+          <div class="worldbar"><span class="world-chip" aria-hidden="true">A/B</span><p><strong>Compare two workloads.</strong> World A is the baseline. World B redistributes power without changing the reported tile totals. The displays show <strong>World B minus World A</strong>.</p></div>
+          <dl class="readouts" aria-label="Temperature comparison">
+            <div class="metric main-metric"><dt>Buried peak gap</dt><dd><span id="amplitude">—</span><span class="metric-note">Middle plane, at this time</span></dd></div>
+            <div class="metric"><dt>Exterior gap</dt><dd><span id="exterior">—</span><span class="metric-note">Both faces, by construction</span></dd></div>
+            <div class="metric"><dt>Buried probe difference</dt><dd><span id="probe-value">—</span><span id="probe-note" class="metric-note">At ¼ pitch</span></dd></div>
+          </dl>
+          <div class="graphics">
+            <figure class="field-figure">
+              <div class="figure-title"><h3>Inside the stack</h3><span>One power tile</span></div>
+              <svg id="field" viewBox="0 0 530 244" role="img" aria-labelledby="field-title field-desc">
+                <title id="field-title">Cross-section showing the buried temperature difference</title>
+                <desc id="field-desc">The outer face readings match. The middle tier contains a signed, laterally varying temperature difference.</desc>
+                <defs><linearGradient id="field-spectrum" x1="0%" y1="0%" x2="100%" y2="0%"></linearGradient></defs>
+                <rect x="53" y="35" width="425" height="20" rx="5" class="svg-face"></rect>
+                <rect x="53" y="70" width="425" height="24" rx="5" class="svg-guard"></rect>
+                <rect x="53" y="107" width="425" height="42" rx="5" class="svg-buried" fill="url(#field-spectrum)"></rect>
+                <rect x="53" y="162" width="425" height="24" rx="5" class="svg-guard"></rect>
+                <rect x="53" y="202" width="425" height="20" rx="5" class="svg-face"></rect>
+                <text x="53" y="27" class="diagram-label">Top exterior · no change</text>
+                <text x="53" y="239" class="diagram-label">Bottom exterior · no change</text>
+                <line id="probe-line" x1="159" y1="100" x2="159" y2="156" class="svg-marker"></line>
+                <circle id="probe-dot" cx="159" cy="128" r="6" class="svg-probe"></circle>
+                <line id="footprint-line" x1="159" y1="153" x2="159" y2="153" class="svg-footprint" visibility="hidden"></line>
+                <text x="66" y="87" class="diagram-label">Bordering source plane</text>
+                <text x="66" y="179" class="diagram-label">Bordering source plane</text>
+                <text x="485" y="134" class="diagram-label middle-label">ΔT</text>
+              </svg>
+              <figcaption class="field-caption">
+                <div class="legend"><span id="legend-cool">—</span><span class="gradient-key" aria-hidden="true"></span><span id="legend-hot">—</span></div>
+                <p>Temperature difference along the middle tier. Diagram not to scale.</p>
+              </figcaption>
+            </figure>
+            <figure class="trend-figure">
+              <div class="figure-title"><h3>Hotspot over time</h3><span>Model prediction</span></div>
+              <svg id="trend" viewBox="0 0 530 218" role="img" aria-labelledby="trend-title trend-desc">
+                <title id="trend-title">Buried hotspot temperature gap over time</title>
+                <desc id="trend-desc">The model starts with no difference and approaches a steady buried hotspot gap.</desc>
+                <path d="M53 37H478M53 96H478M53 155H478" class="svg-grid"></path>
+                <path d="M53 37V155H478" class="svg-axis"></path>
+                <text x="52" y="22" class="diagram-label">Peak gap (K)</text>
+                <text id="chart-max" x="46" y="42" text-anchor="end" class="diagram-label">—</text>
+                <text id="chart-mid" x="46" y="101" text-anchor="end" class="diagram-label">—</text>
+                <text x="46" y="159" text-anchor="end" class="diagram-label">0</text>
+                <path id="trend-area" class="trend-area"></path>
+                <path id="trend-line" class="trend-line"></path>
+                <line id="trend-cursor" x1="53" y1="37" x2="53" y2="155" class="trend-cursor"></line>
+                <circle id="trend-point" cx="53" cy="155" r="5" class="trend-point"></circle>
+                <text x="53" y="177" text-anchor="middle" class="diagram-label">0</text>
+                <text id="chart-middle-time" x="265.5" y="177" text-anchor="middle" class="diagram-label">—</text>
+                <text id="chart-end" x="478" y="177" text-anchor="middle" class="diagram-label">—</text>
+                <text x="265" y="205" text-anchor="middle" class="diagram-label">Elapsed time (ms)</text>
+              </svg>
+              <figcaption id="trend-caption">The marker shows the selected elapsed time.</figcaption>
+            </figure>
+          </div>
+          <div class="context-strip"><strong id="guard-amplitude">—</strong><p>Required modulation at each bordering source plane to keep both outside readings unchanged.</p></div>
+        </div>
+      </div>
+      <p id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+    </section>
+    <section id="evidence" class="evidence section-jump" aria-labelledby="evidence-title">
+      <div class="section-head"><div><p class="eyebrow">Separate numerical experiment</p><h2 id="evidence-title">What the benchmark found</h2></div><span class="tag">Recorded simulation</span></div>
+      <p>The slider model uses a simple silicon slab. The numbers below come from a separate multilayer laminate simulation with interface resistance parameterized from published measurements. They don’t change with the sliders and aren’t silicon measurements.</p>
+      <div class="benchmark-grid" id="benchmark-list">
+        <article class="benchmark" id="bench-four-meters"><p class="bench-count">4 middle-tier power meters</p><h3>0.800 K</h3><p>Whole-active-stack peak gap in the symmetric cooling case.</p></article>
+        <article class="benchmark" id="bench-sixteen-meters"><p class="bench-count">16 middle-tier power meters</p><h3>0.728 K</h3><p>Whole-active-stack peak gap in the symmetric cooling case.</p></article>
+        <article class="benchmark" id="bench-weak-bottom"><p class="bench-count">Weak bottom cooling</p><h3>≈0 K</h3><p>The hottest point in the middle tier differs by 0.800 K, but another tier sets the same stack peak in both workloads.</p></article>
+      </div>
+      <p class="evidence-note">These are separate workload pairs, not a before-and-after test on a fixed workload. In each pair the outside temperature traces and aggregate powers match in the model. Any estimate based only on those readings must miss at least half the gap in one of the two cases.</p>
+      <p class="source-links"><a id="research-link" href="https://github.com/evch40/Math-Research/commit/d8baf2d">Research archive</a><a id="benchmark-link" hidden>Benchmark source</a><a id="benchmark-json" hidden>Recorded results</a></p>
+    </section>
+    <section id="method" class="method section-jump" aria-labelledby="method-title">
+      <h2 id="method-title">Why the readings match</h2>
+      <div class="method-grid">
+        <div><h3>Tiles average out the wave.</h3><p>Each tile contains one full period. Upward and downward changes in local power add to zero, so the meter reports the same total.</p></div>
+        <div><h3>Exterior readings agree.</h3><p>The model adjusts heat production on the bordering source planes to cancel the difference outside. To realize both workloads, the reference must leave room for increases and decreases in power.</p></div>
+        <div><h3>Placement still matters.</h3><p>At a node the middle-tier difference vanishes. A quarter of a tile away it is largest. A probe that averages across the tile can miss it again.</p></div>
+      </div>
+      <details class="scope">
+        <summary>Model assumptions and limits</summary>
+        <p>The interactive results describe one sinusoidal disturbance under an ideal homogeneous conducting slab, with specified boundary cancellation. They show how a hidden temperature difference can occur; they do not bound all workloads or establish behavior on fabricated chips. Probe widths use a one-dimensional symmetric average. The separate numerical benchmark uses a different, multilayer model.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>Thermal Telemetry Lab</span><span>Offline demonstration · no data collected</span></footer>
+</body>
+</html>

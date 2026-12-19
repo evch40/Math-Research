@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive engineering lab on blind spots in thermal monitoring for three-tier chips.">
+  <title>Thermal Telemetry Lab</title>
+  <style>
+:root {
+  color-scheme: light;
+  --ink:#14263a; --nav:#112438; --muted:#455a6c; --blue:#20495e;
+  --teal:#086368; --teal-light:#e7f1f0; --sheet:#fff; --bg:#f2f6f8;
+  --line:#c9d7df; --hair:#e1e9ed; --warm:#a1442e;
+  --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+*, *::before, *::after { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.55 var(--sans); }
+[hidden] { display:none !important; }
+a { color:#085c64; text-underline-offset:.21em; }
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible { outline:.185rem solid #0e797e; outline-offset:.24rem; }
+.skip { position:fixed; z-index:20; top:.5rem; left:.5rem; background:#fff; padding:.7rem 1rem; transform:translateY(-150%); }
+.skip:focus { transform:translateY(0); }
+.sr-only { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.wrap { width:min(1220px,100% - 3.5rem); margin-inline:auto; }
+.masthead { background:var(--nav); color:#fff; border-bottom:1px solid #314b5c; }
+.mast-inner { display:flex; align-items:center; justify-content:space-between; min-height:4.25rem; gap:1rem; }
+.brand { display:inline-flex; gap:.64rem; align-items:center; color:#fff; font-size:1rem; text-decoration:none; font-weight:700; }
+.brand svg { color:#8fc8c5; flex:none; }
+.mast-inner nav { display:flex; gap:1.35rem; align-items:center; }
+.mast-inner nav a { text-decoration:none; color:#d8e6e9; font-size:.92rem; padding:.45rem 0; }
+.mast-inner nav a:hover { color:white; text-decoration:underline; }
+.mast-inner a:focus-visible { outline-color:#a3efea; }
+.intro { position:relative; padding:2.75rem 0 2.3rem; overflow:hidden; }
+.intro h1 { margin:.28rem 0 .7rem; font-size:clamp(2.55rem,6vw,4.6rem); line-height:.99; letter-spacing:-.06em; font-weight:760; }
+.intro > p:last-child { max-width:645px; margin:0; color:var(--muted); font-size:clamp(1rem,1.8vw,1.2rem); }
+.eyebrow { margin:0; color:var(--teal); font-size:.81rem; text-transform:uppercase; letter-spacing:.115em; font-weight:760; }
+.section-jump { scroll-margin-top:1rem; }
+.lab, .evidence, .method { margin-bottom:2.75rem; }
+.section-head { display:flex; justify-content:space-between; align-items:flex-end; gap:.8rem; padding-bottom:.85rem; }
+h2 { margin:.1rem 0 0; font-size:clamp(1.62rem,3vw,2.28rem); line-height:1.12; letter-spacing:-.035em; }
+h3 { margin:0; font-size:1.07rem; line-height:1.3; }
+.tag { align-self:center; border:1px solid #bad3d1; border-radius:4px; color:var(--teal); background:var(--teal-light); font-size:.79rem; line-height:1.2; font-weight:650; padding:.37rem .54rem; }
+.notice { margin:.5rem 0 1rem; padding:.75rem 1rem; background:#fff4e6; border:1px solid #dfba8d; color:#61350d; border-radius:5px; }
+.workspace { display:grid; grid-template-columns:minmax(16.25rem,19.25rem) minmax(0,1fr); background:var(--sheet); border:1px solid var(--line); border-radius:11px; overflow:hidden; }
+.rail { min-width:0; padding:1.1rem 1.1rem 1.3rem; border-right:1px solid var(--line); background:#f8fafb; }
+.rail-heading { display:flex; gap:.62rem; align-items:center; justify-content:space-between; margin-bottom:.75rem; }
+.secondary { background:#fff; border:1px solid #a9bfc9; border-radius:5px; color:#204257; font:600 .88rem/1.25 var(--sans); padding:.54rem .64rem; min-height:2.35rem; cursor:pointer; }
+.secondary:hover { background:#eef5f7; }
+.secondary[aria-pressed="true"] { background:#deeeed; color:#07585a; border-color:#609296; }
+.small { padding:.35rem .59rem; }
+.sliders { min-width:0; }
+.control { margin:0 0 .66rem; min-width:0; }
+.label-row { display:flex; align-items:baseline; justify-content:space-between; gap:.35rem .55rem; flex-wrap:wrap; }
+label,legend { font-size:.89rem; font-weight:680; }
+output { color:#095c60; font:600 .84rem/1.2 var(--mono); white-space:nowrap; }
+input[type="range"] { display:block; width:100%; height:1.6rem; margin:.1rem 0; padding:0; cursor:pointer; accent-color:var(--teal); }
+.control p { margin:0; color:var(--muted); font-size:.83rem; line-height:1.35; }
+.probe-controls { min-width:0; border:0; border-top:1px solid var(--hair); margin:1rem 0 0; padding:.65rem 0 0; }
+.probe-controls legend { padding:0 .35rem 0 0; }
+.button-row { display:flex; gap:.36rem; flex-wrap:wrap; margin:0 0 .55rem; }
+.probe-slider { margin-bottom:0; }
+.time-presets { margin:0 0 .35rem; gap:.22rem; }
+.time-presets .secondary { font-size:.75rem; padding:.34rem .35rem; }
+.advanced { border-top:1px solid var(--hair); margin:.75rem 0 0; padding-top:.54rem; }
+summary { color:#244d60; cursor:pointer; font-weight:650; font-size:.91rem; padding:.25rem 0; }
+details[open] summary { margin-bottom:.55rem; }
+.results { min-width:0; padding:1.05rem 1.16rem 1.1rem; }
+.worldbar { display:flex; align-items:flex-start; gap:.65rem; padding:.5rem 0 .67rem; color:var(--muted); border-bottom:1px solid var(--hair); }
+.worldbar p { margin:0; font-size:.91rem; }
+.worldbar strong { color:var(--ink); }
+.world-chip { flex:none; background:#edf3f6; border:1px solid #d5e2e8; border-radius:5px; color:#315c72; font:700 .86rem/1 var(--mono); padding:.42rem; }
+.readouts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; margin:.78rem 0 .95rem; padding-bottom:.92rem; border-bottom:1px solid var(--hair); }
+.metric { min-width:0; }
+.metric + .metric { border-left:1px solid var(--hair); padding-left:.75rem; }
+.metric dt { color:var(--muted); font-weight:700; font-size:.86rem; }
+.metric dd { color:var(--ink); font:650 clamp(1.25rem,3vw,2.15rem)/1.25 var(--mono); letter-spacing:-.07em; margin:.13rem 0 .07rem; overflow-wrap:normal; white-space:nowrap; }
+.main-metric dd { color:var(--teal); }
+.metric-note { display:block; color:var(--muted); font:400 .77rem/1.3 var(--sans); letter-spacing:0; white-space:normal; }
+.graphics { display:grid; grid-template-columns:1.13fr 1fr; gap:1.15rem; }
+figure { min-width:0; margin:0; }
+.figure-title { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.1rem .35rem; }
+.figure-title h3 { font-size:.98rem; }
+.figure-title > span, figcaption { color:var(--muted); font-size:.79rem; }
+.figure-title > span { font-weight:600; }
+figure svg { display:block; width:100%; height:auto; margin:.43rem 0 .16rem; overflow:visible; }
+.field-caption p { margin:.17rem 0 0; }
+.diagram-label { fill:#37566a; font-family:var(--sans); font-size:15px; font-weight:600; }
+.middle-label { font-size:17px; }
+.svg-face { fill:#e3ebef; stroke:#b7c9d3; stroke-width:1.3; }
+.svg-guard { fill:#eaf2f3; stroke:#b7cdd1; stroke-width:1.3; }
+.svg-buried { stroke:#92a8b1; stroke-width:1.5; }
+.svg-marker { stroke:#142d3f; stroke-width:1.8; stroke-dasharray:3 4; }
+.svg-probe { fill:#fff; stroke:#142d3f; stroke-width:2.4; }
+.svg-footprint { stroke:#152c3d; stroke-width:3; stroke-linecap:round; }
+.legend { display:flex; align-items:center; max-width:21rem; justify-content:space-between; gap:.42rem; font:650 .75rem/1.2 var(--mono); }
+.gradient-key { height:.4rem; flex:auto; min-width:1rem; background:linear-gradient(90deg,#4d82a2,#ecf0f2,#bf6047); border-radius:4px; }
+.svg-grid { stroke:#e0e8ed; fill:none; stroke-width:1.2; }
+.svg-axis { stroke:#9db1bd; fill:none; stroke-width:1.5; }
+.trend-area { fill:#d7eded; }
+.trend-line { fill:none; stroke:#09686c; stroke-width:3; vector-effect:non-scaling-stroke; }
+.trend-cursor { stroke:#5e7d90; stroke-width:1.8; stroke-dasharray:4 4; }
+.trend-point { fill:#fff; stroke:#076166; stroke-width:3; }
+.context-strip { display:flex; align-items:center; flex-wrap:wrap; gap:.1rem .52rem; margin:.88rem 0 0; padding:.64rem .75rem; border-radius:5px; background:#eef4f6; color:var(--muted); font-size:.82rem; }
+.context-strip strong { color:#244c58; font:700 .85rem/1.28 var(--mono); white-space:nowrap; }
+.context-strip p { margin:0; }
+.evidence > p, .method p { color:var(--muted); margin:.14rem 0 .84rem; max-width:67ch; }
+.benchmark-grid, .method-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.9rem; }
+.benchmark { min-width:0; padding:.9rem .95rem 1rem; background:var(--sheet); border:1px solid var(--line); border-radius:8px; }
+.benchmark .bench-count { color:#245565; font-weight:700; margin:0 0 .29rem; }
+.benchmark h3 { font:700 1.72rem/1.25 var(--mono); color:var(--ink); letter-spacing:-.055em; }
+.benchmark p { color:var(--muted); font-size:.92rem; margin:.35rem 0 0; }
+.evidence p.evidence-note { margin:.7rem 0 .45rem; max-width:78ch; }
+.source-links { display:flex; flex-wrap:wrap; gap:.75rem; }
+.source-links a { display:inline-flex; align-items:center; min-height:2.25rem; }
+.method-grid { margin:.8rem 0; }
+.method p { margin:.25rem 0; }
+.scope { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:.55rem 0; }
+.footer { border-top:1px solid var(--line); display:flex; gap:.65rem; justify-content:space-between; min-height:4.2rem; padding:.95rem 0; color:var(--muted); font-size:.85rem; }
+@media (max-width:1050px) {
+  .workspace { grid-template-columns:minmax(15rem,17.5rem) minmax(0,1fr); }
+  .results { padding:.75rem .9rem .9rem; }
+  .graphics { grid-template-columns:1fr; gap:1rem; }
+  figure svg { width:min(100%,30rem); margin-inline:auto; }
+  .legend { margin-inline:auto; }
+}
+@media (max-width:680px) {
+  .wrap { width:calc(100% - 1.5rem); }
+  .mast-inner { align-items:flex-start; flex-direction:column; justify-content:center; gap:.18rem; padding:.67rem 0 .29rem; }
+  .mast-inner nav { gap:1.05rem; }
+  .mast-inner nav a { font-size:.86rem; }
+  .intro { padding:1.65rem 0 1.45rem; }
+  .workspace { grid-template-columns:minmax(0,1fr); }
+  .rail { padding:.85rem .85rem .9rem; border-right:0; border-bottom:1px solid var(--line); }
+  .sliders { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem .75rem; }
+  .control { margin:0; }
+  .advanced .control { margin-bottom:.65rem; }
+  .results { padding:.68rem .75rem .8rem; }
+  .readouts { gap:.41rem; }
+  .metric + .metric { padding-left:.43rem; }
+  .metric dt { font-size:.76rem; }
+  .metric dd { font-size:clamp(1rem,5vw,1.57rem); }
+  .metric-note { font-size:.74rem; }
+  .benchmark-grid, .method-grid { grid-template-columns:minmax(0,1fr); gap:.6rem; }
+  .lab, .evidence, .method { margin-bottom:1.85rem; }
+  .tag { max-width:8rem; text-align:center; }
+}
+@media (max-width:355px) {
+  .sliders { display:block; }
+  .sliders .control { margin-bottom:.52rem; }
+  .metric dd { font-size:.94rem; }
+  .footer { flex-direction:column; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media (forced-colors:active) {
+  .trend-line, .trend-point, .svg-marker, .svg-probe { stroke:CanvasText; }
+  .svg-face,.svg-guard,.svg-buried { stroke:CanvasText; }
+}
+
+</style>
+  
+  
+  
+</head>
+<body>
+  <a class="skip" href="#lab">Skip to simulation</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#top" aria-label="Thermal Telemetry Lab, back to top">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m16 3 13 6.5L16 16 3 9.5 16 3Z" stroke="currentColor" stroke-width="2"/><path d="m3 15.5 13 6.5 13-6.5M3 21.5 16 28l13-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Thermal Telemetry Lab</span>
+      </a>
+      <nav aria-label="Page"><a href="#lab">Simulation</a><a href="#evidence">Benchmarks</a><a href="#method">Method</a></nav>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow"><span aria-hidden="true"></span> Stacked-chip thermal monitoring</p>
+      <h1 id="intro-title">Same readings.<br>Different temperatures.</h1>
+      <p>Can two chips send the same temperature readings and power totals while one runs hotter inside? Change the workload and move a buried probe to see what the telemetry misses.</p>
+    </section>
+    <noscript><p class="notice">This lab needs JavaScript to calculate the illustrative model. The benchmark scope and math notes are still available below.</p></noscript>
+    <section id="lab" class="lab section-jump" aria-labelledby="lab-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Interactive model</p><h2 id="lab-title">Build a blind spot</h2></div>
+        <span class="tag">Idealized silicon slab</span>
+      </div>
+      <p id="model-error" class="notice" role="alert" hidden>The local model could not be loaded. Keep the lab files together and reopen index.html.</p>
+      <div class="workspace">
+        <aside class="rail" aria-labelledby="controls-title">
+          <form id="controls">
+            <div class="rail-heading"><h3 id="controls-title">Experiment setup</h3><button id="reset" type="button" class="secondary small">Reset</button></div>
+            <div class="sliders">
+              <div class="control">
+                <div class="label-row"><label for="halfSpacingUm">Middle-to-flank spacing</label><output id="value-halfSpacingUm" for="halfSpacingUm">80 µm</output></div>
+                <input id="halfSpacingUm" aria-describedby="hint-halfSpacingUm" name="halfSpacingUm" type="range" min="10" max="500" step="5" value="80">
+                <p id="hint-halfSpacingUm">Distance from the buried tier to either bordering source plane.</p>
+              </div>
+              <div class="control">
+                <div class="label-row"><label for="pitchUm">Power-meter pitch</label><output id="value-pitchUm" for="pitchUm">500 µm</output></div>
+                <input id="pitchUm" aria-describedby="hint-pitchUm" name="pitchUm" type="range" min="20" max="4000" step="10" value="500">
+                <p id="hint-pitchUm">One full spatial wave fits in each meter tile.</p>
+              </div>
+              <div class="control">
+                <div class="label-row"><label for="horizonMs">Elapsed time</label><output id="value-horizonMs" for="horizonMs">1.00 ms</output></div>
+                <input id="horizonMs" name="horizonMs" type="range" min="0" max="25" step="0.01" value="1">
+                <div class="button-row time-presets" aria-label="Elapsed time presets"><button id="time-early" type="button" class="secondary">10 µs</button><button id="time-mid" type="button" class="secondary">0.10 ms</button><button id="time-default" type="button" class="secondary">1.00 ms</button></div>
+              </div>
+              <div class="control">
+                <div class="label-row"><label for="qWmm2">Local power modulation</label><output id="value-qWmm2" for="qWmm2">0.25 W/mm²</output></div>
+                <input id="qWmm2" aria-describedby="hint-qWmm2" name="qWmm2" type="range" min="0" max="2" step="0.01" value="0.25">
+                <p id="hint-qWmm2">Amount of power added at a crest or removed at a trough.</p>
+              </div>
+            </div>
+            <fieldset class="probe-controls">
+              <legend>Buried probe</legend>
+              <div class="button-row" aria-label="Probe presets">
+                <button id="probe-node" type="button" class="secondary" aria-pressed="false">Place at node</button>
+                <button id="probe-quarter" type="button" class="secondary" aria-pressed="true">Place at ¼ pitch</button>
+              </div>
+              <div class="control probe-slider">
+                <div class="label-row"><label for="offset">Probe position</label><output id="value-offset" for="offset">25% of pitch</output></div>
+                <input id="offset" name="offset" type="range" min="0" max="1" step="0.01" value="0.25">
+              </div>
+            </fieldset>
+            <details class="advanced">
+              <summary>Advanced model inputs</summary>
+              <div class="control">
+                <div class="label-row"><label for="kWmK">Thermal conductivity</label><output id="value-kWmK" for="kWmK">130 W/(m·K)</output></div>
+                <input id="kWmK" name="kWmK" type="range" min="10" max="300" step="1" value="130">
+              </div>
+              <div class="control">
+                <div class="label-row"><label for="alphaMm2S">Thermal diffusivity</label><output id="value-alphaMm2S" for="alphaMm2S">80 mm²/s</output></div>
+                <input id="alphaMm2S" name="alphaMm2S" type="range" min="0.5" max="200" step="0.5" value="80">
+              </div>
+              <div class="control">
+                <div class="label-row"><label for="footprintUm">Probe width</label><output id="value-footprintUm" for="footprintUm">0 µm</output></div>
+                <input id="footprintUm" aria-describedby="hint-footprintUm" name="footprintUm" type="range" min="0" max="500" step="1" value="0">
+                <p id="hint-footprintUm">Zero is a point. Larger values average over a symmetric window.</p>
+              </div>
+            </details>
+          </form>
+        </aside>
+        <div class="results">
+          <div class="worldbar"><span class="world-chip" aria-hidden="true">A/B</span><p><strong>Compare two workloads.</strong> World A is the baseline. World B redistributes power without changing the reported tile totals. The displays show <strong>World B minus World A</strong>.</p></div>
+          <dl class="readouts" aria-label="Temperature comparison">
+            <div class="metric main-metric"><dt>Buried peak gap</dt><dd><span id="amplitude">—</span><span class="metric-note">Middle plane, at this time</span></dd></div>
+            <div class="metric"><dt>Exterior gap</dt><dd><span id="exterior">—</span><span class="metric-note">Both faces, by construction</span></dd></div>
+            <div class="metric"><dt>Buried probe difference</dt><dd><span id="probe-value">—</span><span id="probe-note" class="metric-note">At ¼ pitch</span></dd></div>
+          </dl>
+          <div class="graphics">
+            <figure class="field-figure">
+              <div class="figure-title"><h3>Inside the stack</h3><span>One power tile</span></div>
+              <svg id="field" viewBox="0 0 530 244" role="img" aria-labelledby="field-title field-desc">
+                <title id="field-title">Cross-section showing the buried temperature difference</title>
+                <desc id="field-desc">The outer face readings match. The middle tier contains a signed, laterally varying temperature difference.</desc>
+                <defs><linearGradient id="field-spectrum" x1="0%" y1="0%" x2="100%" y2="0%"></linearGradient></defs>
+                <rect x="53" y="35" width="425" height="20" rx="5" class="svg-face"></rect>
+                <rect x="53" y="70" width="425" height="24" rx="5" class="svg-guard"></rect>
+                <rect x="53" y="107" width="425" height="42" rx="5" class="svg-buried" fill="url(#field-spectrum)"></rect>
+                <rect x="53" y="162" width="425" height="24" rx="5" class="svg-guard"></rect>
+                <rect x="53" y="202" width="425" height="20" rx="5" class="svg-face"></rect>
+                <text x="53" y="27" class="diagram-label">Top exterior · no change</text>
+                <text x="53" y="239" class="diagram-label">Bottom exterior · no change</text>
+                <line id="probe-line" x1="159" y1="100" x2="159" y2="156" class="svg-marker"></line>
+                <circle id="probe-dot" cx="159" cy="128" r="6" class="svg-probe"></circle>
+                <line id="footprint-line" x1="159" y1="153" x2="159" y2="153" class="svg-footprint" visibility="hidden"></line>
+                <text x="66" y="87" class="diagram-label">Bordering source plane</text>
+                <text x="66" y="179" class="diagram-label">Bordering source plane</text>
+                <text x="485" y="134" class="diagram-label middle-label">ΔT</text>
+              </svg>
+              <figcaption class="field-caption">
+                <div class="legend"><span id="legend-cool">—</span><span class="gradient-key" aria-hidden="true"></span><span id="legend-hot">—</span></div>
+                <p>Temperature difference along the middle tier. Diagram not to scale.</p>
+              </figcaption>
+            </figure>
+            <figure class="trend-figure">
+              <div class="figure-title"><h3>Hotspot over time</h3><span>Model prediction</span></div>
+              <svg id="trend" viewBox="0 0 530 218" role="img" aria-labelledby="trend-title trend-desc">
+                <title id="trend-title">Buried hotspot temperature gap over time</title>
+                <desc id="trend-desc">The model starts with no difference and approaches a steady buried hotspot gap.</desc>
+                <path d="M53 37H478M53 96H478M53 155H478" class="svg-grid"></path>
+                <path d="M53 37V155H478" class="svg-axis"></path>
+                <text x="52" y="22" class="diagram-label">Peak gap (K)</text>
+                <text id="chart-max" x="46" y="42" text-anchor="end" class="diagram-label">—</text>
+                <text id="chart-mid" x="46" y="101" text-anchor="end" class="diagram-label">—</text>
+                <text x="46" y="159" text-anchor="end" class="diagram-label">0</text>
+                <path id="trend-area" class="trend-area"></path>
+                <path id="trend-line" class="trend-line"></path>
+                <line id="trend-cursor" x1="53" y1="37" x2="53" y2="155" class="trend-cursor"></line>
+                <circle id="trend-point" cx="53" cy="155" r="5" class="trend-point"></circle>
+                <text x="53" y="177" text-anchor="middle" class="diagram-label">0</text>
+                <text id="chart-middle-time" x="265.5" y="177" text-anchor="middle" class="diagram-label">—</text>
+                <text id="chart-end" x="478" y="177" text-anchor="middle" class="diagram-label">—</text>
+                <text x="265" y="205" text-anchor="middle" class="diagram-label">Elapsed time (ms)</text>
+              </svg>
+              <figcaption id="trend-caption">The marker shows the selected elapsed time.</figcaption>
+            </figure>
+          </div>
+          <div class="context-strip"><strong id="guard-amplitude">—</strong><p>Required modulation at each bordering source plane to keep both outside readings unchanged.</p></div>
+        </div>
+      </div>
+      <p id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+    </section>
+    <section id="evidence" class="evidence section-jump" aria-labelledby="evidence-title">
+      <div class="section-head"><div><p class="eyebrow">Separate numerical experiment</p><h2 id="evidence-title">What the benchmark found</h2></div><span class="tag">Recorded simulation</span></div>
+      <p>The slider model uses a simple silicon slab. The numbers below come from a separate multilayer laminate simulation with interface resistance parameterized from published measurements. They don’t change with the sliders and aren’t silicon measurements.</p>
+      <div class="benchmark-grid" id="benchmark-list">
+        <article class="benchmark" id="bench-four-meters"><p class="bench-count">4 middle-tier power meters</p><h3>0.800 K</h3><p>Whole-active-stack peak gap in the symmetric cooling case.</p></article>
+        <article class="benchmark" id="bench-sixteen-meters"><p class="bench-count">16 middle-tier power meters</p><h3>0.728 K</h3><p>Whole-active-stack peak gap in the symmetric cooling case.</p></article>
+        <article class="benchmark" id="bench-weak-bottom"><p class="bench-count">Weak bottom cooling</p><h3>≈0 K</h3><p>The hottest point in the middle tier differs by 0.800 K, but another tier sets the same stack peak in both workloads.</p></article>
+      </div>
+      <p class="evidence-note">These are separate workload pairs, not a before-and-after test on a fixed workload. In each pair the outside temperature traces and aggregate powers match in the model. Any estimate based only on those readings must miss at least half the gap in one of the two cases.</p>
+      <p class="source-links"><a id="research-link" href="https://github.com/evch40/Math-Research/commit/d8baf2d">Research archive</a><a id="benchmark-link" hidden>Benchmark source</a><a id="benchmark-json" hidden>Recorded results</a></p>
+    </section>
+    <section id="method" class="method section-jump" aria-labelledby="method-title">
+      <h2 id="method-title">Why the readings match</h2>
+      <div class="method-grid">
+        <div><h3>Tiles average out the wave.</h3><p>Each tile contains one full period. Upward and downward changes in local power add to zero, so the meter reports the same total.</p></div>
+        <div><h3>Exterior readings agree.</h3><p>The model adjusts heat production on the bordering source planes to cancel the difference outside. To realize both workloads, the reference must leave room for increases and decreases in power.</p></div>
+        <div><h3>Placement still matters.</h3><p>At a node the middle-tier difference vanishes. A quarter of a tile away it is largest. A probe that averages across the tile can miss it again.</p></div>
+      </div>
+      <details class="scope">
+        <summary>Model assumptions and limits</summary>
+        <p>The interactive results describe one sinusoidal disturbance under an ideal homogeneous conducting slab, with specified boundary cancellation. They show how a hidden temperature difference can occur; they do not bound all workloads or establish behavior on fabricated chips. Probe widths use a one-dimensional symmetric average. The separate numerical benchmark uses a different, multilayer model.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>Thermal Telemetry Lab</span><span>Offline demonstration · no data collected</span></footer>
+<script>
+/* Ideal homogeneous three-tier heat model. No dependencies. */
+(function (factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else if (typeof window === "object") window.ThermalModel = factory();
+})(function () {
+  "use strict";
+
+  const PI = Math.PI, SQRT_PI = Math.sqrt(PI);
+
+  function check(value, name, allowZero) {
+    if (typeof value !== "number" || !Number.isFinite(value) ||
+        (allowZero ? value < 0 : value <= 0)) {
+      throw new RangeError(name + " must be a finite " +
+        (allowZero ? "nonnegative" : "positive") + " number.");
+    }
+    return value;
+  }
+
+  // P(1/2, x²), evaluated by the lower incomplete gamma power series.
+  function erfSmall(x) {
+    const z = x * x;
+    let term = 1, sum = 1;
+    for (let n = 1; n < 100; n++) {
+      term *= z / (n + .5);
+      sum += term;
+      if (term <= Number.EPSILON * sum / 2) break;
+    }
+    return (2 / SQRT_PI) * x * Math.exp(-z) * sum;
+  }
+
+  // Scaled erfc for x >= 0. Above the power-series range use the
+  // upper incomplete gamma continued fraction (modified Lentz).
+  function erfcx(x) {
+    if (x === Infinity) return 0;
+    if (x >= 1e7) return 1 / (SQRT_PI * x);
+    const z = x * x;
+    if (z < 1.5) return (1 - erfSmall(x)) * Math.exp(z);
+    const tiny = 1e-150;
+    let b = z + .5, c = 1 / tiny, d = 1 / b, h = d;
+    for (let n = 1; n < 240; n++) {
+      const an = -n * (n - .5);
+      b += 2;
+      d = b + an * d;
+      c = b + an / c;
+      if (Math.abs(d) < tiny) d = tiny;
+      if (Math.abs(c) < tiny) c = tiny;
+      d = 1 / d;
+      const del = d * c;
+      h *= del;
+      if (Math.abs(del - 1) <= 4 * Number.EPSILON) break;
+    }
+    return x * h / SQRT_PI;
+  }
+
+  function erf(x) {
+    if (x * x < 1.5) return erfSmall(x);
+    return 1 - Math.exp(-x * x) * erfcx(x);
+  }
+
+  function thermalSteady(a) {
+    return a < 1e-8 ? .5 : .5 * (Math.tanh(a) / a);
+  }
+
+  // Integral of the Dirichlet self kernel in NORMALIZED units κ A / (Q h).
+  function thermalRise(a, tau, tauRoot) {
+    const steady = thermalSteady(a);
+    if (tauRoot === 0) return 0;
+    if (tauRoot <= Math.sqrt(.025)) {
+      // The factor from vertical Dirichlet images differs from 1 by
+      // <= 2 exp(-1/tau), below 8.5e-18 on this branch. Use x=√tau*a
+      // to avoid cancellation against the steady result at short times.
+      const x = a * tauRoot;
+      if (x <= 1e-8) return tauRoot / SQRT_PI;
+      return .5 * (erf(x) / a);
+    }
+    let tail = 0;
+    for (let j = 0; j < 64; j++) {
+      const b = (j + .5) * PI, z = b * b + a * a;
+      const term = Math.exp(-z * tau) / z;
+      tail += term;
+      if (term <= Number.EPSILON * steady / 8) break;
+    }
+    return Math.max(0, steady - tail);
+  }
+
+  function guardSteady(a) {
+    // 1/(2 cosh a), without overflow from cosh for large a.
+    const r = Math.exp(-a);
+    return r / (1 + r * r);
+  }
+
+  function hitIntegral(dist, a, tauRoot) {
+    const x = (dist / 2) / tauRoot, y = a * tauRoot;
+    if (x === Infinity) return 0;
+    const p = x - y;
+    const e = Math.exp(-x * x - y * y);
+    const first = p >= 0 ? e * erfcx(p) :
+      Math.exp(-a * dist) * (2 - Math.exp(-p * p) * erfcx(-p));
+    return .5 * (first + e * erfcx(x + y));
+  }
+
+  // Nonnegative required modulation as a fraction of the central drive.
+  function guardFraction(a, tau, tauRoot, steady) {
+    if (tauRoot === 0 || steady === 0) return 0;
+    let f = 0;
+    if (tau <= .125) {
+      // Alternating heat first-passage images: 1/(2 cosh √s)
+      // = sum_j (-1)^j exp(-(2j+1)√s) in the Laplace domain.
+      for (let j = 0; j < 12; j++) {
+        const term = hitIntegral(2 * j + 1, a, tauRoot);
+        f += j % 2 === 0 ? term : -term;
+        if (j > 0 && term <= Math.abs(f) * Number.EPSILON / 8) break;
+      }
+    } else {
+      let tail = 0;
+      for (let j = 0; j < 64; j++) {
+        const b = (j + .5) * PI, z = b * b + a * a;
+        const term = b * Math.exp(-z * tau) / z;
+        tail += j % 2 === 0 ? term : -term;
+        if (term <= Number.EPSILON * steady / 8) break;
+      }
+      f = steady - tail;
+    }
+    return Math.max(0, Math.min(steady, f));
+  }
+
+  function sinPi(x) {
+    const y = x % 2;
+    if (y === 0 || Math.abs(y) === 1) return 0;
+    if (Math.abs(y) === .5) return Math.sign(y);
+    if (Math.abs(y) === 1.5) return -Math.sign(y);
+    return Math.sin(PI * y);
+  }
+
+  function sineWitness(inputs) {
+    if (!inputs || typeof inputs !== "object") {
+      throw new TypeError("sineWitness takes an input object.");
+    }
+    const t = check(inputs.horizonMs, "horizonMs", true);
+    const pitch = check(inputs.pitchUm, "pitchUm", false);
+    const h = check(inputs.halfSpacingUm, "halfSpacingUm", false);
+    const q = check(inputs.qWmm2, "qWmm2", true);
+    const kappa = check(inputs.kWmK, "kWmK", false);
+    const alpha = check(inputs.alphaMm2S, "alphaMm2S", false);
+    const footprint = check(inputs.footprintUm == null ? 0 : inputs.footprintUm,
+      "footprintUm", true);
+    const offset = inputs.offset == null ? .25 : inputs.offset;
+    if (typeof offset !== "number" || !Number.isFinite(offset)) {
+      throw new RangeError("offset must be finite (units of pitch).");
+    }
+
+    // alpha [mm²/s] * t [ms] * 1000 => squared micrometres.
+    const diffusion = Math.sqrt(alpha) * Math.sqrt(t) * Math.sqrt(1000);
+    const tauRoot = diffusion / h, tau = tauRoot * tauRoot;
+    const a = (h / pitch) * (2 * PI), kelvin = (q / kappa) * h;
+    const ratio = footprint / pitch;
+    if (![diffusion, tau, a, kelvin, ratio].every(Number.isFinite)) {
+      throw new RangeError("The requested length/time or power ratio exceeds numeric range.");
+    }
+    const normalizedAmplitude = thermalRise(a, tau, tauRoot);
+    const amplitude = kelvin * normalizedAmplitude;
+    const steady = kelvin * thermalSteady(a);
+    // A real spatial period is not the same as an observation footprint.
+    const wave = sinPi(2 * (offset % 1));
+    const blur = ratio < 1e-8 ? 1 : sinPi(ratio) / ratio / PI;
+    const guardDC = guardSteady(a), guard = q * guardFraction(a, tau, tauRoot, guardDC);
+
+    return {
+      model: "ideal-homogeneous-three-tier-sinusoidal-witness",
+      amplitudeK: amplitude,            // peak of + world minus baseline
+      steadyAmplitudeK: steady,
+      pointK: amplitude * wave,         // signed + world minus baseline
+      footprintK: amplitude * wave * blur,
+      guardCompensationWmm2: guard,     // per-face positive modulation envelope
+      maxGuardCompensationWmm2: q * guardDC,
+      guardSourceAtPointWmm2: -guard * wave,
+      noTelemetryRadiusK: kelvin * thermalRise(0, tau, tauRoot),
+      normalizedTime: tau,
+      lateralDiffusionUm: diffusion,
+      effectiveDiffusionUm: Math.min(h, diffusion)
+    };
+  }
+
+  return Object.freeze({sineWitness});
+});
+
+</script>
+<script>
+/* Checked benchmark values only. Source: evch40/Math-Research @ d8baf2d4d8bf0afb427d59ac04918fa1b9fe1d37.
+ * This module is data, not a solver. Load it before the portfolio app.
+ * Works as a classic browser script and as a CommonJS module.
+ */
+(function (root) {
+  "use strict";
+  const data = {
+  "schemaVersion": 1,
+  "source": {
+    "commit": "d8baf2d4d8bf0afb427d59ac04918fa1b9fe1d37",
+    "benchmarkUrl": "https://github.com/evch40/Math-Research/blob/d8baf2d4d8bf0afb427d59ac04918fa1b9fe1d37/stacked-chip-thermal/BENCHMARK.md",
+    "modalJsonUrl": "https://github.com/evch40/Math-Research/blob/d8baf2d4d8bf0afb427d59ac04918fa1b9fe1d37/stacked-chip-thermal/recorded_modal.json",
+    "sparseJsonUrl": "https://github.com/evch40/Math-Research/blob/d8baf2d4d8bf0afb427d59ac04918fa1b9fe1d37/stacked-chip-thermal/recorded_sparse.json",
+    "paperUrl": "https://github.com/evch40/Math-Research/blob/d8baf2d4d8bf0afb427d59ac04918fa1b9fe1d37/stacked-chip-thermal/thermal.pdf",
+    "solverUrl": "https://github.com/evch40/Math-Research/blob/d8baf2d4d8bf0afb427d59ac04918fa1b9fe1d37/stacked-chip-thermal/stacked_thermal_benchmark.py"
+  },
+  "models": {
+    "modal": {
+      "id": "modal",
+      "title": "Refined layered silicon–bond model",
+      "lateralSize_mm": [
+        10,
+        10
+      ],
+      "activeTiers": 3,
+      "sidewallCondition": "adiabatic",
+      "siliconThickness_um": 50,
+      "bondThickness_um": 16,
+      "siliconConductivity_W_mK": [
+        130,
+        130,
+        130
+      ],
+      "siliconVolumetricHeatCapacity_J_m3K": 1610000,
+      "bondLateralConductivity_W_mK": 0.55,
+      "bondVolumetricHeatCapacity_J_m3K": 1500000,
+      "outerContactResistance_K_mm2_W": 5,
+      "nominalCoolingCoefficient_W_m2K": 20000,
+      "weakBottomCoolingCoefficient_W_m2K": 20,
+      "activeLocalCap_W_mm2": 0.25,
+      "activeMeanPowerDensity_W_mm2": 0.125,
+      "perTierTotalPower_W": 12.5,
+      "bondResistance_K_mm2_W": 8,
+      "meteredTier": "middle",
+      "description": "A deterministic finite-volume replay of two workloads in a synthetic 10 × 10 mm laminate. The modeled bottom and top exterior temperature maps agree at every step, as do per-tier totals and each middle-tier meter. Absolute temperature and material-specific production limits are not estimated."
+    },
+    "sparse": {
+      "id": "sparse",
+      "title": "Local bump on a lumped laminate",
+      "lateralSize_mm": [
+        10,
+        10
+      ],
+      "activeTiers": 3,
+      "activeLinkResistance_K_mm2_W": 13.5,
+      "activeLocalCap_W_mm2": 0.25,
+      "perTierTotalPower_W": 12.5,
+      "meteredTier": "middle",
+      "nominalCoolingCoefficient_W_m2K": 20000,
+      "horizon_s": 0.2,
+      "timeStep_s": 0.0025,
+      "description": "This separate synthetic 10 × 10 mm example compares a compact bump only; it uses a lumped vertical link, not the refined-layer modal workload or stack. The 4×4 meter witness is underresolved at 32 lateral cells per axis. These values are not general error bounds or evidence of a head-to-head sensor ranking.",
+      "refinements": [
+        {
+          "lateralCellsPerAxis": 32,
+          "tilesPerAxis": 1,
+          "wholeRecordActivePeakGap_K": 0.6647141697347898,
+          "sourceKey": "variants",
+          "sourceRow": 0
+        },
+        {
+          "lateralCellsPerAxis": 64,
+          "tilesPerAxis": 1,
+          "wholeRecordActivePeakGap_K": 0.6590790962018289,
+          "sourceKey": "variants",
+          "sourceRow": 1
+        },
+        {
+          "lateralCellsPerAxis": 96,
+          "tilesPerAxis": 1,
+          "wholeRecordActivePeakGap_K": 0.6580290218237792,
+          "sourceKey": "variants",
+          "sourceRow": 2
+        },
+        {
+          "lateralCellsPerAxis": 32,
+          "tilesPerAxis": 2,
+          "wholeRecordActivePeakGap_K": 0.45874227043314875,
+          "sourceKey": "variants",
+          "sourceRow": 3
+        },
+        {
+          "lateralCellsPerAxis": 64,
+          "tilesPerAxis": 2,
+          "wholeRecordActivePeakGap_K": 0.41849651214649874,
+          "sourceKey": "variants",
+          "sourceRow": 4
+        },
+        {
+          "lateralCellsPerAxis": 96,
+          "tilesPerAxis": 2,
+          "wholeRecordActivePeakGap_K": 0.4125435152282737,
+          "sourceKey": "variants",
+          "sourceRow": 5
+        },
+        {
+          "lateralCellsPerAxis": 32,
+          "tilesPerAxis": 4,
+          "wholeRecordActivePeakGap_K": 0.30766453420369366,
+          "sourceKey": "variants",
+          "sourceRow": 6
+        },
+        {
+          "lateralCellsPerAxis": 64,
+          "tilesPerAxis": 4,
+          "wholeRecordActivePeakGap_K": 0.19641059436007424,
+          "sourceKey": "variants",
+          "sourceRow": 7
+        },
+        {
+          "lateralCellsPerAxis": 96,
+          "tilesPerAxis": 4,
+          "wholeRecordActivePeakGap_K": 0.17927362971398253,
+          "sourceKey": "variants",
+          "sourceRow": 8
+        }
+      ]
+    },
+    "tinyLP": {
+      "id": "tinyLP",
+      "title": "4 × 4 finite-cell point-probe example",
+      "lateralCellsPerAxis": 4,
+      "tilesPerAxis": 2,
+      "steps": 3,
+      "description": "On a separate tiny mesh, a linear program computes the largest final middle-tier peak rise above a uniform baseline compatible with fixed exact exterior and meter readings. These are positive deviations from that baseline, not pairwise peak gaps. The chosen point-probe sets are not optimized and cannot be compared numerically with the layered modal stack.",
+      "placements": [
+        {
+          "id": "all_middle_cells",
+          "observedLateralCells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "maxFinalMiddlePeakRiseFromBaseline_K": 0,
+          "maximizerLateralCell": 0
+        },
+        {
+          "id": "faces_and_tiles_only",
+          "observedLateralCells": [],
+          "maxFinalMiddlePeakRiseFromBaseline_K": 0.8314676258455055,
+          "maximizerLateralCell": 1
+        },
+        {
+          "id": "one_cell_per_quadrant",
+          "observedLateralCells": [
+            5,
+            6,
+            9,
+            10
+          ],
+          "maxFinalMiddlePeakRiseFromBaseline_K": 0.8313142029086737,
+          "maximizerLateralCell": 11
+        },
+        {
+          "id": "single_central_cell",
+          "observedLateralCells": [
+            5
+          ],
+          "maxFinalMiddlePeakRiseFromBaseline_K": 0.8314669325108701,
+          "maximizerLateralCell": 14
+        },
+        {
+          "id": "two_diagonal_central_cells",
+          "observedLateralCells": [
+            5,
+            10
+          ],
+          "maxFinalMiddlePeakRiseFromBaseline_K": 0.8313922688840735,
+          "maximizerLateralCell": 12
+        }
+      ]
+    }
+  },
+  "presets": [
+    {
+      "id": "four-meters",
+      "title": "Four middle-tier meters",
+      "modelId": "modal",
+      "sourceRow": 5,
+      "tilesPerAxis": 2,
+      "tileCount": 4,
+      "meterPitch_mm": 5,
+      "bottomCooling_W_m2K": 20000,
+      "topCooling_W_m2K": 20000,
+      "observationTime_s": 0.15,
+      "buriedPointGap_K": 0.7995675374023701,
+      "activeStackPeakGap_K": 0.7995675374023694,
+      "buriedPointErrorLowerBound_K": 0.39978376870118504,
+      "activeStackPeakErrorLowerBound_K": 0.3997837687011847,
+      "activeStackPeakIndistinguishableAtRoundoff": false,
+      "exteriorResidual_K": 4.0956919164924654e-15,
+      "powerDensityMin_W_mm2": 0.0025,
+      "powerDensityMax_W_mm2": 0.2475,
+      "lateralCellsPerAxis": 64,
+      "dt_s": 0.0005,
+      "siliconSubcells": 9,
+      "bondSubcells": 9,
+      "bondResistance_K_mm2_W": 8,
+      "tilePowerResidual_W": 1.618679962202968e-18,
+      "centeredSymmetricProbeGap_K": 8.668928611005345e-20,
+      "offCenterPeakProbeGap_K": 0.7995675374023701,
+      "snapshotMiddlePointGap_K": {
+        "0.001": 0.13349770908104394,
+        "0.01": 0.7629843171854324,
+        "0.1": 0.7995675374023667
+      },
+      "interpretation": "With symmetric cooling, the fixed buried site and the peak across the active stack both differ by about 0.800 K."
+    },
+    {
+      "id": "sixteen-meters",
+      "title": "Sixteen middle-tier meters",
+      "modelId": "modal",
+      "sourceRow": 9,
+      "tilesPerAxis": 4,
+      "tileCount": 16,
+      "meterPitch_mm": 2.5,
+      "bottomCooling_W_m2K": 20000,
+      "topCooling_W_m2K": 20000,
+      "observationTime_s": 0.15,
+      "buriedPointGap_K": 0.7277439189384463,
+      "activeStackPeakGap_K": 0.7277439189384456,
+      "buriedPointErrorLowerBound_K": 0.3638719594692231,
+      "activeStackPeakErrorLowerBound_K": 0.3638719594692228,
+      "activeStackPeakIndistinguishableAtRoundoff": false,
+      "exteriorResidual_K": 1.1346939406934008e-15,
+      "powerDensityMin_W_mm2": 0.0025,
+      "powerDensityMax_W_mm2": 0.2475,
+      "lateralCellsPerAxis": 64,
+      "dt_s": 0.0005,
+      "siliconSubcells": 9,
+      "bondSubcells": 9,
+      "bondResistance_K_mm2_W": 8,
+      "tilePowerResidual_W": 5.146572187517129e-18,
+      "centeredSymmetricProbeGap_K": 6.312172303409426e-19,
+      "offCenterPeakProbeGap_K": 0.7277439189384463,
+      "snapshotMiddlePointGap_K": {
+        "0.001": 0.12655577659483402,
+        "0.01": 0.6952788928076972,
+        "0.1": 0.727743918938443
+      },
+      "interpretation": "The finer power grid leaves a 0.728 K active-stack peak difference for this particular constructed pair."
+    },
+    {
+      "id": "weak-bottom",
+      "title": "Four meters, weak bottom cooling",
+      "modelId": "modal",
+      "sourceRow": 11,
+      "tilesPerAxis": 2,
+      "tileCount": 4,
+      "meterPitch_mm": 5,
+      "bottomCooling_W_m2K": 20,
+      "topCooling_W_m2K": 20000,
+      "observationTime_s": 0.15,
+      "buriedPointGap_K": 0.7995675374024157,
+      "activeStackPeakGap_K": 1.0658141036401503e-14,
+      "buriedPointErrorLowerBound_K": 0.39978376870120785,
+      "activeStackPeakErrorLowerBound_K": 0,
+      "activeStackPeakIndistinguishableAtRoundoff": true,
+      "exteriorResidual_K": 1.213677763479494e-14,
+      "powerDensityMin_W_mm2": 0.0025,
+      "powerDensityMax_W_mm2": 0.2475,
+      "lateralCellsPerAxis": 64,
+      "dt_s": 0.0005,
+      "siliconSubcells": 9,
+      "bondSubcells": 9,
+      "bondResistance_K_mm2_W": 8,
+      "tilePowerResidual_W": 1.618679962202968e-18,
+      "centeredSymmetricProbeGap_K": 8.668928611005839e-20,
+      "offCenterPeakProbeGap_K": 0.7995675374024157,
+      "snapshotMiddlePointGap_K": {
+        "0.001": 0.13349770908104786,
+        "0.01": 0.7629843171854751,
+        "0.1": 0.7995675374024123
+      },
+      "interpretation": "The hotspot on an outer tier controls the active-stack peak in both workloads. Identical peaks do not make the buried point identifiable."
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "meter-count",
+      "title": "Four meters versus sixteen",
+      "modelId": "modal",
+      "presetIds": [
+        "four-meters",
+        "sixteen-meters"
+      ],
+      "body": "For these two manufactured workloads in the same synthetic stack, a finer regional meter grid reduces the active-stack peak gap from 0.800 K to 0.728 K without eliminating it. Neither number is a worst-case optimum over workloads or a measured chip error."
+    },
+    {
+      "id": "cooling-metric",
+      "title": "Buried site versus hottest point anywhere",
+      "modelId": "modal",
+      "presetIds": [
+        "four-meters",
+        "weak-bottom"
+      ],
+      "body": "Weakening only the bottom cooling still permits a 0.800 K buried-site gap. The peak over the active stack barely changes because a warmer outer tier sets it for both workloads."
+    },
+    {
+      "id": "sensor-aperture",
+      "title": "Where the reading is taken matters",
+      "modelId": "modal",
+      "presetIds": [
+        "four-meters"
+      ],
+      "body": "The product-of-cosines workload has equal positive and negative lobes within each meter tile. A symmetrically centered temperature average can also miss it. A probe off center at the mode’s largest response detects it. Moving or adding a probe can rule out this pair, not necessarily every hidden workload."
+    },
+    {
+      "id": "separate-geometry",
+      "title": "Keep the examples separate",
+      "modelId": "tinyLP",
+      "presetIds": [],
+      "body": "The 4 × 4 cell optimization, compact-bump replay, and refined-layer replay answer different questions with different geometry, workloads, or readouts. Treat each as a separate example, not entries in one ranking."
+    }
+  ],
+  "guidance": {
+    "sameReadouts": "A regional meter measures the sum of heat in its tile, not where that heat is generated. One workload shifts heat inside each tile without changing its total. Small compensating shifts on the two outer active tiers keep their temperatures unchanged, so passive layers carry the same signal to the external faces while one buried site gets warmer.",
+    "halfGap": "If two modeled workloads give identical readings, every estimator must assign them the same prediction. If their target temperatures differ by Δ, at least one prediction will be wrong by Δ/2 or more. This is a lower bound for the stated model, target, and readings, not a claim that a given device has that error.",
+    "pointVsPeak": "A buried-site gap fixes a location on the middle tier at the final time. The active-stack peak takes the hottest active cell at any time separately for each workload; the hottest cell need not be at the buried site or on its tier.",
+    "powerHeadroom": "The modeled sources stay positive in both workloads and under a common local cap of 0.25 W/mm². The construction requires independent freedom to redistribute power in all three active tiers. If a workload map is known or those variations cannot be made, this witness may not apply.",
+    "noncomparable": "The modal, lumped sparse, and tiny optimization cases have different models, objectives, or observables. Do not mix their outputs into a hardware ranking. Values below about 10⁻¹³ K are roundoff diagnostics, not sensor accuracy. No case is a physical chip measurement.",
+    "metricUnits": "In all physically dimensioned benchmark rows, values in kelvin denote rises over common ambient or gaps, not absolute temperatures. A temperature difference of 1 K equals a difference of 1 °C."
+  }
+};
+  function freeze(value) {
+    if (value !== null && typeof value === "object") {
+      for (const child of Object.values(value)) freeze(child);
+      Object.freeze(value);
+    }
+    return value;
+  }
+  freeze(data);
+  if (typeof module === "object" && module.exports) module.exports = data;
+  else root.ThermalExamples = data;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+(() => {
+  "use strict";
+  const DEFAULTS = Object.freeze({halfSpacingUm:80,pitchUm:500,horizonMs:1,qWmm2:.25,kWmK:130,alphaMm2S:80,offset:.25,footprintUm:0});
+  const settings = Object.keys(DEFAULTS);
+  const byId = id => document.getElementById(id);
+  const form = byId("controls");
+  const fields = Object.fromEntries(settings.map(key => [key, byId(key)]));
+  const svgNS = "http://www.w3.org/2000/svg";
+  const limits = Object.freeze({x1:53,x2:478,y1:37,y2:155});
+  let modelApi = window.ThermalModel;
+  let trendCache = null;
+  let drawPending = false;
+  let announcePending = false;
+  let announceTimer = null;
+  const fmt = (num, places=3) => Number(num).toFixed(places);
+  const clean = (num, places=3) => (Math.abs(num) < .5 * 10 ** (-places) ? 0 : num);
+  const signed = (num, places=3) => fmt(clean(num,places),places);
+  const pretty = x => Number(x).toLocaleString("en-US", {maximumFractionDigits:1});
+  const metricText = (v, suffix, precision=3) => {
+    if (v !== 0 && Math.abs(v) < .5 * 10 ** -precision) {
+      return (v < 0 ? "−" : "") + Math.abs(v).toExponential(1).replace("e-","e−") + " " + suffix;
+    }
+    return signed(v,precision).replace("-", "−") + " " + suffix;
+  };
+  const put = (id, value) => { byId(id).textContent = value; };
+  const attachSvg = (node, params) => { for (const [key, val] of Object.entries(params)) node.setAttribute(key, val); };
+
+  function updateControls() {
+    const pitch = Number(fields.pitchUm.value);
+    fields.footprintUm.max = String(pitch);
+    const state = Object.fromEntries(settings.map(key => [key, Number(fields[key].value)]));
+    state.footprintUm = Math.min(pitch,state.footprintUm);
+    const labels = {
+      halfSpacingUm:pretty(state.halfSpacingUm)+" µm", pitchUm:pretty(state.pitchUm)+" µm",
+      horizonMs:fmt(state.horizonMs,2)+" ms", qWmm2:fmt(state.qWmm2,2)+" W/mm²",
+      kWmK:pretty(state.kWmK)+" W/(m·K)", alphaMm2S:pretty(state.alphaMm2S)+" mm²/s",
+      offset:Math.round(100*state.offset)+"% of pitch", footprintUm:pretty(state.footprintUm)+" µm",
+    };
+    for (const [key,text] of Object.entries(labels)) {
+      put("value-"+key,text);
+      fields[key].setAttribute("aria-valuetext",text);
+    }
+    byId("probe-node").setAttribute("aria-pressed",String(state.offset === 0));
+    byId("probe-quarter").setAttribute("aria-pressed",String(state.offset === .25));
+    return state;
+  }
+
+  function blend(neutral, active, w) {
+    return "rgb(" + neutral.map((v,i) => Math.round(v + w * (active[i]-v))).join(",") + ")";
+  }
+  function drawField(state, result) {
+    const x1=limits.x1, w=limits.x2-x1, amp=result.amplitudeK;
+    const contrast = amp === 0 ? 0 : Math.min(1,.24+.76*Math.tanh(amp/.12));
+    const spectrum=byId("field-spectrum");
+    const stops=[];
+    for (let j=0;j<=36;j++) {
+      const frac=j/36;
+      const value=Math.sin(2*Math.PI*frac);
+      const stop=document.createElementNS(svgNS,"stop");
+      const base=[233,239,242], color=value>=0?[190,76,49]:[49,105,143];
+      attachSvg(stop,{offset:(100*frac)+"%","stop-color":blend(base,color,Math.abs(value)*contrast)});
+      stops.push(stop);
+    }
+    spectrum.replaceChildren(...stops);
+    const px=x1+w*state.offset;
+    attachSvg(byId("probe-line"),{x1:px,x2:px});
+    byId("probe-dot").setAttribute("cx",px);
+    const footprintWidth=w*state.footprintUm/state.pitchUm;
+    attachSvg(byId("footprint-line"),{
+      x1:Math.max(x1,px-footprintWidth/2),x2:Math.min(limits.x2,px+footprintWidth/2),
+      visibility:footprintWidth>0?"visible":"hidden",
+    });
+    put("legend-cool",metricText(-amp,"K"));
+    put("legend-hot",metricText(amp,"K"));
+    put("field-desc","At "+fmt(state.horizonMs,2)+" milliseconds, the outer faces match, and the temperature change across the buried tier ranges from "+metricText(-amp,"K")+" to "+metricText(amp,"K")+". The probe at "+Math.round(state.offset*100)+" percent of pitch reads "+metricText(result.footprintK,"K")+". The schematic clips the footprint at the drawing edges; the model averages the periodic field.");
+  }
+
+  function chooseTrendDomain(t) {
+    if (t<=.25) return .25;
+    if (t<=1) return 1;
+    if (t<=2) return 2;
+    if (t<=5) return 5;
+    if (t<=10) return 10;
+    return 25;
+  }
+  function chartLabel(x) {
+    if (!x) return "0";
+    if (x<.001) return x.toExponential(1).replace("e-","e−");
+    return Number(x.toPrecision(2)).toString();
+  }
+  function drawTrend(state, current) {
+    const maxT=chooseTrendDomain(state.horizonMs);
+    const key=[state.halfSpacingUm,state.pitchUm,state.qWmm2,state.kWmK,state.alphaMm2S,maxT].join("|");
+    const {x1,x2,y1,y2}=limits;
+    if (!trendCache || trendCache.key!==key) {
+      const series=[];
+      const count=48;
+      let peak=0;
+      for (let i=0;i<=count;i++) {
+        const t=maxT*(i/count)**2;
+        const amp=i===0?0:modelApi.sineWitness({...state,horizonMs:t,offset:.25,footprintUm:0}).amplitudeK;
+        peak=Math.max(peak,amp);
+        series.push([t,amp]);
+      }
+      const ymax=peak ? 1.08*peak : .01;
+      trendCache={key,series,ymax};
+      const coords=series.map(([t,a])=>[x1+(x2-x1)*t/maxT,y2-(y2-y1)*a/ymax]);
+      const line=coords.map(([x,y],i)=>(i?"L":"M")+x.toFixed(2)+" "+y.toFixed(2)).join(" ");
+      byId("trend-line").setAttribute("d",line);
+      byId("trend-area").setAttribute("d",line+" L"+x2+" "+y2+" L"+x1+" "+y2+" Z");
+      put("chart-end",String(maxT));
+      put("chart-middle-time",Number((maxT/2).toPrecision(3)).toString());
+      put("chart-max",chartLabel(ymax));
+      put("chart-mid",chartLabel(ymax/2));
+    }
+    const px=x1+(x2-x1)*state.horizonMs/maxT;
+    const py=y2-(y2-y1)*current.amplitudeK/trendCache.ymax;
+    attachSvg(byId("trend-cursor"),{x1:px,x2:px});
+    attachSvg(byId("trend-point"),{cx:px,cy:py});
+    put("trend-caption","At "+fmt(state.horizonMs,2)+" ms: "+metricText(current.amplitudeK,"K")+". Steady limit for this disturbance: "+metricText(current.steadyAmplitudeK,"K")+".");
+    put("trend-desc","Shows the model's buried peak temperature gap between time zero and "+maxT+" milliseconds. The selected time is "+fmt(state.horizonMs,2)+" milliseconds, with a gap of "+metricText(current.amplitudeK,"K")+".");
+  }
+
+  function redraw() {
+    drawPending=false;
+    if (!modelApi || typeof modelApi.sineWitness !== "function") {
+      byId("model-error").hidden=false;
+      return;
+    }
+    const announce=announcePending;
+    announcePending=false;
+    const state=updateControls();
+    try {
+      const data=modelApi.sineWitness(state);
+      const footprint=Math.abs(data.footprintK)<1e-14?0:data.footprintK;
+      const cleanData={...data,footprintK:footprint};
+      put("amplitude",metricText(data.amplitudeK,"K"));
+      put("exterior","0 K");
+      put("probe-value",metricText(footprint,"K"));
+      put("guard-amplitude",metricText(data.guardCompensationWmm2,"W/mm²"));
+      put("probe-note",state.footprintUm>0?("Average over "+pretty(state.footprintUm)+" µm"):
+        (state.offset===0?"At a node":(state.offset===.25?"At ¼ pitch":("At "+Math.round(100*state.offset)+"% of pitch"))));
+      drawField(state,cleanData);
+      drawTrend(state,cleanData);
+      byId("model-error").hidden=true;
+      if (announce) {
+        clearTimeout(announceTimer);
+        announceTimer=setTimeout(()=>{
+          put("announcer","Buried peak gap "+metricText(data.amplitudeK,"K")+". Buried probe difference "+metricText(footprint,"K")+". Outside readings match.");
+        },130);
+      }
+    } catch (e) {
+      byId("model-error").hidden=false;
+      put("model-error","This set of inputs could not be calculated. Reset the lab to restore the default scenario.");
+      for (const id of ["amplitude","exterior","probe-value","guard-amplitude"]) { put(id,"—"); }
+      console.error("Thermal model calculation failed",e);
+    }
+  }
+
+  function schedule(announce=false) {
+    announcePending=announcePending||announce;
+    if (!drawPending) {
+      drawPending=true;
+      requestAnimationFrame(redraw);
+    }
+  }
+
+  function licenseLink(id,url) {
+    if (!url) return;
+    try {
+      const parsed=new URL(url);
+      if (parsed.protocol!=="https:") return;
+      const link=byId(id);
+      link.href=parsed.href;
+      link.hidden=false;
+    } catch {
+      // Static lab works without optional source links.
+    }
+  }
+  function loadExamples() {
+    const data=window.ThermalExamples;
+    if (!data || !Array.isArray(data.presets)) return;
+    for (const id of ["four-meters","sixteen-meters","weak-bottom"]) {
+      const ex=data.presets.find(item=>item.id===id);
+      if (!ex || !Number.isFinite(ex.activeStackPeakGap_K) || !Number.isFinite(ex.buriedPointGap_K)) continue;
+      const el=byId("bench-"+id);
+      const isWeak=id==="weak-bottom";
+      el.querySelector(".bench-count").textContent=isWeak?"Weak bottom cooling":(ex.tileCount+" middle-tier power meters");
+      el.querySelector("h3").textContent=isWeak?"≈0 K":metricText(ex.activeStackPeakGap_K,"K");
+      el.querySelector("p:last-child").textContent=isWeak?
+        ("The hottest point in the middle tier differs by "+metricText(ex.buriedPointGap_K,"K")+", but another tier sets the same stack peak in both workloads."):
+        ("Whole-active-stack peak gap over "+Number(ex.observationTime_s*1000).toFixed(0)+" ms with symmetric cooling.");
+    }
+    const source=data.source||{};
+    licenseLink("research-link",source.paperUrl);
+    licenseLink("benchmark-link",source.benchmarkUrl);
+    licenseLink("benchmark-json",source.modalJsonUrl);
+  }
+
+  form.addEventListener("input",()=>schedule());
+  form.addEventListener("change",()=>schedule(true));
+  form.addEventListener("submit",e=>e.preventDefault());
+  for (const [id,time] of [["time-early",.01],["time-mid",.1],["time-default",1]]) {
+    byId(id).addEventListener("click",()=>{ fields.horizonMs.value=String(time); schedule(true); });
+  }
+  byId("probe-node").addEventListener("click",()=>{ fields.offset.value="0"; schedule(true); });
+  byId("probe-quarter").addEventListener("click",()=>{ fields.offset.value=".25"; schedule(true); });
+  byId("reset").addEventListener("click",()=>{
+    fields.footprintUm.max=String(DEFAULTS.pitchUm);
+    for (const [key,value] of Object.entries(DEFAULTS)) fields[key].value=String(value);
+    schedule(true);
+  });
+  loadExamples();
+  redraw();
+})();
+
+</script>
+</body>
+</html>

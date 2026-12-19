@@ -7,7 +7,7 @@ Georgia Institute of Technology
 
 A three-tier heat-diffusion model gives sharp worst-case bounds on buried logic temperatures. At fine pitch, internal thermometers avoid a logarithmic error penalty that remains with regional power meters. A separate layered simulation tests what the same exterior temperatures and power totals can conceal. These are model and simulation results, not measurements on a chip.
 
-[Paper](stacked-chip-thermal/thermal.pdf) · [Reproduce the simulation](stacked-chip-thermal/BENCHMARK.md)
+[Interactive Thermal Telemetry Lab](stacked-chip-thermal/lab/) · [Paper](stacked-chip-thermal/thermal.pdf) · [Reproduce the simulation](stacked-chip-thermal/BENCHMARK.md)
 
 ## [Boundary diagnosis of resistive meshes](resistive-mesh/)
 

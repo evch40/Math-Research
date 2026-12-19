@@ -3,7 +3,7 @@
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
-[Read the paper (PDF)](thermal.pdf) · [LaTeX source](thermal.tex) · [Simulation methods and results](BENCHMARK.md)
+[Try the Thermal Telemetry Lab (offline demo)](lab/) · [Read the paper (PDF)](thermal.pdf) · [LaTeX source](thermal.tex) · [Simulation methods and results](BENCHMARK.md)
 
 How accurately can a chip designer infer the temperature of a buried logic tier when the spatial distribution of heat generation is unknown? In a three-tier heat-diffusion model, we give the sharp worst-case error for two forms of telemetry: average power on each square of a grid, and internal temperature probes at the same pitch. The difference persists even when both outer-tier temperature histories are known without noise.
 

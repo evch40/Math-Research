@@ -1,6 +1,6 @@
 # Joint contact limits for repeated wafer probing
 
-[Read the paper](Wafer.pdf) · [TeX source](Wafer.tex) · [Exact checker](verify_wafer_certificate.py)
+[Offline commitment workbench](workbench/) · [Read the paper](Wafer.pdf) · [TeX source](Wafer.tex) · [Exact checker](verify_wafer_certificate.py)
 
 How many times must a die be contacted if the same modeled wafer needs several full electrical test passes? On the published 31×31 complete map with a fixed 2×8 probe card, the exact minimum peak after `r` full passes is **ceil(3r/2)**. Alternating two compatible charts attains that bound with **42 touchdowns in every pass** and the minimum one-pass score **558** at that budget. Reusing one individually optimal chart gives a peak of **2r**. At two passes, that is 3 versus 4 contacts with the same 84 touchdowns.
 

@@ -7,7 +7,7 @@ Georgia Institute of Technology
 
 On a published 31×31 wafer model, alternating two individually optimal probe charts lowers the worst cumulative count from four contacts to three in two passes without increasing touchdowns. The exact lower bound is ⌈3r/2⌉ for every r passes. One equally good first chart cannot be repaired by any second pass at cap three; the authors’ archived chart can. This qualifies modeled contact counts, not measured wafer damage or tester time.
 
-[Paper (PDF)](repeated-wafer-probing/Wafer.pdf) · [Reproduce the exact certificates](repeated-wafer-probing/)
+[Offline commitment workbench](repeated-wafer-probing/workbench/) · [Paper (PDF)](repeated-wafer-probing/Wafer.pdf) · [Reproduce the exact certificates](repeated-wafer-probing/)
 
 ## [Can a decoupling design be certified between frequency samples?](pdn-impedance-qualification/)
 

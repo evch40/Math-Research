@@ -1,0 +1,82 @@
+{
+  "scope": "software audit; assumptions are not AFM calibration or coverage",
+  "cases": [
+    {
+      "id": "A_0005",
+      "terraces": 17,
+      "gain": 0.9995810237087881,
+      "source_displayed_z_linearity_percent": 99.9581023708788,
+      "source_fit_se_pp": 0.057614736007614645,
+      "source_lag_intercept_nm": -0.000159564092504616,
+      "lag_residual_covariance_model_se_pp": 0.20297165933139427,
+      "lag_model_to_source_se_ratio": 3.522912251208936,
+      "shortest_lag_fixed_shape_uncertainty_ratio": 0.26098023693436945,
+      "gaussian_reference_orthogonal_df": 14,
+      "gaussian_reference_orthogonal_se_pp": 0.15295142582688948,
+      "signed_gain_error_pp": -0.04189762912119033,
+      "gaussian_reference_interval_95_pp": [
+        -0.36994581113275027,
+        0.2861505528903696
+      ]
+    },
+    {
+      "id": "B_0013",
+      "terraces": 22,
+      "gain": 0.9982233885087355,
+      "source_displayed_z_linearity_percent": 99.82233885087355,
+      "source_fit_se_pp": 0.01766936316754549,
+      "source_lag_intercept_nm": -0.0007678715205440166,
+      "lag_residual_covariance_model_se_pp": 0.07402316117191945,
+      "lag_model_to_source_se_ratio": 4.189350825494537,
+      "shortest_lag_fixed_shape_uncertainty_ratio": 0.21416827805496433,
+      "gaussian_reference_orthogonal_df": 19,
+      "gaussian_reference_orthogonal_se_pp": 0.16472368270997298,
+      "signed_gain_error_pp": -0.17766114912645126,
+      "gaussian_reference_interval_95_pp": [
+        -0.5224317793691468,
+        0.16710948111624424
+      ]
+    }
+  ],
+  "equal_terrace_model_controls": [
+    {
+      "terraces": 4,
+      "true_variance_over_expected_source_variance": 1.0,
+      "nominal_95_t_wrapper_coverage_in_reference_model_only": 0.95
+    },
+    {
+      "terraces": 8,
+      "true_variance_over_expected_source_variance": 4.646017699115044,
+      "nominal_95_t_wrapper_coverage_in_reference_model_only": 0.6634229548527659
+    },
+    {
+      "terraces": 16,
+      "true_variance_over_expected_source_variance": 11.640030668313669,
+      "nominal_95_t_wrapper_coverage_in_reference_model_only": 0.435498710132171
+    },
+    {
+      "terraces": 17,
+      "true_variance_over_expected_source_variance": 12.640757286856473,
+      "nominal_95_t_wrapper_coverage_in_reference_model_only": 0.4177917882223583
+    },
+    {
+      "terraces": 22,
+      "true_variance_over_expected_source_variance": 16.841329345423386,
+      "nominal_95_t_wrapper_coverage_in_reference_model_only": 0.3631997313814992
+    },
+    {
+      "terraces": 32,
+      "true_variance_over_expected_source_variance": 25.489940965888174,
+      "nominal_95_t_wrapper_coverage_in_reference_model_only": 0.2956015255465385
+    },
+    {
+      "terraces": 60,
+      "true_variance_over_expected_source_variance": 49.670977453636475,
+      "nominal_95_t_wrapper_coverage_in_reference_model_only": 0.21183280297421014
+    }
+  ],
+  "equal_terrace_spectrum_checked_n": [
+    4,
+    100
+  ]
+}

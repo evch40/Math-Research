@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb{E}}
+\title{Shared-Terrace Covariance in an AFM Staircase Calibration Fit}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A staircase calibration can report many step-height averages made
+from the same few terrace heights. Using the published NIST
+AFM-Staircase workflow and its two public silicon-carbide examples,
+we reproduce the slope fits and audit their diagonal-weight fit
+standard errors. Under a specified fixed-weight terrace-error
+reference model, propagating the shared contrasts and matching
+the expected weighted residual changes the fit slope standard
+errors from \(0.05761\) to \(0.20297\) and from \(0.01767\)
+to \(0.07402\) percentage points, without changing either slope.
+For equal independent terrace errors the slope is exactly the
+direct terrace least-squares slope, yet its variance is
+asymptotically \(0.863n\) times the expected reported diagonal-fit
+variance with \(n\) terraces. This is a reproducibility audit for
+regression software. It does not estimate a traceable uncertainty
+budget or judge the calibration of an instrument.
+\end{abstract}
+
+\section{Pipeline and statistical question}
+Stan's method uses a stepped silicon-carbide (SiC) surface to
+check the height scale of an atomic force microscope
+(AFM) \cite{stan}. Its public Python workflow combines trace and
+retrace topography, forms differences of terrace heights, and
+uses their averages at each integer step size in a weighted linear
+fit \cite{source}. The trace and retrace images from one scan
+are not independent repetitions of the calibration. We take the
+preprocessed heights and source weights as inputs and examine
+what their reuse implies for the slope's fit error; we do not
+change the image processing, point estimate, or height reference.
+
+Let \(z_i\), \(i=0,\ldots,n-1\), denote the processed heights,
+oriented so the staircase rises; let \(h\) denote the nominal
+height increment. With the reported roughness-like scales \(s_i\)
+held fixed, the source averages \(z_{i+k}-z_i\) for each lag \(k\)
+with weights \((s_i^2+s_{i+k}^2)^{-1}\).
+The normalized averaging rows form an \((n-1)\times n\)
+matrix \(A\), and the lag averages are \(y=Az\).
+This is the signed version of the calculation. The two
+observed cases are on the matching sign branch of the source's
+absolute-value operation. Statistical laws below concern the
+signed estimator, not a random sign-folding rule.
+
+Write \(X_k=(1,kh)\), \(W\) for the diagonal matrix of summed
+pair weights, and \(V_0=(X^\top W X)^{-1}\).
+Then \(\hat\beta=c^\top z\), where \(c^\top\) is the slope row
+of \(V_0 X^\top W A\).
+For \(F=I-XV_0X^\top W\), set \(Q=F^\top W F\) and
+\(R=y^\top Qy\). The source call to \texttt{polyfit(cov=True)}
+returns a slope variance of \(R(V_0)_{22}/(n-3)\) in
+the diagonal-fit calculation \cite{numpy}. We do not
+interpret the source plot's displayed fit error as a coverage
+claim. Covariance-aware propagation itself is standard
+metrology \cite{gum,iso}.
+
+\section{Two uncertainty calculations, one slope}
+For a declared reference model, suppose \(\E z_i=a+\beta i h\)
+and \(\operatorname{Cov}(z)=\tau^2D\), where
+\(D=\operatorname{diag}(s_i^2)\) is fixed in advance and
+\(\tau^2\) is unknown. This model uses the recorded roughness
+scales as a \emph{variance shape}, not as measured
+uncertainties of terrace means. It ignores shared scale,
+drift, the estimated preprocessing, and artefact uncertainty.
+It also does not assert that selecting weights from the
+same image establishes the model's conditional law.
+The model covariance of the lag data is \(\tau^2 C\),
+where \(C=ADA^\top\), and
+\[
+ \Var(\hat\beta)=\tau^2 c^\top Dc,\qquad
+ \E R=\tau^2\tr(QC).
+\]
+Thus \(R/\tr(QC)\) estimates the common scale by matching
+the expected lag residual, and the corresponding slope variance
+estimate is \(R(c^\top Dc)/\tr(QC)\).
+The ratio to the reported fit variance is
+\[
+   \frac{(n-3)c^\top Dc}{(V_0)_{22}\tr(QC)}.
+\]
+This formula changes both propagation and residual normalization
+under the same model, not just the off-diagonal entries of a
+known uncertainty budget. It need not widen every individual
+lag error. For instance, averaging equal-weight adjacent
+differences telescopes to the first and last terrace.
+
+For a separate \emph{Gaussian reference experiment}, one can
+obtain an exact Student interval while retaining \(c^\top z\).
+Whiten \(z\) by \(D^{-1/2}\). Remove the span of the two whitened
+raw terrace design columns \(1,ih\) and the whitened slope
+influence vector \(D^{1/2}c\) (that vector is in the raw
+design span for a raw generalized least-squares slope).
+If the whitened noise is independent Gaussian with common
+variance \(\tau^2\), the squared orthogonal residual divided
+by its dimension is an independent scale estimate for
+\(c^\top z\). This gives an exact Student pivot for a
+fixed orientation, weights and \(D\) in that experiment.
+It is not an interval with measured AFM coverage; it
+uses a different residual than the lag-residual calculation.
+
+\section{Reproducing the two published examples}
+We ran the pinned public workflow for Examples A and B with
+its saved strip choices and the unadjusted height factor.
+Only numerical summaries are needed for this audit; the
+upstream images and code are linked separately. The two
+examples come from different microscopes, each a single
+trace/retrace pair. This audit does not reproduce the paper's
+five consecutive scans of one area (its Figure 10).
+
+Example A has \(17\) terraces. Its slope is \(0.999581024\).
+Its source slope fit error is \(0.057615\) percentage points;
+using the same lag residual with the stated covariance model gives
+\(0.202972\) percentage points (\(3.523\times\)).
+Example B has \(22\) terraces and a slope of \(0.998223389\).
+The corresponding errors are \(0.017669\) and \(0.074023\)
+percentage points (\(4.189\times\)).
+We used the executable's increment for B, \(2(0.75576)=1.51152\)
+nm; the source README labels the nominal double step \(1.51151\) nm. No change in gain is made by either
+covariance calculation.
+
+The Gaussian reference calculation with the orthogonal terrace
+residual gives separate slope SE estimates of \(0.152951\)
+and \(0.164724\) percentage points. For B it yields a reference
+\(95\%\) interval of \([-0.5224,\,0.1671]\) percentage
+points for \(100(\beta-1)\), including unit gain. In contrast,
+substituting the diagonal fit SE into an ordinary
+independent-residual Student construction would exclude unit
+gain. This comparison tests the downstream statistical
+interpretation; the source does not report such a Student
+interval and these two numbers are not lab confidence limits.
+Use the fit output as descriptive QA unless an uncertainty
+model for the actual measurement, including common reference
+and repeatability components, is supplied.
+
+\section{An exact equal-variance diagnostic}
+Consider \(n\ge4\) equally spaced terraces with equal
+independent errors of variance \(\sigma^2\), and the signed
+lag averages. Put \(m_k=\min(k,n-k)\).
+The numerator \((n-k)y_k\) uses just the last \(m_k\)
+heights minus the first \(m_k\). Consequently
+\[
+ \operatorname{Cov}(y_j,y_k)=
+ \frac{2\sigma^2\min(m_j,m_k)}{(n-j)(n-k)}.
+\]
+There are only \(\lfloor n/2\rfloor\) independent
+contrast directions in these lag means.
+
+For weights \(w_k=(n-k)/2\), the weighted average lag is
+\((n+1)/3\) and its centered weighted sum of squares is
+\(n(n^2-1)(n-2)/72\).
+For a raw terrace \(i\) in the lower half, its slope
+coefficient follows by summing \(k-(n+1)/3\) over
+\(i+1\le k\le n-i-1\), with negative sign and a common
+factor from normalization. The upper half follows by
+reflection. This gives \(12(i-(n-1)/2)/(h n(n^2-1))\).
+The lag slope therefore equals direct least squares with an
+intercept on the raw terraces, with variance
+\(12\sigma^2/[h^2 n(n^2-1)]\).
+
+Let \(T_n=\sum_{k=1}^{n-1}m_k/(n-k)\).
+The trace of the covariance of the weighted lag noise, in
+units \(\sigma^2\), is \(T_n\). The two weighted design
+directions remove trace \((n+1)/3+(n-2)/6=n/2\):
+indeed, back-propagating \(W\,1\) through \(A\) gives the
+vector with entries \((2i-(n-1))/2\), and
+back-propagating \(W(k-(n+1)/3)\) gives \((n-2)/6\) times
+that vector. Dividing their squared norms by the
+two orthogonal weighted design norms gives the stated terms.
+It follows that
+\[
+ \frac{\Var(\hat\beta)}{\E[\widehat{\Var}_{\rm diag}(\hat\beta)]}
+ =\frac{(n-2)(n-3)}{6(T_n-n/2)}
+ \ \sim\ \frac{n}{6(\log 2-1/2)}.
+\]
+Here \(T_n/n\to\log 2\) by a Riemann sum, and the denominator
+constant is finite. This is a variance ratio under the ideal
+equal-scatter model, not a universal factor for an AFM.
+In particular, arbitrary correlations among the raw heights
+or data-dependent sign changes are outside this calculation.
+
+\paragraph{Finite law under Gaussian errors.}
+The weighted lag covariance, divided by \(\sigma^2\), is
+the reflection-symmetric part of
+\[
+ K_{ij}=\sqrt{w_i^\star w_j^\star}\,[\min(i,j)-ij/n],
+ \qquad w_i^\star=\frac{n}{i(n-i)}.
+\]
+To see the reduction, combine lags \(k,n-k\) with their
+common numerator. Away from the center their folded
+weight is \(\sqrt{1/(n-k)+1/k}\); an unpaired center has
+the corresponding \(1/\sqrt2\) correction. The reflected
+bridge entries sum to \(\min(i,j)\) for \(i,j\le n/2\).
+The inverse of the unweighted bridge matrix is the
+path Dirichlet difference operator.
+For an eigenvector \(v\) of \(K\), put \(g_i=v_i/\sqrt{w_i^\star}\).
+The eigenproblem reduces to
+\(i(n-i)(2g_i-g_{i-1}-g_{i+1})=(n/\lambda)g_i\),
+with \(g_0=g_n=0\). Polynomials \(g_i=i(n-i)p(i)\) of
+successively increasing degree \(d=2,\ldots,n\) give a
+triangular operator with leading value \(d(d-1)\).
+Reflection symmetry selects even \(d\). This is a discrete
+Hahn/bridge spectral structure \cite{hahn,pycke}; the
+application here is the folding and regression projection.
+On the folded support the two design directions remove just
+the leading mode \(d=2\), whose eigenvalue is \(n/2\),
+as their projections are collinear and the removed trace
+is exactly \(n/2\). Therefore
+\[
+ \frac{R}{\sigma^2}\ \stackrel{d}{=}\!
+ \sum_{\substack{4\le d\le n\\ d\ {\rm even}}}
+ \frac{n}{d(d-1)}\chi_{1,d}^2
+\]
+with independent terms, also independent of the centered raw
+least-squares slope. In this ideal model, attaching a
+nominal \(95\%\) Student multiplier to the source diagonal
+fit SE yields about \(66.3\%\), \(43.5\%\), and \(29.6\%\)
+coverage at \(n=8,16,32\), respectively. These are
+deterministic reference-model calculations, not coverage
+estimates on the published scans.
+
+\paragraph{Acknowledgment.} ChatGPT was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{stan} G.\ Stan, AFM z-piezo calibration method for height
+measurements in the sub-nanometer to nanometer range using stepped
+surfaces, \emph{Meas. Sci. Technol.} 37 (2026), 335010,
+\href{https://doi.org/10.1088/1361-6501/ae8568}{doi:10.1088/1361-6501/ae8568}.
+\bibitem{source} National Institute of Standards and Technology,
+\href{https://github.com/usnistgov/AFM-Staircase}{AFM-Staircase}
+and \href{https://catalog.data.gov/dataset/afm-staircase-calibration}{data record mds2-4056}.
+\bibitem{numpy} NumPy, \href{https://numpy.org/doc/stable/reference/generated/numpy.polyfit.html}{\texttt{polyfit} documentation}, covariance scaling.
+\bibitem{gum} Joint Committee for Guides in Metrology, JCGM 100:2008, \S5.2;
+see also \href{https://www.nist.gov/pml/nist-technical-note-1297/nist-technical-note-1297-appendix-law-propagation-uncertainty}{NIST Technical Note 1297, Appendix A}.
+\bibitem{iso} ISO, \href{https://www.iso.org/standard/84405.html}{ISO 28037:2026}, \emph{Determination and use of straight-line calibration functions}.
+\bibitem{hahn} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.22}{\S18.22, Hahn class difference equations}.
+\bibitem{pycke} J.-R.\ Pycke, A discrete Cram\'er--von Mises statistic related to Hahn polynomials with application to goodness-of-fit testing for hypergeometric distributions, \emph{Axioms} 13 (2024), 369,
+\href{https://doi.org/10.3390/axioms13060369}{doi:10.3390/axioms13060369}.
+\end{thebibliography}
+\end{document}

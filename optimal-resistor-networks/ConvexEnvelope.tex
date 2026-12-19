@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\pdfmapfile{+lm.map}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\title{The convex-envelope bound for optimal resistor networks}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Johnson and Walters conjectured a convex-envelope lower bound for the smallest possible mean effective resistance of a graph with a prescribed average degree. We prove the bound for arbitrary unit-resistance multigraphs. The proof compares grounded Green functions with those on a tree cover and allocates the resulting edge deficits to neighboring edges using their outgoing unit currents. In particular, every integer average degree \(d\geq4\) has optimal limiting mean pairwise resistance \(2(d-1)/(d(d-2))\), using the known regular-graph upper bound. The convex-envelope bound is attained asymptotically only at average degree \(2\) and at those integers. At an integer \(d\geq4\), asymptotically optimal networks must have \(d\)-regular tree neighborhoods around all but a vanishing proportion of vertices, at every fixed radius.
+\end{abstract}
+
+\section{Statement}
+Each edge of a finite loopless multigraph is a unit resistor; parallel edges are counted separately. For a rooted graph \(G\) with root \(\rho\), \(n\) other vertices, and \(m\) edges, write
+\[
+ B(G)=\frac1n\sum_{v\ne\rho} R_G(v,\rho).
+\]
+For an unrooted graph with \(n\) vertices write \(A'(G)=n^{-2}\sum_{u,v}R_G(u,v)\). Disconnected cases have infinite resistance in the relevant objective. Let \(b(\alpha)\) and \(a(\alpha)\), respectively, be the limiting optima of \(B\) and \(A'\) under the budget \(m\leq\alpha n/2\), in the conventions of Johnson and Walters~\cite[Sec.~2]{jw}. They prove that both limits exist and \(a(\alpha)=2b(\alpha)\)~\cite[Thm.~6]{jw}. Normalizing instead over distinct pairs gives the same limiting \(a\).
+
+Set \(g(\alpha)=(\alpha-1)/[\alpha(\alpha-2)]\) for \(\alpha>2\). Let \(f\) be the greatest convex function on \([2,\infty)\) subject to \(f(2)\leq1\) and \(f(\alpha)\leq g(\alpha)\) for \(\alpha>2\). The assertion \(b(\alpha)\geq f(\alpha)\) is Conjecture~1 of~\cite[Sec.~10]{jw}.
+
+\begin{theorem}\label{thm:main}
+Every finite rooted graph with \(n\) nonroot vertices and at most \(\alpha n/2\) edges satisfies \(B(G)\geq f(\alpha)\). Consequently \(b(\alpha)\geq f(\alpha)\) and \(a(\alpha)\geq2f(\alpha)\) for all \(\alpha\geq2\).
+Moreover, \(b(\alpha)=f(\alpha)\) holds exactly when \(\alpha=2\) or \(\alpha\) is an integer at least \(4\).
+\end{theorem}
+
+The contact \(\alpha_* \simeq3.26953\) is where the straight segment of \(f\) joins \(g\). At \(\alpha=3\), for example, the theorem gives \(a(3)>1.2859935\), whereas the published construction gives \(a(3)\leq1.2908\)~\cite[Thm.~12]{jw}. The exact optimum there is not determined. At an integer \(d\geq4\), the lower bound equals the regular-graph upper bound \cite[Cor.~11]{jw}, giving \(a(d)=2g(d)\).
+
+\section{Tree-cover currents}
+Delete the root while marking each edge to it as a separate grounded half-edge at its nonroot endpoint. Let \(d_v\) be each nonroot vertex's original degree, including those half-edges. Take the universal tree cover of each remaining component, carrying over each mark and each edge label. On this cover a marked half-edge leads through one unit resistor to ground. Equivalently, for a fixed lifted vertex the tree is indexed by finite nonbacktracking walks, and parallel-edge labels are distinguished. If a component consists of one vertex, the description just gives its marked resistors to ground.
+
+For each vertex type \(v\), let \(R_v\) be the cover resistance to ground, defined by increasing finite balls with all cut edges wired to ground. This value does not depend on the chosen lift. There is a finite path from each lifted vertex to a genuine grounded edge because such a path exists from each base vertex. Thus these increasing resistances are positive and bounded above by a finite path length. They satisfy
+\begin{equation}\label{eq:greengap}
+ R_v\ \leq\ R_G(v,\rho).
+\end{equation}
+Indeed, in a finite wired ball the grounded inverse Laplacian diagonal is \(d_v^{-1}\sum_{k\geq0}(P^k)_{vv}\), where \(P\) has one transition of weight \(1/d_w\) for each internal edge leaving \(w\), with all ground transitions killed. This is the Neumann series for the grounded Laplacian. Each labeled returning walk from a lift projects injectively to a returning walk in the base killed network with the same weight, since a projected edge sequence has a unique lift from its prescribed start. The finite base sum converges by connectedness to the root. Taking the wired limit gives \eqref{eq:greengap}.
+
+Assign two numbers \(p,q\) to each base edge, one for each endpoint. For an internal edge \(vw\), use the two cavities at a labeled lift when that edge is cut. If their conductances to ground are \(A,C\geq0\), reconnecting the unit edge gives the \(2\)-by-\(2\) reduced Laplacian with diagonal entries \(1+A,1+C\) and off-diagonals \(-1\). The two diagonal resistances and the cross Green entry are
+\[
+ R_v=(1+C)/Q,\qquad R_w=(1+A)/Q,\qquad G_e=1/Q,\qquad Q=A+C+AC .
+\]
+This reduction follows in each finite wired exhaustion by series and parallel reduction, and then in the limit. More explicitly, a directed branch with cavity conductance \(t\) contributes \(t/(1+t)\) across its first unit edge. Start with boundary branches of value \(1\) and increase the depth; these values decrease and are indexed by directed base edge labels. Their simultaneous limits give the same two cavities at every corresponding lift. At least one side of a cut edge can reach a genuine ground terminal, so \(Q>0\).
+
+Define \(p=R_v-G_e\) and \(q=R_w-G_e\). These are respectively the outgoing current on the edge under unit injection at \(v\) or at \(w\); they need not be currents in the same experiment. For an edge ending at the root use \(p=R_v\), \(q=G_e=0\), and \(R_\rho=0\). In either case, writing \(s=p+q\), the identities are
+\begin{equation}\label{eq:local}
+ \begin{gathered}
+ p,q\geq0,\quad s\leq1,\quad pq=G_e(1-s),\\
+ s=1-\frac{p(1-p)}{R_v}\quad\text{at a nonroot endpoint }v,\qquad
+ \sum_{e\ni v}p_{v,e}=1 .
+ \end{gathered}
+\end{equation}
+For internal edges \(p=C/Q,\ q=A/Q\), which proves the first identities; substitution gives the second line. Kirchhoff's law gives the outgoing sum, including each marked edge. For a marked edge the second-line formula reduces to \(s=p=R_v\). The finite base edge sum therefore satisfies
+\begin{equation}\label{eq:sum}
+ \sum_e s_e=n,\qquad
+ \sum_{v\ne\rho}R_v=\sum_e W_e,\qquad
+ W_e=pR_v+qR_w=s^2+(3s-2)G_e .
+\end{equation}
+The last formula uses \(pq=G_e(1-s)\) without dividing by \(1-s\), so it also holds for edges with \(s=1\).
+
+\section{The supporting lines}
+For \(0\leq s<1\) let
+\[
+ h(s)=\frac{s^2(2-s)}{4(1-s)}
+      =\frac14\left(s^2+\frac1{1-s}-1-s\right).
+\]
+It is strictly convex, with \(h''(s)=(1+(1-s)^{-3})/2\). By \eqref{eq:local} and \(pq\leq s^2/4\), for \(0\leq s\leq2/3\) the exact slack above this function is
+\begin{equation}\label{eq:slacklow}
+ W_e-h(s)=\frac{2-3s}{4(1-s)}(p-q)^2\ \geq0.
+\end{equation}
+Above \(2/3\) the rough bound \(W_e\geq s^2\) is not enough for the desired line, so we keep track of adjacent edges.
+
+Let \(z_*\) be the unique root in \((0,1)\) of \(z^3-3z^2+8z-4=0\). The cubic has strictly positive derivative and changes sign between \(6117/10000\) and \(6118/10000\). The defining equation is \(h(z_*)+(1-z_*)h'(z_*)=1\). Thus the tangent at \(z_*\) is
+\[
+ \ell_*(s)=(1+c)s-c,\qquad c=h'(z_*)-1,\qquad 71/100<c<1 .
+\]
+The bounds on \(c\) follow by applying the increasing \(h'\) to the rational bracket. For \(s\geq2/3\), the edge slack at this tangent is
+\begin{equation}\label{eq:slackhigh}
+ \Delta_e=W_e-\ell_*(s)
+         =(3s-2)G_e-D(s),\qquad D(s)=(1-s)(s-c).
+\end{equation}
+
+\begin{lemma}\label{lem:discharge}
+The sum of \(\Delta_e\) over \(s_e\geq2/3\) is nonnegative. In fact, it is at least \((c-2/3)/2\) times the number of its negative terms.
+\end{lemma}
+
+\begin{proof}
+A negative term requires \(c<s<1\). If both \(p,q\leq2/3\), then with their sum fixed, \(pq\geq(2/3)(s-2/3)\). For \(s\geq71/100\),
+\[
+ 2(s-2/3)\geq(1-s)^2;
+\]
+the difference is increasing up to \(1\) and is \(77/30000>0\) at \(71/100\). It follows that
+\[
+ (3s-2)G_e\ \geq\
+ \frac{2(s-2/3)^2}{1-s}
+ \ \geq\ (1-s)(s-2/3)
+ \ \geq\ D(s),
+\]
+which is a contradiction. Hence exactly one endpoint has current \(p>2/3\); this endpoint is not the root. At that vertex \(v\), some other edge has positive outgoing current \(r\), since \(p<1\) and outgoing currents sum to one. Such an edge is internal: a second ground edge would have \(r=R_v\geq p>2/3\), while \(r\leq1-p<1/3\).
+
+For this other edge \(e'\), let \(s'\) be the sum of its two currents. Because \(r(1-r)\leq p(1-p)\), \eqref{eq:local} shows \(s'\geq s\). Also \(G_{e'}=R_v-r\geq p-r>1/3\). At \(x\geq c\) define \(C(x)=(3x-2)/3-D(x)\). It is increasing since \(C'(x)=2x-c>0\), and
+\[
+ C(x)-2D(x)=x-\tfrac23-3(1-x)(x-c)\ \geq\ c-\tfrac23
+ \qquad(c\leq x\leq1).
+\]
+The derivative of the expression on the right of the equality is \(6x-2-3c\geq3c-2>0\). Thus \(\Delta_{e'}\geq C(s')\geq2D(s)+c-2/3\). The negative edge costs at most \(D(s)\).
+
+Choose one such \(e'\) for each negative edge and charge its deficit to \(e'\). Each vertex originates at most one charge, since it has at most one incidence with current exceeding \(2/3\). Every receiving edge is positive, and receives at most two charges, one per endpoint. Its bound therefore pays the total assigned deficits, with at least \((c-2/3)/2\) left for each charge. Summing proves the assertion.
+\end{proof}
+
+For \(0<z\leq z_*\) let \(\ell_z(s)=h(z)+h'(z)(s-z)\). By convexity, \eqref{eq:slacklow} implies \(W_e\geq\ell_z(s_e)\) when \(s_e\leq2/3\). When \(s\geq2/3\), \(\ell_z(s)\leq\ell_*(s)\), since the derivative of the tangent value with respect to its point \(z\) is \(h''(z)(s-z)>0\). Thus Lemma~\ref{lem:discharge} and \eqref{eq:sum} imply for every such \(z\)
+\begin{equation}\label{eq:allliners}
+ \frac1n\sum_{v\ne\rho}R_v\ \geq\
+ h'(z)+\frac{m}{n}\bigl(h(z)-z h'(z)\bigr).
+\end{equation}
+The intercept \(h(z)-z h'(z)\) is negative, since \(h(0)=0\) and \(h\) is strictly convex.
+
+To identify the envelope, put \(\alpha_*=2/z_*\). For \(\alpha>2\),
+\(g(\alpha)=h(2/\alpha)/(2/\alpha)
+=\frac12(1/\alpha+1/(\alpha-2))\).
+Its tangent at \(2/z\) is exactly the right-hand side of \eqref{eq:allliners} with \(m/n\) replaced by \(\alpha/2\). In particular the tangent at \(\alpha_*\) passes through \((2,1)\). The function equal to this line on \([2,\alpha_*]\), and to \(g\) above \(\alpha_*\), is convex by tangency and lies below \(g\). Any admissible convex function lies below this line between the two endpoints and below \(g\) elsewhere. This is precisely \(f\). For \(\alpha\leq\alpha_*\) use \(z=z_*\), and for \(\alpha\geq\alpha_*\) use \(z=2/\alpha\) in \eqref{eq:allliners}. The intercept's sign allows the budget \(m\leq\alpha n/2\). Together with \eqref{eq:greengap} and the rooted/unrooted equivalence, this proves the lower bounds in Theorem~\ref{thm:main}.
+
+\section{Equality in the limiting bound}
+For \(\alpha>\alpha_*\), put \(z=2/\alpha<z_*\) and \(b_0=z/2=1/\alpha\). There is a constant \(K_\alpha>0\) such that, writing \(E(G)=\sum_v(R_G(v,\rho)-R_v)\geq0\),
+\begin{equation}\label{eq:fullgap}
+ n\bigl(B(G)-g(\alpha)\bigr)\ \geq\ E(G)+ K_\alpha\sum_e\bigl[(p-b_0)^2+(q-b_0)^2\bigr]
+ \qquad (m\leq \alpha n/2).
+\end{equation}
+To see this, on \(s\leq z_*\) use \(h''\geq1\) and \eqref{eq:slacklow}. The tangent difference controls \((s-z)^2/2\), and the coefficient of \((p-q)^2\) is at least \((2-3z_*)/[4(1-z_*)]>0\). The two squares together control \((p-b_0)^2+(q-b_0)^2\). On \(s\geq z_*\), the total slack relative to \(\ell_*\) is nonnegative: \eqref{eq:slacklow} covers \(z_*\leq s\leq2/3\), and Lemma~\ref{lem:discharge} covers the rest. The difference \(\ell_*(s)-\ell_z(s)\) is uniformly positive on \(s\geq z_*\) for fixed \(z<z_*\), and the two squared deviations are bounded. Summing these estimates, then using the budget and \eqref{eq:greengap}, proves \eqref{eq:fullgap}.
+
+By Cauchy--Schwarz at each nonroot vertex the sum of the squared outgoing deviations is at least
+\[
+ \frac{(1-d_v/\alpha)^2}{d_v}.
+\]
+For fixed noninteger \(\alpha\), the minimum of this expression over integers \(d_v\geq1\) is positive: none of the values is zero and the expression grows with \(d_v\) in the tail. Hence \(b(\alpha)>f(\alpha)\) above the contact for every noninteger \(\alpha\).
+
+For \(2<\alpha\leq\alpha_*\), suppose a sequence with \(n\to\infty\) and \(m\leq\alpha n/2\) has \(B(G)\to f(\alpha)\). All the following edge quantities use \(\ell_*\). By \eqref{eq:allliners}, \eqref{eq:greengap} and the nonnegative total slack, \(\sum_e\Delta_e=o(n)\). Lemma~\ref{lem:discharge} implies that there are \(o(n)\) negative edges. Their individual magnitudes are bounded by \(\max_{c\leq s\leq1}D(s)\); consequently
+\begin{equation}\label{eq:abs}
+ \sum_e |\Delta_e|=o(n).
+\end{equation}
+
+We claim all but \(o(n)\) edges with \(s\geq2/3\) have a nonroot leaf endpoint. First, if \(|\Delta_e|<10^{-4}\) and \(s\geq2/3\), then \(s>7/10\) and one endpoint has \(p>2/3\). For \(s\leq7/10\), \((1-s)(c-s)\geq3/1000\) already excludes weak slack. For \(7/10<s\leq71/100\) with \(p,q\leq2/3\), the same product bound as in Lemma~\ref{lem:discharge} gives \((3s-2)G_e\geq1/135\), while \(D(s)\leq0\). For \(71/100\leq s<1\) under this product bound,
+\[
+ \Delta_e\ \geq\ \frac{s-2/3}{1-s}
+        \bigl[2(s-2/3)-(1-s)^2\bigr]>10^{-4},
+\]
+by the rational bound at \(71/100\); and \(s=1,\ p,q\leq2/3\) is impossible. Now if the large-current endpoint of a weak-slack edge has degree at least two, choose another incidence with current \(r\leq1-p\), allowing \(r=0\). Again this edge is not a ground edge, it has \(G'\geq1/3\), and its current sum \(s'\geq s>7/10\) by \eqref{eq:local}. Its slack is at least \(C(s')\geq C(7/10)>1/30\), since \(C'(x)=2x-c>0\) also for \(x\geq7/10\). This is valid even if \(s'=1\) by \eqref{eq:slackhigh}. As before, at most two edges can choose the same companion. By \eqref{eq:abs} only \(o(n)\) companions have this much slack, proving the claim.
+
+Fix an integer \(M\geq2\). If one endpoint of an internal edge is a nonroot leaf, it sends current \(1\) across the edge and the neighbor sends \(0\) in its own experiment. Its slack is \(G_e=R_{\text{neighbor}}\). A neighbor of degree at most \(M\) has \(R_{\text{neighbor}}\geq1/M\), since the total cover conductance cannot exceed its degree. Thus only \(o(n)\) nonleaf vertices of degree at most \(M\) meet any high edge. On low edges the slack \eqref{eq:slacklow} plus the tangent difference is continuous in \(p,q\) on \(p,q\geq0,\ s\leq2/3\), and vanishes only at \(p=q=z_*/2\). By \eqref{eq:abs}, for every fixed tolerance all but \(o(n)\) low edges have both currents within that tolerance of \(z_*/2\). Since \(2/z_*\) is not an integer, choose the tolerance smaller than \(\min_{2\leq d\leq M}|1/d-z_*/2|\). Then a vertex of degree \(2,\ldots,M\) cannot have all its outgoing currents good, as their mean is \(1/d\). We conclude there are only \(o(n)\) nonleaf vertices of degree at most \(M\). The rest make up at most \(\alpha/M\) of all vertices since the degree sum is at most \(\alpha n\). Letting \(M\to\infty\), all but \(o(n)\) vertices are leaves. Each has rooted resistance at least \(1\), contradicting \(B(G)\to f(\alpha)<1\).
+
+Finally the rooted star attains \(f(2)=1\), and the integer upper bound of \cite[Cor.~11]{jw} gives \(b(d)\leq g(d)=f(d)\) at \(d\geq4\). This completes Theorem~\ref{thm:main}.
+
+\section{Local structure at integer average degree}
+\begin{corollary}\label{cor:local}
+Fix an integer \(d\geq4\). For any sequence of unrooted graphs with \(n\) vertices, at most \(dn/2\) edges, and \(A'(G)\to2g(d)\), the radius-\(r\) neighborhood of a uniformly chosen vertex agrees with that of the infinite \(d\)-regular tree with probability tending to \(1\), for every fixed \(r\).
+\end{corollary}
+
+\begin{proof}
+First allow rooted graphs with \(m\leq dn/2+o(n)\) and \(B(G)\to g(d)\). The proof of \eqref{eq:fullgap} permits an added \(-o(n)\) on the right, since one uses the affine tangent with this actual edge count. Hence both \(E(G)\) and the sum of squared deviations are \(o(n)\). Each root incidence contributes a deviation \((0-1/d)^2\) at its root endpoint, so the number of edges to the root is \(o(n)\). Each vertex of degree \(j\ne d\) contributes at least \((1-j/d)^2/j\), which is at least \(j/[d^2(d+1)^2]\) for integers \(j\ne d\). The total number of stubs incident to wrong-degree vertices is therefore \(o(n)\). At a fixed radius \(r\), the union of neighborhoods of these exceptional vertices or grounded half-edges is \(o(n)\), by expanding from their \(o(n)\) stubs through degree-\(d\) vertices.
+
+For any remaining vertex whose radius-\(r\) ball contains a cycle, a breadth-first tree and a nontree edge give a labeled closed base walk from that vertex of length at most \(2r+1\) which does not close in the tree cover. This includes parallel-edge cycles, since the labels are distinct. Its Green-series weight, including the leading inverse degree, is at least \(d^{-(2r+2)}\). By the comparison in \eqref{eq:greengap}, this is a lower bound on that vertex's contribution to \(E(G)\). Hence only \(o(n)\) such balls contain cycles. Away from the indicated exceptions the full degree and absence of cycles give the \(d\)-regular tree ball.
+
+For the unrooted sequence, add a root joined by \(s_n\) edges as in \cite[Thm.~2]{jw}, with \(s_n\to\infty\) and \(s_n=o(n)\). The resulting \(B(G)\leq A'(G)/2+o(1)\); \eqref{eq:allliners} gives the reverse lower bound \(g(d)-o(1)\). The rooted argument applies, and removing the added root does not affect the balls away from its incident edges.
+\end{proof}
+
+The local conclusion is necessary, not sufficient: a global bottleneck can change the mean while leaving fixed-radius neighborhoods unchanged for most vertices. In the electrical interpretation, each \(R_G(u,v)\) is the dissipation at that terminal pair under one ampere; the bound is therefore a statement about the average over terminal pairs at a fixed wire-count budget. It does not bound the worst pair, individual edge current, or a design with geometric routing constraints.
+
+\paragraph{Acknowledgment.} ChatGPT was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{jw} J. R. Johnson and M. Walters, Optimal resistor networks, \emph{Mathematika} 70 (2024), no.~4, e12278. \href{https://doi.org/10.1112/mtk.12278}{doi:10.1112/mtk.12278}. \href{https://arxiv.org/abs/2206.08095}{arXiv:2206.08095}.
+\end{thebibliography}
+\end{document}

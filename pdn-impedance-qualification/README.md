@@ -2,6 +2,8 @@
 
 [Paper and proof](PDN.pdf) · [LaTeX](PDN.tex)
 
+[Try the offline PDN Qualification Workbench](workbench/) to run the modeled damping decision, inspect its certificate or witness, and see how an unresolved case differs from a failure.
+
 The decision is whether a declared passive circuit stays below an impedance mask across a frequency band and a component tolerance box. This is **a model-level impedance check, not a PCB measurement, a component recommendation, or transient-voltage signoff**.
 
 On the source project's small PCB coupon and existing **50 mΩ / 100 kHz–30 MHz** model mask:

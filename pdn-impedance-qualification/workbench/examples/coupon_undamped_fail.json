@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "omega_megarad_s": [
+    "0.628",
+    "188.5"
+  ],
+  "mask_milliohm": "50",
+  "plane_cap_nf": [
+    "0.119",
+    "0.121"
+  ],
+  "feed_rl": {
+    "r_milliohm": "10",
+    "l_nh": "2"
+  },
+  "sites": [
+    {
+      "series_rl": {
+        "r_milliohm": "0",
+        "l_nh": [
+          "0.130",
+          "0.133"
+        ]
+      },
+      "capacitors": [
+        {
+          "r_milliohm": [
+            "9.6",
+            "12"
+          ],
+          "l_nh": "0.85",
+          "c_nf": [
+            "900",
+            "1100"
+          ]
+        },
+        {
+          "r_milliohm": [
+            "9.6",
+            "12"
+          ],
+          "l_nh": "0.85",
+          "c_nf": [
+            "900",
+            "1100"
+          ]
+        },
+        {
+          "r_milliohm": [
+            "9.6",
+            "12"
+          ],
+          "l_nh": "0.85",
+          "c_nf": [
+            "900",
+            "1100"
+          ]
+        }
+      ]
+    },
+    {
+      "series_rl": {
+        "r_milliohm": "0",
+        "l_nh": [
+          "0.184",
+          "0.187"
+        ]
+      },
+      "capacitors": [
+        {
+          "r_milliohm": [
+            "24",
+            "30"
+          ],
+          "l_nh": "0.68",
+          "c_nf": [
+            "90",
+            "110"
+          ]
+        }
+      ]
+    }
+  ],
+  "witness": {
+    "omega_megarad_s": "11.939617",
+    "plane_cap_nf": "0.1195315355295",
+    "feed_rl": {
+      "r_milliohm": "10",
+      "l_nh": "2"
+    },
+    "sites": [
+      {
+        "series_rl": {
+          "r_milliohm": "0",
+          "l_nh": "0.13133657384"
+        },
+        "capacitors": [
+          {
+            "r_milliohm": "9.6",
+            "l_nh": "0.85",
+            "c_nf": "900"
+          },
+          {
+            "r_milliohm": "9.6",
+            "l_nh": "0.85",
+            "c_nf": "900"
+          },
+          {
+            "r_milliohm": "9.6",
+            "l_nh": "0.85",
+            "c_nf": "900"
+          }
+        ]
+      },
+      {
+        "series_rl": {
+          "r_milliohm": "0",
+          "l_nh": "0.185079913644"
+        },
+        "capacitors": [
+          {
+            "r_milliohm": "24",
+            "l_nh": "0.68",
+            "c_nf": "90"
+          }
+        ]
+      }
+    ]
+  }
+}

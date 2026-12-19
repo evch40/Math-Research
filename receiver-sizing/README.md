@@ -4,6 +4,8 @@
 
 A high-reliability receiver can pass whole-feed failover yet run out of memory when only part of one feed is missing. For a fixed paired recording, a finite-rate in-order service stage, fixed per-record storage, and no recovery or skipping, we prove that a worst case over arbitrary omissions on one feed is witnessed by omitting **at most one physical datagram**. That is a property of the model, not an assumption that outages last one datagram. The paper gives exact peak-memory and minimum-rate algorithms, including when the two feeds group records into different datagrams.
 
+[Run the offline Receiver Sizing Workbench](workbench/) to try the design decision on generated inputs, check memory and service constraints, and replay an attaining witness without a capture file.
+
 ## What changes a design decision?
 
 At 1 Gbit/s of modeled logical-message processing and a 64 KiB dedicated payload budget per lane, the ten-minute six-lane historical sample gives:

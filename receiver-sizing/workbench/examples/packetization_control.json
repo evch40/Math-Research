@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "memory_bytes": [1000,1000,1000],
+  "service_work_bytes": [1000,1000,1000],
+  "feed_a": [
+    {"first":0,"stop":2,"arrival_ns":0},
+    {"first":2,"stop":3,"arrival_ns":40000}
+  ],
+  "feed_b": [
+    {"first":0,"stop":1,"arrival_ns":80000},
+    {"first":1,"stop":2,"arrival_ns":800000},
+    {"first":2,"stop":3,"arrival_ns":808000}
+  ],
+  "serializer_mbit_s": "1000",
+  "ram_budget_bytes": 2000,
+  "completion_deadline_ns": null
+}

@@ -1,0 +1,146 @@
+{
+  "default": {
+    "scope": "numerical model regression; not an equipment compliance verdict",
+    "step63_ms": {
+      "A: printed": 1.42443549248027,
+      "B: printed control": 0.9896884779258632,
+      "C/D: printed control": 0.9926282725128233,
+      "A: fitted model": 44.99999999999999
+    },
+    "A_fit_SfC_ms": 15.248851198746218,
+    "periodic_pulse": {
+      "tuning_hz": 79500,
+      "refined": false,
+      "rates_hz": [
+        1,
+        10,
+        25
+      ],
+      "omitted_sampled_spectral_coefficient_sum_V": [
+        9.407160114190582e-09,
+        9.378964380110552e-09,
+        9.332138855536537e-09
+      ],
+      "A_printed": {
+        "meter_model_peak_V": [
+          0.0011919071255965183,
+          0.0020773118505434725,
+          0.002296259392178767
+        ],
+        "output_dB_relative_to_25_Hz": [
+          -5.6955705908041026,
+          -0.8703849403386903,
+          0.0
+        ]
+      },
+      "A_fitted": {
+        "meter_model_peak_V": [
+          0.00015411540816082678,
+          0.0006826628021761488,
+          0.0010642812549096878
+        ],
+        "output_dB_relative_to_25_Hz": [
+          -16.784207044322287,
+          -3.8570034787629472,
+          0.0
+        ]
+      }
+    }
+  },
+  "same-center-refined": {
+    "scope": "numerical model regression; not an equipment compliance verdict",
+    "step63_ms": {
+      "A: printed": 1.42443549248027,
+      "B: printed control": 0.9896884779258632,
+      "C/D: printed control": 0.9926282725128233,
+      "A: fitted model": 44.99999999999999
+    },
+    "A_fit_SfC_ms": 15.248851198746218,
+    "periodic_pulse": {
+      "tuning_hz": 79500,
+      "refined": true,
+      "rates_hz": [
+        1,
+        10,
+        25
+      ],
+      "omitted_sampled_spectral_coefficient_sum_V": [
+        1.6722414014711577e-09,
+        1.6694173668946741e-09,
+        1.6647200662194522e-09
+      ],
+      "A_printed": {
+        "meter_model_peak_V": [
+          0.001191907138305193,
+          0.002077312364820718,
+          0.0022962600223867323
+        ],
+        "output_dB_relative_to_25_Hz": [
+          -5.695572882031534,
+          -0.8703851738256502,
+          0.0
+        ]
+      },
+      "A_fitted": {
+        "meter_model_peak_V": [
+          0.00015411546015329418,
+          0.0006826632788924806,
+          0.0010642808946359236
+        ],
+        "output_dB_relative_to_25_Hz": [
+          -16.78420117375283,
+          -3.8569944729512713,
+          0.0
+        ]
+      }
+    }
+  },
+  "refined": {
+    "scope": "numerical model regression; not an equipment compliance verdict",
+    "step63_ms": {
+      "A: printed": 1.42443549248027,
+      "B: printed control": 0.9896884779258632,
+      "C/D: printed control": 0.9926282725128233,
+      "A: fitted model": 44.99999999999999
+    },
+    "A_fit_SfC_ms": 15.248851198746218,
+    "periodic_pulse": {
+      "tuning_hz": 75000,
+      "refined": true,
+      "rates_hz": [
+        1,
+        10,
+        25
+      ],
+      "omitted_sampled_spectral_coefficient_sum_V": [
+        1.6809416583478508e-09,
+        1.6781026095004527e-09,
+        1.6733803350093087e-09
+      ],
+      "A_printed": {
+        "meter_model_peak_V": [
+          0.0011982307192873775,
+          0.0020883343879103495,
+          0.0023084437639452975
+        ],
+        "output_dB_relative_to_25_Hz": [
+          -5.695576993271274,
+          -0.8703851846986701,
+          0.0
+        ]
+      },
+      "A_fitted": {
+        "meter_model_peak_V": [
+          0.00015493317711231624,
+          0.0006862854466840738,
+          0.0010699278898781768
+        ],
+        "output_dB_relative_to_25_Hz": [
+          -16.78420163380145,
+          -3.8569943815046184,
+          0.0
+        ]
+      }
+    }
+  }
+}

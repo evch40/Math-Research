@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\ms}{\,\mathrm{ms}}
+\title{Reproducing the Band A Quasi-Peak\\Charge-Time Example in CISPR 16-1-1}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Band A worked parameter on p.\,48 of CISPR 16-1-1:2019
+does not reproduce the specified \(45\ms\) capacitor rise when
+substituted directly in its analogue detector equation (A.11).
+A rational bound gives a rise time under \(7.43\ms\), independently of a solver.
+Quadrature gives \(1.42444\ms\); the printed Band B and C/D examples
+give \(0.98969\ms\) and \(0.99263\ms\) against their \(1\ms\) targets.
+Fitting only the Band A rise time in the same equation shifts
+the modeled \(1\) and \(10\) Hz pulse responses
+relative to \(25\) Hz by \(11.09\) and \(2.99\) dB on
+separately published alternative input waveforms.
+The finding concerns direct numerical reproduction of one worked
+example, not an official amendment, a calibration, or equipment compliance.
+\end{abstract}
+
+\section{The electrical step test}
+CISPR 16-1-1:2019, \S3.3 and Annex A.3.1, describes the electrical
+charge time of the detector for a step in intermediate-frequency
+(IF) amplitude, before the effect of the separate indicating instrument
+\cite{iec,annex}. Normalize the applied IF envelope to \(1\) and
+the initially discharged detector voltage to \(u(0)=0\).
+For \(0\le u\le 1\), rewriting (A.11) gives
+\[
+ \dot u=c\,g(u)-bu,\qquad
+ g(u)=\int_0^{\pi/2}(\cos\theta-u)_+\,d\theta,\qquad
+ b=1/T_D,\quad c=1/(\pi S_f C).
+\]
+Here \(T_D\) is the electrical discharge time, \(S_f\) is the
+resistance in the charging circuit, and \(C\) is the detector
+capacitance. The strictly decreasing right-hand side has a unique
+zero \(z\) in \((0,1)\). The rise-time target is \(0.63z\), not
+\(0.63\) of the applied input and not the output of the display lag.
+
+For Band A the printed product \(2.81S_f C=1\ms\) and \(T_D=500\ms\)
+give \(c=2810/\pi\), \(b=2\), in inverse seconds. If \(u\le 63/100\)
+and \(0\le\theta\le1/2\), then \(\cos\theta\ge1-\theta^2/2\ge7/8\),
+so \(g(u)\ge49/400\). Consequently \(\pi<4\) gives
+\[
+ \dot u>\frac{2810}{4}\frac{49}{400}-2\frac{63}{100}
+       =\frac{67837}{800}
+ \quad\Longrightarrow\quad
+ t_{63}<\frac{504}{67837}\ \mathrm{s}<7.43\ms.
+\]
+This contradicts the \(45\ms\) result for the printed worked
+example under direct substitution. Filter design, display dynamics,
+sample rate, and pulse normalization do not enter this step bound.
+
+Numerical quadrature of
+\(\int_0^{0.63z}[c\,g(u)-bu]^{-1}du\) gives \(1.42443549\ms\)
+for Band A. Applying the same quadrature to the printed B and C/D
+values gives the near-\(1\ms\) controls in the abstract.
+Solving the equation for a \(45\ms\) rise with \(T_D=500\ms\)
+instead gives \(S_f C=15.24885120\ms\) (\(c=20.8743519\ \mathrm{s}^{-1}\)).
+This is a \emph{model fit} to the published step definition,
+not a proposed wording change. For fixed \(b>0\) the fit is unique:
+set \(w=u/z\) so the normalized rise has
+\(\dot w=b[g(zw)/g(z)-w]\).
+For \(0<w<1\), \(g(zw)/g(z)\) increases with \(z\), because
+\(-xg'(x)/g(x)\) increases on \((0,1)\).\footnote{Write
+\(x=\cos\theta\). This elasticity equals \(h/(1-h)\) with
+\(h=\theta\cot\theta\). Since \(\sin\theta\cos\theta<\theta\)
+for \(0<\theta<\pi/2\), \(h\) decreases with \(\theta\) and hence
+increases with \(x\).}
+The equilibrium \(z\) increases with \(c\), so the time to \(w=0.63\)
+strictly decreases with \(c\).
+
+\section{A periodic pulse replay}
+Both detector variants used the same complete \(1\), \(10\), and
+\(25\) Hz input periods from the CC BY 4.0 Azp\'urua--Hudli\v{c}ka
+release \cite{data}. These are simulated alternatives for the
+fourth-edition pulse tests, not standard-issued vectors or reference
+receiver readings. We kept all native \(3\) MHz samples in each
+period (including its nonzero endpoints) and extended them periodically,
+with the documented open-circuit voltage halved for an ideal matched
+\(50\,\Omega\) load. The main tune point was \(79.5\) kHz, an integer
+multiple of all three repetition rates. For \(B_6=200\) Hz, the unit
+center-gain complex IF model used
+\[
+ H(s)=\left[\frac{2\omega^2}{(s+\omega)^2+\omega^2}\right]^2,
+ \qquad \omega=\pi B_6/\sqrt{2}.
+\]
+This causal transfer represents the coupled-stage impulse shape
+described in Annex A. The drive is the magnitude of the filtered
+positive-frequency envelope: for a matched real on-tune sine
+of peak \(A\), the analytic-envelope normalization gives peak \(A\).
+The two display lags each have a \(160\ms\) time constant.
+The detector state was solved from its single-period return map and
+the meter states from their linear periodic equations. Each reported
+response is the numerically estimated maximum of the resulting meter
+trajectory in one period. The program filters a periodic Fourier series
+(retaining offsets through \(4.5\) kHz by default, or \(8\) kHz in the
+refined run) and interpolates the sampled envelope with a periodic spline.
+
+With the printed product the meter peaks at \(1\) and \(10\) Hz
+are respectively \(-5.696\) and \(-0.870\) dB relative to \(25\) Hz.
+With the step-fitted coefficient they are \(-16.784\) and
+\(-3.857\) dB. Signs here are fixed-input \emph{output} differences;
+a historical equal-indication \emph{input} adjustment uses the
+opposite sign. The printed model is outside both corresponding
+historical tolerance bands; the step-fitted model is inside both
+\cite{historical,cmi}. This comparison does not assert the numerical
+contents of the fifth-edition Table 6. It is a model regression,
+not a qualification against that table. A separate implementation at
+\(75\) kHz reproduced the reported relative differences within
+\(0.001\) dB; that is a numerical cross-check, not an uncertainty
+certificate. The accompanying program also supports a refined
+sample grid and smaller solver steps.
+
+\section{Scope and use}
+Modeling quasi-peak receivers and using alternative pulse stimuli
+are established \cite{cmi,azpurua,lodetti}; step-based circuit tuning itself
+is also established \cite{tigga}. Our narrower contribution
+is the solver-independent step contradiction and the controlled test
+of its effect on repeated-pulse predictions. The \(2017\) CMI-hosted
+training slides already carry the same worked values \cite{cmi};
+the note is not the first report of those values. For someone
+implementing this specific model, the \(63\%\) electrical step test
+is a regression check to perform before relying on the printed example
+for periodic predictions. The step fit does not identify the reason for
+the printed discrepancy, validate other IF architectures, replace
+pulse-generator characterization, or substitute for traceable
+receiver calibration. No physical receiver was measured for this note.
+
+\paragraph{Acknowledgment.} ChatGPT was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{iec} IEC, \href{https://webstore.iec.ch/en/publication/60774}{CISPR 16-1-1:2019}, ed.\ 5, \S3.3, \S5.2, and Annex A.
+\bibitem{annex} IEC, CISPR 16-1-1:2019, printed pp.\ 47--48, Eq.\ (A.11) and the Band A worked parameters, in the \href{https://www.normsplash.com/Samples/AS/195198363/AS-CISPR-16.1.1-2020-en-2.pdf}{public preview of the Australian adoption}.
+\bibitem{data} M.\ A.\ Azp\'urua and M.\ Hudli\v{c}ka, \href{https://doi.org/10.5281/zenodo.17779465}{Alternative waveforms for calibration of EMI receivers according to CISPR 16-1-1 ed.\ 4}, Zenodo, 2025.
+\bibitem{historical} IEC, CISPR 16-1-1:2003, \S4.4.2, Table~3 (historical reference), \href{https://www.iteh.us/catalog/standards/clc/926585d3-1b0f-4dd4-adec-994da97a81ee/en-55016-1-1-2004}{EN adoption preview}.
+\bibitem{cmi} M.\ Hudli\v{c}ka, \href{https://rfmw.cmi.gov.cz/documents/meetings/pulse/03_Cal_Meas_Receivers_QP.pdf}{Calibration of measuring receivers with quasi-peak detectors}, CMI-hosted pulse calibration workshop, 2017, slides 13--15 and 31.
+\bibitem{azpurua} M.\ A.\ Azp\'urua, M.\ Pous, and F.\ Silva, alternative calibration waveform design and experimental comparisons, \emph{IEEE Trans.\ Electromagn.\ Compat.}, 2020, \href{https://doi.org/10.1109/TEMC.2019.2923813}{doi:10.1109/TEMC.2019.2923813}.
+\bibitem{tigga} C.\ Tigga, \href{https://www.diva-portal.org/smash/get/diva2%3A784801/FULLTEXT01.pdf}{Modelling of Measurement Equipment for High Frequency Electromagnetic Fields}, University of G\"avle, \S\S4.4 and 5.6.
+\bibitem{lodetti} S.\ Lodetti et al., comparison of digital quasi-peak implementations, \emph{Electric Power Systems Research}, 2023, \href{https://doi.org/10.1016/j.epsr.2022.109011}{doi:10.1016/j.epsr.2022.109011}.
+\end{thebibliography}
+\end{document}
+

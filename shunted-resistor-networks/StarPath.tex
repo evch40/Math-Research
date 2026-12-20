@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[left=1in,right=1in,top=.86in,bottom=.90in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\pdfmapfile{+lm.map}
+\hypersetup{pdftitle={The star--path transition in uniformly shunted resistor networks},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\val}{f_\mu}
+\title{\vspace{-1.1em}The star--path transition in uniformly shunted\\resistor networks}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For connected unit-resistance networks with \(n+o(n)\) links and a shunt conductance \(\mu>0\) at every vertex, the sharp limiting mean driving-point resistance is \(1/(1+\mu)\) below \(\mu=1/2\) (stars) and \(1/\sqrt{\mu(\mu+4)}\) above it (paths). We characterize all near-minimizers in both regimes and at the crossing. At the crossing, deleting \(o(n)\) links must suffice to leave disjoint stars and paths. A nonnegative defect that telescopes under leaf elimination gives the finite lower bound.
+\end{abstract}
+
+\section{Model and statement}
+Let \(G\) be a finite undirected, loopless connected graph; parallel links, if present, have multiplicity and each counts toward the link budget. With unit links and a shunt of conductance \(\mu>0\) from every vertex to an ideal common reference, the nodal matrix is \(L_G+\mu I\). Its inverse diagonal at \(v\) is the voltage when one unit of current enters at \(v\) and returns through the reference. Thus
+\[
+ F_\mu(G)=\frac1n\tr (L_G+\mu I)^{-1}
+\]
+is the mean voltage in these \(n\) separate unit-current tests. For link resistance \(R_0\), shunt resistance \(R_0/\mu\), and test current \(I_0\), the mean driving-point voltage and mean power are \(I_0R_0 F_\mu(G)\) and \(I_0^2R_0 F_\mu(G)\). This is a mean over source vertices, not a pair-resistance mean or a worst-port criterion. Uniformly grounded Laplacians are standard in circuit models \cite{db}; the same trace times \(\mu\) counts roots in expectation in a corresponding random rooted forest \cite{forest}.
+
+\begin{theorem}\label{thm:main}
+Put
+\[
+ \val=\min\left\{\frac{1}{1+\mu},\frac{1}{\sqrt{\mu(\mu+4)}}\right\}.
+\]
+For each fixed \(\mu>0\), every connected graph with \(n\) vertices and \(m\) links satisfies
+\begin{equation}\label{eq:main}
+ F_\mu(G)\ \ge\ \val-\frac{m-n+1}{\mu n}.
+\end{equation}
+If \(n\to\infty\) and \(m=n+o(n)\), this lower bound is asymptotically sharp. A sequence in this regime satisfies \(F_\mu(G)\to\val\) if and only if the corresponding condition holds:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \(0<\mu<1/2\): all but \(o(n)\) vertices have degree one;
+\item \(\mu>1/2\): all but \(o(n)\) vertices have degree two;
+\item \(\mu=1/2\): deleting \(o(n)\) links leaves a disjoint union of stars and paths (including singleton components).
+\end{itemize}
+\end{theorem}
+The crossing is asymptotic; we do not assert these are exact finite-order optimizers at each \(\mu\). The degree-two regime in the theorem refers to a connected graph with mean degree tending to two, with no bound on individual degrees.
+
+\paragraph{Relation to matching results.}
+Andriantiana, Razanajatovo Misanantenaina, and Wagner \cite[Theorem 6.1]{matching} show that among equal-order trees the path maximizes the weighted mean size of a matching when the activity \(a\) is in \((0,1]\), with a matching of \(j\) edges given weight \(a^j\). This already implies that the path minimizes \(F_\mu\) over finite trees for \(\mu\ge1\). Indeed, the subdivision \(S(T)\), obtained by inserting one vertex on each link of \(T\), is a tree. Its adjacency matrix has off-diagonal blocks given by the unsigned vertex-edge incidence matrix and its transpose. The product of that matrix and its transpose is the signless Laplacian of \(T\), similar to \(L_T\) by bipartiteness. Since the matching and adjacency characteristic polynomials agree on a tree, its matching partition function is
+\[
+ Z_{S(T)}(a)=\prod_{j=1}^n(1+a\lambda_j),\qquad
+ \left.\frac{aZ_{S(T)}'(a)}{Z_{S(T)}(a)}\right|_{a=1/\mu}
+ = n-\mu\tr(L_T+\mu I)^{-1},
+\]
+where the \(\lambda_j\) are the Laplacian eigenvalues. The subdivision of a path is a path. The same result gives the limiting value for connected graphs with \(n+o(n)\) links when \(\mu\ge1\), by the rank bound below. The activity corresponding to the transition is \(a=2\), outside the stated weighted range. Our result concerns this transition and the near-optimal structures on both sides and at the crossing.
+
+\section{A positive defect for rooted trees}
+For a tree \(T\), choose a root \(r\) and let \(P_T=L_T+e_r e_r^\top\), which adds one extra unit shunt at \(r\). This extra shunt is a proof device, not a change to the optimization model. Orient the tree from \(r\) toward its descendants. For a vertex \(v\), write \(a_v\) for its scalar pivot when descendants are eliminated first in \(P_T+\mu I\). Every vertex has a unit diagonal contribution for its parent link, including the root with its extra shunt. Since each child is attached by a single unit link, Schur elimination and differentiation give, with \(i\) ranging over children,
+\begin{equation}\label{eq:rec}
+ a_v=A+\sum_i s_i,\qquad b_v=\frac{\mathrm d a_v}{\mathrm d\mu}=1+\sum_i z_i,
+ \qquad s_v=1-\frac1{a_v},\quad z_v=\frac{b_v}{a_v^2},\quad A=1+\mu.
+\end{equation}
+In particular \(a_v\ge A\), \(0<s_v<1\), and \(b_v\ge1\). The determinant is the product of the pivots, so its logarithmic derivative gives
+\begin{equation}\label{eq:trace}
+ \tr(P_T+\mu I)^{-1}=\sum_{v\in T}\frac{b_v}{a_v}.
+\end{equation}
+
+\begin{lemma}\label{lem:pos}
+For \(\mu\ge1/2\) and every rooted tree, \(\tr(P_T+\mu I)^{-1}\ge n/\sqrt{\mu(\mu+4)}\).
+\end{lemma}
+\begin{proof}
+Let \(t>1\) solve \(t+t^{-1}=\mu+2\), and set
+\[
+ c=\frac{1}{t-t^{-1}},\qquad k=t-1,\qquad \beta=\frac{tc}{k},\qquad
+ w_v=\beta s_v-z_v,\qquad d_v=\frac{w_v}{k+s_v}.
+\]
+Here \(c=1/\sqrt{\mu(\mu+4)}\) and \(t\ge2\). At each vertex put \(S=\sum_i s_i\). If the children have \(w_i\ge0\), then \(b_v\le1+\beta S\). The identities and inequalities
+\[
+ \beta A(A-1)=\frac{t^2-t+1}{t+1}\ \ge\ 1,\qquad
+ \beta(A+S)(A+S-1)\ \ge\ 1+\beta S
+\]
+imply \(b_v\le\beta a_v(a_v-1)\), or \(w_v\ge0\). This also covers the leaf case, so \(w_v,d_v\ge0\) everywhere.
+
+We use the exact local identity
+\begin{equation}\label{eq:tel}
+ \frac{b_v}{a_v}-c-d_v=-\frac{\sum_i w_i}{k+S}.
+\end{equation}
+For verification, \(d_v=\beta-(tc+z_v)/(t-1/a_v)\), and
+\[
+ \frac{b_v}{a_v}-c+\frac{tc+z_v}{t-1/a_v}
+ =\frac{b_v+c/t}{k+S}
+ =\frac{tc+\sum_i z_i}{k+S}.
+\]
+The equalities use \(ta_v-1=t(k+S)\) and \(tc=1+c/t\). Subtracting \(\beta\) proves \eqref{eq:tel}.
+
+Summing \eqref{eq:tel} and using the edge-once correspondence between children and nonroot vertices yields
+\begin{equation}\label{eq:sum}
+ \tr(P_T+\mu I)^{-1}-cn
+ =d_r+\sum_v\sum_{i\text{ child of }v} w_i
+ \left(\frac1{k+s_i}-\frac1{k+\sum_{j\text{ child of }v}s_j}\right).
+\end{equation}
+Every summand is nonnegative because \(S\ge s_i\).
+\end{proof}
+
+\section{Small shunts, the link budget, and sharpness}
+The same finite bound at the crossing proves the other side. For a nonnegative eigenvalue \(\lambda\) of \(P_T\), let
+\[
+ q(\lambda)=\frac{\lambda+1/2}{\lambda+\mu}.
+\]
+For \(0<\mu<1/2\) we have the exact scalar decomposition
+\[
+ \frac{1-\lambda}{\lambda+\mu}
+ =q(1)\frac{1-\lambda}{\lambda+1/2}
+  +\frac{1/2-\mu}{1+\mu}\,
+       \frac{(\lambda-1)^2}{(\lambda+\mu)(\lambda+1/2)}.
+\]
+Summing and using Lemma~\ref{lem:pos} at \(1/2\) yields
+\begin{equation}\label{eq:star}
+ \tr(P_T+\mu I)^{-1}-\frac{n}{1+\mu}\ \ge\
+ \frac{1/2-\mu}{(1+\mu)^2}
+ \sum_{\lambda\in\operatorname{spec}P_T}
+ \frac{(\lambda-1)^2}{(\lambda+\mu)(\lambda+1/2)},
+\end{equation}
+with eigenvalues repeated by multiplicity. Both positive lower bounds therefore hold in their respective intervals on \(P_T+\mu I\). Removing the extra shunt increases the trace. The path and star formulae cross exactly at \(1/2\).
+
+For a positive definite \(M\ge\mu I\), adding a unit link, or an extra unit shunt, has the form \(M\mapsto M+uu^\top\). The difference between the two inverses is positive semidefinite of rank at most one and bounded above by \(M^{-1}\), so its trace is at most \(1/\mu\). This remains true link by link when deleting a set of links in reverse order. Deleting \(m-n+1\) surplus links leaves a spanning tree, which proves \eqref{eq:main}. In particular adding or deleting \(o(n)\) links changes \(F_\mu\) by \(o(1)\), even if this disconnects a graph.
+
+For \(n\ge2\) the star has eigenvalues \(0,1\) (multiplicity \(n-2\)), and \(n\), so its normalized trace tends to \(1/(1+\mu)\). The path has eigenvalues \(2-2\cos(\pi j/n)\) for \(0\le j<n\), and its limit is
+\[
+ \frac{1}{\pi}\int_0^\pi\frac{\mathrm dx}{\mu+2-2\cos x}
+   =\frac{1}{\sqrt{\mu(\mu+4)}}.
+\]
+For instance, the integral follows by substituting \(\tan(x/2)\). The displayed spectra follow by using the constant vector and the leaf contrasts for the star, and the cosine vectors \(\big(\cos(\pi j(v-1/2)/n)\big)_{v=1}^n\) for the path. For either family the error in the unnormalized trace from \(n\) times its limit is bounded in \(n\), since the star formula is explicit and the path sum is a Riemann sum of a monotone function. This includes singleton components after enlarging the bound. Both families have \(n-1\) links. For any prescribed feasible link count \(m=n+o(n)\), add \(m-n+1\) links to either family; the limit is unchanged.
+
+\section{Structure near equality}
+The rank bound permits using a spanning tree and an extra root shunt with normalized error \(o(1)\). A change of \(o(n)\) links changes the degrees of at most \(o(n)\) vertices. We first prove the structural conditions for trees.
+
+\paragraph{Below the crossing.}
+Choose the larger bipartite color class among nonleaf vertices. This gives an independent set of size at least half the nonleaf count, and the principal compression of \(P_T\) there has diagonal at least two. By the min--max principle, at least that many eigenvalues of \(P_T\) are \(\ge2\). Each contributes at least \(1/[(2+\mu)(2+1/2)]\) to the sum in \eqref{eq:star}, because \((\lambda-1)/(\lambda+\gamma)\) increases for \(\lambda\ge1\) and \(\gamma>0\). Thus near-equality forces all but \(o(n)\) vertices to be leaves. Conversely, leaves in a tree of order \(\ge3\) are independent. Vectors supported on the leaves, with sum zero among leaves attached to each nonleaf, are eigenvectors of \(L_T\) with eigenvalue one. They have dimension at least the leaf count minus the nonleaf count. If all but \(o(n)\) vertices are leaves, this is \(n-o(n)\), and the remaining inverse eigenvalues are bounded by \(1/\mu\). This proves sufficiency.
+
+\paragraph{Above the crossing.}
+For fixed \(\mu\ge1/2\), \(s_v\ge(A-1)/A>0\), \(w_v\le\beta\), and \(d_r\) is bounded. The proof of Lemma~\ref{lem:pos} gives
+\[
+ w_v\ \ge\ \frac{\beta A(A-1)-1+2\beta(A-1)S+\beta S^2}{(A+S)^2}.
+\]
+For \(\mu>1/2\) this has a positive lower bound for all \(S\ge0\), by continuity and its positive limit at infinity. For \(\mu=1/2\) it has a positive lower bound on \(S\ge (A-1)/A\), and leaves have \(w_v=0\) exactly. If the parent of \(i\) has \(j\ge2\) children, then the coefficient of \(w_i\) in \eqref{eq:sum} is at least
+\[
+ \frac{(j-1)(A-1)/A}{(k+1)(k+j)}\ \ge\
+ \frac{(A-1)/A}{(k+1)(k+2)}.
+\]
+The coefficient vanishes for a parent with one child, and all coefficients are bounded above. Above the crossing, near-equality holds exactly when \(o(n)\) children have parents with at least two children. The number of leaves of a rooted tree is \(1+\sum_v (j_v-1)_+\), where \(j_v\) is the number of children. Since \(j_v-1\le j_v\le 2(j_v-1)\) when \(j_v\ge2\), this condition is equivalent to \(o(n)\) rooted leaves. Rooted and unrooted leaf counts differ by at most one, and in a tree of order \(\ge2\) the number of vertices of degree at least three is at most the leaf count minus two. This proves the stated degree-two criterion in both directions.
+
+\paragraph{At the crossing.}
+By the same coefficient bounds, near-equality holds exactly when the number \(C\) of edges from a parent with at least two children to a child that is not a leaf is \(o(n)\). To express this without a root, take a root that is an original leaf, and let \(K\) be the tree induced by the nonleaves, with the induced orientation. Write \(B\) for the number of edges in \(K\) having an endpoint of degree at least three in \(T\). We have \(C\le B\) and \(B\le3C+1\): the latter follows because each edge counted in \(B\) is either counted in \(C\) or enters a branch vertex of \(T\). A branch vertex with a child in \(K\) supplies at least one edge to \(C\); all other branch vertices are leaves of rooted \(K\). There are at most \(1+C\) of these leaves, since every vertex of \(K\) with at least two children in \(K\) counts all those child edges in \(C\). The cases of an empty or singleton \(K\) cause no difficulty. Thus near-equality implies \(B=o(n)\). Delete those \(B\) edges. Each original branch vertex now has only original leaves as neighbors. All components are stars or paths.
+
+Conversely, if \(o(n)\) deletions in a connected graph leave such a forest, the forest has at most one more component than the number of deletions. The star and path estimates above show that each component of order \(s\) contributes \((2/3)s+O(1)\), with a uniform error, so its total trace at \(\mu=1/2\) is \((2/3)n+o(n)\). The rank estimate transfers this to the graph. For necessity apply the tree argument after deleting the \(o(n)\) surplus links. This completes Theorem~\ref{thm:main}.
+
+\paragraph{Scope.}
+The result allows arbitrary hub degrees and arbitrary links of the same resistance. It imposes no geometric embedding or routing constraints, assumes a perfect common reference, and does not optimize the worst-port response. For example, at \(\mu=1\) a long path has smaller mean than a large star, but its end resistance tends to \(2/(\sqrt5+1)>1/2\), whereas the star's maximum tends to \(1/2\). The end limit follows from iterating the recurrence \(a\mapsto 3-1/a\) for the pinned remainder and removing the end pin. The proof concerns ideal passive networks, not hardware measurements.
+
+\paragraph{Acknowledgment.}
+ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{db} F.~D\"orfler and F.~Bullo,
+\emph{Kron reduction of graphs with applications to electrical networks},
+IEEE Trans. Circuits Syst. I 60 (2013), 150--163.
+\href{https://doi.org/10.1109/TCSI.2012.2215780}{doi:10.1109/TCSI.2012.2215780}.
+\bibitem{forest} L.~Avena, F.~Castell, A.~Gaudilli\`ere, and C.~M\'elot,
+\emph{Random forests and networks analysis},
+J. Stat. Phys. 173 (2018), 985--1027.
+\href{https://doi.org/10.1007/s10955-018-2124-8}{doi:10.1007/s10955-018-2124-8}.
+\bibitem{matching} E.~O.~D.~Andriantiana, V.~Razanajatovo Misanantenaina, and S.~Wagner,
+\emph{The average size of matchings in graphs},
+Graphs Combin. 36 (2020), 539--560.
+\href{https://doi.org/10.1007/s00373-020-02136-1}{doi:10.1007/s00373-020-02136-1}.
+\end{thebibliography}
+\end{document}

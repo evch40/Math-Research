@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[left=1in,right=1in,top=.86in,bottom=.90in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\pdfmapfile{+lm.map}
+\hypersetup{pdftitle={Sharp spectral-factor sensitivity at multichannel notches},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dm}{\,\mathrm dm}
+\title{\vspace{-1em}Sharp spectral-factor sensitivity\\at multichannel notches}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a positive semidefinite matrix trigonometric polynomial whose determinant is not identically zero, the canonical polynomial spectral factor is known to depend continuously on the spectrum, including at isolated frequency notches. We determine the sharp centered H\"older exponent: it is the reciprocal of the largest pole order of the inverse Laurent matrix on the unit circle, with Lipschitz continuity when there are no such poles. Isotropic loading attains the stated order, and its leading change in the log determinant of the prediction-error covariance is explicit. The best exponent for all pairs in a neighborhood is instead the reciprocal of the largest boundary-zero multiplicity of the determinant. Uniformly on bounded spectral sets of size \(d\) and degree at most \(N\) separated from identically singular spectra, the sharp worst-case exponent is \(1/(2dN)\).
+\end{abstract}
+
+\section{Model and statements}
+Write \(\TT=\{z:|z|=1\}\), with normalized measure \(m\). Let \(\PP_{d,N}\) be the class of \(d\times d\) Laurent matrix polynomials \(F(z)=\sum_{j=-N}^N F_j z^j\) that are positive semidefinite on \(\TT\) and have determinant not identically zero. In particular \(F\) is positive definite almost everywhere; isolated rank losses on \(\TT\) are allowed. We use the operator norm and write \(\|F\|_\infty=\sup_{\TT}\|F(z)\|\). The canonical polynomial spectral factor \(P_F(z)=\sum_{j=0}^N P_{F,j}z^j\) satisfies
+\[
+ F=P_FP_F^*\quad\text{on }\TT,\qquad
+ \det P_F(z)\ne0\quad(|z|<1),\qquad P_F(0)>0.
+\]
+Existence and uniqueness follow from matrix polynomial spectral factorization \cite{ef}. The last condition fixes the constant right-unitary freedom. The boundary sup norm on degree-\(\le N\) polynomial factors is equivalent to the maximum of the coefficient norms: each coefficient is a Fourier integral and the sum of the coefficient norms bounds the sup norm. Our estimates concern these fixed-degree norms, not uniform analytic-boundary estimates for general spectra.
+
+If \(z\) denotes unit delay, \(P_F\) synthesizes a stationary second-order process of spectrum \(F\) from white unit-covariance innovations. Its one-step linear prediction-error covariance is \(P_F(0)P_F(0)^*\) \cite{bingham,wm}. Here \(P_F(0)\) is the zero-delay tap, not the value at zero frequency. A unit-circle zero does not prevent forward finite-impulse-response synthesis but rules out a bounded inverse on the open disk, hence bounded-gain causal whitening on the full band. We write
+\[
+ \LL(F)=\int_{\TT}\log\det F\dm=2\log\det P_F(0),
+\]
+where the equality is Jensen's formula for the outer determinant. Thus \(\LL(F)\) is the log determinant of the prediction-error covariance.
+
+\paragraph{Previous results.}
+Ephremidze, Janashia, and Lagvilava \cite[p.~37, after Theorem 5]{ejlreport} record qualitative continuity for fixed matrix degree even with boundary determinant zeros. Quantitative bounds of Ephremidze, Shargorodsky, and Spitkovsky \cite{ess}, using Barclay's ordered estimate \cite[Lemma 5.2]{barclay}, control the \emph{squared} \(H^2\) error in terms of spectral and log-determinant errors. We use the same ordered comparison but extract finitely many coefficients of an analytic contraction via its real part, obtaining a linear bound in the ordered log-determinant gap. Boche and Pohl \cite{bp} study scalar sup-norm conditioning for polynomial spectra with a positive floor, including its dependence on degree. Ephremidze, Janashia, and Lagvilava also prove general \(H^2\) continuity under log-determinant control \cite{ejl}. Here the focus is the exact matrix exponent when the pointwise floor vanishes. In the scalar case the centered exponent is also consistent with classical local polynomial root perturbation \cite{beauzamy}.
+
+\begin{theorem}[Centered modulus and loading]\label{thm:local}
+Fix \(F\in\PP_{d,N}\). Let \(p\) be the largest pole order of the Laurent matrix \(F(z)^{-1}\) at points of \(\TT\), or \(p=0\) if there are no poles. If \(p>0\), it is even. For \(G\in\PP_{d,N}\) with \(\varepsilon=\|G-F\|_\infty\) sufficiently small,
+\[
+ \|P_G-P_F\|_\infty\le C_F\varepsilon^{1/p}\quad(p>0).
+\]
+If \(p=0\), the bound holds with exponent \(1\). These centered exponents are sharp under \(G=F+\varepsilon I\). Moreover, when \(p>0\), for each maximal-order pole \(\zeta\) let
+\[
+ C_\zeta=\lim_{t\to0}t^pF(\zeta e^{it})^{-1}.
+\]
+These limits are nonzero positive semidefinite matrices and
+\begin{equation}\label{eq:leading}
+ \lim_{\varepsilon\downarrow0}
+ \frac{\LL(F+\varepsilon I)-\LL(F)}{\varepsilon^{1/p}}
+   =\csc(\pi/p)\sum_{\zeta:\,\mathrm{order}\ p}\tr(C_\zeta^{1/p}).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Pairs near a fixed spectrum]\label{thm:pair}
+Let \(F\in\PP_{d,N}\) have a boundary notch, and let \(M_*\) be the largest multiplicity of a zero of \(\det F\) on \(\TT\). There is a neighborhood of \(F\) on which the two-point inequality
+\[
+ \|P_A-P_B\|_\infty\le C_F\|A-B\|_\infty^{1/M_*}
+\]
+holds for all \(A,B\in\PP_{d,N}\). No larger exponent holds uniformly on any neighborhood of \(F\). If \(F\) has no boundary notch, the sharp neighborhood exponent is \(1\).
+\end{theorem}
+
+\begin{theorem}[Uniform pairs]\label{thm:uniform}
+Let \(d,N\ge1\). On the class of \(F,G\in\PP_{d,N}\) satisfying
+\[
+ \|F\|_\infty,\|G\|_\infty\le B,\qquad
+ \|\det F\|_\infty,\|\det G\|_\infty\ge b>0 ,
+\]
+there is a constant \(C=C(d,N,B,b)\) with
+\[
+ \|P_G-P_F\|_\infty\le C\|G-F\|_\infty^{1/(2dN)} .
+\]
+For \(0<b<B^d\), this exponent cannot be improved on the indicated class.
+\end{theorem}
+
+\section{A linear bound for ordered factor differences}
+\begin{lemma}\label{lem:order}
+If \(A,U\in\PP_{d,N}\), \(A\le U\) on \(\TT\) in positive semidefinite order, and \(U\) is positive definite on \(\TT\), then
+\[
+ \|P_U-P_A\|_\infty
+ \le \frac{(N+1)(N+2)}{2}\sqrt{\|U\|_\infty}\,[\LL(U)-\LL(A)] .
+\]
+\end{lemma}
+\begin{proof}
+Set \(R=P_U^{-1}P_A\). It is analytic on a neighborhood of the closed disk since \(U>0\) on \(\TT\). The boundary inequality \(RR^*\le I\) implies \(\|R(z)\|\le1\) throughout the disk by the maximum principle applied to scalar matrix elements. Hence \(Y=I-R\) has nonnegative real part \(H=(Y+Y^*)/2\). Put \(M=P_U(0)>0\). The matrix \(R(0)=M^{-1}P_A(0)\) is similar to a positive definite matrix, so its eigenvalues \(\lambda_i\) are real and in \((0,1]\). In particular
+\begin{equation}\label{eq:trace}
+ \tr H(0)=\sum_i(1-\lambda_i)
+ \le-\sum_i\log\lambda_i=\frac{\LL(U)-\LL(A)}2 ,
+\end{equation}
+where \(H(0)\) denotes the real part of \(Y(0)\), also the mean of \(H\) on \(\TT\).
+
+Since \(MY(0)=M-P_A(0)\) is self-adjoint, in a diagonal basis for \(M\) with eigenvalues \(m_i>0\) we have
+\[
+ (m_i+m_j)Y(0)_{ij}=2m_j H(0)_{ij}.
+\]
+The Frobenius norm of \(Y(0)\) is therefore at most \(2\|H(0)\|_{\mathrm F}\le 2\tr H(0)\). For \(j\ge1\), the analytic coefficient \(Y_j\) satisfies \(Y_j=2\int_{\TT}H(z)z^{-j}\dm\), so its operator norm is also \(\le2\tr H(0)\). The identity \(P_UY=P_U-P_A\) is a polynomial of degree at most \(N\). Its coefficient at degree \(j\le N\) is a sum of \(j+1\) products, each of norm at most \(\sqrt{\|U\|_\infty}[\LL(U)-\LL(A)]\), by the coefficient bound for \(P_U\) and \eqref{eq:trace}. Sum over \(j=0,\ldots,N\).
+\end{proof}
+For \(\varepsilon=\|G-F\|_\infty>0\), both \(F\) and \(G\) are bounded above by \(U=F+\varepsilon I>0\) on \(\TT\). Lemma~\ref{lem:order} applies to both pairs with this common upper spectrum.
+
+\section{Centered bound and exact loading asymptotics}
+For \(X\in\PP_{d,N}\) put \(p_X(z)=z^{dN}\det X(z)\), an ordinary nonzero polynomial of degree at most \(2dN\). Write \(J_X(s)=\int_{\TT}\log|p_X(sz)|\dm\), so \(J_X(1)=\LL(X)\). Choose \(0<s<1\) above the moduli of all roots of \(p_F\) strictly inside the disk, and with no roots on the inner circle of radius \(s\). Fourier coefficient bounds and the fixed degree imply \(\|p_G-p_F\|_{|z|=s}=O_F(\varepsilon)\). Thus \(J_G(s)-J_F(s)=O_F(\varepsilon)\), and Rouch\'e's theorem gives the same root count \(q\) in \(|z|<s\). Factoring the polynomial or applying Jensen's formula gives
+\[
+ J_X(1)-J_X(s)
+ =q\log(1/s)+\sum_{\substack{p_X(\xi)=0\\ s<|\xi|<1}}\log(1/|\xi|),
+ \qquad X=F,G ,
+\]
+with multiplicities. Roots at zero are included in \(q\), and roots on \(\TT\) contribute zero. The additional sum vanishes for \(F\) and is nonnegative for \(G\). Hence
+\begin{equation}\label{eq:jensen}
+ \LL(G)\ge\LL(F)-C_F\varepsilon .
+\end{equation}
+This one-sided bound suffices; no root separation in the perturbed spectrum is needed.
+
+At a notch \(\zeta\), let \(r_\zeta\) be the pole order of \(P_F^{-1}\). On \(\TT\) away from notches, \(\|F^{-1}\|=\|P_F^{-1}\|^2\), so the pole order of \(F^{-1}\) is \(2r_\zeta\): the leading coefficient of a meromorphic matrix at a pole gives the same norm order along a circle arc. Thus the largest pole order is even. For each notch write its local order as \(p_\zeta\). Near that notch, \(\lambda_{\min}(F(\zeta e^{it}))\) is bounded above and below by positive constants times \(|t|^{p_\zeta}\). Consequently
+\[
+ \LL(U)-\LL(F)=\int_{\TT}\log\det(I+\varepsilon F^{-1})\dm
+ \ \le\ \int_{\TT}d\log(1+\varepsilon/\lambda_{\min}(F))\dm .
+\]
+At each notch rescaling \(t=\varepsilon^{1/p_\zeta}x\) bounds its contribution by \(O_F(\varepsilon^{1/p_\zeta})\), since \(\log(1+C|x|^{-p_\zeta})\) is integrable on \(\mathbb R\) for \(p_\zeta\ge2\). Away from the notches the bound is \(O_F(\varepsilon)\). This gives the centered upper bound by \eqref{eq:jensen} and the ordered comparisons.
+
+For the exact leading term, at a maximal notch use \(t=\varepsilon^{1/p}x\). The nonzero leading matrix \(C_\zeta\) exists by analyticity and is positive semidefinite since \(p\) is even and \(F^{-1}\succeq0\) on the punctured arc. For \(x\ne0\), the scaled integrand tends to \(\log\det(I+|x|^{-p}C_\zeta)\) and is dominated by \(d\log(1+C|x|^{-p})\). Smaller-order notches are negligible at scale \(\varepsilon^{1/p}\). Integrate over the real line and diagonalize \(C_\zeta\); the scalar identity
+\[
+ \int_{\mathbb R}\log(1+c|x|^{-p})\,\mathrm dx
+   =2\pi c^{1/p}\csc(\pi/p),\qquad c\ge0,
+\]
+follows by integration by parts. Normalized measure then gives \eqref{eq:leading}.
+
+The determinant is Lipschitz on bounded matrix sets, and the factors at zero have bounded norms by the maximum principle. Since \(\det P_F(0)>0\), the positive log-determinant increment in \eqref{eq:leading} forces an increment of the same order in \(\det P_U(0)\), hence \(\|P_U-P_F\|_\infty\ge c_F\varepsilon^{1/p}\). In the no-notch case the load increment is \(\varepsilon\int_{\TT}\tr(F^{-1})\dm+O_F(\varepsilon^2)\), which is likewise sharp. This proves Theorem~\ref{thm:local}.
+
+\section{Uniform pairs and the effect of channel coupling}
+Let \(D=2dN\) and \(\alpha=1/D\). A scalar polynomial \(p\) of degree \(n\le D\) and \(\|p\|_\infty\ge b\) on \(\TT\) satisfies
+\begin{equation}\label{eq:sublevel}
+ m\{z\in\TT:|p(z)|\le u\}\le C_D(u/b)^\alpha\qquad(u>0).
+\end{equation}
+Indeed factor \(p(z)=a\prod_{j=1}^n(z-\xi_j)\), and put \(B_p=|a|\prod_j\max(1,|\xi_j|)\ge b/2^n\). If \(0<u<b\) and \(|p|\le u\), some normalized distance \(|z-\xi_j|/\max(1,|\xi_j|)\) is at most \((u/B_p)^{1/n}\le2(u/b)^\alpha\). On \(\TT\) a normalized distance to an exterior root is the ordinary distance to its reflection \(1/\overline{\xi_j}\). An arc cut out by a disk of small radius \(r\) has normalized length \(O(r)\), so a union bound gives \eqref{eq:sublevel}. Constant polynomials and \(u\ge b\) are immediate.
+
+By layer cake, for \(\eta>0\),
+\[
+ \int_{\TT}\log(1+\eta/|p|)\dm
+ \le C_D(\eta/b)^\alpha\int_0^\infty (e^v-1)^{-\alpha}\,\mathrm dv
+ =O_D((\eta/b)^\alpha).
+\]
+This integral is finite because \(0<\alpha<1\). If two such polynomials differ by at most \(\eta\), the absolute difference of their logarithms is pointwise bounded by the sum of these two logarithmic expressions. Use this for \(p_U,p_F,p_G\). For \(\varepsilon\le1\) the bounded spectra and determinant multilinearity imply determinant differences \(O_{d,B}(\varepsilon)\), and \(U\ge F\) preserves the determinant-sup lower bound. Thus each ordered log-determinant gap is \(O(\varepsilon^\alpha)\), and Lemma~\ref{lem:order} gives the uniform two-point upper bound. Larger \(\varepsilon\) are covered by bounded factor norms.
+
+\subsection*{An exact exponent on a neighborhood}
+For the upper bound in Theorem~\ref{thm:pair}, put disjoint small disks around all the boundary zeros of \(p_F\). For nearby \(X\), Rouch\'e's theorem gives the same root count in each disk. After dividing \(p_X\) by the factors for roots in one disk, the remaining analytic factor is uniformly bounded below there by the minimum modulus principle: \(p_X\) is uniformly bounded away from zero on the disk boundary, and the divided factors have bounded modulus there. Outside these disks \(p_X\) stays bounded away from zero on \(\TT\). Repeating the arc estimate in \eqref{eq:sublevel} in each disk, with its own root count, gives \(O_F(u^{1/M_*})\) uniformly for nearby \(X\). Layer cake and the common upper spectrum \(U=A+\|A-B\|_\infty I\) give the claimed bound, restricting first to a small enough ball that \(U\) stays in the neighborhood where the sublevel estimate holds. If there are no boundary zeros, a fixed positive floor holds in a neighborhood and gives a Lipschitz bound directly.
+
+For sharpness, we show that near \(P=P_F\) one can keep the determinant fixed while concentrating all the vanishing at a chosen notch into one vanishing direction. This uses an ordinary block companion and a change of polynomial variable \cite[Part I]{glr}. Choose \(a\ne0\) with \(|a|<1\) such that \(P(1/\bar a)\) is invertible. The following transformation preserves the degree bound \(N\):
+\[
+ Q(z)=(1+\bar a z)^N P\left(\frac{z+a}{1+\bar a z}\right)
+\]
+has invertible leading coefficient \(\bar a^N P(1/\bar a)\); the fractional linear map sends the disk and its boundary to themselves. Left multiply by the inverse of the leading coefficient to obtain a monic matrix polynomial \(L(z)=z^N I+\sum_{j=0}^{N-1}L_j z^j\). Its block companion \(C\) has identity blocks just below the diagonal and last block column \((-L_0,\ldots,-L_{N-1})^\top\), with remaining blocks zero. The characteristic polynomial is \(\det L(z)\), as follows by block elimination. In addition, the eigenspace of \(C\) at \(\zeta\) identifies with \(\ker L(\zeta)\): starting with the last block of a candidate eigenvector, the lower block rows determine all the other blocks recursively, and the first row imposes \(L(\zeta)\) times the last block equal to zero.
+
+Choose the eigenvalue corresponding to a notch of multiplicity \(M_*\) for \(\det F\). Its algebraic multiplicity for \(C\) is \(M_*/2\), because on \(\TT\) the order of \(|\det P|^2\) is twice that of \(\det P\), and the variable change is locally invertible there. In complex Jordan form for \(C\), connect the successive chains of that eigenvalue by arbitrarily small nonzero superdiagonal entries between the end of one block and the beginning of the next. This preserves the characteristic polynomial and makes a single Jordan block for that eigenvalue. Conjugate back to obtain \(C'\) arbitrarily close to \(C\). Let \(E\) be the inclusion into the first block. The square matrix \([E,C'E,\ldots,(C')^{N-1}E]\) remains invertible as it equals the identity at \(C'=C\). In this basis the first \(N-1\) block columns of \(C'\) are shifts by construction. Thus \(C'\) is similar to the companion of a nearby monic \(L'\). It has the same determinant polynomial as \(L\), with nullity one at the selected root.
+
+Restore the leading coefficient and undo the fractional linear transformation to obtain \(P'\). This is still of degree at most \(N\), is arbitrarily close to \(P\), and has \(\det P'=\det P\) as a polynomial. In particular there is no new interior zero and \(P'P'^*\) has outer factor \(P'\) up to a constant right-unitary normalization. At the selected original notch \(P'\) has nullity one, so its adjugate there is nonzero. The inverse pole therefore has order \(M_*/2\), and the spectrum \(P'P'^*\) has inverse pole of order \(M_*\). By Theorem~\ref{thm:local}, loading that spectrum by a sufficiently small \(\varepsilon I\) gives two arbitrarily close spectra inside any prescribed neighborhood of \(F\) with factor distance bounded below by a positive constant times \(\varepsilon^{1/M_*}\). This rules out a larger uniform two-point exponent on that neighborhood. The no-notch exponent is sharp by the centered lower bound at \(F\).
+
+\subsection*{A dimension-dependent example}
+Let \(J\) be the size-\(d\) nilpotent upper shift, and put
+\[
+ S_t(z)=(1-z)^N I+tJ,\qquad F_t=S_tS_t^*.
+\]
+The determinant of \(S_t\) is \((1-z)^{dN}\), so \(S_t\) is outer up to normalization at zero. The inverse is a finite geometric sum in \(J\), with nonzero term of pole order \(dN\) for \(t\ne0\), while at \(t=0\) its order is \(N\). Thus \(F_0\) has centered exponent \(1/(2N)\) and neighborhood exponent \(1/(2dN)\), and the latter is also attained as a centered exponent arbitrarily close to it. As \(t\to0\), \(\|\det F_t\|_\infty/\|F_t\|_\infty^d\to1\); if \(0<b<B^d\), a fixed sufficiently small nonzero \(t\) and a positive scalar rescaling put \(F_t\) strictly inside the two bounds of Theorem~\ref{thm:uniform}. Small isotropic loads remain in the class and give the sharp lower bound.
+
+\section{A scalar check and model limits}
+For \(F(z)=|1-z|^{2N}\) on \(\TT\), \(P_F(z)=(1-z)^N\). Put \(h=\varepsilon^{1/(2N)}\). The positive measures
+\[
+ h^{-1}\log\left(1+\frac{\varepsilon}{|1-z|^{2N}}\right)\mathrm dm(z)
+\]
+converge weakly to \(\csc(\pi/(2N))\) times point mass at \(1\), by the same rescaling as \eqref{eq:leading}. The scalar outer formula for the analytic log of \(P_{F+\varepsilon}/P_F\) is one half the integral of the log density ratio against \((z+w)/(z-w)\) for boundary variable \(z\) and disk variable \(w\). Weak convergence yields convergence uniformly on compact subdisks; multiplying the limit by \(P_F\) gives
+\[
+ \frac{P_{F+\varepsilon}(w)-P_F(w)}{h}
+ \ \longrightarrow\
+ \tfrac12\csc\bigl(\pi/(2N)\bigr)(1+w)(1-w)^{N-1}.
+\]
+The left side is a polynomial of bounded degree, so this also holds coefficientwise and on \(\TT\). For \(N=1\), the loaded factor is \(a-a^{-1}z\) with \(a=\sqrt{1+\varepsilon/4}+\sqrt{\varepsilon}/2\). The squared response changes by \(\varepsilon\) but the factor sup norm changes by \(\sqrt{\varepsilon}\). This is a tap-conditioning statement: it is not a bound on inverse gain, which can diverge at the notch.
+
+The assumption \(\det F\not\equiv0\) is essential to the class considered here. Rank-deficient thin factors already display qualitative instability \cite[Remark 2]{rank}. For square canonical factors one can also see why a uniform bound need not approach an identically singular limit: \(\operatorname{diag}(1,\tau)\) and \(\left(\begin{smallmatrix}\tau&z\\0&\tau\end{smallmatrix}\right)\) for \(\tau>0\) are both normalized outer factors. Their spectra both tend uniformly to \(\operatorname{diag}(1,0)\), while their factor limits differ even modulo a constant right unitary. The theorem concerns spectra with isolated frequency singularities, not components absent at all frequencies. It is a perturbation theorem for exact spectral factors, not a numerical algorithm or a claim about roundoff, real sensors, or physical calibration.
+
+\paragraph{Acknowledgment.}
+ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{10}
+\bibitem{ef} L.~Ephremidze,
+\emph{An elementary proof of the polynomial matrix spectral factorization theorem},
+Proc. Roy. Soc. Edinburgh A 144 (2014), 747--751.
+\href{https://doi.org/10.1017/S0308210512001552}{doi:10.1017/S0308210512001552}.
+\bibitem{bingham} N.~H.~Bingham, \emph{Multivariate prediction and matrix Szeg\H{o} theory},
+Probab. Surveys 9 (2012), 325--339.
+\href{https://doi.org/10.1214/12-PS200}{doi:10.1214/12-PS200}.
+\bibitem{wm} N.~Wiener and P.~Masani,
+\emph{The prediction theory of multivariate stochastic processes. I. The regularity condition},
+Acta Math. 98 (1957), 111--150.
+\href{https://doi.org/10.1007/BF02404472}{doi:10.1007/BF02404472}.
+\bibitem{ejlreport} L.~Ephremidze, G.~Janashia and E.~Lagvilava,
+\emph{On spectral factorization of matrix functions},
+Rep. Enlarged Sess. Semin. I. Vekua Inst. Appl. Math. 25 (2011), 34--38.
+\href{https://rmi.tsu.ge/geo/open_science/annex4_docs_geo/Ephremidze_et_al-450.pdf}{Author copy}.
+\bibitem{ess} L.~Ephremidze, E.~Shargorodsky and I.~Spitkovsky,
+\emph{Quantitative results on continuity of the spectral factorization mapping},
+J. London Math. Soc. 101 (2020), 60--81.
+\href{https://doi.org/10.1112/jlms.12258}{doi:10.1112/jlms.12258}.
+\bibitem{barclay} S.~Barclay, \emph{Continuity of the spectral factorization mapping},
+J. London Math. Soc. 70 (2004), 763--779.
+\href{https://doi.org/10.1112/S0024610704005575}{doi:10.1112/S0024610704005575}.
+\bibitem{ejl} L.~Ephremidze, G.~Janashia and E.~Lagvilava,
+\emph{On approximate spectral factorization of matrix functions},
+J. Fourier Anal. Appl. 17 (2011), 976--990.
+\href{https://doi.org/10.1007/s00041-010-9167-9}{doi:10.1007/s00041-010-9167-9}.
+\bibitem{bp} H.~Boche and V.~Pohl,
+\emph{Robustness of the inner--outer factorization and of the spectral factorization for FIR data},
+IEEE Trans. Signal Process. 56 (2008), 274--283.
+\href{https://doi.org/10.1109/TSP.2007.906779}{doi:10.1109/TSP.2007.906779}.
+\bibitem{beauzamy} B.~Beauzamy, \emph{How the roots of a polynomial vary with its coefficients: A local quantitative result},
+Canad. Math. Bull. 42 (1999), 3--12.
+\href{https://doi.org/10.4153/CMB-1999-001-6}{doi:10.4153/CMB-1999-001-6}.
+\bibitem{glr} I.~Gohberg, P.~Lancaster and L.~Rodman, \emph{Matrix Polynomials}, SIAM, 2009.
+\href{https://doi.org/10.1137/1.9780898719024}{doi:10.1137/1.9780898719024}.
+\bibitem{rank} L.~Ephremidze, I.~Spitkovsky and E.~Lagvilava,
+\emph{Rank-deficient spectral factorization and wavelets completion problem},
+Int. J. Wavelets Multiresolut. Inf. Process. 13 (2015), 1550013.
+\href{https://doi.org/10.1142/S0219691315500137}{doi:10.1142/S0219691315500137}.
+\end{thebibliography}
+\end{document}

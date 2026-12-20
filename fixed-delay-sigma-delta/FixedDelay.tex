@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[left=1in,right=1in,top=.86in,bottom=.90in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\pdfmapfile{+lm.map}
+\hypersetup{pdftitle={Fixed-delay stability of second-order one-bit sigma-delta modulation},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dd}{\delta}
+\title{\vspace{-1em}Fixed-delay stability of second-order\\one-bit sigma--delta modulation}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove stability of the greedy second-order one-bit sigma--delta recursion with two feedback taps at lags \(1\) and \(k+1\), for every fixed \(k\ge64\) and every input amplitude below full scale. If the amplitude margin is \(\delta\), a sufficient per-sample slew is of order \(\delta^2\) as \(\delta\to0\). The delay need not grow as the margin shrinks, but the internal range does: the worst state over an initial cube is \(4/[(k+1)\delta]+2/(k+1)-1+O_k(\delta)\), attained by a constant input for small \(\delta\). A genuine bandlimited input reaches the same leading coefficient, even from rest. The proof bounds the descent of a long excursion, ruling out a large excursion at one rail triggering the other rail within a feedback delay.
+\end{abstract}
+
+\section{Model and main result}
+Fix an integer \(k\ge64\). Given \(v_{-k-1},\ldots,v_{-1}\in[-1,1]\), set for \(n\ge0\)
+\begin{equation}\label{eq:rec}
+ a_n=\left(1+\frac1k\right)v_{n-1}-\frac1k v_{n-k-1}+y_n,\qquad
+ q_n=\operatorname{sgn}(a_n),\qquad v_n=a_n-q_n .
+\end{equation}
+At \(a_n=0\) either bit is allowed; the stated bounds hold for every tie choice. The two taps sum to one and have first delay moment zero.
+
+\begin{theorem}\label{thm:main}
+Suppose \(0<\delta\le1\), \(|y_n|\le1-\delta\), and
+\begin{equation}\label{eq:slew}
+ |y_{n+1}-y_n|\le\min\left\{\frac{\delta^2}{128},\frac{1}{8(k+1)}\right\}.
+\end{equation}
+Then the recursion \eqref{eq:rec} satisfies
+\[
+ \sup_{n\ge0}|v_n|\le1+\frac{78}{k\delta}.
+\]
+The filter can be kept fixed as \(\delta\downarrow0\).
+\end{theorem}
+
+\paragraph{Prior results and scope.}
+The filter is exactly the delayed, two-tap second-order filter in Joy, Krahmer, and Lupoli \cite[Eq.~(2.15), Theorems 2.6 and 4.22]{jkl}, following sparse feedback filter constructions \cite{gunturk,deift}. Their explicit bandlimited theorem uses the same initial cube and a sufficient amplitude restriction \(\delta>e^2/(k+1)^2\), with oversampling dependent on the margin and delay. We replace that sufficient amplitude restriction by a slew condition valid for every strict margin at one fixed delay. Liu \cite[Theorem A and Proposition 3.9]{liu} already proves all-amplitude stability of the standard two-state greedy double-loop member \(k=1\), with a sufficient slew of order \(\delta^3\). Our quadratic sufficient slew is for the different delayed filter, not a sharper theorem on Liu's comparator, a necessary slew threshold, or a claim that \(k=64\) is minimal. Other second-order stability results change the quantizer rule or its parameters \cite{yilmaz}.
+
+\section{An excursion and its first exit}
+The starting point is the impulse recurrence of Joy, Krahmer, and Lupoli \cite[Lemmas 4.6--4.7]{jkl}. We use it to bound the change in a state between consecutive steps, including a provisional first exit.
+Write \(A_\ell=0\) for \(\ell<0\), \(A_0=1\), and
+\[
+ A_\ell=(1+1/k)A_{\ell-1}-A_{\ell-k-1}/k,\qquad \ell\ge1 .
+\]
+The increments \(r_\ell=A_\ell-A_{\ell-1}\), \(1\le\ell\le k\), are \((1+1/k)^{\ell-1}/k\). For \(\ell>k\), subtract the recurrence from the preceding value to obtain \(r_\ell=k^{-1}\sum_{i=1}^k r_{\ell-i}\). Consequently
+\begin{equation}\label{eq:imp}
+ \frac1k\le r_\ell\le\frac e k<\frac3k,\qquad
+ 1+\frac{\ell}{k}\le A_\ell\le1+\frac{3\ell}{k}\quad(\ell\ge0)
+\end{equation}
+where the increment bound is for \(\ell\ge1\).
+
+Call a positive excursion a maximal consecutive string of states \(v_n>1\). Such states force \(q_n=1\) because \(v_n=a_n-q_n\). An entry at \(t\) is called admissible here if all \(v_{t-k-1},\ldots,v_{t-1}\ge-1\), \(v_{t-1}\le1\), and \(y_t>1-2/k\). A negative excursion and admissibility are obtained by reflecting signs. Reflections of comparator ties are allowed.
+
+For an admissible positive entry set \(w_j=v_{t+j}+1\), \(\delta_j=1-y_{t+j}\), and \(\delta_*=\delta_0\) within this excursion (\(\delta_*\ge\delta\)). For \(0\le i<k\), put \(E_i=w_{i-k-1}/k\), and set \(E_i=0\) for \(i\ge k\). Then \(0\le w_{-1}\le2\) and \(E_i\ge0\). The linear solution with \(q=+1\) is
+\begin{equation}\label{eq:w}
+ w_j=w_{-1}A_{j+1}-\sum_{i=0}^j(\delta_i+E_i)A_{j-i}.
+\end{equation}
+This follows by applying the causal impulse to the forcing, with the older history entering through the delayed tap; the response to the last initial state is \(A_{j+1}\). The formula holds through the excursion. At its first exit it defines a \emph{provisional} \(w_j\) by forcing \(q=+1\) in that step only. The actual shifted state there is at least its provisional value, since switching the bit from \(+1\) to \(-1\) raises it by two.
+
+\begin{lemma}\label{lem:local}
+An admissible positive excursion starting at \(t\) exits at \(t+m\), where
+\[
+ m\le\lceil12/\delta\rceil,\qquad m\le15/\delta_* .
+\]
+Throughout the excursion (and at its first exit), \(7\delta_*/8\le\delta_j\le9\delta_*/8\). If any state within it exceeds \(68\), then it remains in the same excursion for the next \(k+1\) indices. The reflected conclusions hold for negative excursions.
+\end{lemma}
+\begin{proof}
+If \(\delta_i\ge d>0\) through age \(j\), \eqref{eq:w} and \eqref{eq:imp} give the upper bound
+\begin{equation}\label{eq:upper}
+ w_j\le2+\frac{6(j+1)}{k}-d(j+1)\left(1+\frac{j}{2k}\right)
+\end{equation}
+as long as the excursion survives. At \(j=\lceil12/\delta\rceil\) with \(d=\delta\), the right side is \(\le2\); the excursion therefore has exited by that index. The slew implies
+\[
+ |\delta_j-\delta_*|\le j\frac{\delta^2}{128}
+ \le\frac{13\delta}{128}<\frac{\delta_*}{8}\qquad(0\le j\le m).
+\]
+If \(m>\lceil96/(7\delta_*)\rceil\), then \eqref{eq:upper} at that smaller index with \(d=7\delta_*/8\) gives another contradiction. Since \(\delta_*<2/k<1\), this yields \(m\le15/\delta_*\).
+
+To control descent rather than just the maximum, suppose the first \(k\) states of the excursion exist. At \(j=k-1\) in \eqref{eq:w}, \(w_{k-1}>2\), \(A_\ell\ge1\) for \(\ell\ge0\), and \(A_k=(1+1/k)^k<3\). It follows that \(\sum_{i=0}^{k-1}E_i<4\). For \(k\le j\le m\), subtract successive equations \eqref{eq:w}, including a provisional value if \(j=m\). This gives
+\begin{equation}\label{eq:velocity}
+ w_j-w_{j-1}
+ =w_{-1}r_{j+1}-\delta_j-\sum_{i<j}(\delta_i+E_i)r_{j-i}
+ \ \ge\ -\frac{65}{k}.
+\end{equation}
+Indeed \(\delta_j\le9\delta_*/8\le9/(4k)\), and \(\sum_{i<j}\delta_i\le(9/8) j\delta_*\le135/8\). The magnitude of the lower bound is at most \([9/4+3(4+135/8)]/k<65/k\). For \(j<k\), we have \(w_j\le2A_{j+1}<6\). So a state \(v_{t+j}>68\) has \(j\ge k\). If the excursion were to exit within \(k+1\) more indices, \eqref{eq:velocity} would give a provisional exit state \(>68-65(k+1)/k>1\). The actual exit state is at least as large, a contradiction.
+\end{proof}
+
+\section{All entries are admissible}
+If any entry were inadmissible, take the first one, and reflect signs if necessary to make it a positive entry \(t\). Its predecessor is at most \(1\), by the definition of entry. The delayed state cannot be \(<-68\), since it would belong to an earlier admissible negative excursion by the initial cube and our choice of \(t\), and Lemma~\ref{lem:local} would force \(v_t<-1\). Therefore \eqref{eq:rec} at the entry, where \(q_t=1\), gives \(1<v_t\le y_t+69/k\), so \(y_t>1-69/k\).
+
+If any \(v_s<-1\) with \(t-k-1\le s<t\), it must lie within an earlier admissible negative excursion. Its current input, not just the entry input of that excursion, satisfies \(y_s<-1+9/(4k)\) by Lemma~\ref{lem:local}. As \(t-s\le k+1\), the slew gives \(y_t<-1+9/(4k)+1/8\), incompatible with \(y_t>1-69/k\) for \(k\ge64\). All previous \(k+1\) states thus are \(\ge-1\); using the recursion again gives \(y_t>1-2/k\). This is admissibility, a contradiction. The reflected argument is the same.
+
+It follows from \eqref{eq:w} and \eqref{eq:imp} that a state in a positive excursion of age \(j\) satisfies \(v_{t+j}\le2A_{j+1}-1\le1+6(j+1)/k\). By Lemma~\ref{lem:local}, \(j+1\le\lceil12/\delta\rceil\le13/\delta\). The same holds in magnitude in a negative excursion; outside excursions \(|v_n|\le1\). This proves Theorem~\ref{thm:main}.
+
+\paragraph{Bandlimited input and noise shaping.}
+For real \(f\in PW_1\), use Fourier convention \(e^{-2\pi i t\xi}\), with Fourier support in \([-1/2,1/2]\), and samples \(y_n=f(n/\lambda)\). Bernstein's inequality is \(\|f'\|_\infty\le\pi\|f\|_\infty\) \cite[Lemma 3.5 and Remark 3.8]{liu}. Thus for \(\|f\|_\infty\le1-\delta\), a sufficient oversampling ratio \(\lambda>1\) is
+\begin{equation}\label{eq:sampling}
+ \lambda\ \ge\ \pi(1-\delta)\max\{128/\delta^2,\ 8(k+1)\}.
+\end{equation}
+For fixed \(k\), this is \(O(\delta^{-2})\) as \(\delta\downarrow0\). If the physical bandwidth is \(B\) Hz, \(\lambda\) is sample rate divided by \(2B\). Separately, with \(z\) denoting a delay in the filter polynomials,
+\begin{equation}\label{eq:factor}
+ 1-(1+1/k)z+z^{k+1}/k=(1-z)^2G_k(z),\qquad
+ G_k(z)=\sum_{j=0}^{k-1}(1-j/k)z^j .
+\end{equation}
+Consequently \(y-q=\Delta^2(G_k*v)\) on the forward recurrence, with \(\|G_k\|_1=(k+1)/2\). This certifies second-order shaping with bounded states in the stated model, not a reconstruction estimate across an unspecified startup boundary.
+
+\section{Sharp internal range}
+Joy, Krahmer, and Lupoli \cite[Proposition 4.11 and Eqs.~(4.21), (4.25)]{jkl} identify the critical constant-input cube corner and its impulse envelope. We use admissibility at every excursion to make that envelope a global bound for varying inputs, then evaluate its true maximum and give bandlimited witnesses.
+Let \(M_k(\delta)\) be the supremum of \(\|v\|_\infty\), over the initial cube, allowed input sequences in Theorem~\ref{thm:main}, and comparator tie choices. Write \(T_n=\sum_{j=0}^{n-1}A_j\) with \(T_0=0\), and define \(U_\delta(n)=2A_n-1-\delta T_n\).
+
+\begin{theorem}\label{thm:peak}
+Fix \(k\ge64\). For all sufficiently small \(\delta>0\),
+\[
+ M_k(\delta)=\max_{n\ge0} U_\delta(n)
+ =\frac{4}{(k+1)\delta}+\frac{2}{k+1}-1+O_k(\delta).
+\]
+A constant input attains the maximum from a cube corner. There is a \(PW_1\) input that, at every \(\lambda\ge128\pi/\delta^2\), attains the same leading coefficient up to \(O_k(1)\) from the cube corner and up to \(O_k(\delta^{-1/2})\) from zero history.
+\end{theorem}
+
+\begin{proof}
+The upper envelope is \eqref{eq:w} with \(w_{-1}\le2\), \(E_i\ge0\), and \(\delta_i\ge\delta\), where \(n=j+1\). It covers both signs and \(U_\delta(0)=1\) covers the remaining states.
+
+By \eqref{eq:factor}, the generating function of \(A_n\) is \(1/[(1-z)^2G_k(z)]\). The polynomial \(G_k\) has no zero in \(|z|\le1\): \((1-z)G_k(z)=1-(z+\cdots+z^k)/k\), and the average of those powers equals one there only when \(z=1\), where \(G_k(1)=(k+1)/2\). Removing the pole at \(1\) therefore gives
+\[
+ A_n= a n+b+O_k(\rho^n),\qquad
+ T_n=\frac a2 n(n-1)+bn+c_k+O_k(\rho^n),
+ \qquad
+ a=\frac2{k+1},\quad b=\frac{2(k+2)}{3(k+1)}
+\]
+for some \(\rho<1\) and real \(c_k\). For the formula for \(b\), use \(G_k'(1)=(k^2-1)/6\) in the Laurent expansion. The polynomial part of \(U_\delta(n)\) is a concave quadratic centered at \(2/\delta+1/2-b/a\). Its value there is \(2a/\delta+a-1+O_k(\delta)\). A nearest integer loses \(O_k(\delta)\) and has exponentially small expansion error. Any maximizing integer is in \([1/\delta,3/\delta]\) for sufficiently small \(\delta\): outside this range the quadratic loses order \(\delta^{-1}\), while the expansion error is bounded. This proves the asserted expansion of the global envelope.
+
+Retiming the first update to \(n=1\), start with last state \(v_0=1\) and all older states \(-1\). With constant \(y_n=1-\delta\), the forced-positive trajectory has \(v_n+1=2A_n-\delta T_n\), which equals the comparator preactivation in this forced solution. From the expansions above, \(T_n/A_n\le n/2+C_k\) for all \(n\ge0\), with \(C_k\) fixed. Thus this preactivation is strictly positive through \(n\le3/\delta\) for sufficiently small \(\delta\), the bits really are \(+1\), and the maximizing integer is reached.
+
+For the bandlimited witness take \(f(t)=(1-\delta)\sin(\pi t)/(\pi t)\), with the value at zero defined by continuity. This is in \(PW_1\), and sampling at the stated \(\lambda\) satisfies \eqref{eq:sampling} for \(\delta\) sufficiently small at fixed \(k\). Write \(y_j=1-\delta-e_j\). For \(j\le3/\delta\) we have \(0\le e_j=O(\delta^2)\), by the quadratic contact at the peak and \(\lambda\ge128\pi/\delta^2\). With the same cube corner, the forced-positive preactivation differs from the constant one by at most \(O(\delta^2)T_n\). This is \(O_k(1)\) through the maximizing time, and its ratio to \(A_n\) is \(O_k(\delta)\) for \(n\le3/\delta\). Since \(2A_n-\delta T_n\ge(1/2-C_k\delta)A_n\) there, the signs remain positive. This proves the bandlimited cube claim.
+
+For zero history, until the first negative bit the forced state is \(-W_n\), where \(W_n=\sum_{j=1}^n(\delta+e_j)A_{n-j}\). The first negative bit occurs as \(W_n\) crosses one. The growth bounds for \(A_n\) and \(e_j=O_k(\delta^3)\) for \(j=O_k(\delta^{-1/2})\) show that the crossing age \(\tau\) is \(\Theta_k(\delta^{-1/2})\). More explicitly, \(\delta T_n\le W_n\le(\delta+\max_{j\le n}e_j)T_n\); these bound the crossing from both sides. Also \(0<W_n-W_{n-1}\le(\delta+\max_{j\le n}e_j)A_{n-1}\). Thus irrespective of a tie at the crossing, \(W_\tau=1+O_k(\sqrt\delta)\), the new state is \(v_\tau=2-W_\tau\), and the \(k\) preceding states are \(-1+O_k(\sqrt\delta)\). Restart the forced-positive computation at this history. Relative to the cube corner and constant input, the preactivation error after \(n\ge1\) further steps is \(O_k(\sqrt\delta)A_n+O(\delta^2)T_n\). Here the first term uses the absolute history coefficient sum \(2A_n-1\): the last state's coefficient is \(A_n\), all older coefficients are nonpositive, and the coefficients sum to one by preservation of a constant history at zero forcing. The second term uses \(\tau+2/\delta\le3/\delta\) for small \(\delta\). For \(n\le2/\delta\), \(2A_n-\delta T_n\ge(1-C_k\delta)A_n\), so the forced signs are genuine. At \(n=\lfloor2/\delta\rfloor\) the claimed lower value follows.
+\end{proof}
+
+\paragraph{Engineering limits.}
+The margin is relative to the unit one-bit levels, and slew here is a change per sample, not an analog slew-rate or noise specification. Fixed lag means the ideal delay line does not grow with the margin; it does not mean the state fits a fixed voltage range or that the sufficient clock rate is optimal. The bound on the state is for the recurrence \eqref{eq:rec}, not finite-precision circuitry, amplifier linearity, or measured converter performance.
+
+\paragraph{Acknowledgment.}
+ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{jkl} R.~Joy, F.~Krahmer and A.~Lupoli,
+\emph{On trajectory-based stability analysis for 1-bit sigma--delta quantization and its application to the second-order case}, 2026.
+\href{https://arxiv.org/abs/2605.17127v1}{arXiv:2605.17127v1}.
+\bibitem{gunturk} C.~S.~G\"unt\"urk, \emph{One-bit sigma--delta quantization with exponential accuracy}, Comm. Pure Appl. Math. 56 (2003), 1608--1630.
+\href{https://doi.org/10.1002/cpa.3044}{doi:10.1002/cpa.3044}.
+\bibitem{deift} P.~Deift, C.~S.~G\"unt\"urk and F.~Krahmer,
+\emph{An optimal family of exponentially accurate one-bit sigma--delta quantization schemes}, Comm. Pure Appl. Math. 64 (2011), 883--919.
+\href{https://doi.org/10.1002/cpa.20367}{doi:10.1002/cpa.20367}.
+\bibitem{liu} J.~Liu, \emph{Greedy second-order sigma-delta modulation with varying inputs}, public preprint, December 2026.
+\href{https://aixiv.online/abs/2612.04416}{aiXiv:2612.04416}.
+\bibitem{yilmaz} \"O.~Y\i lmaz,
+\emph{Stability analysis for several second-order sigma--delta methods of coarse quantization of bandlimited functions}, Constr. Approx. 18 (2002), 599--623.
+\href{https://doi.org/10.1007/s00365-002-0505-2}{doi:10.1007/s00365-002-0505-2}.
+\end{thebibliography}
+\end{document}

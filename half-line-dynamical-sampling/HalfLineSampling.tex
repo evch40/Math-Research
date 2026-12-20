@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\pdfmapfile{+lm.map}
+\hypersetup{pdftitle={Common-time sampling with unbounded initial sensor analysis},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\spec}{spec}
+\title{\vspace{-1.2em}Common-time sampling with unbounded\\initial sensor analysis}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{December 2026}
+\allowdisplaybreaks
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a bounded normal operator and a fixed countable sensor family give stable continuous observation of the initial state over the half-line. We characterize when taking every sensor at each time in a common countable set, with equal weights, is possible: it is possible exactly when the operator is invertible, or equivalently when the original sensor family is Bessel. The Bessel case has a known affirmative solution. In the remaining case no positive weighted common schedule can start at a strictly positive first time or put positive mass at zero, but there is always a weighted schedule accumulating geometrically at zero and uniformly spaced at late times. Its error relative to the integrated observation has a uniform explicit bound. A combined example forces logarithmic counts near zero and linear counts at late times; the late-time argument adapts a known construction of Wu.
+\end{abstract}
+
+\section{Setting and previous results}
+Let \(\HH\ne\{0\}\) be a separable complex Hilbert space, with inner products linear in the first argument. Let \(A\) be bounded and normal, and take its powers by Borel spectral calculus with \(\theta(\lambda)=\arg\lambda\in[-\pi,\pi)\), \(0^t=0\) for \(t>0\), and \(A^0=I\). Write \(S_t=(A^t)^*\). We use the conjugate of the chosen spectral logarithm, not an independently chosen logarithm of \(A^*\). This distinction matters on the branch cut.
+
+Fix a nonempty finite or countable family \(G=(g_j)_{j\in J}\) in \(\HH\), and write \(Y_x(t)=(\langle S_t x,g_j\rangle)_{j\in J}\). Assume there are \(0<m\le M<\infty\) with
+\begin{equation}
+m\|x\|^2\le Q(x):=\int_0^\infty \sum_{j\in J}|\langle S_t x,g_j\rangle|^2\dd t\le M\|x\|^2\qquad(x\in\HH).
+\label{eq:continuous}
+\end{equation}
+The raw family \(G\) is Bessel if \(\sum_j|\langle x,g_j\rangle|^2\le B\|x\|^2\) for some finite \(B\); we do not assume this. A positive weighted common schedule is a nonempty countable set \(\Lambda\subset[0,\infty)\) with weights \(0<w_t<\infty\), and its energy is
+\[
+Q_{\Lambda,w}(x)=\sum_{t\in\Lambda}w_t\sum_{j\in J}|\langle S_t x,g_j\rangle|^2.
+\]
+It gives a frame if this quantity has positive lower and finite upper bounds times \(\|x\|^2\). With \(w_t=1\) for every \(t\) it is unweighted. Times and weights are shared by all original sensors. Neither the operator nor the sensors are replaced.
+
+Aldroubi et al.\ ask in Open Problem 1 and Section~5.2 of their survey \cite{survey} about replacing an infinite continuous time window by a time set of finite upper Beurling density. Their finite-window discretization theorem (Theorem~2.12, following \cite{ahp}) assumes a Bessel sensor family. For bounded generators, Díaz Martín, Medri and Molter \cite[Theorem~3.4]{dmm} prove a half-line result with exponential stability. Sadeghi's public AIM submission \cite{aim} gives the affirmative Bessel-family answer for normal powers without exponential stability, including explicit uniform-grid bounds. The new issue addressed here is the regime not covered by those bounds: allowing a continuous frame with no Bessel bound at time zero.
+
+Freeman and Speegle \cite[Theorem~1.3]{fs} discretize continuous frames by selecting individual frame indices, with repetitions allowed. Here an individual index is a sensor--time pair; selecting such pairs need not select all original sensors at any chosen time. Their result does not impose one time and one weight for the entire block of observations. Wu's common weighted designs \cite{wu1,wu2} do keep all channels, but start with a frame on the nonnegative integers, including time zero, which enforces a raw Bessel bound. Wu also uses logarithmic quadrature in related positive and sectorial settings; a geometric mesh by itself is not new. A public November manuscript \cite{short} addresses finite observation windows, not the same-time half-line discretization considered here.
+
+\section{Positive-time regularity and a derivative estimate}
+For \eqref{eq:continuous} the shift identity gives
+\begin{equation}
+m\|S_s x\|^2\le Q(S_s x)=\int_s^\infty\|Y_x(t)\|^2\dd t,\qquad s>0.
+\label{eq:shift}
+\end{equation}
+The lower bound excludes \(\ker A\), since \(S_t\) annihilates it for \(t>0\). The right side of \eqref{eq:shift} tends to zero with \(s\). On the spectral set \(|\lambda|\ge1\), \(\|S_s x\|\ge\|x\|\); this spectral projection is therefore zero. In particular \(\|A\|\le1\), although the spectrum may meet the unit circle. The spectral theorem and dominated convergence give \(S_t x\to x\) at zero. For \(t>0\) put \(D=(\log A)^*\), meaning the possibly unbounded normal multiplier \(\log|\lambda|-i\theta(\lambda)\), and use only products such as \(D S_s\) for \(s>0\), which are bounded. Indeed \(u=-\log|\lambda|\ge0\) and \((u+\pi)e^{-su}\) is bounded.
+
+Here is a positive-time interpretation of \(Y_x\) that does not require bounded sensor analysis at zero. On any compact interval \([b,c]\subset(0,\infty)\), truncate to finitely many sensors and differentiate using the spectral calculus. For \(0<s<b\), the finite-coordinate derivative is the corresponding truncation of \(Y_{D S_s x}(t-s)\). This follows by differentiating \(S_t\) in operator norm away from zero, justified by the bounded multipliers \((u+\pi)^k e^{-su}\) for \(k\le 2\). The two integrated upper bounds in \eqref{eq:continuous}, for \(x\) and for \(D S_s x\), make the truncated outputs and derivatives Cauchy in the Hilbert space \(H^1([b,c];\ell^2(J))\). The continuous trace of their limit has the original sensor coordinates at each time in \([b,c]\), since evaluation on this Sobolev space is bounded. Thus all positive-time samples exist in \(\ell^2(J)\). Locally the output is absolutely continuous and, for any fixed \(s>0\),
+\begin{equation}
+\int_s^\infty\|Y_x'(t)\|^2\dd t
+=\int_0^\infty\|Y_{D S_s x}(v)\|^2\dd v
+\le M\|D S_s x\|^2 .
+\label{eq:derivative-tail}
+\end{equation}
+For example, this also shows that each map \(x\mapsto Y_x(b)\) is bounded: use the \(H^1\) and trace estimate just proved on a compact interval containing \(b\) in its interior.
+
+The key bound follows directly from integrating \eqref{eq:derivative-tail}:
+\begin{align}
+\int_0^\infty\min(1,t)^2\|Y_x'(t)\|^2\dd t
+&=2\int_0^1 s\int_s^\infty\|Y_x'(t)\|^2\dd t\dd s \notag\\
+&\le 2M\int_0^1 s\|D S_s x\|^2\dd s
+\le M(\pi^2+1/2)\|x\|^2 .
+\label{eq:hardy}
+\end{align}
+The first step uses Tonelli's theorem. For the last, the angular multiplier contributes at most \(2\theta^2\int_0^1s\dd s\le\pi^2\). The radial multiplier contributes at most \(2u^2\int_0^\infty s e^{-2su}\dd s=1/2\) if \(u>0\), and contributes zero if \(u=0\). No estimate on \(\|D\|\) is used.
+
+\section{A schedule when the logarithm is unbounded}
+\begin{theorem}[Weighted common sampling]
+Under \eqref{eq:continuous}, for sufficiently small \(\delta>0\) define
+\[
+ t_j=(1+\delta)^j\quad(j\le0),\qquad t_j=1+j\delta\quad(j\ge0),\qquad w_{t_j}=t_{j+1}-t_j .
+\]
+The two formulas agree at \(j=0\). Put \(K=\pi^2+1/2\) and \(e_\delta=\delta\sqrt{MK/2}\). If \(e_\delta<\sqrt m\), the weighted schedule has lower bound \((\sqrt m-e_\delta)^2\) and upper bound \((\sqrt M+e_\delta)^2\).
+\end{theorem}
+\begin{proof}
+Let \(P_\delta Y_x\) be constant and equal to \(Y_x(t_j)\) on each interval \(I_j=[t_j,t_{j+1})\). The intervals partition \((0,\infty)\) up to null endpoints. The fundamental theorem for the absolutely continuous output and Cauchy--Schwarz give
+\[
+\int_{I_j}\|Y_x(t)-Y_x(t_j)\|^2\dd t
+ \le \frac{(t_{j+1}-t_j)^2}{2}\int_{I_j}\|Y_x'(t)\|^2\dd t.
+\]
+Since \(t_{j+1}-t_j=\delta\min(1,t_j)\le\delta\min(1,t)\) for \(t\in I_j\), summing and applying \eqref{eq:hardy} bounds the squared error by \(e_\delta^2\|x\|^2\). In particular \(P_\delta Y_x\) is in \(L^2\), with squared norm exactly \(Q_{\Lambda,w}(x)\). The bounds follow from \eqref{eq:continuous} and the triangle and reverse triangle inequalities.
+\end{proof}
+In the sectorial special case \(|\theta(\lambda)|\le C(-\log|\lambda|)\) on spectral support, the same proof allows a geometric grid also at late times. Indeed,
+\[
+ \int_0^\infty t^2\|Y_x'(t)\|^2\dd t
+ \le 2M\int_0^\infty s\|D S_s x\|^2\dd s
+ \le \tfrac{M}{2}(1+C^2)\|x\|^2,
+\]
+with the multiplier at \(u=0\) equal to zero. Take \(t_j=(1+\delta)^j\) for all integers and use \(w_{t_j}=\delta t_j\). This assertion starts from continuous observation and includes unbounded raw sensor analysis; related logarithmic sampling starting with integer-time frames is treated in \cite{wu1}.
+
+\section{Exact obstruction to equal weights}
+\begin{theorem}[Common unweighted schedules]
+Suppose \eqref{eq:continuous} holds. The following conditions are equivalent:
+\begin{enumerate}
+\item \(A\) is boundedly invertible;
+\item \(G\) is Bessel;
+\item some countable unweighted common schedule gives a frame.
+\end{enumerate}
+When they hold, a sufficiently fine uniform lattice works (the Bessel-family result of \cite{aim}), and thus finite upper Beurling density is possible. Otherwise every positive weighted common schedule that gives a frame has no atom at zero and has times arbitrarily close to zero.
+\end{theorem}
+\begin{proof}
+If \(A\) is invertible, \(S_b\) has a bounded inverse for \(b>0\). Since \(x\mapsto Y_x(b)\) is bounded, applying it to \(S_b^{-1}x\) proves the raw Bessel bound. Conversely, if \(G\) has Bessel bound \(B\), take \(x\) supported on \(|\lambda|\le r<1\). Then \(Q(x)\le B\|x\|^2\int_0^\infty r^{2t}\dd t=B\|x\|^2/(-2\log r)\). For \(r\) sufficiently small this contradicts the lower bound unless the spectral projection vanishes, giving invertibility. In this case \(D\) is bounded and \(\int_0^\infty\|Y_x'\|^2\le M\|D\|^2\|x\|^2\), including the starting point by bounded raw analysis. The same hold argument on a fine uniform lattice starting at zero proves the known uniform sampling assertion, since all interval weights are equal.
+
+We prove the obstruction for any positive weighted common schedule having a frame bound and \(\inf\Lambda=a>0\). Fix a nonzero sensor \(g\) and a number \(r\in(0,1)\) such that \(v=E(\{|\lambda|\ge r\})g\ne0\). Such a choice exists since \(E(\{0\})=0\) and some sensor is nonzero. On this spectral subspace \(S_t\) has an inverse of norm at most \(r^{-t}\). For each \(b\ge0\), normalize \(x_b=S_b^{-1}v/\|S_b^{-1}v\|\) in this subspace. By continuity and \(v\ne0\), there is a fixed \(h>0\) such that for \(0\le u<h\),
+\[
+ |\langle S_{b+u}x_b,g\rangle|
+ =\frac{|\langle S_u v,v\rangle|}{\|S_b^{-1}v\|}
+ \ge \tfrac12\|v\|r^b .
+\]
+Testing the discrete upper bound on \(x_b\) shows that the total weight in \([b,b+h)\) is at most \(L r^{-2b}\), with \(L\) independent of \(b\).
+
+Now take unit \(x\) on the spectral subspace \(0<|\lambda|\le\epsilon\) with \(0<\epsilon<r\). For \(t\ge a\), use the bounded positive-time observation map at \(a/2\) and shift to get \(\|Y_x(t)\|\le L_a\epsilon^{t-a/2}\). Partition into buckets \([b,b+h)\) with \(b=a+kh\), \(k\ge0\). Then
+\[
+ Q_{\Lambda,w}(x)\le
+ L L_a^2 \sum_{k\ge0}r^{-2(a+kh)}\epsilon^{2(a+kh)-a}
+ =\frac{L L_a^2 r^{-2a}\epsilon^a}{1-(\epsilon/r)^{2h}} .
+\]
+This tends to zero as \(\epsilon\downarrow0\), contradicting the discrete lower bound if there is spectrum arbitrarily close to zero. If a schedule instead assigns positive weight at zero, its upper bound gives a raw Bessel bound immediately. Thus for noninvertible \(A\) any successful positive weighted schedule must have infimum zero but no atom there.
+
+Finally an unweighted schedule with times approaching zero cannot have an upper bound. For a nonzero sensor \(g\), the scalar sample \(\langle S_t g,g\rangle\) tends to \(\|g\|^2\) as \(t\downarrow0\); infinitely many of its squared magnitudes in the counting sum are bounded below by a positive constant. This completes the equivalence. It does not use a finite-density assumption on the negative side.
+\end{proof}
+
+\section{Both sampling scales can be necessary}
+Consider the fixed model \(A e_n=e^{-n}e_n\) and \(g_n=\sqrt{2n}\,e_n\) on \(\ell^2(\mathbb N)\), also used to illustrate the finite-window boundary in \cite{short}. Its half-line energy is exactly \(\|x\|^2\), but the initial analysis is unbounded. Let a positive atomic measure \(\mu\) encode any successful weighted common schedule with bounds \(d_0,D_0\). Applying its inequalities to \(e_n\) gives
+\[
+ d_0\le 2n\int e^{-2nt}\dd\mu(t)\le D_0 .
+\]
+In fact, \(F(s)=\mu([0,s])\) satisfies \(c s\le F(s)\le C s\) for all sufficiently small \(s>0\), with constants depending on the frame bounds. To see this, write \(L(u)=\int e^{-ut}\dd\mu(t)\). Monotonicity between consecutive even integers gives \(d_0/2\le uL(u)\le 2D_0\) for \(u\ge2\). Taking \(u=1/s\) proves \(F(s)\le 2eD_0 s\). For the opposite direction, the contribution from \(t>s\) to \(L(u)\) is at most \(e^{-us/2}L(u/2)\). Take \(u=b/s\) with \(b=2\log(16D_0/d_0)\) and \(s\) small, so that \(u/2\ge2\). The omitted contribution is at most \(d_0/(4u)\); hence \(F(s)\ge d_0s/(4b)\).
+
+Consequently, a successful support in this model cannot have arbitrarily large ratios \(s_2/s_1\) for empty intervals \((s_1,s_2)\) near zero: let \(s\uparrow s_2\) in the lower bound for \(F(s)=F(s_1)\) and use its upper bound at \(s_1\). This gives a lower bound on the number of observation times per logarithmic range, of the same order as a geometric schedule in this example. It does not claim optimal constants for general sensors.
+
+The same system can also be required to have linearly many late samples, by adjoining the Fourier blocks of Wu \cite[Section~6.2 and Lemma~6.4]{wu2}. We give the adaptation because our schedules may have infinitely many times below 1. On a block of dimension \(p=2^k\), \(k\ge1\), take eigenvalues \(e^{-1/p}e^{2\pi i j/p}\) for \(0\le j<p\), and one observation vector \(\sqrt{d/p}(1,\ldots,1)\), where \(d=1-e^{-2}\). The \(p\) spectral angles are distinct multiples of \(2\pi/p\) in the chosen branch. Orthogonality over one period \(p\) and summation over periods give continuous frame bounds \(e^{-2}\) and 1 on every block: the squared norm of the undamped orbit output integrates to \(d\|x\|^2\) over a period, and the damping multiplier there lies between \(e^{-2}\) and 1. Taking the direct sum with the fast diagonal model keeps a continuous frame and retains its early-time necessity.
+
+Let \(\alpha,\beta\) be bounds of a positive weighted schedule for this combined system, and let \(\mu\) encode its weights. On a Fourier block of dimension \(p\), the sampled Gramian contribution from any time set \(I\) has trace \(d\int_I e^{-2t/p}\dd\mu(t)\), since a sample is rank one and its vector norm squared is \(d e^{-2t/p}\). The discrete upper bound therefore gives \(\mu([0,R])\le C_\beta(1+R)\): use \(p\) a power of two with \(R\le p<2R\) for \(R\ge2\), and \(p=2\) for smaller \(R\). For any fixed \(L\ge1\), integration by parts with the latter mass bound gives
+\[
+ d\int_{(Lp,\infty)} e^{-2t/p}\dd\mu(t)
+ \le \frac{2d C_\beta}{p}\int_{Lp}^\infty(1+t)e^{-2t/p}\dd t
+ \le d C_\beta p(L+1)e^{-2L}.
+\]
+The trace contributed by \([0,1)\) is at most \(d\mu([0,1])=O_\beta(1)\), irrespective of the number of early samples. Choose \(L\) so large that the tail bound is at most \(\alpha p/4\). For all sufficiently large \(p\) the early trace is also at most \(\alpha p/4\). If there are \(N\) sample times in \([1,Lp]\), the contribution there has rank at most \(N\). On its kernel the lower frame inequality must be paid by the early and late traces, so \(\alpha(p-N)\le\alpha p/2\), giving \(N\ge p/2\) (immediate if \(N\) is infinite). Taking \(p\) dyadic with \(R/(2L)<p\le R/L\) gives \(\#(\Lambda\cap[1,R])\ge R/(4L)\) for all sufficiently large \(R\). Thus a pure geometric schedule cannot work on this fixed continuously observable model, even with arbitrary positive weights. For this example the two counting orders of the hybrid construction cannot in general be improved; this is not an optimality assertion for each operator.
+
+The results concern stable recovery in the specified energy norm. They do not assert that samples accumulating at zero can be acquired with a positive minimum sampling interval, that an observationally equivalent finite data record exists, or that a noise or hardware model inherits the frame bounds. The weighted construction preserves information in the ideal common-time model; it is not an unweighted finite-density answer for non-Bessel sensors.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{survey} A. Aldroubi, C. Cabrelli, I. Krishtal and U. Molter,
+\emph{Dynamical sampling: A survey}, La Matematica 5 (2026), article 37.
+\href{https://doi.org/10.1007/s44007-026-00215-y}{doi:10.1007/s44007-026-00215-y}.
+\bibitem{ahp} A. Aldroubi, L. Huang and A. Petrosyan,
+\emph{Frames induced by the action of continuous powers of an operator},
+J. Math. Anal. Appl. 478 (2019), 1059--1084.
+\href{https://doi.org/10.1016/j.jmaa.2019.05.066}{doi:10.1016/j.jmaa.2019.05.066}.
+\bibitem{dmm} R. Díaz Martín, I. Medri and U. Molter,
+\emph{Continuous and discrete dynamical sampling}, J. Math. Anal. Appl. 499 (2021), 125060.
+\href{https://doi.org/10.1016/j.jmaa.2021.125060}{doi:10.1016/j.jmaa.2021.125060}.
+\bibitem{aim} S. Sadeghi (contributor),
+\emph{Uniform time sampling of infinite-window normal-operator frames},
+public AI-assisted research note, AIM 457 (now 657), 1 October 2026.
+\href{https://github.com/MColbrook/AIM/pull/10}{Submission and review record}.
+\bibitem{fs} D. Freeman and D. Speegle,
+\emph{The discretization problem for continuous frames}, Adv. Math. 345 (2019), 784--813.
+\href{https://doi.org/10.1016/j.aim.2019.01.006}{doi:10.1016/j.aim.2019.01.006}.
+\bibitem{wu1} J. Wu, \emph{Universal weighted sampling of positive and normal operator orbits}, 2026.
+\href{https://arxiv.org/abs/2610.11888}{arXiv:2610.11888}.
+\bibitem{wu2} J. Wu, \emph{Optimal weighted sampling of positive and normal operator orbits}, 2026.
+\href{https://arxiv.org/abs/2610.31278}{arXiv:2610.31278}.
+\bibitem{short} Anonymous, \emph{Finite observation windows for continuous powers of normal operators}, unrefereed public candidate, 5 November 2026.
+\href{https://github.com/ipitchford/finite-normal-observation-windows/tree/c8124f5a7d26106c4991134742cf4ecc07da230e}{Version 0.1.0-candidate}.
+\end{thebibliography}
+\end{document}

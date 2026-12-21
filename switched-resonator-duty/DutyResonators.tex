@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp duty-constrained growth of switched resonators},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{\vspace{-1.1em}Sharp duty-constrained growth\\of switched resonators}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle\vspace{-2em}
+\begin{abstract}
+For two planar linear generators that rotate in the same sense, we determine the largest growth rate at a prescribed time share. The bound allows arbitrary timing and intermediate settings, but one interval in each setting per period attains it. Unless the trace-free generators share an invariant ellipse, the growth rate is analytic and strictly concave in the interior duty, with explicit slopes and cubic corrections at both endpoints. A periodic angular potential gives sharp finite-time exponential bounds at exact duty and quantifies the effect of cumulative duty error. In a switched RLC model the result distinguishes modulation patterns that can overcome damping from those ruled out by the same occupation budget.
+\end{abstract}
+
+\section{Model and main result}
+Let \(A_0,A_1\) be real \(2\times2\) matrices. Define \(J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\), \(e=e_\theta=(\cos\theta,\sin\theta)^T\), and
+\[
+ g_i(\theta)=(Je)^TA_i e,\qquad h_i(\theta)=e^TA_i e,\qquad i=0,1 .
+\]
+Assume \(g_i>0\) at every angle. A simultaneous reflection changes the convention if both rotate clockwise. For measurable \(0\le u(t)\le1\), write \(X_u(t)\) for the fundamental matrix of
+\[
+ \dot x = \bigl[(1-u)A_0+u A_1\bigr]x,\qquad X_u(0)=I.
+\]
+Binary \(u\) is the actual two-setting case; intermediate \(u\) is an affine change of generator. Let \(U(t)=\int_0^t u(s)\,ds\), and define the worst exact-duty finite-window gain
+\[
+ M_p(T)=\sup_{U(T)=pT}\norm{X_u(T)}_{2\to2},\qquad 0\le p\le1 .
+\]
+Put \(\mu_i=\tr(A_i)/2\), \(B_i=A_i-\mu_i I\), \(\omega_i=\sqrt{\det B_i}>0\), and
+\[
+ K=-\frac{\tr(B_0B_1)}{2\omega_0\omega_1},\qquad
+ \sigma_0=\omega_1\sqrt{K^2-1},\quad \sigma_1=\omega_0\sqrt{K^2-1}.
+\]
+In particular \(K\ge1\); equality means that \(B_1\) is a positive multiple of \(B_0\), or equivalently that the trace-free flows preserve the same positive definite quadratic form. Below, \(\Lambda(p)\) is the total rate and \(\lambda(p)=\Lambda(p)-[(1-p)\mu_0+p\mu_1]\) is its trace-free part.
+
+\begin{theorem}\label{main}
+There is a function \(\Lambda:[0,1]\to\R\) with these properties.
+\begin{enumerate}
+\item For each \(p\), \(\log M_p(T)=\Lambda(p)T+O(1)\) for all \(T\ge0\), with the additive constant uniform in \(p\) for fixed generators. The same lower bound holds with only binary controls. Also \(\Lambda(p)\) is the supremum of asymptotic upper exponents among schedules with \(U(T)/T\to p\).
+\item For \(0<p<1\) a periodic two-pulse schedule with times \((1-p)P,pP\) attains \(\Lambda(p)\). If \(K>1\), its optimal period \(P\) is unique among schedules with exactly one pulse of each setting per period (up to a change of cycle origin). At \(p=0,1\) a pure setting attains the rate.
+\item If \(K=1\), then \(\lambda\equiv0\). If \(K>1\), \(\lambda\) is positive, real analytic and strictly concave on \((0,1)\). It vanishes at the endpoints and satisfies
+\[
+\begin{split}
+ \lambda(p)&=\sigma_0p-\frac{\pi^2\sigma_0}{6}
+          \left(\frac{\omega_1K}{\omega_0}\right)^2p^3+o(p^3),\\
+ \lambda(1-p)&=\sigma_1p-\frac{\pi^2\sigma_1}{6}
+          \left(\frac{\omega_0K}{\omega_1}\right)^2p^3+o(p^3)
+ \qquad(p\downarrow0).
+\end{split}
+\]
+\item For \(0<p<1\) there is a constant \(C_p\) such that every schedule satisfies, for all \(T\ge0\),
+\[
+ \log\norm{X_u(T)}_{2\to2}
+ \ \le\ \Lambda(p)T+\Lambda'(p)\,[U(T)-pT]+C_p.
+ \tag{1}
+\]
+In the proportional case use the derivative of the affine function.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Related work.}
+Balde, Boscain and Mason \cite[Theorem~1 and Definition~3]{BBM} construct a worst trajectory and determine stability for unrestricted planar switching. Their criterion on scalar-shifted generators already characterizes the critical growth level of the priced problem. In the co-rotating case the two-ray geometry is thus also a starting point for, rather than a separate discovery of, our duty calculation. Agrachev and Motta \cite[Sections~4.3--4.4]{AM} optimize unrestricted growth in \(\mathrm{SL}_2(\R)\) and analyze periodic bang--bang controls. Rahn and Mote \cite[Sections~5--6]{RM} give a critical damping calculation and an extremal switching law for the damped Hill equation under bounded, otherwise unrestricted modulation. Repeated oscillator-frequency jumps were used by Janszky and Adam \cite{JA}. The distinction here is the prescribed time share, its exact analytic rate curve and endpoint losses, and a sharp estimate against arbitrary timing at that share.
+
+\section{A priced angular potential}
+After subtracting the scalar trace halves, \(B_i\) replaces \(A_i\); retain \(h_i=e^TB_ie\) and note that \(g_i\) is unchanged. The removed scalar multiplier is exactly \(\exp(\mu_0T+(\mu_1-\mu_0)U(T))\). Set \(Q_i=-J B_i\). Trace zero makes \(Q_i\) symmetric and \(g_i=e^T Q_i e>0\) makes it positive definite. Thus \(B_i=JQ_i\) preserves the norm from \(Q_i\) and \(B_i^2=-\omega_i^2 I\). If it preserves another quadratic form shared with \(B_{1-i}\), both trace-free matrices become skew-symmetric after the same coordinate change and are positive multiples. Conversely proportional matrices share the metric. In that case all affine combinations are skew in the same coordinates; this proves the claims for \(K=1\) once that condition is identified below.
+
+For a nonzero trajectory write \(x=r e_\theta\); the equations are \(\dot\theta=g_u=(1-u)g_0+u g_1>0,\ (\log r)'=h_u=(1-u)h_0+u h_1\). A price \(\beta\in\R\) has a unique real level \(L=L(\beta)\) satisfying
+\[
+ \int_0^\pi f(\theta)\,d\theta=0,\qquad
+ f=\max_{i=0,1} f_i,\qquad f_i(\theta)=\frac{h_i(\theta)-L-\beta i}{g_i(\theta)} .
+ \tag{2}
+\]
+Indeed the integral is continuous, strictly decreasing in \(L\), with opposite signs at large positive and negative \(L\). The zero varies continuously with \(\beta\) by the same argument and uniform positivity of \(g_i\). Let \(V\) be a periodic primitive of \(f\), and \(D_i=g_i f-h_i+L+\beta i\ge0\). Integration yields the exact calibration identity, with no restriction on switch count:
+\[
+ \log\frac{r(T)}{r(0)}
+ =LT+\beta U(T)+V(\theta_T)-V(\theta_0)
+ -\int_0^T\big[(1-u)D_0(\theta)+u D_1(\theta)\big]\,dt.
+ \tag{3}
+\]
+Both angles and radius are absolutely continuous, so the formula holds for arbitrary measurable \(u\). Equality apart from the bounded angular endpoint term holds when the winning mode is used. The strict inequality away from its two switch rays also makes the rule rigid in the following sense: at exact mean \(p\), if a trajectory reaches the optimal exponent in the limit, the integrated loss in (3) divided by \(T\) tends to zero. Time spent using a losing mode, away from a fixed neighborhood of the switch rays, then has vanishing proportion; for intermediate settings the analogous statement bounds the time integral of the losing weight. No claim of exact periodicity of every asymptotic optimizer is needed.
+
+\paragraph{The endpoint prices.}
+Let \(S_1\) be the symmetric part of \(B_1\) in a positively oriented \(Q_0\)-Euclidean coordinate system, so \(B_0=\omega_0 J\). This coordinate change leaves the sign of angular speed positive. For trace-free generators write \(B_1=bJ+S_1\), where \(b=-\tr(B_0B_1)/(2\omega_0)=\omega_1 K>0\) by the positive angular speed. Then \(\omega_1^2=b^2-\norm{S_1}_{2\to2}^2\), so \(K\ge1\) and \(\norm{S_1}_{2\to2}=\sigma_0\). This also proves the proportional characterization. In these coordinates \(h_0=0,\ g_0=\omega_0,\ \max h_1=\sigma_0\). More invariantly this maximum equals \(\max_\theta(h_1-g_1 h_0/g_0)\): the radial change from the new norm shifts both \(h_i\) by the same angular derivative times \(g_i\), with the angle reparametrized.
+
+Each pure mode has \(\int_0^\pi h_i/g_i=0\): indeed the trajectory returns to the opposite ray with the same radius after time \(\pi/\omega_i\). Thus \(L=0\) exactly when mode 0 wins everywhere at \(L=0\), namely for \(\beta\ge\sigma_0\). Interchanging modes gives \(L=-\beta\) for \(\beta\le-\sigma_1\). In the open interval \((-\sigma_1,\sigma_0)\) both modes win on sets of positive measure. In fact, \(L\ge\max(0,-\beta)\) by taking a single branch in (2), and if either branch wins almost everywhere then the zero integral forces the corresponding pure level and price.
+
+\paragraph{Exactly one pulse at each setting.}
+For interior prices the numerator of \(f_1-f_0\), after multiplying by \(g_0g_1\), is
+\[
+ -\det(B_0e,B_1e)+L(g_1-g_0)-\beta g_0 .
+ \tag{4}
+\]
+It is homogeneous quadratic in \(e\). Its restriction to the projective circle is a constant plus a sinusoid in \(2\theta\). Since it takes both signs, it has two simple zeros and exactly one winning arc \(I_i\) for each setting. Its endpoints are analytic functions of \(L,\beta\) locally, and the integrals over arcs are analytic there. Let
+\[
+ T_i=\int_{I_i}\frac{d\theta}{g_i(\theta)},\qquad P=T_0+T_1,\qquad p=T_1/P.
+\]
+The derivative of the integral in (2) with respect to \(L\) is \(-P\) and with respect to \(\beta\) is \(-T_1\), since the integrands coincide at switches. Thus \(L'(\beta)=-p\). Along (2) the derivative of \(\Delta=f_1-f_0\) with respect to \(\beta\) is \(-p/g_0-(1-p)/g_1<0\); consequently the mode-1 winning arc strictly shrinks as \(\beta\) increases. More explicitly, a second derivative of (2), including the two moving boundaries, gives
+\[
+ L''(\beta)=\frac1P\sum_{\Delta(\theta)=0}
+       \frac{\big[p/g_0(\theta)+(1-p)/g_1(\theta)\big]^2}
+            {|\partial_\theta\Delta(\theta)|}>0 .
+ \tag{5}
+\]
+Here the sum is over two projective angles. To see the boundary term, differentiate the integral of the two first derivatives once more. At an endpoint \(\theta_*\), the integrand jump is the total derivative of \(\Delta\), and \(\theta_*'=-\dot\Delta/\partial_\theta\Delta\); choosing the positive side produces the displayed square. The fixed-arc second derivative contributes \(-P L''\).
+
+At each endpoint price the disappearing mode can tie only at one ray, since a nonzero trace-zero symmetric part has a unique largest eigenline. Hence by dominated convergence the corresponding time fraction vanishes there. It follows that \(p(\beta)\) decreases analytically from 1 to 0, with derivative strictly negative, and has an analytic inverse. If a start ray is a switch ray, the winning rule is exactly one time interval of each setting, repeated every \(P\). The projective angle advances by \(\pi\) and its eigenvector radius is multiplied by \(\exp[(L+\beta p)P]\). This proves \(\lambda(p)=L+\beta p\) by (3), and \(\lambda'(p)=\beta,\ \lambda''(p)=-1/L''(\beta)<0\). Continuity to zero at both endpoints follows from the pure levels and the bounded endpoint prices. Strict concavity implies positivity. At pure duty no switching is possible up to null sets; the trace-free flow preserves its positive quadratic form and its Euclidean gain is bounded above and below.
+
+The upper bound (1) follows from (3), after restoring the trace halves. For the lower bound take the attaining periodic schedule \(u_*\) and its distinguished ray. For every \(T\), the sliding discrepancy \(\int_s^{s+T}(u_*(v)-p)\,dv\) is continuous, periodic in \(s\), and has zero period mean by Fubini. Some starting point of this same schedule gives exact share on the length-\(T\) interval. Starting the state on its corresponding ray gives zero loss in (3), and hence logarithmic gain at least \(\lambda(p)T-\osc V\) in the trace-free system. The constants are uniform in \(p\): \(|\beta|\le\max(\sigma_0,\sigma_1)\), and (2) then bounds \(|L|\) and \(\norm f_\infty\) uniformly from the bounds on \(h_i,g_i\); also \(\osc V\le\pi\norm f_\infty\). A schedule with limiting share \(p\) has upper exponent at most \(\Lambda(p)\) by (1), and the periodic one attains it. At \(p=0,1\) one may use (3) with an endpoint price for the same limiting-share argument; in the proportional case the shared metric gives the result directly.
+
+\paragraph{Sharp near-optimal rigidity.}
+For \(0<p<1\) and \(K>1\), let \(u_*(\theta)\) choose the winning settings at the two arcs. Among exact-duty trajectories with log gain \(\lambda(p)T-O(1)\) in the trace-free system, the integrated mismatch \(\int_0^T|u(t)-u_*(\theta_t)|\,dt\) is \(O(\sqrt{1+T})\), and this order is attained. Indeed by (3) the integrated nonnegative price loss is bounded. Outside angular collars of width \(\delta\) around the simple switch rays it is at least a fixed multiple of \(\delta|u-u_*|\); inside the collars the total time is \(O(\delta(1+T))\), using positive bounded angular speeds. Choose \(\delta=(1+T)^{-1/2}\).
+
+For sharpness, in a local parametrization of the mode-1 arc \((a,b)\), replace its start by \(a+\varepsilon\), and adjust its end to \(b+\eta(\varepsilon)\) preserving \(p\). This adjustment exists with \(\eta(0)=0,\ \eta'(0)=W(a)/W(b)>0\), because the derivatives of the share with respect to the endpoints are \(-W(a)/P,W(b)/P\), where \(W=(1-p)/g_1+p/g_0\). The perturbed rule produces a periodic traversal, with \(O(\varepsilon^2)\) loss and mismatch comparable to \(\varepsilon\) per traversal. This uses the simple switch roots and the bounded speeds. The sliding-interval argument applies to this new periodic rule and ensures exact terminal duty while (3) bounds the total loss by \(O((1+T)\varepsilon^2)\). For all sufficiently large \(T\), the traversals wholly contained in that interval give mismatch at least a constant times \(T\varepsilon\). Taking \(\varepsilon=T^{-1/2}\) proves sharpness.
+
+\section{Period formula and rare-setting asymptotics}
+Define \(\mathcal A(x)=\operatorname{arcosh}|x|\) if \(|x|>1\), and \(0\) otherwise. The product of the two time evolutions, with trace removed, has determinant one and half-trace \(\cos x\cos y-K\sin x\sin y\), where \(x=\omega_0(1-p)T,\ y=\omega_1 pT\). This follows from \(e^{tB_i}=I\cos(\omega_i t)+B_i\sin(\omega_i t)/\omega_i\). Consequently for \(0<p<1\),
+\[
+ \lambda(p)=\max_{T>0}\frac{\mathcal A(\cos x\cos y-K\sin x\sin y)}{T}.
+ \tag{6}
+\]
+When \(K>1\) the maximum is positive. For any maximizing period, take a real expanding eigenvector of the product. Its projective angle advances through \(j\pi\), \(j\ge1\), and \(V\) has zero net change. Equality of exponents forces the nonnegative loss integral in (3) to vanish over the period. The controls must therefore follow the two winning arcs on every turn, requiring \(2j\) switches on the temporal circle. A two-pulse period has only two; hence \(j=1\), and both durations are prescribed by the same unique arcs. This proves the period claim.
+
+For the first rare-setting expansion choose the \(Q_0\) metric coordinates above. Write \(\delta=\sigma_0-\beta\downarrow0\). At the unique maximizing ray \(\theta_*\),
+\[
+ h_1(\theta)=\sigma_0-2\sigma_0(\theta-\theta_*)^2+O((\theta-\theta_*)^4),
+ \qquad g_1(\theta_*)=\omega_1 K .
+\]
+The first identity is the symmetric Rayleigh quotient; the second holds because \(S_1 e_{\theta_*}\) is parallel to \(e_{\theta_*}\). Equation (2) can be rewritten
+\[
+ \frac{\pi L}{\omega_0}
+ =\int_0^\pi\frac{[h_1-\sigma_0+\delta+L(g_1/\omega_0-1)]_+}{g_1}\,d\theta.
+\]
+The inequalities \(0\le L\le\delta\) follow by testing the levels \(0,\delta\) in (2). The positive part is therefore confined to a window of width \(O(\sqrt\delta)\), where it is \(O(\delta)\). Thus \(L=O(\delta^{3/2})\), and the window has length \(2\sqrt{\delta/(2\sigma_0)}(1+o(1))\) by rescaling its two boundaries. As \(P\to\pi/\omega_0\), the time fraction is
+\[
+ p=\frac{2\omega_0}{\pi\omega_1 K}\sqrt{\frac{\delta}{2\sigma_0}}\,(1+o(1)).
+\]
+Invert and integrate \(\lambda'(p)=\beta\) from zero to obtain the first expansion in Theorem~\ref{main}. Interchange the settings for the other.
+
+\section{A tunable series RLC interpretation}
+Let \(L_{\rm c}>0\) be a fixed inductance, \(R\ge0\) a fixed resistance, and \(C(t)>0\) an externally prescribed capacitance. With charge \(q\), current \(i=\dot q\), and capacitor voltage \(q/C(t)\), Kirchhoff's law gives \(q''+(R/L_{\rm c})q'+q/(L_{\rm c}C(t))=0\). This charge model follows from the time-varying series circuit laws in \cite[Eqs.~(1)--(2)]{SSD}; see also the RLC circuit example in \cite{PMST}. Put \(d=R/(2L_{\rm c})\), and for the two capacitances set \(\Omega_j^2=1/(L_{\rm c} C_j)-d^2>0\). In the fixed coordinates \((q,(i+dq)/\omega_{\rm ref})\) for any reference \(\omega_{\rm ref}>0\), the matrix in mode \(j\) is
+\[
+ -dI+\begin{pmatrix}0&\omega_{\rm ref}\\-\Omega_j^2/\omega_{\rm ref}&0\end{pmatrix}.
+\]
+It fits the common rotation hypothesis after reflection; the trace-free frequencies are \(\Omega_j\). Intermediate control is affine in inverse capacitance, not in capacitance. At prescribed duty, the worst asymptotic amplitude rate is \(\lambda(p)-d\). If negative it rules out exponential growth for schedules with that limiting share, and gives uniform exponential control under a fixed bound on cumulative duty discrepancy by (1). At equality the same bound gives bounded gain under bounded discrepancy, and the attaining periodic schedule has a neutral eigenmode. A limiting share alone does not imply uniform transient control or bounded gain at equality.
+
+For example, take shifted frequencies \(1,2\;{\rm s}^{-1}\), \(d=1/4\;{\rm s}^{-1}\), and high-setting share \(1/3\). A quarter-turn at each frequency gives a period \(3\pi/4\) seconds and trace-free gain \(2\) on an eigenvector. Its net rate is \(4\log(2)/(3\pi)-1/4>0\), whereas the constant affine setting at the same mean decays at rate \(1/4\;{\rm s}^{-1}\). This illustrates the importance of timing, not optimality of the quarter-turn choice or a measured device.
+
+The time share is not a bound on drive energy. An ideal capacitance change at fixed charge and current changes stored electrical energy by \(q^2\Delta(1/C)/2\); for smooth modulation the energy derivative is \(-Ri^2+(q^2/2)(1/C)'\). Any parametric gain is supplied by the modulation. The exponent is in inverse seconds for a fixed charge/current norm, and twice that exponent describes the squared norm; stored energy is equivalent up to bounded factors for the specified capacitance interval. An ideal prescribed capacitance step in this ODE is not a model of charge sharing between separate charged components. The homogeneous model does not include finite transition speed, pump bandwidth, parasitics, saturation, current limits or a minimum dwell time.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{10}
+\bibitem{AM} A. A. Agrachev and M. Motta, Lyapunov exponents of linear switched systems, \emph{Regul. Chaotic Dyn.} 30 (2025), 481--503. \href{https://doi.org/10.1134/S1560354725040033}{doi:10.1134/S1560354725040033}.
+\bibitem{BBM} M. Balde, U. Boscain and P. Mason, A note on stability conditions for planar switched systems, \emph{Int. J. Control} 82 (2009), 1882--1888. \href{https://doi.org/10.1080/00207170902802992}{doi:10.1080/00207170902802992}.
+\bibitem{JA} J. Janszky and P. Adam, Strong squeezing by repeated frequency jumps, \emph{Phys. Rev. A} 46 (1992), 6091--6092. \href{https://doi.org/10.1103/PhysRevA.46.6091}{doi:10.1103/PhysRevA.46.6091}.
+\bibitem{PMST} G. Ptitcyn, M. S. Mirmoosa, A. Sotoodehfar and S. A. Tretyakov, A tutorial on the basics of time-varying electromagnetic systems and circuits: Historic overview and basic concepts of time-modulation, \emph{IEEE Antennas Propag. Mag.} 65 (2023), 10--20. \href{https://doi.org/10.1109/MAP.2023.3261601}{doi:10.1109/MAP.2023.3261601}.
+\bibitem{RM} C. D. Rahn and C. D. Mote, On the stability of the damped Hill's equation with arbitrary, bounded parametric excitation, \emph{J. Appl. Mech.} 60 (1993), 366--370. \href{https://doi.org/10.1115/1.2900802}{doi:10.1115/1.2900802}.
+\bibitem{SSD} S. Surappa, S. Satir and F. L. Degertekin, A capacitive ultrasonic transducer based on parametric resonance, \emph{Appl. Phys. Lett.} 111 (2017), 043503. \href{https://doi.org/10.1063/1.4995564}{doi:10.1063/1.4995564}.
+\end{thebibliography}
+\end{document}
+

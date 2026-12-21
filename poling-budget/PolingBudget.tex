@@ -1,0 +1,223 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.4em}
+\hypersetup{pdftitle={A sharp domain-wall budget for broadband quasi-phase matching},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\title{\vspace{-1.3em}A sharp domain-wall budget for broadband\\ quasi-phase matching}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle\vspace{-1.4em}
+\begin{abstract}
+For ideal undepleted guided-wave frequency conversion, the tuning amplitude is the spatial Fourier transform of the signed coupling profile. We determine the sharp large-bandwidth minimum-power response attainable by binary poling with a prescribed number of domain walls and a decreasing longitudinal amplitude envelope. For several separated detuning windows the entire limiting region of guaranteed response levels is one explicit simplex. The same bound holds over every allowed binary pattern, not only chirped or periodically poled patterns. Weighted chirps attain the bound, uniformly including the band edges. With strictly decreasing coupling, near equality below the full-length wall budget forces the normalized wall distribution to concentrate exactly on the strongest part of the guide. At the critical sparse scale the optimal integrated power has a separate time--frequency variational limit. The theorem concerns the normalized, low-conversion response, not fabrication, minimum domain width, or absolute conversion efficiency.
+\end{abstract}
+
+\section{Model and main result}
+Let the normalized propagation coordinate be \(x\in[0,1]\). Let \(a\in C^1([0,1])\) be fixed, positive, and nonincreasing. A binary poled guide has a sign profile \(s(x)\in\{-1,1\}\) that is piecewise constant with at most \(N\) internal sign changes. Values at the jump points do not matter. The integral of interest is
+\begin{equation}\label{transform}
+ F_s(k)=\int_0^1 a(x)s(x)e^{-\ii kx}\dd x .
+\end{equation}
+We measure normalized power \(|F_s(k)|^2\), not field amplitude. Fix \(m\ge1\) closed intervals \(J_j=[c_j,d_j]\subset\R\), with \(\Delta_j=d_j-c_j>0\) and a positive gap between any two. The desired detuning windows are \(K+WJ_j\), with \(K,W>0\). Define the available weighted length and the normalized guaranteed levels by
+\begin{equation}\label{definitions}
+ r=\min(1,\pi N/K),\quad H(r)=\int_0^r a(x)^2\dd x,\qquad
+ T_j(s)=\frac{W}{H(r)}\min_{k\in K+WJ_j}|F_s(k)|^2 .
+\end{equation}
+The scale \(K/\pi\) is the number of internal walls of a full-length first-order square-wave grating, up to an endpoint error. The proof makes no periodicity or per-domain spacing assumption on competitors.
+
+\begin{theorem}\label{main}
+Consider any family with \(r>0\) and
+\begin{equation}\label{regime}
+ W\longrightarrow\infty,\qquad W/K\longrightarrow0,\qquad Wr\longrightarrow\infty .
+\end{equation}
+There is no further joint scale restriction on the wall fraction \(r\).
+\begin{enumerate}
+\item Uniformly over all allowed sign profiles,
+\begin{equation}\label{sum}
+ \sum_{j=1}^m \Delta_j T_j(s)
+ \ \le\ \frac{8}{\pi}\bigl[1+O(\sqrt{W/K})\bigr].
+\end{equation}
+Each nonnegative \(m\)-tuple \((t_1,\dots,t_m)\) with \(\sum_j\Delta_j t_j\le 8/\pi\) occurs as a limit of the \(T_j(s)\) along the given family. The constructed profiles actually satisfy \(W|F_s(k)|^2/H(r)=t_j+o(1)\) uniformly in the entire \(j\)th window.
+\item Suppose \(a\) is strictly decreasing and \(\pi N/K\to r_0\in(0,1)\). If a sequence of allowed profiles has \(\sum_j\Delta_j T_j(s)\to 8/\pi\), then
+\begin{equation}\label{rigid}
+ \frac{\pi}{K}\sum_{x:\ s\ {\rm jumps\ at}\ x}\delta_x
+ \ \rightharpoonup\ {\boldsymbol 1}_{[0,r_0]}(x)\dd x .
+\end{equation}
+This is a distribution statement about wall locations, not about their exact spacings or phases.
+\end{enumerate}
+\end{theorem}
+
+For example, with one target interval \([-1,1]\) the asymptotic maximin power is \(4H(r)/(\pi W)\). If \(a(x)=e^{-\lambda x}\) with \(\lambda>0\), then \(H(r)=(1-e^{-2\lambda r})/(2\lambda)\), not \(rH(1)\). More generally, to guarantee a common floor in all \(m\) windows replace the single interval width by \(\sum_j\Delta_j\), without charging the gaps. Splitting weight between the windows is optional: \eqref{sum} and its converse also quantify how one floor can be traded for another. For constant \(a\), translation does not identify a preferred position for the active part when its endpoints remain in the guide.
+
+\paragraph{Prior work.}
+Fejer, Magel, Jundt and Byer \cite{FMJB} derive the weak-conversion Fourier model, first-order coupling, and grating tailoring, including a Parseval area argument \cite[Sec.~IV.B]{FMJB}. Imeshev et al.~\cite{Imeshev} analyze the frequency transfer for general gratings and material dispersion in the undepleted regime. Chirped/apodized gratings and multiple-channel response shaping are established \cite{PPF,Apodized,Channels,ChirpLN}. Phillips, Gallmann and Fejer \cite{Convex} numerically design relaxed first-order envelopes with a \(2/\pi\) magnitude constraint; Norton and de Sterke \cite{Norton} optimize binary gratings for a prescribed Fourier target. These prior results address different objectives or design classes from a global bound on continuous-window floors under a total wall count. Fan \cite{Fan} obtains a binary optimum for a different cascaded process under an independent-phase averaged model, and studies a minimum-width constraint. The distinction here is a universal finite-wall-count bound together with its sharp multiband converse and rigidity of wall placement in a monotone envelope. Neither the square wave's first Fourier coefficient nor the use of chirps or separate grating sections is new.
+
+\section{An upper bound over all binary patterns}
+Use the Fourier convention of \eqref{transform} on \(\R\) and extend \(as\) by zero. Write \(J=\bigcup_j J_j\) and \(D=K+WJ\). The orthogonal band projection \(P_D\) satisfies
+\begin{equation}\label{projection}
+ \frac1{2\pi}\int_D |F_s(k)|^2\dd k=\|P_D(as)\|_2^2.
+\end{equation}
+Its norm is the supremum of \(\operatorname{Re}\int_0^1 s(x)e^{-\ii Kx}a(x)\overline{g(x)}\dd x\) over \(\|g\|_{L^2(\R)}=1\) with \(\operatorname{supp}\widehat g\subset WJ\). A global phase takes care of the absolute value. In all estimates, constants depend only on the fixed windows and \(a\). In particular \(\|g'\|_2\le C W\).
+
+Partition \([0,1]\) into equal cells \(I\) of length \(h=1/\lceil\sqrt{KW}\rceil\). Assign each wall to its cell (choose either side for walls on boundaries). Let \(n_I\) be the number assigned, \(a_I=\sup_I a\), \(g_I=h^{-1}\int_I g\), and
+\[
+ \rho_I=\min(1,\pi n_I/(Kh)),\quad
+ \rho(x)=\rho_I\ \text{on }I,\qquad
+ U=\bigcup_{\rho_I=1} I .
+\]
+In particular \(\int\rho\le r\) and \(|U|\le r\). We prove the more precise uniform bound, before the supremum over \(g\),
+\begin{equation}\label{localdual}
+ \operatorname{Re}\int_0^1 s(x)e^{-\ii Kx}a(x)\overline{g(x)}\dd x
+ \le \frac2\pi\sum_I h a_I|g_I|\rho_I
+       + C\sqrt r\sqrt{W/K}.
+\end{equation}
+
+On \(U\), first freeze \(a,g\) to their cell representatives. The total error is \(O(\sqrt r h(1+W))\) by Cauchy--Schwarz on \(U\), the cell Poincar\'e inequality and the Lipschitz bound on \(a\). For the frozen integrand of each dense cell, take absolute values of the real cosine; its integral is \(2h/\pi+O(K^{-1})\), uniformly in phase. The remaining error is \(O(\sqrt r/(Kh))\), since \(\sum_{\rho_I=1}h|g_I|\le \sqrt r\). This gives the corresponding part of the main sum.
+
+On the \emph{whole complement} of \(U\), use the exact antiderivative
+\[
+ \frac{e^{-\ii Kx}\overline{g_K(x)}}{-\ii K}
+ \quad\text{of }e^{-\ii Kx}\overline{g(x)},\qquad
+ \widehat g_K(\xi)=\frac{K}{K+\xi}\widehat g(\xi).
+\]
+It is defined once \(W/K\) is small. It satisfies
+\(\|g_K\|_2\le C\), \(\|g_K'\|_2\le CW\), \(\|g_K-g\|_2\le CW/K\), and \(\|g_K\|_\infty\le C\sqrt W\) by the Fourier support. Integration by parts on the complement's components yields a contribution of at most \(2a(x_j)|g_K(x_j)|/K\) for each interior wall \(x_j\) there; the piecewise integrals of \(a'\) cost \(O(1/K)\). There is no boundary term at interfaces between consecutive sparse cells unless it is an actual jump. Comparing each wall contribution with its frozen cell value gives the main sparse sum, since \(2n_I/K=2h\rho_I/\pi\) on sparse cells. The error is at most
+\[
+ C\sum_I h\rho_I \sup_I|a\overline {g_K}-a_I\overline {g_I}|
+ \ \le\ C\sqrt r\,[h(1+W)+W/K] .
+\]
+For the last inequality, the weighted sum of the squared suprema, with weights \(h\), is bounded by \(C[h(1+W)+W/K]^2\): subtract the \(g_K\) cell averages (supremum deviation at most \(\sqrt h\|g_K'\|_{2,I}\)), compare the two averages, and use \(\sup_I|a-a_I|\le Ch\). Walls on the boundary of \(U\) need not be interior contributions; counting them on a sparse cell can only enlarge the main sum.
+
+Charge each boundary term on \(\partial U\) to its adjacent dense cell. Because \((\sum_I h\sup_I|g_K|^2)^{1/2}\le C(1+hW)\), also by the cell average and derivative bound, these terms cost at most \(C\sqrt r(1+hW)/(Kh)\). The two possible domain endpoints cost \(O(\sqrt W/K)\). Since \(N\ge1\) and \(K\to\infty\), \(r\ge\pi/K\) for large \(K\), so this last error and \(O(1/K)\) are both bounded by \(C\sqrt r\sqrt{W/K}\). All the preceding remainders have the same bound at our choice of \(h\). This proves \eqref{localdual} without requiring \(r\) to be bounded below.
+
+By Cauchy--Schwarz, \(\sum_I h|g_I|^2\le1\). Moreover, replacing \(a_I^2\) by \(a^2\) costs at most \(Ch\int\rho^2\le Ch r\). Thus \eqref{localdual} implies
+\begin{equation}\label{precise}
+ \|P_D(as)\|_2\le \frac2\pi\Big(\int_0^1 a^2\rho^2+Ch r\Big)^{1/2}
+                      +C\sqrt r\sqrt{W/K}.
+\end{equation}
+Filling \([0,r]\) first maximizes \(\int a^2\rho\) among \(0\le\rho\le1\) with \(\int\rho\le r\), because \(a^2\) is nonincreasing. The comparison follows by subtracting the level \(a(r)^2\) on the two sides of \(r\). In particular \(\int a^2\rho^2\le\int a^2\rho\le H(r)\). Since \(H(r)\asymp r\), \eqref{precise} proves the stronger inequality
+\begin{equation}\label{energy}
+ \int_D |F_s(k)|^2\dd k\le\frac{8}{\pi}H(r)[1+O(\sqrt{W/K})].
+\end{equation}
+Each band integral bounds its length times its minimum from above, giving \eqref{sum}. Inequality \eqref{energy} itself only requires \(W\to\infty\), \(W/K\to0\) and \(N\ge1\).
+
+For rigidity, take a saturating sequence with \(r\to r_0\in(0,1)\). The band-minima lower bound and \eqref{precise} force \(\int a^2\rho^2\to H(r_0)\), hence \(\int a^2\rho\to H(r_0)\). The identity
+\[
+ H(r_0)-\int_0^1 a^2\rho
+ =a(r_0)^2(r_0-\textstyle\int\rho)+
+  \int_0^1 |a^2-a(r_0)^2|\,|\boldsymbol 1_{[0,r_0]}-\rho|
+\]
+now yields \(\rho\to\boldsymbol 1_{[0,r_0]}\) in \(L^1\): the first term is bounded below by \(-o(1)\), and outside every fixed neighborhood of \(r_0\) the last weight is bounded away from zero by strict decrease. The raw density \(q_I=\pi n_I/(Kh)\ge\rho_I\) has integral at most \(\pi N/K\to r_0\), so \(\int|q-\rho|\to0\). Its weak limit is also the weak limit of the normalized wall measure because their masses in each cell agree and the maximum oscillation of any continuous test on a cell tends to zero. This proves \eqref{rigid}.
+\section{Attaining every point of the multiband frontier}
+Fix a nonnegative tuple with \(\sum_j\Delta_j t_j\le8/\pi\), and put
+\(p_j=\pi\Delta_j t_j/8\), so \(\sum_jp_j\le1\). Let
+\[
+ \ell_*=\min\!\left(1,\frac{\pi N-C_m}{K+C_J W}\right).
+\]
+Here \(C_J>0\) is large enough to bound all the absolute scaled detunings used below, and \(C_m>0\) covers endpoints and junctions of the finitely many pieces. Eventually \(\ell_*>0\), and \(\ell_*/r\to1\) under \eqref{regime}: the fractional loss is \(O(W/K+1/(Kr))\). Divide an initial part of \([0,\ell_*]\) into consecutive segments \(I_j\) with masses
+\[
+ H_j=\int_{I_j} a(x)^2\dd x=p_j H(\ell_*) ;
+\]
+omit a segment if \(p_j=0\). These exist by continuity and strict positivity. In particular each nonempty segment has length \(l_j\asymp r\), with constants allowed to depend on the fixed tuple. Choose the sign constant outside the segments.
+
+On a nonempty segment \(I_j=[x_j,x_j+l_j]\) put \(s(x)=\operatorname{sign}\cos\varphi_j(x)\), with phase derivative
+\begin{equation}\label{chirp}
+ \varphi_j'(x)=K+
+ W\left[c_j-\varepsilon+
+    (\Delta_j+2\varepsilon)
+       \frac{\int_{x_j}^x a(t)^2\dd t}{H_j}\right],
+ \qquad \varepsilon=(Wr)^{-1/4}.
+\end{equation}
+For large parameters, the derivative is positive and at most \(K+C_J W\). Thus the sum of internal reversals on the active segments is at most \((K+C_J W)\ell_*/\pi+m\), and the extra junction walls are at most \(m+1\). Choose \(C_m\ge\pi(2m+1)\), so the allowed count is never exceeded.
+
+For \(k\in K+WJ_j\), the phase \(\varphi_j(x)-kx\) has unique stationary point \(x_*\) inside \(I_j\). In the coordinate \(y=(x-x_j)/l_j\), its second derivative divided by \(Wl_j\) is bounded away from zero and its third derivative divided by \(Wl_j\) is uniformly bounded: these statements follow from differentiating the cumulative \(a^2\) in \eqref{chirp} and \(a>0\) with bounded first derivative. Both endpoints of the original target band are overswept by \(\varepsilon W\). Consequently the stationary point has distance \(\gtrsim\varepsilon\) from the segment endpoints in the \(y\)-coordinate, uniformly for \(k\) in the closed band.
+
+For clarity, put \(M=Wl_j\), which tends to infinity, and isolate a symmetric \(y\)-interval of radius \(M^{-2/5}\) around the stationary point. It fits by the preceding separation. Replacing the phase by its quadratic Taylor polynomial on that interval costs \(O(M\cdot M^{-8/5})\) in the \(y\) integral. Replacing the amplitude by its value there costs \(O(M^{-4/5})\); integrating by parts outside the interval, using the positive phase curvature, costs \(O(M^{-3/5})\). The same bound applies to the discarded Gaussian tails in the quadratic integral. Multiplying by \(l_j\) and evaluating the full Fresnel integral therefore gives
+\begin{equation}\label{stationary}
+ \int_{I_j} a(x)e^{\ii(\varphi_j(x)-kx)}\dd x
+ =e^{\ii(\varphi_j(x_*)-kx_*+\pi/4)}
+        \sqrt{\frac{2\pi H_j}{W(\Delta_j+2\varepsilon)}}
+   +o\!\left(\sqrt{\frac rW}\right).
+\end{equation}
+The cancellation of \(a(x_*)\) against the square root of \(\varphi_j''(x_*)\) is what makes the leading modulus constant even with attenuation. The estimates are uniform up to both band endpoints.
+
+The square wave \(\operatorname{sign}\cos t\) has odd harmonic coefficients of magnitude \(2/(\pi|n|)\) and coefficient \(2/\pi\) at \(n=1\). For each odd \(n\ne1\), the detuned derivative \(n\varphi_j'-k\) is monotone with magnitude \(\gtrsim |n|K\), uniformly over all the windows. Integration by parts (or the first-derivative bound) makes that contribution \(O(1/(|n|K))\) before multiplication by the Fourier coefficient. The resulting sum is \(O(1/K)\). This use of the series is justified by bounded Fej\'er approximants to the square wave: they converge off the finite sign changes, and the integrated nonresonant terms have the indicated summable bound. The fundamental of every other active segment contributes only \(O(1/W)\) in this band, because the scaled band gaps are fixed and positive. Outside the active segments, the constant sign has transform contribution \(O(1/K)\) by integration by parts. Both errors are \(o(\sqrt{r/W})\) since \(Wr\to\infty\) and \(K/W\to\infty\). Thus the fundamental in \eqref{stationary}, multiplied by \(2/\pi\), gives the full leading term, without assumptions on relative phases between segments. Squaring yields
+\[
+ \frac{W|F_s(k)|^2}{H(r)}
+ =\frac{8}{\pi}\frac{p_j H(\ell_*)}{(\Delta_j+2\varepsilon)H(r)}
+     +o(1)
+ =t_j+o(1).
+\]
+If \(p_j=0\), every contribution there was already nonstationary, giving the same statement with zero. This completes the proof of the converse in Theorem~\ref{main}.
+
+\section{When the wall fraction is of order the inverse bandwidth}
+At a smaller budget, the active length need not cover many inverse-bandwidth lengths. Here we treat \emph{integrated} band power; we do not assert the same minimum-in-band frontier at the critical scale. For \(q>0\), define a dimensionless concentration function using the fixed scaled union \(J\):
+\begin{equation}\label{S}
+ {\cal S}_{J}(q)=
+ \sup_{\substack{\|G\|_{L^2(\R)}=1,\, \operatorname{supp}\widehat G\subset J\\
+                 A\subset\R\text{ measurable},\, |A|\le q}}
+       \left(\int_A |G(X)|\dd X\right)^2.
+\end{equation}
+Unlike the classical fixed-interval \(L^2\) concentration problem \cite{SP}, this is an \(L^1\) integral with a free set of prescribed maximum measure.
+
+\begin{theorem}\label{critical}
+Assume \(W\to\infty\), \(W/K\to0\). If \(Wr\to q\in(0,\infty)\), the optimal integrated band power satisfies
+\begin{equation}\label{criticalenergy}
+ W\sup_s \int_{K+WJ}|F_s(k)|^2\dd k
+       \longrightarrow \frac{8}{\pi}a(0)^2{\cal S}_{J}(q).
+\end{equation}
+Moreover
+\begin{equation}\label{Slimits}
+ {\cal S}_{J}(q)\sim \frac{|J|}{2\pi}q^2\quad (q\downarrow0),\qquad
+ {\cal S}_{J}(q)\sim q\quad(q\to\infty).
+\end{equation}
+If \(Wr\to0\) and \(N\to\infty\), a different exact statement at each frequency holds: uniformly in \(k\in K+WJ\), every admissible profile has \(|F_s(k)|\le(2/\pi)a(0)r[1+o(1)]\); one profile attains this simultaneously throughout \(K+WJ\).
+\end{theorem}
+
+For the upper bound in \eqref{criticalenergy}, before Cauchy--Schwarz use
+\(\sum_I h a_I|g_I|\rho_I\le a(0)\int_0^1 \rho|g|\) in \eqref{localdual}. Set \(X=Wx\) and \(g(x)=\sqrt W\,G(Wx)\); then \(\|G\|_2=1\) and \(\operatorname{supp}\widehat G\subset J\). The fractional density \(\rho(X/W)\), extended by zero, is bounded by one and has mass at most \(Wr\). Its integral against \(|G|\) is at most \(\mathcal S_J(Wr)^{1/2}\), by selecting the largest values of \(|G|\) first. Also \(\|G\|_\infty\le (|J|/(2\pi))^{1/2}\) by the Fourier convention, so \(\mathcal S_J^{1/2}\) is Lipschitz in its measure constraint, by trimming any excess measure. Multiply \eqref{localdual} by \(\sqrt W\): its error is \(O(\sqrt{Wr}\sqrt{W/K})=o(1)\). This and \eqref{projection} give the upper limit.
+
+Conversely fix \(G\) and a set \(A\) approximating the supremum in \eqref{S}, with \(|A|<q\). Such strict slack can be imposed by the preceding uniform bound on \(|G|\). Approximate \(A\) by a bounded finite union of intervals in measure with the same strict slack. Translate \(G\) and \(A\) together so that \(A\) lies in a fixed bounded positive interval of \(X\). On a fixed fine partition of \(A\), approximate \(G\) by its constant cell values \(G_i\). At \(X=Wx\) in a cell, take the sign of
+\(\operatorname{Re}(e^{-\ii(K/W)X}\overline{G_i})\), or a constant if \(G_i=0\). Elsewhere use a constant sign. The number of walls is at most \((K/(\pi W))|A|+O(1)\), within the budget because \(Wr\to q\) and \(K/W\to\infty\). Oscillatory cosine averaging on these finitely many cells, together with \(a(X/W)\to a(0)\) on bounded \(X\), gives the rescaled real dual pairing \((2/\pi)a(0)\int_A|G|\) up to the cell approximation error and \(o(1)\). The complement contributes \(o(1)\): integrate by parts with the exact oscillatory primitive as in \eqref{localdual}, now for carrier \(K/W\) and fixed Fourier support \(J\). Its sup norm is \(O(W/K)\); there are finitely many boundary terms and the \(L^1\) norm of the derivative of \(a(X/W)\) is bounded on \([0,W]\). Taking the approximations to zero proves the lower limit in \eqref{criticalenergy}.
+
+For the small-\(q\) law in \eqref{Slimits}, the uniform bound on \(\|G\|_\infty\) is attained at zero by a constant Fourier spectrum on \(J\) with unit \(L^2\) norm in space. Integrating that continuous \(G\) on a short interval around zero is asymptotically sharp. For large \(q\), Cauchy--Schwarz gives \(\mathcal S_J(q)\le q\). Choose \(\xi_0\) in the interior of one band and project \(q^{-1/2}e^{\ii\xi_0 X}\boldsymbol 1_{[0,q]}\) onto the Fourier support \(J\). Its projected norm tends to one, by the rescaled Fourier transform of an interval. Normalize the projection and pair with the original modulated interval; the \(L^1\) norm on \([0,q]\) is at least \(\sqrt q[1-o(1)]\). This proves \eqref{Slimits}.
+
+In the still sparser regime \(Wr\to0\), integration by parts in \eqref{transform} gives
+\[
+ |F_s(k)|\le\frac{2a(0)N+O(1)}{k}, \qquad k\in K+WJ .
+\]
+The bounded term is from endpoints and \(a'\). Here \(r=\pi N/K\to0\) and \(k/K\to1\). For attainment, put the \(N\) jumps at \(x_j=j\pi/K\) in the initial part of the guide. The alternating jump signs align with the Fourier factors at \(K\). Uniformly over \(D\), their extra angular discrepancy is \(O(Wr)=o(1)\), and \(a(x_j)\to a(0)\) uniformly. Their summed contribution is \(2a(0)N[1+o(1)]/K\) in modulus; the \(O(K^{-1})\) endpoint and derivative terms are negligible because \(N\to\infty\). This gives the last claim without asserting the constant when \(N\) stays bounded.
+
+\section{Physical units and limitations}
+In a straight guide of physical length \(L\), use \(z=Lx\), \(\Delta\beta=\beta_{2\omega}-2\beta_\omega\) and \(k=L\Delta\beta\); \(k,K,W\) are accumulated mismatch phases in radians. In one undepleted monochromatic pump measurement at a time, take power-normalized modal amplitudes \(|A_\omega|^2=P_\omega\), no incident second harmonic, and constant inverse-length power attenuation coefficients \(\alpha_\omega,\alpha_{2\omega}\), defined by \(P_\nu(z)=P_\nu(0)e^{-\alpha_\nu z}\) in free propagation. Along the guide the squared pump field has factor \(e^{-\alpha_\omega z}\), while the generated harmonic field produced at \(z\) survives with factor \(e^{-\alpha_{2\omega}(L-z)/2}\). Thus for a fixed coupling constant \(\kappa\),
+\[
+ A_{2\omega}(L)
+   =\ii\,\kappa A_\omega(0)^2 L e^{-\alpha_{2\omega}L/2}F_s(k),\qquad
+ a(x)=e^{-(\alpha_\omega-\alpha_{2\omega}/2)L x}.
+\]
+This gives nonincreasing \(a\) if \(\alpha_\omega\ge\alpha_{2\omega}/2\). An increasing prescribed \(a\) can instead be reflected with the whole sign pattern for the purpose of this \emph{power} theorem: the moduli and wall counts agree, though the complex spectral response does not. A fixed longitudinal mode-overlap envelope can also be included in \(a\) if the stated positivity, smoothness, and monotonicity hold. The integrated and worst-case results refer to spatial wave-vector mismatch; a bandwidth in optical wavelength or optical frequency requires the appropriate dispersion map.
+
+Binary sign and total wall count do not impose a minimum feature size or certify fabrication yield. We keep the envelope and coupling fixed over the requested detunings and do not model wavelength-dependent losses, reflections, other modes, pump depletion, multiple simultaneous input tones, or high-gain operation. In particular \(\int_D|F_s|^2\) is an integral of normalized response over detuning, not a statement that energy is delivered to all bands at once. The measured step-chirped thin-film devices in Wu et al.~\cite{ChirpLN} provide device context, not a verification of these limiting optima.
+
+\paragraph{Acknowledgment.}
+ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{10}\raggedright
+\bibitem{Channels} M. Asobe, O. Tadanaga, H. Miyazawa, Y. Nishida, and H. Suzuki, Multiple quasi-phase-matched LiNbO\(_3\) wavelength converter with a continuously phase-modulated domain structure, \emph{Opt. Lett.} \textbf{28} (2003), 558--560. \href{https://doi.org/10.1364/OL.28.000558}{doi:10.1364/OL.28.000558}.
+\bibitem{Fan} L. Fan, Optimal quasi-phase matching design for cascaded frequency conversion, \href{https://arxiv.org/abs/2611.40207v1}{arXiv:2611.40207v1} (2026).
+\bibitem{FMJB} M. M. Fejer, G. A. Magel, D. H. Jundt, and R. L. Byer, Quasi-phase-matched second harmonic generation: tuning and tolerances, \emph{IEEE J. Quantum Electron.} \textbf{28} (1992), 2631--2654. \href{https://doi.org/10.1109/3.161322}{doi:10.1109/3.161322}.
+\bibitem{Imeshev} G. Imeshev, M. A. Arbore, M. M. Fejer, A. Galvanauskas, M. Fermann, and D. Harter, Ultrashort-pulse second-harmonic generation with longitudinally nonuniform quasi-phase-matching gratings: pulse compression and shaping, \emph{J. Opt. Soc. Am. B} \textbf{17} (2000), 304--318. \href{https://doi.org/10.1364/JOSAB.17.000304}{doi:10.1364/JOSAB.17.000304}.
+\bibitem{Norton} A. H. Norton and C. M. de Sterke, Aperiodic 1-dimensional structures for quasi-phase matching, \emph{Opt. Express} \textbf{12} (2004), 841--846. \href{https://doi.org/10.1364/OPEX.12.000841}{doi:10.1364/OPEX.12.000841}.
+\bibitem{Convex} C. R. Phillips, L. Gallmann, and M. M. Fejer, Design of quasi-phasematching gratings via convex optimization, \emph{Opt. Express} \textbf{21} (2013), 10139--10159. \href{https://doi.org/10.1364/OE.21.010139}{doi:10.1364/OE.21.010139}.
+\bibitem{Apodized} C. R. Phillips, C. Langrock, D. Chang, Y. W. Lin, L. Gallmann, and M. M. Fejer, Apodization of chirped quasi-phasematching devices, \emph{J. Opt. Soc. Am. B} \textbf{30} (2013), 1551--1568. \href{https://doi.org/10.1364/JOSAB.30.001551}{doi:10.1364/JOSAB.30.001551}.
+\bibitem{PPF} C. R. Phillips, J. S. Pelc, and M. M. Fejer, Parametric processes in quasi-phasematching gratings with random duty cycle errors, \emph{J. Opt. Soc. Am. B} \textbf{30} (2013), 982--993. \href{https://doi.org/10.1364/JOSAB.30.000982}{doi:10.1364/JOSAB.30.000982}.
+\bibitem{SP} D. Slepian and H. O. Pollak, Prolate spheroidal wave functions, Fourier analysis and uncertainty---I, \emph{Bell Syst. Tech. J.} \textbf{40} (1961), 43--63. \href{https://doi.org/10.1002/j.1538-7305.1961.tb03976.x}{doi:10.1002/j.1538-7305.1961.tb03976.x}.
+\bibitem{ChirpLN} X. Wu et al., Broadband second-harmonic generation in step-chirped periodically poled lithium niobate waveguides, \emph{Opt. Lett.} \textbf{47} (2022), 1574--1577. \href{https://doi.org/10.1364/OL.450547}{doi:10.1364/OL.450547}.
+\end{thebibliography}
+\end{document}
+

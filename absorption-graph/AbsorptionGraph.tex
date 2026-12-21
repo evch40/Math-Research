@@ -1,0 +1,188 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.86in]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\rad}{E}
+\newcommand{\loss}{L}
+\newcommand{\Area}{\mathcal A}
+\title{Graph Bounds on Integrated Absorption\\ in Coupled Resonators}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Radiative coupling and material damping can be adequate in total yet poorly connected in a passive resonator assembly. In a finite time-local coupled-mode model, we give an exact variational principle for the frequency-integrated absorption summed over input ports. The familiar single-resonance harmonic-mean area extends to an upper bound for arbitrary noncommuting damping operators, with equality only when the two operators are proportional. In a basis diagonalizing total damping, a resistor graph gives a stronger upper bound. Its internal edge conductance is the squared coherent coupling divided by the sum of the two modal linewidth parameters. A finite bridge between the radiative and dissipative regions adds an explicit series resistance even when all detunings can be retuned. Exact examples distinguish sharpness from a lower guarantee. The conclusions concern a passive coupled-mode model, not a measured bandwidth or a one-wavefront absorption guarantee.
+\end{abstract}
+
+\section{Model and measured quantity}
+Use energy-normalized complex mode amplitudes $a(t)$ and power-normalized port waves $u(t),y(t)$. A passive coupled-mode model with lossless prompt scattering is
+\begin{equation}\label{eq:io}
+\dot a=-(G+iH)a+\sqrt 2\,Wu,\qquad
+y=U(u-\sqrt 2\,W^\dagger a),\qquad
+H=H^\dagger,\quad G=\rad+\loss,\quad \rad=WW^\dagger,\quad \loss\succeq0,
+\end{equation}
+where $U$ is unitary. The eigenvalues of $\rad$ and $\loss$ have amplitude-damping units (inverse time); for an isolated mode the corresponding stored-energy decay rate is twice its total amplitude damping. All outgoing power channels of the model are included among the ports. Purely dark undamped modes can be removed: the largest $H$-invariant subspace in $\ker G$ is reducing and unaffected by $\rad,\loss,W$, and $G+iH$ on its complement has eigenvalues with strictly positive real part. Indeed, a purely imaginary eigenvalue would have an eigenvector in $\ker G$ and hence an eigenvector of $H$ there.
+
+Let $\mathsf S(\omega)$ be the scattering matrix at angular detuning $\omega$. We study
+\begin{equation}\label{eq:area}
+\Area=\frac1{4\pi}\int_{\mathbb R}
+  \tr\,\bigl(\Id-\mathsf S(\omega)^\dagger\mathsf S(\omega)\bigr)\,d\omega .
+\end{equation}
+This is the integrated sum of the per-port absorptions, equivalently the response to equal incoherent unit incident power \emph{per port}. Equal incoherent illumination at fixed total unit power gives the sum divided by the number of input ports. A unit coherent incident vector instead gives the quadratic form of the deficit matrix; even an optimally selected frequency-dependent unit vector is upper bounded pointwise by its trace. Reflection or transmission alone does not give the deficit when other output channels propagate.
+
+With $R(\omega)=[G+i(H-\omega\Id)]^{-1}$, the energy balance of \eqref{eq:io} gives $\Id-\mathsf S^\dagger\mathsf S=4W^\dagger R^\dagger\loss R W$. Parseval's identity therefore gives the standard Gramian representation (the same step as in an $\mathcal H_2$ norm \cite{Gugercin})
+\begin{equation}\label{eq:lyap}
+\Area=\tr(\loss P),\qquad
+(G+iH)P+P(G-iH)=2\rad,\qquad
+P=2\int_0^\infty e^{-(G+iH)t}\rad\,e^{-(G-iH)t}\,dt .
+\end{equation}
+In particular $0\preceq P\preceq\Id$, since replacing $\rad$ by $G$ in this integral gives $\Id$. Traces in \eqref{eq:lyap} give $\tr(GP)=\tr\rad$. The integral covers all formal model detunings, not all physical acoustic or optical frequencies; a model valid only in a narrow band is not a global constitutive law.
+
+Multimode coupled-mode theory and single-resonance integrated absorption are established \cite{Fan,Suh,Yu}. Related coherent transport integrals and steady-state Lyapunov equations occur in Markovian oscillator heat transport \cite{Asadian,Hofer}. Our question concerns upper certificates for the integrated response of a \emph{fixed} prescribed damping and coupling architecture, not modal peak absorption, causality bounds for actual continua, or adding independent Lorentzians.
+
+\section{A variational identity and damping-budget bound}
+On the real Hilbert space of Hermitian matrices, let $\langle X,Y\rangle=\tr(XY)$ and put
+\[
+  D(X)=\tfrac12(GX+XG),\qquad J(X)=\tfrac i2[H,X].
+\]
+Here $D=D^\ast\succeq0$, $J^\ast=-J$. The range of $D$ consists of the matrices whose block on $\ker G$ is zero.
+
+\begin{theorem}\label{thm:var}
+For the stable model \eqref{eq:io},
+\begin{equation}\label{eq:var}
+\Area=\min_{\substack{\Phi=\Phi^\dagger\\J\Phi\in\operatorname{ran}D}}
+\left\{\tr\!\bigl(\rad(\Id-\Phi)^2\bigr)+\tr(\loss\Phi^2)
+                 +\langle J\Phi,D^+J\Phi\rangle\right\}.
+\end{equation}
+Here $D^+$ is the inverse on $\operatorname{ran}D$. If $r=\tr\rad$, $q=\tr\loss$, $r+q>0$, then
+\begin{equation}\label{eq:gap}
+\Area=\frac{rq}{r+q}
+-\tr\!\left[G\left(P-\frac{r}{r+q}\Id\right)^2\right]
+\ \le\ \frac{rq}{r+q}.
+\end{equation}
+Equality is equivalent to $\rad=\frac{r}{r+q}G$.
+\end{theorem}
+\begin{proof}
+First let $G\succ0$. Equation~\eqref{eq:lyap} gives $(D+J)P=\rad$ and $\Area=r-\langle\rad,P\rangle$. The elementary symmetric-inverse identity
+\[
+ \tfrac12\big[(D+J)^{-1}+(D-J)^{-1}\big]
+ =(D+J^\ast D^{-1}J)^{-1}
+\]
+follows by factoring $(D-J)D^{-1}(D+J)$; it is standard in skew perturbation theory \cite{Duncan}. Completing the square gives \eqref{eq:var}. For semidefinite $G$, add $\eta\Id$ to $\loss$, leaving $\rad$ fixed. The corresponding Gramian tends to $P$ on the stable subspace. The minimizing $\Phi_\eta$ is the mean of the two Gramians for $H$ and $-H$, hence $0\preceq\Phi_\eta\preceq\Id$. Its objective is at most $r$ by the trial $\Phi=0$, so $\|\Pi_{\ker D}J\Phi_\eta\|_{\mathrm F}^2\le r\eta$. Compactness and a lower limit give admissible limit points and an objective at least the right side of \eqref{eq:var}. Any fixed admissible trial yields the reverse upper limit, proving the claim.
+
+Pair $(D+J)P=\rad$ with $P$ to obtain $\tr(GP^2)=\tr(\rad P)=r-\Area$. Combine with $\tr(GP)=r$ and complete the square to get \eqref{eq:gap}. Vanishing gap implies $G^{1/2}(P-\lambda\Id)=0$ for $\lambda=r/(r+q)$. Thus $P=\lambda\Id$ on $\operatorname{ran}G$ with no cross block. In the $\operatorname{ran}G$ block of the Lyapunov equation the commutator is zero, so $\rad=\lambda G$ there. Since $0\preceq\rad\preceq G$, both operators are zero on the complementary block. Conversely if $\rad=\lambda G$, $P=\lambda\Id$ on the stable part. Both calculations are unchanged by removing a dark subspace.
+\end{proof}
+
+\paragraph{Bounded coherent mixing.}
+For $G\succeq g_{\min}\Id\succ0$, write $\lambda=r/(r+q)$ and $F=\rad-\lambda G$. The remaining deficit in \eqref{eq:gap} is
+\[
+ \frac{rq}{r+q}-\Area
+ =\langle F,(D+J^\ast D^{-1}J)^{-1}F\rangle .
+\]
+If $\Delta$ is half the spectral diameter of $H$ and $\delta_0=\langle F,D^{-1}F\rangle$, this deficit lies between $\delta_0/[1+(\Delta/g_{\min})^2]$ and $\delta_0$. Indeed $\|J\|\le\Delta$ in the Hilbert--Schmidt norm by diagonalizing $H$, and $\|D^{-1/2}\|\le g_{\min}^{-1/2}$. The lower inequality is sharp: take two equally damped modes with $\rad=\diag(g,0)$, $\loss=\diag(0,g)$ and $H$ with off-diagonal entries $\Delta$ and zero diagonal. Here $H=0$ minimizes integrated transfer at fixed damping, but finite coherent mixing cannot erase every mismatch at a fixed modal splitting.
+
+\section{From coupled modes to a conductance graph}
+Fix a basis diagonalizing $G$ and denote the diagonal entries of $\rad,\loss,G$ by $e_i,\ell_i,g_i=e_i+\ell_i$, respectively. The two source operators need not individually be diagonal for the upper bound. Construct a graph with a source at unit potential and sink at zero. Site $i$ is joined to them with conductances $e_i,\ell_i$, respectively. Between distinct sites put
+\begin{equation}\label{eq:edge}
+ c_{ij}=\frac{|H_{ij}|^2}{g_i+g_j}.
+\end{equation}
+Omit edges with zero numerator; if the denominator alone is zero, contract that edge (identify its endpoint potentials). All graph conductances have units of a rate, not electrical conductance of the underlying device.
+
+\begin{theorem}\label{thm:graph}
+The integrated absorption is at most the effective conductance $C_{\rm eff}$ from source to sink on this graph. In particular if radiative and intrinsic damping occupy disjoint sets of sites covering all modes, and each site has $g_i>0$, then with bridge capacity $C=\sum_{i\ {\rm radiative},j\ {\rm intrinsic}}c_{ij}$,
+\begin{equation}\label{eq:bridge}
+ \Area\ \le\ C_{\rm eff}\ \le\
+ \left(\frac1r+\frac1q+\frac1C\right)^{-1}.
+\end{equation}
+A missing series link gives zero on the right. A resonant dimer with one site of each kind attains the series bound.
+\end{theorem}
+\begin{proof}
+Restrict the minimum in \eqref{eq:var} to $\Phi=\diag(p_i)$ in the fixed eigenbasis of $G$. Each finite edge contributes $c_{ij}(p_i-p_j)^2$ because $(J\Phi)_{ij}=iH_{ij}(p_j-p_i)/2$ and $D$ acts on that entry by $(g_i+g_j)/2$. The domain restriction imposes equality of potentials across contracted edges. The remaining terms are $\sum_i[e_i(1-p_i)^2+\ell_i p_i^2]$, so the restricted minimum is precisely the graph Dirichlet principle \cite{Doyle}. For the two sets, taking one potential per set is an additional restriction and reduces the trial graph to three conductances $r,C,q$ in series. In a dimer at zero detuning the diagonal trial minimizes over the full Hermitian space: $J$ maps diagonal matrices to one imaginary off-diagonal direction and maps that direction back to the diagonal. Hence the restriction is tight.
+\end{proof}
+
+If $\rad$ and $\loss$ are individually diagonal in this basis, there is also a modal current interpretation. For $p_i=P_{ii}$ define the outward signed modal flux $j_{ij}=-\operatorname{Im}(H_{ij}P_{ji})$. The diagonal of \eqref{eq:lyap} gives $\sum_j j_{ij}=e_i(1-p_i)-\ell_i p_i$. The total source-to-sink flux is $\Area$. The norm identity used in Theorem~\ref{thm:var} gives
+\begin{equation}\label{eq:energy}
+\Area=\sum_i[e_i(1-p_i)^2+\ell_i p_i^2]
+    +\sum_{i<j}(g_i+g_j)|P_{ij}|^2 .
+\end{equation}
+The right side majorizes the graph energy of this flux, since $j_{ij}^2\le |H_{ij}|^2|P_{ij}|^2$. The minimum energy of a graph flow of value $\Area$ is $\Area^2/C_{\rm eff}$. When $\Area>0$, write $f$ for the physical flux divided by $\Area$, $f_*$ for a Thomson unit flow, and $\|\cdot\|_{\mathcal R}$ for the graph energy seminorm. By orthogonality of $f-f_*$ to $f_*$ in this seminorm, the exact inverse-area gap is
+\[
+ \Area^{-1}-C_{\rm eff}^{-1}
+    =\|f-f_*\|_{\mathcal R}^2+
+       \Area^{-2}\sum_{i<j}(g_i+g_j)V_{ij},
+ \qquad
+ V_{ij}=
+ \begin{cases}|P_{ij}|^2-j_{ij}^2/|H_{ij}|^2,&H_{ij}\ne0,\\
+               |P_{ij}|^2,&H_{ij}=0 .
+ \end{cases}
+\]
+Zero-resistance edges are harmless in the seminorm. Hence the slack comes from the flow split and from coherences that do not carry the required edge flux. Coherent signs can still matter. The graph upper bound is valid in any eigenbasis of $G$, although different choices of basis in a degenerate eigenspace need not give equally strong bounds.
+
+\section{Sharp layout comparisons and limitations}
+\paragraph{Direct or indirect coupling at the same budget.}
+Fix one radiative site and one intrinsic site, each with amplitude rate $\gamma>0$, with all other sites undamped. Let $B_c=\sum_{i<j}|H_{ij}|^2>0$ be the budget for squared off-diagonal couplings. A direct resonant dimer attains
+\[
+ \Area_{\rm direct}=\left(\frac{2}{\gamma}+\frac{2\gamma}{B_c}\right)^{-1}.
+\]
+If the direct link is disallowed, let $B_s,B_t$ be the squared coupling weights incident on the radiative and intrinsic sites respectively. The two sets of edges are disjoint, so $B_s+B_t\le B_c$. Shorting all intermediate graph sites together gives an upper bound on $\Area$ by Theorem~\ref{thm:graph}, and the remaining two edges have total capacities $B_s/\gamma,B_t/\gamma$. Thus
+\[
+ \Area_{\rm indirect}\le
+   \left(\frac{2}{\gamma}+\frac{\gamma}{B_s}+\frac{\gamma}{B_t}\right)^{-1}
+   \le \left(\frac{2}{\gamma}+\frac{4\gamma}{B_c}\right)^{-1}.
+\]
+A resonant three-site chain with two equal couplings $\sqrt{B_c/2}$ attains the latter ceiling. If direct and indirect links are both allowed, let $B_d$ be the squared weight allocated to the direct link. In the graph after shorting intermediate sites, the parallel bridge capacities are at most $B_d/(2\gamma)$ and $(B_c-B_d)/(4\gamma)$. Thus a direct dimer spending the full budget is globally optimal in this model. This is a comparison over every indirect layout with the specified budgets, not only a comparison between two hand-picked chains. It is not a theorem at fixed size, material mass, aperture, or fabrication cost.
+
+For clarity, the attaining chain's integrated transport is a known solution \cite[Eqs.~19, 22--24]{Asadian}. With equal real nearest-neighbor coupling $h$ and equal on-site frequencies, only the two endpoint damping rates $e,\ell$ nonzero, the solution has imaginary nearest-neighbor coherences $P_{j,j+1}=i\Area/h$, all more distant coherences zero, and a constant interior diagonal. The distance-two commutator terms cancel. The endpoint relations are $e(1-P_{11})=\ell P_{nn}=\Area$, with neighboring diagonal drops $\Area(g_j+g_{j+1})/h^2$. This yields $\Area=[1/e+1/\ell+(e+\ell)/h^2]^{-1}$ for any length at fixed $h$. It confirms graph sharpness, not another new chain law.
+
+\paragraph{Coherence and detuning can leave slack.}
+A detuned dimer replaces its graph bridge $h^2/(e+\ell)$ in the exact flux formula by $h^2(e+\ell)/[(e+\ell)^2+\delta^2]$, where $\delta$ is the frequency difference. This follows by solving the complex off-diagonal equation of \eqref{eq:lyap}; the graph itself does not use detuning. A stronger caution is a reciprocal four-site diamond: site $1$ radiates, site $4$ dissipates, and undamped sites $2,3$ link them. With all on-site frequencies equal, take $H_{12}=H_{13}=H_{24}=h>0$ and $H_{34}=\pm h$. With the plus sign the symmetric intermediate combination carries a resonant chain with couplings $\sqrt2\,h$, and the antisymmetric combination is dark. The upper graph bound is attained. With the minus sign, the two endpoints couple to orthogonal intermediate combinations, so $\Area=0$, despite identical graph edge magnitudes in the site basis. Thus the graph is a certificate of an upper limit, not a lower guarantee or exact spectral shape.
+
+\paragraph{A physical model benchmark with no narrowband approximation.}
+Consider two individually LC-tuned nodes of equal grounded capacitance, bridged by an inductor, driven through one power-normalized lossless line, and with a movable shunt resistor. Ideal lumped dynamics in scaled flux coordinates are
+\[
+ \ddot x+2\Gamma\dot x+Kx=2\sqrt r\,e_1 u,\quad
+ y=u-2\sqrt r\,\dot x_1,\quad
+ K=\begin{pmatrix}\Omega^2&k\\k&\Omega^2\end{pmatrix}\succ0 .
+\]
+Here $e_1$ is the first standard basis vector and $\Gamma=\diag(r,q)$ for the remote-shunt arm. The line and the resistor have rates $r,q>0$. The squared energy norm is $x^\top Kx+\dot x^\top\dot x$, with balance $u^2-y^2-4q\dot x_2^2$. Thus this exact real model can be put in the form \eqref{eq:io} in energy coordinates using $\rad=2r$ on the first velocity and $\loss=2q$ on the second. Its one-port deficit is even in physical angular frequency. Define its positive-frequency area by $\Area_+=(4\pi)^{-1}\int_0^\infty (1-|\mathsf S_{11}(\omega)|^2)\,d\omega$. The real-state Gramian of \eqref{eq:lyap} in unscaled $(x,\dot x)$ coordinates has flux--velocity block $Z=\left[\begin{smallmatrix}0&z\\-z&0\end{smallmatrix}\right]$ and velocity block $V$. The velocity block equation gives $V_{12}=0$, $V_{11}=1+kz/(2r)$ and $V_{22}=-kz/(2q)$. Symmetry of the flux block $(V-2Z\Gamma)K^{-1}$ then gives $k(V_{11}-V_{22})=-2\Omega^2(r+q)z$. Therefore
+\begin{equation}\label{eq:realbench}
+\Area_+=qV_{22}=\left(\frac1r+\frac1q+\frac{4\Omega^2(r+q)}{k^2}\right)^{-1}.
+\end{equation}
+Moving exactly the same $q$ shunt onto the driven site makes $\rad,\loss$ proportional; $\Area_+=rq/(r+q)$ regardless of $k$ (for $k\ne0$). This factor of one-half relative to the full real-frequency integral is already included in \eqref{eq:realbench}; a complex envelope integrated over all real detunings needs no such extra factor.
+
+This proposes a matched classical test, not a new measurement. The same line and two-node structure can be retained while moving the shunt; independently estimate unavoidable local damping, $r,q$, and $k$, for example through separate decay measurements and the squared-frequency splitting at low damping. Verify complete one-port reflectance or all propagating ports when comparing multiple outputs. Real coils and fluid cavities need not have orthogonal losses in energy coordinates, and changing a geometry can change coupling and damping simultaneously. Prior coupled-resonator and circuit experiments demonstrate tunable links and wired coupling \cite{Lv,Lee}; they are not the proposed direct-versus-remote complete-reflection match.
+
+\paragraph{Finite-band and model boundary.}
+A requirement of at least $b$ absorptance per input port over an angular bandwidth $W_\omega$ requires $C_{\rm eff}\ge p\,b\,W_\omega/(4\pi)$ for $p$ ports in the graph setting. The upper bound alone cannot place the response inside the band: translating $H$ by a scalar translates the response. For a quantitative model tail check, if the measured detuning interval extends past $\lambda_{\min}(H)$ and $\lambda_{\max}(H)$ by margins $d_-,d_+>0$, respectively, the omitted normalized area is at most
+\[
+ \frac{d_-^{-1}+d_+^{-1}}{\pi}
+    \min\{\|\loss\|\,\tr\rad,\ \|\rad\|\,\tr\loss\}.
+\]
+Outside the interval, the imaginary part of $v^\dagger R^{-1}v$ gives $\|R\|\le\operatorname{dist}(\omega,\operatorname{spec}H)^{-1}$, and the trace norm bound under the integral suffices. This is not an extrapolation guarantee for unmodeled high-frequency radiation. A lossy prompt channel is also outside \eqref{eq:io}: a frequency-independent prompt loss alone would give a nonzero constant deficit and an infinite full-line area.
+
+Earlier overlapping-resonance bounds employ scattering pole-zero and spectral-family information \cite{Collin}. Coherent transport reduction and perturbative rates of the form \eqref{eq:edge} also precede this work \cite{Wu,Sarkar}. The distinct conclusion here is an exact variational identity for the integrated passive absorption objective and a topology-dependent \emph{upper ordering}, valid at finite coherence without replacing the dynamics by a classical hopping process. In particular, fixed linewidth totals do not license moving all damping behind an arbitrary bridge. No claim about unstated load matching, real-device bandwidth, or validity beyond passive time-local dynamics is needed.
+
+\paragraph{Acknowledgment.}
+OpenAI's GPT-6.2 Astra was used in the development of this research.
+
+\begin{thebibliography}{10}
+\bibitem{Fan} S. Fan, W. Suh, and J. D. Joannopoulos, Temporal coupled-mode theory for the Fano resonance in optical resonators, \emph{J. Opt. Soc. Am. A} 20, 569--572 (2003). \href{https://doi.org/10.1364/JOSAA.20.000569}{DOI}.
+\bibitem{Suh} W. Suh, Z. Wang, and S. Fan, Temporal Coupled-Mode Theory and the Presence of Non-Orthogonal Modes in Lossless Multimode Cavities, \emph{IEEE J. Quantum Electron.} 40, 1511--1518 (2004). \href{https://doi.org/10.1109/JQE.2004.834773}{DOI}.
+\bibitem{Yu} Z. Yu, A. Raman, and S. Fan, Fundamental limit of nanophotonic light trapping in solar cells, \emph{Proc. Natl. Acad. Sci. U.S.A.} 107, 17491--17496 (2010). \href{https://doi.org/10.1073/pnas.1008296107}{DOI}.
+\bibitem{Gugercin} S. Gugercin, A. C. Antoulas, and C. Beattie, $\mathcal H_2$ Model Reduction for Large-Scale Linear Dynamical Systems, \emph{SIAM J. Matrix Anal. Appl.} 30, 609--638 (2008). \href{https://doi.org/10.1137/060666123}{DOI}.
+\bibitem{Doyle} P. G. Doyle and J. L. Snell, \emph{Random Walks and Electric Networks}, Mathematical Association of America (1984). \href{https://doi.org/10.4169/j.ctt5hh804}{DOI}.
+\bibitem{Asadian} A. Asadian, D. Manzano, M. Tiersch, and H. J. Briegel, Heat transport through lattices of quantum harmonic oscillators in arbitrary dimensions, \emph{Phys. Rev. E} 87, 012109 (2013). \href{https://doi.org/10.1103/PhysRevE.87.012109}{DOI}.
+\bibitem{Hofer} P. P. Potts, A. A. Sand Kalaee, and A. Wacker, A thermodynamically consistent Markovian master equation beyond the secular approximation, \emph{New J. Phys.} 23, 123013 (2021). \href{https://doi.org/10.1088/1367-2630/ac3b2f}{DOI}.
+\bibitem{Duncan} A. B. Duncan, T. Leli\`evre, and G. A. Pavliotis, Variance Reduction Using Nonreversible Langevin Samplers, \emph{J. Stat. Phys.} 163, 457--491 (2016). \href{https://doi.org/10.1007/s10955-016-1491-2}{DOI}.
+\bibitem{Lv} X. Lv et al., Experimental demonstration of broadband impedance matching using coupled electromagnetic resonators, \emph{Sci. Rep.} 10, 7437 (2020). \href{https://doi.org/10.1038/s41598-020-64439-w}{DOI}.
+\bibitem{Lee} C. H. Lee et al., Topolectrical Circuits, \emph{Commun. Phys.} 1, 39 (2018). \href{https://doi.org/10.1038/s42005-018-0035-2}{DOI}.
+\bibitem{Collin} S. Collin and M. Giteau, Upper Bounds on Broadband Absorption and Application to Solar Cells, \emph{PRX Energy} 5, 023006 (2026). \href{https://doi.org/10.1103/1tzg-hgqx}{DOI}.
+\bibitem{Wu} J. Wu, F. Liu, J. Ma, R. J. Silbey, and J. Cao, Efficient energy transfer in light-harvesting systems: Quantum-classical comparison, flux network, and robustness analysis, \emph{J. Chem. Phys.} 137, 174111 (2012). \href{https://doi.org/10.1063/1.4762839}{DOI}.
+\bibitem{Sarkar} S. Sarkar, D. Kr\"ober, and D. K. Morr, Equivalent Resistance from the Quantum to the Classical Transport Limit, \emph{Phys. Rev. Lett.} 117, 226601 (2016). \href{https://doi.org/10.1103/PhysRevLett.117.226601}{DOI}.
+\end{thebibliography}
+\end{document}

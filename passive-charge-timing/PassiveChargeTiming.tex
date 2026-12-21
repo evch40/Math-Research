@@ -1,0 +1,208 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Optimal timing of unequal charge packets into a passive load},pdfauthor={Evyavan Choudhary}}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\mean}[1]{\langle #1\rangle}
+\newcommand{\arcsinh}{\operatorname{arsinh}}
+\title{\vspace{-1.3em}Optimal timing of unequal charge packets\\ into a passive load}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We optimize the placement of prescribed unequal positive charge packets into a capacitor. For instantaneous packets, a strictly monotone passive load, a strictly convex load-current cost and a hard voltage band, a scalar allocation gives the exact feasible periods and the global optimum. Every cyclic packet order attains the same optimal value by retiming: the optimized pre- and post-packet voltage intervals all contain a common level. For a resistive load we give the exact minimum RMS ripple, its uniform many-small-packet expansion, and a pole-independent schedule with a provable relative loss for a class of multi-pole linear responses. For finite nonoverlapping packets driving a linear RC load, two exponential moments per packet give an exact reduction of RMS cross terms to weighted points. Guard constraints preserve strict convexity for a fixed order, and a provably safe adjacent-merging rule solves the guarded timing problem in at most one scalar solve per remaining block count. These results concern prescribed input charge and an ideal output model, not converter efficiency or hardware feasibility.
+\end{abstract}
+
+\section{Model and prior scope}
+A capacitor of capacitance \(C>0\) has a positive voltage \(v\) and an instantaneous passive load current \(I_{\rm L}(v)=Cf(v)\). We assume \(f\) is continuously differentiable, strictly increasing, \(f(0)=0\), and \(f(v)\to\infty\) as \(v\to\infty\). Between packets, \(\dot v=-f(v)\). Packet \(i\) delivers prescribed charge \(Cq_i>0\), so its voltage jump is \(q_i\). Each of \(n\) labeled packets occurs once in period \(T>0\), and we work in the periodic regime. The objective is
+\[
+ {\cal J}(v)=T^{-1}\int_0^T \Psi(f(v(t)))\,dt ,
+\]
+with \(\Psi\) a continuously differentiable strictly convex function on \([0,\infty)\). A desired convex load-current cost is obtained by incorporating the factor \(C\) in \(\Psi\). When a finite voltage band is imposed, both traces at impulses must lie in it. For a resistor \(R>0\), \(f(v)=\lambda v\) with \(\lambda=(RC)^{-1}\). The mean voltage is then \(\bar v=\sum_i q_i/(\lambda T)\); minimizing \(\mean{v^2}\) minimizes variance as well. The load's \(\mean{v^2}/R\) is total mean dissipated power, not a loss budget for the packet delivery circuit.
+
+SC-converter analyses already use impulsive and finite charge transfer into an output capacitor (Seeman~\cite{Seeman}, Secs.~2.5.1 and 5.1). Bang et al.~\cite{Bang}, Fig.~6, explicitly use exponential decay under resistive loading in an interleaved regulator. Uneven converter phase offsets and ripple minimization for asymmetric modules are established design topics~\cite{Schuck,Alemdar,Taghi}. Poon et al.~\cite{Poon}, Sec.~II and App.~A, formulate an all-harmonic bus-voltage distortion objective for disparate phase waveforms, using a finite harmonic truncation and local or heuristic joint phase searches. Their general objective need not be convex; the present guard result is restricted to nonoverlapping positive packets and a single RC pole. Equal-mass circular energy minimization for decreasing convex geodesic kernels is classical~\cite{BHS}, Prop.~1.1(A). Our question instead fixes every possibly unequal packet in a prescribed load model and optimizes its timing globally. In particular, it does not choose converter topology, duty cycle, charge per switching event, or the load itself.
+
+\section{Exact timing and voltage windows}
+Write \(x_i\) and \(y_i=x_i+q_i\) for the voltage just before and after packet \(i\). Here and below indices are cyclic in any chosen order. Let
+\[
+ r_i(x)=\int_x^{x+q_i}\frac{dv}{f(v)},\qquad
+ Z_i(x)=\int_x^{x+q_i}\frac{\Psi(f(v))}{f(v)}\,dv\qquad (x>0).
+ \tag{1}\label{flight}
+\]
+The variable \(r_i\) is the time for the load alone to discharge from \(x+q_i\) to \(x\); it is not the actual gap following packet \(i\). Actual gaps are \(\int_{x_{i+1}}^{y_i}dv/f(v)\) and are nonnegative. Telescoping antiderivatives on the gaps gives exactly \(\sum_i r_i(x_i)=T\) and \(\sum_i Z_i(x_i)=T{\cal J}(v)\). These identities also apply to simultaneous impulses by processing them in the designated order with intervening zero gaps. A positive voltage cannot reach zero in finite time because \(f(0)=0\) and \(f\) is Lipschitz near zero. Thus after any packet a periodic voltage is strictly positive; the condition \(L=0\) below does not permit waiting at zero.
+
+\begin{theorem}[Scalar allocation and realizability]\label{th:allocation}
+Let \(0\le L<U\le\infty\). For \(U<\infty\), feasibility requires \(q_i\le U-L\) for every \(i\). Subject to this, the band is feasible exactly when
+\[
+ \sum_i r_i(U-q_i)\ \le\ T\ \le\ \sum_i r_i(L),
+ \tag{2}\label{period}
+\]
+where the lower sum is interpreted as \(0\) if \(U=\infty\), and \(r_i(0)=\infty\). When feasible, minimize the strictly convex separable function \(\sum_i Z_i(x_i(r_i))\) with \(\sum_i r_i=T\) and \(r_i\in[r_i(U-q_i),r_i(L)]\). It has a unique vector of finite positive times. The resulting intervals \([x_i,y_i]\) all contain a common voltage in their interiors. Every cyclic order realizes the optimum with the positive gaps
+\[
+ d_i=\int_{x_{i+1}}^{y_i}\frac{dv}{f(v)}.
+ \tag{3}\label{actualgap}
+\]
+For a fixed order the schedule is unique up to rotation. The minimum is found by one scalar monotone equation.
+\end{theorem}
+
+\begin{proof}
+The map \(r_i\) is strictly decreasing from infinity to zero, including at its unrestricted endpoints. Put \(a=f(x),\,b=f(x+q_i)\) and
+\[
+ B(a,b)=\frac{b\Psi(a)-a\Psi(b)}{b-a}.
+\]
+By differentiating the integrals, \(dZ_i/dr_i=B(a,b)\). This is the intercept at zero of the secant line to \(\Psi\) through \(a,b\). As either endpoint increases it strictly decreases, as follows by increasing secant slopes (or direct differentiation). Therefore \(dZ_i/dr_i\) strictly increases with \(r_i\). For a pivot voltage \(z>0\), let \(m(z)=\Psi(f(z))-f(z)\Psi'(f(z))\). The tangent intercept \(m(z)\) strictly decreases. It lies strictly between the endpoint tangent intercepts for a secant with \(x<z<x+q_i\) when its value equals that secant intercept. More explicitly, \(B(f(x),f(x+q_i))\) decreases continuously from \(\Psi(0)\) at \(x\downarrow0\) to the limiting tangent intercept at infinity: it is bounded between the tangent intercepts at \(x\) and \(x+q_i\). Thus there is a unique unrestricted \(x_i(z)\) with secant intercept \(m(z)\), and \(x_i(z)<z<x_i(z)+q_i\). This also proves continuity and strict increase of \(x_i(z)\) in \(z\).
+
+Clip \(x_i(z)\) to \([L,U-q_i]\). The sum of the resulting \(r_i\)'s is continuous and nonincreasing, and ranges across the interval in \eqref{period} as \(z\) goes from \(L\) to \(U\), with limits at open endpoints. If \(q_i=U\) and \(L=0\), a required \(x_i=0\) gives no finite feasible \(T\); otherwise the constructions at any feasible finite endpoint use only finite positive \(x_i\). For the chosen sum \(T\), each clipped value minimizes \(Z_i-m(z)r_i\) on its interval by convexity and the sign of the endpoint derivative. Hence it solves the sum-constrained problem and strict convexity makes its vector unique. The multiplier need not be unique when all coordinates are pinned.
+
+For \(L<z<U\) the clipped intervals still straddle \(z\): clipping from below raises the post-packet voltage while leaving \(L<z\); clipping from above lowers the pre-packet voltage while leaving \(U>z\). At a finite boundary choice \(z=L\) or \(z=U\), all pre- or post-packet voltages are respectively equal to that endpoint, and the intervals have a common level strictly inside since all \(q_i>0\). Formula \eqref{actualgap} now realizes the unique vector in any order, since its gaps have sum \(T\) by the same antiderivative identity. Necessity of \eqref{period} is immediate from this identity for every feasible waveform.
+\end{proof}
+
+Two different limits on the ripple need not select the same timing. With no voltage band, the smallest achievable peak \(U_\star>\max_i q_i\) satisfies \(\sum_i r_i(U_\star-q_i)=T\), and all optimal post-packet voltages equal \(U_\star\). The analogous largest achievable trough sets all pre-packet voltages equal. For \(\Psi(y)=y^2\), the unconstrained allocation instead equalizes \(f(x_i)f(y_i)\). Larger \(q_i\) give strictly larger \(y_i\) and strictly smaller \(x_i\), because this product is constant and \(f\) is strictly increasing. Thus the squared-current optimum also attains the smallest possible peak-to-peak range, \(\max_i q_i\), but need not minimize the absolute peak. For \(\Psi(y)=y^3\) the common intercept equalizes \(f(x_i)f(y_i)[f(x_i)+f(y_i)]\). Simultaneous unconstrained optima for the square and cube would fix both the product and sum of the positive currents at packet endpoints, hence require all packet sizes equal. In particular a single voltage schedule is not universally optimal for convex costs of a resistive load with unequal packets.
+
+\section{RMS ripple and a common clock for several poles}
+For a linear RC load write \(\rho=\lambda T\), \(Q=\sum_i q_i\), \(p_i=q_i/Q\), \(S_j=\sum_i p_i^j\), and \(\Delta=\max_i p_i\). With no voltage band the exact solution of Theorem~\ref{th:allocation} for \(\mean{v^2}\) takes the form
+\[
+ h>0:\quad 2\sum_i\arcsinh\frac{q_i}{2h}=\rho,\qquad
+ x_i=\sqrt{h^2+q_i^2/4}-q_i/2,\quad y_i=x_i+q_i.
+ \tag{4}\label{point}
+\]
+The geometric midpoint of each voltage jump is \(h\). Setting \(a_i=\arcsinh(q_i/(2h))\), the gap after \(i\) is \((a_i+a_{i+1})/\lambda\). Integrating \(v^2\) over the free decays gives the minimum variance
+\[
+ {\cal V}_\lambda^*=\frac1\rho\sum_i q_i\sqrt{h^2+q_i^2/4}-\frac{Q^2}{\rho^2}.
+ \tag{5}\label{value}
+\]
+With a voltage band, clipping the pre-levels in \eqref{point} and using \eqref{actualgap} gives the exact constrained answer; the scalar normalization in \eqref{point} is then replaced by the clipped time sum in Theorem~\ref{th:allocation}.
+
+\paragraph{Uniform expansion.}
+For \(0<\rho\Delta<c_0\) with an absolute constant \(c_0>0\), the following remainder is uniform in the number and sizes of packets:
+\[
+ \frac{{\cal V}_\lambda^*}{Q^2}
+ =\frac{S_3}{12}-\rho^2\left(\frac{S_5}{320}-\frac{S_3^2}{576}\right)
+ +O(\rho^4 S_7).
+ \tag{6}\label{asym}
+\]
+Indeed, set \(t=Q/(\rho h)\). Since \(\arcsinh u\le u\), \(t\ge1\); evaluating the left side of \eqref{point} at \(t=2\) gives \(t\le2\) for sufficiently small \(c_0\). Taylor expansion of \eqref{point} now gives
+\[
+ 1=t-\frac{\rho^2}{24}t^3S_3+\frac{3\rho^4}{640}t^5S_5
+       +O(\rho^6 S_7).
+\]
+This first gives \(t-1=O(\rho^2 S_3)\); inserting that estimate in the same equation and expanding through order \(\rho^4\) yields
+\(1/t=1-\rho^2S_3/24+\rho^4(3S_5/640-S_3^2/288)+O(\rho^6 S_7)\).
+In these replacements \(S_3^2\le S_5\), \(S_3 S_5\le S_7\), and \(S_3^3\le S_7\), by nonnegative covariance of increasing powers of a random variable taking value \(p_i\) with probability \(p_i\). The square root expansion in \eqref{value} gives \eqref{asym}. In particular the leading variance is \(Q^2 S_3/12\), which depends on the full packet size distribution rather than just the mean packet size.
+
+\paragraph{A common clock.}
+Use the gaps \(T(p_i+p_{i+1})/2\), in the chosen order, placing packets at the centers of contiguous time cells of lengths \(Tp_i\). This exactly minimizes the variance of the centered integrator driven by the packet train minus its mean. Indeed its derivative between packets is \(-Q/T\), and integrating its square telescopes as
+\[
+ \mean{v_0^2}=Q^{-1}\sum_i(q_i m_i^2+q_i^3/12)
+\]
+where \(m_i\) is the arithmetic midpoint of its \(i\)th jump; the chosen clock makes every \(m_i=0\). For period frequencies \(\omega_k=2\pi k/T\), the nonzero Fourier multipliers of the damped and centered undamped integrators are \((\lambda+i\omega_k)^{-1}\) and \((i\omega_k)^{-1}\), respectively, for the same packet input. Thus the variance at the chosen clock for every \(\lambda>0\) is bounded above by \(Q^2S_3/12\).
+
+More generally let a linear voltage response to the same packet input have \(H(s)=\sum_j b_j/(s+\lambda_j)\) with positive coefficients, \(0<\lambda_j\le\Lambda\), and \(B=\sum_j b_j\). These are assumptions on the output response, not properties of every passive network. For real \(\omega\),
+\[
+ |H(i\omega)|^2=\sum_j \frac{A_j}{\lambda_j^2+\omega^2},\qquad
+ A_j=2b_j\sum_\ell\frac{b_\ell\lambda_j}{\lambda_j+\lambda_\ell},\qquad
+ \sum_j A_j=B^2 .
+ \tag{7}\label{positive}
+\]
+The identity follows by decomposing each real cross product into two simple squared multipliers. By Parseval the true minimum variance is at least the sum of the one-pole minimum variances with these weights, while the common clock is at most \(B^2Q^2 S_3/12\). Using \eqref{asym} and \(S_5\le \Delta^2S_3\) shows that the common clock's variance divided by the true minimum is at most \(1+O((\Lambda T\Delta)^2)\) as \(\Lambda T\Delta\to0\), uniformly over all positive weights and cyclic orders. For arbitrary \(\Lambda T\), just bounding the multiplier in \eqref{positive} below by \(B^2/(\Lambda^2+\omega_k^2)\) gives the ratio bound \(1+(\Lambda T/(2\pi))^2\). The formula does not identify the exact multi-pole optimizer.
+
+\section{Finite packets with minimum idle gaps}
+Now take the linear equation \(\dot v+\lambda v=\mu\), where packet \(i\) is a prescribed nonzero finite positive measure \(\mu_i\) on \([0,w_i]\) in voltage units, translated to start at \(s_i\) and repeated with period \(T\). Ordinary finite currents have \(d\mu_i=I_i(t)\,dt/C\). Fix the cyclic order, let \(s_{n+1}=s_1+T\), and impose \(s_{i+1}-s_i\ge w_i+\ell_i\), with prescribed idle guards \(\ell_i\ge0\). These constraints are feasible exactly when \(\sum_i(w_i+\ell_i)\le T\). Optimize variance without adding a voltage band in this finite-packet problem.
+
+The period correlation kernel of the exponential impulse response is
+\[
+ K(d)=\frac{e^{-\lambda d}+e^{-\lambda(T-d)}}{2\lambda(1-e^{-\lambda T})},\qquad
+ 0\le d\le T.
+ \tag{8}\label{kernel}
+\]
+It solves the periodic Green equation for \(-d^2/dt^2+\lambda^2\) with a unit mass on the right, equivalently its Fourier coefficients are \(1/[T(\lambda^2+\omega_k^2)]\). Hence \(\int_0^T v^2\) is the double integral of \(K\) against the period input measure. The mean depends only on actual total mass and \(T,\lambda\), so is independent of the starts. Self interactions of each profile are likewise constant.
+
+For each packet define its effective mass and its shift by
+\[
+ M_i^\pm=\int_0^{w_i}e^{\pm\lambda u}\,d\mu_i(u),\qquad
+ a_i^{\rm e}=\sqrt{M_i^+M_i^-},\qquad
+ \xi_i=\frac{1}{2\lambda}\log\frac{M_i^+}{M_i^-}\in[0,w_i].
+ \tag{9}\label{mom}
+\]
+For an ordered nonoverlapping pair all forward separations belong to \([0,T]\), so each of the two exponentials in \eqref{kernel} factors. Its integrated cross term is exactly \(a_i^{\rm e}a_j^{\rm e}K(c_j-c_i)\), where \(c_i=s_i+\xi_i\). Thus the timing objective is that of effective positive points, with minimum center gaps \(h_i=w_i+\ell_i+\xi_{i+1}-\xi_i\ge0\). The effective self terms merely change a constant. These centroids represent cross interactions only, not instantaneous voltages, true charge, or peak compliance.
+
+\begin{theorem}[Guard pooling]\label{th:guards}
+For positive time slack \(T-\sum_i(w_i+\ell_i)\), the optimal start times for a fixed cyclic order are unique modulo translation and can be found by at most \(n-1\) merges. Treat each packet as a block, compute effective masses and centers by \eqref{mom}, and solve the free point problem \eqref{point} for the blocks in order. If this timing satisfies the remaining guards, it is optimal. If a guard is violated, it is tight at the true optimum: pin that guard, merge the adjacent blocks at that separation, compute the moments of their aggregate profile, and repeat. With zero slack all gaps are forced.
+\end{theorem}
+
+\begin{proof}
+For ordered effective centers the objective, up to constants, is \(2\sum_{i<j}a_i^{\rm e}a_j^{\rm e}K(c_j-c_i)\). Each \(K\) on the forward separation branch is strictly convex, with \(K''=\lambda^2 K>0\). The sum is therefore strictly convex on the ordered feasible polytope modulo rotation: a nonconstant displacement changes some pair difference. In particular an optimum exists and is unique. At a coincident center pair, the fixed branch \([0,T]\) extends analytically through its endpoints and supplies the derivatives on the ordered polytope; there is no assertion of smoothness across a change of cyclic order.
+
+We prove the merge test for any such ordered point system. Write \(q_i>0\) for its effective masses, \(d_i\) for its center gaps, and \(L_i,R_i\) for the incoming forward and reverse exponential sums just before the \(i\)th point, excluding its present-time own mass but including copies from other periods. These are strictly positive and satisfy
+\[
+ L_{i+1}=(L_i+q_i)e^{-\lambda d_i},\qquad
+ R_i=(R_{i+1}+q_{i+1})e^{-\lambda d_i}.
+\]
+With coincident points use the fixed cyclic order and the same recurrences with \(d_i=0\). Differentiating \eqref{kernel} gives the gradient component \(g_i=q_i(R_i-L_i)\) for the integrated energy in the center coordinate. Define the edge quantity
+\[
+ Y_i=(L_i+q_i)R_i=L_{i+1}(R_{i+1}+q_{i+1}),\qquad
+ Y_i-Y_{i-1}=g_i.
+ \tag{10}\label{edge}
+\]
+At the constrained optimum, let \(\nu_i\ge0\) be the multiplier for \(h_i-d_i\le0\). These multipliers exist by convexity with linear constraints; positive slack gives strict feasibility. Stationarity is \(g_i+\nu_i-\nu_{i-1}=0\), so \(\nu_i=P-Y_i\) for a common \(P>0\). In particular \(Y_i\le P\), with equality at every inactive guard.
+
+Put \(b_i(P)=\arcsinh(q_i/(2\sqrt P))\) and \(u_i(P)=\sqrt P\,e^{-b_i(P)}\), so that \(u_i(u_i+q_i)=P\). From \(Y_{i-1},Y_i\le P\),
+\[
+ L_iR_i+q_i\sqrt{L_iR_i}\le\max(Y_i,Y_{i-1})\le P ,
+ \qquad \sqrt{L_iR_i}\le u_i(P).
+\]
+The arithmetic-geometric mean inequality gives
+\((1+q_i/L_i)(1+q_i/R_i)\ge(1+q_i/\sqrt{L_iR_i})^2
+\ge e^{4b_i(P)}\).
+Taking logarithms and summing, the two recurrences give \(2\lambda T\ge4\sum_i b_i(P)\). Thus \(P\ge P_{\rm free}\), where \(P_{\rm free}\) is the square of \(h\) from the free solution \eqref{point}. On an inactive edge \(i\), \(Y_i=P\) implies \(R_i\ge L_i\) and \(L_{i+1}\ge R_{i+1}\), by comparison with the neighboring edge quantities in \eqref{edge}. It follows that \(L_i\le u_i(P)\) and \(L_{i+1}\ge u_{i+1}(P)\). Therefore
+\[
+ \lambda d_i=\log\frac{L_i+q_i}{L_{i+1}}
+ \le b_i(P)+b_{i+1}(P)
+ \le b_i(P_{\rm free})+b_{i+1}(P_{\rm free}).
+ \tag{11}\label{safe}
+\]
+The right side is the free optimal gap times \(\lambda\). A required guard strictly greater than that gap cannot be inactive. The conclusion also holds for a single block, whose only gap is \(T\).
+
+After merging across such a provably active guard, its two profiles with fixed separation form one positive measure on their combined support interval, including any mandated idle part inside it. The same moment reduction \eqref{mom} applies to that block, and the remaining center guard lengths are obtained from its support width and updated centroid. The sum of the declared widths and guards is preserved, so positive slack persists. This reduces the number of blocks by one without discarding the unique optimum. Iteration terminates with a free feasible solution of a reduced problem, which is the global optimum for the original order; it cannot require more than \(n-1\) merges. Zero slack forces all minimum gaps, with no optimization needed.
+\end{proof}
+
+\paragraph{An unequal three-packet example.}
+For point packets with masses \(1,2,1\) in that order, impose a guard \(T/2\) after the first packet and zero guards elsewhere. By \eqref{point}, its free first gap is strictly less than \(T/2\). Pool the first pair at relative times \(0,T/2\); its centroid is
+\(\xi=(2\lambda)^{-1}\log[(1+2e^{\lambda T/2})/(1+2e^{-\lambda T/2})]\in(0,T/2)\).
+The third point is antipodal to that centroid, by the two-block free gap formula. Hence the exact starts, after putting the first at zero, are \(0,T/2,T/2+\xi\), all feasible. This illustrates why a block's exponential centroid, not its support midpoint, enters the guarded timing.
+
+\paragraph{Limitations.}
+Guard pooling covers positive, prescribed waveforms and a single linear relaxation rate; it is not a dominance result for overlapping pulses or an optimum over different orders when the guards bind. The ideal packet model does not prescribe a switch, gate timing, feedback law or converter realization. In actual converters the transferred charge may change with state and timing; source and switch losses, ESR, transient startup, current limits, control stability, and compliance inside a finite delivery pulse are separate questions. The numerical voltage standards or design margins of a physical load are not inferred from this ideal model.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begingroup\raggedright\small
+\begin{thebibliography}{9}
+\bibitem{Seeman}
+M. D. Seeman, \emph{A Design Methodology for Switched-Capacitor DC-DC Converters}, Ph.D. dissertation, UC Berkeley, EECS-2009-78, 2009.
+\href{https://www2.eecs.berkeley.edu/Pubs/TechRpts/2009/EECS-2009-78.html}{Author repository}.
+\bibitem{Bang}
+S. Bang, J.-s. Seo, L. Chang, D. Blaauw, and D. Sylvester, \emph{A low ripple switched-capacitor voltage regulator using flying capacitance dithering}, IEEE J. Solid-State Circuits 51 (2016), 919--929.
+\href{https://doi.org/10.1109/JSSC.2015.2507361}{doi:10.1109/JSSC.2015.2507361}.
+\bibitem{Poon}
+J. Poon, B. B. Johnson, S. V. Dhople, and S. R. Sanders, \emph{Minimum distortion point tracking}, IEEE Trans. Power Electron. 35 (2020), 11013--11025.
+\href{https://doi.org/10.1109/TPEL.2020.2975613}{doi:10.1109/TPEL.2020.2975613}.
+\bibitem{Schuck}
+M. Schuck and R. C. N. Pilawa-Podgurski, \emph{Ripple minimization through harmonic elimination in asymmetric interleaved multiphase DC-DC converters}, IEEE Trans. Power Electron. 30 (2015), 7202--7214.
+\href{https://doi.org/10.1109/TPEL.2015.2393812}{doi:10.1109/TPEL.2015.2393812}.
+\bibitem{Alemdar}
+O. S. Alemdar, M. U. \"Oner, O. Altun, and O. Keysan, \emph{Ripple minimization in asymmetric interleaved DC-DC converters using neural networks}, IEEE Trans. Power Electron. 39 (2024), 3411--3421.
+\href{https://doi.org/10.1109/TPEL.2023.3339699}{doi:10.1109/TPEL.2023.3339699}.
+\bibitem{Taghi}
+H. Taghizadeh, A. Cross, N. Narayanan K., and A. Urquhart, \emph{Synthesis of interleaved, unipolar, switched capacitor DC-DC converters}, IEEE Trans. Power Electron. 39 (2024), 493--506.
+\href{https://doi.org/10.1109/TPEL.2023.3328225}{doi:10.1109/TPEL.2023.3328225}.
+\bibitem{BHS}
+J. S. Brauchart, D. P. Hardin, and E. B. Saff, \emph{Discrete energy asymptotics on a Riemannian circle}, Uniform Distrib. Theory 7 (2012), 77--108.
+\href{https://arxiv.org/abs/0912.4720}{arXiv:0912.4720}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

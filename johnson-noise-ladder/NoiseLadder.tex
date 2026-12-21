@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sparse Johnson-noise thermometry in a uniform RC ladder},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ii}{\mathrm i}
+\title{\vspace{-1.2em}Sparse Johnson-noise thermometry\\in a uniform RC ladder}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle\vspace{-1.5em}
+\begin{abstract}
+We study an idealized passive inverse problem: locating hot resistors in a known uniform RC ladder from the open-port Johnson-noise spectrum. For at most \(k\) positive excesses, we prove exact counts \(\min(2k,N)\) for fixed frequency readings and \(\min(k+1,N)\) for deterministic adaptive readings. The proof identifies a totally nonnegative coefficient array of the squared transfer polynomials and a strictly positive frequency evaluation matrix. For one known excess amplitude, the sharp worst-location spectral contrast is of order \(N^{-4}\) in an \(N\)-section ladder. Interchanging sense and ground in a second measurement improves the order to \(N^{-1}\). In both cases we give the leading constant and prove that one suitably chosen frequency attains the separation of the complete spectrum. Alternating multisite temperature profiles give a higher-order obstruction and a matching rate on a fixed palette nearest ground.
+\end{abstract}
+
+\section{Model and reciprocal noise kernel}
+Take \(N+1\) consecutive nodes, with resistance \(R>0\) between neighbors and a lossless shunt capacitance \(C>0\) at each node. Ground one end ideally and measure open-circuit voltage noise at the other; the capacitor on the grounded node has no effect. The resistor next to ground has index \(r=0\); the resistor next to the sense port has index \(r=N-1\). The electrical parameters are known and are unchanged by temperature in the model. Each resistor at its prescribed local absolute temperature \(T_r\) has an independent series noise source with one-sided voltage power spectral density \(4k_BRT_r\) in \(\mathrm{V}^2/\mathrm{Hz}\), in the classical Johnson--Nyquist model~\cite{johnson,nyquist}. All spectra below are excesses after subtracting a calibrated reference profile. The unknown excesses \(\theta_r\) are nonnegative, measured in kelvin.
+
+At physical angular frequency \(\Omega=2\pi f\), put \(z=\Omega RC\) and \(y=z^2\). To compute a transfer coefficient only, inject unit alternating current at the sense end, and denote by \(J_j(s)\) the resulting current in resistor \(j\), indexed from the sense end \(j=1,\ldots,N\), with \(s=\ii z\). Reciprocity gives the transfer from a series voltage source in resistor \(j\) to the open sense port as \(J_j(s)\), up to orientation sign. For example, if \(Y\) is the symmetric nodal admittance matrix and \(b_j\) the oriented edge incidence vector with the ground node deleted, the transfer is \(R^{-1}e_{\rm sense}^{T}Y^{-1}b_j=R^{-1} b_j^TY^{-1}e_{\rm sense}\), the current from the reciprocal drive. The measurement itself uses no excitation.
+
+Kirchhoff's equations give \(J_0=1\), \(J_{N+1}=J_N\) and
+\[
+ J_{j+1}-(2+s)J_j+J_{j-1}=0\quad(1\le j\le N).
+\]
+Indeed \(J_{j-1}-J_j\) equals the shunt current at the upstream node of resistor \(j\), and the shunt current at ground is zero. Define polynomials
+\begin{equation}\label{eq:p}
+ p_0(s)=1,\quad p_1(s)=1+s,\quad
+ p_{r+1}(s)=(2+s)p_r(s)-p_{r-1}(s),\quad q_r(y)=|p_r(\ii\sqrt y)|^2 .
+\end{equation}
+Starting with \(J_{N+1}=J_N\) and using the recurrence backwards gives
+\(J_{N-r}=p_r(s)/p_N(s)\). Independence of the noise sources therefore gives the normalized one-port excess reading
+\begin{equation}\label{eq:data}
+ \mathcal F_N(\theta;z)=\frac{S_V^{\rm excess}(f)}{4k_B R}
+   =\sum_{r=0}^{N-1}\theta_r w_{N,r}(z),
+ \qquad w_{N,r}(z)=\frac{q_r(z^2)}{q_N(z^2)} .
+\end{equation}
+Here \(S_V^{\rm excess}\) is in \(\mathrm{V}^2/\mathrm{Hz}\), so \(\mathcal F_N\) is in kelvin. The value at \(z=0\) is the limiting spectral density, \(\sum_r\theta_r\), not a noise voltage measured at direct current.
+
+\paragraph{Prior work.}
+Distributed forward noise models already weight local contributions. Monnet et al.~\cite[Sect.~II]{mcb} sum local resistor noise under a temperature gradient, corresponding to the zero-frequency limit of \eqref{eq:data}. Pozderac and Skinner~\cite[Eqs.~(10)--(12)]{ps} derive a local test-dissipation weight in continuum two-terminal noise thermometry. Colangeli et al.~\cite{ccll} analyze the forward noise of transmission lines under prescribed thermal gradients. Ciccognani et al.~\cite{revprior} use forward and reverse noise-power measurements to extract black-box two-port noise parameters, not spatial resistor temperatures. Benz et al.~\cite{benz} discuss actual Johnson-noise thermometry, including frequency-response mismatch and correlations; the idealized inverse here has known electrical transfer and exact or deterministically perturbed spectral samples. The sparse uniqueness argument uses the usual full-minor mechanism~\cite{de}, but establishing its strict signs for the electrical model is essential, both for arbitrary frequencies and for sharp lower bounds with \emph{positive} excesses. Related near-collision lower bounds for positive Fourier point sources use alternating witnesses~\cite{la}; the present spectral kernel and the reversal measurement are different. The path and total-positivity tools used below are classical~\cite{lind,gv,cw,dl}.
+
+\section{Exactly how many fixed readings suffice}
+\begin{theorem}\label{thm:sparse}
+Let \(1\le k\le N\). For excess profiles \(\theta\ge0\) supported on at most \(k\) resistors, the minimum number of fixed scalar readings of \(\mathcal F_N\) for exact identification is \(\min(2k,N)\). Any that many distinct frequencies \(z\ge0\) suffice. Any smaller fixed set has two different nonnegative profiles with at most \(k\) nonzero entries that give the same readings. On any nondegenerate available frequency interval, the exact minimum for deterministic adaptive noiseless identification is \(\min(k+1,N)\).
+\end{theorem}
+
+\begin{proof}
+Each \(q_r\) is a monic polynomial of degree \(r\) in \(y\). The two factors \(p_r(s)p_r(-s)\) of its expression at \(y=-s^2\) have characteristic roots \(\lambda,\lambda^{-1}\) and \(\nu,\nu^{-1}\) for the \(r\)-recurrence, with \(\lambda+\lambda^{-1}=2+s\), \(\nu+\nu^{-1}=2-s\). Their four products have elementary symmetric coefficients \(4+y,6-2y,4+y,1\). This gives the recurrence denominator below, first for distinct roots and hence as a polynomial identity. The initial four terms are
+\(1,1+y,1+7y+y^2,1+26y+13y^2+y^3\), so
+\begin{align}
+ \sum_{r\ge0} q_r(y) u^r
+ &=\frac{(1-u)^3}{(1-u)^4-yu(1+u)^2}
+   =\frac1{1-u}\sum_{\ell\ge0}y^\ell
+                  \left(\frac{u(1+u)^2}{(1-u)^4}\right)^\ell .\label{eq:riordan}
+\end{align}
+In particular \(q_N(y)\ge1\) for \(y\ge0\). Write \(A_{r\ell}=[y^\ell]q_r(y)\). This is a Riordan array, with the two defining series in \eqref{eq:riordan} having totally nonnegative Toeplitz matrices. General total nonnegativity already follows from Chen and Wang's criterion~\cite{cw}; for strictness of the needed coefficient minors we give a path proof.
+
+Use a planar directed graph with integer horizontal columns up to column \(1\) and a finite integer height range containing all sources and sinks. In each group of six consecutive strips left of column \(0\), put four strips allowing any number of upward unit steps along the start column followed by a horizontal step, and then two strips each allowing either a horizontal or an up-right unit diagonal step. Put one final strip of the first type from column \(0\) to \(1\). The graph thus has vertical edges on start columns of the first type, horizontal edges in all strips, and diagonals only in strips of the second type. All edges have weight one. A path from \((-6\ell,\ell)\) to \((1,r)\) is counted by
+\[
+ [u^{r-\ell}](1-u)^{-4\ell-1}(1+u)^{2\ell}=A_{r\ell}.
+\]
+For two sources \(\ell<\ell'\), a path from \(\ell'\) reaches the vertical line of the source of \(\ell\) at height at least \(\ell'>\ell\). If its endpoint lies lower than the other endpoint, the two paths must meet: their order is reversed in a planar graph. Thus for sorted source indices and sorted endpoint heights, only the order-preserving permutation admits disjoint paths. The Lindstr\"om--Gessel--Viennot path lemma~\cite{lind,gv} proves nonnegative minors. If \(r_i\ge\ell_i\) for every paired index in their increasing orders, there is a disjoint family: each path rises immediately in its first strip to height \(r_i\) and then stays horizontal. Higher-index source paths have already risen to strictly larger heights when they pass the start of lower-index paths. In particular, every minor using increasing rows \(r_0,\ldots,r_{m-1}\) and columns \(0,\ldots,m-1\) is positive since \(r_i\ge i\).
+
+For increasing \(0\le y_0<\cdots<y_{m-1}\) and increasing resistor indices, the square evaluation matrix with entries \(q_{r_i}(y_j)\) has positive determinant. Indeed, factor it as the coefficient matrix times the monomial evaluation matrix and apply Cauchy--Binet. Every generalized Vandermonde minor in the monomial matrix is nonnegative (for positive nodes it is the ordinary Vandermonde times a Schur polynomial with nonnegative coefficients; use continuity at zero). The consecutive exponent choice \(0,\ldots,m-1\) has a strictly positive ordinary Vandermonde and strictly positive coefficient minor. Transposing and dividing each frequency row by \(q_N(y_j)>0\) preserves these signs. Hence all square minors of the frequency-by-resistor response with increasing indices are positive.
+
+If two \(k\)-sparse profiles agree, their difference is supported on at most \(\min(2k,N)\) columns, which are linearly independent on that many frequency rows. Conversely, for \(m<\min(2k,N)\) readings, choose \(m+1\) ordered columns. The vector of their signed maximal cofactors is a null vector whose nonzero entries alternate sign, since all the minors above are strictly positive. Its positive and negative parts are distinct nonnegative profiles, each supported on at most \(k\) columns. The empty set of readings is trivial as well. This proves the fixed count.
+
+For the adaptive upper bound, if \(k<N\), take \(k\) fixed distinct readings. There is at most one candidate on each support of size at most \(k\), by the full-column-rank property. Thus there are finitely many candidates. Each pair of distinct candidates has a nonzero difference numerator in \eqref{eq:data}, since the \(q_r\) have distinct degrees. One more frequency avoiding their finitely many zeros separates the entire list. Alternatively \(N\) fixed readings always suffice.
+
+For the adaptive lower bound when \(k<N\), run any deterministic scheme with at most \(k\) readings on a profile strictly positive on a fixed \(k\)-element support \(S\), and let \(M\) be the resulting response matrix. If the columns \(M_S\) are rank deficient, a small null perturbation within that support leaves all entries nonnegative and fixes the transcript. In the remaining case \(M_S\) is a square invertible \(k\times k\) matrix. Choose a column \(M_j\) with \(j\notin S\), and write \(M_j=M_S c\). All the response entries are positive, so at least one component \(c_i\) is positive. Add mass \(h\) at \(j\) and subtract \(hc\) from the entries on \(S\), where \(h=\min_{c_i>0}\theta_i/c_i>0\). The new profile matches all realized readings and is still nonnegative. At least one old mass vanishes, so the new support has size at most \(k\). By induction on the deterministic query decisions it has exactly the same transcript. If \(k=N\), fewer than \(N\) queries have a rank deficiency on an all-positive input, giving the same obstruction by a small perturbation. This proves the adaptive count.
+\end{proof}
+
+\section{One excess: one end versus reversal}
+Assume exactly one resistor has a known positive excess, which we divide out. The remaining task is to identify the index \(r\). To use reversal, make a second measurement after interchanging the sense connection and ideal ground, with the same stabilized excess profile and the same mirrored RC topology. Thus the profiles at one normalized frequency are \(w_{N,r}(z)\) and \((w_{N,r}(z),w_{N,N-1-r}(z))\) for the one-configuration and two-configuration measurements, respectively. In the latter case use the maximum norm on the two readings.
+
+For \(x\ge0\) set
+\[
+ t(x)=\arccos(\operatorname{sech}x),\qquad z(x)=2(\cosh x-\operatorname{sech}x).
+\]
+For \(x>0\), \(0<t(x)<x\), since \(t'(x)=\operatorname{sech}x\) and \(t(0)=0\). This parametrizes \(z\in[0,\infty)\), and \(\cosh(x+\ii t)=1+\ii z/2\). The recurrence \eqref{eq:p} has
+\(p_r(\ii z)=\cosh((r+1/2)(x+\ii t))/\cosh((x+\ii t)/2)\).
+Define
+\begin{equation}\label{eq:F}
+ F_x(v)=\cosh(vx)+\cos(vt(x)),\qquad D_N(x)=F_x(2N+1).
+\end{equation}
+Thus \(q_N(z(x)^2)=D_N(x)/F_x(1)\) and
+\(w_{N,r}(z(x))=F_x(2r+1)/D_N(x)\).
+Write
+\[
+ \Delta_{N,r}(x)=\frac{F_x(2r+3)-F_x(2r+1)}{D_N(x)}
+        \qquad (0\le r\le N-2).
+\]
+
+\begin{theorem}\label{thm:contrast}
+Let \(N\ge2\) and \(r_*=\lceil(N-2)/2\rceil\). With one configuration, the smallest separation between distinct index templates at \(x\) is \(\Delta_{N,0}(x)\). With reversal it is \(\Delta_{N,r_*}(x)\). In each case this same pair is worst throughout the spectrum, so the minimum pair separation for complete spectra in the supremum norm equals the maximum of this gap over \(x\ge0\). As \(N\to\infty\),
+\begin{align}
+ \sup_{x\ge0}\Delta_{N,0}(x)
+  &\sim N^{-4}\ \max_{u>0}\frac{8u^4}{\cosh(2u)+\cos(2u)},\label{eq:onelim}\\
+ \sup_{x\ge0}\Delta_{N,r_*}(x)
+  &\sim N^{-1}\ \max_{u>0}\frac{2u(\sinh u-\sin u)}{\cosh(2u)+\cos(2u)}.\label{eq:twolim}
+\end{align}
+Maximizers use \(z(x)\) of order \(N^{-2}\) in both cases.
+\end{theorem}
+
+\begin{proof}
+For \(x>0\), \(F_x''(v)=x^2\cosh(vx)-t^2\cos(vt)>0\) since \(x>t\). As \(F_x'(0)=0\), the weights increase strictly with \(r\) and their successive gaps increase strictly. Nonadjacent pairs have a difference at least that of each constituent step, in both configurations. The one-configuration minimum is therefore at step \(0\). The two-configuration step \(r\) has maximum-norm gap
+\(\max(\Delta_{N,r},\Delta_{N,N-2-r})=\Delta_{N,\max(r,N-2-r)}\), minimized at a central step. At \(x=0\) all gaps are zero. The minimizing pair is consequently independent of \(x\); taking the supremum over any available frequencies gives exactly the same worst-pair separation as optimizing one frequency over the same set.
+
+On the scale \(x=u/N\), we have \(t(x)=x+O(x^3)\), \(z(x)=2x^2+O(x^4)\), and locally uniformly for \(u\ge0\),
+\(D_N(u/N)\to\cosh(2u)+\cos(2u)\). Since \(q_1(y)=1+y\), the numerator of \(\Delta_{N,0}\) is \(z(x)^2 F_x(1)\), yielding the numerator \(8u^4\) after multiplication by \(N^4\). With \(j_*=2r_*+2=2\lceil N/2\rceil\) the other numerator is
+\begin{equation}\label{eq:centralnum}
+ 2\big(\sinh(j_* x)\sinh x-\sin(j_* t)\sin t\big).
+\end{equation}
+Multiplying by \(N\) gives the numerator \(2u(\sinh u-\sin u)\) in the limit.
+
+For \(u=Nx\ge1\), \(D_N(x)\ge c e^{(2N+1)x}\) for a universal \(c>0\). Also \(z(x)=2\sinh^2 x/\cosh x\le C_0 x^2 e^x\) with a universal \(C_0\), and \(F_x(1)\le 2e^x\), so the one-sided numerator is at most \(C_1 x^4 e^{3x}\). The central numerator has modulus at most \(C_2 x e^{(j_*+1)x}\). Thus for all sufficiently large \(N\) the rescaled tails are bounded by \(C u^4 e^{-u}\) and \(C u e^{-u/2}\), respectively. The denominator is at least two by \(\cosh a\ge1+a^2/2\), \(\cos b\ge1-b^2/2\), and \(t\le x\). Local uniform convergence, uniform tails and positivity of both limiting objectives at \(u>0\) prove \eqref{eq:onelim}--\eqref{eq:twolim}. They also force \(Nx\) at a maximizer to stay bounded and bounded away from zero, giving the stated frequency scale.
+\end{proof}
+
+The contrast at a prescribed frequency is operational in the deterministic spectral model. For known excess \(a>0\), any measurement error of maximum magnitude strictly less than \(a\) times half the relevant contrast (in the units of \(\mathcal F_N\)) permits unambiguous nearest-template identification. At or above half the amplitude-scaled contrast, the pointwise midpoint spectrum of a worst pair is compatible with both profiles. This also holds for a complete spectrum with errors bounded pointwise: no further queries can distinguish the same midpoint. The factor \(4k_B R\) converts the separation back to voltage PSD units.
+
+A fixed positive low-frequency cutoff changes the order. For a fixed compact interval of normalized frequencies \([z_0,z_1]\) with \(0<z_0<z_1\), put \(x_0=z^{-1}(z_0)\). By \eqref{eq:F} the bottom numerator is smooth and strictly positive there, while the denominator is asymptotic to \(\tfrac12 e^{(2N+1)x}\) uniformly. The central numerator is asymptotic to \(e^{j_*x}\sinh x\) uniformly. The optimized contrasts on that interval have logarithmic rates \(N^{-1}\log(\sup\Delta_{N,0})\to-2x_0\) and \(N^{-1}\log(\sup\Delta_{N,r_*})\to-x_0\), respectively. Thus the polynomial rates above use access to low frequencies of order \(1/(RCN^2)\) in physical angular frequency.
+
+\section{A multisite ambiguity even with a full spectrum}
+Fix \(k\ge1\), \(N\ge2k\), and \(m=2k-1\). Restrict temporarily to the \(m+1\) resistors \(r=0,\ldots,m\) nearest ground. Let \(v_r\) be the signed cofactor, with sign \((-1)^{m-r}\), of row \(r\) in the rectangular coefficient array on these rows and columns \(0,\ldots,m-1\). The proof of Theorem~\ref{thm:sparse} gives strict alternating signs; the unit triangular leading block gives \(v_m=1\). The vector annihilates all coefficients below degree \(m\), so
+\begin{equation}\label{eq:cofactor}
+ \sum_{r=0}^m v_r q_r(y)=y^m .
+\end{equation}
+Consequently its positive and negative parts each have exactly \(k\) positive entries, have the same total excess (evaluate at \(y=0\)), and give distinct fixed profiles whose data differ by \(z^{2m}/q_N(z^2)\). Multiplying both by a common constant adjusts their amplitudes without affecting the exponent. When the error radius is at least half their supremum separation, their midpoint data are admissible for both, even under deterministic adaptive querying. The separation obeys
+\begin{equation}\label{eq:multilim}
+ \sup_{z\ge0}\frac{z^{2m}}{q_N(z^2)}
+ \ \sim\ N^{-4m}\ \max_{u>0}\frac{2\cdot 4^m u^{4m}}{\cosh(2u)+\cos(2u)}.
+\end{equation}
+Indeed \eqref{eq:F} gives the locally uniform limit on \(x=u/N\), and the normalized integrand on \(u\ge1\) is at most
+\(C_m u^{4m}e^{-(2-2m/N)u}\) by \(z(x)\le C_0 x^2e^x\) and \(F_x(1)\le2e^x\). These pairs therefore obstruct any uniformly better one-port stability on the full \(k\)-sparse class, even when all frequencies are observed.
+
+On the stated ground-nearest palette the \(N^{-4m}\) order is also achievable. Choose \(m+1\) distinct fixed positive numbers \(\lambda_j\) and sample \(y_j=\lambda_j N^{-4}\). The denominators \(q_N(y_j)\) stay bounded above and below by positive constants by \eqref{eq:F}. For any difference supported in the palette let \(c_\ell\) be the coefficients of its response numerator in powers of \(y\). Multiplication by the denominators followed by inversion of the fixed Vandermonde matrix \((\lambda_j^\ell)\) recovers the coefficients \(N^{-4\ell}c_\ell\). Undoing the scaling and the fixed unit triangular coefficient map gives
+\[
+ \norm{\theta-\widetilde\theta}_\infty
+ \le C_{k,\lambda}N^{4m}
+ \max_j|\mathcal F_N(\theta;\sqrt{y_j})-\mathcal F_N(\widetilde\theta;\sqrt{y_j})|.
+\]
+This is a matching noise-amplification order on a \emph{known} palette. It does not establish a matching uniform bound for all unknown \(k\)-sparse supports throughout the ladder.
+
+\paragraph{Scope.}
+At a common temperature \(T\), the same model gives the usual \(4 k_B T\,\operatorname{Re} Z_{\rm in}\) port PSD: the dissipated power in the reciprocal test is \(\sum_j R|J_j|^2\) per squared drive amplitude. The theorems concern a deliberately nonisothermal ladder with local independent classical noise, a known reference and identical calibrated electrical components. The length asymptotics are for normalized spectra with identical sections as \(N\) increases, not an assumed refinement of one fixed device. They give no claim of a general nonequilibrium fluctuation--dissipation law. Switching which terminal is grounded is not observing two ports simultaneously, and requires an unchanged temperature profile between configurations. Finite input impedance, amplifier and switch noise, temperature-dependent resistance, quantum corrections, finite PSD acquisition time and statistical uncertainty are outside the model.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{12}
+\small\setlength{\itemsep}{3pt}\raggedright
+\bibitem{johnson} J. B. Johnson, Thermal agitation of electricity in conductors, \emph{Phys. Rev.} 32 (1928), 97--109. \href{https://doi.org/10.1103/PhysRev.32.97}{doi:10.1103/PhysRev.32.97}.
+\bibitem{nyquist} H. Nyquist, Thermal agitation of electric charge in conductors, \emph{Phys. Rev.} 32 (1928), 110--113. \href{https://doi.org/10.1103/PhysRev.32.110}{doi:10.1103/PhysRev.32.110}.
+\bibitem{mcb} B. Monnet, S. Ciliberto, and L. Bellon, Extended Nyquist formula for a resistance subject to a heat flow, \emph{J. Stat. Mech.} (2019), 104011. \href{https://doi.org/10.1088/1742-5468/ab363c}{doi:10.1088/1742-5468/ab363c}.
+\bibitem{ps} C. Pozderac and B. Skinner, Relation between Johnson noise and heating power in a two-terminal conductor, \emph{Phys. Rev. B} 104 (2021), L161403. \href{https://doi.org/10.1103/PhysRevB.104.L161403}{doi:10.1103/PhysRevB.104.L161403}.
+\bibitem{ccll} S. Colangeli, W. Ciccognani, P. E. Longhi, and E. Limiti, Noise factor of a transmission line subjected to thermal gradients, \emph{Int. J. Numer. Model.} 38 (2025), e70007. \href{https://doi.org/10.1002/jnm.70007}{doi:10.1002/jnm.70007}.
+\bibitem{revprior} W. Ciccognani, S. Colangeli, A. Serino, P. E. Longhi, and E. Limiti, Generalized extraction of the noise parameters by means of source- and load-pull noise power measurements, \emph{IEEE Trans. Microw. Theory Tech.} 66 (2018), 2258--2264. \href{https://doi.org/10.1109/TMTT.2018.2794995}{doi:10.1109/TMTT.2018.2794995}.
+\bibitem{benz} S. P. Benz et al., Practical realisation of the kelvin by Johnson noise thermometry, \emph{Metrologia} 61 (2024), 022001. \href{https://doi.org/10.1088/1681-7575/ad2273}{doi:10.1088/1681-7575/ad2273}.
+\bibitem{de} D. L. Donoho and M. Elad, Optimally sparse representation in general (nonorthogonal) dictionaries via \(\ell^1\) minimization, \emph{Proc. Natl. Acad. Sci. USA} 100 (2003), 2197--2202. \href{https://doi.org/10.1073/pnas.0437847100}{doi:10.1073/pnas.0437847100}.
+\bibitem{la} P. Liu and H. Ammari, Super-resolution of positive near-colliding point sources, \emph{Inf. Inference} 12 (2023), 3087--3111. \href{https://doi.org/10.1093/imaiai/iaad048}{doi:10.1093/imaiai/iaad048}.
+\bibitem{lind} B. Lindstr\"om, On the vector representations of induced matroids, \emph{Bull. Lond. Math. Soc.} 5 (1973), 85--90. \href{https://doi.org/10.1112/blms/5.1.85}{doi:10.1112/blms/5.1.85}.
+\bibitem{gv} I. Gessel and G. Viennot, Binomial determinants, paths, and hook length formulae, \emph{Adv. Math.} 58 (1985), 300--321. \href{https://doi.org/10.1016/0001-8708(85)90121-5}{doi:10.1016/0001-8708(85)90121-5}.
+\bibitem{cw} X. Chen and Y. Wang, Notes on the total positivity of Riordan arrays, \emph{Linear Algebra Appl.} 569 (2019), 156--161. \href{https://doi.org/10.1016/j.laa.2019.01.015}{doi:10.1016/j.laa.2019.01.015}.
+\bibitem{dl} L. Du and E. Y. H. Li, Planar networks and total positivity of Riordan arrays, arXiv:2512.11419 (2025). \href{https://arxiv.org/abs/2512.11419}{arXiv:2512.11419}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The asymptotic price of current matching in spectrum-split photovoltaics},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dd}{\,d}
+\newcommand{\Pn}{P_{\infty}}
+\newcommand{\PiN}{P_N^{\rm ind}}
+\newcommand{\PsN}{P_N^{\rm ser}}
+\title{\vspace{-1.4em}The asymptotic price of current matching\\in spectrum-split photovoltaics}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle\vspace{-1.3em}
+\begin{abstract}
+We study ideal radiative photovoltaic cells that divide a photon spectrum into \(N\) disjoint energy intervals. With independently chosen operating voltages, the optimal power approaches the monochromatic detailed-balance limit with an \(N^{-2}\) deficit. Enforcing a single series current changes the leading constant on a bounded energy band, but changes the rate to \(N^{-1}\) when the Planck spectrum retains its high-energy tail. We give exact constants for both architectures. The series constant on the unbounded band is a convergent sum over the highest-energy intervals, whose limiting locations and losses are determined in photon-tail mass coordinates. All results use the full shifted Bose occupation, not a short-circuit-current or Wien-law replacement.
+\end{abstract}
+
+\section{Model and results}
+Let \(0<\theta_c<\theta_h\) be the cell and source temperatures in energy units (\(\theta=k_{\rm B}T\)), and let \(0<\alpha\le1\). The incident hot radiation fills fraction \(\alpha\) of the accepted projected optical modes; the other modes are at the cell temperature. Write \(n_\theta(x)=(e^{x/\theta}-1)^{-1}\). The chemical-potential form of the emitted occupation is the generalized Planck law~\cite{wurfel}. For energy \(E>0\), and a chemical potential \(0\le v<E\) (electrical voltage \(V=v/q_e\), with \(q_e\) the positive elementary charge), define
+\begin{align}
+ g(E)&=C\alpha E^2[n_{\theta_h}(E)-n_{\theta_c}(E)],&
+ B(E,v)&=CE^2[n_{\theta_c}(E-v)-n_{\theta_c}(E)], \label{eq:rates}\\
+ J(E,v)&=g(E)-B(E,v),&
+ p(E,v)&=vJ(E,v), \nonumber
+\end{align}
+where \(C>0\) fixes the optical mode normalization on a common collecting aperture. For vacuum radiance per area, \(C=2\int_{\cal A}\cos\vartheta\,\dd\Omega/(h_{\rm P}^3 c_0^2)\) for accepted solid-angle directions \({\cal A}\), Planck constant \(h_{\rm P}\), and light speed \(c_0\). The hot fraction \(\alpha\) is measured with this projected angular weight. Thus \(g\) is the excess incident photon flux per unit energy, \(B\) the excess outward flux at bias, and \(J\) the net charge-carrier flux in particle units. Multiplication by \(q_e\) converts a cell's integrated \(J\) into electrical current per reference area; integrating \(p\) gives electrical power per area.
+
+Let \(K=[A,L]\), \(0<A<L<\infty\), or \(K=[A,\infty)\) with \(A>0\). A design partitions \(K\) into \(N\) consecutive nonempty intervals \(I_i\) with lower endpoints \(s_i\), assigns each an ideal reciprocal spectral window, and chooses \(0\le v_i<s_i\). The windows are assumed to restrict \emph{emission as well as absorption}, not merely filter illumination of an otherwise broad-emitting cell; the channels do not exchange luminescence. The independently contacted and series powers are respectively the supremum of \(\sum_i\int_{I_i}p(E,v_i)\dd E\) over these designs and over those additionally satisfying \(\int_{I_i}J(E,v_i)\dd E=\sigma\ge0\) for all \(i\). Denote these by \(\PiN(K)\) and \(\PsN(K)\). In a series design the same expression is \(\sigma\sum_i v_i\). We do not model adjustable cell areas or optical weights, current bypass, spectral overlap, or electrical conversion losses.
+
+For each \(E\), let \(v_*(E)\) maximize \(p(E,v)\) over \(0\le v<E\). Set
+\[
+\begin{gathered}
+ p_*(E)=p(E,v_*(E)),\qquad j(E)=J(E,v_*(E)),\qquad
+ w(E)=-p_{vv}(E,v_*(E))\,v_*'(E)^2,\\
+ Q(K)=\int_Kj(E)\dd E,\qquad \Pn(K)=\int_K p_*(E)\dd E .
+\end{gathered}
+\]
+In what follows \(\Pn\) always refers to the accepted band \(K\), not to an extra recovery of photons outside it. Define the dimensionless series
+\begin{equation}\label{eq:series}
+ S(r)=\sum_{k=1}^{\infty}\left[
+   \log\!\left(\int_{k-1}^{k} x^r\dd x\right)
+          -r\int_{k-1}^{k}\log x\dd x\right],
+ \qquad r=\theta_h/\theta_c-1>0.
+\end{equation}
+The first term is \(r-\log(1+r)\). For instance, \(S(1)=\tfrac12\log 2\): the first \(N\) terms telescope to \(\log\Gamma(N+1/2)-\log\Gamma(1/2)-N\log N+N\).
+
+\begin{theorem}\label{thm:main}
+For either accepted band \(K\),
+\begin{equation}\label{eq:ind}
+ \lim_{N\to\infty}N^2(\Pn(K)-\PiN(K))
+       =\frac1{24}\left(\int_K w(E)^{1/3}\dd E\right)^3 .
+\end{equation}
+For \(K=[A,L]\) the series loss also has a quadratic rate:
+\begin{equation}\label{eq:serfin}
+ \lim_{N\to\infty}N^2(\Pn(K)-\PsN(K))
+       =\frac{Q(K)^2}{24}\int_K \frac{w(E)}{j(E)^2}\dd E .
+\end{equation}
+The constant in \eqref{eq:serfin} is strictly larger than that in \eqref{eq:ind} on every nondegenerate bounded band in this model. On \(K=[A,\infty)\), the optimal series rate is instead
+\begin{equation}\label{eq:serinf}
+ \lim_{N\to\infty}N(\Pn(K)-\PsN(K))=Q(K)\theta_c S(r).
+\end{equation}
+In particular \(0<S(r)<\infty\). Both architectures attain the same continuum limit.
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+Detailed-balance models of multiple energy gaps and their limiting efficiencies go back to De Vos, Henry, and Ara\'ujo and Mart\'i~\cite{devos,henry,am,ma}. Brown and Green~\cite{bg,bge} already compare finite current-constrained and unconstrained tandems, deriving a relation to the infinite unconstrained limit and showing that series operation can approach it. Bremner, Levy and Honsberg~\cite{blh} develop exact Bose-flux evaluation for finite constrained and unconstrained tandem calculations. Alam and Khan~\cite[Eqs.~(4)--(6)]{ak} give an \(N/(N+1)\) approach law within the linearized Shockley--Queisser triangle, using a short-circuit-current approximation. Peters et al.~\cite{peters} compare optical losses and terminal architectures, and Lee~\cite{lee} numerically optimizes interval windows for the multicolor limit. These precedents already establish the engineering motivation, limiting efficiency and importance of current matching. Here the difference is sharp asymptotics for the full Planck model under the stated window and electrical constraints, including the different rates caused by the infinite tail. The independent cube-root density is a weighted squared-error quantization law of the classical kind~\cite{quant}; the current-constrained density and the tail boundary contribution require a separate argument.
+
+\section{Monochromatic calculus}
+Put \(n=n_{\theta_c}\), \(d=-n'>0\), and \(s(E)=\alpha n_{\theta_h}(E)+(1-\alpha)n(E)\). Then
+\[
+ \frac{p_v(E,v)}{CE^2}=s(E)-n(E-v)-v d(E-v),\qquad
+ \frac{-p_{vv}(E,v)}{CE^2}=2d(E-v)-v d'(E-v)>0.
+\]
+The first derivative is positive at \(v=0\) and tends to \(-\infty\) as \(v\uparrow E\). The unique optimizer is analytic, \(j(E)=v_*(E)B_v(E,v_*(E))>0\). To see that \(v_*'>0\), for fixed \(v\ge0\) put \(x=e^{v/\theta_c}\), \(z=e^{-E/\theta_c}\). On \(E>v\),
+\begin{equation}\label{eq:ratio}
+ \frac{B(E,v)}{CE^2 n(E)}=\frac{x-1}{1-xz},\qquad
+ \frac{B_v(E,v)}{CE^2 n(E)}=\frac{x(1-z)}{\theta_c(1-xz)^2}.
+\end{equation}
+Both expressions are nonincreasing in \(E\), whereas \(g(E)/(CE^2n(E))\) has strictly positive derivative. The latter follows because \(n_{\theta_h}(E)/n(E)=(e^{E/\theta_c}-1)/(e^{E/\theta_h}-1)\) increases strictly, as \(u/(1-e^{-u})\) increases for \(u>0\). Hence the normalized equation \(g/(CE^2n)=(B+vB_v)/(CE^2n)\) has positive \(E\)-derivative after subtracting the right side, and strictly negative \(v\)-derivative. Also \(B(E,v)/g(E)\) is nonincreasing in \(E\) for fixed \(v\ge0\).
+
+Write \(\kappa=1-\theta_c/\theta_h\). The optimum equation gives, as \(E\to\infty\),
+\begin{equation}\label{eq:taillem}
+ \frac{v_*(E)}E\longrightarrow\kappa,\quad v_*'(E)\longrightarrow\kappa,\quad
+ \frac{j(E)}{g(E)}\longrightarrow1,\quad
+ \frac{v_*(E)B(E,v_*(E))}{g(E)}\longrightarrow\theta_c,\quad
+ \frac{w(E)}{g(E)}\longrightarrow\frac{\kappa^2}{\theta_c}.
+\end{equation}
+Indeed \(n(E-v_*)+v_*d(E-v_*)=s(E)\sim\alpha e^{-E/\theta_h}\), so \(E-v_*\to\infty\); if \(v_*\) stayed bounded on a subsequence the left side would decay too fast. Taking logs of the left side, asymptotic to \(e^{-(E-v_*)/\theta_c}(1+v_*/\theta_c)\), gives \(v_*/E\to\kappa\). Differentiation gives
+\(v_*'=(s'+d-v_*d')/(2d-v_*d')\), with \(d,d'\) evaluated at \(E-v_*\). As \(s'/s\to-1/\theta_h\) and \((d-v_*d')/s,(2d-v_*d')/s\to1/\theta_c\), this proves the derivative limit. Substitution in \(J,B,p_{vv}\) gives the other limits.
+
+For \(E\ge A\), the derivative \(v_*'\) is consequently bounded above and away from zero. Both \(g\) and \(w\) are comparable to \(E^2e^{-E/\theta_h}\) there, and \(j\) is comparable to \(g\). The tails of \(g\) and of \(w^{1/3}\) have positive bounded hazards (density divided by its tail integral), tending respectively to \(1/\theta_h\) and \(1/(3\theta_h)\). These facts follow from their displayed asymptotics and integration of the corresponding polynomial times exponential.
+
+We will use the loss \(\ell(E,v)=p_*(E)-p(E,v)\ge0\). On compacts \(E\in[A,L]\) strict concavity is uniform over all feasible \(v\): \(-p_{vv}\ge2CA^2d(L)>0\). On the unbounded band, for each fixed \(D_0>0\), at sufficiently large \(E\) there are constants bounding \(-p_{vv}(E,v)/g(E)\) above and away from zero for \(|v-v_*(E)|\le D_0\), by the same exponential estimates as in \eqref{eq:taillem}. Consequently convexity of \(\ell\) gives coercivity also outside this neighborhood: for some fixed \(a_0,c_0>0\), \(\ell/g\ge c_0 (|v-v_*|-a_0)_+\) at large \(E\), where \(x_+=\max(x,0)\). For \(v\le v_*(E)\) the curvature is bounded above by its value at \(v_*(E)\) since \(B_v,B_{vv}\) increase with \(v\). In particular,
+\begin{equation}\label{eq:left}
+ \ell(E,v_*(s_0))\le C_A\,g(E)(E-s_0)^2,\qquad E\ge s_0\ge A .
+\end{equation}
+Constants denoted by \(C_A\) or by \(C_1,C_2,\ldots\) below need not equal the mode normalization \(C\).
+
+\section{Bounded bands}
+For a cell \([s_0,s_0+h]\) in a fixed compact band, as \(h\downarrow0\) its independent optimum loss is uniformly
+\begin{equation}\label{eq:local}
+ \min_{0\le v<s_0}\int_{s_0}^{s_0+h}\ell(E,v)\dd E
+     =\frac{w(s_0)}{24}h^3+O(h^4).
+\end{equation}
+For small \(h\) the optimum lies between the endpoint values of \(v_*\), in a bounded neighborhood separated from \(v=E\). Taylor expansion gives the leading quadratic integrand \(-p_{vv}(s_0,v_*(s_0))(v-v_*(s_0)-v_*'(s_0)(E-s_0))^2/2\) with uniform \(O(h^3)\) integrand error for those \(v\). Its uniform-interval variance is \(h^2/12\); choosing its midpoint optimizer and using the quadratic lower bound proves \eqref{eq:local}. For all cell lengths in a compact band, uniform strict curvature and the positive lower bound for \(v_*'\) imply loss at least a constant times \(h^3\): the variance identity
+\(\min_v\int(v-v_*(E))^2\dd E=(2h)^{-1}\iint(v_*(x)-v_*(y))^2\dd x\dd y\) gives this directly.
+
+Partitioning into equal integrals of \(w^{1/3}\) gives an independent \(O(N^{-2})\) upper bound and the coefficient in \eqref{eq:ind} by \eqref{eq:local}. For the lower bound use designs within \(o(N^{-2})\) of the best power. Their maximum width tends to zero and \(\sum h_i^3=O(N^{-2})\). For the leading sum, H\"older gives
+\[
+ N^2\sum_i w(s_i)h_i^3\ \ge\ \left(\sum_i w(s_i)^{1/3}h_i\right)^3
+       \longrightarrow \left(\int_K w^{1/3}\right)^3
+\]
+in the sense of the corresponding lower limit. The sum of errors in \eqref{eq:local} is \(o(N^{-2})\).
+
+For the series upper bound take the exactly optimized local voltage \(\hat v(s_0,t)\) on each small interval, and set \(I(s_0,t)=\int_{s_0}^tJ(E,\hat v)\dd E\). In a slight compact extension of \(K\),
+\(I(s_0,t)=\int_{s_0}^t j+O((t-s_0)^2)\). Moreover \(I_t>0\) for small cells: \(\hat v_t=p_v(t,\hat v)/\int_{s_0}^t(-p_{vv})\), with \(0\le p_v(t,\hat v)\le J(t,\hat v)\) because \(\hat v\le v_*(t)\). Since \(\int(-p_{vv})\ge 2\int B_v\), it follows that \(I_t\ge J(t,\hat v)/2>0\). Starting at \(A\), choose \(N\) successive cells of common current \(\sigma\). For \(\sigma=(Q(K)\pm M/N)/N\) and large fixed \(M\), the widths are \(O(N^{-1})\) and the sums of their \(j\)-masses are \(N\sigma+O(N^{-1})\). They bracket the target endpoint \(L\). More explicitly, the successive endpoints are defined in the extension: one may first restrict the last endpoint to stay within the extension by comparing cumulative \(j\)-mass of partial steps to \(N\sigma+O(N^{-1})\); the extension has fixed positive extra \(j\)-mass. Continuity in \(\sigma\) gives a design ending at \(L\), with \(\sigma=Q(K)/N+O(N^{-2})\). For it \(h_i=(Q(K)/N)/j(s_i)+O(N^{-2})\). Equation \eqref{eq:local} and Riemann sums give the upper loss in \eqref{eq:serfin}.
+
+For the reverse bound take near-optimal designs, now known to have total loss \(O(N^{-2})\). Uniform concavity implies \(\sum_i\int_{I_i}|v_i-v_*|^2=O(N^{-2})\), and
+\begin{equation}\label{eq:jcl}
+ \sum_i\int_{I_i}|J(E,v_i)-j(E)|\dd E=O(N^{-1}).
+\end{equation}
+To see \eqref{eq:jcl}, where \(v_i\ge A/2\) use
+\(v_i(J-j)=(v_*-v_i)j-\ell\). Where \(v_i<A/2\), \(B(E,\cdot)\) has bounded derivative on the segment joining \(v_i\) and \(v_*(E)\) on the compact band, so \(|J-j|\le C_1|v_i-v_*|\). Cauchy--Schwarz gives the claim. Thus \(N\sigma=Q(K)+O(N^{-1})\) and the discrepancies \(|\int_{I_i}j-Q(K)/N|\) sum to \(O(N^{-1})\). Because \(j\) is bounded below, all widths are \(O(N^{-1})\) and
+\[
+ \sum_i h_i\left|Nh_i-\frac{Q(K)}{j(s_i)}\right|=O(N^{-1}).
+\]
+This follows by replacing each \(\int_{I_i}j\) with \(j(s_i)h_i+O(h_i^2)\) and using bounded \(Nh_i\). It allows replacing \((Nh_i)^2\) by \((Q(K)/j(s_i))^2\) in the weighted Riemann sum \(N^2\sum w(s_i)h_i^3\). The cell lower bound \eqref{eq:local} proves \eqref{eq:serfin}. H\"older gives \((\int w^{1/3})^3\le Q(K)^2\int w/j^2\), with equality only when \(w/j^3\) is constant. Here that analytic ratio cannot be constant on a nontrivial interval because by \eqref{eq:taillem} it tends to \(+\infty\). This proves strictness.
+
+\section{Independent contacts on an unbounded band}
+Restricting any design to \([A,L]\) gives a bounded-band lower bound with at most \(N\) intervals (an interval can always be subdivided while keeping its voltage). Letting \(L\uparrow\infty\) gives the stated lower limit. For the upper bound put \(U=w^{1/3}\), \(H(E)=\int_E^\infty U\dd E\), and take equal-\(U\)-mass bins. On each fixed compact use the local optimizers as above. For bins beyond it, bound loss using the feasible left-endpoint voltage in \eqref{eq:left}. Index the bins backwards from infinity. A finite tail bin of reverse rank \(k\ge2\) has width \(O(\log(k/(k-1)))=O(1/k)\), since its endpoints have \(H\)-coordinates \(kH(A)/N\) and \((k-1)H(A)/N\), and the hazard of \(U\) is bounded below. Also \(g\lesssim U^3\lesssim H^3\) there, giving loss \(O(N^{-3})\) per tail bin. For the unbounded last bin starting at \(s_0\), \(g(s_0)\asymp N^{-3}\) and \(\int_{s_0}^\infty g(E)(E-s_0)^2\dd E=O(g(s_0))\), by the exponential tail. These estimates have constants independent of how far the compact cutoff is moved outward. The number of bins beyond \(L\) is at most \(NH(L)/H(A)+1\). The one crossing bin near fixed \(L\) has loss \(O_L(N^{-3})\). Applying \eqref{eq:local} inside \([A,L]\), then letting \(L\uparrow\infty\), proves that these tails do not change the constant in \eqref{eq:ind}.
+
+\section{Series current on an unbounded band}
+Let \(G(E)=\int_E^\infty g\dd E\), \(Q=Q([A,\infty))\), and \(a_N\) be defined by \(G(a_N)=Q/N\) for large \(N\). Define
+\(\Psi(z)=\theta_c(e^{z/\theta_c}-1)-z\). The essential high-energy limit, locally uniform for bounded \(y,z\), is
+\begin{equation}\label{eq:corelim}
+ \frac{Ng(a_N+y)}{Q}\longrightarrow \frac{e^{-y/\theta_h}}{\theta_h},\qquad
+ v_*(a_N+y)-v_*(a_N)\longrightarrow\kappa y,\qquad
+ \frac{\ell(E,v_*(E)+z)}{g(E)}\longrightarrow\Psi(z)
+ \quad (E\to\infty).
+\end{equation}
+The first two assertions follow from the tail hazard and the derivative limit. For the third, \(B(E,v_*+z)/B(E,v_*)\to e^{z/\theta_c}\) by the exponential occupation limit when \(E-v_*\to\infty\). The exact loss
+\(\ell=-zg+(v_*+z)B(E,v_*+z)-v_*B(E,v_*)\) and \eqref{eq:taillem} then give \(\Psi\).
+
+\subsection*{A feasible design and a summable tail bound}
+Choose \(\beta\) strictly between \(\sup_{E\ge A}B(E,v_*)/g(E)\) and 1; such a \(\beta\) exists by \eqref{eq:taillem} and positivity of \(j\). Define \(\bar v(s_0)\) by \(B(s_0,\bar v)=\beta g(s_0)\); it is increasing because \(B/g\) decreases in energy and increases in \(v\). Fix \(D>\theta_c\log(1+r)\). On \([s_0,t]\) choose the voltage maximizing power over
+\begin{equation}\label{eq:capped}
+ [\,v_*(s_0),\ \min(v_*(s_0)+D,\bar v(s_0))\,].
+\end{equation}
+This is feasible, and its current \(I(s_0,t)\) satisfies
+\((1-\beta)\int_{s_0}^t g\le I(s_0,t)\le\int_{s_0}^t g\), since for every allowed voltage \(B(E,v)/g(E)\le\beta\) on the whole interval. At fixed \(t\) the chosen voltage increases weakly as \(s_0\) increases: both constraints increase, and removing the lowest energies cannot reverse the sign of the integrated \(p_v\) at the previous optimum if that voltage is still feasible, as the removed \(p_v\) is nonpositive there. Thus \(I\) strictly decreases in \(s_0\). At finite \(t\), the selected voltage is at most \(v_*(t)\) and locally Lipschitz in \(t\) (the strictly concave root clipped to its fixed bounds, or the bound itself). Wherever it is at an interior optimizer the preceding derivative proof gives \(I_t\ge J(t,v)/2>0\), and where it sticks to a bound its voltage derivative is zero almost everywhere. It follows that \(I\) is strictly increasing in \(t\). Continuity at \(t=s_0,\infty\) holds by the flux bound at the first endpoint, and by compactness of the allowed voltage interval and dominated convergence at infinity.
+
+Exactly equal positive currents on \([A,\infty)\) now exist for all \(N\). Start with \(\sigma_1(s_0)=I(s_0,\infty)\), a continuous strictly decreasing function tending to zero. If \(\sigma_{n-1}\) is the equal-current value from its starting point for \(n-1\) bins, choose the unique \(t>s_0\) with \(I(s_0,t)=\sigma_{n-1}(t)\). The sides cross by their endpoint limits and strict opposite monotonicities. As \(s_0\) increases, the crossing point increases, proving by induction that the new common current \(\sigma_n(s_0)\) is continuous and strictly decreasing to zero. For \(s_0=A\) denote it by \(\sigma\). The generated mass of each bin lies between \(\sigma\) and \(\sigma/(1-\beta)\), so \(\sigma\asymp1/N\).
+
+On a bin starting at \(s_0\), the optimized loss is bounded by \eqref{eq:left}. With reverse index \(k\ge2\) the tail mass at its upper endpoint is at least \((k-1)\sigma\), and the bin's \(g\)-mass is at most \(\sigma/(1-\beta)\). The lower bound for the hazard of \(g\) gives width \(O(1/k)\) and loss \(O(\sigma/k^2)\). On the unbounded bin, \(E-s_0\le C_2\log(G(s_0)/G(E))\) and
+\(\int_{s_0}^\infty g(E)\log^2(G(s_0)/G(E))\dd E=2G(s_0)\).
+Hence the same bound \(O(\sigma/k^2)\) holds including \(k=1\). This constructs a design of total loss \(O(N^{-1})\) with a summable scaled tail bound.
+
+\subsection*{Compulsory terminal bins and the exact coefficient}
+Consider any series designs with total loss \(O(N^{-1})\), including the constructed ones. First \(N\sigma\to Q\). On a fixed compact interval the argument for \eqref{eq:jcl}, using loss tending to zero, gives convergence in \(L^1\) of the net-current function to \(j\). To control the remaining tail, at large \(E\) every feasible \(v\) satisfies
+\begin{equation}\label{eq:Bbound}
+ B(E,v)\le C_3\,\frac{g(E)+\ell(E,v)}{E}.
+\end{equation}
+For \(v\le v_*(E)\) use \(B\le B_*\), where \(B_*=B(E,v_*(E))=O(g(E)/E)\). For \(v=v_*+z\ge v_*\), the identity in \eqref{eq:corelim} gives \(vB=\ell+zg+v_*B_*\). The Planck occupation satisfies \(n(E-v)\ge e^{z/\theta_c}n(E-v_*)\), and subtracting \(n(E)\) leaves \(B\ge \tfrac12e^{z/\theta_c}B_*\) at large \(E\), uniformly in \(z\ge0\) with \(v<E\). Since \(v_*B_*/g\to\theta_c>0\), we have \(zg\le \tfrac12 vB+C_4g\) by exponential growth. This proves \eqref{eq:Bbound} using \(v\ge v_*\asymp E\). Now integrate \(|J-j|\le B+B_*\) in the tail and send the compact cutoff to infinity. Since \(\int J=N\sigma\), this gives the desired convergence.
+
+Let \(s_{k,N}\) be the lower endpoint of reverse bin \(k\), with \(s_{0,N}=\infty\). For each fixed \(k\), \(s_{k,N}\to\infty\): a bounded subsequence would leave a fixed compact interval above those endpoints covered by at most \(k\) constant voltages, with loss bounded below by the compact variance estimate in Section 3. Summing the current over the last \(k\) intervals and using \eqref{eq:Bbound},
+\[
+ G(s_{k,N})=k\sigma+\int_{s_{k,N}}^\infty B(E,v(E))\dd E,\qquad
+ 0\le \int_{s_{k,N}}^\infty B\le
+      C_3\,\frac{G(s_{k,N})+O(N^{-1})}{s_{k,N}} .
+\]
+Therefore \(NG(s_{k,N})\to kQ\). The hazard limit gives
+\begin{equation}\label{eq:binedges}
+ s_{k,N}-a_N\longrightarrow -\theta_h\log k .
+\end{equation}
+For fixed reverse rank, let \(b_{k,N}=v_k-v_*(a_N)\). These offsets are bounded: any fixed interior shifted-energy subinterval of the limiting bin has \(g\)-mass comparable to \(N^{-1}\), \(v_*(a_N+y)-v_*(a_N)\) bounded there, and the stated large-energy coercivity bound on \(\ell/g\) makes an unbounded offset incompatible with total loss \(O(N^{-1})\).
+
+For a subsequence with \(b_{k,N}\to b\), \eqref{eq:corelim}--\eqref{eq:binedges} and the substitution \(x=e^{-y/\theta_h}\) show that the lower limit of \(N/Q\) times the loss on that bin is at least
+\[
+ \int_{k-1}^k\Psi(b+\theta_c r\log x)\dd x .
+\]
+One can integrate first on compact subintervals of the limiting bin, then use nonnegative loss to exhaust it, including the bin extending to infinite energy. The minimum over \(b\in\mathbb R\) is attained at
+\(b=-\theta_c\log\int_{k-1}^k x^r\dd x\) and equals \(\theta_c\) times the summand of \(S(r)\). Each summand is positive by strict Jensen and is \(O_r(k^{-2})\) for \(k\ge2\) by the bounded range of \(\log x\) on \([k-1,k]\) and second-order Taylor expansion after subtracting its mean. Taking any fixed number of reverse bins, then increasing that number, proves the lower bound in \eqref{eq:serinf}.
+
+For the feasible design \eqref{eq:capped}, this minimizing offset is asymptotically admissible for every fixed \(k\). Relative to \(v_*(s_{k,N})\), its limiting value is
+\[
+ \theta_c\log\frac{k^r}{\int_{k-1}^k x^r\dd x}
+    \in (0,\theta_c\log(1+r)] .
+\]
+The bound follows by integrating \((1-u/k)^r\) over \(0\le u\le1\). The cap \(\bar v\) does not restrict these bounded offsets at large energy, since \(B(E,v_*+D)/g(E)\to0\). To bound the loss above, test this voltage on the constructed cell \emph{without changing its endpoints}: its selected voltage maximizes cell power within \eqref{eq:capped}, so its loss is no larger than this test loss. The test need not itself obey common current. Its scaled cell loss converges to the displayed \(\Psi\) integral. For the last bin this uses dominated convergence: for bounded offsets above the left-endpoint optimum, \(-p_{vv}\lesssim g\) for all intermediate voltages by monotonicity of curvature and the large-energy near-optimum bound. Hence loss is at most \(C_5g(E)(1+(E-s_{k,N})^2)\), dominated after scaling and shifting by an integrable exponential times a polynomial using the hazard bounds. The feasible design's summable reverse-bin loss bound then gives the matching upper limit for the total. This proves \eqref{eq:serinf} and completes Theorem~\ref{thm:main}.
+
+\section{Interpretation and limitations}
+The unbounded-spectrum result is not obtained by taking the finite-band series coefficient uniformly as the upper cutoff moves: \(\int w/j^2\) diverges when the cutoff tends to infinity. In a series design the highest-energy bins must still carry order \(1/N\) current each, so their widths do not shrink like typical bounded-band widths. This is why a bounded numerical energy grid can show the same exponent for both terminal arrangements when the unbounded model does not. The coefficients compare optimized \emph{power} for a common aperture and fixed accepted spectrum. For an efficiency using fixed gross incident hot power as its denominator the coefficients are divided by that power. A denominator subtracting bias-dependent re-emission is a different objective. They do not imply a practical junction count, optical train, or efficiency prediction for a finite-bandgap material library, lossy splitters, changing illumination, or a monolithic stack with luminescent coupling.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{12}
+\small\setlength{\itemsep}{3pt}\raggedright
+\bibitem{wurfel} P. W\"urfel, The chemical potential of radiation, \emph{J. Phys. C: Solid State Phys.} 15 (1982), 3967--3985. \href{https://doi.org/10.1088/0022-3719/15/18/012}{doi:10.1088/0022-3719/15/18/012}.
+\bibitem{devos} A. De Vos, Detailed balance limit of the efficiency of tandem solar cells, \emph{J. Phys. D: Appl. Phys.} 13 (1980), 839--846. \href{https://doi.org/10.1088/0022-3727/13/5/018}{doi:10.1088/0022-3727/13/5/018}.
+\bibitem{henry} C. H. Henry, Limiting efficiencies of ideal single and multiple energy gap terrestrial solar cells, \emph{J. Appl. Phys.} 51 (1980), 4494--4500. \href{https://doi.org/10.1063/1.328272}{doi:10.1063/1.328272}.
+\bibitem{am} G. L. Ara\'ujo and A. Mart\'i, Absolute limiting efficiencies for photovoltaic energy conversion, \emph{Sol. Energy Mater. Sol. Cells} 33 (1994), 213--240. \href{https://doi.org/10.1016/0927-0248(94)90209-7}{doi:10.1016/0927-0248(94)90209-7}.
+\bibitem{ma} A. Mart\'i and G. L. Ara\'ujo, Limiting efficiencies for photovoltaic energy conversion in multigap systems, \emph{Sol. Energy Mater. Sol. Cells} 43 (1996), 203--222. \href{https://doi.org/10.1016/0927-0248(96)00015-3}{doi:10.1016/0927-0248(96)00015-3}.
+\bibitem{bg} A. S. Brown and M. A. Green, Limiting efficiency for current-constrained two-terminal tandem cell stacks, \emph{Prog. Photovolt.} 10 (2002), 299--307. \href{https://doi.org/10.1002/pip.425}{doi:10.1002/pip.425}.
+\bibitem{bge} A. S. Brown and M. A. Green, Detailed balance limit for the series constrained two terminal tandem solar cell, \emph{Physica E} 14 (2002), 96--100. \href{https://doi.org/10.1016/S1386-9477(02)00364-8}{doi:10.1016/S1386-9477(02)00364-8}.
+\bibitem{blh} S. P. Bremner, M. Y. Levy, and C. B. Honsberg, Analysis of tandem solar cell efficiencies under AM1.5G spectrum using a rapid flux calculation method, \emph{Prog. Photovolt.} 16 (2008), 225--233. \href{https://doi.org/10.1002/pip.799}{doi:10.1002/pip.799}.
+\bibitem{ak} M. A. Alam and M. R. Khan, Shockley--Queisser triangle predicts the thermodynamic efficiency limits of arbitrarily complex multijunction bifacial solar cells, \emph{Proc. Natl. Acad. Sci. USA} 116 (2019), 23966--23971. \href{https://doi.org/10.1073/pnas.1910745116}{doi:10.1073/pnas.1910745116}.
+\bibitem{peters} I. M. Peters et al., Practical limits of multijunction solar cells, \emph{Prog. Photovolt.} 31 (2023), 1006--1015. \href{https://doi.org/10.1002/pip.3705}{doi:10.1002/pip.3705}.
+\bibitem{lee} S. Lee, Transition metal dichalcogenide multijunction solar cells toward the multicolor limit, \emph{Solar RRL} 10 (2026), e70389. \href{https://doi.org/10.1002/solr.70389}{doi:10.1002/solr.70389}.
+\bibitem{quant} S. Graf and H. Luschgy, \emph{Foundations of Quantization for Probability Distributions}, Lecture Notes in Mathematics 1730, Springer, 2000, Chapter 6. \href{https://doi.org/10.1007/BFb0103945}{doi:10.1007/BFb0103945}.
+\end{thebibliography}
+\end{document}

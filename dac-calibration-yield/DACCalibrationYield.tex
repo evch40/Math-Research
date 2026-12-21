@@ -1,0 +1,206 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Static Linearity Yield of Thermometer DACs Under Noisy Calibration},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Var}{Var}
+\setlength{\emergencystretch}{1.5em}
+\title{Static Linearity Yield of Thermometer DACs\\Under Noisy Calibration}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An ideal thermometer digital-to-analog converter can reduce static integral nonlinearity by reordering its unit currents, but the current estimates used for the order contain calibration errors. We obtain the sharp asymptotic probability of meeting an endpoint-line specification over all fixed orders selected from prescribed independent Gaussian readings. The transition occurs when the posterior per-cell error is of order the intrinsic mismatch standard deviation times $\sqrt{\log n/n}$. At the finest window around half the largest mismatch, optimal yield is a product of a normal extreme-value factor and a Brownian-bridge strip probability. An ordering that centers the largest estimated jumps in a vanishing initial portion attains the bound; a conditional Gaussian shift inequality proves that no order based on the same readings can improve it. The result is for an ideal static unary array and is not a circuit or process-yield claim.
+\end{abstract}
+
+\section{Model and main yield law}
+A unary or thermometer DAC with $n$ ideal current cells of nominal current $I_{\mathrm{nom}}>0$ activates the first $k$ cells of a fixed order at code $k$. If the cell currents are $I_{\mathrm{nom}}+X_i$, the deviation of code $k$ from the line through zero and full-scale outputs is
+\begin{equation}\label{eq:inl}
+ S_{\pi,k}=\sum_{j=1}^k(X_{\pi(j)}-\bar X),\qquad
+ D(\pi)=\max_{0\le k\le n}|S_{\pi,k}|,\qquad
+ \bar X=\frac1n\sum_{i=1}^n X_i .
+\end{equation}
+Thus $D$ is peak endpoint \emph{integral nonlinearity} (INL), expressed in current units, or in fixed nominal least-significant-bit units after division by $I_{\mathrm{nom}}$. It is not INL relative to a fitted free line. The one-step deviations $X_i-\bar X$ are the endpoint differential nonlinearity (DNL) values in current units; changing the order permutes them but cannot reduce their maximum magnitude. In particular,
+\begin{equation}\label{eq:half}
+ D(\pi)\ge \tfrac12\max_i|X_i-\bar X|
+\end{equation}
+for every $\pi$, by applying the triangle inequality to successive prefix sums.
+
+Take $X_i$ independent $N(0,\sigma^2)$ and independent read errors $\xi_i\sim N(0,\tau_n^2)$, with $\sigma>0$. Calibration is given all the measurements $Y_i=X_i+\xi_i$. It can then choose any measurable permutation $\pi(Y)$, possibly with independent randomization, and must keep it fixed over all codes. It cannot trim the cells, choose nonnested code-dependent subsets, or change the measurement allocation. The mismatch is static; the read error is only in calibration, not a new random output fluctuation at each code. Write
+\[
+ \widehat X_i=\mathbb E[X_i\mid Y_i]=\frac{\sigma^2}{\sigma^2+\tau_n^2}Y_i,\quad
+ s_n^2=\frac{\sigma^2\tau_n^2}{\sigma^2+\tau_n^2}.
+\]
+Let $\Phi$ be the standard normal distribution function, and for $n\ge2$ define
+\[
+ a_n=\Phi^{-1}\!\left(1-\frac{1}{2n}\right),\quad
+ T_n(x)=\frac{\sigma}{2}\left(a_n+\frac{x}{a_n}\right),\quad
+ r_n=\frac{s_n\sqrt n}{\sigma a_n},\quad
+ \mathcal Y_n(T)=\sup_{\pi(Y)}\mathbb P\{D(\pi)\le T\}.
+\]
+Let $F_{\mathrm G}(x)=\exp(-e^{-x})$ be the standard Gumbel distribution function and
+$K(t)=\mathbb P\{\sup_{0\le v\le1}|B(v)|\le t\}$ for a standard Brownian bridge $B$. Use $K(0)=0$ and $K(\infty)=1$.
+
+\begin{theorem}[Optimal yield at the mismatch wall]\label{thm:main}
+If $r_n\to r\in[0,\infty]$, then at each fixed $x\in\mathbb R$,
+\begin{equation}\label{eq:product}
+ \lim_{n\to\infty}\mathcal Y_n(T_n(x))
+      =F_{\mathrm G}(x)\,K\!\left(\frac1{2r}\right).
+\end{equation}
+At thresholds $T=c\sigma a_n$ with fixed $c<1/2$ the optimal yield tends to $0$. For fixed $c>1/2$ it tends to $K(c/r)$, with the same endpoint interpretations. If $r_n\to\infty$, the sharp noise-scale limit is
+\[
+ \lim_{n\to\infty}\mathcal Y_n(c\,s_n\sqrt n)=K(c)\qquad(c>0).
+\]
+\end{theorem}
+
+The two factors in \eqref{eq:product} have different origins. An individual large step of the true transfer curve cannot be made smaller by reordering. Unmeasured residual errors accumulate over many codes and cannot be centered by an order chosen from measurements. At the critical scale the construction below makes these two obstructions act in separate parts of the code range; the product is not obtained by assuming that the true maximum step and the realized bridge of residuals are independent.
+
+\paragraph{Prior work.}
+Heydenreich, van der Hofstad and Radulov~\cite[Sec.~2, Proposition~2.2 in the author preprint]{hhr} derive the Gaussian endpoint-INL bridge of a fixed thermometer order. The half-largest-step bound and the idea of using small-error cells to center large steps already occur in Yu, Chen and Geiger~\cite[Sec.~3]{ycg} and Giacomini and Burgio~\cite[paras.~0060--0067]{gb}, with the latter explicitly discussing a Gaussian population in a thermometer sub-DAC. Rafeeque and Vasudevan~\cite{rv} implement on-chip mismatch estimation and static reconfiguration. Fan, Li and Maloberti~\cite{fan} study order statistics and comparator limitations for element selection, and Gagliardi et al.~\cite[Sec.~IV, Eq.~(7) and Fig.~13]{gag} \cite{gags} quantify sorting-error effects, including Gaussian error refreshed per comparator decision. Such pairwise comparison data differ from one noisy scalar reading attached to each cell. The result here is the joint best-possible probability over all fixed orders from the prescribed noisy scalar readings, not the fixed-order bridge, half-step bound, calibration idea, or small-error centering technique.
+
+\section{Posterior bridge and a uniform converse}
+Let $R_i=X_i-\widehat X_i$. Gaussian conditioning gives independent $N(0,s_n^2)$ residuals, independent of the entire calibration data. When $s_n=0$ they vanish. Write
+\[
+ \widehat S_{\pi,k}=\sum_{j\le k}(\widehat X_{\pi(j)}-\overline{\widehat X}),\qquad
+ U_{\pi,k}=\sum_{j\le k}(R_{\pi(j)}-\bar R),\qquad
+ M_n=\max_i|\widehat X_i-\overline{\widehat X}|.
+\]
+Then $S_{\pi,k}=\widehat S_{\pi,k}+U_{\pi,k}$. Conditional on the data and any independent randomness of the rule, $(U_{\pi,k})_{k=0}^n$ has law $(s_n\sqrt n B(k/n))_{k=0}^n$, regardless of the rule. This follows either by Gaussian covariance or by exchangeability of the residuals: the covariance divided by $s_n^2$ is $\min(k,\ell)-k\ell/n$. In particular the residual vector in its \emph{chosen order} is independent of the data, not just marginally Gaussian.
+
+Let $K_n(t)=\mathbb P(\max_{0\le k\le n}|B(k/n)|\le t)$. For $s_n>0$, Anderson's inequality~\cite{anderson} applied to the centered Gaussian vector of the $n-1$ interior prefixes and its symmetric convex box gives, for any data-dependent fixed order,
+\begin{equation}\label{eq:anderson}
+ \mathbb P\{D(\pi)\le T\mid Y,\pi\}\le K_n(T/(s_n\sqrt n))\quad(T\ge0).
+\end{equation}
+At $s_n=0$ the same upper bound is read as $1$. This is a conditional statement; it does not assert a conditional independence between successful INL and large true individual errors. For every $q>0$, \eqref{eq:half} and the triangle inequality show that success outside the event $M_n\le 2T+q$ requires $\max_i|R_i-\bar R|>q$. Since the event involving $M_n$ is determined by the data, \eqref{eq:anderson} gives the finite bound
+\begin{equation}\label{eq:finiteupper}
+ \mathcal Y_n(T)\le
+  \mathbb P(M_n\le2T+q)\,K_n(T/(s_n\sqrt n))
+  +\mathbb P(\max_i|R_i-\bar R|>q).
+\end{equation}
+For $r_n=O(1)$ the posterior means are iid before centering with variance $\sigma^2-s_n^2=\sigma^2(1-O(a_n^2/n))$. Also
+\[
+ \max_i|R_i-\bar R|=O_{\mathbb P}(s_n a_n)
+   =O_{\mathbb P}(\sigma a_n^2/\sqrt n)=o_{\mathbb P}(\sigma/a_n).
+\]
+In this regime the usual Gaussian tail ratio gives
+\begin{equation}\label{eq:ev}
+ \mathbb P\!\left(M_n\le\sigma(a_n+x/a_n)\right)\ \longrightarrow\ F_{\mathrm G}(x).
+\end{equation}
+Indeed $2n(1-\Phi(a_n))=1$, $a_n\sim\sqrt{2\log n}$, and
+$(1-\Phi(a_n+x/a_n))/(1-\Phi(a_n))\to e^{-x}$ by Mills' ratio. Taking the maximum of $n$ independent absolute normals proves the statement before centering. Removing the sample mean changes the maximum by at most $O_{\mathbb P}(\sigma/\sqrt n)$, and the indicated variance change modifies the extreme by only $O_{\mathbb P}(\sigma a_n^3/n)$; both are negligible on scale $\sigma/a_n$. The same limit holds with the threshold displaced by $o(\sigma/a_n)$.
+
+The bridge is continuous, and its absolute supremum has a continuous distribution on $(0,\infty)$, with no atom at zero. Thus $K_n(t_n)\to K(t)$ when $t_n\to t\in[0,\infty]$. For $r<\infty$, choose $q=q_n=o(\sigma/a_n)$ with $\mathbb P(\max|R_i-\bar R|>q_n)\to0$ in \eqref{eq:finiteupper}, to obtain the upper bound in \eqref{eq:product}. For $r=\infty$, \eqref{eq:anderson} alone gives zero. For $T=c\sigma a_n$ with $c<1/2$, \eqref{eq:half} gives zero in the limit regardless of the reading noise, by the true absolute Gaussian extreme. For $c>1/2$, \eqref{eq:anderson} gives the stated coarse upper bound. It also gives the noise-scale upper bound.
+
+\section{A short extreme-step block attains the upper bound}
+The deterministic centering move used here is related to the earlier small-error grouping ideas just cited. What is needed for noisy calibration is a simultaneous bound on the precision and the \emph{number of codes} used for those moves.
+
+\begin{lemma}[Early concentration of the large estimated steps]\label{lem:res}
+Write $z_i=(\widehat X_i-\overline{\widehat X})/\sigma$, and suppose $r_n=O(1)$. Let
+\[
+ b_n=\sqrt{40\log\log n},\qquad
+ \eta_n=(\log n)^{-1},\qquad \ell_n=\left\lceil n/(\log n)^5\right\rceil
+\]
+for sufficiently large $n$. With probability tending to one there is a measurement-based order with a block of length $m_n\le\ell_n$ containing all $|z_i|>b_n$. On that initial block every estimated prefix has magnitude at most $M_n/(2\sigma)+\eta_n$. After that block all estimated prefixes have magnitude at most $b_n$.
+\end{lemma}
+\begin{proof}
+Use reserve cells of each sign with centered magnitude in $[\eta_n/2,\eta_n]$. Before centering, the variables $\widehat X_i/\sigma$ are independent normals with standard deviation tending to one. Each of the two raw intervals with signed magnitudes between $0.6\eta_n$ and $0.9\eta_n$ therefore has probability at least $c\eta_n$. A binomial concentration bound gives at least $c' n\eta_n$ elements in each with probability tending to one. The sample mean of the raw normalized variables is $O_{\mathbb P}(n^{-1/2})$, hence these raw bins supply the centered reserves. Also, on the event that the absolute sample mean is at most one, the total absolute size of the large centered steps is at most
+\[
+ \sum_i (|\widehat X_i|/\sigma+1){\bf 1}_{\{|\widehat X_i|/\sigma>b_n-1\}}.
+\]
+Its expectation is $O(n(\log n)^{-15})$ for large $n$: $b_n-1\ge\sqrt{30\log\log n}$ eventually, and the Gaussian tail first-moment formula applies with standard deviation at most one. Thus with probability tending to one the large-step mass is at most $n(\log n)^{-7}$.
+
+Use all the large steps in the initial block. Before each large step $z$, the running sum has magnitude at most $\eta_n$. Use opposite-sign reserve steps until it reaches or just passes $-z/2$, with overshoot at most $\eta_n$. Place $z$, and use more opposite-sign reserve steps to return to zero up to an overshoot of at most $\eta_n$ in magnitude. Intermediate sums move monotonically during each reserve run. This bounds the entire initial block by $\max |z_i|/2+\eta_n$ and uses at most $C|z|/\eta_n$ entries per large step, including that step. The number used is $O(n/(\log n)^6)$ on the high-probability event, less than either reserve supply and less than $\ell_n$ for large $n$. Ties and all choices can be broken by fixed index order. If this test fails, a pure sign-greedy order below is a measurable fallback.
+
+For the remaining cells, every increment has magnitude at most $b_n$, the start of the remaining portion has magnitude at most $\eta_n$, and the remaining sum is the negative of the current prefix. Whenever the prefix is nonzero, an unused step of its opposite sign exists. Taking such a step, or taking any step if the current sum is zero, keeps every subsequent prefix in $[-b_n,b_n]$. This proves the lemma.
+\end{proof}
+
+For any order based on the readings, the bridge maximal inequality near the initial endpoint gives
+\begin{equation}\label{eq:early}
+ \mathbb E\max_{k\le\ell_n}|U_{\pi,k}|^2\le C s_n^2\ell_n.
+\end{equation}
+For instance use the Gaussian random walk representation of the grid bridge, subtracting $(k/n)$ times the terminal value; the usual martingale square-maximal inequality controls the walk and the subtracted term contributes at most $s_n^2\ell_n^2/n$. If $r_n=O(1)$, it follows that the largest residual prefix magnitude on this initial block is $o_{\mathbb P}(\sigma/a_n)$, since $a_n^2\sqrt{\ell_n/n}\to0$. The deterministic overshoot $\sigma\eta_n$ in Lemma~\ref{lem:res} is also $o(\sigma/a_n)$. But the typical residual across the whole array in the nondegenerate critical case is of order $\sigma a_n$, not $\sigma/a_n$.
+
+For a fixed $x$, use the lemma's order. Choose deterministic slack $e_n=o(\sigma/a_n)$ dominating $\sigma\eta_n$ and the early residual with probability tending to one; for example $e_n=\sigma(\log n)^{-1/4}/a_n$ works by \eqref{eq:early}. Then the intersection
+\[
+ \left\{M_n\le2T_n(x)-4e_n\right\}
+ \ \cap\ 
+ \left\{\max_k|U_{\pi,k}|\le T_n(x)-\sigma b_n\right\}
+\]
+implies successful INL except on events of probability tending to zero (insufficient reserve or early residual exceeding $e_n$). The first event uses only the data and the second has the fixed residual-bridge law independent of the data. Even though the early-residual event may be correlated with the second event, it was only removed at vanishing probability. The first probability tends to $F_{\mathrm G}(x)$ by \eqref{eq:ev}; the second tends to $K(1/(2r))$ for finite $r>0$ because $b_n=o(a_n)$, or tends to $1$ for $r=0$. This proves the matching lower bound in \eqref{eq:product}. The same order at $T=c\sigma a_n$ with $c>1/2$ replaces the first probability by a limit of one, proving the coarse lower bound at finite $r$. At $r=\infty$ the claimed coarse limit is already zero. At its own noise scale when $r_n\to\infty$, use pure sign-greedy ordering of the estimated steps: all estimated prefixes are bounded by $M_n=O_{\mathbb P}(\sigma a_n)=o_{\mathbb P}(s_n\sqrt n)$ even if the variance of the estimates tends to zero. The residual bridge then attains the noise-scale bound. This completes Theorem~\ref{thm:main}.
+
+\section{Uniform form, joint step constraints, and calibration budgets}
+Define $M_n^{\mathrm{true}}=\max_i|X_i-\bar X|$. A uniform form of the theorem is
+\begin{equation}\label{eq:uniform}
+ \sup_{T\ge0}\left|\mathcal Y_n(T)-
+       \mathbb P(M_n^{\mathrm{true}}\le2T)\,K(T/(s_n\sqrt n))\right|\longrightarrow0 .
+\end{equation}
+Here the $K$ factor for $s_n=0$ is $1$. To prove this, take any subsequence and thresholds $T\ge0$ and pass to a further subsequence with $r_n\to r$. If $r<\infty$, first take a limit of $T/(\sigma a_n)$ in $[0,\infty]$. Away from $1/2$, Theorem~\ref{thm:main}, monotonicity, and the leading Gaussian maximum scale give \eqref{eq:uniform}, including scales zero and infinity. At $1/2$ take a limit of $a_n(2T/\sigma-a_n)$ in the extended real line and sandwich by fixed mismatch-window thresholds. The Gumbel distribution is continuous with the appropriate limits at both infinities, whereas the bridge argument tends to $1/(2r)$. If $r=\infty$, use the noise scale $T/(s_n\sqrt n)$ instead. At positive finite limits the extreme factor tends to one and the noise-scale theorem applies. If that ratio tends to zero, both optimal yield and the product tend to zero; if it tends to infinity, both tend to one, by monotonicity on the noise scale. Since all chosen threshold sequences have this property, the convergence is uniform.
+
+A separate DNL bound can be imposed in the critical window without a new calibration problem. Specifically at $r<\infty$, if the current threshold is $T_n(x)$ and one also requires $M_n^{\mathrm{true}}\le \sigma(a_n+y/a_n)$ for fixed $y$, the optimal joint yield tends to
+\[
+ F_{\mathrm G}(\min(x,y))\,K(1/(2r)).
+\]
+For the upper bound in \eqref{eq:finiteupper}, replace $2T$ in the data filter by the minimum of $2T$ and the separate step threshold. For the lower bound, impose this smaller threshold with the indicated slack on $M_n$ in the initial-block construction. The centered residual maximum is $o_{\mathbb P}(\sigma/a_n)$ and so does not change the separate constraint at positive limiting probability. This result is not a mechanism for changing DNL; the same true steps appear in every unary ordering.
+
+If one instead takes $q_n$ independent, equally precise readings of \emph{each} cell, with fixed per-reading standard deviation $\tau_0>0$, their mean is sufficient and produces
+\[
+ s_n^2=(\sigma^{-2}+q_n\tau_0^{-2})^{-1}.
+\]
+For $q_n\sim\gamma n/a_n^2$ with $0<\gamma<\infty$, one has $r_n\to\tau_0/(\sigma\sqrt\gamma)$, hence the limiting yield at $T_n(x)$ is
+\[
+ F_{\mathrm G}(x)\,K\!\left(\frac{\sigma\sqrt\gamma}{2\tau_0}\right).
+\]
+For a target $p$ strictly between zero and $F_{\mathrm G}(x)$ the critical coefficient in this equal-reading comparison is
+$\gamma=4(\tau_0/\sigma)^2[K^{-1}(p/F_{\mathrm G}(x))]^2$.
+Larger and smaller fixed coefficients give larger and smaller limiting yields. The intrinsic mismatch wall $F_{\mathrm G}(x)$ remains even when $q_n/(n/a_n^2)\to\infty$. Thus under the stated read model, the scale is $n/\log n$ readings per cell, not an estimate of acquisition time or a lower bound on unequal or adaptive allocation. Measuring only the actual average cell current in addition to the readings would not remove the centered bridge: for Gaussian residuals their sample mean and centered vector are independent.
+
+\paragraph{Physical scope.}
+The theorem concerns raw static current mismatch and endpoint-line INL in a fully unary additive model. The unbounded Gaussian surrogate does not itself guarantee positive cell currents in a limit of many cells. For example, if $I_{\mathrm{nom}}/\sigma\ge(1+c)\sqrt{2\log n}$ for a fixed $c>0$, a union bound makes the probability of any nonpositive cell vanish; one need not condition the law on positivity. Dividing by a random per-device endpoint slope would change the finite-sample distribution; the exact bridge formula is in fixed current units. The theorem says nothing about segmented carry glitches, output compliance, settling, dynamic element matching, comparator hardware, or device yield under shared drift, spatially correlated mismatch, or quantized comparisons. It is a limit on a stipulated information and ordering class, not a prediction of measurement time, silicon area, or converter bandwidth.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\small
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{hhr} M. Heydenreich, R. van der Hofstad, and G. I. Radulov,
+Functionals of Brownian bridges arising in the current mismatch in D/A converters,
+\emph{Probab. Engrg. Inform. Sci.} 23 (2009), 149--172.
+\href{https://doi.org/10.1017/S0269964809000114}{doi:10.1017/S0269964809000114};
+\href{https://arxiv.org/abs/math/0606584}{author preprint}.
+\bibitem{ycg} Z. Yu, D. Chen, and R. L. Geiger,
+1-D and 2-D switching strategies achieving near optimal INL for thermometer-coded current steering DACs,
+\emph{Proc. IEEE ISCAS}, vol.~1 (2003), I-909--I-912.
+\href{https://doi.org/10.1109/ISCAS.2003.1205712}{doi:10.1109/ISCAS.2003.1205712};
+\href{https://class.ece.iastate.edu/vlsi2/docs/Papers%20Done/2003-05-ISCAS-ZY.pdf}{author copy}.
+\bibitem{gb} M. Giacomini and C. Burgio,
+Method of calibrating a thermometer-code SAR A/D converter and thermometer-code SAR A/D converter implementing said method,
+European patent EP 2933925 B1 (2018; application published 2015).
+\href{https://data.epo.org/publication-server/rest/v1.2/publication-dates/20180328/patents/EP2933925NWB1/document.pdf}{EPO publication}.
+\bibitem{rv} K. P. Sunil Rafeeque and V. Vasudevan,
+A new technique for on-chip error estimation and reconfiguration of current-steering digital-to-analog converters,
+\emph{IEEE Trans. Circuits Syst. I} 52 (2005), 2348--2357.
+\href{https://doi.org/10.1109/TCSI.2005.853587}{doi:10.1109/TCSI.2005.853587}.
+\bibitem{fan} H. Fan, J. Li, and F. Maloberti,
+Order statistics and optimal selection of unit elements in DACs to enhance the static linearity,
+\emph{IEEE Trans. Circuits Syst. I} 67 (2020), 2193--2203.
+\href{https://doi.org/10.1109/TCSI.2020.2986818}{doi:10.1109/TCSI.2020.2986818}.
+\bibitem{gag} F. Gagliardi, D. Scintu, M. Piotto, P. Bruschi, and M. Dei,
+Static-linearity enhancement techniques for digital-to-analog converters exploiting optimal arrangements of unit elements,
+\emph{IEEE Trans. Very Large Scale Integr. Syst.} 32 (2024), 2243--2256.
+\href{https://doi.org/10.1109/TVLSI.2024.3495558}{doi:10.1109/TVLSI.2024.3495558}.
+\bibitem{gags} F. Gagliardi, M. Piotto, P. Bruschi, and M. Dei,
+Sorting errors effects on optimal combination algorithms for digital-to-analog converters,
+\emph{Proc. IEEE SMACD} (2025).
+\href{https://doi.org/10.1109/SMACD65553.2025.11092225}{doi:10.1109/SMACD65553.2025.11092225}.
+\bibitem{anderson} T. W. Anderson,
+The integral of a symmetric unimodal function over a symmetric convex set and some probability inequalities,
+\emph{Proc. Amer. Math. Soc.} 6 (1955), 170--176.
+\href{https://doi.org/10.1090/S0002-9939-1955-0069229-1}{doi:10.1090/S0002-9939-1955-0069229-1}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

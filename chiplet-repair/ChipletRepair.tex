@@ -1,0 +1,219 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.74in]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{listings}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Sharp One-Hop Resource Bounds\\ for Repairing Clustered Chiplet Opens}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A chiplet interface needs both spare pads and prewired choices to survive a cluster of manufacturing opens. In a homogeneous rectangular data island, we give exact joint resource bounds for arbitrary unions of square erasure windows under known-fault, one-hop switching. To guarantee up to $t$ windows of size $k\times k$, at least $tk^2$ spares and $t$ alternatives per signal are necessary when $t$ disjoint windows fit. At minimum alternative degree all choices of the same signal must also be separated by at least $k$ pad pitches. An interleaved chain attains the spare and degree bounds at every $t$; at $t=1,2$ it simultaneously attains the reach and sum-of-lengths bounds. At $25\times25$, the one-window construction repairs all 441 placements of a $5\times5$ block, a benchmark for which DART reports 94.45\% of failed data pads repaired. For a mask consisting of one square, one full row, or one full column, we distinguish disjoint groups from a selectable pair of overlapping partitions; the latter achieves the capacity bound with 25 spares and a verified five-pitch reach on this grid. These are combinatorial guarantees with geometric routing proxies, not manufactured yield, extracted delay, or superiority on arbitrary-angle defects.
+\end{abstract}
+
+\section{What is matched in the repair model}
+Let the pad island be the complete integer grid $0\le x<W$, $0\le y<H$, with $n=WH$ and known pitch (taken as one). All its pads are exchangeable data or spare sites in one co-designed unidirectional interface. There are $D=n-S$ simultaneous logical signals, each with a distinct nominal pad, and $S$ spare sites. A signal has prewired candidate destinations: its nominal pad and a fixed list of alternatives. After a known erasure mask, configure one candidate per signal, all surviving and distinct. This is a single logical selection of a prewired connection, not a run-time traversal through other signals or a series of passing multiplexers. The other die selects the inverse logical mapping. Corners and spare failures are included in the mask; clock, supply, sideband, or repair-state paths are not included in the island.
+
+An admissible mask is a subset of the union of at most $t$ translated $k\times k$ blocks; each block is $k$ consecutive integer positions along each axis and fits entirely in the island. The blocks may overlap. Any set of at most $t$ positions can be covered by such a union whenever $W,H\ge k$. The model is of opens or independently isolated failures: a live short affecting neighboring good lanes, a failed clock or power feed, extra stochastic timing on a surviving bump, and discovering the mask are not solved by the reassignment.
+
+Write $p$ for a nominal pad and $q$ for an alternative. Reach is the largest pad-center distance $\|p-q\|_2$; we also count the sum of Manhattan endpoint separations $\|p-q\|_1$ over directed alternative edges on one die. Neither number is extracted wire length. Separate driver and selector cost, shared routing resources, crossings, vias, ports reserved for supply or other functions, and timing/load on a fabricated layout are not in these proxies.
+
+Shift chains and redundancy groups already occur in physical interfaces \cite{ucie,aib,patent,maity,chuang,tan}. Two-dimensional interleaving for known bounded clusters is classical \cite{interleave}; interleaved die-to-die redundancy has been studied with both shift repair and coding \cite{dart,liew}. The contribution below is a simultaneous spare/degree/reach frontier in the specified one-hop selector model, not the idea of interleaving, two-ended shifts, or multiplexed repair.
+
+\section{Joint lower bounds and a matching construction}
+\begin{theorem}\label{thm:all}
+Assume $\lfloor W/k\rfloor\lfloor H/k\rfloor\ge t\ge1$ and $WH>tk^2$. For a positive payload, every architecture that guarantees the stated repair family needs $S\ge tk^2$ and at least $t$ alternatives per signal. If exactly $t$ alternatives are used per signal, every pair of its candidate pads has $\ell^\infty$ separation at least $k$. In particular reach is at least $k$ and the directed Manhattan sum is at least $ktD$.
+
+There is an architecture with $S=tk^2$, exactly $t$ alternate choices for each data signal, at most $t+1$ choices feeding any physical pad, and reach at most $k\lceil t/2\rceil$. For $t=1,2$ it attains the lower bounds on reach and directed Manhattan sum at once.
+\end{theorem}
+\begin{proof}
+Erasing $t$ disjoint blocks removes $tk^2$ physical slots, so the number of survivors must be at least $D$. To protect any particular signal with at most $t$ total candidate pads, an adversary could erase each pad by one block, so at least $t+1$ candidates are required. Two sites with both coordinate differences at most $k-1$ fit within a single block: for a coordinate range $[a,b]$ the interval of admissible integer starts is $[b-k+1,a]\cap[0,W-k]$ in the horizontal direction and analogously for height, and both intersections are nonempty. If a pair of candidates of the same minimum-degree signal fitted one such block, an adversary could use $t-1$ other blocks to erase its remaining candidates. This proves separation and both length lower bounds independently of a chain topology.
+
+For construction put sites of each common residue $(x\bmod k,y\bmod k)$ in one class. Each class is a rectangular stride-$k$ grid; order it by traversing alternate rows in opposite directions and joining adjacent rows at their common side. Consecutive sites are exactly $k$ pitches apart in one coordinate. There are $k^2$ classes, each with $m\ge t$ pads and at most $t$ erasures from the union. In a class index the pads by $0,\ldots,m-1$, let $d=\lfloor t/2\rfloor$, and give data signal $j=0,\ldots,m-t-1$ nominal index $j+d$ and all candidate indices $j,\ldots,j+t$. This reserves $d$ spares at the first end and $t-d$ at the other. Every receive selector has $t+1$ choices; at each transmit pad the possible sources have $j$ in an interval of at most $t+1$ indices.
+
+After erasure, assign data $j$ to the $j$th surviving pad in ascending order, indexing from zero and using only the first $m-t$ survivors. Its pad index is at least $j$ and at most $j+t$, so a direct candidate exists. The displacement in chain index is at most $\lceil t/2\rceil$. By the triangle inequality the endpoint reach is at most $k\lceil t/2\rceil$. For $t=1,2$ every alternate uses a neighboring chain index, has Manhattan length exactly $k$, and achieves all stated bounds.
+\end{proof}
+The $t$ alternatives are necessary even if spare count can increase. In particular, a 2:1 receiver whose signal has only one alternate cannot guarantee two arbitrary such windows with any positive payload; a two-ended 3:1 layout can at the optimum spare count. This is not a statement about architectures that send a signal through a multihop switching network or replicate it under an erasure code. For a single window, splitting a stride-$k$ path into more one-spare subpaths matches any larger spare count without increasing reach, preserving optimal directed sum $k(n-S)$ at that count. For rectangular windows, residues modulo each side length give the same construction with the rectangle area as the per-window spare count and maximal coordinate stride times $\lceil t/2\rceil$ as a reach bound; the square length equality does not follow for an unequal aspect ratio.
+
+\paragraph{Where the reach equality stops.}
+For $t=3$ and $W,H\ge2k$, the minimum spare and degree together cannot attain Euclidean reach $k$. At this cap separation forces every alternate displacement to be $(\pm k,0)$ or $(0,\pm k)$. Thus signals cannot leave their residue classes. Erasing any three sites within one class by at most three windows forces at least three spares in that class (or leaves it without payload). Under the exact global count every class would have exactly three spares. Each class has four corners, each with at most two admissible neighboring pads at those displacements, so all four corners would need to be spares. This contradicts the count. No exact optimum reach is asserted for $t\ge3$.
+
+
+\section{The reported \texorpdfstring{$25\times25$}{25 by 25} benchmark and mixed-mask options}
+DART colors local regions and optimizes irregular paths and the placement of paired spare blocks \cite{dart}. Its Table I and Fig.~7 report 94.45\% repaired at $25\times25$, eight chains, window parameter $M=3$, and stated spare ratio $1:16$ for a rigid $5\times5$ cluster slid with unit stride. That means \emph{repaired faulty signal pads divided by total faulty signal pads}, not a fraction of fully repaired placements or packaged yield. The actual layout, fixed spare rounding and fault-by-fault scores are not reported in that table. We cannot independently rerun DART. The separate line result (94.13\% in the same table) uses radial lines at one-degree spacing with nearby pads marked as faults; the marking width is not specified there. It is not the horizontal/vertical-line result below. DART's $367.2\,\mu\mathrm m^2$ entry in Table II uses a $64+4$ normalization in a separate comparison, not measured routed area for this $25\times25$ instance. Its backup physical choices are the second-adjacent indices of a parent chain, i.e. single alternative links in the associated parity chains, not two cascaded switches per signal.
+
+For $k=5,t=1$ on the same $25\times25$ grid, Theorem~\ref{thm:all} uses 25 spares and 600 signals (spare to signal ratio $1:24$), fan-in at most 2, and one $5$-pitch alternate per signal. Enumeration recovers all 10,800 of its originally occupied failed pads and all 441 translated masks. The denominator is for \emph{our} spare placement, not DART's denominator. Our directed Manhattan sum is 3,000 pitches per die; the construction can also match any higher spare budget by splitting paths. In the simple horizontal-serpentine layout, an interior vertical cut between columns $4$ and $5$ through between $19$ and $20$ crosses 125 installed horizontal alternates (five per physical row). This is a wiring-load warning for that layout, not a routing-layer analysis or a lower bound over all layouts. For $t=2$ the same theorem uses 50 spares and 575 signals, fan-in at most 3, 1,150 five-pitch alternate links and 5,750 Manhattan pitch-units per die. All 97,020 unordered pairs of distinct windows (overlaps included) and the single windows pass the check in the appendix. The two-window guarantee is not a numerical replay of a DART experiment.
+
+\begin{proposition}\label{prop:mix}
+On a $k^2\times k^2$ island with odd $k\ge3$, guaranteeing any one $k\times k$ square \emph{or} any one full horizontal or vertical line requires at least $k^2+1$ spares in the following class: a partition into independent groups, each with positive capacity less than $k$, equal to its number of spares. Two-ended chains achieve $k^2+1$ spares with no hard reach limit imposed. At $k=5$ there is such a chain layout with reach $\sqrt{26}$ pitches and at most 3 choices per selector.
+\end{proposition}
+\begin{proof}
+The masks all have $k^2$ pads, so $S\ge k^2$. Suppose equality. Every group then has exactly its capacity of pads in each mask, by summing over groups. For one group of capacity $r<k$, write its indicator as $f(x,y)$ and the count in column $x$ of a $k$-row interval as $h_y(x)=\sum_{j=y}^{y+k-1} f(x,j)$. Moving a square one column yields $h_y(x+k)=h_y(x)$ for every valid $x$. Thus $f(x,y+k)-f(x,y)=h_{y+1}(x)-h_y(x)$ is $k$-periodic in $x$. Any nonzero signed difference repeats at $k$ positions along a row, forcing one of the two rows to contain at least $k$ group sites; its total is only $r$. Hence $f(x,y+k)=f(x,y)$, making each full-column count a multiple of $k$, contradicting $0<r<k$.
+
+Set $M=(k^2+1)/2$ and color each site by $x+ky\bmod M$. A square produces $k^2=2M-1$ consecutive residues before reduction, so contains at most two sites per class. A row or column also gives at most two because $k$ is coprime to $M$ and the line has length $2M-1$. Order every class and reserve two end spares; apply the two-erasure reassignment in Theorem~\ref{thm:all} within each class, independently of its ordering geometry. This uses $2M=k^2+1$ spares. At $k=5$ the appendix gives a reproducible finite order, with consecutive squared reaches 13 or 26. We do not extrapolate the finite reach claim to other $k$.
+\end{proof}
+This 26-spare layout has 599 data signals, 1,198 directed alternatives, and Manhattan sum 6,505 pitches per die for the order shown in the appendix. All 441 squares and 50 full-axis lines pass. Longer installed wiring than the square-only construction is a cost of this particular mixed-mask design. Width of a radial fault line and orientation both matter: a zero-thickness line through the center in direction $(3,2)$ traverses nine grid sites of one modulo-13 class before clipping to a circle. It already exceeds two erasures in that class, even if clipped to radius 12 pitches, where it still hits seven. This is a limitation, not a score for the unreported DART marking rule.
+
+The disjoint-group restriction in Proposition~\ref{prop:mix} is essential. Let $N=k^2$ and choose a cycle $P$ on the coordinate indices $0,\ldots,N-1$ by listing the even coordinates in increasing order and then the odd coordinates in decreasing order. Consecutive entries, including the wrap, differ by at most two. One partition is the square-residue partition, and a second one has axis classes $P^{-1}(x)-P^{-1}(y)\bmod N$. Every row and column meets each axis class exactly once. Stepping both cycle indices by one traverses each class, with Euclidean links at most $\sqrt8$. The two partitions have $N$ classes of size $N$ each. Form a bipartite multigraph on their classes, with one edge for every pad shared by the corresponding pair of classes. It is $N$-regular, so a perfect matching (by counting edges in Hall's condition) chooses a common set of $N$ physical spares, one per class in both partitions.
+
+Break each axis-class cycle so that its chosen spare is last. Each square-residue class is a compressed $k\times k$ king grid, allowing nearest axis and diagonal steps. For even $k$ it has a nearest-axis cycle (snake the columns with the top row reserved to close the loop). For odd $k$ make a cycle as follows: snake through rows $1,\ldots,k-1$ of the first $k-1$ columns, alternately up and down successive columns, and close along row zero. All vertical edges in its last column belong to this cycle. Insert the missing column in pairs by replacing corresponding vertical edges with three-edge detours, and insert its unmatched last site with a diagonal and a horizontal edge into the final vertical edge. Breaking this cycle at the designated spare gives reach at most $\sqrt2 k$. Enable one of the two path maps according to which fault family applies. A signal has its nominal choice and the successor options of the two prewired paths, an input with at most three choices on each die. This meets the general $k^2$ spare capacity bound for the mixed family for all $k\ge3$, with reach at most $k$ for even $k$ and $\sqrt2 k$ for odd $k$. At exactly $k^2$ spares one alternate per signal cannot suffice: in the directed alternative graph each data-pad vertex has one outgoing edge and each spare has none. Any weakly connected component has at most one spare by the edge count and must contain a spare to handle a singleton loss. These components would form independent unit-capacity groups, contradicting the sliding-window lower argument. This necessity does not impose a per-pad input cap.
+
+For $k=5$, the appendix gives a tighter finite instance of this overlap, using shared spares that allow axis-neighbor-only paths (no diagonal moves) within each compressed square class. Thus the maximum reach is $5$ pitches, with 25 spares, 600 signals, 1,200 distinct directed alternatives and Manhattan sum 5,307 pitch-units per die. It repairs all the same 491 square and axis masks as the 26-spare disjoint variant. This has two more directed alternate connections than the disjoint instance despite the shorter Manhattan sum. The two choices are not the same fabric: the overlap installs two alternative mappings and selects between them; the disjoint design uses one grouping with two-spare chains. It is not legitimate to infer physical circuit dominance from the geometric counts, and no optimal routing sum is claimed for the overlap.
+
+There is a separate robustness cost if every mixed mask must tolerate \emph{one more arbitrary site outside it}. In groups of one or two spares with positive payload, covering any site rules out one-spare groups: a mask containing one site of that group already saturates it, and an outside site of the same group defeats it. A two-spare group likewise may meet any mask at most once. The preceding lower-bound argument for unit group capacity requires at least $k^2+1$ groups, hence $2(k^2+1)$ spares. Coloring by $x+ky\bmod(k^2+1)$ makes every stated mask injective and gives equality with two end spares per class, without a hard reach assertion. At $k=5$ the difference is 26 versus 52 spares under these distinct specifications.
+
+\section{How to use the bound in a layout decision}
+Use the guarantee only after checking a physical fault family and routing domain. A collection of failed \emph{pad centers} whose projected spans are both strictly below $kp$ (pitch $p$) lies in some index $k\times k$ window. A particle or void image is not by itself such a specification. For example, if every failed pad is known to intersect a common footprint of diameter $d$, centers have a bounding diameter at most $d+d_{\rm pad}+2\epsilon$ under twice the maximum center-to-boundary pad radius $d_{\rm pad}$ and per-site registration error $\epsilon$. This is only a sufficient geometric check and does not infer electrical opens from imaging. Reported hybrid-bonding study scales vary considerably \cite{imec,nagano}; at $2\,\mu$m pitch the square center-span criterion for $k=5$ is strictly below $10\,\mu$m, not a measured fabrication-void limit. Likewise $5$ pitches of center reach is a $10\,\mu$m geometric segment, not a post-layout electrical route.
+
+The scheme is a candidate when qualified defects fit the compact-window family, the logical and physical lane maps can be co-designed, and the installed alternate edges pass the actual route and timing budget. If the process includes long oblique tails, coincident defects, unisolated shorts, or unavailable power/clock/control sites interspersed with data, a stronger fault family or a different partition may be needed. Existing die-to-die specifications separate data, clock, sideband, bundle and other repair mechanisms \cite{ucie,aib,sharma}. Their lane shifts motivate the topology but do not imply that the constructions here implement the standard's protocol or its spare-fault rules. Fan-in counts do not report synthesized stage delay, electrical eye opening, or power. There is no independent hardware rerun, extracted PPA, or measured yield improvement here.
+
+\paragraph{Acknowledgment.}
+OpenAI's GPT-6.2 Astra was used in the development of this research.
+
+\begingroup
+\small
+\begin{thebibliography}{12}
+\setlength{\itemsep}{0pt}
+\bibitem{dart} P. Bhoumik, Z. Chen, P. Gupta and K. Chakrabarty, DART: Dynamic Repair for Interconnect Fault Tolerance in Hybrid Bonding, \emph{IEEE VTS} (2026). \href{https://doi.org/10.1109/VTS69484.2026.11563352}{DOI}; \href{https://nanocad.ee.ucla.edu/wp-content/papercite-data/pdf/c139.pdf}{author PDF}.
+\bibitem{ucie} UCIe Consortium, Universal Chiplet Interconnect Express Specification, Revision 2.0, secs. 4.3 and 6.4.4, \href{https://www.uciexpress.org/specifications}{specification portal}.
+\bibitem{aib} Intel, Advanced Interface Bus (AIB) Specification, sec. 3.3, \href{https://cdrdv2-public.intel.com/654760/advanced-interface-bus-specification.pdf}{specification}.
+\bibitem{patent} Interconnect Redundancy for Multi-Interconnect Device, U.S. patent application \href{https://patents.google.com/patent/US20130159587A1/en}{US20130159587A1}, Fig. 4 (2013).
+\bibitem{maity} D. K. Maity, S. K. Roy and C. Giri, A cost-effective repair scheme for clustered TSV defects in 3D ICs, \emph{Microelectron. Reliab.} 114460 (2022). \href{https://doi.org/10.1016/j.microrel.2021.114460}{DOI}.
+\bibitem{chuang} P.-Y. Chuang and E. J. Marinissen, Chiplet Interconnect Repair for Clustered Defects with Minimal Propagation Delay, \emph{IEEE ATS} (2025). \href{https://doi.org/10.1109/ATS66998.2025.00021}{DOI}.
+\bibitem{tan} B. Tan, X. Cui and Z. Lin, The Low-Latency UCIe-Compliant Spiral Layouts of TSV Arrays Against the Clustered Faults, \emph{IEEE ATS} (2025), pp. 49--54. \href{https://doi.org/10.1109/ATS66998.2025.00017}{DOI}.
+\bibitem{interleave} T. Etzion and A. Vardy, Two-dimensional interleaving schemes with repetitions: constructions and bounds, \emph{IEEE Trans. Inf. Theory} (2002). \href{https://doi.org/10.1109/18.978765}{DOI}.
+\bibitem{liew} H. Liew et al., A Chisel Generator for Standardized 3-D Die-to-Die Interconnects, \emph{IEEE JXCDC} (2024). \href{https://doi.org/10.1109/JXCDC.2024.3461471}{DOI}; \href{https://www2.eecs.berkeley.edu/Pubs/TechRpts/2024/Archive/EECS-2024-178.pdf}{dissertation, sec. 5.3.2}.
+\bibitem{imec} imec, Die-to-wafer hybrid-bonding interconnect test vehicle with $2\,\mu$m pitch, \href{https://www.imec-int.com/en/press/imec-demonstrates-die-wafer-hybrid-bonding-cu-interconnect-pad-pitch-2mm}{institutional report}.
+\bibitem{nagano} F. Nagano et al., Void Formation Mechanism Related to Particles During Wafer-to-Wafer Direct Bonding, \emph{ECS J. Solid State Sci. Technol.} \href{https://doi.org/10.1149/2162-8777/ac7662}{article}.
+\bibitem{sharma} D. Das Sharma et al., High-performance, power-efficient three-dimensional system-in-package designs with universal chiplet interconnect express, \emph{Nat. Electron.} (2024). \href{https://doi.org/10.1038/s41928-024-01126-y}{DOI}.
+\end{thebibliography}
+\endgroup
+
+\appendix
+\section{Reproducible enumeration of the specified masks}
+The standard-library Python below implements exactly the placement families stated above and asserts each individual assignment, including those with lost spares. It computes the denominator from the enumerated spare placement. In the output tuple the entries are: masks, failed original data pads all successfully remapped, spares, payload, directed alternate connections, largest squared endpoint distance, and Manhattan endpoint sum per die. The five outputs are
+\small
+\begin{verbatim}
+(441, 10800, 25, 600, 600, 25, 3000)
+(97020, 4543700, 50, 575, 1150, 25, 5750)
+(441, 10575, 50, 575, 1150, 25, 5750)
+(491, 12075, 26, 599, 1198, 26, 6505)
+(491, 11930, 25, 600, 1200, 25, 5307)
+\end{verbatim}
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible]
+from collections import Counter, defaultdict
+from itertools import combinations, product
+
+N, k = 25, 5
+P = list(product(range(N), repeat=2))
+blocks = [tuple((x+i, y+j) for i, j in product(range(k), repeat=2))
+          for x, y in product(range(N-k+1), repeat=2)]
+axes = [tuple((i, j) for j in range(N)) for i in range(N)]
+axes += [tuple((j, i) for j in range(N)) for i in range(N)]
+
+def residue_paths():
+    out=[]
+    for a,b in product(range(k),repeat=2):
+        path=[]
+        for row,y in enumerate(range(b,N,k)):
+            xs=list(range(a,N,k))
+            if row % 2: xs.reverse()
+            path.extend((x,y) for x in xs)
+        out.append(path)
+    return out
+
+def norm2(p,q):
+    return sum((a-b)**2 for a,b in zip(p,q))
+
+def mod13_paths():
+    out=[]
+    for c in range(13):
+        U={p for p in P if (p[0]+5*p[1])%13==c}
+        adj={p:{q for q in U if 0<norm2(p,q)<=26} for p in U}
+        p=min(U,key=lambda q:(len(adj[q]),q))
+        path=[p]; U.remove(p)
+        while U:
+            p=min(adj[p]&U,key=lambda q:(len(adj[q]&U),q))
+            U.remove(p); path.append(p)
+        out.append(path)
+    return out
+
+def audit(paths,t,scenarios):
+    loc={p:(c,j) for c,H in enumerate(paths) for j,p in enumerate(H)}
+    assert len(loc)==len(P) and sum(map(len,paths))==len(P)
+    dc=[len(H)-t for H in paths]
+    masks=[(1<<len(H))-1 for H in paths]
+    d=t//2
+    fails=parts=0
+    for F in scenarios:
+        erasures=[0]*len(paths)
+        for p in F:
+            c,j=loc[p]
+            erasures[c]|=1<<j
+        for c,bad in enumerate(erasures):
+            live=masks[c]^bad
+            assert live.bit_count() >= dc[c]
+            fails+=((bad>>d)&((1<<dc[c])-1)).bit_count()
+            for j in range(dc[c]):
+                b=live&-live
+                assert b and j<=b.bit_length()-1<=j+t
+                live^=b
+        parts+=1
+    wires=Counter()
+    for H in paths:
+        for j in range(len(H)-t):
+            a=H[j+d]
+            for b in H[j:j+t+1]:
+                if a!=b:
+                    wires[(norm2(a,b),sum(abs(x-y) for x,y in zip(a,b)))]+=1
+    return (parts,fails,t*len(paths),sum(dc),sum(wires.values()),
+            max(q for q,m in wires),sum(m*n for (q,m),n in wires.items()))
+
+def overlapped():
+    shared=[(20,0),(16,15),(12,0),(23,0),(24,0),
+            (5,6),(21,1),(12,1),(3,1),(14,1),
+            (20,2),(11,2),(12,2),(13,2),(24,2),
+            (0,3),(1,3),(2,3),(13,3),(24,3),
+            (0,4),(1,4),(12,4),(3,4),(4,4)]
+    fold=list(range(0,N,2))+list(range(23,0,-2))
+    inv={p:i for i,p in enumerate(fold)}
+    assert len({(inv[x]-inv[y])%N for x,y in shared})==N
+    def length(p,q):
+        return sum(abs(a-b) for a,b in zip(p,q))
+    def path(p,U):
+        if not U: return [p]
+        C=[q for q in U if length(p,q)==k]
+        for q in sorted(C,key=lambda q:(sum(length(q,v)==k for v in U),q)):
+            tail=path(q,U-{q})
+            if tail is not None: return [p]+tail
+    R=[]; L=[]
+    for c,p in enumerate(shared):
+        U={q for q in P if q[0]%k+k*(q[1]%k)==c}
+        assert p in U
+        R.append(path(p,U-{p})[::-1])
+        i,j=map(inv.get,p)
+        L.append([(fold[(i+d)%N],fold[(j+d)%N])
+                  for d in range(N)][::-1])
+    A=audit(R,1,blocks); B=audit(L,1,axes)
+    wires={(p,q) for H in R+L for p,q in zip(H,H[1:])}
+    return (A[0]+B[0],A[1]+B[1],N,N*N-N,len(wires),
+            max(norm2(p,q) for p,q in wires),
+            sum(length(p,q) for p,q in wires))
+
+if __name__ == "__main__":
+    bsets=list(map(set,blocks))
+    print("fields: masks, failed/repaired original data pads, spares, payload, alternate edges, max squared reach, Manhattan sum")
+    print("single",audit(residue_paths(),1,blocks))
+    print("two",audit(residue_paths(),2,
+                      (A|B for A,B in combinations(bsets,2))))
+    print("two also single",audit(residue_paths(),2,blocks))
+    print("square+axis",audit(mod13_paths(),2,blocks+axes))
+    print("square+axis overlap",overlapped())
+
+\end{lstlisting}
+\end{document}
+

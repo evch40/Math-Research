@@ -1,0 +1,236 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Optimal Grading and Reaction Layers in a Linear Porous Electrode},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\title{Optimal Grading and Reaction Layers\\in a Linear Porous Electrode}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Designing a through-thickness grade for a porous electrode couples the local material fraction to the ionic and electronic current profiles. For the linear two-phase model with opposite ports, two transport power laws, a concave exchange factor and a prescribed mean solid fraction, we give a global optimum over all bounded measurable grades. A pointwise fractional minimization and two scalar conditions recover the unique profile, without joint convexity of the conductivity laws. In the matched symmetric case the fast-exchange limit changes at transport power one. When the power differs from one by a multiple of the squared normalized exchange length, the interior profile is governed by binary entropy. We compute the exact electrical resistance correction and the threshold at which limiting intervals at the two composition bounds emerge, including the cubic onset of the energy difference from the saturated continuation.
+\end{abstract}
+
+\section{Electrical model and design problem}
+Consider an ideal one-dimensional porous slab of thickness $L$, from an electrolyte access face at $x=0$ to an electronic collector at $x=L$. Both conventional rail currents are oriented in the positive $x$ direction. Let $I>0$ be the total current density, $i_s$ the electronic part and $i_\ell=I-i_s$ the ionic part. At the two faces $i_s(0)=0$ and $i_s(L)=I$. Let the solid volume fraction be $p$ and the ionic volume fraction $1-p$ in this binary model. With a constant equilibrium voltage offset removed, the linear transport laws are
+\[
+ \phi_s'=-r_s i_s,\qquad \phi_\ell'=-r_\ell i_\ell,\qquad
+ i_s'=g(\phi_\ell-\phi_s).
+\]
+Here primes are in physical distance, $r_s,r_\ell$ are effective phase resistivities in $\mathrm{\Omega\,m}$, and $g$ is the volumetric small-signal exchange conductance in $\mathrm{S/m^3}$. Differentiating $\phi_s i_s+\phi_\ell i_\ell$ and integrating shows that the electrical loss per unit area is
+\[
+ I[\phi_\ell(0)-\phi_s(L)]
+ =\int_0^L\big[r_s i_s^2+r_\ell i_\ell^2+(i_s')^2/g\big]\,dx.
+\]
+For fixed $p$, the area-specific polarization resistance $R=[\phi_\ell(0)-\phi_s(L)]/I$ (in $\mathrm{\Omega\,m^2}$) is the minimum of this integral divided by $I^2$, over all current partitions with the stated endpoints. Indeed its Euler equation is $(i_s'/g)'=r_s i_s-r_\ell i_\ell$, and the quadratic functional is strictly convex. This argument also gives the weak formulation for measurable $p$ with positive bounded coefficients. Fixed-design minimum dissipation for two conducting phases with linear exchange is used by Fedotov and Bredikhin~\cite{fed} and discussed by Haverkort~\cite[Sec.~3.3]{hav}. The electronic face and ionic face are distinct ports, not two electronic collectors.
+
+Write $r_s=r_* A_s p^{-a_s}$, $r_\ell=r_* A_\ell(1-p)^{-a_\ell}$ and $g=g_*G(p)$, with $r_*,g_*,A_s,A_\ell,a_s,a_\ell>0$. In normalized distance $t=x/L$ put $u=i_s/I$ and $\varepsilon=(L\sqrt{r_*g_*})^{-1}$. We optimize the normalized resistance $R/(r_*L)$, namely
+\begin{equation}\label{eq:energy}
+ \mathcal F_\varepsilon[u,p]
+ =\int_0^1\left[F(u,p)+\frac{\varepsilon^2(u')^2}{G(p)}\right]dt,\qquad
+ F(u,p)=A_s u^2p^{-a_s}+A_\ell(1-u)^2(1-p)^{-a_\ell}.
+\end{equation}
+From here primes on profiles are in $t$. The class is $u\in H^1(0,1)$ with $u(0)=0,u(1)=1$, and measurable $p\in[p_-,p_+]$ with $0<p_-<p_+<1$ and $\int_0^1p=\bar p$. The factor $G$ is continuous, strictly positive and concave on the allowed interval. Here $\varepsilon$ is a ratio of an exchange length to thickness; it is \emph{not} the applied current or a charging rate. The absolute conductivity laws and exchange law are prescribed ideal model inputs. Solid volume is not generally an active-material or storage-capacity constraint in a real multicomponent electrode.
+
+\paragraph{Relation to prior work.}
+The underlying two-phase current-distribution model and uniform-coefficient linear exchange solutions are classical; Newman and Tobias~\cite[pp.~1186--1187]{newman} credit Euler and Nonnenmacher~\cite{euler} for the latter. Ramadesigan et al.~\cite[Eqs.~(1)--(11), CVP formulation and Fig.~5]{ram} numerically minimize essentially this two-rail resistance at fixed mean porosity, using unequal phase conductivities, power-law transport and solid-fraction-dependent reaction area. Their spatially constant analysis is analytical, but their grades are computed on finitely many zones. On a positively capped range their model exchange factor linear in solid fraction is permitted by \eqref{eq:energy}. Qi et al.~\cite[Sec.~Single Objective Optimization]{qi} numerically revisit graded designs with nonlinear kinetics, and Haverkort~\cite[Secs.~3 and~6]{hav} derives current distributions for homogeneous electrodes and examines optimal uniform porosity and thickness. We give a global quadrature for arbitrary grades in the linear class, not a new porous-electrode model or a claim that grading always substantially helps. The square-root lower bound for phase-transition layers is classical \cite{modica}; here it is an exact finite-length design certificate and yields a critical multi-scale law for this electrical optimum.
+
+\section{Exact global optimization at an arbitrary mean}
+\begin{theorem}[Two scalar conditions]\label{thm:exact}
+For all $\varepsilon>0$ and $\bar p\in(p_-,p_+)$, \eqref{eq:energy} has a unique optimizing pair (up to null-set modification), with a strictly increasing current fraction and continuous solid fraction. There exist $\xi\in\mathbb R$ and $c<m_\xi$, where
+\[
+ F_\xi(u,p)=F(u,p)+\xi p,\qquad m_\xi=\min_{[0,1]\times[p_-,p_+]}F_\xi,
+\]
+such that the following equations determine the optimal pair. Define
+\begin{equation}\label{eq:cal}
+ W_{\xi,c}(u)=\min_{p_-\le p\le p_+}\sqrt{\frac{F_\xi(u,p)-c}{G(p)}},
+ \qquad p_{\xi,c}(u)=\mathop{\rm argmin}_{p_-\le p\le p_+}
+                  \frac{F_\xi(u,p)-c}{G(p)} .
+\end{equation}
+Solve for $c$ and $\xi$ from
+\begin{equation}\label{eq:scalar}
+ \int_0^1 d\mu_{\xi,c}=1,\qquad \int_0^1 p_{\xi,c}(u)\,d\mu_{\xi,c}=\bar p,\qquad
+ d\mu_{\xi,c}(u)=\frac{\varepsilon\,du}
+ {\sqrt{G(p_{\xi,c}(u))[F_\xi(u,p_{\xi,c}(u))-c]}}.
+\end{equation}
+The optimum current fraction is the inverse of $u\mapsto\mu_{\xi,c}([0,u])$ and the design is $p_{\xi,c}(u(t))$. The optimum value is
+\begin{equation}\label{eq:val}
+ \mathcal F_\varepsilon^*=c-\xi\bar p+2\varepsilon\int_0^1 W_{\xi,c}(u)\,du.
+\end{equation}
+The endpoint means $p_\pm$ simply force constant $p$. If $G$ is $C^1$ in the interior, then the multiplier $\xi$ is unique at every interior mean.
+\end{theorem}
+\begin{proof}
+Clipping $u$ to $[0,1]$ can only improve the energy since the minimum of each quadratic in $u$ lies strictly inside that interval. Fix $\xi,c$ as in the theorem. The quotient in \eqref{eq:cal} has a positive minimum $q$. The function $F_\xi-c-qG$ is strictly convex in $p$ and nonnegative, so exactly one $p$ attains the minimum. The minimizer depends continuously on $(u,\xi,c)$ by compactness and uniqueness. The derivative of $W$ in $c$, justified by the minimizing inequalities at nearby $c$ and continuity, is
+\[
+ \partial_c W_{\xi,c}(u)=-\frac{1}{2\sqrt{G(p_{\xi,c}(u))[F_\xi(u,p_{\xi,c}(u))-c]}} .
+\]
+On compact $c$ intervals inside $c<m_\xi$, each function of $c$ minimized in \eqref{eq:cal} has second derivative uniformly bounded above by a negative constant. The infimum preserves that strict concavity bound, so the left length in \eqref{eq:scalar} increases strictly and continuously with $c$. It tends to zero as $c\to-\infty$. For divergence at $m_\xi$, let $(u_*,p_*)$ minimize $F_\xi$; the minimizer in $u$ at $p_*$ lies in $(0,1)$ and
+$F_\xi(u,p_*)=m_\xi+C(u-u_*)^2$ with $C>0$. Testing $p_*$ in \eqref{eq:cal} bounds the denominator squared in the length by a constant times $m_\xi-c+(u-u_*)^2$. The length tends to infinity by integration near $u_*$. Thus there is a unique $c(\xi)$ giving length one, depending continuously on $\xi$ by bracketing within $\{c<m_\xi\}$.
+
+At these parameters the pointwise square bound is
+\[
+ F_\xi(u,p)+\frac{\varepsilon^2(u')^2}{G(p)}
+ \ \ge\ c+2\varepsilon|u'|W_{\xi,c}(u).
+\]
+Integrating gives at least $c+2\varepsilon\int_0^1W_{\xi,c}$ by the endpoint traversal. Equality requires $p=p_{\xi,c}(u)$, $u$ increasing (since $W>0$) and $\varepsilon u'=\sqrt{G(p)[F_\xi(u,p)-c]}$. The first condition in \eqref{eq:scalar} makes the inverse curve the unique equality case, including with no constraint on the mean. Any optimum also has no excursions outside $[0,1]$, as clipping such excursions strictly improves the conductive term on a set of positive length.
+
+The mean of this curve is continuous in $\xi$, from \eqref{eq:scalar} and the positive denominators locally in parameter space. It is nonincreasing: compare the two tilted optimality inequalities at any two $\xi$s. It tends to the two extreme fractions as $\xi\to\pm\infty$, by comparison to the feasible constant extreme grade with the same boundary currents (take $u=t$ as a finite-cost test). The intermediate value theorem now gives the prescribed mean. Since the tilted optimizer is unique, it is the unique constrained optimizer, even if more than one tilt generates it. If $G$ is differentiable in the interior and two tilts yield the same interior mean, the two optimality inequalities force identical optimal pairs, since equal mean makes the inequalities equalities. On a nonempty open set where the common continuous grade is interior, the pointwise first variations in $p$ at fixed $u,u'$ then imply the two tilts are equal. This proves \eqref{eq:val} and the last claim.
+\end{proof}
+
+\section{Matched phases and the ordinary thin-layer limits}
+For the rest of the paper $A_s=A_\ell=1$, $a_s=a_\ell=a$, $[p_-,p_+]=[\theta,1-\theta]$ for $0<\theta<1/2$, $\bar p=1/2$, and $G$ is continuous, concave and nonnegative on $[0,1]$, symmetric under $p\mapsto1-p$, and positive on the capped range. These assumptions include a constant exchange factor and $G=4p(1-p)$. The untilted solution ($\xi=0$) has the prescribed mean by reflection, which gives $u(1-t)=1-u(t)$ and $p(1-t)=1-p(t)$. Denote $m_a=\min F$, and put
+\begin{equation}\label{eq:decomp}
+\begin{gathered}
+ F_a(u,p)=m_a(p)+K_a(p)(u-u_a(p))^2,\\
+ m_a(p)=\frac{1}{p^a+(1-p)^a},\quad K_a(p)=p^{-a}+(1-p)^{-a},
+ \quad u_a(p)=\frac{p^a}{p^a+(1-p)^a}.
+\end{gathered}
+\end{equation}
+In particular for $a<1$ the unique minimum is $(u,p)=(1/2,1/2)$; at $a=1$ the minimizing set is $u=p$ throughout the capped range; at $a>1$ the two minima are $(u_a(\theta),\theta)$ and its reflection. Denote by $W_{m_a}(u)$ the continuous extension of \eqref{eq:cal} for $\xi=0,c=m_a$. From the length equation, $0<m_a-c\le\varepsilon^2/\min G$. Consequently, for every fixed $a>0$,
+\[
+ \mathcal F_\varepsilon^*=m_a+2\varepsilon\int_0^1W_{m_a}(u)\,du+o(\varepsilon).
+\]
+For $a\ne1$, the probability measures in \eqref{eq:scalar} concentrate on the minimizing current fractions: on any closed set excluding them the integrands are uniformly $O(\varepsilon)$. Reflection fixes their weights at $1/2$ in the two-minimum case. The unique minimizers therefore tend in the interior to $u=p=1/2$ for $a<1$, or to a single central switch between the complementary minima for $a>1$ (uniformly on compact subsets away from switch and faces). For $p$ this follows from uniqueness of $p$ at each minimizing pair and compactness in \eqref{eq:cal}. The boundary layers serve the two prescribed port currents. Layer formation itself is not new: for example, the homogeneous matched electrode has reactive regions at both ends in this limit \cite[Sec.~3.2]{hav}.
+
+For comparison, at the fixed homogeneous grade $p=1/2$, direct solution of the quadratic current problem gives
+\[
+ \mathcal F_{\varepsilon,\mathrm{hom}}=
+ 2^{a-1}+\varepsilon\sqrt{\frac{2^{a-1}}{G(1/2)}}\,
+       \coth\left(\frac{\sqrt{2^{a+1}G(1/2)}}{2\varepsilon}\right),
+\]
+the matched case of the homogeneous two-rail formula \cite[Eq.~(26) and Appendix~A.1, Eqs.~(A.3)--(A.4)]{hav}. Its two face layers are distinct from the interior switch of the optimum for $a>1$.
+
+\section{Critical scaling across transport power one}
+Use the binary entropy with natural logs,
+\[
+ h(u)=-u\log u-(1-u)\log(1-u),\qquad \theta\le u\le1-\theta.
+\]
+Take a fixed real $\lambda$ and set $a=1+\lambda\varepsilon^2$. Define
+\begin{gather}
+ D_\lambda=\min_{\theta\le u\le1-\theta}\lambda h(u),\qquad
+ \mathcal L_\lambda(d)=\int_\theta^{1-\theta}\frac{du}
+                  {\sqrt{G(u)(\lambda h(u)-d)}},\quad d<D_\lambda,\label{eq:length}\\
+ \lambda_*=\left(\int_\theta^{1-\theta}
+                  \frac{du}{\sqrt{G(u)[h(u)-h(\theta)]}}\right)^2,\qquad
+ B_0=\frac{2\theta^2}{\sqrt{\theta(1-\theta)G(\theta)}}.\label{eq:critical}
+\end{gather}
+The integral for $\lambda_*$ is finite because $h'(\theta)>0$; by symmetry the other endpoint also has a simple zero. Let $d_\lambda$ be the unique root of $\mathcal L_\lambda(d)=1$ strictly below $D_\lambda$ when $\lambda<\lambda_*$, and put $d_\lambda=D_\lambda$ when $\lambda\ge\lambda_*$. Values of $\mathcal L_\lambda$ at $D_\lambda$ are understood as left limits.
+
+\begin{theorem}[Resistance and plateaus at the critical scale]\label{thm:critical}
+In the above joint limit,
+\begin{equation}\label{eq:value}
+ \mathcal F_\varepsilon^*
+ =1+\varepsilon B_0+\varepsilon^2 B_\lambda+o(\varepsilon^2),\qquad
+ B_\lambda=d_\lambda+2\int_\theta^{1-\theta}
+       \sqrt{\frac{\lambda h(u)-d_\lambda}{G(u)}}\,du.
+\end{equation}
+The current and solid-fraction profiles tend to a common profile on compact subsets of the open slab. Through the portion strictly between the composition caps its travel time from $1/2$ to level $u$ is
+\begin{equation}\label{eq:profile}
+ t(u)-\tfrac12=\int_{1/2}^u \frac{dv}{\sqrt{G(v)(\lambda h(v)-d_\lambda)}} ,
+ \qquad \theta<u<1-\theta ,
+\end{equation}
+and each remaining interval is constant at its adjacent cap. Their lengths are zero for $\lambda\le\lambda_*$, and are both
+\begin{equation}\label{eq:plateau}
+ \frac{1-\sqrt{\lambda_*/\lambda}}{2}
+\end{equation}
+for $\lambda>\lambda_*$. The limiting jumps between the port currents and the interior endpoint levels are not jumps inside a finite-$\varepsilon$ optimum. At $\lambda=0$, $B_\lambda=(\int_\theta^{1-\theta}G(u)^{-1/2}\,du)^2$.
+\end{theorem}
+
+\begin{proof}
+In this proof $c$ is the calibration parameter, and $p_c(u)$ denotes the exact minimizer in \eqref{eq:cal}. The expansion of $m_a(p)$ in \eqref{eq:decomp} gives
+\begin{equation}\label{eq:m}
+ m_a=1+\varepsilon^2D_\lambda+O(\varepsilon^4):
+\end{equation}
+uniformly on the cap interval, the derivative in $a$ at $1$ of $m_a(p)$ is $h(p)$. Since $0<m_a-c\le C\varepsilon^2$, write $c=1+\varepsilon^2d_\varepsilon$ with $d_\varepsilon$ bounded. For $u$ in the capped interval, the exact identity at $a=1$ is
+\[
+ F_1(u,p)-1=\frac{(u-p)^2}{p(1-p)}.
+\]
+The positive concave factor $G$ is Lipschitz on the capped interval because it is contained strictly in $(0,1)$. Taylor expansion in $a$, uniformly in $u,p$ on their ranges, gives the minimized quotient in the form
+\[
+ \frac{(u-p)^2}{p(1-p)G(p)}
+  +\varepsilon^2\frac{\lambda\,\partial_a F_1(u,p)-d_\varepsilon}{G(p)}
+  +O(\varepsilon^4).
+\]
+Here $\partial_a F_1$ means derivative evaluated at $a=1$; at $p=u$ it equals $h(u)$. Comparing with $p=u$, using Lipschitz dependence of the second coefficient on $p$, bounds $|p_c-u|$ by $C\varepsilon^2$ uniformly for $\theta\le u\le1-\theta$. Therefore
+\begin{equation}\label{eq:bulkQ}
+ W_c(u)^2=\varepsilon^2\frac{\lambda h(u)-d_\varepsilon}{G(u)}
+                  +O(\varepsilon^4),\qquad
+ F_a(u,p_c)-c=\varepsilon^2(\lambda h(u)-d_\varepsilon)+O(\varepsilon^4)
+\end{equation}
+on this interval.
+
+Suppose a subsequential limit $d<D_\lambda$. The length density on the capped interval tends uniformly to the integrand in \eqref{eq:length}. Outside it the length tends to zero: $F_a-c\ge c_1\varepsilon^2$ by \eqref{eq:m}, and $F_a-c\ge c_2(u-p)^2-C\varepsilon^2$ by the exact identity at $1$. Combining gives $F_a-c\ge c_3[(u-p)^2+\varepsilon^2]$ there, and exterior length $O(\varepsilon\log(1/\varepsilon))$. Thus $d$ must give length one. If instead $d=D_\lambda$, on compact subintervals where $\lambda h>D_\lambda$ the density converges by \eqref{eq:bulkQ}; Fatou's lemma forces $\mathcal L_\lambda(D_\lambda)\le1$, with the same conclusion when the limiting density is infinite (use the positive denominators before taking the limit). This left limit is infinite for $\lambda=0$ and for $\lambda<0$ (then a quadratic zero occurs at $1/2$). For $\lambda>0$ its value is $\sqrt{\lambda_*/\lambda}$. These alternatives give the unique possible limit $d_\lambda$ and prove $d_\varepsilon\to d_\lambda$.
+
+To obtain the resistance coefficient, outside the capped interval the leading comparison is
+\[
+ W_0^{\mathrm{edge}}(u)=\min_p\frac{|u-p|}{\sqrt{p(1-p)G(p)}}.
+\]
+For $u\le\theta$ it is minimized at $p=\theta$. Indeed concavity and $G(0)\ge0$ give $(\log G)'(p)\le 1/p$ wherever differentiable. The derivative of $\log((p-u)/\sqrt{p(1-p)G(p)})$ for $p>u$ is at least $1/(p-u)-1/p+1/[2(1-p)]>0$. Continuity handles endpoints, and reflection proves the upper edge formula. Integrating twice the leading comparison on both edges gives $B_0$ in \eqref{eq:critical}. Uniformly on the exterior, $|W_c^2-(W_0^{\mathrm{edge}})^2|\le C\varepsilon^2$. Since $W_0^{\mathrm{edge}}$ is proportional to distance from the cap interval, splitting at distance $\varepsilon$ and using the difference of squares bounds the integrated difference of square roots by $O(\varepsilon^2\log(1/\varepsilon))=o(\varepsilon)$. On the cap interval, \eqref{eq:bulkQ} gives uniform convergence of $W_c/\varepsilon$ to the square root in \eqref{eq:value}. Substitution in \eqref{eq:val} proves the formula.
+
+For any fixed interior level $u$, integrate the exact length density from $1/2$ to $u$; the limiting denominator is positive throughout that compact path and reflection fixes the time at $1/2$. This gives \eqref{eq:profile}. Level sets a positive distance outside the capped range have length tending to zero; the unused length can therefore only be spent at the two cap levels and must be equal by reflection. The formula for $\mathcal L_\lambda(D_\lambda)$ yields \eqref{eq:plateau}. Inverse monotonicity gives pointwise convergence of $u$ on the open slab, also at plateau interfaces by continuity of the limiting profile. Since the latter profile is continuous, convergence is uniform on compact interior subsets. For $p$ at levels tending to an interior or boundary point of the capped interval, the limiting quotient $(u-p)^2/[p(1-p)G(p)]$ has unique zero $p=u$. Compactness in \eqref{eq:cal} thus proves the same convergence for the solid fraction. Finally if $\lambda=0$ the length gives $-d_\lambda=(\int_\theta^{1-\theta}G^{-1/2})^2$ and \eqref{eq:value} gives the stated coefficient.
+\end{proof}
+
+\paragraph{Sharp onset at the plateau threshold.}
+One can resolve the difference from the saturated continuation on the lower side of $\lambda_*$. Let $k=h'(\theta)>0$ and $G_\theta=G(\theta)$. For positive $\lambda$ write $d=D_\lambda-\gamma$, $\gamma>0$. Near the two cap levels, $\lambda[h(u)-h(\theta)]$ grows linearly at rate $\lambda k$, so
+\[
+ \mathcal L_\lambda(D_\lambda)-\mathcal L_\lambda(D_\lambda-\gamma)
+   =\frac{4}{\lambda k\sqrt{G_\theta}}\sqrt{\gamma}+o(\sqrt{\gamma}),
+\]
+uniformly for $\lambda$ near $\lambda_*$. In detail, on each cap neighborhood change variables to $z=\lambda[h(u)-h(\theta)]$; the density multiplying $z^{-1/2}-(z+\gamma)^{-1/2}$ is continuous and equals $1/(\lambda k\sqrt{G_\theta})$ at zero. Rescale $z=\gamma y$ and use $\int_0^\infty(y^{-1/2}-(1+y)^{-1/2})\,dy=2$; the remaining interior part is $O(\gamma)$. Since $\mathcal L_\lambda(D_\lambda)=\sqrt{\lambda_*/\lambda}$, as $\lambda\uparrow\lambda_*$ from below,
+\[
+ \sqrt{D_\lambda-d_\lambda}\sim \frac{k\sqrt{G_\theta}}8(\lambda_*-\lambda).
+\]
+For $\lambda>0$ let $B_{\rm sat}(\lambda)=\lambda h(\theta)+
+2\int_\theta^{1-\theta}\sqrt{\lambda[h(u)-h(\theta)]/G(u)}\,du$, the coefficient on the plateau side. The derivative in $d$ of the formula for $B_\lambda$ at arbitrary $d$ is $1-\mathcal L_\lambda(d)$. Integrating between $d_\lambda$ and $D_\lambda$ using the above square-root asymptotic gives
+\[
+ B_\lambda-B_{\rm sat}(\lambda)\sim
+        \frac{k^2G_\theta}{384\lambda_*}(\lambda_*-\lambda)^3
+ \qquad(\lambda\uparrow\lambda_*).
+\]
+For example, with $r=\sqrt{\lambda_*/\lambda}-1$ and $b=4/(\lambda k\sqrt{G_\theta})$, the integral is asymptotic to $r^3/(3b^2)$ because $\sqrt{D_\lambda-d_\lambda}\sim r/b$. Thus the limiting plateau length grows continuously on the upper side, while the value differs from its saturated continuation only at cubic order on the lower side.
+
+\paragraph{Scope.}
+This is a steady linear polarization comparison at fixed equilibrium offset and prescribed conductivities and exchange. It is not a full charge/discharge model: concentration redistribution, nonlinear kinetics, diffusion into active particles, double-layer dynamics, percolation, contact drops, heat, material inventory beyond the stipulated mean, and graded fabrication constraints are excluded. The thresholds refer to the stated symmetric idealization and to a joint parameter limit, not a universal threshold for an electrochemical material. In particular a limiting sharp interface is not an instruction to manufacture it or evidence that a measured cell has the same response.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\small
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{newman} J. Newman and C. W. Tobias,
+Theoretical analysis of current distribution in porous electrodes,
+\emph{J. Electrochem. Soc.} 109 (1962), 1183--1191.
+\href{https://doi.org/10.1149/1.2425269}{doi:10.1149/1.2425269}.
+\bibitem{euler} J. Euler and W. Nonnenmacher,
+Stromverteilung in por\"osen Elektroden,
+\emph{Electrochim. Acta} 2 (1960), 268--286.
+\href{https://doi.org/10.1016/0013-4686(60)80025-4}{doi:10.1016/0013-4686(60)80025-4}.
+\bibitem{fed} Y. Fedotov and S. Bredikhin,
+Continuum modeling of solid oxide fuel cell electrodes: introducing the minimum dissipation principle,
+\emph{J. Solid State Electrochem.} 17 (2013), 2049--2054.
+\href{https://doi.org/10.1007/s10008-013-2063-x}{doi:10.1007/s10008-013-2063-x}.
+\bibitem{ram} V. Ramadesigan, R. N. Methekar, F. Latinwo, R. D. Braatz, and V. R. Subramanian,
+Optimal porosity distribution for minimized Ohmic drop across a porous electrode,
+\emph{J. Electrochem. Soc.} 157 (2010), A1328--A1334.
+\href{https://doi.org/10.1149/1.3495992}{doi:10.1149/1.3495992};
+\href{https://web.mit.edu/braatzgroup/Optimal_porosity_distribution_for_minimized_Ohmic_drop_across_a_porous_electrode.pdf}{author copy}.
+\bibitem{qi} Y. Qi, T. Jang, V. Ramadesigan, D. T. Schwartz, and V. R. Subramanian,
+Is there a benefit in employing graded electrodes for lithium-ion batteries?
+\emph{J. Electrochem. Soc.} 164 (2017), A3196--A3207.
+\href{https://doi.org/10.1149/2.1051713jes}{doi:10.1149/2.1051713jes}.
+\bibitem{hav} J. W. Haverkort,
+A theoretical analysis of the optimal electrode thickness and porosity,
+\emph{Electrochim. Acta} 295 (2019), 846--860.
+\href{https://doi.org/10.1016/j.electacta.2018.10.065}{doi:10.1016/j.electacta.2018.10.065}.
+\bibitem{modica} L. Modica,
+The gradient theory of phase transitions and the minimal interface criterion,
+\emph{Arch. Rational Mech. Anal.} 98 (1987), 123--142.
+\href{https://doi.org/10.1007/BF00251230}{doi:10.1007/BF00251230}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

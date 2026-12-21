@@ -1,0 +1,205 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A convex regime for avalanche-limited drift-layer design},pdfauthor={Evyavan Choudhary}}
+\setlength{\emergencystretch}{1.7em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\RR}{R_{\mathrm{sp}}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{A convex regime for avalanche-limited\\drift-layer design}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the minimum drift-layer specific resistance at a prescribed reverse field span, thickness and voltage. In a fully depleted one-dimensional model with local electron and hole ionization, we prove an exact convexity criterion for the two-carrier avalanche integral in inverse-field coordinates. A monotone ratio of the carrier ionization rates gives convexity; if it reverses strictly, the integral has a negative second variation even at fixed thickness and voltage on an interior moment slice. With simultaneous constraints for finitely many rate curves we obtain a global optimality certificate and a feasible approximation by constant-doping layers. Under an interior box and an independence condition on active constraints, the best \(N\)-layer resistance has the same leading \(N^{-2}\) gap as unconstrained step approximation, with its exact coefficient and no relaxation of the active avalanche limits.
+\end{abstract}
+
+\section{Drift layer and avalanche criterion}
+Consider a planar n-type drift layer at a prescribed depleted reverse-bias operating point. Let \(x\) increase in the electron drift direction, from \(0\) to the layer thickness \(L\); write the signed electric field along \(x\) as \(-E(x)\). Assume constant permittivity \(\epsilon_s>0\), positive fully ionized donor density \(N_D(x)\), and fixed endpoints \(E(0)=E_H>E_L=E(L)>0\). With \(q_e>0\) the elementary charge, Poisson's equation reads \(E'(x)=-q_eN_D(x)/\epsilon_s\). Put
+\begin{equation}
+ H=E_H-E_L,\quad t=E_H-E(x),\quad E_t=E_H-t,\quad
+ \rho(t)=\frac{\dd x}{\dd t}=\frac{\epsilon_s}{q_e N_D(x(t))}.
+ \label{coord}
+\end{equation}
+We constrain \(\underline\rho\le\rho\le\overline\rho\), where these fixed positive bounds are the inverses of upper and lower donor limits, with the factor \(\epsilon_s/q_e\). Any such \(\rho\) defines \(x(t)=\int_0^t\rho\) and hence an allowed profile. The prescribed layer thickness \(L\), its potential-drop magnitude \(V\), and the low-field area-specific drift resistance with constant mobility \(\mu_n>0\), satisfy
+\begin{equation}
+ \int_0^H\rho=L,\qquad \int_0^H E_t\rho=V,\qquad
+ \RR=\int_0^L\frac{\dd x}{q_e\mu_n N_D(x)}
+      =\frac{1}{\epsilon_s\mu_n}\int_0^H\rho^2\dd t.
+ \label{mom}
+\end{equation}
+In SI units \(t\) is in \(\mathrm V/\mathrm m\), \(\rho\) in \(\mathrm m^2/\mathrm V\), and \(\RR\) in \(\Omega\,\mathrm m^2\). The span fixes the integrated donor dose \(q_e\int_0^L N_D\dd x=\epsilon_s H\), independently of how it is distributed. Intervals of constant \(\rho\) correspond exactly to physical constant-donor layers in \(x\), since the coordinate change is strictly monotone.
+
+Let \(\alpha_n,\alpha_p\) be local ionization coefficients (inverse length), evaluated at \(E_t\). Throughout the main result we assume they are \(C^1\) on the specified field range and \(\alpha_p>\alpha_n>0\). In the usual local, steady two-flux approximation, if \(n,p\) are magnitudes of the electron and hole fluxes in opposite directions, then \(n'=\alpha_n n+\alpha_p p=-p'\) in \(x\) and \(j=n+p\) is constant. Put \(\delta=\alpha_p-\alpha_n\) and \(U(t)=\int_0^t\delta(s)\rho(s)\dd s\). Integrating \(\frac{\dd}{\dd x}(e^{U}p)=-j\alpha_n e^U\) gives
+\begin{equation}
+ j(1-I)=n(0)+e^{U(H)}p(L),\qquad
+ I=I[\rho]=\int_0^H\alpha_n(E_t)\rho(t)e^{U(t)}\dd t .
+ \label{flux}
+\end{equation}
+Here and subsequently coefficients written as functions of \(t\) mean their values at \(E_t\). Thus \(I<1\) is the subcritical criterion in this local linear model, \(I=1\) is the self-sustaining threshold, and we can use a closed constraint \(I\le\tau\) with \(0<\tau\le1\). This calculation retains both carrier rates, not an effective local ionization power law or a peak-field test.
+
+Hu \cite{Hu} already derived an optimum doping profile for resistance at prescribed breakdown in a one-dimensional layer, including a numerical estimate for n-type silicon, and Chen and Hu \cite{ChenHu} optimized a power MOSFET profile accounting for current spreading. These works precede the graded design question itself. The two-carrier integral is established \cite{McIntyre} (see also \cite[Eq.~(4)]{He}); Kimoto \cite[Fig.~2]{Kimoto} and Donato et al.\ \cite[Sec.~3 and Table~2]{Donato} optimize uniform-donor punch-through designs using two-carrier ionization. Yu et al.\ \cite[Secs.~3.2 and 3.6]{Yu} optimize doping and widths of three drift sublayers in a two-dimensional device model, and Brungi and Andrei \cite[Sec.~III-C, Eq.~(10)]{Brungi} optimize a two-dimensional doping distribution with a peak-field breakdown proxy. Here the end fields, thickness and voltage are fixed, arbitrary admissible profiles are allowed, and each prescribed integrated avalanche constraint is kept exactly. The result is a convexity criterion and a finite-layer approximation under these conditions, not a new general silicon limit.
+
+\section{The convexity criterion}
+Let \(A(t)=\alpha_n(E_t)/\delta(t)\), and for any function \(h\) set \(T_\delta h(t)=\int_0^t\delta(s)h(s)\dd s\). Integrating \eqref{flux} by parts yields
+\begin{equation}
+ I[\rho]=A(H)e^{U(H)}-A(0)+\int_0^H(-A'(t))e^{U(t)}\dd t .
+ \label{ibp}
+\end{equation}
+In particular \(A'\le0\) is equivalent to \(\alpha_n(E)/\alpha_p(E)\) being nondecreasing in field magnitude \(E\). Both the orientation in \eqref{coord} and the choice of the carrier in \eqref{flux} matter.
+
+\begin{theorem}[Exact curvature test]\label{curv}
+If \(A'\le0\), then \(I\) is convex in \(\rho\). Conversely, if \(A'>0\) at some point, \(I\) is not convex on a box-and-moment slice \eqref{mom} containing a profile uniformly inside the box. It has a strictly negative second variation at each uniformly interior profile on that slice.
+\end{theorem}
+
+\begin{proof}
+For \(A'\le0\), \eqref{ibp} is a nonnegative sum and integral of exponentials of linear functionals plus a constant. In either case its Hessian in direction \(h\) is
+\[
+ \mathrm D^2I[\rho](h,h)=
+ A(H)e^{U(H)}(T_\delta h(H))^2
+ -\int_0^H A'(t)e^{U(t)}(T_\delta h(t))^2\dd t .
+\]
+If \(A'>0\) somewhere, choose a nonzero smooth \(\phi\) supported compactly in an interval on which \(A'>0\). The two moment conditions for \(h=\phi'/\delta\) are homogeneous linear constraints on the space of such \(\phi\)'s, so a nonzero choice remains. Then \(T_\delta h=\phi\), the terminal term vanishes, and the integral is strictly negative. Perturbations \(\rho\pm\eta h\) respect the box for small \(\eta\) at any uniformly interior \(\rho\).
+\end{proof}
+
+\paragraph{When even the avalanche sublevel is nonconvex.}
+A negative Hessian alone would not imply a nonconvex acceptance set. Suppose a uniformly box-interior \(\rho\) in the moment slice has \(I[\rho]=\tau\), and \(\mathrm DI[\rho]\) is nonzero on bounded moment-tangent directions. In the preceding proof impose also \(\mathrm DI[\rho]h=0\), another linear constraint. Choose a bounded moment-tangent \(k\) with \(\mathrm DI[\rho]k>0\). The two profiles \(\rho\pm\eta h+c\eta^2 k\) have \(I<\tau\) for sufficiently small \(\eta>0\) if \(0<c<-\mathrm D^2I[\rho](h,h)/(2\mathrm DI[\rho]k)\), while their midpoint has \(I>\tau\). All remain in the box. This also gives nonconvexity with additional scenarios if those are strict at \(\rho\). It does not assert nonconvexity at every threshold or for a boundary moment slice.
+
+\paragraph{Examples of the ratio test.}
+For Chynoweth-type fits \(\alpha_k(E)=C_k e^{-B_k/E}\), it is enough that \(B_n\ge B_p\) in a hole-dominated field interval. For example the fitted c-axis pair of Hatakeyama et al.\ \cite[Table~I]{Hatakeyama} has \(\alpha_n/\alpha_p=(1.76/3.41)e^{-8/E}\) with \(E\) in \(\mathrm{MV}/\mathrm{cm}\). In the fit used by Kyuregyan \cite{Kyuregyan} the ratio is \((38.6/5.31)e^{-12.5/E}\), so the test applies in a positive hole-dominated subinterval of the fit. Hole dominance alone is not enough: for the printed 4H-SiC fit of Kimoto \cite[Eqs.~(2)--(3)]{Kimoto}, \(\alpha_n/\alpha_p\) is below one but changes from increasing to decreasing at about \(4.76\,\mathrm{MV}/\mathrm{cm}\). This is an algebraic property of that fit. The examples illustrate testing a chosen rate pair on a specified range, not validating extrapolation or comparing actual devices.
+
+\section{Global multi-curve design and a certificate}
+For \(j=1,\ldots,r\), let \(I_j,\delta_j,A_j,U_j\) describe specified rate pairs satisfying Theorem~\ref{curv}'s convexity condition, with the same drift geometry and electrostatics. Set \(J[\rho]=\int_0^H\rho^2\dd t\), and minimize \(J\) subject to \eqref{mom}, the box, and \(I_j[\rho]\le\tau_j\) for every \(j\). Assume there is a \emph{strict comparison profile}: it has the prescribed moments, is uniformly inside the box, and satisfies all avalanche inequalities strictly. This is a finite-list robustness assumption, not a guarantee over an unspecified set of bias or material changes.
+
+\begin{theorem}[Global certificate]\label{kkt}
+There is a unique minimizer \(\rho_*\). Put
+\begin{equation}
+ G_j(\rho;t)=\delta_j(t)\left[A_j(H)e^{U_j(H)}
+      +\int_t^H (-A_j'(s))e^{U_j(s)}\dd s\right].
+ \label{grad}
+\end{equation}
+There are real \(\lambda_0,\lambda_1\) and \(\gamma_j\ge0\) with \(\gamma_j(I_j[\rho_*]-\tau_j)=0\) such that
+\begin{equation}
+ \rho_*(t)=\clip_{[\underline\rho,\overline\rho]}
+ \left(\frac{\lambda_0+\lambda_1 E_t-\sum_j\gamma_j G_j(\rho_*;t)}{2}\right).
+ \label{clip}
+\end{equation}
+Conversely, feasibility, complementarity and \eqref{clip} certify global optimality. In particular any feasible \(\rho\) satisfies \(J[\rho]-J[\rho_*]\ge\|\rho-\rho_*\|_{L^2}^2\).
+\end{theorem}
+
+\begin{proof}
+The box is weakly compact in \(L^2\). Each Volterra primitive \(T_{\delta_j}\rho\) takes weakly convergent bounded sequences to uniformly convergent sequences: pointwise convergence follows by testing on a truncated \(\delta_j\), and equicontinuity follows by Cauchy--Schwarz. Thus \(I_j\) is weakly continuous on the box and the moments are weakly continuous. Existence follows from lower semicontinuity of \(J\), and uniqueness from strict convexity.
+
+Here are details of the multiplier argument. Take the upper image in \(\mathbb R^{r+3}\) formed by the two exact moments and by coordinates bounded below by \(I_j[\rho]-\tau_j\) and \(J[\rho]\) over the box. It is convex and closed by the preceding compactness. A supporting hyperplane at \((L,V,0,\ldots,0,J[\rho_*])\) has nonnegative upper-coordinate weights. If the objective weight is zero, inserting the strict comparison profile forces all risk weights to vanish. The moment vector is interior to the box's moment image: perturb that uniformly interior profile in the directions \(1,E_t\), which have a nonsingular moment Gram matrix. Hence a nonzero moment-only supporting normal is impossible. The objective weight is therefore positive and can be normalized to one. Inserting \(\rho_*\) then gives complementarity and minimization of the Lagrangian over the box. Differentiating \eqref{ibp} and using Fubini gives \eqref{grad}; the box variational inequality is precisely the clipping identity \eqref{clip}.
+
+For a feasible comparison, put \(h=\rho-\rho_*\) and \(R_j= I_j[\rho]-I_j[\rho_*]-\int_0^H G_j(\rho_*;t)h(t)\dd t\). Convexity gives \(R_j\ge0\). The quadratic identity and \eqref{clip} give
+\[
+ J[\rho]-J[\rho_*]\ \ge\ \|h\|_2^2+
+ \sum_j\gamma_j\big(I_j[\rho_*]-I_j[\rho]+R_j\big)
+ \ \ge\ \|h\|_2^2 .
+\]
+The first inequality is equality if \(\rho_*\) is uniformly inside the box. This proves both the claimed sufficient certificate and its stability.
+\end{proof}
+
+\paragraph{A supported upper envelope.}
+There is also a comparison rule that does not require hole dominance or convexity. For a fixed profile, vary both coefficient functions monotonically upward along a parameter \(s\). Write \(k_i(t)=\rho(t)\alpha_i(E_t)\) for \(i=n,p\), and a dot for change in \(s\). Direct differentiation and Fubini give
+\[
+ \dot I=(1-I)\int_0^H\dot k_n
+ +\int_0^H\dot k_n(t)\int_0^t k_p(z)e^{U(z)}\dd z\,\dd t
+ +\int_0^H\dot k_p(t)\int_t^H k_n(z)e^{U(z)}\dd z\,\dd t.
+\]
+The first kernel uses
+\(e^{U(t)}-\int_t^H k_n e^U=1-I+\int_0^t k_p e^U\).
+Thus \(1-I\) times the integrating factor for \(\int\dot k_n\) is nonincreasing. If \(I\le1\) at the upper pair then \(I\le1\) at every earlier pair, and \(\dot I\ge0\) along that path. It follows that for any shared threshold \(\tau\le1\), an independent pointwise upper pair included in the admissible family tests the entire family exactly. If an upper pair is not included, its test is only sufficient. This statement does not claim monotonicity of the raw integral above the self-sustain threshold.
+
+\section{The optimum with finitely many constant-doping layers}
+The free-knot approximation constant for an unconstrained piecewise-constant \(L^2\) problem is classical \cite{McClure,BarrowSmith}. The point here is that the same leading constant can be attained while preserving both moments, the box, and the active \emph{nonlinear} avalanche constraints. Let \(J_N\) be the infimum over feasible profiles with at most \(N\) intervals of constant \(\rho\) (free layer widths, positive for the intervals used).
+
+\begin{theorem}[Finite-layer loss]\label{layers}
+Under the strict comparison assumption of Theorem~\ref{kkt}, \(0\le J_N-J[\rho_*]=O(N^{-2})\); feasible profiles can even be chosen on a uniform grid in \(t\) for all sufficiently large \(N\).
+
+Suppose in addition that \(\rho_*\) is uniformly inside the box and that the functions \(1,E_t,G_j(\rho_*;\cdot)\) for all active \(j\) are linearly independent in \(L^2\). Then
+\begin{equation}
+ \lim_{N\to\infty} N^2\big(J_N-J[\rho_*]\big)
+ =\frac1{12}\left(\int_0^H |\rho_*'(t)|^{2/3}\dd t\right)^3 .
+ \label{rate}
+\end{equation}
+If \(\rho_*\) is constant, it is already feasible with one layer. For physical specific resistance, divide the right side of \eqref{rate} by \(\epsilon_s\mu_n\).
+\end{theorem}
+
+\begin{proof}
+By \eqref{grad}, \(G_j(\rho_*;\cdot)\) is \(C^1\), even for bounded measurable \(\rho_*\); thus the clipped optimizer is Lipschitz and is \(C^1\) when uniformly inside the box. On a partition with maximum cell width \(h\), let \(P\) denote cell averaging, \(a=P\rho_*\), and \(e=a-\rho_*\). For any fixed Lipschitz weight \(w\),
+\begin{equation}
+ \sup_{t\in[0,H]}\left|\int_0^t w(s)e(s)\dd s\right|=O(h^2).
+ \label{primitive}
+\end{equation}
+Indeed each full cell of length \(\ell\) gives \(O(\ell^3)\) by subtracting a constant from \(w\) and using the zero cell mean of \(e\) and \(\|e\|_\infty\le C\ell\) on the cell. The one incomplete cell gives \(O(h^2)\). In particular the thickness is exact, the voltage error is \(O(h^2)\), and \eqref{ibp} gives \(I_j[a]-I_j[\rho_*]=O(h^2)\). Jensen gives \(J[a]\le J[\rho_*]\).
+
+First take a uniform grid and construct from the strict comparison profile a piecewise-constant strictly feasible profile \(\rho_{S,N}\) with the exact moments and with uniform box and risk margins for all sufficiently large \(N\). Cell averaging preserves its thickness and leaves \(O(h)\) errors in voltage and the weighted primitives (the same full-cell cancellation using boundedness rather than a Lipschitz bound on the profile). Correct its voltage by a multiple of \(P E-\overline E\), where \(\overline E=H^{-1}\int_0^H E_t\dd t\). This has zero thickness moment and voltage moment \(\|P E-\overline E\|_2^2\) bounded away from zero as \(h\to0\). The correction has size \(O(h)\), so the fixed margins persist. Now mix \(a\) with \(\rho_{S,N}\) at weight \(M h^2\). This creates box room proportional to \(M h^2\); convexity gives the same order of risk slack against the original \(O(h^2)\) error. Repair the voltage once more by \(O(h^2)(PE-\overline E)\). The repair bound is independent of \(M\) since \(\rho_{S,N}\) already has exact moments. The \(I_j\)'s are locally Lipschitz in the bounded profiles by \eqref{ibp}. Choosing \(M\) sufficiently large and fixed keeps both the box and the risk bounds on the repaired profile. Its cost is at most \(J[\rho_*]+O(h^2)\), proving the first result.
+
+For the sharp upper bound take any sequence of partitions with \(h\to0\), and restrict to the strict-box and independence hypotheses. Let \(w_1,\ldots,w_k\) be the two moment weights and the gradients of all active constraints at \(\rho_*\). Use the cellwise directions \(P w_i\) to repair the moments and active inequalities to \emph{equalities} at \(a\). The derivative matrix of these \(k\) constraints in these directions tends to the Gram matrix of the \(w_i\)'s, hence is uniformly invertible. Their residual at \(a\) is \(O(h^2)\) by \eqref{primitive}. In a fixed coefficient neighborhood their Hessians are uniformly bounded, by \eqref{ibp} and boundedness of the directions. Applying the local inverse estimate, or the contraction obtained by subtracting the inverse initial Jacobian times the residual map, gives a correction \(z\) of size \(O(h^2)\) in \(L^\infty\). The box and all inactive inequalities remain valid. For the corrected profile \(a+z=\rho_*+e+z\), \eqref{primitive} implies \(T_{\delta_j}(e+z)=O(h^2)\) uniformly in \(t\). Expanding the exponentials in \eqref{ibp} therefore makes each convex remainder \(R_j=O(h^4)\), not merely \(O(h^2)\). Using the equality case of the global certificate with the active constraints exactly equal and \(e\) orthogonal to the cellwise \(z\) gives
+\begin{equation}
+ J[a+z]-J[\rho_*]=\|e\|_2^2+\|z\|_2^2+\sum_j\gamma_jR_j
+                =\|P\rho_*-\rho_*\|_2^2+O(h^4).
+ \label{sharpupper}
+\end{equation}
+
+For the lower approximation bound, fix a coarse partition into \(M\) intervals \(K\) and \(b_K=\min_K|\rho_*'|\). Refine any proposed \(N\)-cell layout by the coarse endpoints, using at most \(N+M-1\) intervals. On a refined cell \(B\subset K\) of length \(\ell\), any constant approximation has squared error at least \(b_K^2\ell^3/12\): if \(b_K>0\), the derivative has fixed sign and the pairwise variance formula bounds the error of the cell mean from below; if \(b_K=0\) the bound is automatic. Summing by the cubic mean inequality gives a total of at least
+\[
+ \frac{[\sum_K b_K^{2/3}|K|]^3}{12(N+M-1)^2}.
+\]
+Apply the global certificate, let \(N\to\infty\) first and then take the coarse mesh to zero.
+
+For the upper approximation bound fix \(\eta>0\), and place the \(N\) cells to have equal mass under the normalized density \(p_\eta\) proportional to \(|\rho_*'|^{2/3}+\eta\). Their maximum width is \(O_\eta(N^{-1})\). The variance of a \(C^1\) profile on a cell of length \(\ell\) is \(\ell^3(\rho_*'(t_B)^2/12+o(1))\) for any cell point \(t_B\), uniformly as the mesh goes to zero. Equal mass and Riemann summation show
+\[
+ \lim_{N\to\infty} N^2\|P\rho_*-\rho_*\|_2^2
+ =\frac1{12}\int_0^H \frac{|\rho_*'|^2}{p_\eta^2}\dd t .
+\]
+The repair \eqref{sharpupper} changes no leading term for fixed \(\eta\). As \(\eta\downarrow0\), dominated convergence gives exactly the right side of \eqref{rate}; zero-derivative sets contribute zero, and the identically constant case is immediate. The two bounds now agree.
+\end{proof}
+
+\paragraph{Where layers are used.}
+If the constant in \eqref{rate} is nonzero, every feasible sequence attaining it has its normalized layer-count distribution converge in the field coordinate to the density proportional to \(|\rho_*'|^{2/3}\). To check this, split at any fixed finite collection of interval boundaries and let \(s_i\) be limiting fractions of cells in the resulting intervals \(K_i\); these extra cuts change counts by \(O(1)\). Apply the preceding lower approximation bound independently in each \(K_i\), refining the fixed auxiliary meshes after taking \(N\to\infty\). This gives a lower bound \(\sum_i a_i^3/(12s_i^2)\) with \(a_i=\int_{K_i}|\rho_*'|^{2/3}\), interpreted as \(+\infty\) if \(a_i>0=s_i\). Since \(\sum_i s_i\le1\), equality in the cubic mean inequality forces \(s_i=a_i/\sum_i a_i\), including zero-mass intervals. This determines the distribution of, for instance, one cell center per cell. It does not impose equal physical layer widths.
+
+\paragraph{An active example of the sharp hypotheses.}
+In normalized units let \(H=1\), \(E_t=2-t\) and prescribe the two moments of the constant profile \(1\), with box \([1/2,3/2]\). Take \(\delta=1\), \(A(t)=c(2-t)\), so both coefficients increase with field and \(I[1]=c(2e-3)\). For \(c\) slightly above \(c_0=1/(2e-3)\), the constant profile fails the threshold \(1\). Let \(\Pi\) denote orthogonal projection off the span of \(1,t\), acting also boundedly on continuous functions. Near \(c=c_0,\gamma=0\), the equation \(2(\rho-1)+\gamma\Pi G(\rho)=0\) has a smooth solution with the prescribed moments by the implicit function theorem on the continuous moment-tangent subspace. At \(\gamma=0\), the \(\gamma\)-derivative of its risk is \(-\|\Pi G(1)\|_2^2/2<0\), since \(G(1;t)=c(2e-e^t)\). Thus a small positive \(\gamma\) places the profile exactly at \(I=1\); a slightly larger \(\gamma\) gives strict feasibility. For small enough \(c-c_0\) the solution stays uniformly inside the box, the gradient remains independent of the moment weights, and the certificate identifies this nonconstant optimum. This example only illustrates the hypotheses; \(c\) is not a calibrated material parameter.
+
+\paragraph{Limits of the model.}
+We prescribe a fully depleted monotone field at one target operating condition, not the complete terminal-voltage dependence or an edge-breakdown design. The drift-resistance comparison assumes fully ionized donors and constant low-field mobility; contacts, substrate, channel, self-heating, incomplete activation and geometry outside the layer are not included. Local coefficients neglect effects such as finite ionization dead space, which can matter in thin multiplication regions \cite{Ng}. Neither the fits nor the mathematical recovery guarantees layer manufacturability, an acceptable reliability margin, or a measured device improvement.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{14}
+\bibitem{Hu}
+C. Hu, \emph{Optimum doping profile for minimum ohmic resistance and high-breakdown voltage}, IEEE Trans. Electron Devices 26(3) (1979), 243--244. \href{https://doi.org/10.1109/T-ED.1979.19416}{doi:10.1109/T-ED.1979.19416}.
+\bibitem{ChenHu}
+X.-B. Chen and C. Hu, \emph{Optimum doping profile of power MOSFET epitaxial layer}, IEEE Trans. Electron Devices 29(6) (1982), 985--987. \href{https://doi.org/10.1109/T-ED.1982.20818}{doi:10.1109/T-ED.1982.20818}.
+\bibitem{McIntyre}
+R. J. McIntyre, \emph{Multiplication noise in uniform avalanche diodes}, IEEE Trans. Electron Devices 13(1) (1966), 164--168. \href{https://doi.org/10.1109/T-ED.1966.15651}{doi:10.1109/T-ED.1966.15651}.
+\bibitem{He}
+J. He, Y. Wang, X. Zhang, X. Xi, M. Chan, R. Huang, and C. Hu, \emph{A simple method for optimization of 6H-SiC punch-through junctions used in both unipolar and bipolar power devices}, IEEE Trans. Electron Devices 49(5) (2002), 933--937. \href{https://doi.org/10.1109/16.998606}{doi:10.1109/16.998606}.
+\bibitem{Kimoto}
+T. Kimoto, \emph{Updated trade-off relationship between specific on-resistance and breakdown voltage in 4H-SiC\{0001\} unipolar devices}, Jpn. J. Appl. Phys. 58 (2019), 018002. \href{https://doi.org/10.7567/1347-4065/aae896}{doi:10.7567/1347-4065/aae896}.
+\bibitem{Donato}
+N. Donato et al., \emph{The quest for the ideal power transistor: are ultra-wide bandgap devices the answer?}, J. Phys. D: Appl. Phys. 59 (2026), 442001. \href{https://doi.org/10.1088/1361-6463/aeb6f8}{doi:10.1088/1361-6463/aeb6f8}.
+\bibitem{Yu}
+Y. S. Yu, S. Yoon, and J. H. Oh, \emph{Design and simulation of a high-performance GaN vertical merged P-i-N/Schottky (MPS) diode with multi-drift-layer and field-plate termination}, Micromachines 17(6) (2026), 722. \href{https://doi.org/10.3390/mi17060722}{doi:10.3390/mi17060722}.
+\bibitem{Brungi}
+P. Brungi and P. Andrei, \emph{Large-scale optimization of doping profiles in 4H-SiC metal--oxide--semiconductor field-effect transistors}, AIP Adv. 16 (2026), 035014. \href{https://doi.org/10.1063/5.0320204}{doi:10.1063/5.0320204}.
+\bibitem{Hatakeyama}
+T. Hatakeyama, T. Watanabe, T. Shinohe, K. Kojima, K. Arai, and N. Sano, \emph{Impact ionization coefficients of 4H silicon carbide}, Appl. Phys. Lett. 85 (2004), 1380--1382. \href{https://doi.org/10.1063/1.1784520}{doi:10.1063/1.1784520}.
+\bibitem{Kyuregyan}
+A. S. Kyuregyan, \emph{On measurements of the electrons and holes impact-ionization coefficients in 4H--SiC}, Semiconductors 50 (2016), 289--294. \href{https://doi.org/10.1134/S1063782616030143}{doi:10.1134/S1063782616030143}.
+\bibitem{McClure}
+D. E. McClure, \emph{Nonlinear segmented function approximation and analysis of line patterns}, Quart. Appl. Math. 33 (1975), 1--37. \href{https://doi.org/10.1090/qam/463769}{doi:10.1090/qam/463769}.
+\bibitem{BarrowSmith}
+D. L. Barrow and P. W. Smith, \emph{Asymptotic properties of best \(L^2[0,1]\) approximation by splines with variable knots}, Quart. Appl. Math. 36 (1978), 293--304. \href{https://doi.org/10.1090/qam/508773}{doi:10.1090/qam/508773}.
+\bibitem{Ng}
+B. K. Ng et al., \emph{Nonlocal effects in thin 4H-SiC UV avalanche photodiodes}, IEEE Trans. Electron Devices 50 (2003), 1724--1732. \href{https://doi.org/10.1109/TED.2003.815144}{doi:10.1109/TED.2003.815144}.
+\end{thebibliography}
+\end{document}
+

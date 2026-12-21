@@ -1,0 +1,162 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.80in]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Exact Continuous-Time Minimax Positive\\ Input Shaping at a Fixed Deadline}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Positive input shaping reduces residual vibration without adding negative command weights. For a single undamped mode and a duration of $k$ nominal half-periods, we prove that the familiar lattice Dolph--Chebyshev shaper is exactly and uniquely minimax among \emph{all} nonnegative unit-mass distributions of command delays, for each fixed $k$ on a sufficiently narrow nonzero frequency band. The proof constructs a continuum dual certificate; it does not constrain candidate impulses to the lattice. The optimal residual improves on the maximally flat binomial shaper by the leading factor $2^{1-k}$ at the same deadline. For one or two half-periods the exact result holds throughout the band range in the theorem. We also give a sharp small-uncertainty law for a damped mode: the leading loss is determined by a monic polynomial extremum on the complex uncertainty set, explaining why the narrow-line gain need not survive simultaneous damping and frequency uncertainty. At deadlines perturbed on the uncertainty scale, a constraint on the complex polynomial's root centroid captures the sharp loss due to shorter support. These are ideal single-mode command-shaping results, not measured stage performance.
+\end{abstract}
+
+\section{Question and prior work}
+Let $\mu$ be a positive unit-mass measure on $[0,T]$. A shaped command is the integral of translates of the original command against $\mu$. For a linear undamped mode of angular frequency $\omega$, the normalized free-vibration residual associated with this shaping is
+\begin{equation}\label{eq:model}
+\left|F_\mu(\omega)\right|,\qquad F_\mu(\omega)=\int_0^T e^{i\omega t}\,d\mu(t).
+\end{equation}
+Equivalently use the amount of time remaining until the shaper ends instead of elapsed delay: reversing the time coordinate changes the phase, not the magnitude, of the undamped residual. The normalization refers to the unshaped mode, not an absolute displacement tolerance. Unit mass preserves the settled command; positivity excludes negative tap weights but does not by itself constrain actuator saturation, slew, sample rate or pulse width.
+
+Write $\omega_0>0$ for the nominal angular frequency, $\tau=\pi/\omega_0$ for its half-period, and choose the deadline $T=k\tau$. We seek the smallest worst-case residual on the whole band $|\omega-\omega_0|\le\delta$. The admissible measures include arbitrary finite or infinite impulse supports and continuous shaping densities. In particular, a proof that considers only tap \emph{weights} at predetermined times does not answer this question.
+
+The ZV and derivative-zero (maximally flat) shapers are classical \cite{Singer}; extra-insensitive designs trade the exact nominal zero for better suppression off nominal \cite{Multi}. Minimax shaper design and the lattice Chebyshev construction have substantial prior work \cite{Dolph,SinghM}; in particular Singh and Muenchhof give the same low-order lattice weights and exponential-weighted lattice designs for damping \cite[Secs.~2--3]{SinghM}. Related minimax designs use sampled uncertainty and a polyhedral norm approximation \cite{Buffalo}. The closest prior is Fuchs and Fuchs \cite[Sec.~4]{Fuchs}. Their arbitrary-placement array problem has the same normalized objective on this parameter line: set array position $x=t(\omega_0+\delta)/(2\pi)$ and directional variable $\sin\theta=\omega/(\omega_0+\delta)$. The length $T=k\tau$ then equals $k$ times their largest Dolph spacing. They state the optimum pattern on a length interval that includes this line; their detailed certificate construction treats only $k=3$ and does not present the analytic positivity step there. We supply an all-order analytic continuum certificate with uniqueness, the all-band cases $k=1,2$, and a separate damped moving-deadline law not implied by the fixed-aperture pattern. We do not claim discovery of the Chebyshev design.
+
+\section{Exact continuum optimum at a finite band}
+Let $T_j$ denote the Chebyshev polynomial $T_j(\cos\theta)=\cos(j\theta)$, and put $b=\sin(\tau\delta/2)$. Define the centered transform $\widetilde F_\mu(\omega)=e^{-i\omega T/2}F_\mu(\omega)$.
+
+\begin{theorem}\label{thm:exact}
+For every fixed integer $k\ge1$ there is $\delta_k>0$ such that for $0<\delta<\delta_k$ the minimum over \emph{all} probability measures on $[0,k\tau]$ is
+\begin{equation}\label{eq:exact}
+ M_k(\delta)=\frac{1}{T_k(1/b)},\qquad
+ \widetilde F_{\mu_*}(\omega)=
+ \frac{T_k(\cos(\tau\omega/2)/b)}{T_k(1/b)} .
+\end{equation}
+The optimizer is unique and has positive weights at each $j\tau$, $j=0,\ldots,k$. For $k=1,2$, the result holds for every $0<\delta<\omega_0$. No uniform-in-$k$ lower bound for $\delta_k$ is asserted.
+\end{theorem}
+
+\paragraph{The known lattice candidate.}
+For $0<b<1$, the parity-$k$ expansion of $T_k(z/b)$ in the Chebyshev basis has strictly positive coefficients. Indeed its Taylor expansion in $b^{-1}-1$ consists of terms $z^m T_k^{(m)}(z)$ with positive multipliers. Derivatives preserve nonnegative Chebyshev coefficients, since $T_j'=j U_{j-1}$ and each $U_{j-1}$ is a nonnegative combination of Chebyshev polynomials of that parity. Products preserve them by $T_iT_j=(T_{i+j}+T_{|i-j|})/2$, and the $m=k$ term is proportional to $z^k$, with every relevant parity present. Evaluating at $z=\cos(\tau\omega/2)$ therefore produces the centered transform of symmetric positive weights at times $j\tau$, normalized by evaluating at $\omega=0$. Over the band $z$ runs through $[-b,b]$, so its largest residual is $1/T_k(1/b)$. This only gives an upper bound for the arbitrary-timing problem.
+
+\paragraph{The centered continuum certificate.}
+Rescale time by $\omega_0$ and write $u=\omega_0(t-T/2)\in[-k\pi/2,k\pi/2]$. The centered time grid is $\mathcal L=\{j\pi-k\pi/2:0\le j\le k\}$. Use the first $k$ of the $k+1$ increasing normalized alternation frequencies
+\[
+ z_l=1-\frac{2}{\pi}\arcsin\!\bigl(b\cos(l\pi/k)\bigr),\qquad l=0,\ldots,k.
+\]
+Their corresponding values in \eqref{eq:exact} have sign $(-1)^l$. Let $f_j^{(b)}(u)=[z_0,\ldots,z_j]\,\cos(zu)$ denote the divided difference in the frequency argument, where $0\le j\le k-1$. As $b\downarrow0$ these functions converge in $C^2$ of the centered time interval to $\partial_z^j\cos(zu)|_{z=1}/j!$. This follows, for example, from the integral formula for divided differences applied also after differentiating twice in $u$.
+
+Seek an even certificate
+\begin{equation}\label{eq:certificate}
+ Q_b(u)=\alpha_0+\sum_{j=0}^{k-1} a_j f_j^{(b)}(u),\qquad
+ a_{k-1}=(-1)^{k-1}(k-1)!,
+\end{equation}
+which vanishes at all nonnegative grid nodes and has zero derivative at strictly positive interior grid nodes. The center derivative vanishes automatically. These are $k$ linear scalar conditions in the remaining $k$ coefficients. To prove invertibility at $b=0$, consider a homogeneous solution with $a_{k-1}=0$. For $k=2m$ the nonnegative grid lies at integer multiples of $\pi$, and the homogeneous solution is
+\[
+ c+A(u^2)\cos u+uB(u^2)\sin u,\qquad \deg A\le m-1,\quad \deg B\le m-2,
+\]
+where a negative degree denotes the zero polynomial. The $m+1$ nodal values require alternating values of $A$ unless $c=0$, which is impossible with its degree. Hence $c=A=0$; the $m-1$ derivative tests force $B=0$. For $k=2m+1$, the positive grid lies at half-odd-integer multiples of $\pi$. In the same form, $\deg A,\deg B\le m-1$. Dividing the nodal values of $uB(u^2)$ by positive $u$ gives $m+1$ alternating signs unless $c=0$. Thus $c=B=0$, and the $m$ interior derivative tests force $A=0$. The argument also includes $k=1$.
+
+The unique limiting certificate with the fixed top coefficient is
+\begin{equation}\label{eq:witness}
+ Q_0(u)=(-1)^{k-1}\sin(u+k\pi/2)\!
+             \prod_{l=1}^{k-1}(u+k\pi/2-l\pi).
+\end{equation}
+Indeed it is even, has the required simple endpoint and double interior zeros, belongs to the confluent span, and has the prescribed top coefficient. It is strictly positive off the grid inside the interval because the sine and successive polynomial factors change sign at the same nodes. Invertibility gives coefficients continuous in $b$ for small $b$, and $Q_b\to Q_0$ in $C^2$. Positivity persists: near an interior grid node the imposed value and derivative vanish and the second derivative stays strictly positive; near an endpoint the imposed value is zero and the one-sided slope retains its strict sign. On the compact remainder, strict positivity is uniform.
+
+Express $Q_b=\alpha_0+\sum_{l=0}^{k-1}c_l\cos(z_lu)$. For small $b>0$ the highest divided difference contributes a coefficient
+$a_{k-1}/\prod_{i\ne l}(z_l-z_i)$ of order $b^{-(k-1)}$ and sign $(-1)^l$. Contributions from all lower divided differences have smaller order, since gaps are positive distinct multiples of $b$ to first order. Therefore $\operatorname{sign}(c_l)=(-1)^l$. The lattice candidate is supported on the certificate zeros; averaging $Q_b$ under it gives $-\alpha_0=M_k\sum_l|c_l|$. For any probability measure, the same average is nonnegative and implies
+\[
+ M_k\sum_l|c_l|
+ \le \sum_l c_l\,\Re\,\widetilde F_\mu(\omega_0 z_l)
+ \le \left(\sum_l|c_l|\right)\max_{|\omega-\omega_0|\le\delta}|F_\mu(\omega)|.
+\]
+This proves the continuum lower bound without symmetrizing the competing measures. At equality their support is on $\mathcal L$ and their centered values equal the lattice candidate's at the first $k$ alternation frequencies, including phases. The difference of the uncentered lattice transforms is a polynomial of degree at most $k$ at the variable $e^{i\tau\omega}$. It vanishes at the $k$ alternation points and at $1$ by normalization. These points are distinct for small $b$, proving uniqueness.
+
+\paragraph{One and two half-periods.}
+For $k=1$, at the lower band edge the real centered integrand is at least $b$ on the whole interval and equal only at its endpoints. Equality at the lower edge forces symmetric weights; the two-tap candidate attains it. For $k=2$, set $d=\delta/\omega_0\in(0,1)$ and $c=\cos^2(d\pi/2)$. The certificate is
+\[
+ Q(u)=\cos((1-d)u)-c\cos u-(1-c),\qquad |u|\le\pi.
+\]
+It is nonnegative, with zeros only at $0,\pm\pi$: for $x\in(0,\pi/2]$ the ratio $\sin((1-d)x)/\sin x$ strictly increases to $\cos(d\pi/2)$, since $x\cot x$ strictly decreases there. The same dual argument with the lower edge and center gives $M_2=(1-c)/(1+c)$, which equals \eqref{eq:exact}. Equality forces the three-node support; the imaginary part at the lower edge then forces equal endpoint masses, and the real equalities fix all weights. This proves the all-band cases as stated.
+
+\section{Damping, uncertainty geometry, and a moving deadline}
+The first observation is an exact nominal time limit. If the first $k$ complex moments $\int t^j e^{i\omega_0t}\,d\mu(t)$, $0\le j<k$, vanish, the uncentered form of \eqref{eq:witness} integrates to zero and forces support at $j\tau$. For $T<k\tau$ there are at most $k$ such sites; the Vandermonde equations force zero mass. At $T=k\tau$ they give the unique binomial masses $2^{-k}\binom{k}{j}$. Logan's theorem contains the corresponding zero-count bound and binomial equality for even positive-definite transforms \cite{Logan}; the elementary sign witness also applies to exponentially tilted positive measures.
+
+For a damped mode use the remaining time $u$ before the deadline and $F_\mu(\lambda)=\int e^{\lambda u}\,d\mu(u)$. Let $\lambda_0=-\alpha+i\omega_0$ with $\alpha\ge0$. Consider poles $\lambda=\lambda_0+\delta z$, $z\in K$, where $K\subset\mathbb C$ is compact with at least $k+1$ distinct points. If $\alpha=0$ we restrict $K$ to the closed left half-plane so all tested poles are passive. The deadline is now $T_\delta=k\tau-\sigma\delta$, with $\sigma\in\mathbb R$ fixed (with units of time squared if $\delta$ has inverse-time units). Define
+\begin{equation}\label{eq:newpoly}
+ \mathcal T_k(K,s)=
+ \min_{\substack{Q\ {\rm complex\ monic},\ \deg Q=k\\
+     -\Im([z^{k-1}]Q)\ge s}}\ \max_{z\in K}|Q(z)|.
+\end{equation}
+The coefficient constraint fixes a lower bound on the imaginary part of the sum of the roots. It will arise from the support deadline, not from a restriction on the controller's available tap weights.
+
+\begin{theorem}\label{thm:shape}
+With the stated conditions and $\tau=\pi/\omega_0$, the optimal worst residual on $[0,T_\delta]$ has leading asymptotic
+\begin{equation}\label{eq:shape}
+  \left(\frac{\tau}{1+e^{\alpha\tau}}\right)^k
+  \mathcal T_k(K,\sigma\omega_0/\tau)\,\delta^k+o(\delta^k).
+\end{equation}
+For fixed deadline and $K=-K$, the coefficient constraint does not change the polynomial optimum. In particular, taking $K=e^{i\theta}[-1,1]$ gives the leading factor $2^{1-k}$ multiplying $(\tau/(1+e^{\alpha\tau}))^k$; the disk $K=\{|z|\le1\}$ (with $\alpha>0$) gives factor $1$ instead. The theorem concerns the physical, unrenormalized residual.
+\end{theorem}
+
+\begin{proof}
+Let $p=(1+e^{-\alpha\tau})^{-1}$. The nominal sign argument applied to $e^{-\alpha u}\mu(du)$ gives the unique order-$k$ shaper at $T=k\tau$. Its transform is $(1-p+p e^{\lambda\tau})^k$ and the $k$th Taylor coefficient about $\lambda_0$ is $C=[-\tau(1-p)]^k$. For any family of nearly minimizing shapers with loss $O(\delta^k)$, Taylor expansion and a fixed $(k+1)$-point Vandermonde matrix on $K$ give
+$F_\mu^{(j)}(\lambda_0)=O(\delta^{k-j})$ for $0\le j<k$. The Taylor remainder is uniform since the supports are bounded. Weak compactness and the nominal time-limit argument force convergence to the tilted binomial; in particular the $k$th coefficient tends to $C$.
+
+To see the next coefficient constraint, put
+\[
+ f(u)=\frac{(-1)^{k-1}}{(k-1)!}
+   e^{-\alpha u}\sin(\omega_0 u)\prod_{j=1}^{k-1}(u-j\tau).
+\]
+It is nonnegative on $[0,k\tau]$, and has derivative $-\omega_0\tau^{k-1}e^{-\alpha k\tau}$ at the right endpoint. On a fixed small neighborhood of that endpoint it is decreasing; outside it the function is nonnegative on the available interval for all sufficiently small $\delta$. The limiting probability mass in this neighborhood is $p^k$. Its minimum there is at $T_\delta$, so
+\[
+ \int f\,d\mu\ \ge\ \sigma\omega_0\tau^{k-1}(1-p)^k\delta+o(\delta),
+\]
+using $p^k e^{-\alpha k\tau}=(1-p)^k$. The lower-order terms of the polynomial in $f$ integrate to $O(\delta^2)$. Thus the coefficient of $z^{k-1}$ in the degree-$k$ Taylor polynomial of $F_\mu(\lambda_0+\delta z)/(C\delta^k)$ satisfies the constraint in \eqref{eq:newpoly} in every subsequential limit (its imaginary part is multiplied by $-|C|\delta$ in the inequality). This proves the lower bound.
+
+For the converse take an optimal monic $Q$ with roots $z_1,\ldots,z_k$; existence follows from compactness of coefficient sublevel sets by Vandermonde evaluation. For the passive case $\alpha=0$, any root to the right of the imaginary axis can be projected to that axis: this cannot increase a factor's modulus on $K$ and leaves the imaginary root sum unchanged. At each target pole $\lambda_j=\lambda_0+\delta z_j$, a positive two-tap shaper with delay $\tau_j=\pi/\Im\lambda_j$ and mass $p_j$ at remaining time $\tau_j$ determined by $1-p_j=p_j e^{\Re\lambda_j\,\tau_j}$ has exact zero there. Convolve these $k$ measures. Their total duration is
+$k\tau-(\tau/\omega_0)\delta\sum_j\Im z_j+O(\delta^2)$, meeting the required deadline to first order. If the root-sum constraint is tight, add a common imaginary shift $O(\delta^2)$ to the physical poles $\lambda_j$ to attain the deadline exactly; the duration is strictly decreasing in that shift with a nonzero derivative. When it is strict the unshifted convolution is feasible for small $\delta$. This gives a sequence with loss $O(\delta^k)$, and the product of its responses is $C\delta^k Q(z)+o(\delta^k)$ uniformly on $K$, giving the matching upper bound. At fixed deadline and central symmetry average a minimizing monic polynomial with $(-1)^kQ(-z)$, making its second coefficient zero without increasing the maximum. The rotated Chebyshev polynomial is extremal on a line segment; Cauchy's formula and the monomial give the optimum on the disk.
+\end{proof}
+
+\paragraph{Calibrated uncertainty shape.}
+For a centered (passive) ellipse with semiaxes $A\ge B\ge0$ and $A>0$, let $c=(A+B)/2$ and $\rho=(A-B)/(A+B)$. At fixed deadline the factor in \eqref{eq:newpoly} is $c^k(1+\rho^k)$, independent of the orientation. After rotation, parametrize the ellipse by $z=c(w+\rho/w)$ for $|w|=1$. A scaled monic Chebyshev polynomial gives $c^k(w^k+\rho^k w^{-k})$ under this substitution (if $\rho=0$, use the monomial). For the lower bound evaluate any monic polynomial at $w_j=\exp(ij\pi/k)$ for $0\le j<2k$ and take the signed mean with signs $(-1)^j$: all lower powers vanish and the two $k$th powers contribute $c^k(1+\rho^k)$. The maximum principle applies to the filled ellipse with the segment case given by its boundary parametrization. Relative to keeping a repeated zero at the nominal pole, the ratio of leading losses is $(1+\rho)^k/(1+\rho^k)$. A frequency-only calibration can therefore justify a large improvement that disappears for comparable damping and frequency uncertainty. Exponential damping compensation of prescribed patterns is classical \cite{SinghM}; the statement here is the sharp reoptimized factor for a specified uncertainty region.
+
+\paragraph{One-sided uncertainty can forbid nominal recentering.}
+For $k=1$, $K=i[-2,-1]$ and $\sigma=0$, the root constraint in \eqref{eq:newpoly} gives $\mathcal T_1=2$: the minimizer is a zero at the nominal pole, since any root with nonnegative imaginary part is at distance at least $2$ from $-2i$. Without the deadline constraint the segment midpoint would give radius $1/2$ instead. The apparently more robust retuning requires a longer positive shaper.
+
+\paragraph{How much does shortening the deadline cost?}
+For frequency uncertainty only, write $K=i[-1,1]$. Rotating the variable to the real segment and taking the real part reduces \eqref{eq:newpoly} to the classical first Zolotarev polynomial problem with a lower bound $S=\max(0,\sigma\omega_0/\tau)$ on the sum of the roots \cite{Rack}. Indeed the best norm at a prescribed real second coefficient is even and convex in that coefficient by reflection and averaging. Thus below the nominal deadline it pays to use the smallest admissible positive root sum, while for $S=0$ the ordinary monic Chebyshev polynomial is feasible. At $k=2$ the explicit polynomial factor is
+\[
+ m_2(S)=
+ \begin{cases}
+ (1+S+S^2/4)/2,&0\le S\le2,\\
+ S,&S\ge2 .
+ \end{cases}
+\]
+To see this, center the range of $y^2-Sy$ on $[-1,1]$ using the constant term; its minimum moves from an interior point to the right endpoint at $S=2$. For $k\ge2$ the classical first branch \cite{Rack} is $m_k(S)=2^{1-k}(1+S/k)^k$ while $S/k\le\tan^2(\pi/(2k))$. The shifted monic Chebyshev polynomial of center $S/k$ and half-width $1+S/k$ retains at least $k$ alternating extrema in $[-1,1]$, whereas competitors with the same first two coefficients differ in degree at most $k-2$. The new use of this coefficient constraint is to express the actual loss from a shorter positive-shaper support, not to claim a new solution of the classical polynomial problem.
+
+\section{Precision-stage interpretation}
+With undamped frequency uncertainty and a fixed deadline, the binomial shaper has maximum residual $b^k$ whereas \eqref{eq:exact} gives a residual asymptotic to $2^{1-k}b^k$. For example the exact $k=2$ formulas at a hypothetical 100-Hz mode with $\pm5\%$ frequency uncertainty and a 10-ms shaper deadline give normalized residuals about $0.006156$ (binomial) and $0.003087$ (minimax). These are not measured displacement values. With a shorter deadline, \eqref{eq:shape} says how the leading price changes rather than promising the same benefit at any cycle time.
+
+Real piezoelectric scanning and precision motion experiments already use positive shaping \cite{Kang,Hamidi}. Those multiple-mode or discrete implementations do not verify an arbitrary-timing optimum. A fair comparison uses the same base command, single-mode ring-down calibration, time origin and normalized weights, reports clock and damping variation independently, and measures residual after \emph{both} commands have completed. Shaping a smooth base trajectory by nonnegative unit-mass weights preserves its range and derivative sup norms but adds the shaper duration to the command duration. Quantized times, finite tap widths, feedback, cross-axis coupling and actuator saturation can change the design problem. In the undamped model, a change of weights or tap times perturbs a band response by at most
+$\sum_j|\Delta w_j|+(\omega_0+\delta)\sum_j w_j|\Delta t_j|$ by the triangle inequality, so very deep cancellations are not a claim of error tolerance. A fixed clock grid missing any one of the nominal binomial tap times in $[0,k\tau]$ cannot maintain the $O(\delta^k)$ rate as $\delta\to0$: the Taylor and compactness argument would force the unique nominal binomial limit, which is not supported on that grid. A common finite-width smoothing pulse may also add delay. In any actual experiment, compare against independent vibration readings rather than treating model gains as measured.
+
+\paragraph{Acknowledgment.}
+OpenAI's GPT-6.2 Astra was used in the development of this research.
+
+\begin{thebibliography}{10}
+\bibitem{Singer} N. C. Singer and W. P. Seering, Preshaping Command Inputs to Reduce System Vibration, \emph{J. Dyn. Syst. Meas. Control} 112, 76--82 (1990). \href{https://doi.org/10.1115/1.2894142}{DOI}.
+\bibitem{Multi} W. E. Singhose, L. J. Porter, T. D. Tuttle, and N. C. Singer, Vibration Reduction Using Multi-Hump Input Shapers, \emph{J. Dyn. Syst. Meas. Control} 119, 320--326 (1997). \href{https://doi.org/10.1115/1.2801257}{DOI}.
+\bibitem{Dolph} C. L. Dolph, A Current Distribution for Broadside Arrays Which Optimizes the Relationship between Beam Width and Side-Lobe Level, \emph{Proc. IRE} 34, 335--348 (1946). \href{https://doi.org/10.1109/JRPROC.1946.225956}{DOI}.
+\bibitem{SinghM} T. Singh and M. Muenchhof, Closed-form minimax time-delay filters for underdamped systems, \emph{Optim. Control Appl. Methods} 28, 157--173 (2007). \href{https://doi.org/10.1002/oca.790}{DOI}.
+\bibitem{Fuchs} J.-J. Fuchs and B. Fuchs, Synthesis of Optimal Narrow Beam Low Sidelobe Linear Array with Constrained Length, \emph{Prog. Electromagn. Res. B} 25, 315--330 (2010). \href{https://doi.org/10.2528/PIERB10070607}{DOI}.
+\bibitem{Buffalo} T. Singh, Minimax Input Shaper Design Using Linear Programming, \emph{J. Dyn. Syst. Meas. Control} 130, 051010 (2008). \href{https://doi.org/10.1115/1.2963039}{DOI}.
+\bibitem{Logan} B. F. Logan, Extremal Problems for Positive-Definite Bandlimited Functions. III. The Maximum Number of Zeros in an Interval $[0,T]$, \emph{SIAM J. Math. Anal.} 14, 258--268 (1983). \href{https://doi.org/10.1137/0514024}{DOI}.
+\bibitem{Rack} H.-J. Rack and R. Vajda, Explicit algebraic solution of Zolotarev's First Problem for low-degree polynomials, \emph{J. Numer. Anal. Approx. Theory} 48, 175--201 (2019). \href{https://doi.org/10.33993/jnaat482-1173}{DOI}.
+\bibitem{Kang} B. B. Kang, Specified-duration shapers for suppressing residual vibrations, \emph{PLOS ONE} 17, e0276669 (2022). \href{https://doi.org/10.1371/journal.pone.0276669}{DOI}.
+\bibitem{Hamidi} Y. Al Hamidi and M. Rakotondrabe, Multi-Mode Vibration Suppression in MIMO Systems by Extending the Zero Placement Input Shaping Technique: Applications to a 3-DOF Piezoelectric Tube Actuator, \emph{Actuators} 5, 13 (2016). \href{https://doi.org/10.3390/act5020013}{DOI}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,183 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Loss-bandwidth and branch-count limits of positive Debye networks},pdfauthor={Evyavan Choudhary}}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\sech}{\operatorname{sech}}
+\title{\vspace{-1.3em}Loss-bandwidth and branch-count limits\\ of positive Debye networks}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a passive bank of series-RC branches in parallel, we maximize the least loss capacitance across a logarithmic frequency band, with fixed total relaxation capacitance. Without a branch cap, the optimum and its dual certificate are unique and finitely supported. We determine the first four exact optimizer regimes, beginning with a single branch and then symmetric splits. For half log-bandwidth \(L\), the unrestricted optimum approaches the area ceiling \(\pi/(2L)\) in normalized units up to order \(L^{-2}\). An explicit finite-branch bound obtained from Poisson smoothing and finite Blaschke products shows that an allowed absolute deficit \(A/L^2\) with \(A>\pi^2/4\) costs asymptotically \((2/\pi^2)L\log L\) branches; an endpoint-corrected lattice attains that coefficient. Approaching only the leading ceiling is possible precisely when the available branch count is superlinear in \(L\). The result concerns loss capacitance, equivalently energy per cycle under fixed terminal RMS voltage, not loss tangent or the measured performance of a fabricated dielectric.
+\end{abstract}
+
+\section{Model and prior scope}
+Connect positive series-\(R_i C_i\) branches in parallel, with relaxation times \(\tau_i=R_i C_i\), optionally alongside a lossless direct capacitance \(C_\infty\). For angular frequency \(\omega>0\) with the \(e^{i\omega t}\) convention,
+\[
+ Y(i\omega)=i\omega C_\infty+\sum_i\frac{i\omega C_i}{1+i\omega\tau_i},
+ \qquad
+ C_{\rm loss}(\omega)=\frac{\Re Y(i\omega)}{\omega}
+   =\sum_i C_i\frac{\omega\tau_i}{1+(\omega\tau_i)^2}.
+ \tag{1}\label{physical}
+\]
+The constraint \(\Delta C=\sum_i C_i>0\) fixes the change from static to high-frequency storage capacitance. A fixed terminal RMS voltage \(V\) gives mean resistor power \(\omega V^2 C_{\rm loss}(\omega)\); the dissipated energy per cycle is \(2\pi V^2 C_{\rm loss}(\omega)\). Thus our objective fixes neither broadband power nor the loss tangent \(C_{\rm loss}/(\Im Y/\omega)\).
+
+Write \(\omega=\omega_0e^t\) with \(\omega_0>0\), and set \(s_i=\log(1/(\omega_0\tau_i))\), \(w_i=C_i/\Delta C\), \(K(t)=\sech t\). Then \(C_{\rm loss}=(\Delta C/2)f_\mu\), where \(\mu=\sum_i w_i\delta_{s_i}\) is a probability measure and
+\[
+ f_\mu(t)=\int_{\mathbb R}K(t-s)\,d\mu(s),\qquad
+ I_L=[-L,L],\quad L>0,\qquad
+ m(L,p)=\sup_{\#\operatorname{supp}\mu\le p}\ \min_{I_L} f_\mu .
+ \tag{2}\label{design}
+\]
+Any finitely supported probability measure in this normalization is realizable with ideal positive branches: \(C_i=\Delta C\,w_i\) and \(R_i=\tau_i/C_i\). Let \(m(L)\) denote the problem over all probability measures. Moving any center outside \(I_L\) to its closest endpoint improves the potential pointwise on \(I_L\), since \(K\) is strictly decreasing in distance. Thus we may restrict centers to \(I_L\), including when bounding finite designs. For a fixed \(p\) the supremum is attained by compactness of the positions and weight simplex.
+
+Cole and Cole already formulate distributed Debye response~\cite{CC}. Dias~\cite[Eq.~(2), Table~I]{Dias} gives this log-frequency convolution and its transform, and the zero-frequency dispersion sum rule already fixes the loss area~\cite[Eq.~(21)]{GS}. Djordjevi\'c et al.~\cite[Sec.~III, Eqs.~(3)--(7)]{DS} use uniform log-rate spectra and logarithmically spaced poles for approximately flat dielectric loss, including the interior plateau and examples of ripple at about one term per decade; related geometrically spaced constant-argument synthesis and loss-tangent fitting are given by Morrison~\cite{Morrison} and Engin et al.~\cite{Engin}, respectively. A continuous weighted maximin potential is the classical polarization formulation~\cite[Sec.~1]{RSV}. The questions here are the exact positive optimizer for a finite band and the branch count cost of reaching the area ceiling, not the hyperbolic-secant kernel, loss-area identity, or use of a log-rate lattice.
+
+\section{Uniqueness and the first four exact regimes}
+For probability measures \(\mu,\nu\) on \(I_L\), the symmetric kernel and the minimax theorem~\cite{Sion} give a saddle point with
+\[
+ m(L)=\max_\mu \min_{t\in I_L} f_\mu(t)
+     =\min_\nu \max_{s\in I_L} f_\nu(s).
+ \tag{3}\label{dual}
+\]
+Indeed the payoff \(\iint K(t-s)\,d\mu(s)d\nu(t)\) is continuous and affine in both probability measures on compact weakly topologized sets. At any pair of optima, \(f_\mu\ge m(L)\), \(f_\nu\le m(L)\) on the whole interval, with equality respectively on the support of \(\nu\) and the support of \(\mu\).
+
+\begin{theorem}\label{th:struct}
+For every \(L>0\) the primal and dual measures in \eqref{dual} are each unique, symmetric, and have finite support. If \(p\) and \(q\) are their respective support sizes, then \(p\le q\le p+1\). The primal support is strictly inside \(I_L\); the dual support contains both endpoints.
+\end{theorem}
+\begin{proof}
+For a measure on \(I_L\), its potential is analytic in the strip \(|\Im t|<\pi/2\) and tends to zero as \(t\to\pm\infty\) on the real axis. The positive game value and analyticity make both contact sets finite; each opposite support is contained in the relevant contact set. In addition, \(m(L)<1\): the dual average of the two endpoint kernels has maximum strictly below one by compactness and because no point is both endpoints. Thus no optimal dual is a single atom, whose maximum would be one. For any optimal dual, its potential has positive derivative at \(-L\) and negative derivative at \(L\), as \(K'(u)\) has opposite sign to \(u\) when \(u\ne0\). Hence all dual maxima and all primal support sites are interior.
+
+In the coordinates \(X=e^{2t}\) and \(Z=e^{2s}\), \(K(t-s)=2\sqrt{XZ}/(X+Z)\). A potential with \(k\) atoms has form \(\sqrt X\,P(X)/Q(X)\) where \(\deg P\le k-1\) and \(Q(X)=\prod_{j=1}^k (X+Z_j)\). At a level \(m=m(L)>0\) its contact polynomial \(XP(X)^2-m^2Q(X)^2\) has degree \(2k\), with leading coefficient \(-m^2\). Equality with the level on the positive interval is equivalent to a zero, with multiplicity at least two for any interior minimum or maximum. The dual potential therefore has at most \(q\) maxima; the primal potential has at most \(p+1\) minima, even counting both endpoints as simple contacts. This proves the two support bounds.
+
+Fix an optimal dual. All optimal primals live on the same set of at most \(q\) dual maxima, and their difference vanishes in the payoff evaluated at the \(q\) distinct dual support points. After removing the positive square-root factors, this is a Cauchy matrix of full column rank, by the Cauchy determinant formula (or the degree bound on its numerator). Thus the primal is unique. Fixing that primal, the difference of any two optimal dual potentials has at most \(p+1\) possible poles in the rational coordinate, since all duals live on the same primal contact set. Its numerator after removing \(\sqrt X\) has degree at most \(p\). It vanishes to order at least two at each of the \(p\) primal sites since both dual potentials are stationary and equal to \(m\) there. This forces zero numerator and all zero residues, so the dual is unique. Reflection symmetry now holds by uniqueness. If the dual used neither endpoint, all \(q\ge p\) dual support points would give double interior minima for the primal. If \(q>p\) this is impossible by degree; if \(q=p\) the contact polynomial is a negative constant times a product of squared factors. It would then be negative where the primal is strictly above the level, a contradiction. By symmetry the two endpoint atoms are both present.
+\end{proof}
+
+\paragraph{Exact low-bandwidth phases.}
+Let \(C_L=\cosh L\), and let \(\sigma_b\) be the equally weighted pair at \(\pm\operatorname{arcosh}b\) for \(b\ge1\) (coincident at \(0\) if \(b=1\)). Its potential written in \(x=\cosh t\) is \(b x/(x^2+b^2-1)\), while the center atom has potential \(1/x\). The first four regimes are as follows; formulas agree at shared endpoints by interpreting a zero weight as absent.
+\begin{enumerate}
+\item For \(1<C_L\le\sqrt2\), the primal is \(\delta_0\), the dual is \(\sigma_{C_L}\), and \(m=1/C_L\).
+\item For \(\sqrt2\le C_L\le2\), put \(b=\sqrt{C_L^2-1}\). The primal is \(\sigma_b\), the dual is \(\sigma_{C_L}\), and \(m=C_L/(2b)\).
+\item For \(2\le C_L\le3\), put \(b=\sqrt{C_L+1}\). The primal is \(\sigma_b\), and the dual has center mass \((C_L-2)/(2(C_L-1))\) with the remainder on \(\sigma_{C_L}\). Here \(m=1/b\).
+\item For \(3\le C_L\le2+\sqrt5\), put \(b=C_L-1\). The primal has center mass \(C_L(C_L-3)/((3C_L-1)(C_L-2))\) with the remainder on \(\sigma_b\). The dual has center mass \((C_L-1)/(3C_L-1)\) with the remainder on \(\sigma_{C_L}\), and \(m=(C_L+1)/(3C_L-1)\).
+\end{enumerate}
+These are certified without assuming an a priori bound on the number of branches. For I--II, the dual is maximized at \(x=\max(1,\sqrt{C_L^2-1})\), and the primal minimum occurs at \(x=C_L\) (also at \(1\) on the II--III boundary). This follows by differentiation of the pair potential and comparison of its two endpoint values. In III the primal equalizes its two endpoint values in \(x\), and the dual difference \(m-f_\nu\) has numerator
+\[
+ m(x-b)^2\bigl(x-(C_L-2)b/2\bigr)
+\]
+over \(x(x^2+C_L^2-1)\); the final factor is nonnegative for \(x\ge1\) when \(C_L\le3\). In IV the dual difference has numerator \(m(x-1)(x-b)^2\) over the same positive denominator. The primal difference \(m-f_\mu\) has numerator \(m(x-1)(x-C_L)(x-C_L(C_L-3)/(C_L+1))\) over \(x(x^2+b^2-1)\), nonpositive on \([1,C_L]\) precisely when the last root is at most one, giving the stated upper endpoint. These inequalities verify \eqref{dual} with matching values. No explicit phase diagram is asserted beyond the fourth regime.
+
+\section{Finite-band area bounds}
+The area \(\int_{\mathbb R}f_\mu(t)\,dt=\pi\) follows by integrating each translate of \(K\). In physical units it gives \(\int_0^\infty C_{\rm loss}(\omega)\,d\omega/\omega=\pi\Delta C/2\), the usual sum rule here. A stronger pair of finite-band bounds is
+\[
+             \frac{\pi}{2L+\pi}\ \le\ m(L)\ \le\ \frac{\pi}{2L+2}.
+ \tag{4}\label{area}
+\]
+For the upper bound, if \(\mu\) is supported on \(I_L\), then for \(v\ge0\),
+\(f_\mu(L+v)\ge e^{-v}f_\mu(L)\), since \(K(z+v)/K(z)\ge e^{-v}\) for \(z\ge0\). The left tail has the same bound. Thus the out-of-band area is at least twice the in-band floor, proving the upper inequality. For the lower bound, start with unnormalized Lebesgue measure on \(I_L\). At either band edge, add mass \(\pi/2\). For every \(z\ge0\),
+\[
+        \int_0^\infty K(z+v)\,dv\le K(z)\int_0^\infty K(v)\,dv
+          =(\pi/2)K(z),
+\]
+since \(\cosh(z+v)\ge\cosh z\cosh v\). Hence these endpoint atoms replace at least the two tails omitted from uniform measure on the whole line, supplying a potential at least \(\pi\) on the band before normalization. The normalized support is allowed in \eqref{dual}, and Theorem~\ref{th:struct} relates its benchmark to an attained finite design. Bound \eqref{area} establishes the order \(L^{-2}\) of the absolute area deficit but not its exact boundary constant.
+
+\section{How many physical branches are needed?}
+\begin{theorem}\label{th:count}
+For every \(L>0\) and integer \(p\ge1\),
+\[
+       m(L,p)\ \le\ \frac{\pi}{2L}\tanh\!\left(\frac{\pi^2p}{4L}\right).
+ \tag{5}\label{tanh}
+\]
+Consequently \(m(L,p(L))/(\pi/(2L))\to1\) as \(L\to\infty\) if and only if \(p(L)/L\to\infty\). For a fixed \(A>\pi^2/4\), let \(N_A(L)\) be the least branch count guaranteeing \(m(L,p)\ge\pi/(2L)-A/L^2\). Then
+\[
+             N_A(L)=\frac{2}{\pi^2}L\log L+O_A(L).
+ \tag{6}\label{sharpcount}
+\]
+For every fixed \(A>0\) the same lower bound with an additive \(-O_A(L)\) holds whenever that tolerance is feasible; \eqref{area} rules it out for large \(L\) if \(A<\pi/2\).
+\end{theorem}
+
+\paragraph{Upper bound on a finite-branch floor.}
+Periodize the potential on the log band of length \(2L\), and set
+\[
+ F(\theta)=\frac{2L}{\pi}\sum_{j\in\mathbb Z}
+       f_\mu\!\left(\frac{L\theta}{\pi}+2Lj\right),\quad
+ \alpha=\frac{\pi^2}{2L},\quad r=e^{-\alpha}.
+\]
+The series converges locally uniformly by exponential decay for finitely many centers. The mean of \(F\) is one. Let \(\widetilde\mu\) be the pushforward of \(\mu\) to the unit circle under \(\zeta=e^{i\pi s/L}\). With Fourier coefficients normalized by \(1/(2\pi)\) on the circle, the \(k\)th coefficient of \(F\) is \(\sech(\alpha k)\widehat{\widetilde\mu}(k)\). Indeed the line transform in the convention \(\int K(t)e^{-i\xi t}\,dt\) is \(\pi\sech(\pi\xi/2)\) by the Euler beta integral, followed by periodization at frequency \(\pi k/L\). All terms of the periodization are positive, so
+\[
+         c:=\frac{2L}{\pi}\min_{I_L} f_\mu\ \le\ \min_\theta F(\theta).
+\]
+For the unit-circle Poisson kernel \(P_\rho\) of radius \(\rho\), use convolution normalized so that \(P_\rho\) has mean one. The identity
+\((1+r^{2|k|})\sech(\alpha k)/2=r^{|k|}\) gives
+\[
+         P_r*\widetilde\mu=\frac{F+P_{r^2}*F}{2}\ \ge\ c .
+ \tag{7}\label{poisson}
+\]
+Thus the harmonic extension at radius \(r\) of the atomic probability measure also has lower bound \(c\). Positivity in this conversion is essential.
+
+Let \(\widetilde\mu=\sum_\ell w_\ell\delta_{\zeta_\ell}\) after combining coincident images of the centers; there are at most \(p\) distinct atoms. The function
+\[
+ H(z)=\sum_\ell w_\ell\frac{\zeta_\ell+z}{\zeta_\ell-z},
+ \qquad S(z)=\frac{H(z)-1}{H(z)+1}
+\]
+has \(\Re H(re^{i\theta})=P_r*\widetilde\mu(\theta)\). The quotient \(S\) is a finite Blaschke product of degree \(k_0\le p\) with \(S(0)=0\). To see this, \(H\) is positive real in the disk in the sense \(\Re H>0\), and is purely imaginary on the circle away from its finitely many poles, where \(S\) has removable points of modulus one. The rational function \(S\) therefore has modulus one on the circle. Removing its interior zero factors leaves a zero-free analytic function and reciprocal, both with boundary modulus one; the maximum principle makes the remainder a unimodular constant. Clearing denominators in \(H\) bounds the degree by the number of atoms. Moreover \(k_0\ge1\), since \(H\) has genuine poles and \(S(0)=0\).
+
+For \(\xi=-r^p\), the disk automorphism \((S-\xi)/(1-\bar\xi S)\) is a finite Blaschke product of the same degree (by the argument principle) and its value at zero has modulus \(r^p\). Thus the product of the moduli of its \(k_0\) zeros is \(r^p\). At least one zero has modulus at most \(r^{p/k_0}\le r\); there \(S=\xi\) and \(\Re H=(1-r^p)/(1+r^p)\). The harmonic minimum principle with \eqref{poisson} yields \(c\le(1-r^p)/(1+r^p)\). Substitution of \(r=e^{-\alpha}\) proves \eqref{tanh}. The argument is analytic for real frequency parameters and requires no grid assumption on the branch positions.
+
+\paragraph{A matching construction for the count coefficient.}
+Take \(N\) equally spaced midpoint centers \(s_j=-L+(j+1/2)h\) (\(0\le j<N\), \(h=2L/N\)), each with unnormalized mass \(h\). The infinite midpoint lattice satisfies, uniformly in \(t\), by Poisson summation and the same transform of \(K\),
+\[
+ h\sum_{j\in\mathbb Z}K(t-s_j)=\pi+O(e^{-\pi^2/h})\qquad (0<h\le1).
+ \tag{8}\label{grid}
+\]
+Indeed the nonzero harmonics have amplitudes \(\pi\sech(\pi^2|k|/h)\), whose sum is bounded by the stated geometric tail. At each endpoint add mass
+\(b_h=h\sum_{j\ge0}K((j+1/2)h)=\pi/2+O(e^{-\pi^2/h})\), the last equality from evaluating \eqref{grid} at an endpoint. For \(t\in I_L\) this replaces at least the entire omitted tail on that side: each center at distance \(v\) beyond the endpoint contributes no more than \(K(v)\) times the kernel from the endpoint, by \(K(z+v)\le K(z)K(v)\) for \(z\ge0\). Normalizing the \(N+2\) positive masses by \(2L+2b_h\), the attained floor is at least
+\[
+       \frac{\pi-O(e^{-\pi^2/h})}{2L+\pi+O(e^{-\pi^2/h})}.
+ \tag{9}\label{gridlower}
+\]
+
+If \(p(L)/L\to\infty\), take \(N=p(L)-2\) and \eqref{gridlower} gives the full leading coefficient. Conversely \eqref{tanh} is bounded away from the full coefficient on any subsequence with bounded \(p(L)/L\). For a deficit at most \(A/L^2\), \eqref{tanh} requires \(2r^p/(1+r^p)\le2A/(\pi L)\), and hence \(p\ge(2/\pi^2)L\log L-O_A(L)\). To get the matching upper bound for \(A>\pi^2/4\), take \(N=\lceil(2/\pi^2)L(\log L+c_A)\rceil\). The deficit in \eqref{gridlower} is at most \((\pi^2/4+O(e^{-c_A})+o(1))/L^2\), so a suitable constant \(c_A\) suffices. Finally \eqref{area} supplies the impossibility for \(A<\pi/2\). The exact second-order deficit constant, and the least order for tolerance between these two constants, are not determined here. In particular the construction is not an upper bound on the number of branches in the unique exact optimizer.
+
+\paragraph{Scope of the degree result.}
+The coordinate in the finiteness proof also puts the loss in a Stieltjes rational form \(\sqrt X\,R(X)\) with positive residues. Classical Zolotarev approximation treats related two-sided relative flatness on long positive intervals \cite[Sec.~3]{NF}, but it does not fix the total relaxation capacitance: in our variables the sum of the residues divided by twice the corresponding square-root pole parameters is prescribed. Equation \eqref{sharpcount} concerns a one-sided floor near the physical area ceiling under that mass normalization, not a general rational approximation degree estimate. The phase breakpoints refer to the ideal log-band ratio \(\omega_{\max}/\omega_{\min}=\exp(2L)\). None of the results imposes component tolerances, DC leakage, parasitic inductance, a thermal model, or an actual dielectric mixture. A constant loss capacitance at fixed applied voltage is a constant energy per cycle, not constant mean power as frequency varies.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begingroup\raggedright\small
+\begin{thebibliography}{12}
+\bibitem{CC}
+K. S. Cole and R. H. Cole, \emph{Dispersion and absorption in dielectrics I. Alternating current characteristics}, J. Chem. Phys. 9 (1941), 341--351.
+\href{https://doi.org/10.1063/1.1750906}{doi:10.1063/1.1750906}.
+\bibitem{Dias}
+C. J. Dias, \emph{A Kramers--Kronig integral relation turned into a simple convolution operation and its application to dielectric measurements}, Appl. Phys. Lett. 103 (2013), 222903.
+\href{https://doi.org/10.1063/1.4834315}{doi:10.1063/1.4834315}.
+\bibitem{GS}
+M. Gustafsson and D. Sj\"oberg, \emph{Sum rules and physical bounds on passive metamaterials}, New J. Phys. 12 (2010), 043046.
+\href{https://doi.org/10.1088/1367-2630/12/4/043046}{doi:10.1088/1367-2630/12/4/043046}.
+\bibitem{DS}
+A. R. Djordjevi\'c, R. M. Bilji\'c, V. D. Likar-Smiljani\'c, and T. K. Sarkar, \emph{Wideband frequency-domain characterization of FR-4 and time-domain causality}, IEEE Trans. Electromagn. Compat. 43 (2001), 662--667.
+\href{https://doi.org/10.1109/15.974647}{doi:10.1109/15.974647}.
+\bibitem{Morrison}
+R. Morrison, \emph{RC constant-argument driving-point admittances}, IRE Trans. Circuit Theory 6 (1959), 310--317.
+\href{https://doi.org/10.1109/TCT.1959.1086554}{doi:10.1109/TCT.1959.1086554}.
+\bibitem{Engin}
+A. E. Engin, I. Ndip, K.-D. Lang, and J. Aguirre, \emph{Closed-form multipole Debye model for time-domain modeling of lossy dielectrics}, IEEE Trans. Electromagn. Compat. 61 (2019), 966--968.
+\href{https://doi.org/10.1109/TEMC.2018.2838522}{doi:10.1109/TEMC.2018.2838522}.
+\bibitem{RSV}
+A. Reznikov, E. B. Saff, and O. V. Vlasiuk, \emph{A minimum principle for potentials with application to Chebyshev constants}, Potential Anal. 47 (2017), 235--244.
+\href{https://doi.org/10.1007/s11118-017-9618-x}{doi:10.1007/s11118-017-9618-x}.
+\bibitem{Sion}
+M. Sion, \emph{On general minimax theorems}, Pacific J. Math. 8 (1958), 171--176.
+\href{https://doi.org/10.2140/pjm.1958.8.171}{doi:10.2140/pjm.1958.8.171}.
+\bibitem{NF}
+Y. Nakatsukasa and R. W. Freund, \emph{Computing fundamental matrix decompositions accurately via the matrix sign function in two iterations: The power of Zolotarev's functions}, SIAM Rev. 58 (2016), 461--493.
+\href{https://doi.org/10.1137/140990334}{doi:10.1137/140990334}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

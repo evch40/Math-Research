@@ -1,0 +1,201 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.84in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The exact broadband matching limit for a conductance interval},pdfauthor={Evyavan Choudhary}}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Disk}{\mathbb D}
+\newcommand{\Half}{\mathbb C_+}
+\title{\vspace{-1.3em}The exact broadband matching limit\\ for a conductance interval}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the largest total bandwidth on which one finite lossless reciprocal two-port can match all parallel RC loads with a prescribed common capacitance and a conductance in a fixed interval. The tolerance defines an intersection of two disks in normalized reverse reflection coordinates. The exact bandwidth supremum is proportional to the inward normal derivative at the outer boundary of the harmonic function that is one on this lens and zero on the unit circle. Every smaller bandwidth is achievable on any prescribed finite union of closed bands of that size, with the same two-port for every load state; the supremum is not attained at finite order. The proof combines a superharmonic bound, an inverse annulus map, and finite rational positive-real synthesis. We give a sharp logarithmic law near the pointwise mismatch floor, including an additive constant missed by the enclosing-disk bound, and relate the result to known first-order load-uncertainty theory.
+\end{abstract}
+\section{Setting and result}
+A fixed finite passive, lossless, reciprocal lumped two-port connects a real source resistance \(R_s>0\) to a load with admittance \(G+Cs\), where \(C>0\) is fixed and \(G\in[G_-,G_+]\) with \(0<G_-\le G_+<\infty\). Ideal inductors, capacitors and transformers are allowed; the network is not retuned with \(G\). The source-side amplitude reflection \(\Gamma_G\) is measured relative to \(R_s\). For \(0\le r<1\) the requirement is \(|\Gamma_G(i\omega)|\le r\) for every \(G\) in the interval and every \(\omega\) in a bounded finite union \(E\) of closed bands in \([0,\infty)\). Write \(B=|E|\) for total \emph{angular} bandwidth, not the distance between the outermost band edges. Natural logarithms are used. Define
+\[
+ G_0=\sqrt{G_-G_+},\qquad
+ d=\frac{\sqrt{G_+}-\sqrt{G_-}}{\sqrt{G_+}+\sqrt{G_-}},\qquad
+ K_{r,d}=\left\{z\in\Disk:\left|\frac{z-d}{1-dz}\right|\le r,\ 
+                                   \left|\frac{z+d}{1+dz}\right|\le r\right\}.
+ \tag{1}\label{lens}
+\]
+For \(d<r<1\), let \(U\) be the harmonic function on \(\Disk\setminus K_{r,d}\) with inner boundary value \(1\) and outer boundary value \(0\). Extend it by \(1\) inside \(K_{r,d}\), and set
+\[
+ D(r,d)=\lim_{x\uparrow1}\frac{U(x)}{1-x}=-\partial_xU(1)>0.
+ \tag{2}\label{D}
+\]
+This is a local normal derivative, not the total annular capacity. The outer boundary is a circle disjoint from the lens, so the derivative exists.
+
+\begin{theorem}\label{th:main}
+For \(d<r<1\), the exact supremum of positive bandwidth in the stated network class is
+\[
+ B_*(r,d)=\frac{\pi G_0}{C}\,D(r,d).
+ \tag{3}\label{B}
+\]
+Every prescribed finite union of closed bands with \(0<B<B_*(r,d)\) is feasible, and no finite network attains equality. For \(r\le d\) no positive-length band is feasible. For a known conductance (\(d=0\)), \(D(r,0)=1/\log(1/r)\), giving the usual parallel-RC bound. For \(d>0\), \(B_*(r,d)<\pi G_0/[C\log(1/q)]\), where \(q=\sqrt{(r^2-d^2)/(1-r^2d^2)}\) is the radius of the smallest centered disk containing the lens.
+\end{theorem}
+
+\paragraph{Prior and scope.}
+Bode--Fano and Youla~\cite{Fano,Youla} treat broadband matching of a specified termination; Darlington~\cite{Darlington} supplies singly terminated synthesis. Kurokawa~\cite{Kurokawa} gives the power-wave framework, and Helton~\cite{Helton}, Secs.~4 and 6, formulates matching using the hyperbolic metric. Cuthbert~\cite[Secs.~5.4, 5.6.3 and App.~A.2.3]{Cuthbert} studies one network for alternate terminations and single-frequency circular constraints. Nadarloo et al.~\cite[Prop.~1 and Sec.~X]{Nadarloo} give related pointwise mismatch geometry and distinguish it from bandwidth limits. Koo and Sobral~\cite{Koo} study the effect of load/source changes on choosing reflection zeros; multiport bounds for simultaneously connected loads~\cite{NH} concern a different network. The preceding paper~\cite{Previous} already establishes the same positive-real reduction for joint conductance/capacitance variations, the general first-order uncertainty penalty, and a strict gap from the tightest separate single-load bound at finite nonzero uncertainty. The present result gives an exact finite-uncertainty capacity and matching approach when only conductance varies. It does not extend that exact result to an uncertain capacitor.
+
+\section{From power waves to one fixed lens}
+Let \(Y(s)\) be the real-rational positive-real admittance looking into the matching network from the load port with its other port terminated in \(R_s\), excluding the load capacitor. Put \(W(s)=Y(s)+Cs\) and \(z(s)=(W(s)-G_0)/(W(s)+G_0)\). Incorporate the shunt capacitor into the lossless network, and use real power-wave references \(R_s\) and \(1/G\). The change of reference with \(G\) is analytical, not retuning. A unitary two-port scattering matrix has equal diagonal magnitudes, so the magnitude of forward reflection equals that of the reverse port reflection with the source terminated:
+\[
+ |\Gamma_G(i\omega)|=\left|\frac{W(i\omega)-G}{W(i\omega)+G}\right|,\qquad
+ 1-|\Gamma_G(i\omega)|^2=\frac{4G\,\Re Y(i\omega)}
+                                     {|W(i\omega)+G|^2}.
+ \tag{4}\label{waves}
+\]
+The second quantity is the fraction of available source power dissipated in the load conductance, because the network is lossless. Axis poles are treated by the bounded rational reflection's limits. A purely reflecting or disconnected network cannot meet \(r<1\) on any band.
+
+For fixed \(W\), the condition in \eqref{waves} is
+\[
+ (1-r^2)\bigl(|W|^2+G^2\bigr)-2(1+r^2)G\Re W\le0.
+ \tag{5}\label{convexg}
+\]
+The left side is convex in \(G\), so the two endpoint constraints are necessary and sufficient for the entire interval. Their Cayley images are exactly \eqref{lens}. Expanding those disk inequalities gives
+\[
+ (1-r^2d^2)|z|^2+2d(1-r^2)|\Re z|\le r^2-d^2 .
+ \tag{6}\label{cart}
+\]
+Thus \(r=d\) requires \(z=0\), and \(r<d\) is impossible even pointwise. At \(r=d\), rationality rules out \(z=0\) on an interval, because \(z(+\infty)=1\). The fixed-\(C\) assumption is what makes this lens the same at every frequency.
+
+Conversely, the network class realizes every nonzero real-rational positive-real \(Y\) by reciprocal Darlington synthesis of \(1/Y\), with the sole real termination at the source port \cite[Part II]{Darlington}. An ideal transformer permits the prescribed \(R_s\). In particular no resistor internal to the matching two-port is used. Below, rational approximation produces a strictly positive-real admittance bounded on the imaginary axis; the known load capacitor remains outside this synthesis.
+
+\section{Converse and finite-network approach}
+\paragraph{Converse.}
+A rational positive-real admittance has \(Y(s)=C_Ns+O(1)\) at infinity with \(C_N\ge0\). A real leading term of degree at least two would have negative real part on some ray of \(\Half=\{\Re s>0\}\), and degree one has nonnegative coefficient on the positive real axis. Hence \(C_{\rm e}=C+C_N\ge C\) and
+\[
+ z(x)=1-\frac{2G_0}{C_{\rm e}x}+O(x^{-2})\qquad (x\to+\infty).
+ \tag{7}\label{infty}
+\]
+The extended condenser potential \(U\) is bounded and superharmonic in \(\Disk\). For example its distributional Laplacian is nonpositive: the derivative goes from zero inside the lens to a nonpositive derivative directed outward into the harmonic region. Equivalently it is the Green potential of the positive equilibrium charge of the lens. Composition with the holomorphic disk map \(z\) preserves superharmonicity. The half-plane Poisson minorant therefore gives
+\[
+ U(z(x))\ge\frac1\pi\int_{\mathbb R}\frac{x}{x^2+t^2}U(z(it))\,dt
+          \ge\frac1\pi\int_{E\cup(-E)}\frac{x}{x^2+t^2}\,dt .
+ \tag{8}\label{Poisson}
+\]
+The boundary values exist by rationality and continuity; the first inequality is the bounded superharmonic Poisson inequality, obtained also by conformally mapping the disk mean inequality to \(\Half\). Multiplying by \(x\) and passing to infinity yields \(2G_0D/C_{\rm e}\ge 2B/\pi\) by \eqref{D}--\eqref{infty}. Equality for a finite network with a positive band is impossible: by Fatou in the first inequality it would force \(U(z(it))=0\) off the symmetric band almost everywhere. This forces \(|z(it)|=1\) there. On an interval in its complement, real rationality gives \(z(it)z(-it)=1\), hence identically as rational functions, contradicting \(z(it)\in K_{r,d}\Subset\Disk\) in-band.
+
+For the other comparisons, the centered disk \(|z|\le h\) has derivative \(1/\log(1/h)\). The lens lies inside \(|z|\le q\) by \eqref{cart}, and for \(d>0\) it is strictly smaller away from the imaginary tips. The maximum principle and Hopf's boundary lemma show a strictly smaller derivative at \(1\) than for this disk. In contrast, at \(d=0\) the lens is the disk of radius \(r\). These give the rest of the asserted upper statements.
+
+\paragraph{Dependence on tolerance.}
+For fixed \(d\), \(D(r,d)\) is strictly increasing and continuous on \(d<r<1\). Strictness follows by comparing potentials for strictly nested lenses and applying Hopf at \(1\). For continuity, the radii of the star-shaped lenses in \eqref{cart} depend continuously on \((r,\theta)\), uniformly in angle locally in \(r\). A nearby lens is therefore squeezed between dilations \(tK_{r,d}\) with \(t\) tending to \(1\) from either side. For \(t<1\), on \(t\Disk\setminus tK_{r,d}\) the potential for \(tK_{r,d}\) relative to \(\Disk\) is at least \(U(z/t)\), by boundary comparison on \(|z|=t\) and on the lens. For \(t>1\) it is at most \(U(z/t)\) on \(\Disk\setminus tK_{r,d}\), now by comparison on \(|z|=1\). This gives convergence of potentials on compact subsets of a fixed outer annulus by interior harmonic estimates. On that annulus the differences vanish at the outer circle; comparison with a constant times \(\log(1/|z|)\) carries convergence on an inner concentric circle to convergence of derivatives at \(1\). As \(r\downarrow d\), \(q\downarrow0\) makes \(D\to0\); as \(r\uparrow1\), the lenses eventually contain any smaller concentric disk, so \(D\to\infty\). Thus for any positive \(B\) there is a unique limiting tolerance given implicitly by \eqref{B}.
+
+\paragraph{Construction in the positive-real class.}
+Let \(B<B_*(r,d)\). By continuity choose \(d<r'<r\) and enlarge the bands slightly so that their original closed union lies in the interior of the enlarged \emph{symmetric} union \(J'\). Its positive-side length \(B'=|J'|/2\) can be chosen with \(B'<\pi G_0D(r',d)/C\). For \(K'=K_{r',d}\), let \(\Phi:\Disk\setminus K'\to\{e^{-\ell}<|w|<1\}\) be the conformal annulus map taking outer to outer, normalized by \(\Phi(1)=1\). The two boundaries are disjoint Jordan curves, so the map and inverse have continuous boundary extensions. Schwarz reflection gives analytic extension across the outer circle near \(1\). Conjugation leaves the normalized map unchanged by uniqueness up to rotation, and
+\[
+ U_{K'}(z)=-\ell^{-1}\log|\Phi(z)|,\qquad
+ F(\zeta)=\Phi^{-1}(e^{-\ell\zeta}),\quad
+ F(0)=1,\quad F'(0)=-1/D(r',d).
+ \tag{9}\label{annulus}
+\]
+Here \(0<\Re\zeta<1\) maps to the exterior of \(K'\) inside the disk, and \(\Re\zeta=1\) maps to its inner boundary. The derivative follows by differentiating \(U_{K'}(F(u))=u\) for real \(u\downarrow0\).
+
+Define
+\[
+ H(s)=\frac1\pi\int_{J'}\frac{dt}{s-it},\qquad
+ z_{\rm a}(s)=F(H(s)),\qquad W_{\rm a}(s)=G_0\,\frac{1+z_{\rm a}(s)}{1-z_{\rm a}(s)} .
+ \tag{10}\label{construction}
+\]
+The real part of \(H\) is the Poisson lift of the indicator of \(J'\), between zero and one on \(\Half\), with value one on the interior boundary bands. The integral has continuous boundary values away from the band endpoints (equivalently use its logarithmic expression). Hence \(z_{\rm a}(i\omega)\in\partial K'\) on all of the original closed bands. Since \(H(s)=2B'/(\pi s)+O(s^{-3})\) by symmetry, \eqref{annulus} gives a real-symmetric positive-real \(W_{\rm a}\) with high-frequency slope
+\[
+   \lim_{x\to+\infty}\frac{W_{\rm a}(x)}{x}
+       =\frac{\pi G_0D(r',d)}{B'}>C.
+\]
+The half-plane Herglotz representation splits a positive-real function into its nonnegative linear term at infinity and a positive-real remainder \cite{BLG}. Thus \(Y_{\rm a}=W_{\rm a}-Cs\) is positive real. The subtraction is physically valid because of the slope inequality, not merely because two functions are positive real.
+
+\paragraph{Finite rational realization on closed bands.}
+To obtain finite order, use the disk coordinate \(w=(s-s_0)/(s+s_0)\) with real \(s_0>0\). Then \(v(w)=Y_{\rm a}(s_0(1+w)/(1-w))\) has nonnegative real part in the disk and real Taylor coefficients. It extends continuously from the disk to the compact boundary arcs of the required bands, which avoid the enlarged band endpoints and \(w=1\). The dilates \(v(\sigma w)\), \(0<\sigma<1\), converge uniformly there as \(\sigma\uparrow1\). For fixed \(\sigma\), truncate its Taylor series uniformly on the closed disk to error at most \(\eta>0\), and add \(2\eta\) to the real constant coefficient. This gives polynomials with real part at least \(\eta\); in the \(s\) coordinate they are proper real-rational positive-real admittances. They approximate \(Y_{\rm a}\) uniformly on the original closed bands to arbitrary precision. Because \(K'\Subset\operatorname{int}K_{r,d}\), a sufficiently close approximation \(Y\), with the exact fixed \(Cs\) added back, preserves the lens constraint. Darlington now gives a finite two-port in the stated class and \eqref{waves} meets the mask for the entire conductance interval. This proves achievability as a supremum, including band endpoints and without a claimed order bound.
+
+\section{The small lens and comparison to the first-order law}
+\paragraph{Sharp behavior near the mismatch floor.}
+Write \(a=d(1-r^2)/(1-r^2d^2)\), so \eqref{cart} reads \(|z|^2+2a|\Re z|\le q^2\). Put
+\[
+ \beta=\arctan(q/a)\quad(a=0:\ \beta=\pi/2),\qquad
+ \chi=\frac{\pi}{2(\pi-\beta)}\in[1/2,1].
+\]
+The \emph{planar logarithmic capacity} of this lens is exactly \(\chi q\). To see this, the Möbius map \(w=(z-iq)/(z+iq)\) maps the exterior including infinity to the wedge \(|\arg w|<\pi-\beta\), taking infinity to \(1\). Indeed the two circular arcs go to rays, and the right real intersection \(x=\sqrt{a^2+q^2}-a=q\tan(\beta/2)\) maps to the lower wedge boundary. Then \((w^\chi-1)/(w^\chi+1)\) maps that exterior to the unit disk, with expansion \(-i\chi q/z+O(z^{-2})\) at infinity. Its leading modulus is the logarithmic capacity. The self-contained computation uses the classical exterior conformal normalization \cite{Ransford}.
+
+For the disk Green kernel \(g(z,w)=\log|(1-\bar w z)/(z-w)|\), let \(V\) be the minimum Green energy of a probability measure on the lens and \(\mu\) its equilibrium probability measure. The kernel differs from the planar logarithmic kernel by \(O(q^2)\) on \(K_{r,d}^2\) as \(q\to0\). The Green-potential formula for the condenser \cite{Ransford} and its inward derivative give
+\[
+ V=\log\frac{1}{\chi q}+O(q^2),\qquad
+ U(z)=V^{-1}\int g(z,w)\,d\mu(w),\qquad
+ D(r,d)=V^{-1}\int\frac{1-|w|^2}{|1-w|^2}\,d\mu(w).
+\]
+The equilibrium measure is centrally symmetric by uniqueness and symmetry of the energy. The linear term of the last integrand therefore averages to zero, so it averages to \(1+O(q^2)\). Uniformly as \(q\to0\) this proves
+\[
+    D(r,d)^{-1}=\log\frac{1}{\chi q}+O\!\bigl(q^2\log(1/q)\bigr).
+ \tag{11}\label{caplaw}
+\]
+For fixed \(d>0\), \(\chi=1/2+O_d(q)\) and \(q^2\sim 2d(r-d)/(1-d^4)\) as \(r\downarrow d\). Thus in that limit
+\[
+ \frac{\pi G_0}{C B_*(r,d)}
+    =\log(2/q)+o(1)
+    =\frac12\log\frac{1}{r-d}+\frac12\log\frac{2(1-d^4)}{d}+o(1).
+ \tag{12}\label{near}
+\]
+The enclosing-disk estimate instead gives inverse normalized bandwidth \(\log(1/q)\), missing the additive \(\log 2\). Formula \eqref{caplaw} also covers the transition in which the lens is not thin relative to its height; \eqref{near} itself presumes fixed nonzero \(d\).
+
+\paragraph{Recovery of the conductance-only first-order coefficient.}
+Let \(L=\log(1/r)\) at fixed \(0<r<1\), and let \(d\downarrow0\). The lens radius in direction \(\theta\) is \(r-(1-r^2)d|\cos\theta|+O_r(d^2)\) from \eqref{cart}. The first variation of the condenser potential has zero outer value and inner value \(-(1-r^2)|\cos\theta|/(rL)\) on the annulus \(r<|z|<1\). Here is a justification without differentiating the lens corners. Approximate that inner datum uniformly by trigonometric polynomials and extend each harmonically to the annulus with zero outer value. Each finite-mode solution extends through the inner circle. Adding \(d\) times this solution to \(U_0(z)=-\log|z|/L\) gives on the actual lens an error at most \(d\) times the inner-data approximation error plus \(O(d^2)\) for each fixed polynomial. Comparison with the true condenser potential carrying the same error bound at the inner boundary controls the normal derivative error at \(1\). Taking first \(d\to0\) then the approximation error to zero proves the claimed variation. The same comparison is uniform for \(r\) in compact subintervals of \((0,1)\): approximate \(|\cos\theta|\) by one fixed polynomial and use the corresponding finite-mode extensions at each radius.
+
+In the variable \(u=-\log|z|\in[0,L]\), a Fourier mode \(n\ge1\) of the inner data is multiplied at the outer inward derivative by \(n/\sinh(nL)\); the constant mode is multiplied by \(1/L\). Write \(|\cos\theta|=A_0+\sum_{n\ge1} A_n\cos(n\theta)\) and \(M(L)=A_0+\sum_{n\ge1}A_n nL/\sinh(nL)\). Thus
+\[
+     D(r,d)^{-1}=L+2d\,\sinh L\,M(L)+o(d).
+ \tag{13}\label{first}
+\]
+To compare \eqref{first} directly with \cite[Thm.~1]{Previous}, take the nominal ideal reflection \(z_0(s)=e^{-L H_E(s)}\), with \(H_E\) defined as in \eqref{construction} for \(E\cup(-E)\). On the bands write \(z_0(it)=r e^{i\theta(t)}\), and outside \(|z_0(it)|=1\) almost everywhere. The real boundary part of \(z_0^{-n}-z_0^n\) is \(2\sinh(nL)\cos(n\theta)\) on the symmetric bands and zero elsewhere. Its leading coefficient at infinity and the Poisson formula give the band mean of \(\cos(n\theta)\) as \(nL/\sinh(nL)\), independent of the band arrangement. Thus \(M(L)\) is exactly the average of \(|\cos\theta|\) in the earlier conductance-only coefficient. For \(G_\pm=G_0e^{\pm\epsilon}\), \(2d=\epsilon+o(\epsilon)\); at fixed bandwidth the loss in guaranteed log return loss is \(\epsilon\sinh L\,M(L)+o(\epsilon)\), with \(L=\pi G_0/(CB)\) at the nominal point. This agrees with the earlier, more general perturbative theorem; the new assertion is the all-load exact finite-interval result \eqref{B}.
+
+\paragraph{Physical limitations.}
+For example, a \(4{:}1\) conductance interval alone implies \(d=1/3\), a pointwise amplitude-reflection floor, even before imposing bandwidth. These are ideal passive instrument-port limits. The circuit class assumes no dissipation in the matching two-port, a fixed load capacitance, a known real source resistance, and no component count limit. The results do not imply a specific implementable order, parasitic tolerance, or measured transfer on a device, and do not cover a lossy network, active or adaptive tuning, or a frequency-dependent load conductance.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begingroup\raggedright\small
+\begin{thebibliography}{12}
+\bibitem{Fano}
+R. M. Fano, \emph{Theoretical limitations on the broadband matching of arbitrary impedances}, J. Franklin Inst. 249 (1950), 57--83, 139--154.
+\href{https://doi.org/10.1016/0016-0032(50)90006-8}{Part I}; \href{https://doi.org/10.1016/S0016-0032(50)91101-X}{Part II}.
+\bibitem{Youla}
+D. C. Youla, \emph{A new theory of broad-band matching}, IEEE Trans. Circuit Theory 11 (1964), 30--50.
+\href{https://doi.org/10.1109/TCT.1964.1082267}{doi:10.1109/TCT.1964.1082267}.
+\bibitem{Darlington}
+S. Darlington, \emph{Synthesis of reactance 4-poles which produce prescribed insertion loss characteristics}, J. Math. Phys. 18 (1939), 257--353.
+\href{https://doi.org/10.1002/sapm1939181257}{doi:10.1002/sapm1939181257}.
+\bibitem{Kurokawa}
+K. Kurokawa, \emph{Power waves and the scattering matrix}, IEEE Trans. Microw. Theory Techn. 13 (1965), 194--202.
+\href{https://doi.org/10.1109/TMTT.1965.1125964}{doi:10.1109/TMTT.1965.1125964}.
+\bibitem{Helton}
+J. W. Helton, \emph{Non-Euclidean functional analysis and electronics}, Bull. Amer. Math. Soc. 7 (1982), 1--64.
+\href{https://doi.org/10.1090/S0273-0979-1982-15001-7}{doi:10.1090/S0273-0979-1982-15001-7}.
+\bibitem{Cuthbert}
+T. R. Cuthbert, Jr., \emph{Broadband Direct-Coupled and Matching RF Networks}, TRCPEP, 1999.
+\href{https://ethw.org/Archives:Broadband_Direct-Coupled_and_Matching_RF_Networks}{Author's text}.
+\bibitem{Nadarloo}
+A. Nadarloo, M. J. Hajiahmadi, and M. Soleimani, \emph{A design rule for passive reconfigurable microwave devices}, 2026 preprint.
+\href{https://arxiv.org/abs/2611.06279v1}{arXiv:2611.06279v1}.
+\bibitem{Koo}
+R. L. Koo and M. Sobral, Jr., \emph{On the choice of reflection coefficient zeros of coupling networks}, J. Franklin Inst. 300 (1975), 197--202.
+\href{https://doi.org/10.1016/0016-0032(75)90102-7}{doi:10.1016/0016-0032(75)90102-7}.
+\bibitem{NH}
+D. Nie and B. M. Hochwald, \emph{Bandwidth analysis of multiport radio-frequency systems, part I}, IEEE Trans. Antennas Propag. 65 (2017), 1081--1092.
+\href{https://doi.org/10.1109/TAP.2016.2645778}{doi:10.1109/TAP.2016.2645778}.
+\bibitem{Previous}
+E. Choudhary, \emph{The first-order penalty for robust broadband impedance matching}, research manuscript.
+\href{https://github.com/evch40/Math-Research/blob/a42bec93ab2f95a4b82c62d19efa7a9961ab3eab/robust-bode-fano/RobustFano.pdf}{Version at repository commit a42bec9}.
+\bibitem{BLG}
+A. Bernland, A. Luger, and M. Gustafsson, \emph{Sum rules and constraints on passive systems}, J. Phys. A: Math. Theor. 44 (2011), 145205.
+\href{https://doi.org/10.1088/1751-8113/44/14/145205}{doi:10.1088/1751-8113/44/14/145205}.
+\bibitem{Ransford}
+T. Ransford, \emph{Potential Theory in the Complex Plane}, Cambridge University Press, 1995.
+\href{https://doi.org/10.1017/CBO9780511623776}{doi:10.1017/CBO9780511623776}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

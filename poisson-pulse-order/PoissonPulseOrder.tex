@@ -1,0 +1,159 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=.89in,right=.89in,top=.82in,bottom=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Convex order for Poisson-smoothed pulse trains},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\title{\vspace{-1.1em}Convex order for Poisson-smoothed pulse trains}
+\author{Evyavan Choudhary\\{\small Georgia Institute of Technology}}
+\date{}
+\begin{document}
+\maketitle\vspace{-1.6em}
+\begin{abstract}
+Among binary periodic inputs with a prescribed duty and at most \(m\) on-windows, the equal train minimizes every convex average of the Poisson-smoothed signal, at every smoothing radius. Each strictly convex average at an interior radius singles out this train up to translation. The proof compares truncated preimage counts of finite Blaschke products and then applies an area identity for subharmonic means. Consequently the same train minimizes RMS ripple through any filter whose squared harmonic gains are a positive mixture of the Poisson weights. This includes an ideal distributed RC half-line with series source resistance, and an ideal thermal half-space with Robin heat transfer. Their minimum obeys a sharp stretched-exponential law at positive depth, uniform in duty and termination parameter. The convex-order claim is for Poisson smoothing, not for the phase-shifted diffusive waveforms.
+\end{abstract}
+
+\section{Problem and prior work}
+Write \(t\) for angle on \(\T=\mathbb R/(2\pi\mathbb Z)\), and \(\avg{g}=\int_0^{2\pi}g(t)\dd t/(2\pi)\). Fix \(0<p<1\) and an integer \(m\ge1\). The admissible binary signals \(f\) satisfy \(\avg f=p\), with on-set a union of at most \(m\) arcs up to null sets. After merging arcs that touch and deleting zero lengths, a nonconstant signal has \(k\) on-arcs and \(k\) off-arcs for some \(1\le k\le m\). Let \(f_1\) be the indicator of one arc of angular length \(2\pi p\), and put \(f_m(t)=f_1(mt)\). Thus \(f_m\) has equal on-windows and equal intervening gaps. For \(0<r<1\), write \(P_r f\) for Poisson smoothing, the real circular filter with multiplier \(r^{|n|}\) on the \(n\)th Fourier coefficient.
+
+The finite-arc representation by Blaschke products is due to Courtney in exactly this setting \cite[Sec.~2, Proposition~2]{courtney}, where it is used for recovery from Fourier partial sums. The area formula using a Nevanlinna counting function is a classical composition-operator tool \cite[Secs.~2.1, 4.2--4.3]{shapiro}; we use its local subharmonic form. In the electrical setting, distributed RC diffusion is classical \cite[Sec.~2]{kahng}; conventional periodic PWM has been studied as a means of controlling thermal ripple \cite{bahadori}. Even pulse spacing was explicitly proposed and illustrated on a clock grid for reducing low-pass RMS ripple in \cite[Figs.~2(a)--(g)]{patent}. Equal-window optimality is not by itself new: our earlier blocked-interconnect stress paper \cite[Theorem~1]{stress} proves it for quadratic averages built from positive mixtures of periodic resolvents \((\lambda^2+\omega^2)^{-1}\), using a separate variational interval argument. The theorem here compares the full convex averages of the Poisson-smoothed amplitude and gives a different filter class for the quadratic consequence.
+
+\section{The Poisson convex-order theorem}
+\begin{theorem}\label{thm:order}
+For every admissible \(f\), \(0<r<1\), and continuous convex \(\phi:[0,1]\to\mathbb R\),
+\begin{equation}\label{eq:order}
+ \avg{\phi(P_r f)}\ge
+ \avg{\phi(P_r f_m)}=\avg{\phi(P_{r^m}f_1)} .
+\end{equation}
+The means of the two signals are both \(p\). If \(\phi\) is strictly convex, equality at even one such radius holds only for a translate of \(f_m\), up to null sets; those translates give equality for all \(\phi,r\).
+\end{theorem}
+
+\begin{proof}
+Define the analytic strip lift
+\[
+ F(z)=p+2\sum_{n\ge1}\widehat f(n)z^n,\qquad z\in\D .
+\]
+Its real part on a circle of radius \(r\) is \(P_r f\), and \(0<\operatorname{Re} F<1\) by strict positivity of the Poisson kernel and \(0<p<1\). Fix a conformal map \(\Psi:\D\to\{0<\operatorname{Re}\zeta<1\}\) with \(\Psi(0)=p\); for example take the inverse of the strip map using \(\exp(\ii\pi\zeta)\) to the upper half-plane followed by a fractional-linear map onto the disk sending the image of \(p\) to zero. Then
+\[
+ F=\Psi\circ B,\qquad B(0)=0,
+\]
+where \(B\) is a finite Blaschke product of degree \(k\). For completeness, if the on-arcs are represented by endpoints \((a_j,b_j)\), their \(n\)th coefficient for \(n\ge1\) is
+\(\sum_j(e^{-\ii n a_j}-e^{-\ii n b_j})/(2\pi\ii n)\).
+Exponentiating the power series gives the rational function
+\[
+ \exp(\ii\pi F(z))=e^{\ii\pi p}\prod_{j=1}^k
+                          \frac{1-ze^{-\ii b_j}}{1-ze^{-\ii a_j}}.
+\]
+It maps \(\D\) to the upper half-plane; away from the endpoints its boundary values are real. Composing with a fractional-linear upper-half-plane-to-disk map gives a rational inner map, with any arc-endpoint singularity removable. Its degree is \(k\), since the original numerator and denominator share no root, and the fractional-linear map preserves rational degree. This is the arc-to-Blaschke construction of \cite{courtney}, normalized at the fixed duty.
+
+For \(w\in\D\setminus\{0\}\), let \(z_1,\ldots,z_k\) be the preimages of \(w\) under \(B\), counted with multiplicity. All lie in the open disk. The finite Blaschke product \((B-w)/(1-\overline w B)\) has value \(-w\) at zero and these zeros. Evaluating the product of its factors there gives \(\prod_j|z_j|=|w|\). The integrated count truncated at radius \(r\) thus satisfies
+\begin{equation}\label{eq:count}
+ N_B(r,w):=\sum_{j=1}^k\bigl(\log(r/|z_j|)\bigr)_+
+   \ \ge\ (k\log r-\log|w|)_+
+   \ \ge\ (m\log r-\log|w|)_+ .
+\end{equation}
+The last expression is exactly \(N_{z^m}(r,w)\). Boundary preimages contribute zero; the exceptional target \(w=0\) does not affect the area integrals below.
+
+First take \(\phi\) smooth and set \(g(w)=\phi(\operatorname{Re}\Psi(w))\), so
+\(\Delta g(w)=\phi''(\operatorname{Re}\Psi(w))|\Psi'(w)|^2\ge0\).
+Green's radial mean identity at zero applied to \(g\circ B\) gives
+\begin{equation}\label{eq:green}
+ \avg{g(B(re^{\ii t}))}-g(0)
+ =\frac1{2\pi}\int_{\D}\Delta g(w)N_B(r,w)\dd A(w),
+\end{equation}
+where \(A\) is ordinary planar area. Indeed, the mean difference before changing variables is the integral of \(\log(r/|z|)\Delta(g\circ B)(z)/(2\pi)\) over \(|z|<r\). The identity follows by integrating the circular flux in the radius, or by Green's formula. The analytic chain rule gives \(\Delta(g\circ B)=|B'|^2(\Delta g)\circ B\); changing area variables on the regular inverse branches gives \eqref{eq:green}. Critical values have area zero. For fixed \(r\) the count has compact support in \(\D\) and is bounded by \(-\log|w|\), so the formula is also integrable at zero. Substituting \eqref{eq:count} compares these means with those of \(\phi(\operatorname{Re}\Psi(r^m e^{\ii mt}))\). The boundary real part of \(\Psi\) is 1 on one arc and 0 on its complement, and its mean is \(\operatorname{Re}\Psi(0)=p\). Therefore this comparison signal is a rotation of \(P_r f_m\). Approximate a general continuous convex \(\phi\) by smooth convex functions on the compact interior subinterval of \((0,1)\) covering the two observed ranges. This proves \eqref{eq:order}; the common means also follow from the constant Fourier coefficients.
+
+For strictness, if \(k<m\) the second inequality of \eqref{eq:count} is strict on an open disk away from \(w=0\). For \(k=m\), if \(B(r\D)\) meets \(\{|w|>r^m\}\), the count is positive on an open image neighborhood while \(N_{z^m}\) is zero there. In either case the count gap is bounded below by a positive constant on some open disk: in the latter case shrink a preimage neighborhood to lie strictly inside \(|z|<r\) and use openness. If neither case holds, \(|B|\le r^m\) on \(|z|=r\). For zeros \(a_j\) of \(B\), Jensen's formula for the factors on that circle gives
+\[
+ \avg{\log|B(re^{\ii t})|}=\sum_j\log\max(r,|a_j|)\ \ge\ m\log r.
+\]
+Thus \(|B|=r^m\) everywhere on the circle and all zeros are strictly inside it. The harmonic function \(\log|B(z)|-m\log|z|\) is zero on both edges of \(r\le|z|\le1\); it vanishes on that annulus. The open mapping theorem and analytic continuation give \(B(z)=e^{\ii\eta}z^m\), exactly the translates of the equal train.
+
+Finally an open count gap yields strict inequality even for nonsmooth strictly convex \(\phi\). Choose a compact rectangle inside the strip image under \(\Psi\) of the gap disk. On this rectangle the factor \(|\Psi'|^2\dd A(w)\) becomes area in the strip. For smooth convex mollifications of \(\phi\), the gap contribution from that rectangle bounds the mean difference below by a positive multiple of the integral of the smoothed second derivative over its real-coordinate interval. The distributional second derivative of a strictly convex function has positive mass on every such open interval (otherwise the function is affine there). Testing it against a smaller compactly supported nonnegative bump gives a positive lower limit under mollification. Sending the mollification scale to zero proves strictness.
+\end{proof}
+
+\section{A class of quadratic ripple filters}
+Let a linear time-invariant circular filter have gains \(H(n)\), with conjugate symmetry to preserve reality. Its centered square mean for \(f\) is
+\[
+ E(f)=\sum_{n\ne0}|H(n)|^2|\widehat f(n)|^2.
+\]
+Suppose there is a nonnegative finite measure \(\mu\) on \([0,1]\) with
+\begin{equation}\label{eq:mix}
+ |H(n)|^2=\int_{[0,1]}r^{2|n|}\dd\mu(r)\qquad(n\ne0).
+\end{equation}
+Then \(E(f)\) is the corresponding mixture of variances of \(P_r f\), by Parseval and nonnegative summation. Theorem~\ref{thm:order} with \(\phi(v)=(v-p)^2\) gives its minimum at \(f_m\). If \(\mu((0,1))>0\), this optimum is unique up to translation. Mass only at \(r=0,1\) cannot distinguish schedules, since the zero-radius signal is constant and the unsmoothed binary variance is fixed.
+
+This class should not be identified with the positive resolvent mixtures in \cite{stress}. Any nonzero positive mixture of \(1/(\lambda^2+\omega_0^2n^2)\) is bounded below by a positive multiple of \(n^{-2}\) for large \(n\), just by restricting its mixing measure to a bounded set of \(\lambda\). Thus it cannot give a squared gain that decays as \(\exp(-c\sqrt n)\) for \(c>0\). Conversely \(1/(n^2+\lambda^2)\), \(\lambda>0\), is not even a positive mixture of \(s^n\) on the integer frequencies. Indeed the shifted sequence \(1/((n+1)^2+\lambda^2)\), \(n\ge0\), has moment density \(\lambda^{-1}\sin(-\lambda\log s)\dd s\) on \(0<s<1\), found by writing \(s=e^{-v}\) and integrating the elementary sine transform. Any positive mixing representation of the unshifted \(n\ge1\) would give a finite positive measure for that shifted sequence. Its moments would determine it uniquely by polynomial approximation on \([0,1]\), which is impossible for the displayed sign-changing density.
+
+\section{Diffusion with boundary resistance}
+Consider a scalar periodic drive \(U_{\rm drive}=U_{\rm lo}+\Delta f(2\pi t/T)\), with amplitude difference \(\Delta>0\) and time period \(T>0\). In an ideal homogeneous diffusive half-line the field \(u\) obeys \(u_t=\alpha u_{xx}\) on \(x>0\), with \(\alpha>0\) and inlet condition \(u(0,t)-\ell_b u_x(0,t)=U_{\rm drive}(t)\). Here \(\ell_b\ge0\) is a boundary length. In an electrical RC line, \(\alpha=1/(\mathsf r\mathsf c)\) for resistance and capacitance per length \(\mathsf r,\mathsf c\), the axial current is \(-u_x/\mathsf r\), and \(\ell_b=R_s/\mathsf r\) for series source resistance \(R_s\) \cite{kahng}. For one-dimensional heat conduction, write thermal diffusivity \(\alpha\), thermal conductivity \(\kappa\), and heat-transfer coefficient \(h>0\) at the surface. The flux condition is \(-\kappa u_x=h(U_{\rm drive}-u)\), so \(\ell_b=\kappa/h\). The drive in the thermal case is reservoir temperature, not prescribed heating power or a positive-mean heat flux. The limit \(\ell_b=0\) is ideal Dirichlet drive in both cases.
+
+Use the periodic solution with decaying nonzero harmonics away from the inlet. Its DC level is constant and set by the drive mean. At observation distance \(x\), put \(\lambda=x\sqrt{\pi/(\alpha T)}\) and \(\beta=\ell_b\sqrt{\pi/(\alpha T)}\). The decaying \(n>0\) field is proportional to \(\exp[-(1+\ii)x\sqrt{\pi n/(\alpha T)}]\), so the inlet condition gives
+\begin{equation}\label{eq:diff}
+ H(n)=\frac{e^{-(1+\ii)\lambda\sqrt n}}{1+(1+\ii)\beta\sqrt n},
+ \qquad |H(n)|^2=\frac{e^{-2\lambda\sqrt n}}{1+2\beta\sqrt n+2\beta^2 n}.
+\end{equation}
+The negative frequencies are conjugate. Both parameters are dimensionless. At positive observation depth the harmonic response is absolutely convergent even for the stepped drive, and the Fourier expression specifies the periodic ripple without any startup assertion.
+
+The factor \(e^{-b\sqrt n}\), \(b>0\), is the Laplace transform of the positive density
+\(b\,t^{-3/2}e^{-b^2/(4t)}/(2\sqrt{\pi})\) on \(t>0\); for \(b=0\) use mass at zero. To verify the identity, substitute \(y=b/(2\sqrt t)\). The remaining integral is proportional to \(J(c)=\int_0^\infty e^{-y^2-c^2/y^2}\dd y\) with \(c=b\sqrt n/2\). Differentiation and \(y=c/v\) give \(J'(c)=-2J(c)\), and \(J(0)=\sqrt\pi/2\). Also
+\[
+ (1+2\beta\sqrt n+2\beta^2n)^{-1}
+ =\int_0^\infty e^{-v}\, e^{-2\beta v\sqrt n}\,e^{-2\beta^2 v n}\dd v .
+\]
+Products and positive mixtures of these Laplace transforms are again positive Laplace transforms. Pushing the mixing measure forward by \(t\mapsto r=e^{-t/2}\) proves \eqref{eq:mix} for \eqref{eq:diff}. The mixing measure has interior mass unless both \(\lambda,\beta\) vanish.
+
+\begin{corollary}\label{cor:rms}
+For the half-line model \eqref{eq:diff}, the least variance about the drive mean over the admissible schedules is
+\begin{equation}\label{eq:series}
+ E_m=\frac{2\Delta^2}{\pi^2}
+       \sum_{j\ge1}\frac{\sin^2(\pi jp)}{j^2}\,
+       \frac{e^{-2\lambda\sqrt{jm}}}{1+2\beta\sqrt{jm}+2\beta^2 jm}.
+\end{equation}
+It is attained by \(f_m\) and, if \(\lambda+\beta>0\), only by its translates up to null sets. For fixed \(\lambda>0\),
+\begin{equation}\label{eq:asym}
+ \sqrt{E_m}=
+ \frac{\sqrt2\,\Delta\sin(\pi p)}{\pi}\,
+ \frac{e^{-\lambda\sqrt m}}{\sqrt{1+2\beta\sqrt m+2\beta^2 m}}\,
+ \bigl[1+O_\lambda(e^{-2\lambda(\sqrt2-1)\sqrt m})\bigr],
+\end{equation}
+uniformly over \(0<p<1\) and \(\beta\ge0\).
+\end{corollary}
+\begin{proof}
+The Fourier coefficients of \(f_m\) vanish at nonmultiples of \(m\); their magnitudes at the two frequencies \(\pm jm\) are \(|\sin(\pi jp)|/(\pi j)\). Parseval and the unique minimizer for \eqref{eq:mix} give \eqref{eq:series}. In that series divide the tail by the first term. The inequality \(|\sin(j\theta)|\le j\sin\theta\) for \(0<\theta<\pi\) follows by summing the geometric progression for \(\sin(j\theta)/\sin\theta\). With the denominator increasing in \(j\), the ratio is bounded by \(\sum_{j\ge2}e^{-2\lambda\sqrt m(\sqrt j-1)}\). Factoring out its first exponential gives a bounded remaining sum for \(m\ge1\) at fixed \(\lambda>0\). Taking a square root proves \eqref{eq:asym}.
+\end{proof}
+
+For fixed \(\lambda>0,\beta\ge0,p\in(0,1)\), the number of on-windows needed for a small RMS tolerance \(\varepsilon\) is asymptotic to \(\lambda^{-2}\log^2(\Delta/\varepsilon)\). More precisely let \(q>0\) solve
+\[
+ \lambda q+\tfrac12\log(1+2\beta q+2\beta^2q^2)
+   =\log\!\left(\frac{\sqrt2\,\Delta\sin(\pi p)}{\pi\varepsilon}\right).
+\]
+For \(q\to\infty\) the least integer \(m\) is either \(\lceil q^2\rceil\) or \(\lceil q^2\rceil+1\). The first harmonic is a lower bound, and one extra window decreases its logarithm by at least \(\lambda(\sqrt{\lceil q^2\rceil+1}-q)\), which dominates the exponentially small relative tail in \eqref{eq:asym}. Thus the formula retains the source-resistance crossover without treating the harmonics as having identical phase.
+
+The statements about convex losses apply directly to Poisson smoothing. The thermal and electrical examples use only its implication for a mixture of \emph{squared gains}: the transfer phases differ from those of Poisson smoothing. No conclusion about peak ripple, finite-line reflections, switch energy, allowable rise times, or performance of fabricated hardware follows from the diffusive RMS result.
+
+\medskip
+\noindent\textbf{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{courtney} D. Courtney, Unions of arcs from Fourier partial sums, \emph{New York J. Math.} \textbf{16}, 235--243 (2010).
+\href{https://nyjm.albany.edu/j/2010/16-11.html}{Journal version}.
+\bibitem{shapiro} J. H. Shapiro, The essential norm of a composition operator, \emph{Ann. Math.} \textbf{125}, 375--404 (1987).
+\href{https://doi.org/10.2307/1971314}{doi:10.2307/1971314}.
+\bibitem{kahng} A. B. Kahng and S. Muddu, Analysis of RC interconnections under ramp input, \emph{ACM Trans. Des. Autom. Electron. Syst.} \textbf{2}, 168--192 (1997).
+\href{https://doi.org/10.1145/253052.253137}{doi:10.1145/253052.253137}.
+\bibitem{bahadori} M. Bahadori et al., Thermal rectification of integrated microheaters for microring resonators in silicon photonics platform, \emph{J. Lightwave Technol.} \textbf{36}, 773--788 (2018).
+\href{https://doi.org/10.1109/JLT.2017.2781131}{doi:10.1109/JLT.2017.2781131}.
+\bibitem{patent} Digital-to-analog converter using first order sigma-delta modulation, International Patent Application WO 2000/001075 A1 (2000).
+\href{https://patents.google.com/patent/WO2000001075A1/en}{Patent text}.
+\bibitem{stress} E. Choudhary, Stress ripple and mode resolution in a periodically driven interconnect (2026).
+\href{https://github.com/evch40/Math-Research/blob/c8d92a2d656e429b5277e961e015dd804eaa826f/electromigration-stress-ripple/StressRipple.pdf}{Archived version}.
+\end{thebibliography}
+\end{document}

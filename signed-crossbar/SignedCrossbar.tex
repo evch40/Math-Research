@@ -1,0 +1,155 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.86in]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tauo}{\tau_{\!*}}
+\title{A Sharp Settling Limit for Signed\\ Differential Resistive Crossbar Solvers}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a one-pole differential resistive crossbar, two nonnegative conductance banks implement signed coefficients by subtraction but load the feedback nodes by addition. We determine the best worst-input settling time over positive diagonal row and column scalings of a real symmetric positive-definite system. Its exact value is a semidefinite program with an infeasibility certificate for faster settings. At condition number $\kappa$ in dimension $n$, the normalized time is at most $(\kappa+1)/2+(\kappa-1)\sqrt n/2$. This is attained by explicit symmetric Hadamard families and is asymptotically exact for all dimensions. Reallocating a fixed total of loaded amplifier unity-gain bandwidth cannot accelerate the extremizers. Finite open-loop gain and an unavoidable off-conductance produce distinct accuracy and settling limitations. The results concern a circuit model, not measured devices or end-to-end speed.
+\end{abstract}
+
+\section{Circuit and design question}
+Let $A=A^\top\succ0$, $B=|A|$ entrywise, and consider solving $Ax=b$. Take nonnegative conductance banks $G_+,G_-$ with instantaneous matched output rails $v,-v$. Program $G_+-G_-=LAR$, for positive diagonal $L$ and $R=\diag(r)$, $r_i>0$, inject the corresponding current $Lb$, and decode $x=Rv$. For negligible summing-node capacitance and ideal voltage drivers, the summing-node voltage satisfies
+\[
+ u=D^{-1}(LARv-Lb),\qquad D=\diag((G_++G_-)\one).
+\]
+The matrix entries in the physical banks and $D$ have conductance units. The one-pole high-DC-gain limit is $\dot v=-\omega_u u$, with $\omega_u$ the loaded angular unity-gain bandwidth. Since $G_++G_-\ge |LAR|$ entrywise, the minimum split takes equality. The resulting decoded error $e=x-A^{-1}b$ obeys
+\begin{equation}\label{eq:dynamics}
+\dot e=-\omega_u W_r^{-1}A e,\qquad
+W_r=\diag\left(\frac{(Br)_i}{r_i}\right).
+\end{equation}
+The row scaling cancels. Common-mode branch conductance or a quiet shunt only increases the decoded diagonal load and cannot increase the least modal rate at fixed loaded bandwidth. A voltage-source input through a resistor generally adds such a load; it is not free current injection.
+
+The operator $W_r^{-1}A$ is self-adjoint in the original energy norm $\|e\|_A=(e^\top Ae)^{1/2}$, a fixed error norm independent of the scaling. Define
+\begin{equation}\label{eq:tau}
+\tau(r)=\lambda_{\max}(A^{-1/2}W_r A^{-1/2}),\qquad
+\tauo(A)=\inf_{r>0}\tau(r).
+\end{equation}
+Uniform reduction to a fraction $\epsilon\in(0,1)$ takes exactly $\tau(r)\log(1/\epsilon)/\omega_u$. From zero initialization, one can excite a slow eigenvector by taking it as $A^{-1}b$. Typical inputs need not excite it.
+
+Row-load-dependent settling is known for positive resistive solvers \cite{SunTED}. Sun, Pedretti and Ielmini also observed $\sqrt n$ growth in simulations of mixed Wishart systems on a two-array model with separate inverter dynamics \cite[Sec.~III, Fig.~8]{SunICRC}. Open-loop matrix-vector circuits show related loading effects \cite{SunHuang}. We ask which signed systems remain slow despite \emph{optimal diagonal encoding}, and give an exact way to certify the best encoding.
+
+\section{Exact diagonal optimization}
+\begin{theorem}\label{thm:sdp}
+The infimum in \eqref{eq:tau} is attained and has the representations
+\begin{align}
+\tauo(A)&=\min\{t:\ B\preceq D_0\preceq tA,\ D_0\text{ diagonal}\},\label{eq:primal}\\
+&=\max_{X\succeq0,\ \tr(AX)=1}(\sqrt{\diag X})^\top B\sqrt{\diag X}.\label{eq:dual}
+\end{align}
+In \eqref{eq:dual} the square roots are applied to the vector of diagonal entries. If the support graph of $B$ is connected, the optimal $r$ is unique up to a common factor and can be recovered as $r_i\propto\sqrt{X_{ii}}$ from any dual maximizer.
+\end{theorem}
+
+\begin{proof}
+The quadratic form of $W_r-B$ is the sum over unordered pairs $i<j$ of
+\[
+B_{ij}\big(\sqrt{r_j/r_i}\,z_i-\sqrt{r_i/r_j}\,z_j\big)^2 .
+\]
+Thus $W_r$ is feasible in \eqref{eq:primal} for $t=\tau(r)$. Conversely if $B\preceq D_0$ then $(D_0)_{ii}\ge A_{ii}>0$. Take a strictly positive Perron vector on each connected block of the symmetric nonnegative matrix $D_0^{-1/2}BD_0^{-1/2}$. Its eigenvalue is at most $1$. Combining these vectors into $v$ gives $r=D_0^{-1/2}v$ with $Br\le D_0r$, hence $W_r\preceq D_0$. Bounded sublevel sets of \eqref{eq:primal} are compact, giving attainment.
+
+The dual of \eqref{eq:primal} is
+\[
+\max\{\tr(BY):\ X,Y\succeq0,\ \diag X=\diag Y,\ \tr(AX)=1\}.
+\]
+There is strict primal feasibility by choosing $D_0=cI\succ B$ and then $tA\succ D_0$. For fixed $X$ the PSD constraint on $Y$ gives $Y_{ij}\le\sqrt{X_{ii}X_{jj}}$. The rank-one $Y$ formed from $\sqrt{\diag X}$ attains all these upper bounds at once. Nonnegativity of $B$ yields \eqref{eq:dual}.
+
+In a connected graph a dual optimizer cannot have a zero diagonal entry: adding a small $\eta>0$ on a zero entry adjacent to a positive one improves the dual numerator by order at least $\sqrt\eta$ while changing the normalizing trace by order $\eta$. For any $r$, pairwise AM--GM gives $\tr(W_r X)\ge(\sqrt{\diag X})^\top B\sqrt{\diag X}$. At a pair of optima equality is forced everywhere since $\tr(W_rX)\le t$ and the dual value equals $t$. The equality conditions on the edges give $r_i/r_j=\sqrt{X_{ii}/X_{jj}}$ and hence uniqueness. Disconnected blocks may be designed separately; the maximum of their individual optima gives the global value.
+\end{proof}
+The formulation uses standard matrix support inequalities \cite{Boman}, but compares the physical load matrix with the intended signed system. A quick screen, cheaper than optimizing $r$, is
+\begin{equation}\label{eq:screen}
+\frac{\rho(|A|)}{\lambda_{\max}(A)}\le\tauo(A)\le
+\frac{\rho(|A|)}{\lambda_{\min}(A)}.
+\end{equation}
+The lower bound follows from \eqref{eq:primal}, and the upper from taking $D_0=\rho(B)I$. Thus at bounded numerical condition number, size-independent settling is equivalent to bounding $\rho(|A|)/\lambda_{\min}(A)$. A matrix made entrywise nonnegative by changing coordinate signs has $\rho(|A|)=\lambda_{\max}(A)$. The dual may require a matrix, not a single input: for $A=I+\one\one^\top$ in dimension three, $\tauo=4$, and equality in \eqref{eq:dual} requires constant diagonal and range in $\one^\perp$. The normalized projector onto that plane suffices; no real flat vector in that plane can give a rank-one certificate.
+
+\section{Sharp fixed-condition worst case}
+\begin{theorem}\label{thm:sharp}
+Set $\kappa=\lambda_{\max}(A)/\lambda_{\min}(A)$, $\mu=(\kappa+1)/2$, $\beta=(\kappa-1)/2$. Then
+\begin{equation}\label{eq:main}
+\tauo(A)\le\mu+\beta\sqrt n.
+\end{equation}
+For $\kappa>1$ and $n>1$, equality holds precisely when the normalization $\lambda_{\min}(A)=1$ gives $A=\mu I+\beta Q$ with $Q$ symmetric orthogonal, all entries of magnitude $1/\sqrt n$, and positive diagonal. These examples exist for $n=4^k$, $k\ge1$. At every fixed $\kappa>1$, the supremum in dimension $n$ is $\mu+\beta\sqrt n+o(\sqrt n)$ as $n\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Common scaling of $A$ does not change \eqref{eq:tau}. Normalize $\lambda_{\min}(A)=1$, write $S=A-\mu I$, and set $B=\mu I+C$. Then $C_{ii}=S_{ii}$ and $C_{ij}=|S_{ij}|$ otherwise, so $\|C\|_{\rm F}=\|S\|_{\rm F}\le\beta\sqrt n$. By \eqref{eq:screen}, $\tauo\le\rho(B)=\mu+\lambda_{\max}(C)\le\mu+\|C\|_{\rm F}$. Equality requires $S/\beta$ orthogonal and $C$ positive semidefinite of rank one. Every row of $C$ then has Euclidean norm $\beta$, so its rank-one factor has constant entry magnitude. Nonnegative off-diagonal entries force the same sign in that factor, giving $C_{ij}=\beta/\sqrt n$ for all $i,j$. Conversely, for the stated $Q$, take $X$ proportional to the projector onto the negative eigenspace, with $\tr X=1$. This projector has constant diagonal, $\tr(AX)=1$, and the dual evaluates to $\mu+\beta\sqrt n$. Tensor powers of $(2I_4-\one\one^\top)/2$ give the asserted orders.
+
+For the asymptotic claim, an ordinary Hadamard matrix $H$ of order $m$ yields a symmetric positive-diagonal one of order $m^2$ via entries $H_{i\ell}H_{kj}$ at index $((i,j),(k,\ell))$. Row orthogonality follows by summing separately over $k$ and $\ell$. Orders $m=4,12$ suffice. For order $12$, one can take the block matrix $\left[\begin{smallmatrix}1&\one^\top\\-\one&I+K\end{smallmatrix}\right]$ where $K_{ij}=\chi(i-j)$ on $\mathbb{F}_{11}$, with $\chi$ the quadratic character. Here $K^\top=-K$, $K\one=0$, and $KK^\top=11I-\one\one^\top$ (directly by the eleven character shifts). Tensoring gives orders $N=16^a144^b$. The irrational ratio $\log144/\log16$ implies that a finite collection of residues $b\log144$ modulo $\log16$ is arbitrarily dense on the circle. Thus for sufficiently large $n$ one can choose $a,b\ge0$ with $N\le n$ and $\log(n/N)$ arbitrarily small. Pad the $N$-dimensional extremizer with $I_{n-N}$; both its optimal time and condition number are unchanged. Together with \eqref{eq:main} this gives the claim without assuming any Hadamard conjecture.
+\end{proof}
+
+The effect is robust to perturbations in the numerical matrix. For a normalized equality example and symmetric $\Delta$ with $\|\Delta\|_2\le h<\min(1,\beta)$, reuse the trace-one projector $X$ in the quotient form of \eqref{eq:dual}. Its denominator increases by at most $h$ and the numerator changes by at most $\||A+\Delta|-|A|\|_{\rm F}\le\sqrt n\,h$. Therefore $\tauo(A+\Delta)\ge[\mu+(\beta-h)\sqrt n]/(1+h)$.
+
+\begin{proposition}\label{prop:bw}
+For an equality example in Theorem~\ref{thm:sharp}, static redistribution of the loaded unity-gain bandwidths $\omega_i>0$ with fixed mean $\overline\omega$ does not improve the best modal rate $\overline\omega/(\mu+\beta\sqrt n)$.
+\end{proposition}
+\begin{proof}
+The effective positive diagonal in the rate pencil is $W_r\diag(\omega_i^{-1})$. Normalize $\sum_i r_i=n$. The projector of Theorem~\ref{thm:sharp} gives inverse rate at least the mean of $(\mu+\beta\sqrt n/r_i)/\omega_i$. Cauchy--Schwarz bounds this from below by $(n^{-1}\sum_i\sqrt{\mu+\beta\sqrt n/r_i})^2/\overline\omega$. Jensen finishes the bound because $x\mapsto\sqrt{\mu+c/x}$ is convex for $c>0$. Equal $r_i$ and bandwidths attain it.
+\end{proof}
+
+\section{Consequences for the circuit model}
+\paragraph{Finite open-loop gain.}
+With $\dot v=-\omega_p v-\omega_u u$, write $A_0=\omega_u/\omega_p$ and $\alpha=1/A_0$. The programmed $A$ yields the fixed point $(A+\alpha W_r)^{-1}b$, not $A^{-1}b$. In an energy-orthogonal basis of $W_r^{-1}A$, a mode with eigenvalue $\lambda$ has relative DC bias $\alpha/(\lambda+\alpha)$. From zero, its approach to the desired result is $\lambda\int_0^t\omega_u e^{-\omega_u(\lambda+\alpha)s}\,ds$, increasing in $\lambda$ and no larger than the infinite-gain approach. So finite gain cannot speed reaching the intended solution with uncompensated coefficients. Its worst relative DC error is
+\begin{equation}
+\frac{\tau(r)}{A_0+\tau(r)};
+\end{equation}
+requiring error $\epsilon$ at finite time from zero forces $A_0>(1-\epsilon)\tau(r)/\epsilon$. The finite-gain bias itself is a known circuit effect \cite{SunTED,MannocciJX}.
+
+Known $A_0$ permits a diagonal programming correction in this model. Program $P$ with $P+\alpha W_r(P)=A$, where $W_r(P)=\diag((|P|r)_i/r_i)$. Leave off-diagonals unchanged and solve
+\[
+p_{ii}+\alpha|p_{ii}|=A_{ii}-\alpha\sum_{j\ne i}|A_{ij}|r_j/r_i.
+\]
+For $0\le\alpha<1$ there is a unique signed solution, provided the conductance range can realize it. The triangle inequality gives $W_r(A)\preceq(1+\alpha)W_r(P)$. Since the corrected error generator is $-\omega_u W_r(P)^{-1}A$, this correction cannot improve the ideal optimized penalty by more than the factor $1+\alpha$. For nonnegative corrected diagonals the load inequality is an equality. The conclusion does not assume the uncorrected gain floor survives calibration.
+
+\paragraph{An unavoidable off-conductance.}
+Suppose every branch of both full banks must stay connected and have conductance in $[g_{\min},g_{\max}]$, with $\Delta_g=g_{\max}-g_{\min}>0$. At a feasible encoding the minimum physical row loading now includes $2n g_{\min}$. Since programming the positive diagonal uses $L_{ii}r_i A_{ii}\le\Delta_g$, the extra decoded load is at least $2n(g_{\min}/\Delta_g)A_{ii}$. For the equality matrices of Theorem~\ref{thm:sharp}, $A_{ii}=\mu+\beta/\sqrt n$ uniformly. Their trace-one negative-eigenspace projector and the usual lower bound on the mean of $1/r_i$ with mean $r_i=1$ yield the exact optimized inverse rate in $1/\omega_u$ units:
+\begin{equation}
+\mu+\beta\sqrt n+2n\,\frac{g_{\min}}{\Delta_g}(\mu+\beta/\sqrt n).
+\end{equation}
+Equal $r_i$, diagonals programmed to difference $\Delta_g$, and the floor plus minimal signed split attain it (all other magnitudes are smaller). At fixed $\kappa>1$ a fixed positive floor ratio makes this worst case linear rather than proportional to $\sqrt n$. This models always-connected branches, not switched-off or gated cells: a disconnected branch does not impose this floor.
+
+\paragraph{A distinct negative-rail pole.}
+If the negative rail instead comes from a separate first-order lag of bandwidth $\omega_f$, a different model has
+\[
+\dot x=-\omega_p x-\omega_u W_r^{-1}(A_+x-A_-z-b),\qquad
+\dot z=\omega_f(x-z),
+\]
+where $A_+,A_-$ are the minimal nonnegative split. Write $\widetilde M=W_r^{-1/2}MW_r^{-1/2}$. Eliminating $x$ from the homogeneous equations gives the symmetric quadratic pencil
+\[
+s^2I+s[(\omega_f+\omega_p)I+\omega_u\widetilde A_+]
+   +\omega_f[\omega_p I+\omega_u\widetilde A].
+\]
+Its stiffness is positive. Since $-W_r\preceq B\preceq W_r$ by pair squares, $\widetilde A_+=(\widetilde A+\widetilde B)/2\succ-I/2$. The condition $\omega_f+\omega_p\ge\omega_u/2$ suffices for stability: testing on a possibly complex modal vector gives a scalar polynomial with strictly positive real coefficients. Extra quiet shunt preserves the inequalities, but additional poles and unequal rail filters are not described by this model.
+
+This sufficient guarantee is asymptotically sharp uniformly over circuits in that model. Use $m=4^k$, $H=(\one\one^\top-2I_4)^{\otimes k}/\sqrt m$, whose row sums are one, and $A=\left[\begin{smallmatrix}I&cH\\cH&I\end{smallmatrix}\right]$ for $0<c<1$. With equal scaling, $W=(1+c\sqrt m)I$ and $\kappa=(1+c)/(1-c)$. The vector $(\one_m,-\one_m)$ is an eigenvector of $A$ and $A_+$ with eigenvalues $1-c$ and $1-c(\sqrt m+1)/2$. The latter divided by $1+c\sqrt m$ tends to $-1/2$, so below the threshold the scalar mode has negative damping and hence unstable poles at sufficiently large $m$. This is a counterexample to a scaling-independent stability guarantee, not a claim that other trims cannot stabilize a given circuit. Fully differential amplifiers without this separate rail stage do not satisfy the assumed pencil.
+
+\section{What to compare in hardware}
+A benchmark can control the entire numerical spectrum. Take $n=16$, $A=12I+(2I_4-\one\one^\top)^{\otimes2}$. Its eigenvalues are $8$ and $16$, with multiplicities $6$ and $10$. Compare a block diagonal matrix with six $\left[\begin{smallmatrix}12&4\\4&12\end{smallmatrix}\right]$ blocks and four scalar $16$ blocks. Even after optimal diagonal scaling, the two normalized times are $28/8$ and $16/8$, respectively: the dense signed system takes $1.75$ times longer at equal loaded unity-gain bandwidth in the minimal-split model. The two-dimensional block value follows by the constant-diagonal projector on its antisymmetric eigenvector and equal scaling. The same right-hand side can excite a slow mode in both cases: choose $x=\one_4\otimes(1,-1,0,0)^{\top}$ and place four comparator blocks on its positive--negative coordinate pairs; the remaining blocks occupy the zero coordinates. Then $b=8x$ for both. This is a proposed benchmark, not measured hardware performance.
+
+A physical test should measure the programmed signed differences, absolute row loads, loaded amplifier and rail bandwidths, and the source impedance. Use true numerical error rather than reaching a biased plateau, include inputs that excite the slow modes, and report DAC, ADC, and reset costs separately. The signed magnitude span cannot be held fixed in the extremal family as $n$ grows: for any distinct $i,j$, the product of the two diagonal-to-cross conductance-difference ratios is invariant under $L,R$, and is $(\mu\sqrt n/\beta+1)^2$ on the equality family. Whether the programmed magnitudes fit a given technology must be checked.
+
+The bandwidth allocation result is not a power, energy or area bound. With an ideal virtual ground the bank dissipation is $\sum_{ij}(G_++G_-)_{ij}v_j^2$; a common conductance scale changes this dissipation and input current without changing \eqref{eq:dynamics} at fixed loaded bandwidth. Implemented crosspoint or SRAM systems \cite{SunPNAS,Mannocci} and block or iterative solvers \cite{Zuo} need not reduce to our model. The active negative-resistance architecture of Abdelaleim et al.~\cite{Abdelaleim} instead treats the deviation from diagonal dominance as a separate settling parameter. Non-diagonal transforms, separate active current summing, partitioning and digital refinement are not covered. Fastest-mode certificates for reciprocal Stieltjes networks \cite{Ghasemi} address a different circuit class and spectral endpoint. Our results resolve the worst-case settling and diagonal design problem only for the stated signed mapping and idealized feedback.
+
+\paragraph{Acknowledgment.}
+OpenAI's GPT-6.2 Astra was used in the development of this research.
+
+\begin{thebibliography}{10}
+\bibitem{SunTED} Z. Sun, G. Pedretti, P. Mannocci, E. Ambrosi, A. Bricalli, and D. Ielmini, Time Complexity of In-Memory Solution of Linear Systems, \emph{IEEE Trans. Electron Devices} 67, 2945--2951 (2020). \href{https://doi.org/10.1109/TED.2020.2992435}{DOI}.
+\bibitem{SunICRC} Z. Sun, G. Pedretti, and D. Ielmini, Fast Solution of Linear Systems with Analog Resistive Switching Memory (RRAM), \emph{2019 IEEE Int. Conf. on Rebooting Computing}, pp.~1--5 (2019). \href{https://doi.org/10.1109/ICRC.2019.8914709}{DOI}.
+\bibitem{SunHuang} Z. Sun and R. Huang, Time Complexity of In-Memory Matrix-Vector Multiplication, \emph{IEEE Trans. Circuits Syst. II: Exp. Briefs} 68, 2785--2789 (2021). \href{https://doi.org/10.1109/TCSII.2021.3068764}{DOI}.
+\bibitem{Boman} E. G. Boman and B. Hendrickson, Support Theory for Preconditioning, \emph{SIAM J. Matrix Anal. Appl.} 25, 694--717 (2003). \href{https://doi.org/10.1137/S0895479801390637}{DOI}.
+\bibitem{MannocciJX} P. Mannocci and D. Ielmini, A Generalized Block-Matrix Circuit for Closed-Loop Analog In-Memory Computing, \emph{IEEE J. Explor. Solid-State Comput. Devices Circuits} 9, 47--55 (2023). \href{https://doi.org/10.1109/JXCDC.2023.3265803}{DOI}.
+\bibitem{SunPNAS} Z. Sun et al., Solving matrix equations in one step with cross-point resistive arrays, \emph{Proc. Natl. Acad. Sci. U.S.A.} 116, 4123--4128 (2019). \href{https://doi.org/10.1073/pnas.1815682116}{DOI}.
+\bibitem{Mannocci} P. Mannocci et al., A fully integrated analogue closed-loop in-memory computing accelerator based on static random-access memory, \emph{Nat. Electron.} 9, 200--212 (2026). \href{https://doi.org/10.1038/s41928-025-01549-1}{DOI}.
+\bibitem{Zuo} P. Zuo, Q. Wang, Y. Luo et al., Precise and scalable analogue matrix equation solving using resistive random-access memory chips, \emph{Nat. Electron.} 8, 1222--1233 (2025). \href{https://doi.org/10.1038/s41928-025-01477-0}{DOI}.
+\bibitem{Abdelaleim} O. Abdelaleim, A. Prakash, A. Irfanoglu, and V. Milutinovi\'c, Compute-In-Memory Analog Solver Circuit for Linear Symmetric Positive-Definite Systems Approaching $O(1)$ Complexity, \emph{IEEE Access} 14, 98906--98921 (2026). \href{https://doi.org/10.1109/ACCESS.2026.3708425}{DOI}.
+\bibitem{Ghasemi} A. Ghasemi, Row-Local Spectral Certificates and Analog Courant Metrics for Finite-Bandwidth Feedback-Coupled Solvers, \href{https://arxiv.org/abs/2607.27609v2}{arXiv:2607.27609v2} (2026).
+\end{thebibliography}
+\end{document}

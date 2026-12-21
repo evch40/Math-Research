@@ -1,0 +1,174 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp transfer loss through a single attenuating optical mode},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\title{\vspace{-1.1em}Sharp transfer loss through a single attenuating optical mode}
+\author{Evyavan Choudhary\\{\small Georgia Institute of Technology}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.65em}
+\begin{abstract}
+Consider a phase-matched star of lossless optical modes coupled only through a single attenuating mode. For an arbitrary centrally symmetric convex bound on the vector of coupling strengths, the smallest transfer deficit over length \(L\) has leading term \(2\gamma d^2/L\), where \(\gamma\) is the central mode's amplitude attenuation and \(d\) is an intrinsic distance on the Euclidean sphere in the norm of the coupling bound. The converse covers every admissible control, and an exact trajectory of the propagation equations attains this coefficient. For equal terminal caps \(G\) and auxiliary caps \(g_iG\), the squared distance is \((k+2)/(G^2(k+1))\), with \(k=\sum_i g_i^2\). Every asymptotically optimal transfer has the same aggregate auxiliary power profile, even though the auxiliaries are empty at both ends of the limiting path. Auxiliary improvement is specific to separate edge caps: it disappears under one Euclidean cap.
+\end{abstract}
+
+\section{Model and relation to prior work}
+We use a forward, power-normalized coupled-mode model with \(n\ge2\) peripheral modes and one central mode. In a fixed phase reference, the reciprocal couplings are real and may vary along the device. After subtracting a common propagation constant there are no diagonal detunings and no direct peripheral couplings. The complex amplitudes at the peripheral and central modes are thus of the form \(x\in\R^n\) and \(-iy\) if initialized in this form. For propagation length coordinate \(z\) they satisfy
+\begin{equation}\label{eq:model}
+ x'=-yu,\qquad y'=u\cdot x-\gamma y,\qquad x(0)=p,\quad y(0)=0 .
+\end{equation}
+Here \(\gamma>0\) and \(u\) have units of inverse length, and \(p\) is a real unit vector. An isolated central mode has power decay \(e^{-2\gamma z}\). For a real unit target \(w\), transferred power is \(P(L)=|w\cdot x(L)|^2\). The admissible \(u\) are measurable with values in a fixed compact convex body \(K=-K\) with nonempty interior in \(\R^n\). Let \(P_K^*(L)\) be the supremum of \(P(L)\); both signs of the target amplitude count as the same output.
+
+Optical adiabatic transfer through an intermediate guide is established \cite{longhi06,longhi07}. Star topologies have been proposed for splitting power among final outputs \cite[Eq.~(2) and Figs.~1--3]{rangelov}, and photonic tripods with an extra guide have been implemented for holonomy \cite[Figs.~2--3]{neef}. Wang et al.\ \cite[Sec.~5.2, Eq.~(34)]{wang} derived the two-terminal coefficient under separate, possibly unequal caps in perturbative optimization. Luo et al.\ \cite{luo} formulate a quasi-adiabatic least-action approach, and Liu et al.\ \cite[Secs.~2, 4]{liu} study intermediate-state occupancy in three levels. For two equal caps the sharp coefficient also follows from Mar\'in Mu\~noz \cite[Lemma~6.1 and proof of Theorem~6.3]{marin}, with zero terminal decay and a central plateau decreasing with length. His extra bus modes have positive loss, unlike our auxiliary leaves. Our results identify the all-control coefficient for a general real coupling body, evaluate it with multiple lossless auxiliaries and separate caps, and determine the auxiliary occupation forced by sharpness.
+
+\section{The distance controlling transfer}
+Use \(\norm{v}_K=\inf\{r>0:v\in r K\}\). For two points of the Euclidean unit sphere let \(d_K\) be the distance with length \(\int\norm{q'}_K\), over absolutely continuous sphere paths. Put
+\begin{equation}\label{eq:d}
+ d=\min\{d_K(p,w),\,d_K(p,-w)\}.
+\end{equation}
+The norm for sphere tangents is the ambient \(K\)-norm restricted to the tangent space, not the gauge of a tangential projection of \(K\).
+
+\begin{theorem}\label{thm:distance}
+For fixed \(K,p,w,\gamma\) as above,
+\begin{equation}\label{eq:law}
+ \lim_{L\to\infty}L(1-P_K^*(L))=2\gamma d^2 .
+\end{equation}
+There are controls with \(y(L)=0\), \(x(L)\) parallel to \(w\), and
+\(1-P(L)=2\gamma d^2/L+O(L^{-2})\).
+If \(p\notin\{w,-w\}\) the optimal deficit is strictly positive for every finite \(L\).
+For any sequence with \(L(1-P(L))\to2\gamma d^2\), write \(X_L(t)=x(Lt)\) and \(Y_L(t)=L|y(Lt)|\) on \([0,1]\). Then \(Y_L\to d\) in \(L^2(0,1)\). The \(X_L\) are uniformly precompact, and every uniform limit is a constant-\(K\)-speed minimizing sphere path to the target line.
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:model} gives \((\norm{x}_2^2+y^2)'=-2\gamma y^2\). Because all endpoint power outside \(w\) counts against transfer, this implies
+\begin{equation}\label{eq:balance}
+ 1-P(L)=2\gamma\int_0^L y^2\dd z+y(L)^2+
+ \norm{(I-ww^{\mathsf T})x(L)}_2^2 .
+\end{equation}
+Let \(\Delta=1-P(L)\), \(M=\max_{v\in K}\norm{v}_2\), and \(D_E=\min_\pm\norm{p\mp w}_2\).
+For the sign nearest to \(x(L)\), its squared distance to \(\pm w\) is at most \(2(1-\sqrt{P(L)})\le2\Delta\). Since \(\norm{x(L)-p}_2\le M\int_0^L |y|\), Cauchy--Schwarz gives \(D_E\le M\sqrt{L\Delta/(2\gamma)}+\sqrt{2\Delta}\). This gives a positive uniform lower bound on \(\Delta\) at fixed \(L\) when \(D_E>0\).
+
+For the asymptotic converse it suffices to consider sequences with \(L\Delta\) bounded. In normalized time,
+\begin{equation}\label{eq:gauge}
+ \norm{X_L'}_K\le Y_L,\qquad
+ \int_0^1 Y_L^2\dd t=L\int_0^L y^2\dd z .
+\end{equation}
+Norm equivalence and Cauchy--Schwarz give equicontinuity and uniform precompactness. On a subsequence let \(X_L\to Q\) uniformly and \(Y_L\rightharpoonup Y\) weakly in \(L^2(0,1)\), using \eqref{eq:balance}. The finite-time power identity gives
+\[
+ \int_0^1 (1-\norm{X_L(t)}_2^2)\dd t
+ \le (L^{-1}+2\gamma)\int_0^L y(z)^2\dd z=O(L^{-1}).
+\]
+It follows that \(Q\) lies on the sphere, with \(Q(0)=p\) and \(Q(1)=\pm w\). For any \(s<t\), testing the weak limit against the interval indicator in \eqref{eq:gauge} gives
+\(\norm{Q(t)-Q(s)}_K\le\int_s^t Y\dd v\).
+Thus \(Q\) is absolutely continuous, \(\norm{Q'}_K\le Y\) almost everywhere, and
+\begin{equation}\label{eq:lower}
+ d\le\int_0^1\norm{Q'}_K\dd t\le\int_0^1Y\dd t\le\norm{Y}_{L^2}
+ \le\liminf_L\left(L\int_0^L y^2\dd z\right)^{1/2}.
+\end{equation}
+Use a subsequence along the lower limit in applying this to \eqref{eq:balance}. This proves the lower bound, also along sequences approaching the supremum with \(o(L^{-1})\) errors.
+
+For recovery, there exists a minimizing \(K\)-unit-speed path \(q:[0,d]\to S^{n-1}\) to one sign of \(w\): reparametrize a minimizing sequence at constant speeds on \([0,1]\), take a uniform limit, and use the supremum-of-partition-sums characterization for lower semicontinuity of length. If \(d=0\) take \(u=0\). Otherwise choose a smooth profile \(\chi_L\), between zero and one, zero at \(0,L\), positive inside, and equal to one except on two fixed-length end intervals, with uniformly bounded derivative. Write
+\[
+\begin{gathered}
+ B=\int_0^L\chi_L\dd z,\qquad \eta=C/L,\qquad
+ b=\frac{d}{(1-\eta)B},\qquad y=b\chi_L,\\
+ s(z)=\frac{d}{B}\int_0^z\chi_L\dd v,\qquad
+ A(z)=\sqrt{1-y(z)^2-2\gamma\int_0^z y(v)^2\dd v}.
+\end{gathered}
+\]
+For fixed \(C\) and large \(L\), \(A=1+O(L^{-1})\) uniformly and \(A\le1\). Set
+\begin{equation}\label{eq:recovery}
+ x=Aq(s),\qquad u=-A(1-\eta)q'(s)+\frac{y'+\gamma y}{A}q(s).
+\end{equation}
+The change of variable is locally bi-Lipschitz on the open interval, so almost-everywhere derivatives of the geodesic suffice. The transverse term has \(K\)-norm at most \(1-\eta\). The radial term has \(K\)-norm \(O(L^{-1})\) with a constant independent of fixed \(C\) for sufficiently large \(L\) (use \(1-\eta\ge1/2\)). Take \(C\) large enough to absorb it. Now \(q\cdot q'=0\), \(s'=(1-\eta)y\), and \(AA'=-y(y'+\gamma y)\). Substituting \eqref{eq:recovery} verifies \eqref{eq:model} exactly. The terminal state is aligned and the hub is empty, so the deficit is \(2\gamma b^2\int_0^L\chi_L^2=2\gamma d^2/L+O(L^{-2})\).
+
+Along a sharp sequence equality holds throughout \eqref{eq:lower} in the limit. The \(L^2\) norms of \(Y_L\) converge to \(d\) by \eqref{eq:balance} and the lower bound; every weak limit is the constant \(d\) by equality in Cauchy--Schwarz. Hence the convergence is strong. Every \(Q\) then has \(K\)-speed \(d\) almost everywhere and length \(d\). This includes \(d=0\) and does not claim convergence of signed hub amplitudes or vector velocities.
+\end{proof}
+
+\section{Separate caps and forced auxiliary occupation}
+Take \(p=e_1,w=e_2\) in the standard basis, and suppose
+\[
+ |u_1|,|u_2|\le G,\qquad |u_i|\le g_iG\quad(3\le i\le n),\qquad
+ k=\sum_{i=3}^n g_i^2 .
+\]
+Here \(G>0\); only auxiliaries with positive caps are included, since an initially empty zero-cap mode stays empty. Put \(D=\sqrt{(k+2)/(k+1)}\), \(s_0=D/(k+2)\), \(s_1=D-s_0\). The arclength variables here are dimensionless, with derivative caps \(1,1,g_3,\ldots,g_n\); the physical distance \(d\) in \eqref{eq:d} has units of length.
+
+\begin{theorem}\label{thm:box}
+For these separate caps \(d=D/G\) and
+\begin{equation}\label{eq:box}
+ \lim_{L\to\infty}L(1-P_K^*(L))=\frac{2\gamma}{G^2}\,\frac{k+2}{k+1}.
+\end{equation}
+For any sequence achieving this coefficient, the aggregate auxiliary power
+\(\sum_{i=3}^n |x_i(Lt)|^2\) converges uniformly for \(0\le t\le1\) to \(F(Dt)\), where
+\begin{equation}\label{eq:profile}
+ F(s)=
+ \begin{cases}
+ k s^2,&0\le s\le s_0,\\
+ 1-(D-s)^2-s^2,&s_0\le s\le s_1,\\
+ k(D-s)^2,&s_1\le s\le D .
+ \end{cases}
+\end{equation}
+Its peak and its mean over normalized propagation length are \(k/[2(k+1)]\) and \(k/[3(k+2)]\). At both \(s_0,s_1\), the limiting modulus of auxiliary \(i\) is \(g_i s_0\).
+The coefficient and occupation conclusions also hold under separate modulus caps on independently complex couplings in the Hermitian star equations with central attenuation.
+\end{theorem}
+
+\begin{proof}
+Parametrize any sphere path by dimensionless box arclength on \([0,S]\). At \(v=S/(k+2)\) the remaining distance to the target gives \(|q_1(v)|\le S-v\). The initial condition gives \(|q_2(v)|\le v,\ |q_i(v)|\le g_i v\) for \(i\ge3\). Then
+\begin{equation}\label{eq:rectangle}
+ 1\le (S-v)^2+(k+1)v^2=S^2\frac{k+1}{k+2}.
+\end{equation}
+Thus \(S\ge D\). Conversely use the positive-orthant path
+\[
+(q_1,q_2,q_i)=
+ \begin{cases}
+ \bigl(\sqrt{1-(k+1)s^2},\ s,\ g_i s\bigr),&0\le s\le s_0,\\
+ \left(D-s,\ s,\ g_i\sqrt{\bigl[1-(D-s)^2-s^2\bigr]/k}\right),
+       &s_0\le s\le s_1
+ \end{cases}
+\]
+for \(i\ge3\), with \(q_1,q_2\) as indicated also when there are no auxiliaries. Obtain the final portion by reflecting the first and swapping the terminals. Omit the zero-length middle portion when \(k=0\). At \(s_0\), \(q_1=(k+1)s_0\) and its derivative is \(-1\); earlier its derivative has modulus at most one. For \(k>0\) the middle auxiliary factor after removal of \(g_i\) is concave with endpoint derivatives \(1,-1\), and therefore has slope modulus at most one. Pieces meet continuously, lie on the sphere and obey all the derivative caps. This proves \(d=D/G\).
+
+Equality in \eqref{eq:rectangle} forces all component bounds to be attained at \(s_0\) for every minimizing path. The reversed argument forces their reverse bounds at \(s_1\). Attainment of a Lipschitz bound between two times forces linear behavior between them, also for the moduli. In particular \(|q_2(s)|=s\) for \(s\le s_1\), \(|q_1(s)|=D-s\) for \(s\ge s_0\), and \(|q_i(s)|=g_i s\) up to \(s_0\), with the reverse formula after \(s_1\). The unit-sphere identity fixes the aggregate in the middle. Substitution at \(D/2\) and integration give the peak and mean of \eqref{eq:profile}. By Theorem~\ref{thm:distance} every sharp subsequential limit has this profile in normalized propagation time, so the aggregate and the milestone moduli have the asserted limits without passing to a subsequence.
+
+For complex controls, denote leaf amplitudes by \(a_i\) and the central amplitude by \(b_{\rm h}\). The hub-to-leaf Hamiltonian entry is \(u_i\) and the reverse entry is its conjugate. Hence the power balance is unchanged; the modulus derivative bound is \(\big|(|a_i|)'\big|\le |u_i|\,|b_{\rm h}|\) almost everywhere. In normalized time the vector of moduli now has the same box derivative bound by the scaled hub modulus as in \eqref{eq:gauge}, and the same endpoint axes. The lower-bound compactness proof and its equality implications apply to the moduli. Since the real recovery is admissible, complex phases confer no leading benefit under separate caps. No corresponding modulus argument for arbitrary \(K\) is used.
+\end{proof}
+
+\section{What resource is held fixed?}
+For two leaves with possibly unequal caps \(C_1,C_2>0\), the distance is
+\[
+ \int_0^{\pi/2}\max\{\sin\theta/C_1,\cos\theta/C_2\}\dd\theta
+ =\sqrt{C_1^{-2}+C_2^{-2}},
+\]
+by splitting the arc integral at \(\tan\theta=C_1/C_2\). A quarter-circle is shortest because any other path to a target sign must traverse at least one such quadrant, and all extra arclength has nonnegative cost. This recovers the earlier two-leaf coefficient. With all separate caps equal to \(G\), the factor in \eqref{eq:box} is \(n/(n-1)\) in place of \(2\). One additional equal-cap leaf changes that factor from \(2\) to \(3/2\), and any sharp sequence must approach peak auxiliary power \(1/4\).
+
+If the instantaneous constraint instead is \(\norm{u}_2\le R\), the metric is spherical arclength divided by \(R\). The two-terminal distinction between this bound and separate caps has been noted before \cite[Remark~9.1]{marin}. For orthogonal terminals the distance is \(\pi/(2R)\), attained in the terminal plane regardless of the number of auxiliaries. Alternatively, if the root sum of squares of the \emph{separate cap ratings} is fixed at \(R=G\sqrt{k+2}\), then \(d=(k+2)/(R\sqrt{k+1})\) is increasing as a function of \(k>0\) and continuous at zero. Improvement in \eqref{eq:box} uses additional separately available coupling, not an improvement under either shared budget.
+
+Effective signed couplings and simultaneous independent caps are model inputs. A fixed sign on each edge can be rephased by a fixed leaf phase, but one such rephasing cannot remove a longitudinal sign change; a varying phase reference generally introduces diagonal terms. Ordinary separation tuning alone need not realize the admissible controls. This single-frequency phase-matched model assumes lossless peripheral modes, no backward waves and no direct peripheral coupling. Common attenuation, if present, would multiply all fixed-length output powers by a common exponential power factor; unequal leaf loss changes the optimization. The result does not predict device loss, bandwidth, or transmission for a fabricated layout.
+
+\medskip
+\noindent\textbf{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{longhi06} S. Longhi, Adiabatic passage of light in coupled optical waveguides, \emph{Phys. Rev. E} \textbf{73}, 026607 (2006).
+\href{https://doi.org/10.1103/PhysRevE.73.026607}{doi:10.1103/PhysRevE.73.026607}.
+\bibitem{longhi07} S. Longhi, G. Della Valle, M. Ornigotti, and P. Laporta, Coherent tunneling by adiabatic passage in an optical waveguide system, \emph{Phys. Rev. B} \textbf{76}, 201101(R) (2007).
+\href{https://doi.org/10.1103/PhysRevB.76.201101}{doi:10.1103/PhysRevB.76.201101}.
+\bibitem{rangelov} A. A. Rangelov and N. V. Vitanov, Achromatic multiple beam splitting by adiabatic passage in optical waveguides, \emph{Phys. Rev. A} \textbf{85}, 055803 (2012).
+\href{https://doi.org/10.1103/PhysRevA.85.055803}{doi:10.1103/PhysRevA.85.055803}.
+\bibitem{neef} V. Neef et al., Three-dimensional non-Abelian quantum holonomy, \emph{Nat. Phys.} \textbf{19}, 30--34 (2023).
+\href{https://doi.org/10.1038/s41567-022-01807-5}{doi:10.1038/s41567-022-01807-5}.
+\bibitem{wang} Y.-D. Wang, R. Zhang, X.-B. Yan, and S. Chesi, Optimization of STIRAP-based state transfer under dissipation, \emph{New J. Phys.} \textbf{19}, 093016 (2017).
+\href{https://doi.org/10.1088/1367-2630/aa7f5d}{doi:10.1088/1367-2630/aa7f5d}.
+\bibitem{luo} S. Luo, Y. Fang, Y. Wang, and S. Chesi, Principle of least action for quasi-adiabatic state transfers with dissipation, \href{https://arxiv.org/abs/2402.12807v2}{arXiv:2402.12807v2} (2024).
+\bibitem{liu} K. Liu, D. Sugny, X. Chen, and S. Gu\'erin, Optimal Pulse Design for Dissipative-Stimulated Raman Exact Passage, \emph{Entropy} \textbf{25}, 790 (2023).
+\href{https://doi.org/10.3390/e25050790}{doi:10.3390/e25050790}.
+\bibitem{marin} C. Mar\'in Mu\~noz, Quantum state transfer through a lossy bus: fundamental error limits for every control pulse, with application to IBM's meter-scale interconnects, version 1, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.23836450}{doi:10.5281/zenodo.23836450}.
+\end{thebibliography}
+\end{document}

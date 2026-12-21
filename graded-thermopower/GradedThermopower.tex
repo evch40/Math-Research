@@ -1,0 +1,282 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact Power Limits for a Graded Thermoelectric Leg},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.4em}
+\title{Exact Power Limits for a Graded Thermoelectric Leg}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A temperature profile and a spatially graded Seebeck coefficient are coupled through the thermal balance of a thermoelectric generator. With fixed transport coefficients and fixed mean Seebeck coefficient, we eliminate the material profile and express electrical power as the mean drive minus a strictly convex logarithmic temperature cost. For constant conductivities the minimized cost has an exact derivative, giving a unique globally optimal current below a critical drive, a finite unattained optimum at criticality, and unbounded power above it in the temperature-unconstrained model. A fixed Seebeck interval containing the mean in its interior is inactive for small bath temperature differences. In that regime the exact improvement over the best uniform leg is fourth order in the bath temperature difference, with an explicit coefficient and quantitative stability. The large-current alternatives diagnose limitations of the ideal model, not feasible device operation.
+\end{abstract}
+
+\section{Steady generator and mean constraint}
+Consider one leg of length $L$ and constant cross-sectional area. Let $x$ increase from the hot end $0$ to the cold end $L$, and prescribe absolute temperatures $T_h>T_c>0$ \emph{at the leg ends}. Let $J\ge0$ denote uniform conventional current density, $\kappa$ thermal conductivity, $\rho$ electrical resistivity, and $S$ the Seebeck coefficient relative to the electrical reference. For the one-dimensional steady constitutive model,
+\begin{equation}\label{eq:model}
+ E=-V'=\rho J+ST',\qquad
+ q=JST-\kappa T',\qquad
+ q'=JE,\qquad
+ (\kappa T')'+\rho J^2=JT S'.
+\end{equation}
+Here $E$ is the electric field in the transport equations, $V$ the corresponding voltage, $q$ the heat flux, and primes denote spatial derivatives. The last identity follows from the other three; $S'$ is a spatial grade, not an intrinsic temperature-dependence coefficient. The delivered electrical power per cross-sectional area is
+\begin{equation}\label{eq:power}
+ P=-\int_0^L JE\,dx=J[V(L)-V(0)]=q(0)-q(L).
+\end{equation}
+At $P>0$ and $J>0$ the pair is consistent with a passive load of area-specific resistance $P/J^2$ (multiply the load resistance in ohms by the leg cross section to obtain this quantity). If device area is $\mathcal A$, actual power is $\mathcal A P$ and current is $\mathcal A J$. Conductivity $\kappa$ has units $\mathrm{W/(m\,K)}$, resistivity $\rho$ units $\mathrm{\Omega\,m}$, and $S$ units $\mathrm{V/K}$.
+
+Initially allow prescribed $\kappa\in C^1[0,L]$ and $\rho\in C[0,L]$, both positive and independent of temperature and of the chosen $S$. Let $H$ be the conductive temperature, $(\kappa H')'=0$ with the same bath data. Write $\Delta=T_h-T_c$, let $\mathcal R=\int_0^L\kappa^{-1}\,dx$, and require the weighted mean
+\begin{equation}\label{eq:mean}
+ \bar S=\mathcal R^{-1}\int_0^L S/\kappa\,dx>0 .
+\end{equation}
+For constant $\kappa$ this is the ordinary spatial mean. For $J=0$, $T=H$ and the open-circuit voltage is $\bar S\Delta$. At nonzero current the Seebeck voltage generally depends on the loaded temperature profile. At each $J>0$, the unrestricted admissible class is all $S\in C^1$ with this mean and all positive $T\in C^2$ solving \eqref{eq:model} with the bath data. Unless a bound is stated, we impose neither upper temperature nor derivative constraints. The result concerns ideal steady pairs and delivered power, not conversion efficiency, optimal device area, measured performance, or temperature-dependent material tradeoffs.
+
+\paragraph{Relation to graded-generator theory.}
+Helmers et al.~\cite{helmers} optimize composition by finite-element heat balance and a coupled local criterion. Zabrocki et al.~\cite{zab10,zab11} analyze linear material profiles. The chapter by M\"uller et al.~\cite[author draft, Sec.~1.5.3, Fig.~1.4 and Table~1.1]{crc} reports a power gain on varying the Seebeck slope at the same spatial mean with both conductivities constant. Gerstenmaier and Wachutka~\cite{gw} introduce a generalized Lagrange multiplier method for graded thermoelectric converters. Seifert, Pluschke and Zabrocki~\cite[Secs.~3--5, p.~691 and Appendix~C]{spz} adapt it to maximum electrical power of an ideal fixed-length leg, obtaining coupled stationary equations for prescribed $z(x)$ and $\kappa(x)$ in each solve. Their numerical fixed-mean, fixed-electrical-conductivity comparison uses a spatially linear thermal conductivity and iteration in $z$. We use the same steady thermoelectric laws but eliminate an unrestricted spatial $S$ at fixed mean and prescribed transport coefficients. The conclusions are an exact global certificate and an explicit current optimization in the constant-transport case, not the introduction of graded power optimization. Snyder and Ursell's original compatibility criterion \cite{su} targets efficiency; Seifert et al.~\cite{pc} separately analyze power-related compatibility for graded fixed-length generators.
+
+\section{An exact global certificate}
+\begin{theorem}[Temperature reduction]\label{thm:reduce}
+Write $A_0=\bar S\Delta$ and $v=\log(T/H)$. At every admissible steady pair with $J>0$,
+\begin{equation}\label{eq:energy}
+ P=A_0J-F_J(v),\qquad
+ F_J(v)=\int_0^L\big[\kappa H(v')^2+\rho J^2 e^{-v}\big]\,dx,\qquad
+ v(0)=v(L)=0 .
+\end{equation}
+Conversely every $v\in C^2[0,L]$ with zero endpoints gives an admissible pair at that current by $T=H e^v$ and \eqref{eq:recon} below. The best fixed-current power is $A_0J-\mathcal E(J)$, where $\mathcal E(J)=\min_{H^1_0(0,L)}F_J$. The minimizer $v_J$ is unique, belongs to $C^2$, and is strictly positive in the interior. At $J=0$ put $v_0=0$ and $\mathcal E(0)=0$.
+\end{theorem}
+\begin{proof}
+Since $\kappa H'=-\Delta/\mathcal R$ is constant, $-J\int S H'=A_0J$. Put $W=T-H$, which vanishes at the ends. Integrate $-J\int S W'$ by parts and use \eqref{eq:model} to obtain
+\[
+ P-A_0J=\int_0^L(1-H/T)(\kappa T')'\,dx-\int_0^L\rho J^2 H/T\,dx.
+\]
+The first term is $-\int\kappa H[(T'/T)^2-(H'/H)(T'/T)]$, by a second integration by parts. Substitute $T'/T=v'+H'/H$; the cross term integrates to zero since $\kappa H'$ is constant. This proves \eqref{eq:energy}. Conversely set $T=H e^v$ and reconstruct by
+\begin{equation}\label{eq:recon}
+ S'=\frac{(\kappa T')'+\rho J^2}{JT},
+\end{equation}
+with the single additive constant determined by \eqref{eq:mean}; defining $E,q,V$ gives the steady laws.
+
+The derivative term is coercive on $H_0^1$, and a bounded sequence in $H_0^1$ has a subsequence converging uniformly in one dimension. The gradient term is weakly lower semicontinuous and the exponential term passes to the uniform limit. Existence and uniqueness follow from this compactness and strict convexity. The minimizer solves
+\begin{equation}\label{eq:euler}
+ -2(\kappa H v_J')'=\rho J^2e^{-v_J}.
+\end{equation}
+Integration gives the stated regularity, and strict positivity follows from strict concavity in the coordinate $\int_0^x(\kappa H)^{-1}$ with zero endpoints. Thus the relaxed Sobolev optimum is itself an admissible classical pair.
+\end{proof}
+
+There is a quantitative fixed-current certificate, not just a stationary equation. For $w=v-v_J$ the exact loss from the fixed-current optimum is
+\begin{equation}\label{eq:stability}
+ F_J(v)-\mathcal E(J)
+ =\int_0^L\big[\kappa H(w')^2+\rho J^2e^{-v_J}(e^{-w}-1+w)\big]\,dx
+ \ \ge\ \min(\kappa H)\,\|w'\|_2^2.
+\end{equation}
+This follows by expanding the quadratic term and testing \eqref{eq:euler} against $w$. The inequality holds without any bound on $S'$. Also $(q/T)'=\rho J^2/T+\kappa(T'/T)^2\ge0$ from \eqref{eq:model}. Thus if $P>0$, $q(0)>0$ and $P\le q(0)(1-T_c/T_h)$. The reduction does not replace the heat input by a fixed quantity.
+
+\section{The fully optimized current for constant transport}
+For this section $\kappa,\rho$ are constants. Set
+\[
+ H(x)=T_h-ax,\quad a=\Delta/L,\quad
+ s(x)=\int_0^x\frac{dz}{H(z)},\quad
+ \tau=s(L)=a^{-1}\log(T_h/T_c),\quad b=\sqrt{T_h/T_c}.
+\]
+For $d>-\pi^2/\tau^2$ use the two elementary functions
+\[
+ C_d=\begin{cases}
+ \cosh(\tau\sqrt d),&d\ge0,\\
+ \cos(\tau\sqrt{-d}),&d<0,
+ \end{cases}
+ \qquad
+ B_d=\begin{cases}
+ \sinh(\tau\sqrt d)/\sqrt d,&d>0,\\
+ \tau,&d=0,\\
+ \sin(\tau\sqrt{-d})/\sqrt{-d},&d<0.
+ \end{cases}
+\]
+
+\begin{theorem}[Exact current and power]\label{thm:current}
+For $J>0$ there is a unique $d\in(-\pi^2/\tau^2,a^2/4)$ such that
+\begin{equation}\label{eq:current}
+ \frac{\rho T_h}{4\kappa}J^2 B_d^2=b^2+1-2b C_d .
+\end{equation}
+As $J$ goes from zero to infinity this parameter decreases strictly from $a^2/4$ to $-\pi^2/\tau^2$, and
+\begin{align}
+ \mathcal E'(J)&=4\sqrt{\kappa\rho}\sqrt{T_h+T_c-2\sqrt{T_h T_c}\,C_d},\label{eq:Ec}\\
+ \mathcal E(J)&=J\mathcal E'(J)+\kappa\tau(4d-a^2).\label{eq:E}
+\end{align}
+Thus $\mathcal E$ is strictly convex. Define $A_c=4\sqrt{\kappa\rho}(\sqrt{T_h}+\sqrt{T_c})$.
+\begin{enumerate}
+\item If $0<A_0<A_c$, there is a unique optimal $J_*>0$ given by $\mathcal E'(J_*)=A_0$. The global maximum power is $\kappa\tau(a^2-4d_*)$, with the unique reconstructed profile. Equivalently $C_{d_*}=(T_h+T_c-A_0^2/(16\kappa\rho))/(2\sqrt{T_hT_c})$, and \eqref{eq:current} gives the current.
+\item If $A_0=A_c$, the supremum is $\kappa(a^2\tau+4\pi^2/\tau)$ and is not attained at finite current.
+\item If $A_0>A_c$, the unrestricted model has unbounded delivered power.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The minimizer depends smoothly on $J$, by differentiating \eqref{eq:euler} or the implicit function theorem: the linearized Dirichlet operator is $-2(\kappa H\partial_x)' + \rho J^2e^{-v_J}$, coercive with a bounded inverse in the classical boundary value spaces. Differentiating the optimized value, stationarity gives $\mathcal E'(J)=2\rho J\int e^{-v_J}\,dx$.
+
+Use $s$ as coordinate and set $w(s)=v_J(x(s))+as$, so $H=T_h e^{-as}$ and
+\[
+ w_{ss}=-\frac{\rho J^2 T_h}{2\kappa}e^{-w},\qquad w(0)=0,\quad w(\tau)=2\log b .
+\]
+Put $Y=e^{w/2}>0$. The first integral gives $Y_{ss}=dY$ and
+\begin{equation}\label{eq:first}
+ Y_s^2-dY^2=\frac{\rho J^2T_h}{4\kappa},\qquad Y(0)=1,\quad Y(\tau)=b .
+\end{equation}
+A positive solution on this closed interval requires $d>-\pi^2/\tau^2$, since the positive arcs of a nonzero trigonometric solution at or below that value are too short. The endpoint formula is $Y_s(0)=(b-C_d)/B_d$, and $C_d^2-dB_d^2=1$. These give \eqref{eq:current}. On the allowed interval both $C_d$ and $B_d$ strictly increase in $d$ (on the negative part use strict decrease of $\sin\theta/\theta$ for $0<\theta<\pi$). The left quotient for $J^2$ therefore ranges strictly from infinity at $-\pi^2/\tau^2$ to zero at $a^2/4$. This proves the parameter claim, including uniqueness.
+
+Using either the endpoint derivatives of $w$ or the Wronskian of $Y$ and the solution of $Z_{ss}=dZ$ with $Z(0)=0,Z_s(0)=1$, one finds
+\[
+ \int_0^\tau Y^{-2}\,ds=B_d/b .
+\]
+Indeed $(Z/Y)_s=Y^{-2}$ and $Z(\tau)=B_d$. Thus $\mathcal E'(J)=2\rho J T_h B_d/b$, which together with \eqref{eq:current} is \eqref{eq:Ec}. In the $s$ coordinate the gradient energy is $\kappa\int_0^\tau(w_s-a)^2\,ds$. Since $w_s^2=4d+(\rho J^2T_h/\kappa)e^{-w}$ and $w(\tau)-w(0)=a\tau$, combining it with the second term in \eqref{eq:energy} gives \eqref{eq:E}.
+
+The derivative $\mathcal E'$ increases strictly from zero to $A_c$, proving the finite optimum condition. At criticality the power increases strictly with $J$; put $\theta=\tau\sqrt{-d}$ near $\pi$. Equation \eqref{eq:current} gives $J$ comparable to $(\pi-\theta)^{-1}$, while \eqref{eq:Ec} gives $A_c-\mathcal E'=O((\pi-\theta)^2)$. Consequently $J(A_c-\mathcal E')\to0$ and \eqref{eq:E} yields the critical supremum. It is not attained at finite $J$ because the power derivative is strictly positive there. In the supercritical case $\mathcal E(J)/J\to A_c$, so power grows without bound.
+\end{proof}
+
+\paragraph{Which idealizations matter at large current.}
+The fixed-current maximizing grade increases strictly from hot to cold. In fact, since $T=H^2Y^2/T_h$, putting $r=Y_s/Y$ in \eqref{eq:recon} and \eqref{eq:first} gives
+\begin{equation}\label{eq:grade}
+ JS'=\frac{\kappa}{H^2}
+       \left[6(r-a/2)^2+2(a^2/4-d)\right]>0 .
+\end{equation}
+For example, \eqref{eq:first} gives $4r^2=4d+(\rho J^2T_h/\kappa)Y^{-2}$ and $w_{ss}=-(\rho J^2T_h/(2\kappa))Y^{-2}$; substitution into $T''/T$ yields the displayed square. This grade also makes the linear steady thermal boundary value problem at that $S,J$ coercive. Moreover,
+\begin{equation}\label{eq:cbound}
+ J\int_0^L H S'\,dx=\mathcal E(J)-J\mathcal E'(J)/4
+ \ \le\ 3J\mathcal E'(J)/4 .
+\end{equation}
+For the equality integrate \eqref{eq:recon} against $H$; integration by parts gives the cost plus $\kappa[H T'/T]_0^L=\kappa[w_s]_0^\tau=-J\mathcal E'/4$. The inequality is \eqref{eq:E} with $d<a^2/4$. Since $S$ is increasing and $\bar S$ is its spatial mean,
+\[
+ \Delta(\bar S-S(0))=\int_0^L(H-T_c)S'\,dx,\qquad
+ S(L)-\bar S\le T_c^{-1}\int_0^L HS'\,dx .
+\]
+In particular on the portion with $A_0\ge\mathcal E'(J)$, which includes the finite optimum or the entire critical and supercritical branches, $S(0)\ge\bar S/4$ and $S(L)\le\bar S+3A_c/(4T_c)$. Thus even a sufficiently wide positive fixed Seebeck interval alone can retain the formal high-current behavior.
+
+This does not leave the temperature bounded: for negative $d$ the endpoint solution is $Y(s)=[\sin(\theta(1-s/\tau))+b\sin(\theta s/\tau)]/\sin\theta$. At each fixed interior $x$, as $\theta\to\pi$ one has $Y\asymp J$ and hence $T\asymp J^2$. The end temperatures in the model do not impose an interior temperature ceiling. In contrast, a constraint $T(x)\le T_{\max}$ implies directly from \eqref{eq:energy}
+\[
+ P\le A_0 J-J^2\int_0^L\rho H/T_{\max}\,dx ,
+\]
+which bounds the maximum power. Finite thermal contacts, finite heat supply and self-consistent material transport would impose other changes. The high-current result is a limitation of the specified constitutive optimization, not a device prediction.
+
+\section{Sharp low-bias law with a fixed Seebeck interval}
+Keep constant $\kappa,\rho$ and all other leg parameters fixed. Put $T_h=T_b+\Delta/2$, $T_c=T_b-\Delta/2$, where $T_b>0$, and take $\Delta\downarrow0$. Prescribe any fixed interval $S_-\le S\le S_+$ with $S_-<\bar S<S_+$. Let
+\[
+ J_0=\frac{\bar S\Delta}{2\rho L},\qquad
+ P_{\mathrm{unif}}=\frac{\bar S^2\Delta^2}{4\rho L},\qquad
+ c_0=\frac{\rho^2L^3}{48\kappa T_b}.
+\]
+Here $P_{\mathrm{unif}}$ is exactly the best power of the uniform leg: the Seebeck voltage is then $\bar S\Delta$ at any current and the electrical resistance times area is $\rho L$.
+
+\begin{theorem}[Low bias under a fixed interval]\label{thm:small}
+The interval is inactive at the optimum for all sufficiently small positive $\Delta$. Its maximum power and optimizing current satisfy
+\begin{equation}\label{eq:small}
+ P_*=P_{\mathrm{unif}}+c_0J_0^4+O(\Delta^6),\qquad
+ J_*=J_0+\frac{2c_0}{\rho L}J_0^3+O(\Delta^5),
+\end{equation}
+and uniformly in $x$ the grade is
+\[
+ S_*(x)=\bar S+\frac{\rho J_*}{2T_b}(x-L/2)+O(\Delta^2).
+\]
+For a steady pair of nonnegative power, the deficit controls both current error and temperature-profile error. With constants positive and independent of the pair for small $\Delta$,
+\begin{equation}\label{eq:fullstab}
+ P_*-P\ \ge\ c\big(|J-J_*|^2+\|(v-v_{J_*})'\|_2^2\big),
+ \qquad
+ P_*-P\ \ge\ c'\big(|J-J_*|^2+J^2\|S-S_*\|_2^2\big).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $u_H$ solve $-(H u_H')'=1$ with zero endpoints. At $J=0$ the derivative of \eqref{eq:euler} in $v$ is the invertible uniformly elliptic Dirichlet operator $-2\kappa(H\partial_x)'$. Smooth dependence on the parameter $J^2$ gives uniformly for $H$ near $T_b$, in $C^2$,
+\[
+ v_J=\frac{\rho}{2\kappa}J^2u_H+O(J^4),\qquad
+ \mathcal E(J)=\rho LJ^2-c_H J^4+O(J^6),\qquad
+ c_H=\frac{\rho^2}{4\kappa}\int_0^L u_H\,dx .
+\]
+The gradient term in the energy uses $\int H(u_H')^2=\int u_H$, by testing the defining equation. Smoothness also gives the differentiated expansion. Reflection makes $c_H$ an even smooth function of the symmetric bias, and with $H=T_b$ one has $u_H=x(L-x)/(2T_b)$. Thus $c_H=c_0+O(\Delta^2)$. Theorem~\ref{thm:current} gives the unique global $J_*\to0$ satisfying $\mathcal E'(J_*)=A_0$. The expansion then gives $J_*=O(\Delta)$ and \eqref{eq:small}; completing the square in the uniform part leaves an error $O((J_*-J_0)^2)=O(\Delta^6)$ in the power expansion.
+
+Inserting \eqref{eq:euler} into \eqref{eq:recon} for constant transport gives
+\[
+ S'_J=\frac{\kappa}{J}\big((v'_J)^2+(H'/H)v'_J\big)
+                  +\frac{\rho J}{2H}e^{-v_J}.
+\]
+Hence $S'_J=\rho J/(2T_b)+O(J\Delta+J^3)$, and fixing the mean gives the stated grade. The optimum lies strictly inside the fixed interval for small $\Delta$, proving that the unrestricted bound is attained also with that constraint.
+
+For stability, fix a sufficiently small current radius with $\mathcal E''\ge\rho L$ there. By convexity $\mathcal E(J)/J$ is nondecreasing for $J>0$; beyond the fixed radius it is uniformly bounded below by a positive constant as $\Delta\to0$. Thus nonnegative power forces $J$ within the radius and, by the quadratic lower bound there, $J=O(\Delta)$. Splitting the power deficit into the current loss and \eqref{eq:stability} bounds it below by $c_1|J-J_*|^2+c_2\|(v-v_J)'\|_2^2$. Smooth dependence on $J^2$ implies $\|(v_J-v_{J_*})'\|_2\le C|J-J_*|$, proving the first estimate.
+
+For the material estimate take $J>0$ and write $w=v-v_J$. The unoptimized reconstruction gives
+\[
+ J(S-S_J)=\kappa w'+
+ \mathcal I\!\left[\kappa\big((v')^2-(v_J')^2+2(H'/H)w'\big)
+      +(\rho J^2/H)(e^{-v}-e^{-v_J})\right],
+\]
+where $\mathcal I f$ is the integral of $f$ from $0$ to $x$ minus its spatial mean. This follows by differentiating and then setting the mean to zero; $w'$ already has zero mean. Nonnegative power and \eqref{eq:energy} bound $\|v'\|_2=O(\Delta)$, hence $v$ is bounded uniformly in $C^0$. Apply Cauchy--Schwarz to the difference of squared derivatives, the bounded exponential derivative on that range, and $\|\mathcal I f\|_2\le2\sqrt L\|f\|_1$. This bounds $J\|S-S_J\|_2$ by $C\|w'\|_2$. The optimal $S_J$ is Lipschitz in small $J$ by its displayed formula and the fixed mean, so $J\|S-S_*\|_2$ is bounded by $C(\|w'\|_2+|J-J_*|)$. This proves the second inequality; at $J=0$ the material term vanishes and the estimates follow from the same current loss. The vanishing prefactor reflects lack of material sensitivity in power at zero current.
+\end{proof}
+
+At a finite simultaneous optimum the area-specific load is $r_*=P_*/J_*^2$. Equations \eqref{eq:small} and \eqref{eq:E} give
+$r_*=\rho L-3c_0J_0^2+O(\Delta^4)$, a deviation from homogeneous matching for this fixed-bath model. The leading fourth-order gain is already \emph{attainable} with a linear grade: at $J_0$ set $S'=\rho J_0/(2T_b)$ and fix the mean. Its linear thermal equation gives $T''=-\rho J_0^2/(2\kappa)+O(\Delta^3)$ because the bath profile is $T_b+O(\Delta)$ and the Dirichlet correction is $O(J_0^2)$. Thus $v-v_{J_0}=O(\Delta^3)$ in $C^1$, and \eqref{eq:stability} gives $O(\Delta^6)$ power loss compared with the optimal grade at that current. The new coefficient is a sharp bound over all admissible profiles, not an advantage of nonlinear over linear grades at this leading order.
+
+\section{Prescribed nonuniform transport: a sharp large-current scale}
+The exact slope formula in Theorem~\ref{thm:current} uses constant transport. However, for the general prescribed positive coefficients of Theorem~\ref{thm:reduce},
+\begin{equation}\label{eq:general}
+ \lim_{J\to\infty}\frac{\mathcal E(J)}{J}
+ =4\sqrt{\kappa(0)T_h\rho(0)}+4\sqrt{\kappa(L)T_c\rho(L)} .
+\end{equation}
+This concerns the unrestricted problem and does not assert a critical-drive intercept for nonuniform transport.
+
+To prove \eqref{eq:general}, put $K(x)=\kappa(x)H(x)$ and $y=e^{-v/2}$. The arithmetic--geometric mean inequality gives
+\[
+ F_J(v)\ge 4J\int_0^L \sqrt{K\rho}\,|y'|\,dx .
+\]
+For an upper bound use the minimum of $2\log(1+J\beta_0 x)$ and $2\log(1+J\beta_L(L-x))$, where $\beta_i=\sqrt{\rho(i)/(4K(i))}$ at the two ends. This continuous $H^1$ trial switches at a fixed interior point. On each side, rescaling the distance from the endpoint by $J$ and using dominated convergence against $(1+\beta_i t)^{-2}$ gives a limiting contribution to $F_J/J$ equal to $(4K(i)\beta_i^2+\rho(i))/\beta_i=4\sqrt{K(i)\rho(i)}$. In particular at the actual minimizer $\int \rho y^2=O(J^{-1})$. In each fixed short endpoint interval there is a point with $y\to0$, while at the endpoint $y=1$. The lower bound then gives the sum of the two endpoint variations weighted by the infimum of $\sqrt{K\rho}$ on the respective interval. Shrinking both intervals yields the reverse inequality and proves \eqref{eq:general}.
+
+\paragraph{Limits of interpretation.}
+The ideal leg has fixed contact temperatures, no explicit reference-lead or contact losses, no heat bypass, and independently prescribed transport coefficients. A common mean Seebeck coefficient and equal conductivities are mathematical constraints, not a general criterion for equally realizable materials. In a real generator, thermal contact feedback can shift even the homogeneous load conditions \cite{apertet}; material grading typically changes multiple transport coefficients together. Neither the low-bias coefficient nor the high-current classification implies measured output, manufacturability, efficiency improvement, or an operating point for an existing module.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\small
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{helmers} L. Helmers, E. M\"uller, J. Schilz, and W. A. Kaysser,
+Graded and stacked thermoelectric generators---numerical description and maximisation of output power,
+\emph{Mater. Sci. Eng. B} 56 (1998), 60--68.
+\href{https://doi.org/10.1016/S0921-5107(98)00211-6}{doi:10.1016/S0921-5107(98)00211-6}.
+\bibitem{zab10} K. Zabrocki, E. M\"uller, and W. Seifert,
+One-dimensional modeling of thermogenerator elements with linear material profiles,
+\emph{J. Electron. Mater.} 39 (2010), 1724--1729.
+\href{https://doi.org/10.1007/s11664-010-1179-3}{doi:10.1007/s11664-010-1179-3}.
+\bibitem{zab11} K. Zabrocki, E. M\"uller, W. Seifert, and S. Trimper,
+Performance optimization of a thermoelectric generator element with linear, spatial material profiles in a one-dimensional setup,
+\emph{J. Mater. Res.} 26 (2011), 1963--1974.
+\href{https://doi.org/10.1557/jmr.2011.91}{doi:10.1557/jmr.2011.91}.
+\bibitem{crc} E. M\"uller, K. Zabrocki, C. Goupil, G. J. Snyder, and W. Seifert,
+Functionally graded thermoelectric generator and cooler elements,
+in D. M. Rowe (ed.), \emph{Materials, Preparation, and Characterization in Thermoelectrics}, CRC Press, 2012, Chapter 4.
+\href{https://doi.org/10.1201/b11891-6}{doi:10.1201/b11891-6};
+\href{https://thermoelectrics.matsci.northwestern.edu/publications/pdf/FGM_CRC_2011.pdf#page=26}{author draft}.
+\bibitem{gw} Y. C. Gerstenmaier and G. Wachutka,
+Unified theory for inhomogeneous thermoelectric generators and coolers including multistage devices,
+\emph{Phys. Rev. E} 86 (2012), 056703.
+\href{https://doi.org/10.1103/PhysRevE.86.056703}{doi:10.1103/PhysRevE.86.056703}.
+\bibitem{spz} W. Seifert, V. Pluschke, and K. Zabrocki,
+Optimizing the electrical power output of a thermogenerator with the Gerstenmaier/Wachutka approach,
+\emph{Phys. Status Solidi A} 211 (2014), 685--695.
+\href{https://doi.org/10.1002/pssa.201330176}{doi:10.1002/pssa.201330176}.
+\bibitem{su} G. J. Snyder and T. S. Ursell,
+Thermoelectric efficiency and compatibility,
+\emph{Phys. Rev. Lett.} 91 (2003), 148301.
+\href{https://doi.org/10.1103/PhysRevLett.91.148301}{doi:10.1103/PhysRevLett.91.148301}.
+\bibitem{pc} W. Seifert, K. Zabrocki, E. M\"uller, and G. J. Snyder,
+Power-related compatibility and maximum electrical power output of a thermogenerator,
+\emph{Phys. Status Solidi A} 207 (2010), 2399--2406.
+\href{https://doi.org/10.1002/pssa.201026388}{doi:10.1002/pssa.201026388}.
+\bibitem{apertet} Y. Apertet, H. Ouerdane, O. Glavatskaya, C. Goupil, and P. Lecoeur,
+Optimal working conditions for thermoelectric generators with realistic thermal coupling,
+\emph{EPL} 97 (2012), 28001.
+\href{https://doi.org/10.1209/0295-5075/97/28001}{doi:10.1209/0295-5075/97/28001};
+\href{https://arxiv.org/abs/1108.6164}{author preprint}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

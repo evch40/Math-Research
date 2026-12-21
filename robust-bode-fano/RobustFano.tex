@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The first-order penalty for robust broadband impedance matching},
+pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\HP}{\mathbb{C}_{+}}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\PV}{pv}
+\title{The first-order penalty for robust\\ broadband impedance matching}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A fixed passive lossless two-port must match a parallel resistor--capacitor load whose conductance and capacitance are not known exactly. For a finite union of bands and a compact set of small joint logarithmic tolerances, we determine the first-order loss in the best achievable worst-case return loss. The coefficient is the band average of the support function of the tolerance set evaluated along the phase of the nominal Bode--Fano extremizer. It strictly exceeds the loss predicted by the tightest separate per-load bound for every nontrivial tolerance set. Indeed that separate bound is unattainable, even as a supremum, at any nonzero tolerance. A rational positive-real construction attains the first-order law in the ideal arbitrary-order class, including the closed band edges.
+\end{abstract}
+
+\section{Problem and result}
+A real source resistance is connected to a parallel conductance \(G_{\rm L}\) and capacitance \(C_{\rm L}\) through a fixed reciprocal lossless lumped two-port, with ideal reactive elements and transformers allowed. The source resistance is fixed and positive; the same two-port is used for every static load. Write \(G_{\rm L}=G_0g,\ C_{\rm L}=C_0c\), and use complex frequency \(s=s_{\rm phys}C_0/G_0\), with \(G_0,C_0>0\).
+The dimensionless load admittance is \(g+cs\). Let \(E\subset[0,\infty)\) be a finite union of nondegenerate closed angular-frequency intervals. Merge touching intervals, set \(E^\pm=E\cup(-E)\), and set \(B=|E|>0\) and \(M=\pi/B\). Let \(U\subset\R^2\) be compact and contain \((0,0)\), with load parameters
+\[
+                 (g,c)=(e^{\epsilon p},e^{\epsilon q}),\qquad (p,q)\in U .
+\]
+Let \(M_\epsilon\) be the supremum, over the stated two-ports, of the return loss
+\(-\log|\Gamma|\) guaranteed simultaneously on \(E\) and on \(U\). Here \(\Gamma\) is the source-side amplitude reflection coefficient; natural logarithms are used. Define the support function \(h_U(v)=\max_{u\in U}u\cdot v\). For interior frequencies set
+\begin{equation}\label{eq:theta}
+ \theta(\omega)=\frac{M}{\pi}\PV\int_{E^\pm}\frac{dt}{\omega-t}
+   =\frac{M}{\pi}\sum_{[\alpha,\beta]\subset E^\pm}
+       \log\left|\frac{\omega-\alpha}{\omega-\beta}\right|,
+\end{equation}
+where the sum is over interval components. Its values at endpoints do not affect the following integral.
+
+\begin{theorem}\label{thm:main}
+With the conventions above,
+\begin{align}
+  M_\epsilon &= M-\epsilon\kappa+O_{E,U}(\epsilon^2\log(1/\epsilon))
+        &&(\epsilon\downarrow0),\label{eq:main}\\
+  \kappa &=\frac{\sinh M}{B}\int_E
+     h_U\bigl(-\cos\theta(\omega),\,\omega\sin\theta(\omega)\bigr)\,d\omega .\label{eq:kappa}
+\end{align}
+If \(U\) contains two distinct points, then
+\[
+ \kappa>M\max_{(p,q)\in U}(q-p),
+ \qquad M_\epsilon<M\min_{(p,q)\in U}e^{\epsilon(p-q)}
+           \quad\text{for every }\epsilon>0 .
+\]
+The right side of the last inequality is the tightest separate single-load Bode--Fano bound, not a jointly attainable guarantee.
+\end{theorem}
+
+The nominal bandwidth determines the reference value; the robustness term samples the nominal phase across the bands. Convexifying \(U\) leaves the coefficient unchanged. In particular, along correlated tolerances \(p=q\) all loads have exactly the same separate bound, but one fixed matcher still incurs a positive first-order penalty.
+
+\paragraph{Prior and scope.}
+Bode and Fano's classical theory gives the reflection-integral budget and the ideal constant-magnitude passband benchmark for a known load \cite{Fano}. Darlington \cite{Darlington} supplies the singly terminated synthesis invoked below. The hyperbolic formulation of matching and its single-load extremal problem are developed by Helton \cite{Helton}, Schwartz and Allen \cite{SA}, and, for prescribed degree and interpolation, Baratchart, Olivi and Seyfert \cite{BOS}. Cuthbert \cite[Sections 5.4 and 5.6.3]{Cuthbert} explicitly studies one network matching alternate impedances over a band, with finite-topology numerical designs at sampled frequencies. Chung \cite{Chung} and Liao et al.\ \cite{Liao} analyze load sensitivity for designated L and T networks, respectively. Here the perturbation is of the best guaranteed broadband match after optimization over \emph{all} finite orders of one fixed network. This is neither tolerance sensitivity around an exactly matched real-frequency point nor matching multiple physical loads connected simultaneously to a multiport \cite{NH}.
+
+\section{One reusable driving-point admittance}
+Let \(Y(s)\) be the dimensionless admittance looking back from the load port through the two-port terminated in the source resistance, \emph{excluding} the load capacitor. It is real-rational and positive real: analytic on \(\HP=\{\Re s>0\}\) with \(\Re Y\ge0\). Include the capacitor in the lossless two-port and use real power-wave reference resistances equal to the source and load resistances. A \(2\times2\) unitary scattering matrix has equal diagonal magnitudes. The reverse reflection, with the other port terminated, therefore has the same magnitude as the source reflection. Up to a sign the reverse reflection is
+\begin{equation}\label{eq:model}
+  \phi_{\epsilon,p,q}(s)=
+     \frac{Y(s)+cs-g}{Y(s)+cs+g}.
+\end{equation}
+Thus the same \(Y\) appears for all loads. The phase used below is that of this load-side surrogate with exactly the sign in \eqref{eq:model}; it need not be the phase measured at the source. Imaginary-axis poles give removable points of the rational reflection and are interpreted by limits. Conversely any nonzero real-rational positive-real \(Y\) can be used: \(1/Y\) is positive real, and scalar Darlington synthesis realizes its driving-point impedance by a lossless reciprocal network terminated in the prescribed resistor, with an ideal transformer to scale the resistance if needed \cite[Part II]{Darlington}. Hence optimization over such \(Y\) gives the stated network supremum.
+
+We record the nominal integral budget and a quantitative equality-sequence property. Write \(W=Y+s\), \(\phi=(W-1)/(W+1)\), and \(\ell(t)=-\log|\phi(it)|\). A rational positive-real function has \(Y(s)=\lambda s+O(1)\) at infinity with \(\lambda\ge0\): a real polynomial leading term of degree at least two would have negative real part along some ray in \(\HP\). Thus \(\phi(s)=1-d/s+O(s^{-2})\) with \(d=2/(1+\lambda)\le2\). If \(z_j\) are its zeros in \(\HP\), repeated by multiplicity, write
+\begin{equation}\label{eq:fac}
+   \phi(s)=J(s)\exp\bigl(-Q_\ell(s)\bigr),\quad
+   J(s)=\prod_j\frac{s-z_j}{s+\overline z_j},\quad
+   Q_\ell(s)=\frac1\pi\int_{\R}\frac{\ell(t)}{s-it}\,dt .
+\end{equation}
+Indeed the zero-free quotient by \(J\) has boundary log modulus \(-\ell\); the half-plane Poisson formula and normalization at infinity give its analytic logarithm. The formula applies to rational boundary zeros: their logarithmic singularities are locally integrable. For an elementary justification, apply the bounded harmonic Poisson formula to the log modulus of the zero-free quotient translated by a positive real \(\sigma\), and let \(\sigma\downarrow0\). The boundary log moduli converge in \(L^1\), by the local logarithmic bounds from the finitely many rational zeros and the \(O(|t|^{-2})\) real tails, uniform for small shifts. Expansion at infinity along \(s>0\) now gives
+\begin{equation}\label{eq:budget}
+       \int_0^\infty\ell(t)\,dt+\pi\sum_j\Re z_j
+            =\frac{\pi}{1+\lambda}\le\pi .
+\end{equation}
+For a fixed general \(g,c\), the same calculation gives \(\int_0^\infty-\log |(Y+cs-g)/(Y+cs+g)|\le\pi g/c\).
+
+Let \(\ell_0=M\one_{E^\pm}\), \(Q_0=Q_{\ell_0}\), \(\phi_0=e^{-Q_0}\), and \(r_0=e^{-M}\). The upper bound \(M_0\le M\) follows from \eqref{eq:budget}; its achievability as a supremum will follow from the construction. The boundary value inside the bands is \(\phi_0(i\omega)=r_0 e^{i\theta(\omega)}\), with \eqref{eq:theta}.
+
+\begin{lemma}[Stability at the ideal profile]\label{lem:rigid}
+Suppose \(\ell\ge M-\Delta\) on \(E\) for a rational nominal reflection, with \(0<\Delta\le1\). Then
+\[
+       \|\ell-\ell_0\|_{L^1(\R)}+\sum_j\Re z_j=O_E(\Delta),\qquad
+       \|\phi(i\,\cdot)-\phi_0(i\,\cdot)\|_{L^1(E)}
+               =O_E\bigl(\Delta\log(e/\Delta)\bigr).
+\]
+The same statement, with changed constants, holds for a fixed positive \(g,c\) and ideal level \(\pi g/(cB)\).
+\end{lemma}
+\begin{proof}
+By evenness, \eqref{eq:budget}, and the lower bound on \(E\), the loss outside \(E^\pm\), the excess over \(M-\Delta\) in \(E^\pm\), and \(\sum_j\Re z_j\) are all \(O_E(\Delta)\). This gives the first assertion. For the second, write \(O_f=e^{-Q_f}\) and \(f_*=\max(\ell,\ell_0)\). Each ratio \(R=O_{f_*}/O_f\), \(f=\ell\) or \(\ell_0\), is Schur (analytic and contractive on \(\HP\)), and \(|1-R(1)|=O_E(\Delta)\) by its Cauchy exponent at \(1\). Likewise \(|1-J(1)|\le 2\sum_j\Re z_j\) by telescoping the factors, since each has modulus at most one and \(|1+\bar z_j|\ge1\). For any such Schur function \(R\), put \(D=1-R\). If \(D\not\equiv0\), then \(\Re D>0\) in the open half-plane, so its principal power \(D^\alpha\), \(0<\alpha<1\), has \(\Re D^\alpha\ge \cos(\pi\alpha/2)|D|^\alpha\). Also \(|D|\le2\). The Poisson formula at \(1\) thus gives
+\[
+ \int_{\R} |1-R(it)|\,\frac{dt}{\pi(1+t^2)}
+ \le \frac{2^{1-\alpha}|1-R(1)|^\alpha}{\cos(\pi\alpha/2)} .
+\]
+Take \(\alpha=1-1/\log(1/\Delta)\) for \(0<\Delta<e^{-2}\); the other values are handled by enlarging the constant. The result is \(O(\Delta\log(e/\Delta))\). The same bound is trivial if \(D\equiv0\), and the Poisson weight is bounded below on \(E\). Since every outer factor has modulus at most one, comparing both via \(O_{f_*}\) and then multiplying by \(J\) proves the claim. Replacing the nominal budget by \(\pi g/c\) proves the last assertion.
+\end{proof}
+
+\section{Converse: the cost of a common phase}
+For \(z=\phi(i\omega)=r e^{i\vartheta}\), write \(g=e^{\epsilon p}\), \(c=e^{\epsilon q}\), and \(d_c=i\omega(c-1)\). The transformed reflection is
+\begin{equation}\label{eq:map}
+ \phi_{\epsilon,p,q}(i\omega)
+ =\frac{2z+(1-z)\bigl(d_c-(g-1)\bigr)}
+        {2+(1-z)\bigl(d_c+(g-1)\bigr)} .
+\end{equation}
+For \(r\ge r_0/2\), Taylor expansion at \(\epsilon=0\) uniformly for \(\omega\in E\) and \((p,q)\in U\) gives
+\begin{align}
+ \max_{(p,q)\in U}\log|\phi_{\epsilon,p,q}(i\omega)|
+ &=\log r+\epsilon\,b(z,\omega)+O_{E,U}(\epsilon^2),\label{eq:expand}\\
+ b(z,\omega)&=\frac{r^{-1}-r}{2}\,
+      h_U(-\cos\vartheta,\omega\sin\vartheta).
+\end{align}
+For example the derivative of \(\phi_{\epsilon,p,q}\) is
+\(\tfrac12[i\omega q(1-z)^2-p(1-z^2)]\); dividing by \(z\) and taking the real part gives the sign in \eqref{eq:expand}. The error is uniform since both denominator and reflected magnitude stay away from zero on this annulus for small \(\epsilon\). Also \(b\) is uniformly Lipschitz in \(z\) on \(r_0/2\le |z|\le1\), using the Lipschitz support function of a compact set.
+
+Consider a matcher guaranteeing \(m\ge M-C\epsilon\); the later construction shows that this class includes sequences approaching the optimum. Because \(0\in U\), one has \(\ell\ge m\) on \(E\). Lemma~\ref{lem:rigid} gives \(\|\phi-\phi_0\|_{L^1(E)}=O(\epsilon\log(1/\epsilon))\), and the part of \(E\) on which \(r<r_0/2\) has measure of the same order. On the good part \eqref{eq:expand} implies
+\(\ell\ge m+\epsilon b(z,\omega)-O(\epsilon^2)\); on the bad part retain \(\ell\ge m\).
+The integral on the good part of \(b(z,\omega)\) differs from
+\(\int_E b(\phi_0(i\omega),\omega)\,d\omega=B\kappa\) by \(O(\epsilon\log(1/\epsilon))\), by the Lipschitz estimate and the bad-set measure bound. Consequently
+\[
+                  \pi\ \ge\int_E\ell
+              \ \ge Bm+\epsilon B\kappa-O(\epsilon^2\log(1/\epsilon)).
+\]
+This is the upper bound on \(M_\epsilon\) in \eqref{eq:main}.
+
+\section{Achievability on the closed bands}
+The ideal profile has unbounded phase at the endpoints. We protect narrow endpoint collars instead of differentiating or approximating that phase uniformly there. On \(E^\pm\), set
+\[
+ f(t)=b(\phi_0(it),t)
+     =\sinh M\,h_U(-\cos\theta(t),t\sin\theta(t)),
+\]
+an even bounded function with band mean \(\kappa\). Choose \(K\) to bound the first-order loss at every phase at radius \(r_0\), for example
+\[
+             K=\sinh M \max_{\omega\in E,\ (p,q)\in U}(|p|+|\omega q|).
+\]
+Put \(\delta=\epsilon\). Choose \(b_\delta=K\) at all points within \(\delta\) of the boundary of \(E^\pm\), also outside \(E^\pm\); on the portion of \(E^\pm\) a distance at least \(2\delta\) from its boundary set \(b_\delta=f\). Interpolate between \(K\) and \(f\) with a linear cutoff in the distance on the intervening collars. This is bounded, even, globally Lipschitz with constant \(O_{E,U}(1/\delta)\) (differentiate the logarithms in \eqref{eq:theta} off the endpoint collars and use the Lipschitz support function). On the bands \(b_\delta\ge f\), and its band mean \(\bar b_\delta\) is \(\kappa+O(\delta)\).
+
+Let \(\chi_\epsilon(t)=\max(0,1-\operatorname{dist}(t,E^\pm)/\epsilon^3)\), and put
+\[
+ \ell_\epsilon(t)=\chi_\epsilon(t)
+        [\,M+\epsilon(b_\delta(t)-\bar b_\delta-\delta)\,] .
+\]
+This is nonnegative for small \(\epsilon\), even, compactly supported, and Lipschitz. The positive-half-line area is
+\(\pi-B\epsilon\delta+O(\epsilon^3)\le\pi\), since the shoulders outside the bands have width \(O(\epsilon^3)\). For \(\psi_\epsilon=e^{-Q_{\ell_\epsilon}}\), the boundary modulus satisfies
+\(-\log|\psi_\epsilon(i\omega)|=\ell_\epsilon(\omega)\) at \emph{every} frequency including the closed endpoints. On the core with distance at least \(\delta\) from the boundary of \(E^\pm\), the phase differs from \(\theta\) by at most
+\[
+               O\bigl(\epsilon(1+\log(1/\delta))+\epsilon^3/\delta\bigr).
+\]
+To see this, the Cauchy-integral difference consists of the in-band \(\epsilon(b_\delta-\bar b_\delta-\delta)\) and the shoulders. In a symmetric interval of radius \(\delta/2\) about the observation point, subtract the central value in the principal value integral, using the Lipschitz constant \(O(1/\delta)\). On the rest of the bands integrate \(O(\epsilon)/|t-\omega|\); the shoulders have area \(O(\epsilon^3)\) and distance at least \(\delta\). This gives the bound. On the remaining collars \(b_\delta=K\), so no phase estimate is needed. Using \eqref{eq:expand} with \(z=\psi_\epsilon(i\omega)\), the first-order perturbation everywhere is bounded by \(b_\delta(\omega)+O(\epsilon\log(1/\epsilon))\), since the modulus varies by \(O(\epsilon)\). Therefore the guaranteed return loss is at least \(M-\epsilon(\bar b_\delta+\delta)-O(\epsilon^2\log(1/\epsilon))=M-\epsilon\kappa-O(\epsilon^2\log(1/\epsilon))\) in this analytic construction.
+
+\paragraph{Finite rational realization.}
+For each chosen \(\epsilon\), approximate \(Q_{\ell_\epsilon}\) uniformly on the closed band by a real rational function
+\[
+ Q_R(s)=\sum_j\frac{w_j}{s+\nu-it_j},\qquad
+ \nu>0,\qquad w_j>0,\qquad \sum_j w_j=A_0=\frac1\pi\int_{\R}\ell_\epsilon\le 2,
+\]
+where points and weights are symmetric under \(t_j\mapsto-t_j\). First shift the Cauchy integral by \(\nu\downarrow0\); Lipschitz compact support gives uniform boundary convergence. For its imaginary part this follows by subtracting the value at the observation point in the odd difference of the shifted and principal-value kernels; a Lipschitz constant \(D\) gives an error at most \(D\nu\). The real part is the usual uniform Poisson approximation. With the shift fixed, positive quadrature on a fine mesh of the support is uniform on the band and preserves the total mass exactly. Now take a sufficiently large positive integer \(N_0\) and use the rational Schur function
+\[
+     \psi_R(s)=\left(\frac{1-Q_R(s)/(2N_0)}{1+Q_R(s)/(2N_0)}\right)^{N_0}.
+\]
+It converges uniformly on the band to \(e^{-Q_R}\), and \(\psi_R(s)=1-A_0/s+O(s^{-2})\) at infinity. The strictly positive real part of \(Q_R\) on the closed finite half-plane gives \(|\psi_R|<1\) there. Thus \(W_R=(1+\psi_R)/(1-\psi_R)\) has positive real part and no pole there. Since \(W_R(s)=(2/A_0)s+O(1)\), the function \(Y_R=W_R-s\) is positive real: its linear coefficient is nonnegative, and the bounded proper part has nonnegative boundary real part (including its finite limit at infinity); apply the harmonic minimum principle. Each approximation can be made \(O(\epsilon^2)\) on the band in the reflection, and \eqref{eq:map} and its logarithmic magnitude are uniformly Lipschitz there near the constructed values. Darlington realization gives actual finite lossless matches with the same bounds. Hence the optimal spread has the stated remainder, without any bound on the order required. The zero-tolerance value \(M_0=M\) follows as well, since the nominal load belongs to every tolerance family. Rescaling frequency and admittance by any known \(g,c>0\) shows that \(\pi g/(cB)\) is each individual-load supremum in this same arbitrary-order class. This also supplies the near-extremizing class used in the converse.
+
+\section{Strict comparison with retuning}
+Set \(D_p=(\phi_0^{-1}-\phi_0)/2\) and \(D_q=-s(\phi_0^{-1}-2+\phi_0)/2\). Both are bounded analytic on \(\HP\): \(|\phi_0|\ge r_0\) there, and the even compactly supported nominal profile gives \(Q_0(s)=2/s+O(s^{-3})\) uniformly at large \(|s|\). The expansions of \(D_p,D_q\) are \(2/s+O(s^{-2})\) and \(-2/s+O(s^{-2})\), respectively. Their boundary real parts vanish off \(E^\pm\), and on the bands are \(\sinh M\cos\theta\) and \(-\sinh M\,\omega\sin\theta\). Apply the half-plane Poisson formula on the positive real axis and multiply by \(s\to+\infty\). Evenness gives the signed identities
+\begin{equation}\label{eq:moments}
+ \frac{\sinh M}{B}\int_E\bigl(-\cos\theta(\omega),\,\omega\sin\theta(\omega)\bigr)\,d\omega
+                         = M(-1,1).
+\end{equation}
+Choose \(u_*\in U\) maximizing \(q-p\), and any \(u_1\in U\) different from \(u_*\). On approach to a positive upper endpoint of a band, \(\theta\) diverges logarithmically. The dot product of \(u_1-u_*\) with \((-\cos\theta,\omega\sin\theta)\) is therefore positive on open subintervals arbitrarily near that endpoint: the limiting ellipse at positive \(\omega\) is nondegenerate. On these intervals the support function strictly exceeds the contribution from \(u_*\); elsewhere it weakly dominates it. Integration and \eqref{eq:moments} prove the strict coefficient inequality.
+
+For the strict bound at \emph{any} \(\epsilon>0\), fix a load \((g_*,c_*)\) with the smallest \(g/c\) in the tolerance set and another distinct load \((g_1,c_1)\). If the common supremum equaled the separate bound \(M_*=\pi g_* /(c_*B)\), there would be a sequence whose reflection for the first load approaches the corresponding ideal profile by Lemma~\ref{lem:rigid}, in measure on \(E\). Its limiting boundary phase is given by \eqref{eq:theta} with \(M_*\). At each \(\omega\) the second-load reflection is obtained from the first by a disk automorphism: in half-plane coordinates \(w=(1+z)/(1-z)\) it is the map
+\[
+ w\longmapsto (g_*/g_1)w+i\omega(c_1-c_*)/g_1
+\]
+followed by transformation back to the disk. At a positive band edge this automorphism does not fix \(z=0\) (either the scaling or the imaginary displacement differs). Such an automorphism takes some point on each centered circle of radius \(0<r<1\) to modulus strictly larger than \(r\). By continuity, and the repeated phase winding arbitrarily near the edge, it therefore takes the ideal first-load boundary trace to modulus \(>e^{-M_*}\) on a positive-measure part of the band. The convergence in measure and continuity of the automorphism on the relevant closed subdisk contradict the same robust bound for the second load. This proves the strict inequality without assuming a finite-order optimum is attained.
+
+\section{Example and interpretation}
+Frequency placement can change the coefficient even at fixed total bandwidth. For capacitance-only uncertainty \(U=\{0\}\times[-1,1]\) and a shifted band \([\Omega,\Omega+B]\), one has the limit
+\[
+ \frac{\kappa}{\Omega}\ \longrightarrow\
+  \sinh M\int_0^1 \left|\sin\left(\frac{M}{\pi}\log\frac{x}{1-x}\right)\right|dx>0 .
+\]
+Indeed after writing \(\omega=\Omega+Bx\), the negative band contributes only \(O(B/\Omega)\) to the phase in \eqref{eq:theta}; use bounded convergence away from the two endpoints. The small-\(\epsilon\) statements are for fixed bands; this example does not assert estimates uniform in \(\Omega\).
+
+For \(E=[0,B]\) and conductance-only \(U=[-1,1]\times\{0\}\), substitute \(t=\log((B+\omega)/(B-\omega))\) in \eqref{eq:kappa} to get
+\[
+ \kappa=\sinh M\int_0^\infty \tfrac12\operatorname{sech}^2(t/2)
+                        |\cos(Mt/\pi)|\,dt .
+\]
+At a nominal \(20\) dB (\(M=\log 10\)), this is approximately \(3.344\) in natural logarithms. For example the value can be evaluated by the absolutely convergent cosine series of \(|\cos|\), integrating each term using the Fourier transform of \(\tfrac12\operatorname{sech}^2(t/2)\) on the half-line. Thus the local return loss decreases by about \(29.05\epsilon\) dB with a fixed matcher, versus \(20\epsilon\) dB under independent per-load retuning. This numerical comparison concerns the slope at zero tolerance, not finite-tolerance hardware performance.
+
+The physically measured reflection power fraction is \(|\Gamma|^2\); return loss in dB is \(-20\log_{10}|\Gamma|\). Losslessness is essential, since an attenuator could improve reported reflection without delivering that power to the load. With physical angular bandwidth \(B_{\rm phys}\), the nominal level is \(\pi G_0/(C_0 B_{\rm phys})\). This is a small-signal result for fixed passive linear time-invariant matching and the stated parallel model. It does not impose a component-count limit or model switched/adaptive matching, network loss, parasitics or experimental validation.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{Fano}
+R. M. Fano, Theoretical limitations on the broadband matching of arbitrary impedances, \emph{J. Franklin Inst.} 249 (1950), 57--83 and 139--154. \href{https://doi.org/10.1016/0016-0032(50)90006-8}{Part I}; \href{https://doi.org/10.1016/S0016-0032(50)91101-X}{Part II}.
+\bibitem{Darlington}
+S. Darlington, Synthesis of reactance 4-poles which produce prescribed insertion loss characteristics: including special applications to filter design, \emph{J. Math. Phys.} 18 (1939), 257--353. \href{https://doi.org/10.1002/sapm1939181257}{DOI}.
+\bibitem{Helton}
+J. W. Helton, Non-Euclidean functional analysis and electronics, \emph{Bull. Amer. Math. Soc.} 7 (1982), 1--64. \href{https://doi.org/10.1090/S0273-0979-1982-15001-7}{DOI}.
+\bibitem{SA}
+D. F. Schwartz and J. C. Allen, Wide-band impedance matching: \(H^\infty\) performance bounds, \emph{IEEE Trans. Circuits Syst. II} 51 (2004), 364--368. \href{https://doi.org/10.1109/TCSII.2004.831427}{DOI}.
+\bibitem{BOS}
+L. Baratchart, M. Olivi and F. Seyfert, Boundary Nevanlinna--Pick interpolation with prescribed peak points: application to impedance matching, \emph{SIAM J. Math. Anal.} 49 (2017), 1131--1165. \href{https://doi.org/10.1137/16M1085577}{DOI}.
+\bibitem{Cuthbert}
+T. R. Cuthbert, Jr., \emph{Broadband Direct-Coupled and Matching RF Networks}, TRCPEP, 1999. \href{https://ethw.org/Archives:Broadband_Direct-Coupled_and_Matching_RF_Networks}{Author's text}.
+\bibitem{Chung}
+B. K. Chung, Variability analysis of impedance matching network, \emph{Microelectron. J.} 37 (2006), 1419--1423. \href{https://doi.org/10.1016/j.mejo.2006.06.001}{DOI}.
+\bibitem{Liao}
+R. Liao, J. Tan and H. Wang, Q-based design method for impedance matching network considering load variation and frequency drift, \emph{Microelectron. J.} 42 (2011), 403--408. \href{https://doi.org/10.1016/j.mejo.2010.09.013}{DOI}.
+\bibitem{NH}
+D. Nie and B. M. Hochwald, Bandwidth analysis of multiport radio-frequency systems, part I, \emph{IEEE Trans. Antennas Propag.} 65 (2017), 1081--1092. \href{https://doi.org/10.1109/TAP.2016.2645778}{DOI}.
+\end{thebibliography}
+\end{document}

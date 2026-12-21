@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\kbT}{k_{\rm B}T}
+\newcommand{\Gam}{\Gamma}
+\title{A Sharp Acquisition Limit for Passive Resistively Switched RC Networks}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider measurement of a constant analog voltage through a passive RC network with fixed grounded capacitances and arbitrarily switched reciprocal conductances. Under a fixed total capacitance, input conductance-time budget, and number of noiseless state snapshots, one directly connected capacitor is optimal if the initial state is observed. It dominates every allowed network and adaptive read schedule as a statistical experiment, not only for unbiased estimation. With no initial reference read, the optimum changes: for short apertures a single final read should use only a prescribed fraction of the available capacitance. These are exact limits in a common-temperature Johnson-noise model. They do not treat capacitive switching of signal/reference terminals, active noise cancellation, converter electronics, or equal hardware energy.
+\end{abstract}
+
+\section{What is held fixed}
+An unknown scalar voltage \(x\) is applied only through time-varying nonnegative source conductances \(b_i(t)\). Each of \(n\) capacitors is fixed to ground, with physical capacitance \(c_i>0\) and \(C=\operatorname{diag}(c_i)\). Write \(M=\sum_i c_i\). Reciprocal internal conductances form a nonnegative weighted Laplacian \(\mathcal L(t)\). Known references, including ground, may be attached through conductances \(a_i(t)\ge0\). Their nominal voltages are known and enter a drift term independent of \(x\). Put
+\[
+ G(t)=\mathcal L(t)+\operatorname{diag}(a(t)+b(t)),\qquad
+ \Gam=\int\mathbf{1}\tr b(t)\,dt.
+\]
+The input aperture \(\Gam\) has units siemens-seconds, or farads. It is a bound on the total source conductance available over the acquisition, not a bound on charge drawn, supply energy, bandwidth, or hardware area. The horizon may be prescribed, and if \(\sum_i b_i(t)\le g_{\max}\) then \(\Gam\le g_{\max}\) times that horizon. Assume piecewise bounded deterministic conductances between observations, or chosen as known functions of past counted observations and parameter-independent randomization. The budget and count are hard upper bounds, pathwise.
+
+All resistive elements are at the same temperature \(T>0\), with independent Gaussian Johnson disturbances on the conducting links. In the energy coordinates \(z=C^{1/2} V\), where \(V\) is nodal voltage, the linear stochastic model on each prescribed interval is
+\begin{equation}
+ dz=(-H(t)z+C^{-1/2}b(t)x+r(t))\,dt
+      +\sqrt{2\kbT\,H(t)}\,dW_t,\quad
+ H(t)=C^{-1/2}G(t)C^{-1/2}.
+ \label{eq:system}
+\end{equation}
+Here \(r\) is the known-reference drift. The noise convention corresponds to one-sided current-noise spectrum \(4\kbT G\) before transforming by \(C^{-1/2}\). Switches change conductances without changing capacitances, instantaneously shifting charge, or revealing internal measurements. A snapshot grants the exact entire state at one time with no backaction. The initial state is known or measured and parameter-independent in the first result; its measurement is not silently included in the \(m\) subsequent snapshots. A separate theorem counts every read and starts from an unobserved equilibrium draw.
+
+\section{The one-snapshot comparison}
+\begin{theorem}[A known start]\label{thm:start}
+Starting from a known state, one final snapshot with aperture \(\Gam\) has Fisher information at most
+\begin{equation}
+ I_{\mathrm{one}}(M,\Gam)=\frac{M}{\kbT}\tanh\!\left(\frac{\Gam}{2M}\right).
+ \label{eq:onesnap}
+\end{equation}
+The bound holds for every reciprocal internal switching schedule, arbitrary known reference voltages and shunts, and singular state innovations. A single capacitance \(M\) connected directly to the source through conductance with integral \(\Gam\) attains it.
+\end{theorem}
+
+\begin{proof}
+Write \(\Phi(t,s)\) for the transition matrix of \(\dot z=-H(t)z\) and let \(t\) be the read time. Conditional on the start, the snapshot is Gaussian with mean \(\mu+dx\) and covariance
+\[
+ d=\int_0^t\Phi(t,s) C^{-1/2} b(s)\,ds,\qquad
+ Q=\kbT\big(I-\Phi(t,0)\Phi(t,0)\tr\big).
+\]
+The covariance follows by differentiating \(\Phi(t,s)\Phi(t,s)\tr\) in \(s\). Subtracting the known \(\mu\) does not alter information.
+
+The internal conductances in physical coordinates generate a time-dependent jump chain with rates \(g_{ij}(s)/c_i\). Every instantaneous generator preserves the same distribution \(\pi_i=c_i/M\), by reciprocity. Start this internal chain \(X_s\) at \(\pi\) and set on each path
+\[
+ k_x(s)=b_{X_s}(s)/c_{X_s},\quad
+ k_a(s)=a_{X_s}(s)/c_{X_s},\quad
+ Z_x=\int_0^t k_x(s)\,ds,\quad Z=\int_0^t(k_x+k_a)(s)\,ds .
+\]
+In particular \(\mathbb E_\pi Z_x=\Gam/M\). For a terminal energy-coordinate readout \(w\tr z(t)\), denote by \(f_i=w_i/\sqrt{c_i}\) its normalized terminal function. The adjoint of the voltage evolution acts on \(f\) by the chronological killed-chain operator: on any interval \([s,t]\) it maps \(f\) to the conditional expectation of \(f(X_t)\exp[-\int_s^t(k_x+k_a)]\) given \(X_s\). This is the backward equation for the jump generator with killing; equivalently, transpose the ordered evolution and conjugate by \(C^{-1/2},C^{1/2}\). Killing changes the weights of the expectation, not the stationary marginals of the internal chain.
+
+Consequently, with \(\rho=\int_0^t k_x(s)\exp[-\int_s^t(k_x+k_a)(u)\,du]\,ds\),
+\[
+ \frac{w\tr d}{M}=\mathbb E[f(X_t)\rho],\qquad
+ \frac{w\tr Qw}{\kbT\,M}
+  \ \ge\ \mathbb E[f(X_t)^2(1-e^{-2Z})] .
+\]
+The first follows from the forcing integral by conditioning at \(X_s\) and using the marginal \(\pi\); the second uses conditional Jensen in the squared norm of the adjoint at time \(0\). By integration of the exponential for source killing alone, \(0\le\rho\le1-e^{-Z_x}\), and \(Z\ge Z_x\). Cauchy--Schwarz with weight \(1-e^{-2Z}\) gives
+\[
+ \frac{|w\tr d|^2}{w\tr Qw}\ \le\
+ \frac{M}{\kbT}\,
+ \mathbb E\!\left[\frac{(1-e^{-Z_x})^2}{1-e^{-2Z_x}}\right]
+ =\frac{M}{\kbT}\,\mathbb E\tanh(Z_x/2)
+ \le \frac{M}{\kbT}\tanh\!\left(\frac{\Gam}{2M}\right).
+\]
+The ratios inside expectations are taken as zero when the killing vanishes; if \(w\tr Qw=0\) the same Cauchy--Schwarz estimate implies \(w\tr d=0\). Thus \(d\) belongs to the covariance range, and the supremum of the signal-to-noise quadratic over \(w\) gives the entire-snapshot information \(d\tr Q^+d\). The last inequality is Jensen's inequality. For a single directly driven capacitor the mean coefficient in voltage units is \(1-e^{-\Gam/M}\) and the conditional variance is \((\kbT/M)(1-e^{-2\Gam/M})\), giving equality.
+\end{proof}
+
+A single capacitor is not the only equality realization. For a nonzero aperture, equality forces \(Z_x=\Gam/M\) almost surely by strict concavity of \(\tanh\), and \(Z=Z_x\) almost surely by the pathwise ratio bound. The latter excludes any nonzero reference shunt on a set of positive time measure. Conversely, if there are no reference shunts and the integrated source rate is this constant along almost every stationary internal path, the total-charge readout is optimal: use \(f\) constant in the proof. Setting \(b_i(t)/c_i\) identical at all nodes is one realization, even with changing internal links.
+
+\section{Multiple snapshots and adaptive control}
+\begin{theorem}[Exact experiment domination]\label{thm:blackwell}
+Let \(m\ge1\) be the maximum number of counted full snapshots after an ancillary known start. With hard input aperture \(\Gam_{\max}\), the optimal statistical experiment is
+\begin{equation}
+ S\sim N(J_*x,J_*),\qquad
+ J_*=\frac{mM}{\kbT}\tanh\!\left(\frac{\Gam_{\max}}{2mM}\right).
+ \label{eq:best}
+\end{equation}
+Every allowed adaptive policy and its entire observation record can be simulated from \(S\) by a parameter-independent randomization. One directly connected capacitance \(M\), with equal aperture between successive reads, attains this experiment. Consequently the comparison holds for biased or unbiased estimates, Bayesian rules, and tests, with no restriction on their computation.
+\end{theorem}
+\begin{proof}
+Given the past and the controller's independent random seed, the conductances in the next interval and the read time are prescribed. Its snapshot is \(Y_j\sim N(\mu_j+d_jx,Q_j)\), where \(\mu_j\) uses the observed state at the last read and does not depend on \(x\) when that history is held fixed. Theorem~\ref{thm:start} puts \(d_j\) in the range of \(Q_j\). The scalar
+\[
+ S_j=d_j\tr Q_j^+(Y_j-\mu_j),\qquad
+ J_j=d_j\tr Q_j^+d_j
+\]
+has conditional law \(N(J_jx,J_j)\). When \(J_j>0\), independently generating a centered Gaussian with covariance \(Q_j-d_jd_j\tr/J_j\) and adding \(\mu_j+(d_j/J_j)S_j\) reconstructs the exact snapshot. For \(J_j=0\) the snapshot is parameter-free. Random stopping is allowed by padding with zero-aperture reads of zero information. Theorem~\ref{thm:start} and concavity give the hard pathwise bound
+\[
+ \sum_j J_j\le \frac{M}{\kbT}\sum_j
+  \tanh\!\left(\frac{\Gam_j}{2M}\right)
+ \le J_* .
+\]
+
+To simulate the adaptive experiment, use a parameter-independent Brownian bridge \(B^\circ\) on \([0,J_*]\) to form \(X_s=(s/J_*)S+B^\circ_s\). As a random process this is Brownian motion with drift \(x\). Recursively reconstruct the snapshots by using its next increment of length \(J_j\), plus independent ancillary randomness, for \(S_j\). The next length is known from the previous simulated data and policy seed. In the filtration enlarged by independent auxiliary randomness, \(T_j=T_{j-1}+J_j\) is a bounded stopping time since the next length \(J_j\) is measurable at \(T_{j-1}\). Strong Markov gives exactly the required conditional scalar increment distribution. Every reconstruction and policy decision is therefore independent of the unknown \(x\) except through the original endpoint \(S\). If \(J_*=0\) the whole experiment is parameter-free. The scalar capacitor with equal apertures has deterministic increments of equal information, and their summed score realizes \eqref{eq:best}; its unused Gaussian components are ancillary.
+\end{proof}
+This assumes a controller may inspect only the counted readouts. It does not give event-triggered policies free access to continuous analog information. A partial, quantized or noisy observation is no stronger when it is merely a parameter-independent garbling of a complete noiseless snapshot; backaction and other physical ports need their own model. The Brownian process is a proof device for comparing statistical experiments, not a proposed source of extra laboratory measurements.
+
+For unconstrained real \(x\) and \(J_*>0\), the attained minimax mean-square error is \(1/J_*\): the scalar Gaussian location estimate has that constant risk and centered Gaussian priors of increasing variance give a matching lower bound. When \(J_*=0\), the unrestricted minimax error is infinite. As \(m\to\infty\) at fixed aperture, this tends to \(2\kbT/\Gam_{\max}\), rather than decreasing as the inverse of \(m\). For long equal apertures the result approaches the familiar \(m\) settled samples' error \(\kbT/(mM)\).
+
+\section{When there is no free initial read}
+\begin{theorem}[Unobserved equilibrium start]\label{thm:cold}
+Suppose instead that the unmeasured initial state in energy coordinates is Gaussian with parameter-independent known mean and covariance \(\kbT I\), independent of future Johnson noise. Set \(A=\Gam_{\max}/M\). Let \(\psi\) be the least concave majorant of \(F(a)=(1-e^{-a})^2\) on \(a\ge0\). For one counted snapshot the optimum Gaussian information is \((M/\kbT)\psi(A)\). For \(m\ge2\) counted snapshots, with the same policies as before, the exact dominating and attainable experiment has information
+\begin{equation}
+ J_{\rm eq}=\frac{M}{\kbT}\max_{0\le a\le A}
+ \left\{\psi(a)+(m-1)\tanh\!\left(\frac{A-a}{2(m-1)}\right)\right\}.
+ \label{eq:cold}
+\end{equation}
+When the fixed total capacitance may be apportioned at design time, the first snapshot can be achieved with at most two isolated groups and later intervals with equal normalized exposure in all groups. For a prescribed indivisible capacitor bank the upper bound still holds, but its optimal split need not be available.
+\end{theorem}
+\begin{proof}
+Before the first read, initial covariance propagates as \(\kbT\Phi\Phi\tr\), and together with innovations it gives \(\kbT I\) exactly. Thus the full first-snapshot information is \(\|d\|^2/\kbT\). In the stationary-chain proof, \(w\tr d/M=\mathbb E[f(X_t)\rho]\) while \(\|w\|^2/M=\mathbb E f(X_t)^2\). Cauchy--Schwarz and \(\rho\le1-e^{-Z_x}\) give
+\[
+ \frac{\|d\|^2}{\kbT}\le
+ \frac{M}{\kbT}\mathbb E F(Z_x)
+ \le \frac{M}{\kbT}\psi(\Gam_1/M).
+\]
+Drive each isolated capacitance \(M_i\) with its own dose \(M_i a_i\). The information from the first measurements adds to \(\sum_i M_iF(a_i)/\kbT\). This realizes any finite mixture of exposures. The explicit envelope below requires at most two. Once the state is observed, Theorem~\ref{thm:start} applies to each subsequent interval. Concavity over the remaining doses gives \eqref{eq:cold}, and choosing at each later interval the same dose per farad on all groups attains equality. The scalar Gaussian innovations and bridge construction of Theorem~\ref{thm:blackwell} then prove the same experiment comparison, including adaptive choices.
+\end{proof}
+
+In fact \(a_*>0\) with \(e^{a_*}=1+2a_*\) is approximately \(1.25643\), and
+\[
+ \psi(a)=
+ \begin{cases}
+  a F(a_*)/a_*,&0\le a\le a_*,\\
+  F(a),&a\ge a_* .
+ \end{cases}
+\]
+The ratio \(F(a)/a\) has its unique positive maximum at \(a_*\) by differentiation, and \(F\) is concave above \(\log 2<a_*\); the joined line is tangent at \(a_*\). Any concave majorant must dominate that line between \(0\) and \(a_*\), which proves minimality. Thus at short aperture the optimal first read uses active capacitance \(\Gam_1/a_*\), leaving the remainder unexcited until after that read. In contrast, with an observed start the whole capacitance is used in the direct optimal design. If \(m\ge2\), the first counted snapshot in \eqref{eq:cold} can be a zero-aperture baseline: by concavity this is optimal whenever
+\[
+  \frac12\operatorname{sech}^{2}\!\left(\frac{A}{2(m-1)}\right)
+    \ \ge\ F(a_*)/a_*\simeq 0.407264 .
+\]
+The theorem counts that initial reference as one of the available readings.
+
+\section{Using the bound without miscounting resources}
+Ordinary finite-resistance track-and-hold acquisition is the equality benchmark when the relevant signal is a constant voltage and charge injection, comparator noise, and sample loading are idealized away. The input conductance schedule may depend on measured history but cannot otherwise depend on the unknown voltage; strongly voltage-dependent switch resistance is outside the model. The result does not constrain an arbitrary switched-capacitor ADC: switching capacitor terminals, charge-redistribution gain, transformer or amplifier action, reset operations not mediated by a thermal resistor, and active noise cancellation all change the experiment. A known source modulation \(x\mapsto q(t)+\beta(t)x\) with \(|\beta(t)|\le1\) is covered if every such source conductance counts toward \(\Gam\): the signed path response then has magnitude at most \(1-e^{-Z_x}\), and all bounds survive. A source gain larger than one is not counted as though it were a direct input.
+
+The conductance budget should be computed at the actual source port. For a simple resistive Thevenin driver at the same temperature, the input switch and series source resistance combine into the effective path conductance and its corresponding Johnson noise; counting each parallel branch against an ideal drive separately can overstate the allowable aperture. Neither sharing a real driver nor taking a full-state snapshot is free in hardware. Quantization, baseline-read noise, temperature differences, switching energy, and actual conversion cost are not held equal by \eqref{eq:best}.
+
+For a known initial state, the exact requirement for a target mean-square error \(\le(\kbT/M)/r\) is \(m>r\) and
+\[
+ \frac{\Gam_{\max}}{M}\ \ge\ 2m\,\operatorname{artanh}(r/m)
+\]
+at finite aperture. For instance, halving the one-settled-sample mean-square error requires more than two later reads; three reads require \(\Gam_{\max}/M\ge 3\log5\simeq4.83\). Taking many reads can reduce this aperture threshold no lower than \(4\). As a modeled example, at \(300\) K with \(100\) fF, \(1\,\mathrm{k}\Omega\) effective source resistance and \(400\) ps total acquisition, the intrinsic optimum RMS is \(149.7\,\mu\mathrm V\) for four later reads, \(207.3\,\mu\mathrm V\) for one later read, and \(143.9\,\mu\mathrm V\) in the infinite-read limit. These values assume an observed initial voltage. With the same total capacitance and temperature but \(\Gam_{\max}=0.2M\) and just one read \emph{without} a baseline, using \(15.92\) fF of the available \(100\) fF instead of the entire bank reduces the modeled RMS from \(1.123\) mV to \(0.713\) mV. Neither example is measured ADC accuracy.
+
+\section{Prior results and the distinction}
+The settled \(k_{\rm B}T/C\) noise of a single capacitor and finite-time resistor-capacitor relaxation are classical. No\'e \cite{Noe} and Schreier et al.\ \cite{Schreier} give switched-circuit noise analyses. Kise\v{l}\'ak and Stehl\'ik \cite{Kiselak}, and Zagoraiou and Baldi Antognini \cite{Zagoraiou}, give the scalar Ornstein--Uhlenbeck constant-mean optimal equispacing result, including the scalar \(\tanh\) factors. Harman and \v{S}tulajter \cite{Harman} directly treat the nonstationary scalar case with a known initial state and unknown long-time mean, give the same scalar conditional tanh information and prove equispacing for that case. Generic comparison of statistical experiments goes back to Blackwell \cite{Blackwell}. The results here are the exact best-across-networks and adaptive comparison for resistively switched fixed-capacitance circuits, and the change of the optimal acquisition when the initial reference is not supplied. Active \(kT/C\) cancellation \cite{Kapusta,Sahoo,Liu} is not a counterexample: it uses additional circuitry or observation mechanisms not admitted here. No new hardware or matched ADC performance measurement is reported.
+
+\paragraph{Acknowledgment.} OpenAI's GPT-6.2 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Noe} R. No\'e, \(kT/C\) noise: Covariance matrix calculation of instationary noise in time-varying systems, \textit{AEU International Journal of Electronics and Communications} (2001), \href{https://doi.org/10.1078/1434-8411-00020}{doi:10.1078/1434-8411-00020}.
+\bibitem{Schreier} R. Schreier, J. Silva, J. Steensgaard and G. C. Temes, Design-oriented estimation of thermal noise in switched-capacitor circuits, \textit{IEEE Trans. Circuits Syst. I} 52, 2358--2368 (2005), \href{https://doi.org/10.1109/TCSI.2005.853909}{doi:10.1109/TCSI.2005.853909}.
+\bibitem{Kiselak} J. Kise\v{l}\'ak and M. Stehl\'ik, Equidistant and D-optimal designs for parameters of Ornstein--Uhlenbeck process, \textit{Statist. Probab. Lett.} 78, 1388--1396 (2008), \href{https://doi.org/10.1016/j.spl.2007.12.012}{doi:10.1016/j.spl.2007.12.012}.
+\bibitem{Zagoraiou} M. Zagoraiou and A. Baldi Antognini, Optimal designs for parameter estimation of the Ornstein--Uhlenbeck process, \textit{Appl. Stoch. Models Bus. Ind.} 25, 583--600 (2009), \href{https://doi.org/10.1002/asmb.749}{doi:10.1002/asmb.749}.
+\bibitem{Harman} R. Harman and F. \v{S}tulajter, Optimality of equidistant sampling designs for a nonstationary Ornstein--Uhlenbeck process, \textit{Proc. 6th St. Petersburg Workshop on Simulation}, 1097--1102 (2009), \href{https://www.iam.fmph.uniba.sk/ospm/Harman/HarmanStulajter09.pdf}{author copy}.
+\bibitem{Blackwell} D. Blackwell, Equivalent comparisons of experiments, \textit{Ann. Math. Statist.} 24, 265--272 (1953), \href{https://doi.org/10.1214/aoms/1177729032}{doi:10.1214/aoms/1177729032}.
+\bibitem{Kapusta} R. Kapusta, H. Zhu and C. Lyden, Sampling circuits that break the \(kT/C\) thermal noise limit, \textit{IEEE J. Solid-State Circuits} (2014), \href{https://doi.org/10.1109/JSSC.2014.2320465}{doi:10.1109/JSSC.2014.2320465}.
+\bibitem{Sahoo} B. D. Sahoo and A. Inamdar, Thermal-noise-canceling switched-capacitor circuit, \textit{IEEE Trans. Circuits Syst. II} (2016), \href{https://doi.org/10.1109/TCSII.2016.2530878}{doi:10.1109/TCSII.2016.2530878}.
+\bibitem{Liu} J. Liu et al., A 13-bit \(0.005\,\mathrm{mm}^2\) 40-MS/s SAR ADC with \(kT/C\) noise cancellation, \textit{IEEE J. Solid-State Circuits} 55, 3260--3270 (2020), \href{https://doi.org/10.1109/JSSC.2020.3016656}{doi:10.1109/JSSC.2020.3016656}.
+\end{thebibliography}
+\end{document}
+

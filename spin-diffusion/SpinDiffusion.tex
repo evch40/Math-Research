@@ -1,0 +1,190 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.74in]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\kappaS}{k}
+\title{Contact-Independent Local Spin Diffusion\\ from Four Nonlocal Hanle Transfers}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Invasive contacts can change the measured spin-precession curve even when the transport coefficients of the channel have not changed. For a scalar one-dimensional spin-diffusion model, we show that a combination of four directed nonlocal transfers isolates one interval without measuring any same-contact spin signal. It eliminates arbitrary passive diagonal contact loads and exterior terminations, and reduces unknown injection and detection gains to one common factor. In a homogeneous interval, one nonzero normalized complex sample with certified phase branch identifies diffusivity and lifetime; two low-field derivatives offer another exact characterization. We also give two different lifetimes with identical full three-contact mutual data, even at known diffusivity, in the model admitting frequency-dependent positive-real contact loads. This is not an impossibility result for static-contact models. Finite-band conditioning and the requirements for obtaining complex transfers from signed-field voltages are explicit. The results are for benchtop transport characterization; no new device measurement is reported.
+\end{abstract}
+
+\section{A four-transfer measurement isolates an interval}
+In a one-dimensional strip, suppose the two transverse spin components are governed by the same scalar diffusion and relaxation law, with uniform precession about a known axis. Combine them into a complex spin accumulation. We write the equation on a homogeneous segment as
+\[
+ D u''=(a+s)u,\qquad a=1/\tau>0,\quad D>0 .
+\]
+Here $s=i\Omega$ on the measured sweep, up to a fixed sign convention, and $\Omega$ is the calibrated angular precession rate. We use $s$ also in the closed right half-plane to describe the passive model. A point contact can absorb spin through a scalar shunt at its node. The contact shunts are linear and unchanged between different choices of injector and detector, but need not be known or equal. A scalar exterior may attach to the left or right endpoint; no route bypasses a node. Passivity means nonnegative real part of the load admittance in the domain considered. The segment Dirichlet-to-Neumann map takes the endpoint accumulations to the currents supplied from the endpoint nodes into the interval:
+\begin{equation}\label{eq:dtn}
+ Dq\begin{pmatrix}\coth(qL)&-\operatorname{csch}(qL)\\-\operatorname{csch}(qL)&\coth(qL)\end{pmatrix},
+ \qquad q=\sqrt{(a+s)/D},\quad \Re q>0 .
+\end{equation}
+Equivalently, the flux coordinates here are $(-D u'(0),D u'(L))$. The real part of its quadratic form is $\int_0^L[D|u'|^2+(a+\Re s)|u|^2]\,dx>0$ at nonzero endpoint data. Passive shunts and eliminated exteriors only add to nodal diagonals. Spin-resistor network constructions and contact-induced changes in conventional Hanle fits are established \cite{Savero,Maassen,Sosenko,Idzuchi}.
+
+Let four point probes be ordered $x_1<x_2<x_3<x_4$. At their nodes the precision (nodal admittance) $P(s)$ is symmetric tridiagonal, with off-diagonal entries $-k_{12},-k_{23},-k_{34}$. We assume every link is nonzero and the chain is strictly dissipative, as in \eqref{eq:dtn} plus passive loads. Write $G=P^{-1}$. A transfer $M_{ij}$ has injection at $i$, detection at $j$, and no source at the other nodes. In the ideal measurement, $M_{ij}=\alpha_i\beta_j G_{ji}$ with nonzero gain factors; injection and detection gains need not agree. The measured spin signal is assumed to have been separated from additive electrical backgrounds. In a conventional all-ferromagnetic four-terminal geometry, current returns can inject spin and voltage references can detect it; Fourneau et al.\ model the resulting sum over source--detector pairs \cite{Fourneau}. That summed real curve is not the four individually addressed complex transfers used here.
+
+\begin{theorem}\label{thm:four}
+At any frequency where the stated model holds,
+\begin{equation}\label{eq:c}
+ \mathcal C=\frac{M_{12}M_{34}}{M_{14}}-M_{32}
+           =\frac{\alpha_3\beta_2}{k_{23}} .
+\end{equation}
+The outer gains $\alpha_1,\beta_4$ can vary across the sweep: they cancel algebraically at each frequency. If $\alpha_3\beta_2$ is constant across the sweep, then $\mathcal C(s)/\mathcal C(0)=k_{23}(0)/k_{23}(s)$.
+\end{theorem}
+\begin{proof}
+Eliminate nodes $1$ and $4$. The central inverse block is the inverse of the $2\times2$ Schur complement, which still has off-diagonal $-k_{23}$. If the left and right eliminated pivots are $P_{11}$ and $P_{44}$, set $\ell=k_{12}/P_{11}$ and $r=k_{34}/P_{44}$. The outer row equations and symmetry imply $G_{21}=\ell G_{22}$, $G_{41}=r\ell G_{32}$ and $G_{43}=rG_{33}$. The desired combination before multiplying gains is
+\[
+ \frac{G_{21}G_{43}}{G_{41}}-G_{23}
+ =\frac{G_{22}G_{33}-G_{23}^2}{G_{23}}
+ =\frac1{k_{23}} .
+\]
+The pivots and central block are invertible by strict dissipation, and $G_{23}$ and $G_{41}$ are nonzero by the nonzero couplings. This is a tridiagonal inverse identity \cite{Usmani}; the port combinations above implement it without a self-contact reading.
+\end{proof}
+The direct $M_{32}$ shares the same gain as the quotient: substituting $M_{23}$ requires separately justified equality of the measured gains or calibration, even though $G$ itself is symmetric. Arbitrary field dependence of the \emph{central} gain product is an additional unknown and cannot be removed by this normalization. With the same loads and port gains across the requisite additional runs, an independent structural control is $M_{13}M_{24}=M_{14}M_{23}$. Passing it is necessary, not sufficient for the physical model.
+
+\section{What a homogeneous interval identifies}
+For the central segment let $L=x_3-x_2$ be independently measured. Then $k_{23}=Dq\operatorname{csch}(qL)$. The product for $\sinh$ gives
+\begin{equation}\label{eq:product}
+ Z(s):=\frac{\mathcal C(s)}{\mathcal C(0)}
+     =\prod_{n=1}^{\infty}\left(1+\frac{s}{a+\nu n^2}\right),
+     \qquad \nu=\frac{D\pi^2}{L^2}.
+\end{equation}
+\begin{theorem}\label{thm:single}
+At a calibrated $\omega>0$, the modulus and \emph{unwrapped} phase of $Z(i\omega)$ determine $D$ and $\tau$ uniquely. The inverse is locally smooth at every positive $(D,\tau)$.
+\end{theorem}
+\begin{proof}
+Put $v=\omega/\nu$, $t=a/\nu$, and $x_n=(t+n^2)^{-1}$. Let $\Phi=\arg Z(i\omega)$ on the branch continued from zero and $W=\log|Z(i\omega)|$. Then
+\[
+ \Phi=\sum_n\arctan(vx_n),\qquad
+ W=\frac12\sum_n\log(1+v^2x_n^2).
+\]
+With $J_j=\sum_n x_n^j/(1+v^2x_n^2)$, the partial derivatives are
+\[
+ \Phi_v=J_1,\quad\Phi_t=-vJ_2,\quad W_v=vJ_2,\quad W_t=-v^2J_3 .
+\]
+The sums can be differentiated locally uniformly. At each fixed $t$, the phase increases from zero to infinity as $v$ increases; finitely many arctangents can be brought arbitrarily close to $\pi/2$. Along a fixed positive phase the modulus therefore has derivative $-v^2(J_3-J_2^2/J_1)<0$ with respect to $t$, by strict Cauchy--Schwarz. This gives global uniqueness and a nonzero Jacobian. Recover $\nu=\omega/v$, $a=t\nu$, and hence $D,\tau$.
+\end{proof}
+A single \emph{wrapped} phase is not equivalent to the data in Theorem~\ref{thm:single}. For fixed $W>0$, $v$ is a continuous function of $t$ and $v/t\to0$ as $t\to\infty$: the first $\lfloor\sqrt{t}\rfloor$ terms alone otherwise make $W$ diverge. The sum asymptotics then give $v\sim\sqrt{8W/\pi}\,t^{3/4}$ and $\Phi\sim\sqrt{2\pi W}\,t^{1/4}$. Thus different parameters can share the same wrapped phase and modulus. A tracked sweep from zero or a separately certified phase range is needed; a single signed-field setting does not by itself supply global phase indexing.
+
+Phase indexing can also be avoided after forming the complex invariant. Two normalized magnitudes, at $\omega$ and $c\omega$ with $c>1$, uniquely determine $t,v$. Along fixed $W(t,v)>0$, differentiation gives $v'=vJ_3(v)/J_2(v)$, where the argument of $J_j$ denotes the scale in its denominator. Consequently
+\[
+ \frac{d}{dt}W(t,cv)=c^2v^2 J_2(cv)
+ \left(\frac{J_3(v)}{J_2(v)}-\frac{J_3(cv)}{J_2(cv)}\right)>0.
+\]
+The ratio $J_3/J_2$ is the weighted mean of $x_n$ with weights $x_n^2/(1+v^2x_n^2)$; raising $v$ downweights the larger $x_n$ strictly in relative terms. This exact alternative tolerates a varying central gain phase if its magnitude is constant, but still requires the four constituent \emph{complex} transfers at each frequency, not their separate magnitudes.
+
+\begin{proposition}\label{prop:jets}
+The two local quantities $A=(\log Z)'(0)$ and $B=-(\log Z)''(0)$ uniquely determine $D$ and $\tau$ at known $L$ and calibrated $\Omega$.
+\end{proposition}
+\begin{proof}
+For $t=a/\nu$ set $S_j(t)=\sum_{n\ge1}(n^2+t)^{-j}$. Equation \eqref{eq:product} gives $A=S_1(t)/\nu$ and $B=S_2(t)/\nu^2$. The ratio $Q=B/A^2=S_2/S_1^2$ has derivative
+\[
+ Q'(t)=-2\frac{S_1S_3-S_2^2}{S_1^3}<0
+\]
+by strict Cauchy--Schwarz. It decreases from $2/5$ at $t=0$ to $0$ as $t\to\infty$, the latter from the integral asymptotics of the sums. Given admissible $Q\in(0,2/5)$, solve for $t$, then use $\nu=S_1(t)/A$, $a=t\nu$, $D=\nu L^2/\pi^2$ and $\tau=1/a$.
+\end{proof}
+An unknown proportionality between field and $\Omega$ leaves the ratio $t$ and the diffusion length $\sqrt{D/a}$ identifiable under the same model, but not the separate time and diffusivity scales. In a nonuniform central segment \eqref{eq:c} still isolates its off-diagonal interval admittance under scalar assumptions, not its entire profile; even reversal of that profile leaves this admittance unchanged. The homogeneous reconstruction does not apply to such profiles.
+
+\paragraph{Finite-band checks.}
+For an angular frequency $h>0$ and a consistently unwrapped logarithm, use $A_h=\arg Z(ih)/h$ and $B_h=2\log|Z(ih)|/h^2$. With $\lambda_n=a+\nu n^2$, each factor in \eqref{eq:product} gives an arctangent and a logarithm. Thus
+\begin{equation}\label{eq:hErr}
+ 0\le A-A_h\le \frac{h^2}{3}\sum_n\lambda_n^{-3},\qquad
+ 0\le B-B_h\le \frac{h^2}{2}\sum_n\lambda_n^{-4}.
+\end{equation}
+If the relative errors of the two combined values at $0,ih$ are at most $\delta_0,\delta_h<1$, their difference in complex log has error at most $\Xi=-\log(1-\delta_0)-\log(1-\delta_h)$ on that branch. The added errors in $A_h,B_h$ are at most $\Xi/h,2\Xi/h^2$. This requires a tracked phase or margin before the first wrap. It gives stable local inversion on compact positive parameter sets with bounded trace errors as $h$ is chosen appropriately; it is not a claim that arbitrarily small fields make lifetime estimates accurate when read noise is fixed.
+
+
+\paragraph{Noise across the four raw traces.}
+Write $U=M_{12}M_{34}/M_{14}$ and $V=M_{32}$. If every raw trace has relative error at most $\epsilon<1$, the quotient incurs at most $\epsilon(3+\epsilon)/(1-\epsilon)$ relative error. Therefore
+\begin{equation}\label{eq:cond}
+ \frac{|\widehat{\mathcal C}-\mathcal C|}{|\mathcal C|}
+ \le \frac{\epsilon(3+\epsilon)}{1-\epsilon}(1+R)+\epsilon R,\qquad
+ R=\left|\frac{V}{\mathcal C}\right| .
+\end{equation}
+In the homogeneous interval with passive scalar exterior loads one has $R\le\operatorname{csch}^2(L/\lambda)$ throughout $\Re s\ge0$, with $\lambda=\sqrt{D/a}$. To see this, let $d_2,d_3$ be the reduced diagonal entries, each the central interval's diagonal plus a passive load. For fixed endpoint values $(1,0)$ or $(0,1)$ the real segment energy is at least its minimum at $s=0$. Thus $\Re d_j\ge d_0=Dq_0\coth(q_0L)$, $q_0=1/\lambda$. The product in \eqref{eq:product} implies $|k_{23}(s)|\le k_0=k_{23}(0)$, since every factor has modulus at least one. Hence
+\[
+ R=\frac{|k_{23}(s)|^2}{|d_2d_3-k_{23}(s)^2|}
+ \le \frac{k_0^2}{d_0^2-k_0^2}=\operatorname{csch}^2(q_0L).
+\]
+This controls the subtraction \emph{given} comparable relative raw precision. It does not make the long span $M_{14}$ large. For a homogeneous infinite line with noninvasive ports, its zero-field signal decays as $\exp[-(x_4-x_1)/\lambda]$. Very short central spacing is also poor: $Q=2/5-(4/175)(L/\lambda)^2+O((L/\lambda)^4)$, by the expansion of $S_1,S_2$, which loses relative lifetime information. A central spacing of order an independently estimated $\lambda$ is a useful starting point, not a universal design optimum. For a model illustration, take the central spacing $\lambda$ and each outer gap $\lambda/4$. The ideal infinite-line zero-field long-span signal is then $e^{-1.5}\simeq0.223$ of its zero-separation scale, before contact absorption. Independently, at central spacing $\lambda$, if each raw complex trace is resolved to $0.1\%$ relative error, \eqref{eq:cond} bounds the invariant's relative error by about $0.59\%$. Neither number is a measured voltage precision or a lifetime uncertainty. The bench should reject sweeps for which $M_{14}$, $\mathcal C(0)$, or the chosen angular response cannot be resolved at its required precision.
+
+\section{Whole-sweep ambiguity with three contacts}
+Consider a three-node strip with two homogeneous segments of known lengths $L_1,L_2$, reflecting ends apart from the point loads, and fixed known $D$. Write its nodal precision as
+\[
+ P=\begin{pmatrix}d_1&-k_1&0\\-k_1&d_2&-k_2\\0&-k_2&d_3\end{pmatrix},
+ \qquad k_j=Dq\operatorname{csch}(qL_j).
+\]
+The diagonal entries are sums of the appropriate bare segment diagonals $Dq\coth(qL_j)$ and local shunts.
+
+\begin{theorem}\label{thm:three}
+If the admissible contact loads include strictly positive-real scalar functions of $s$, there are distinct (even arbitrarily close) positive relaxation rates at the same known $D$ that give exactly the same three calibrated mutual transfer functions, throughout $\Re s\ge0$. This is a statement about this dynamic nuisance class, not all static or microscopic models of a contact.
+\end{theorem}
+\begin{proof}
+Start with any $a>0$ and positive constant shunts at all three nodes. Let $g_{ij}=(P^{-1})_{ij}$ and $\Delta=\det P$. The mutual entries satisfy
+\[
+ g_{12}=k_1d_3/\Delta,\qquad g_{23}=k_2d_1/\Delta,\qquad
+ g_{13}=k_1k_2/\Delta .
+\]
+At $a'$ near $a$ use the new $k_j'$ dictated by the segments, and choose the new diagonals to be
+\[
+ d_1'=k_1'g_{23}/g_{13},\quad d_3'=k_2'g_{12}/g_{13},\qquad
+ d_2'=\frac{g_{13}}{g_{12}g_{23}}+
+      k_2'\frac{g_{13}}{g_{12}}+k_1'\frac{g_{13}}{g_{23}}.
+\]
+All expressions are analytic in the right half-plane, with no zero denominator there by the cofactor expressions, strict dissipation and nonzero link coefficients. The determinant is $k_1'k_2'/g_{13}$ by substitution, so all three mutual entries agree.
+
+We check that the new diagonals are attainable by admissible contact loads. For $a$ in a compact interval bounded away from zero, $|\arg q|\le\pi/4$ and $|q|$ is uniformly bounded away from zero on $\Re s\ge0$. With $\delta=|a'-a|$, differentiation of the link gives
+\[
+ \partial_a\log k_j=\frac{1/q-L_j\coth(qL_j)}{2Dq},\qquad
+ k_j'/k_j-1=O\!\left(\frac{\delta}{1+|q|}\right).
+\]
+Bare segment diagonals have uniformly bounded $a$-derivative. Thus $d_1'-d_1$ and $d_3'-d_3$ are uniformly $O(\delta)$ since the old diagonals are $O(1+|q|)$. The correction in $d_2'$ is
+\[
+  (k_2'-k_2)k_2/d_3+(k_1'-k_1)k_1/d_1,
+\]
+uniformly $O(\delta)$ because $k_j$ are bounded there and $\Re d_1,\Re d_3$ are bounded below by the original shunt margins. Subtracting the new bare segment diagonals leaves analytic admittances satisfying conjugate symmetry within $O(\delta)$ of the original positive constants. A small nonzero change in $a$ preserves a strict positive-real margin.
+\end{proof}
+The class in Theorem~\ref{thm:three} need not be realizable by a particular diffusive reservoir or by static spin absorption; it uses positive-real loads in the same variable $s$ as the diffusion model, which does not follow automatically for a laboratory field sweep. In a more restrictive reflecting-end model with an unknown \emph{constant} left shunt $\eta\ge0$,
+\[
+  g_{23}/g_{13}=\cosh(qL_1)+\frac{\eta}{Dq}\sinh(qL_1).
+\]
+For positive real $s=x^2\to\infty$ the log of this ratio is
+\[
+ \frac{L_1}{\sqrt D}x-\log2+
+ \frac{L_1 a/2+\eta}{\sqrt D\,x}-\frac{\eta^2}{2D x^2}+O(x^{-3}).
+\]
+An exact analytic curve in this restrictive class identifies $D,\eta,a$ in that order. A constant multiplicative gain ratio only changes the intercept. This observation uses analytic uniqueness, not stable continuation from noisy finite-band voltages, and shows why a claim of universal four-contact necessity would be false. Known self-contact data or an independent contact calibration is a different experiment as well.
+
+\clearpage
+\section{Complex data and a matched bench comparison}
+A conventional real collinear Hanle voltage is not the complex transfer in \eqref{eq:c}; taking a real part does not commute with the quotient. For one fixed noncollinear pair with independently known angular difference $\theta$, write the isolated spin voltage as $R(\Omega)=\Re[e^{i\theta}M(i\Omega)]$. If the gains, geometry and loads respect the same conjugate response at both field signs, the even and odd parts are $\cos\theta\,\Re M$ and $-\sin\theta\,\Im M$. Both projections are observable when $\sin\theta\cos\theta\ne0$. Khokhriakov et al.\ demonstrated even and odd voltage components for fixed angled contacts \cite{Khokhriakov}; related sine detection uses different contact physics \cite{SaveroOdd}. Neither supplies the present four matched transfers on one scalar strip. Unknown angle drift, magnetization reversal that changes the load, charge pickup, or independent port resets can invalidate this reconstruction. Electrical lock-in phase alone need not represent spin quadrature.
+
+A matched test would keep the same four physical ports and loading in both source configurations, use the same trace current normalization and field schedule, independently check contact directions and the field-to-$\Omega$ calibration, and repeat with a controlled outer spin load changed while the charge circuit, central segment and central gains are unchanged. Then $\mathcal C$ must remain invariant within propagated uncertainty even when the raw traces change. The crossing identity can be a separate control if its complex transfers can be acquired. A two-orientation layout can make the four main pairs noncollinear, but the extra crossing pairs need not have both quadratures; that control may need other known fixed angles. Choose independently checked spin-inactive charge returns and voltage references, or separately calibrate their added spin-source and readout terms \cite{Fourneau}. Offset and ordinary Hall backgrounds should be checked separately, as should film inhomogeneity, charge feedthrough and probe impedance. Point contacts, a scalar transverse mode and absence of an alternate path are explicit hypotheses; appreciable contact overlap within the measured segment or anisotropic spin mixing does not satisfy this scalar model \cite{Idzuchi,Cummings}.
+
+For vector transport, the Schur step does have a different full-matrix form: with output-first transfers $Y_{ij}=E_iG_{ij}F_j$ on a block chain and all indicated blocks and port gains invertible, $Y_{21}Y_{41}^{-1}Y_{43}-Y_{23}=-E_2P_{32}^{-1}F_3$. Indeed, outer elimination reduces the expression between gains to $G_{22}G_{32}^{-1}G_{33}-G_{23}$, and the central inverse equations give the identity. This would require independent full-rank injection and detection polarizations at the same sites. It is not supplied by the two signed-field projections of one scalar spin-voltage experiment. No implementation or measured improvement is claimed here.
+
+\paragraph{Acknowledgment.}
+OpenAI's GPT-6.2 Astra was used in the development of this research.
+
+\begingroup
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{0pt}
+\bibitem{Savero} W. Savero Torres et al., Calculation method of spin accumulations and spin signals in nanostructures using spin resistors, \emph{Eur. Phys. J. B} 91, 37 (2018). \href{https://doi.org/10.1140/epjb/e2018-80499-8}{DOI}.
+\bibitem{Maassen} T. Maassen et al., Contact-induced spin relaxation in Hanle spin precession measurements, \emph{Phys. Rev. B} 86, 235408 (2012). \href{https://doi.org/10.1103/PhysRevB.86.235408}{DOI}.
+\bibitem{Sosenko} E. Sosenko, H. Wei and V. Aji, Effect of contacts on spin lifetime measurements in graphene, \emph{Phys. Rev. B} 89, 245436 (2014). \href{https://doi.org/10.1103/PhysRevB.89.245436}{DOI}.
+\bibitem{Idzuchi} H. Idzuchi et al., Effect of anisotropic spin absorption on the Hanle effect in lateral spin valves, \emph{Phys. Rev. B} 89, 081308(R) (2014). \href{https://doi.org/10.1103/PhysRevB.89.081308}{DOI}.
+\bibitem{Fourneau} E. Fourneau, A. V. Silhanek and N. D. Nguyen, Roadmap for the Design of All Ferromagnetic Four-Terminal Spin Valves and the Extraction of Spin Diffusion Length, \emph{Phys. Rev. Applied} 15, 034058 (2021). \href{https://doi.org/10.1103/PhysRevApplied.15.034058}{DOI}.
+\bibitem{Usmani} R. A. Usmani, Inversion of a tridiagonal Jacobi matrix, \emph{Linear Algebra Appl.} 212--213, 413--414 (1994). \href{https://doi.org/10.1016/0024-3795(94)90414-6}{DOI}.
+\bibitem{Khokhriakov} D. Khokhriakov et al., Two-dimensional spintronic circuit architectures on large scale graphene, \emph{Carbon} 161, 892--899 (2020). \href{https://doi.org/10.1016/j.carbon.2020.01.103}{DOI}.
+\bibitem{SaveroOdd} W. Savero Torres et al., Spin precession and spin Hall effect in monolayer graphene/Pt nanostructures, \emph{2D Mater.} 4, 041008 (2017). \href{https://doi.org/10.1088/2053-1583/aa8823}{DOI}.
+\bibitem{Cummings} A. W. Cummings, Probing magnetism via spin dynamics in graphene/2D-ferromagnet heterostructures, \emph{J. Phys. Mater.} 2, 045007 (2019). \href{https://doi.org/10.1088/2515-7639/ab3b64}{DOI}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

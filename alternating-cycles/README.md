@@ -11,7 +11,7 @@ Georgia Institute of Technology
 
 The supplementary archive contains the Python checker, the matching manuscript source, all ten Lean modules, the pinned configuration, a reproduction guide and file checksums. For IEEE review, attach `Supplement.zip` as supplementary material at the same time as the manuscript. Extract it before running the checks in its `README.txt`.
 
-The single-column review manuscript includes both vector figures, the replacement table and the bibliography in one source file. Compile each source twice with pdfLaTeX using IEEEtran, TikZ and orcidlink.
+The single-column review manuscript includes both vector figures, three tables and the bibliography in one source file. Compile each source twice with pdfLaTeX using IEEEtran, TikZ and orcidlink.
 
 The cover letter records the GitHub preprint, the earlier nine-cycle note, and the two review declarations requested in the [journal instructions](https://www.itsoc.org/it-trans/author-info). These files are prepared for submission. No acceptance or publication is implied.
 
@@ -23,7 +23,13 @@ A finite nonempty loopless digraph has nonlogarithmic Sperner capacity **greater
 
 The new capacity implication follows from an ordered code on every alternating odd cycle. The graph-theoretic equivalence with directed local chromatic number greater than two is due to [Simonyi and Tardos, Proposition 14](https://arxiv.org/pdf/0906.2897#page=11); the reverse capacity implication also follows from [Körner, Pilotto and Simonyi](https://doi.org/10.1016/j.jctb.2005.03.006). The paper gives direct proofs.
 
-For the cycle of length $2r+1$, the paper gives lengths $1,2,6$ at $r=1,2,3$ and $8\cdot3^{r-4}$ for $r\ge4$. In particular, the alternating nine-cycle has a transitive clique of 257 words in eight coordinates, giving capacity at least $257^{1/8}>2.000974897633077$. These are sufficient lengths, not asserted minimal.
+For the cycle of length $2r+1$, the paper gives lengths $1,2,4,8$ at $r=1,2,3,4$ and $21\cdot3^{r-5}$ for $r\ge5$. In particular, the alternating nine-cycle has a transitive clique of 257 words in eight coordinates, giving capacity at least $257^{1/8}>2.000974897633077$. The first three lengths are minimal. The first gain length is between 4 and 8 for the nine-cycle and between 5 and 21 for the eleven-cycle.
+
+## Finite block lengths
+
+Section III proves width three is necessary for an equal-size substitution preserving every arc and endpoint mark. This restriction applies only to that substitution method. Section IV gives an eleven-cycle construction from a list of 32 words on paths with 4, 8, 10, 10 and 10 vertices. Expand the first position to 15 coordinates, the second to three, and leave the last three alone. This yields $2^{21}+1$ words after prepending the zero word. Section V gives a rank bound for arbitrary digraphs, a pair-counting bound for cycles and a proof of optimality for the seven-cycle length.
+
+The checker tests the 120 seven-cycle pairs and 496 eleven-cycle seed pairs, verifies the component substitutions, and checks all 2,097,152 positive words for distinct masks and endpoint marks. Pairwise order follows from the verified local lists. It independently rules out the three-graph partition required for nine words on the seven-cycle in three coordinates. The search used Z3. Checking the printed lists requires only Python.
 
 The alternative elementary proof below establishes the same strict inequality with a different length recurrence.
 
@@ -96,6 +102,8 @@ The [Lean proof](Lean/Capacity.lean) verifies the theorem for every $r\ge1$, fro
 
 For convenience the formalization puts the distinguished coordinate first and orders the ordinary boxes accordingly. Instead of counting the masks individually, it tracks the sum of $t^k$ over words with $k$ even letters. The invariant is $(1+t)^d$; substitution replaces $t$ by $(1+t)^{d+1}-1$. Setting $t=1$ gives the required count. The equivalence with the symmetric-clique convention and the comparison with nonalternating orientations are separate paper arguments.
 
+The Lean modules verify the earlier sufficient lengths, including $8\cdot3^{r-4}$ for $r\ge4$. The four-coordinate seven-cycle list, improved bound from the eleven-cycle onward, width theorem and finite-length converses are outside this formalization.
+
 The extended proof has two parts.
 
 - [FourKit](Lean/FourKit.lean) and [FourGrowth](Lean/FourGrowth.lean) formalize the substitution of width three. [Ten](Lean/Ten.lean) checks the four five-letter lists. [EightPositive](Lean/EightPositive.lean) verifies the ordered mixed seed, all larger lengths, and the real inequality for 257 words in eight uses.
@@ -114,4 +122,4 @@ done
 
 The first three modules use only the Lean standard library. Independent strict replays of all ten modules reported only the standard Lean axioms. No external solver is used.
 
-ChatGPT 6.3 Astra was used in the development of this research.
+See the manuscript acknowledgment for the roles of GPT-6.3 Astra and Codex.

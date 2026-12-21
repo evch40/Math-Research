@@ -1,207 +1,175 @@
-\documentclass[11pt,reqno]{amsart}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
-\usepackage[letterpaper,textwidth=6.0in,textheight=9.05in,centering]{geometry}
+\documentclass[12pt,journal,onecolumn,draftclsnofoot]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Alternating odd cycles and the threshold two for Sperner capacity},pdfauthor={Evyavan Choudhary}}
+\hypersetup{pdftitle={When Does Sperner Capacity Exceed Two?},pdfauthor={Evyavan Choudhary},
+ pdfkeywords={Sperner capacity, zero-error information theory, digraphs, graph homomorphisms}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\Sp}{C_{\mathrm{Sp}}}
 \newcommand{\tr}{\omega_{\mathrm{tr}}}
-\newcommand{\wt}{\operatorname{wt}}
-\newcommand{\BOX}{\mathcal B}
-\newcommand{\dd}{\ell}
-\title[Alternating odd cycles and Sperner capacity]{Alternating odd cycles and the threshold two for Sperner capacity}
-\author{Evyavan Choudhary}
-\address{Georgia Institute of Technology}
-\date{December 2026}
+\newcommand{\Dr}{D_r}
+% PRIVATE COPY ONLY: put your email address between the braces below.
+\def\AuthorEmail{}
+\title{When Does Sperner Capacity Exceed Two?}
+\author{Evyavan Choudhary\thanks{Evyavan Choudhary is with the School of Electrical and Computer Engineering, Georgia Institute of Technology, Atlanta, GA 30332 USA\ifx\AuthorEmail\empty\else\ (e-mail: \AuthorEmail)\fi.}}
 \begin{document}
-\raggedbottom
-\begin{abstract}
-Every alternating orientation of an odd cycle has nonlogarithmic
-Sperner capacity strictly greater than two. For a cycle of length
-$2r+1$, $r\ge2$, we give a transitive clique on $2^d+1$ words of
-length $d=2\cdot 3^{r-2}$, improved to $8\cdot 3^{r-4}$ for $r\ge4$. The construction substitutes short ordered
-lists for letters. It uses all binary parity patterns exactly once
-before adding a final word. Together with the directed local coloring
-bound of K\"orner, Pilotto and Simonyi and the homomorphism duality of
-Simonyi and Tardos, this characterizes the finite digraphs of Sperner
-capacity greater than two: they are precisely those containing an
-alternating odd cycle. The decision takes linear time. We give
-self-contained proofs and a Lean formalization.
-\end{abstract}
 \maketitle
+\begin{abstract}
+A single arc in a directed graph guarantees a Sperner capacity of at least two in the nonlogarithmic convention. We characterize the graphs for which a code can exceed this binary benchmark. A finite loopless directed graph has capacity greater than two if and only if it contains an odd cycle oriented so that exactly one vertex has both an incoming and an outgoing cycle edge. The key step is a construction for alternating odd cycles of arbitrary length. We encode all binary patterns by words on a path, so that each word contains an endpoint of the path. This allows one additional word to point to the entire code. Replacing each letter by one of four triples extends the construction to a cycle two vertices longer. A separate initial construction gives 257 words in eight coordinates for the alternating nine-cycle. The characterization yields a linear-time algorithm that returns either an alternating odd cycle or a coloring certifying the upper bound of two.
+\end{abstract}
+\begin{IEEEkeywords}
+Sperner capacity, zero-error information theory, digraphs, graph homomorphisms.
+\end{IEEEkeywords}
 
-\section{The threshold}
+\section{Introduction}
+Suppose a directed graph specifies which letters can be distinguished in a prescribed order. A block of letters distinguishes two messages in that order if at least one coordinate does. Even one arc $a\to b$ gives $2^d$ messages in $d$ coordinates, by listing the binary words on $a,b$ lexicographically with $a$ first. When can one send even one more message at some block length?
 
-All digraphs are finite, nonempty and loopless. Oppositely directed
-arcs are allowed. In a directed OR-power $D^{\vee d}$, a word $x$ points
-to $y$ when $x_i\to y_i$ in at least one coordinate. An
-\emph{ordered code} is a list in which each earlier word points to
-each later one. Backward arcs need not be absent. The largest such
-size is the transitive clique number $\tr(D^{\vee d})$. We use the
-nonlogarithmic convention of~\cite[Definition 10]{CS}:
-\[
+The answer depends on how the arcs fit together. On an odd cycle, a source and a sink can alternate at every vertex except one. We show that this orientation always beats the binary count. In an arbitrary digraph, the presence of such a cycle is both necessary and sufficient. Although the definition of capacity involves unbounded block lengths, a single connected-component computation decides the question.
+
+\subsection{Ordered codes and capacity}
+All digraphs in this paper are finite, nonempty and loopless. Opposite arcs are allowed.
+For $D=(V,E)$, the directed OR power $D^{\vee d}$ has vertex set $V^d$ and an arc $x\to y$ if $x_i\to y_i$ in $D$ for some $i$.
+An \emph{ordered code} is a list of words in which every earlier word points to every later word. Reverse arcs are allowed. Write $\tr(D^{\vee d})$ for the maximum list size. We use the nonlogarithmic convention of Csonka and \mbox{Simonyi}~\cite{CS},
+\begin{equation}\label{cap}
  \Sp(D)=\sup_{d\ge1}\tr(D^{\vee d})^{1/d}.
-\]
-Lexicographic products multiply code sizes, so the supremum is
-also the limit. The definition by symmetric cliques gives the same
-value: from an ordered code of size $M$ at length $d$, concatenate
-$k$ blocks and group the index vectors by their sum. A class of size
-at least $M^k/(k(M-1)+1)$ has arcs in both directions between every
-two distinct words, as each index vector is larger in some coordinate
-and smaller in another. Now take $(kd)$-th roots.
-
-An oriented odd cycle is \emph{alternating} when exactly one vertex
-has both an incoming and an outgoing arc. Up to isomorphism there is
-one such orientation $D_r$ in length $2r+1$. Use vertices $0,\dots,2r$
-and the arcs
-\begin{equation}\label{arcs}
- 0\to1,\quad 0\to 2r,\qquad
- 2j-1\to2j\ (1\le j\le r),\qquad
- 2j+1\to2j\ (1\le j<r).
 \end{equation}
-Thus $D_1$ is a transitive triangle. In the terminology
-of~\cite[Definition 12]{CS}, $D_r=M_r(T_2)$.
+Lexicographically ordered products of codes multiply their sizes, so Fekete's lemma applied to the logarithms gives the same value with a limit.
 
-\begin{theorem}\label{main}
-For every $r\ge1$, let $\ell_1=1$ and $\ell_r=2\cdot3^{r-2}$ for
-$r\ge2$. Then
-\[
- \tr(D_r^{\vee\ell_r})\ge 2^{\ell_r}+1,\qquad
- \Sp(D_r)\ge (2^{\ell_r}+1)^{1/\ell_r}>2 .
-\]
-\end{theorem}
+The convention requiring arcs in both directions between every pair of words~\cite{Alon} gives the same capacity. Indeed, concatenate $k$ members of an ordered code of size $M$, numbering its rows from $0$ to $M-1$. Some fixed sum of row indices occurs at least $M^k/(k(M-1)+1)$ times. Two different index tuples of that sum have opposite strict inequalities in two positions. The corresponding concatenations therefore point to each other. Taking $(kd)$th roots and letting $k$ tend to infinity proves one inequality. The reverse follows by ordering any such bidirectional code arbitrarily.
+
+\subsection{The threshold and the coding question}
+An odd cycle is \emph{alternating} if exactly one vertex has both an incoming and an outgoing arc on the cycle. Call this vertex its \emph{defect}. All other vertices alternate between sources and sinks, so the orientation is unique up to isomorphism. For $r\ge1$, let $D_r$ denote this orientation on $0,\ldots,2r$, with arcs
+\begin{equation}\label{arcs}
+\begin{aligned}
+&0\to1,\qquad 0\to2r,\\
+&2j-1\to 2j &&(1\le j\le r),\\
+&2j+1\to 2j &&(1\le j<r).
+\end{aligned}
+\end{equation}
+Here $1$ is the defect and $D_1$ is a transitive triangle. Figure~\ref{pent} illustrates the first nontrivial case.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,vertex/.style={circle,draw,thick,minimum size=6.3mm,inner sep=0pt,font=\small},
+ edge/.style={-{Stealth[length=2.3mm]},thick}]
+\node[vertex,fill=black!12] (a) at (1.8,1.42) {0};
+\foreach \i in {1,...,4}{\node[vertex] (b\i) at ({1.2*(\i-1)},0) {\i};}
+\foreach \i/\j in {a/b1,a/b4,b1/b2,b3/b2,b3/b4}{\draw[edge] (\i)--(\j);}
+\node[font=\small] at (1.8,-.76) {Alternating five-cycle};
+\begin{scope}[shift={(5.45,0.37)}]
+\foreach \i/\w/\m in {0/13/00,1/34/01,2/21/10,3/42/11}{
+\node[draw,rounded corners=1pt,minimum width=8mm,minimum height=6mm,font=\small] (w\i) at (1.3*\i,0) {\w};
+\node[font=\footnotesize] at (1.3*\i,-.64) {\m};}
+\node[draw,fill=black!12,rounded corners=1pt,minimum width=8mm,minimum height=6mm,font=\small] (zero) at (1.95,1.05) {00};
+\foreach \i in {0,...,3}{\draw[edge] (zero)--(w\i);}
+\node[font=\small] at (1.95,-1.13) {Binary masks};
+\end{scope}
+\end{tikzpicture}
+\caption{An ordered code for $D_2$. Read the shaded word first, then the four boxed words from left to right. Each boxed word contains a $1$ or a $4$, so $00$ points to it. The bottom row records even letters as ones.}\label{pent}
+\end{figure}
+
+Bohman and Holzman~\cite{BH} proved a strict gain for every undirected odd cycle in the OR convention, equivalently for the Shannon capacity of its complement. That result allows either direction in each distinguishing coordinate. For a fixed orientation, K\"orner, Pilotto, and \mbox{Simonyi}~\cite{KPS} showed that every nonalternating orientation has capacity two. They discussed the gains at lengths five and seven and the obstruction to extending their construction to nine. Csonka and \mbox{Simonyi}~\cite{CS} asked whether the capacity of $D_r$, their generalized Mycielskian $M_r(T_2)$, can exceed two for $r\ge4$.
 
 \begin{theorem}\label{decision}
-For any digraph $D$ the following are equivalent:
+For a digraph $D$ the following conditions are equivalent.
 \begin{enumerate}
-\item $\Sp(D)>2$;
-\item $D$ contains an alternating odd cycle as a subgraph;
-\item $D$ receives a homomorphism from some $D_r$;
-\item the directed local chromatic number of $D$ exceeds two.
+\item $\Sp(D)>2$.
+\item $D$ contains an alternating odd cycle as a subgraph.
+\item There is an arc-preserving map $D_r\to D$ for some $r\ge1$.
+\item The directed local chromatic number of $D$ exceeds two.
 \end{enumerate}
-The test takes $O(|V(D)|+|E(D)|)$ time on adjacency lists.
-If the test fails, the capacity is two when $D$ has an arc and
-one otherwise.
+Given adjacency lists, one can return either such a cycle or a coloring of directed local count at most two in $O(|V|+|E|)$ time. In the latter case the capacity is two if there is an arc and one otherwise.
 \end{theorem}
 
-Bohman and Holzman~\cite{BH} proved a strict gain over two for every
-\emph{undirected} odd cycle in the OR-product convention, equivalently
-for the Shannon capacity of its complement. K\"orner, Pilotto and
-Simonyi~\cite[\S5]{KPS} showed that nonalternating orientations have
-Sperner capacity two. They discussed strict gain at five and seven,
-and why the same approach fails at nine. Csonka and
-Simonyi~\cite[\S4.2]{CS} explicitly raised the question of strict
-gain for $r\ge4$. Theorem~\ref{main} answers that question and makes
-the alternating orientation the unique maximizer up to isomorphism.
-We do not settle the stronger suggestion in~\cite{KPS} that the
-alternating orientation attains the undirected capacity.
+Simonyi and Tardos~\cite[Prop.~14 and its proof]{ST} established the graph-theoretic equivalences in Theorem~\ref{decision}. The implication from condition 1 to condition 4 follows from the directed local coloring bound of~\cite{KPS}. The remaining implication, from condition 3 to condition 1, follows by transferring the codes in the next theorem along the map in condition 3.
 
-The equivalence among the last three conditions in
-Theorem~\ref{decision} is the duality of Simonyi and
-Tardos~\cite[Proposition 14 and its proof]{ST}. The implication from
-the first to the last condition follows from the upper bound
-of~\cite{KPS}. The missing capacity implication is a consequence of
-Theorem~\ref{main}. We include the short arguments below.
+\begin{theorem}\label{main}
+Set $d_1=1$, $d_2=2$, $d_3=6$, and $d_r=8\cdot3^{r-4}$ for $r\ge4$. Then
+\begin{equation}\label{gain}
+\tr(D_r^{\vee d_r})\ge 2^{d_r}+1,\qquad
+\Sp(D_r)\ge (2^{d_r}+1)^{1/d_r}>2.
+\end{equation}
+In particular, $\Sp(D_4)\ge257^{1/8}>2.000974897633077$.
+\end{theorem}
 
-\section{Substitution and the endpoint}
+Section~\ref{graphs} reduces the decision problem to Theorem~\ref{main}. Section~\ref{codes} proves the strict inequality for all $r$ with a uniform recursion. Section~\ref{nine} improves the block lengths starting at the nine-cycle. The shorter construction is independent of the earlier fourteen-coordinate witness in~\cite{N}.
 
-The positive letters of $D_r$ form an alternating path. The
-\emph{mask} of a positive word records a zero for each odd letter and
-a one for each even letter. A positive word is \emph{marked} if it
-contains $1$ or $2r$. An ordered code on positive letters has distinct
-masks, since a forward arc on this path goes from odd to even.
-Call such a code \emph{complete} if it realizes every mask exactly
-once and all its words are marked. A complete code of length $d$
-has $2^d$ words. Prepending $0^d$ gives the extra word, because
-marking is precisely the condition for receiving an arc from $0^d$.
+\section{Finding a certificate in linear time}\label{graphs}
+A proper coloring assigns different colors to the ends of every arc. Its directed local count is the maximum, over vertices $u$, of the number of colors on $\{u\}\cup N^+(u)$, where $N^+(u)$ is the set of out-neighbors. The minimum such count is the directed local chromatic number. We give a constructive proof of the threshold that avoids building cliques on large out-neighborhoods.
 
-We give two constructions. The first isolates how the endpoint
-is advanced and proves strict gain without any finite patterns
-beyond the single-letter base case. The second improves the length
-to that in Theorem~\ref{main}.
+\begin{proof}[Proof of Theorem~\ref{decision} assuming Theorem~\ref{main}]
+Build an undirected bipartite graph $B$ with two copies $s_u,t_u$ of each vertex $u$ and an edge $s_ut_v$ for every arc $u\to v$. Assign to $u$ the component label of $t_u$. All out-neighbors of $u$ have the same label, since their copies are adjacent to $s_u$. Conversely, any proper coloring of local count at most two must give all out-neighbors of each vertex one color. Along paths in $B$ this forces all target copies in a component to have the same color. Hence a coloring of local count at most two exists exactly when no arc $u\to v$ has $t_u,t_v$ in the same component.
 
+\emph{The coloring certificate.}
+If the component coloring is proper, use distinct real numbers for its colors $c(u)$. Write $b(u)$ for the common color of the out-neighbors of $u$, choosing any number different from $c(u)$ when there are none. The matrix
+\[
+R_{uv}=c(v)-b(u)
+\]
+is the difference of two matrices of rank at most one. Its diagonal is nonzero and every arc gives a zero entry. Restrict the rows and columns of $R^{\otimes d}$ to an ordered code in list order. Each entry above the diagonal vanishes because one coordinate contributes a zero factor. The resulting triangular matrix has full rank, so the code has at most $2^d$ words. The binary construction attains this bound whenever there is an arc. With no arcs, every code has at most one word.
+
+\emph{The cycle certificate.}
+Otherwise, choose any arc $u\to v$ with $t_v,t_u$ in the same component. A simple path in $B$ between them has the form
+\begin{equation}\label{path}
+ t_{x_0},s_{p_1},t_{x_1},\ldots,s_{p_h},t_{x_h},
+ \qquad x_0=v,\quad x_h=u.
+\end{equation}
+After removing the copy labels, each $p_i$ points to both adjacent vertices. If all projected vertices are distinct, closing the path with $u\to v$ gives an alternating odd cycle with defect $u$.
+
+If a vertex repeats, it appears once as a source and once as a target, by simplicity of the path in $B$. Among repeated pairs take one with the fewest intervening positions. The subpath between its occurrences has odd length, at least three by looplessness, and no other repeated vertex. Its projection is a simple cycle. At the identified vertex one arc enters and one leaves. Every interior vertex is a source or a sink on the cycle. Thus this shorter cycle is alternating as well.
+
+\emph{Capacity and running time.}
+Inclusion of such a cycle gives a homomorphism $D_r\to D$. Any homomorphism transports an ordered code coordinatewise, preserving each forward arc. Distinct codewords remain distinct since $D$ has no loops. Theorem~\ref{main} therefore gives capacity greater than two. Together with the coloring bound this proves all equivalences.
+
+The graph $B$ has $2|V|$ vertices and $|E|$ edges. Compute its components, scan the arcs and, if needed, find one path by graph search. An array indexed by the original vertices records the first occurrence of each projected label in~\eqref{path}. A single scan finds the minimum separation, so the entire procedure takes linear time.
+\end{proof}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1.14cm,y=1cm,pt/.style={draw,circle,inner sep=0pt,minimum size=7.4mm,font=\small}]
+\foreach \x/\lab in {0/v,2/a,4/b,6/u}{
+\node[pt] (n\x) at (\x,0) {$t_{\lab}$};}
+\foreach \x/\lab in {1/p,3/u,5/q}{
+\node[pt] (n\x) at (\x,1.08) {$s_{\lab}$};}
+\foreach \x/\y in {0/1,1/2,2/3}{\draw (n\x)--(n\y);}
+\foreach \x/\y in {3/4,4/5,5/6}{\draw[line width=1.35pt] (n\x)--(n\y);}
+\draw[densely dashed] (n3.north) to[out=55,in=65] (n6.north);
+\node[font=\small,anchor=east] at (-.48,1.08) {Sources};
+\node[font=\small,anchor=east] at (-.48,0) {Targets};
+\end{tikzpicture}
+\caption{Extracting a simple cycle from a path of copies. The dashed curve identifies two copies of $u$ and is not an edge. The heavy subpath projects to the transitive triangle $q\to u\to b$, $q\to b$. No shortest-path search over all conflicting arcs is needed.}\label{copies}
+\end{figure}
+
+For instance, Fig.~\ref{copies} illustrates why a simple path in the bipartite graph need not project to a simple path in $D$. The test assumes the arc directions are given. Choosing the directions is a different problem. By Theorem~\ref{decision} and Alm\'asi and \mbox{Simonyi}~\cite[Th.~15]{AS}, a circular complete graph $K_{p/q}$ with $p/q\ge2$ admits an orientation of capacity at most two exactly when $p/q\le3$.
+
+\section{Codes on alternating cycles}\label{codes}
+The positive letters $1,\ldots,2r$ of $D_r$ induce a path. On this path $a\to b$ holds exactly when $a$ is odd and $|a-b|=1$. The \emph{mask} of a positive word records a zero for each odd letter and a one for each even letter. Two words with the same mask cannot point to each other. An ordered code on this path thus has at most $2^d$ words of length $d$.
+
+A word is \emph{marked} if it contains either $1$ or $2r$. Call an ordered code on the path \emph{complete} if it contains $2^d$ words and every word is marked. It uses every mask exactly once. The point of marking is that $0^d$ points to every marked word by~\eqref{arcs}. Prepending this single word to a complete code proves a strict gain.
+
+\subsection{A substitution preserving the full binary count}
 \begin{lemma}\label{sub}
-For each positive letter $a$ of $D_r$ choose an ordered code $S_a$
-of length $k$ on positive letters of $D_{r+1}$. Suppose that
+Let $P$ be a complete code of length $d$ for $D_r$. For each positive letter $a$ let $S_a$ be an ordered code of $2^{k-1}$ positive words of length $k$ for $D_s$. Suppose that
 \begin{enumerate}
-\item for every positive arc $a\to b$ of $D_r$, every word of $S_a$
-points to every word of $S_b$;
-\item every word of $S_1$ and $S_{2r}$ is marked in $D_{r+1}$;
-\item the masks of every odd-letter code are the same set $U$,
-and those of every even-letter code are its complement in
-$\{0,1\}^k$.
+\item whenever $a\to b$ on the old path, every word of $S_a$ points to every word of $S_b$, and
+\item every word in $S_1$ or $S_{2r}$ is marked on the new path.
 \end{enumerate}
-Then a complete code of length $d$ for $D_r$ gives a complete code of
-length $kd$ for $D_{r+1}$.
+Then $D_s$ has a complete code of length $kd$.
 \end{lemma}
 \begin{proof}
-For each old word $a_1\cdots a_d$, in order, list the concatenations
-in $S_{a_1}\times\cdots\times S_{a_d}$ lexicographically by list
-indices. Within a product the first differing block supplies a
-forward arc. Between products an old forward arc works for every
-pair of replacements. Each mark of an old word gives a marked block.
-Finally, any mask of length $kd$ splits into $d$ consecutive blocks.
-Membership of each block in $U$ recovers the old mask, hence the
-old word. Within each list the mask specifies its row uniquely.
+For each word $a_1\ldots a_d$ of $P$ in order, list all concatenations from $S_{a_1}\times\cdots\times S_{a_d}$ in lexicographic order of the row indices. Within a product the first differing block supplies a forward arc. Between products any old forward arc works for all replacements by condition 1. Condition 2 preserves a mark in each word. There are $2^d(2^{k-1})^d=2^{kd}$ rows, and the forward arcs ensure they are distinct.
 \end{proof}
 
-\begin{proposition}\label{basic}
-There is a complete code for $D_r$ of length $d_r$, where
-$d_1=1$ and $d_{r+1}=d_r(d_r+1)$.
-\end{proposition}
+The exponent $k-1$ is forced if each list has the same size and the expansion is to fill the larger binary cube. With $k=3$ we can split the eight masks into two groups of four by Hamming weight.
+
+\subsection{Extending a cycle by two vertices}
+\begin{lemma}\label{triple}
+For $r\ge2$ a complete code of length $d$ for $D_r$ gives one of length $3d$ for $D_{r+1}$.
+\end{lemma}
 \begin{proof}
-Start with the words $1,2$ for $D_1$. Suppose $P$ is a complete
-code of length $d$ for $D_r$ and set $H=2r+1$. Write $H^d$ for the
-constant word. For a word $u$ of odd letters, its box $\BOX(u)$
-allows either $u_i$ or $u_i+1$ in coordinate $i$, in increasing
-lexicographic order. This is an ordered code by the first differing
-position. Its tail $\BOX(u)^+$, after deleting $u$, gives every
-nonzero mask.
-
-Replace $2j-1$ by the single word $A_j=(2j-1)H^d$ and, for $j<r$,
-replace $2j$ by $\BOX(A_j)^+$. Both $A_j$ and $A_{j+1}$ point to
-all of that tail: any change after the first position suffices, and
-otherwise the first position gives a target $2j$.
-
-It remains to replace $2r$. Simply taking the last box tail would
-not guarantee marking. Use the following two parts, in order:
-\begin{enumerate}
-\item the words $Hv$, in the order of $v\in\BOX(H^d)^+$;
-\item the words $b(y)y$, in the order of $y\in P$, where
-\[
- b(y)=
- \begin{cases}
- H+1,&2r\text{ occurs in }y,\\
- 2r,&\text{otherwise}.
- \end{cases}
-\]
-\end{enumerate}
-Within the second part all old positive arcs survive. Between the two
-parts use the first letter: $H$ points to either possible value of
-$b(y)$. The masks are exactly the nonzero ones. The first part is
-marked by $H+1$ in its suffix. In the second part $b(y)=H+1$ or
-$y$ contains $1$. Finally, $A_r$ points to the first part in the
-suffix. For the second part, if $2r$ occurs in $y$ use $H\to 2r$
-there; otherwise use $2r-1\to2r$ in the first position.
-As $A_1$ is marked, Lemma~\ref{sub} applies with $U=\{0^{d+1}\}$.
-\end{proof}
-
-\section{A substitution of length three}
-
-The preceding lengths begin $1,2,6,42,1806$. A substitution of
-constant width is possible if neither side is confined to a single
-mask. Take $U$ to consist of the triples of weight zero or one.
-
-\begin{proof}[Proof of Theorem~\ref{main}]
-At $r=1$ use $1,2$. For $r=2$ a complete code in order is
-\[
- 13,\quad 34,\quad 21,\quad 42 .
-\]
-Suppose $r\ge2$. For $1\le j\le r$ put $x=2j$, and write $A_j$
+For $1\le j\le r$ put $x=2j$, and write $A_j$
 for the list replacing $2j-1$, $B_j$ for that replacing $2j$.
 For $j>1$ take
 \[
@@ -227,7 +195,7 @@ arc from every earlier row is in position $b-1$. For an earlier
 row of index $a\in\{1,2,3\}$ in $B_j$, position $4-a$ works to
 every later row.
 
-For clarity, the following strings give the uniform cross checks.
+The following strings record a distinguishing coordinate for every pair of rows in adjacent lists.
 In a string $p_1p_2p_3p_4$, coordinate $p_b$ sends the indicated
 source row to target row $b$; the four strings are in source order.
 \begin{align*}
@@ -235,178 +203,81 @@ source row to target row $b$; the four strings are in source order.
  A_j\to B_j\quad (1<j\le r)&: \quad 1121,\ 2322,\ 1333,\ 1121,\\
  A_{j+1}\to B_j\quad (1\le j<r)&: \quad 2121,\ 2332,\ 1131,\ 2121 .
 \end{align*}
-In each specified position the source is odd and the two entries
-differ by one, as is seen by substitution. This includes the last
+For example, the first string $2322$ uses the second letter of $(H,3,1)$ against rows one, three and four of $B_1$, and its third letter against row two. Substituting the formulas above gives an odd source and absolute difference one in each specified position. This includes the last
 target list $B_r$. All positive arcs in~\eqref{arcs} are covered.
-Lemma~\ref{sub} now triples the length at each step, and the initial
-zero word completes the proof.
+Lemma~\ref{sub} with $k=3$ and $s=r+1$ completes the proof.
 \end{proof}
 
-\begin{corollary}\label{ten}
-For $r\ge4$ one may use $\ell'_r=10\cdot 3^{r-4}$ in
-Theorem~\ref{main}. In particular
-\[
- \Sp(D_4)\ \ge\ 1025^{1/10}\ >\ 2.000195226722359 .
-\]
-\end{corollary}
-\begin{proof}
-Jump from $D_2$ directly to $D_4$ by replacing the letters $1,2,3,4$
-respectively by the following four lists. Each list takes two lines.
-\begin{center}
-\small\ttfamily
-1: 31757 33758 33875 31567 33685 12537 25517 45738\\
-\phantom{1: }34738 12635 12325 25615 25125 24155 55836 55146\\[3pt]
-2: 26365 26235 45225 54445 64445 46556 65654 56654\\
-\phantom{2: }66654 55246 65546 56546 46546 56646 65646 46646\\[3pt]
-3: 77735 67735 36755 57655 57545 57754 67736 77636\\
-\phantom{3: }67633 36653 55647 65345 46375 36565 36754 77346\\[3pt]
-4: 77448 46585 48453 48754 76874 78566 76661 61443\\
-\phantom{4: }61544 61674 76682 63684 62854 82546 62441 84662
-\end{center}
-As in Lemma~\ref{sub}, use the masks of weight at most two as $U$.
-Here the lists for $1,3$ have these sixteen masks and the lists for
-$2,4$ have their complement. Every word of the first and fourth
-lists contains either $1$ or $8$. The remaining finite checks are
-reproducible as follows. For each of the $\binom{16}{2}$ forward
-pairs of each list and each of the $16^2$ pairs in each of the
-ordered rectangles $(1,2),(3,2),(3,4)$, apply this test:
-\[
- \sum_{i=1}^5
-  \mathbf{1}\{x_i\text{ odd and }|x_i-y_i|=1\}\ \ge\ 1 .
-\]
-All $1248$ tests pass. This gives a complete code of length ten
-from the length-two code for $D_2$. The width-three substitution
-applies thereafter. The displayed decimal follows by taking tenth powers.
-\end{proof}
+For $D_1$ use the two one-letter words $1,2$. For $D_2$ the ordered list $13,34,21,42$ is complete by direct inspection of its six pairs (Fig.~\ref{pent}). Iterating Lemma~\ref{triple} from $D_2$ gives length $2\cdot3^{r-2}$ for every $r\ge2$. In particular, no computer search or finite table is needed to prove strict gain for every alternating odd cycle. This recursion gives length 18 at $r=4$. We next reduce it to eight.
 
-\begin{corollary}\label{eight}
-In fact $\ell''_r=8\cdot 3^{r-4}$ suffices for every $r\ge4$.
-In particular, $\Sp(D_4)\ge 257^{1/8}>2.000974897633077$.
-\end{corollary}
-\begin{proof}
-Use the following ordered list of sixteen mixed rows:
+\section{An eight-coordinate code for the nine-cycle}\label{nine}
+The idea is to expand just one coordinate of a mixed code. Let $S_1,\ldots,S_4$ be the four lists in Table~\ref{lists}. They convert a positive letter of $D_2$ into a block of five positive letters of $D_4$.
+\begin{table}[!t]
+\caption{Five-letter replacements, read across both lines of each list in order.}\label{lists}
+\centering\small
+\begin{tabular}{c@{\quad}l}
+\hline
+Letter & Ordered replacements\\ \hline
+1 & \texttt{31757 33758 33875 31567 33685 12537 25517 45738}\\
+ & \texttt{34738 12635 12325 25615 25125 24155 55836 55146}\\\hline
+2 & \texttt{26365 26235 45225 54445 64445 46556 65654 56654}\\
+ & \texttt{66654 55246 65546 56546 46546 56646 65646 46646}\\\hline
+3 & \texttt{77735 67735 36755 57655 57545 57754 67736 77636}\\
+ & \texttt{67633 36653 55647 65345 46375 36565 36754 77346}\\\hline
+4 & \texttt{77448 46585 48453 48754 76874 78566 76661 61443}\\
+ & \texttt{61544 61674 76682 63684 62854 82546 62441 84662}\\\hline
+\end{tabular}
+\end{table}
+
+We need three properties of the table. Each list is an ordered code. Every member of $S_a$ points to every member of $S_b$ for $(a,b)\in\{(1,2),(3,2),(3,4)\}$. Finally every row of $S_1$ and $S_4$ contains a $1$ or an $8$. The last property is visible in the table. For the first two, one may check the following finite predicate on ordered pairs of rows:
+\[
+ H(x,y)=\bigvee_{i=1}^5
+ \bigl[(x_i\text{ odd})\ \land\ (|x_i-y_i|=1)\bigr].
+\]
+Within each list evaluate $H$ on the earlier row and the later row for each pair of indices. Across each indicated pair of lists evaluate $H$ on their Cartesian product. All $4\binom{16}{2}+3\cdot16^2=1248$ values are true. For example, $31757$ points to $26365$ in the first coordinate. Section~\ref{finish} gives an independent way to reproduce these checks.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The cases $r\le3$ follow from Section~\ref{codes} by prepending the zero word. For $r=4$ consider these sixteen rows in order, with the first letter on the path of $D_2$ and the remaining three on the path of $D_4$:
 \begin{center}
 \small\ttfamily
 3771 3873 3583 4533 1752 3872 3685 4635\\
 1364 2314 2127 4247 1466 2416 2728 2826.
 \end{center}
-For each of the $120$ forward pairs, the first position gives an
-arc of $D_2$ or one of the last three positions gives an arc of
-$D_4$, by direct inspection of~\eqref{arcs}. Each row begins in
-$1,4$ or ends in a triple containing $1$ or $8$.
+For each of the $\binom{16}{2}=120$ earlier--later pairs there is a coordinate with odd earlier letter and absolute difference one, by inspection. Each row either begins with $1$ or $4$, or has a $1$ or $8$ among its last three letters.
 
-Expand the first position only, replacing $1,2,3,4$ by the four
-five-letter lists of Corollary~\ref{ten}. All first-position arcs
-are preserved between entire lists, and the lists for $1,4$ are
-marked. This gives $16\cdot16=256$ marked positive words in order,
-of length eight. Their masks are distinct, so the code is complete.
-Tripling now works as before. For the numerical bound prepend the
-zero word and take eighth powers.
+Replace each row $axyz$ by the sixteen words $wxyz$ in the order of $w\in S_a$. Within each group the table supplies the forward arcs. Between groups, an arc in the last three coordinates survives unchanged, and a first-coordinate arc expands to all pairs of replacements. The marking property holds in the five-letter block or in the unchanged suffix. We have $16\cdot16=2^8$ ordered, marked words of length eight. Prepending $0^8$ gives $257$ words. The decimal inequality follows by raising both sides to the eighth power.
+
+For $r>4$ apply Lemma~\ref{triple} to the complete positive code $r-4$ times before prepending the zero word. The resulting length is $8\cdot3^{r-4}$, and~\eqref{cap} gives~\eqref{gain}.
 \end{proof}
+\section{Verification and conclusions}\label{finish}
+The repository includes a standalone Python script, \href{https://github.com/evch40/Math-Research/blob/main/alternating-cycles/verify.py}{\texttt{verify.py}}, that reads the table and mixed list from the manuscript source. It checks all $32{,}896$ forward pairs of the resulting code and compares the cycle algorithm with direct enumeration on every labeled loopless digraph of orders one through five.
 
-\section{All finite digraphs}
+The public proof archive~\cite{code} formalizes the arc relation, the ordered-code construction and the passage to real capacity in Lean. In particular, \texttt{FourGrowth} verifies the length-three recursion, and \texttt{Ten} and \texttt{EightPositive} verify the finite lists, their expansion and the strict decimal bound. The formalization in \texttt{Digraph} and \texttt{Decision} uses reachability by common-predecessor steps, equivalently connectivity between target copies in $B$. It establishes the equivalences of the capacity condition with the component obstruction and the existence of a homomorphism. The extraction of a simple cycle, the running-time analysis, the coloring interpretation and the comparison with bidirectional codes are proved here on paper.
 
-A proper coloring of $D$ assigns distinct colors to the endpoints
-of every arc. Its directed local count is the maximum, over all
-vertices, of the number of colors on that vertex together with its
-out-neighbors. The minimum count over proper colorings is the
-directed local chromatic number $\psi_d(D)$.
+For every odd cycle the alternating orientation is consequently the unique maximizer of Sperner capacity up to isomorphism. For a general digraph the two certificates have different uses. A coloring bounds every block length at once. A cycle of length $2r+1$ gives an explicit witness at block length $d_r$, even if the graph contains many additional arcs. The linear-time bound applies to finding the certificate, not to listing all the words it specifies.
 
-\begin{proof}[Proof of Theorem~\ref{decision}]
-Join two distinct vertices of $D$ in an auxiliary undirected graph
-when they have a common predecessor. In a proper coloring with
-local count at most two, all out-neighbors of any one vertex
-must have the same color. Thus colors must be constant on each
-auxiliary component. Conversely, if no arc has both ends in a
-component, coloring by components works.
+Two quantitative questions remain. What is the shortest length at which an alternating cycle beats the binary count? Does its capacity equal that of the corresponding undirected cycle in the OR convention, as suggested in~\cite{KPS}? The construction gives lower bounds without deciding either question in general.
 
-Suppose first that this coloring works. Use numerical colors $c(v)$.
-Let $b(v)$ be the common color of all out-neighbors of $v$, taking
-any value other than $c(v)$ when there are none. The matrix
-\[
- R_{uv}=c(v)-b(u)
-\]
-has rank at most two, a nonzero diagonal, and zeros at all arcs.
-Its $d$-fold tensor power restricted to any ordered code of length
-$d$ is lower triangular with nonzero diagonal. Thus no code has
-more than $2^d$ words. A single arc already gives the lower
-bound two. An edgeless graph has no ordered pair and has capacity
-one.
+\section*{Acknowledgment}
+OpenAI ChatGPT (GPT-6.3 Astra) assisted in developing the constructions, proofs, and Lean formalization described in Sections II--V. OpenAI ChatGPT (Codex) drafted and revised the abstract and Sections I--V, including the cycle-extraction argument in Section II, and generated both figures and the accompanying finite-check code.
 
-Otherwise take an arc $u\to v$ whose ends have minimum finite
-auxiliary distance $r$. Take a shortest auxiliary path
-$v=x_0,x_1,\dots,x_r=u$ and common predecessors $p_i$ of
-$x_{i-1},x_i$ for $1\le i\le r$. This gives a homomorphic image
-of $D_r$: the cycle goes from $u$ to $v$ and then follows the
-path through the intervening $p_i$, each of which sends outward.
-In fact it is simple. The $x_i$ are distinct, and a repeated $p_i$
-would shorten the path. If $p_i=x_j$, looplessness gives
-$j\notin\{i-1,i\}$. One of the arcs from $x_j$ to $x_{i-1},x_i$
-then has ends at smaller finite auxiliary distance, a contradiction.
-
-Finally, any homomorphism $D_r\to D$ carries ordered codes to
-ordered codes coordinatewise. It cannot identify two of their words,
-because a forward arc survives and $D$ has no loops. Thus
-Theorem~\ref{main} gives the missing strict inequality. To run the
-test, for each nonempty out-neighborhood connect its members by a
-star rather than a clique. This preserves components and uses at most
-$|E(D)|$ edges. Find components once and scan the arcs for endpoints
-in the same component.
-\end{proof}
-
-For example, the existence of an orientation with Sperner capacity
-at most two is exactly the orientation problem of avoiding alternating
-odd cycles studied by Alm\'asi and Simonyi~\cite{AS}. By their
-Theorem~15 a circular complete graph $K_{p/q}$, $p/q\ge2$, admits
-such an orientation precisely when $p/q\le3$. The linear-time
-test above is for a \emph{given} digraph, not for finding an
-orientation of an undirected graph.
-
-\section{Verification and scope}
-
-The accompanying Lean proof formalizes the directed OR relation
-using lists of natural numbers and proves the lower bounds for
-arbitrary positive $r$, not just for checked values. In
-Proposition~\ref{basic} it is convenient to track the sum of
-$t^{\wt(w)}$ over rows, where $\wt(w)$ counts even letters.
-This sum is $(1+t)^d$; the substitution replaces $t$ by
-$(1+t)^{d+1}-1$. The constant-width substitution can instead
-be counted directly since each letter has four replacements.
-The formalization also checks both constructions for $D_4$ in
-Corollaries~\ref{ten} and~\ref{eight}, including the strict decimal bounds, and the
-capacity equivalences with the component obstruction and the
-existence of a homomorphism in Theorem~\ref{decision}. The running
-time, extraction of a simple cycle, and identification with the
-directed local coloring condition are paper arguments. No claim of shortest possible length
-is made. A separate earlier length-fourteen construction for $D_4$
-is given in~\cite{N}.
-
-\section*{Disclosure}
-ChatGPT 6.3 Astra was used in the development of this research.
-
+\clearpage
 \begin{thebibliography}{9}
-\bibitem{AS}
-N. Alm\'asi and G. Simonyi, \emph{Alternating odd cycles and orientations
-of Kneser-like graphs}, \href{https://arxiv.org/abs/2508.18487}{arXiv:2508.18487}, 2025.
-\bibitem{BH}
-T. Bohman and R. Holzman, \emph{A nontrivial lower bound on the Shannon
-capacity of the complements of odd cycles}, IEEE Trans. Inform. Theory
-\textbf{49} (2003), 721--722.
-\bibitem{N}
-E. Choudhary, \href{https://github.com/evch40/Math-Research/blob/ac226b45f7b5d50ee3893842206aefd73bd291cc/sperner-nine/SpernerNine.pdf}{\emph{The alternating nine-cycle has Sperner capacity greater than two}},
-research note, 2026.
 \bibitem{CS}
-B. Csonka and G. Simonyi, \href{https://doi.org/10.1109/TIT.2024.3394775}{\emph{Shannon capacity,
-Lov\'asz theta number and the Mycielski construction}}, IEEE Trans. Inform. Theory
-\textbf{70} (2024), 7632--7646. Numbering refers to
-\href{https://arxiv.org/abs/2312.09224}{arXiv:2312.09224}.
+B. Csonka and G. Simonyi, ``Shannon capacity, Lov\'asz theta number and the Mycielski construction,'' \emph{IEEE Trans. Inf. Theory}, vol. 70, no. 11, pp. 7632--7646, Nov. 2024, doi: \href{https://doi.org/10.1109/TIT.2024.3394775}{10.1109/TIT.2024.3394775}. See also \href{https://arxiv.org/abs/2312.09224}{arXiv:2312.09224}, Sec.~4.2.
+\bibitem{Alon}
+N. Alon, ``On the capacity of digraphs,'' \emph{Eur. J. Combin.}, vol. 19, no. 1, pp. 1--5, 1998, doi: \href{https://doi.org/10.1006/eujc.1997.0148}{10.1006/eujc.1997.0148}.
+\bibitem{BH}
+T. Bohman and R. Holzman, ``A nontrivial lower bound on the Shannon capacities of the complements of odd cycles,'' \emph{IEEE Trans. Inf. Theory}, vol. 49, no. 3, pp. 721--722, Mar. 2003, doi: \href{https://doi.org/10.1109/TIT.2002.808128}{10.1109/TIT.2002.808128}.
 \bibitem{KPS}
-J. K\"orner, C. Pilotto and G. Simonyi, \href{https://doi.org/10.1016/j.jctb.2005.03.006}{\emph{Local
-chromatic number and Sperner capacity}}, J. Combin. Theory Ser. B
-\textbf{95} (2005), 101--117.
+J. K\"orner, C. Pilotto, and G. Simonyi, ``Local chromatic number and Sperner capacity,'' \emph{J. Combin. Theory Ser. B}, vol. 95, no. 1, pp. 101--117, Sep. 2005, doi: \href{https://doi.org/10.1016/j.jctb.2005.03.006}{10.1016/j.jctb.2005.03.006}.
 \bibitem{ST}
-G. Simonyi and G. Tardos, \href{https://doi.org/10.1002/jgt.20494}{\emph{On directed local chromatic
-number, shift graphs, and Borsuk-like graphs}}, J. Graph Theory
-\textbf{66} (2011), 65--82. See \href{https://arxiv.org/abs/0906.2897}{arXiv:0906.2897}, Proposition~14.
+G. Simonyi and G. Tardos, ``On directed local chromatic number, shift graphs, and Borsuk-like graphs,'' \emph{J. Graph Theory}, vol. 66, no. 1, pp. 65--82, 2011, doi: \href{https://doi.org/10.1002/jgt.20494}{10.1002/jgt.20494}. Proposition numbering follows \href{https://arxiv.org/abs/0906.2897}{arXiv:0906.2897}.
+\bibitem{N}
+E. Choudhary, ``The alternating nine-cycle has Sperner capacity greater than two,'' research note, 2026. [Online]. Available: \href{https://github.com/evch40/Math-Research/blob/ac226b45f7b5d50ee3893842206aefd73bd291cc/sperner-nine/SpernerNine.pdf}{GitHub, Math-Research, sperner-nine, rev. ac226b4}.
+\bibitem{AS}
+N. Alm\'asi and G. Simonyi, ``Alternating odd cycles and orientations of Kneser-like graphs,'' 2025, \href{https://arxiv.org/abs/2508.18487}{arXiv:2508.18487}.
+\bibitem{code}
+E. Choudhary, ``Alternating odd cycles and Sperner capacity,'' Lean source, 2026. [Online]. Available: \href{https://github.com/evch40/Math-Research/tree/b599dca5b65385e1d50de620ac7a7f6c7b09af3e/alternating-cycles/Lean}{GitHub, Math-Research, alternating-cycles/Lean, rev. b599dca}.
 \end{thebibliography}
 \end{document}

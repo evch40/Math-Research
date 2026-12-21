@@ -1,19 +1,29 @@
-# Every alternating odd cycle has Sperner capacity greater than two
+# When Does Sperner Capacity Exceed Two?
 
 **Evyavan Choudhary**  
 Georgia Institute of Technology
 
 [Paper (PDF)](OddCycles.pdf) · [LaTeX source](OddCycles.tex) · [Lean proof for all lengths](Lean/EightPositive.lean) · [Finite-digraph decision theorem in Lean](Lean/Decision.lean)
 
+## IEEE review files
+
+[Cover letter (PDF)](CoverLetter.pdf) · [Letter source](CoverLetter.tex) · [Independent checks](verify.py)
+
+The single-column review manuscript includes both vector figures, the replacement table and the bibliography in one source file. Compile each source twice with pdfLaTeX using IEEEtran and TikZ. For a private copy, fill the empty `\AuthorEmail` definition near the top of `OddCycles.tex`. Leaving it empty suppresses the email field. Keep any private address out of Git history.
+
+The cover letter records the GitHub preprint, the earlier nine-cycle note, and the two review declarations requested in the [journal instructions](https://www.itsoc.org/it-trans/author-info). These files are prepared for submission. No acceptance or publication is implied.
+
+Run `python3 verify.py` in this directory with Python 3.9 or newer. It reads the printed data directly from `OddCycles.tex`, checks the 1,248 table pairs and 120 mixed pairs, reconstructs all 257 words, tests their 32,896 forward pairs, and verifies the decimal bound by integer arithmetic. It also checks both kinds of output of the linear-time algorithm against direct cycle enumeration on all 1,052,741 labeled loopless digraphs of orders one through five. These finite checks supplement the proofs.
+
 ## What this settles
 
-A finite nonempty loopless digraph has nonlogarithmic Sperner capacity **greater than two if and only if it contains an alternating odd cycle**. To decide this, connect every pair of vertices with a common predecessor, then test if some original arc has both ends in one connected component. Connecting each out-neighborhood by a star is sufficient. The test takes linear time for a given orientation. This is not an algorithm to find an orientation of a given undirected graph.
+A finite nonempty loopless digraph has nonlogarithmic Sperner capacity **greater than two if and only if it contains an alternating odd cycle**. To decide this, connect every pair of vertices with a common predecessor, then test if some original arc has both ends in one connected component. Connecting each out-neighborhood by a star is sufficient. Section II uses a bipartite graph with separate source and target copies to return either a simple alternating odd cycle or a certifying coloring. The test takes linear time for a given orientation. This is not an algorithm to find an orientation of a given undirected graph.
 
 The new capacity implication follows from an ordered code on every alternating odd cycle. The graph-theoretic equivalence with directed local chromatic number greater than two is due to [Simonyi and Tardos, Proposition 14](https://arxiv.org/pdf/0906.2897#page=11); the reverse capacity implication also follows from [Körner, Pilotto and Simonyi](https://doi.org/10.1016/j.jctb.2005.03.006). The paper gives direct proofs.
 
 For the cycle of length $2r+1$, the paper gives lengths $1,2,6$ at $r=1,2,3$ and $8\cdot3^{r-4}$ for $r\ge4$. In particular, the alternating nine-cycle has a transitive clique of 257 words in eight coordinates, giving capacity at least $257^{1/8}>2.000974897633077$. These are sufficient lengths, not asserted minimal.
 
-The shorter proof below establishes the same strict inequality with a different length recurrence.
+The alternative elementary proof below establishes the same strict inequality with a different length recurrence.
 
 ## Elementary construction
 

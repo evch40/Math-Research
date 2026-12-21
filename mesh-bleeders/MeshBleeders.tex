@@ -1,0 +1,217 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.25em}
+\hypersetup{pdftitle={Optimal bleed shunts for a periodic resistive mesh},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\title{\vspace{-1.2em}Optimal bleed shunts for a periodic resistive mesh}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle\vspace{-1em}
+\begin{abstract}
+We optimize the slowest voltage relaxation rate of a passive periodic square RC mesh, with a fixed total shunt conductance at at most \(k\) sites. In the dilute limit the inverse optimal rate, in units of the area per shunt, is \(k/S+(2\pi)^{-1}\log(n/\sqrt{k})+O(1)\), where \(S\) is the normalized sum of conductances. The additive error for the optimum is uniform from arbitrarily weak to arbitrarily strong finite shunts. The upper bound on the rate applies to every placement. Near-optimal layouts must equidistribute their effective shunt strengths on the macroscopic torus as soon as total effective capacity stays bounded away from zero. In contrast, when that capacity vanishes, near-optimal layouts can be confined to a proper subregion. At exactly two allowed sites, for every finite positive budget and every mesh size, equal shunts at coordinatewise antipodes give the unique optimum up to grid symmetries. These are results for isolated linear RC relaxation.
+\end{abstract}
+
+\section{Model and results}
+Let \(V_n=(\mathbb Z/n\mathbb Z)^2\), \(n\ge3\), with undirected nearest-neighbor edges \(E_n\), each counted once. Use the positive graph Laplacian \(\Delta_n\) and its form
+\[
+ \langle u,\Delta_n u\rangle=\sum_{\{x,y\}\in E_n}|u(x)-u(y)|^2 .
+\]
+Each edge is a resistor \(R\); each site has capacitance \(C\) and an optional nonnegative bleed conductance \(G_x\) to the reference. Once the source is disconnected, with \(v\) measured relative to that reference,
+\begin{equation}\label{rc}
+ \dot v=-(RC)^{-1}(\Delta_n+\operatorname{diag}\gamma)v,\qquad
+ \gamma_x=R G_x.
+\end{equation}
+The slowest voltage-amplitude rate in dimensionless time is
+\(\lambda(\gamma)=\lambda_{\min}(\Delta_n+\operatorname{diag}\gamma)\).
+Precisely, the worst-case Euclidean voltage norm ratio at time \(t\) is
+\(\exp[-\lambda(\gamma)t/(RC)]\); the ratio for stored electrical energy has twice this exponent. Fix \(1\le k\le n^2\) and \(S>0\). The feasible profiles satisfy \(\gamma_x\ge0\), \(\#\{x:\gamma_x>0\}\le k\) and \(\sum_x\gamma_x=S\). Let \(\lambda_*(n,k,S)\) be the maximum over this compact set.
+
+Write
+\begin{equation}\label{notation}
+ d=n/\sqrt{k},\qquad L_d=\frac{\log d}{2\pi},\qquad
+ A_*=\frac{k}{k/S+L_d}.
+\end{equation}
+Here \(d\) is an area-per-site length scale, not a minimum separation. In the dilute limit \(d\to\infty\) we treat \(k,S\) as arbitrary functions of \(n\). Let \(c_x=(\gamma_x^{-1}+L_d)^{-1}\) if \(\gamma_x>0\), and \(c_x=0\) otherwise. For a feasible profile define the measure
+\begin{equation}\label{mun}
+ \mu_n=\frac{1}{A_*}\sum_x c_x\delta_{x/n}
+ \quad\text{on}\quad \mathbb T^2=\R^2/\mathbb Z^2 .
+\end{equation}
+
+\begin{theorem}\label{main}
+For \(d\) sufficiently large, the exact optimum satisfies
+\begin{equation}\label{opt}
+ \frac{k}{n^2\lambda_*}=\frac{k}{S}+\frac{\log d}{2\pi}+O(1)
+\end{equation}
+with an absolute error constant, uniform in \(n,k,S\). Suppose a sequence of profiles satisfies \(\lambda(\gamma)/\lambda_*\to1\).
+\begin{enumerate}
+\item If \(L_d S/k\) is bounded above and bounded away from zero, then, listing the positive \(\gamma_i\) and padding with zeros to \(k\) entries,
+\begin{equation}\label{rigidS}
+ \frac1k\sum_{i=1}^k \left|\frac{\gamma_i}{S/k}-1\right|\longrightarrow0.
+\end{equation}
+\item If \(\liminf A_*>0\), then \(\mu_n\) converges weakly to uniform area on \(\mathbb T^2\). This concerns the effective weights \(c_x\), not unweighted counts when the shunts have different strengths. If \(A_*\to0\), there are near-optimal profiles with all shunts in a shrinking square and \(\mu_n\) converging to a point mass at any prescribed macroscopic point.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{two}
+For \(k=2\), every \(n\ge3\) and every finite \(S>0\), the exact maximizing profiles have two equal shunts \(S/2\). Their relative cyclic distances in the two coordinates are both \(\lfloor n/2\rfloor\). In particular for even \(n\) the displacement is \((n/2,n/2)\); for odd \(n\) either sign in each coordinate gives an equivalent displacement.
+\end{theorem}
+
+For comparison, the constant-vector test gives \(\lambda_*\le S/n^2\) at any \(k\); when \(k=n^2\) equal shunts attain this exactly. Formula \eqref{opt} applies when the mesh is sparsely contacted. It exhibits both the finite shunt resistance cost and a two-dimensional spreading cost, on the same denominator. The ideal torus is a periodic benchmark. The model excludes source drive and loading during reset, inductance, unequal capacitances, supply droop under load, and switching dynamics. \(S\) is a sum of conductances in units \(1/R\), not a power or process-area budget. The norm estimate is not a pointwise percentage guarantee at each node.
+
+\paragraph{Prior work.}
+For the same square torus with one \emph{hard} trap, Torney \cite{Torney} already gives a leading discrete-time spectral gap \(\pi/(2n^2\log n)\), hence \(2\pi/(n^2\log n)\) for the conductance Laplacian used here. Robledo and Woodhouse \cite[Eq.~(15)]{RW} use the corresponding two-site Green sum for hard-trap absorption, and Hatlee and Kozak \cite{HK} study the mean trapping time with partial absorption. Den Hollander and Kasteleyn \cite[Secs.~3--4]{DHK} already add a local resistance term to the lattice Green diagonal, and their checkerboard construction includes a prescribed equal, antipodal pair on even meshes. They do not compare its principal rate to all competing displacements and splits. In the continuum, Khrabustovskyi and Plum \cite[Eqs.~(1.3), (1.7)--(1.8)]{KP} derive the harmonic combination of reaction and spreading for periodically prescribed Robin holes, and Grebenkov and Kolokolnikov \cite{GK} optimize continuum trap density for mean capture time. Green-function asymptotics and eigenvalue optimization for small \emph{continuum} traps are developed by Kolokolnikov, Titcombe and Ward \cite{KTW} and Paquin-Lefebvre, Iyaniwura and Ward \cite{PIW}. Zhou et al.~\cite{WZLZ} study the optimal choice of hard-grounded nodes on general graphs. The results here concern finite total conductance, a joint uniform dilute optimum over all discrete layouts, its macroscopic and strength stability, and exact two-shunt optimization; the one-trap logarithm and the general grounded-eigenvalue objective are not new.
+
+\section{Uniform optimal rate}
+For a profile \(\gamma\), let \(Q_\gamma(u)=\langle u,\Delta_n u\rangle+\sum_x\gamma_x |u(x)|^2\). All constants below are absolute unless stated otherwise.
+
+\paragraph{An upper trial for every layout.}
+Use radius \(\mathcal R=\lfloor d/8\rfloor\) and let
+\[
+ \psi(x)=\frac{[\log(\mathcal R/(1\vee|x|))]_+}{\log\mathcal R}
+\]
+on the square lattice, restricted around the origin on the torus (there is no overlap of its translated copies with themselves around the period). Its energy \(e\) and sum satisfy
+\begin{equation}\label{well}
+ e=\sum_{\{x,y\}\in E_n}|\psi(x)-\psi(y)|^2
+   =\frac{2\pi}{\log\mathcal R}+O((\log\mathcal R)^{-2}),\qquad
+ \sum_x\psi(x)\le\frac{C_0\mathcal R^2}{\log\mathcal R}.
+\end{equation}
+Indeed in the bulk, summing the squared logarithmic differences over the two positive coordinate edges at \(x\) gives \(|x|^{-2}+O(|x|^{-3})\) by Taylor expansion. The cutoff edge layer and the finitely many central edges have \(O(1)\) total energy before division by \((\log\mathcal R)^2\). Comparing unit squares with the radial integral gives the bulk sum \(2\pi\log\mathcal R+O(1)\), with summable comparison error from \(|\nabla |x|^{-2}|=O(|x|^{-3})\). The sum bound follows by integrating the number of lattice points of radius at most \(t\), which is \(O(t^2)\), against \(\dd t/t\) for \(1\le t\le\mathcal R\).
+
+At a shunt \(p_i\) of strength \(\gamma_i\) use
+\[
+ u_i(x)=1-t_i\psi(x-p_i),\quad
+ t_i=\frac{\gamma_i}{e+\gamma_i},\quad
+ a_i^{\mathcal R}=\frac{1}{\gamma_i^{-1}+e^{-1}},
+ \qquad u(x)=\min_i u_i(x).
+\]
+Then \(0\le u\le1\), its gradient squared on each edge is at most the sum of the individual squared gradients, and \(u(p_i)\le1-t_i\). Thus, with \(A_{\mathcal R}=\sum_i a_i^{\mathcal R}\),
+\begin{equation}\label{wellbounds}
+ Q_\gamma(u)\le\sum_i\bigl(e t_i^2+\gamma_i(1-t_i)^2\bigr)=A_{\mathcal R},
+ \qquad
+ n^2-\|u\|_2^2 \le C_1\mathcal R^2 A_{\mathcal R}.
+\end{equation}
+The latter follows by bounding \(1-u^2\le2\sum_i t_i\psi(x-p_i)\) and \(t_i=e^{-1}a_i^{\mathcal R}\), using \eqref{well}. No separation of the shunts was assumed. By concavity of \(g\mapsto g/(1+e^{-1}g)\), padding by zeros,
+\[
+ A_{\mathcal R}\le \frac{k}{k/S+e^{-1}},\qquad e^{-1}=L_d+O(1).
+\]
+The quotient in \eqref{wellbounds} then gives, for a fixed \(C_2\) and all large \(d\),
+\begin{equation}\label{upper}
+ \lambda(\gamma)
+ \le\frac{A_{\mathcal R}}{n^2-C_1\mathcal R^2 A_{\mathcal R}}
+ \le \frac{k/n^2}{k/S+L_d-C_2}.
+\end{equation}
+Indeed \(k\mathcal R^2/n^2\) is bounded. The amplitude factors \(t_i\) in the norm loss are essential here: even when \(S\) is very small, the denominator error is additive rather than a fixed relative error multiplying \(k/S\).
+
+\paragraph{A matching construction.}
+We first record the local estimate needed to build the layout. Let \(B\) be a rectangular lattice box with side lengths \(b_1,b_2\asymp d\), with fixed aspect-ratio bounds. Use the induced graph (no edges leaving \(B\)), its Neumann graph Laplacian \(\Delta_B\), and a lattice site \(p\) nearest its center. If \(M=|B|\), its centered Green diagonal satisfies
+\begin{equation}\label{green}
+ g_B=(\Delta_B^+)_{pp}=\frac{\log d}{2\pi}+O(1),
+\end{equation}
+where \(+\) denotes the inverse on the mean-zero subspace, zero on constants.
+
+To see \eqref{green}, the path of length \(b\) in sites has nonzero eigenvalues \(4\sin^2(\pi j/(2b))\), \(1\le j<b\), with unit eigenvectors \(\sqrt{2/b}\cos(\pi j(x+1/2)/b)\), \(0\le x<b\); the constant vector is normalized by \(1/\sqrt b\). At the central site, the squared nonzero-mode weight differs from \(2{\boldsymbol 1}_{j\ {\rm even}}/b\) by \(O(b^{-1}(j/b)^2)\): the phase is \(\pi j/2+O(j/b)\), and both extrema of the cosine square have quadratic errors. In the tensor Green sum this replacement changes the result by \(O(1)\), since the denominator is comparable to \((j_1/b_1)^2+(j_2/b_2)^2\). The zero mode weights are unchanged. In each coordinate the even-mode expression is the centered sum over periodic frequencies \(2\pi q/b\) with multiplicity two for nonzero pairs \(\pm q\); a missing Nyquist term for even \(b\) changes the sum by \(O(1)\). The symbol \(4\sum_i\sin^2(\xi_i/2)\) can be replaced by \(|\xi|^2\) with \(O(1)\) error in the normalized sum, since the reciprocal difference is bounded on \([-\pi,\pi]^2\setminus\{0\}\). In this Riemann sum, removing a bounded number of frequency cells of radius \(O(d^{-1})\) changes the result by \(O(1)\). On the other cells the variation error for \(|\xi|^{-2}\) is bounded after summation by \(C d^{-1}\int_{c/d}^{1}r^{-2}\dd r+O(1)=O(1)\), using its gradient \(O(|\xi|^{-3})\). The remaining normalized radial integral is \((2\pi)^{-2}\cdot 2\pi\log d+O(1)\).
+
+For a local shunt of strength \(\gamma>0\) and any vector \(v\) on \(B\), with mean \(\bar v\), one has
+\[
+ |v(p)-\bar v|^2\le g_B\langle v,\Delta_B v\rangle,\qquad
+ Q_B(v):=\langle v,\Delta_B v\rangle+\gamma|v(p)|^2
+       \ge\frac{|\bar v|^2}{\gamma^{-1}+g_B}.
+\]
+The first inequality is Cauchy--Schwarz on the mean-zero space with the Green vector. Minimizing \(|v(p)-\bar v|^2/g_B+\gamma|v(p)|^2\) gives the second, which is attainable at fixed mean. Since the first positive eigenvalue in \(B\) is \(\gtrsim d^{-2}\) by the path spectra, its Poincar\'e bound gives
+\begin{equation}\label{cell}
+ \|v\|_2^2\le [M(\gamma^{-1}+g_B)+C_3 d^2]\,Q_B(v).
+\end{equation}
+
+To form exactly \(k\) balanced boxes, take \(b=\lfloor\sqrt k\rfloor\) rows of boxes, with counts \(m_j\) differing by at most one and summing to \(k\). Round the desired row heights \(n m_j/k\) to integers summing to \(n\), with error at most one in each; in row \(j\) round the \(m_j\) widths from \(n/m_j\) in the same way. All side lengths are \(\asymp d\), and every area \(M_i=d^2[1+O(1/d)]\). Put a center shunt of strength \(\gamma_i=S M_i/n^2\) in box \(i\). The choice proportional to the box area makes \(M_i/\gamma_i=n^2/S\) exactly, which is useful for arbitrarily weak shunts. Removing edges between boxes only lowers the energy. On summing \eqref{cell}, using \(M_i L_d=d^2[L_d+O(1)]\), we obtain the feasible rate
+\[
+ \lambda(\gamma)\ge \frac{k/n^2}{k/S+L_d+C_4}.
+\]
+Together with \eqref{upper}, this proves \eqref{opt}.
+
+\section{Near-optimal strength and placement}
+Uniformly over nonnegative strengths, \(a_i^{\mathcal R}=c_{p_i}[1+O(1/L_d)]\). By the first inequality of \eqref{upper} and \(A_{\mathcal R}\lesssim k/L_d\), a near-optimal profile must satisfy \(\sum_x c_x/A_*\to1\); the sum is always at most \(A_*\) by concavity. In the regime of the first assertion of Theorem~\ref{main}, put \(y_i=L_d\gamma_i\), \(a=L_d S/k\), and \(F(y)=y/(1+y)\). Padding by zeros, near equality is \(k^{-1}\sum_i F(y_i)=F(a)+o(1)\). The exact tangent loss is
+\[
+ F(a)+F'(a)(y-a)-F(y)=\frac{(y-a)^2}{(1+a)^2(1+y)}.
+\]
+Summing and using the mean \(a\) proves that the average of \((y_i-a)^2/(1+y_i)\) tends to zero. Cauchy--Schwarz with average \(1+y_i=1+a\), followed by division by \(a\) bounded away from zero, gives \eqref{rigidS}.
+
+\paragraph{Macroscopic uniformity.}
+For a real smooth function \(\phi\) on \(\mathbb T^2\), evaluate \(\phi_n(x)=\phi(x/n)\) and use \(u\phi_n\) as a trial, with \(u\) from \eqref{wellbounds}. The deficit bound there is
+\[
+ \frac1{n^2}\sum_x(1-u(x)^2)=O(A_*/k)=O(1/L_d).
+\]
+Therefore \(\|u\phi_n\|_2^2/n^2\to\int_{\mathbb T^2}\phi^2\). On each edge write \(D\) for the signed endpoint difference and a bar for the endpoint average. Since \(D(u\phi_n)=\overline\phi_n Du+\bar u D\phi_n\) and \(0\le u\le1\), its squared difference is at most
+\[
+ \overline\phi_n^{\,2}(Du)^2+(D\phi_n)^2+\tfrac12 D(u^2)D(\phi_n^2).
+\]
+The summed last term equals \(\tfrac12\sum_x(u(x)^2-1)(\Delta_n\phi_n^2)(x)\) and is \(O_\phi(A_*/k)\), since the latter discrete Laplacian is \(O_\phi(n^{-2})\). The first term is at most the corresponding sum over the individual wells. On edges of the \(i\)th well, \(\overline\phi_n^{\,2}\) differs from \(\phi(p_i/n)^2\) by \(O_\phi((\mathcal R+1)/n)\). Its energy and its shunt term can therefore be combined using \eqref{wellbounds}. If \(\liminf A_*>0\), then \(k\to\infty\) since \(A_*\le k/L_d\), and \(\mathcal R/n=O(k^{-1/2})\). Replacing \(a_i^{\mathcal R}\) by \(c_{p_i}\) now costs \(o(A_*)\), and the bare grid energy of \(\phi_n\) tends to \(\int_{\mathbb T^2}|\nabla\phi|^2\). We obtain
+\begin{equation}\label{macro}
+ \lambda(\gamma)\|u\phi_n\|_2^2
+ \le A_*\int_{\mathbb T^2}\phi^2\dd\mu_n
+       +\int_{\mathbb T^2}|\nabla\phi|^2+o(A_*).
+\end{equation}
+
+Take a subsequence on which \(\mu_n\) converges weakly and \(A_*\to A\in(0,\infty]\), and let \(\mu\) be the measure limit. Near optimality and \eqref{opt} imply \(n^2\lambda(\gamma)/A_*\to1\). Divide \eqref{macro} by \(A_*\). This yields
+\(\int\phi^2\dd x\le\int\phi^2\dd\mu+A^{-1}\int|\nabla\phi|^2\), with \(A^{-1}=0\) at infinity. Test the constant to see that \(\mu\) has mass one. Then test \(1+\epsilon\varphi\) for both signs of the real \(\epsilon\). The gradient cost is quadratic in \(\epsilon\), so the linear term must vanish, giving \(\int\varphi\dd\mu=\int\varphi\dd x\) for every smooth \(\varphi\). Thus every such limit is the uniform measure. This is a necessary macroscopic condition; it does not assert microscopic spacing or that uniform \(\mu_n\) suffices.
+
+\paragraph{Clustering when the total effective capacity vanishes.}
+In fact we can confine all \(k\) shunts to a square whose relative side tends to zero. For \(A_*\to0\) choose
+\[
+ b_n=\max\bigl(A_*^{1/4},e^{-\sqrt{\log d}}\bigr),\quad
+ p=\lceil\sqrt k\rceil,\quad \ell=\lfloor b_n n/p\rfloor.
+\]
+Place \(p^2\) disjoint boxes of side \(\ell\) in that square, and in any \(k\) of them put one center shunt of strength \(S/k\). Here \(\ell\asymp b_n d\to\infty\) and \(\log\ell/\log d\to1\). The previous Green calculation and mean-capacity inequality give in each selected box the bound
+\(Q_B(v)\ge (1+o(1))(A_*/k)|\bar v_B|^2\), uniformly in the total \(S\). Take a ground vector \(v\) normalized by \(n^{-2}\|v\|_2^2=1\). The uniform upper bound gives \(Q_\gamma(v)=O(A_*)=o(1)\). The free torus gap is \(\gtrsim n^{-2}\); hence \(n^{-2}\sum|v-\bar v|^2=O(A_*)\) and \(|\bar v|^2=1-O(A_*)\). Since the box areas are \(\asymp b_n^2 n^2/k\),
+\[
+ \frac1k\sum_B|\bar v_B-\bar v|^2
+    \le \frac{C}{b_n^2 n^2}\sum_x|v(x)-\bar v|^2=o(1)
+\]
+by \(b_n^2\ge\sqrt{A_*}\). In particular \(k^{-1}\sum_B|\bar v_B|^2\to1\). Summing the cell capacities and then using \eqref{opt} proves near optimality. The equal strengths give \(\mu_n\) total mass one; its support collapses to a point if the square is centered there. This proves the stated contrast with the nonvanishing-\(A_*\) regime.
+
+\section{Exact optimal two-shunt layout}
+Fix distinct sites \(p,q\). For any split of the total \(S\), the torus isometry \(x\mapsto p+q-x\) exchanges the two weights. The smallest eigenvalue is concave in the diagonal potential by the Rayleigh quotient, so averaging the split with its reflection improves it unless the weights are equal. For strictness, an equality would force a common ground vector of both matrices. The ground vector is unique up to scale and strictly positive by irreducibility and the Perron--Frobenius theorem applied after a scalar shift. Subtracting the two eigen-equations then makes an unequal split impossible since both vector entries at the shunts are positive. The argument also improves a single shunt by choosing any other distinct site and averaging the split \(S,0\). Thus the optimizer really uses two equal shunts.
+
+Let \(\lambda_1>0\) be the first positive eigenvalue of the free torus Laplacian. Its real eigenspace has dimension four for \(n\ge3\), by the elementary Fourier spectrum. There is a nonzero vector in it vanishing at \(p,q\), so \(\lambda(\gamma)\le\lambda_1\). This inequality is strict: if equality held, the test vector of mean zero and changing sign would be a ground vector, contradicting positive simplicity. Also \(\lambda(\gamma)>0\), since a zero form would require a constant vector vanishing at a shunt. Therefore \(\lambda(\gamma)\in(0,\lambda_1)\).
+
+For \(0<\lambda<\lambda_1\) write \(G_\lambda(z)=(\Delta_n-\lambda I)^{-1}(0,z)\), with no subtraction in this definition. The rank-two eigenvector equation (the lattice Green matrix with reciprocal site strength, cf.~\cite[Sec.~4]{DHK}) and symmetry of the positive ground vector give
+\begin{equation}\label{root}
+ \frac2S+G_\lambda(0)+G_\lambda(q-p)=0 .
+\end{equation}
+Indeed \((\Delta_n-\lambda I)u=-(S/2)(u(p)\delta_p+u(q)\delta_q)\) and \(u(p)=u(q)>0\). The left side of \eqref{root} strictly increases with \(\lambda\) on \((0,\lambda_1)\), because its resolvent derivative in the Fourier basis is a sum of nonnegative weights \(1+\cos(2\pi \xi\cdot(q-p)/n)\) divided by squared denominators, including the strictly positive zero-mode term. Its root in that interval exists by the ground-vector argument, without a requirement that the resolvent diverge at \(\lambda_1\) in the symmetric two-site channel.
+
+Remove the constant component in the heat-kernel representation:
+\begin{equation}\label{heat}
+ G_\lambda(z)=-\frac{1}{n^2\lambda}
+  +\int_0^\infty e^{\lambda t}\big(P_t(z)-n^{-2}\big)\dd t ,
+\end{equation}
+where \(P_t(z)=(e^{-t\Delta_n})(0,z)\). It is the product of the two one-dimensional cycle heat kernels \(p_t(j)\). In one dimension \(p_t(j)\) strictly decreases in \(j=0,1,\ldots,m=\lfloor n/2\rfloor\), the cyclic distance from zero, at every \(t>0\). In fact the consecutive differences \(h_j=p_t(j-1)-p_t(j)\), \(j=1,\dots,m\), start at \((1,0,\ldots,0)\) and satisfy a cooperative tridiagonal system: the off-diagonal coefficients are \(1\), interior diagonal \(-2\), left diagonal \(-3\), right diagonal \(-3\) for even \(n\) and \(-2\) for odd \(n\). These equations follow by folding the cycle heat equation at its reflection axes. For \(n=3\) the single difference obeys \(h_1'=-3h_1\). The tridiagonal system is irreducible when \(m\ge2\), so its exponential has positive propagation from the first site to all entries for every \(t>0\) (shift by a constant to use a nonnegative matrix). Thus all differences are positive.
+
+It follows that \(P_t(z)\) is smallest precisely when both coordinates have the maximum cyclic distance, independently of \(t>0\). Equation \eqref{heat} transfers this strict ordering to \(G_\lambda(z)\) for every \(0<\lambda<\lambda_1\). With any non-antipodal displacement, substituting its root into the left side of \eqref{root} for an antipodal displacement gives a strictly negative value. The increasing function for the antipodal displacement therefore has the strictly larger root, proving Theorem~\ref{two}.
+
+\paragraph{Circuit interpretation.}
+For reference, the Laplacian-plus-shunt matrix in \eqref{rc} is the standard RC network form with no applied current \cite[Secs.~II.B and V.B]{DSB}; elementary post-disconnection bleeding is familiar even in a single-capacitor load-switch circuit \cite[Sec.~8.3.2]{TI}. Neither example provides a hardware measurement of this periodic mesh. Holding \(R,C\) fixed as the number of sites grows is a grid family interpretation, not a fixed-area refinement or a bound on the impedance of a practical powered rail.
+
+\paragraph{Acknowledgment.}
+ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{10}\raggedright
+\bibitem{DHK} W. Th. F. den Hollander and P. W. Kasteleyn, Random walks with \emph{spontaneous emission} on lattices with periodically distributed imperfect traps, \emph{Physica A} \textbf{112} (1982), 523--543. \href{https://doi.org/10.1016/0378-4371(82)90194-7}{doi:10.1016/0378-4371(82)90194-7}.
+\bibitem{DSB} F. D\"orfler, J. W. Simpson-Porco, and F. Bullo, Electrical networks and algebraic graph theory: models, properties, and applications, \emph{Proc. IEEE} \textbf{106} (2018), 977--1005. \href{https://doi.org/10.1109/JPROC.2018.2821924}{doi:10.1109/JPROC.2018.2821924}.
+\bibitem{GK} D. S. Grebenkov and T. Kolokolnikov, Minimizing capture time with many small traps in heterogeneous media, \href{https://arxiv.org/abs/2609.39990v1}{arXiv:2609.39990v1} (2026).
+\bibitem{HK} M. D. Hatlee and J. J. Kozak, Random walks on finite lattices with traps. II. The case of a partially absorbing trap, \emph{Phys. Rev. B} \textbf{23} (1981), 1713--1718. \href{https://doi.org/10.1103/PhysRevB.23.1713}{doi:10.1103/PhysRevB.23.1713}.
+\bibitem{KP} A. Khrabustovskyi and M. Plum, Operator estimates for homogenization of the Robin Laplacian in a perforated domain, \emph{J. Differential Equations} \textbf{338} (2022), 474--517. \href{https://doi.org/10.1016/j.jde.2022.08.005}{doi:10.1016/j.jde.2022.08.005}.
+\bibitem{KTW} T. Kolokolnikov, M. S. Titcombe, and M. J. Ward, Optimizing the fundamental Neumann eigenvalue for the Laplacian in a domain with small traps, \emph{Eur. J. Appl. Math.} \textbf{16} (2005), 161--200. \href{https://doi.org/10.1017/S0956792505006145}{doi:10.1017/S0956792505006145}.
+\bibitem{PIW} F. Paquin-Lefebvre, S. Iyaniwura, and M. J. Ward, Asymptotics of the principal eigenvalue of the Laplacian in 2D periodic domains with small traps, \emph{Eur. J. Appl. Math.} \textbf{33} (2022), 646--673. \href{https://doi.org/10.1017/S0956792521000164}{doi:10.1017/S0956792521000164}.
+\bibitem{RW} A. Robledo and L. Woodhouse, Multiple trapping of random walkers on periodic lattices, \emph{J. Stat. Phys.} \textbf{19} (1978), 129--147. \href{https://doi.org/10.1007/BF01012507}{doi:10.1007/BF01012507}.
+\bibitem{TI} Texas Instruments, TPS22918 load switch, datasheet, Rev.~C. \href{https://www.ti.com/lit/ds/symlink/tps22918.pdf}{Datasheet}.
+\bibitem{Torney} D. C. Torney, Eigenmodes of a random walk on a 2-D lattice torus with one trap, Los Alamos National Laboratory report LA-UR-88-915 (1988). \href{https://digital.library.unt.edu/ark:/67531/metadc1058964/}{Report}.
+\bibitem{WZLZ} X. Zhou, R. Wang, W. Li, and Z. Zhang, Maximizing the smallest eigenvalue of grounded Laplacian matrix, \emph{J. Global Optim.} \textbf{91} (2025), 807--828. \href{https://doi.org/10.1007/s10898-025-01470-z}{doi:10.1007/s10898-025-01470-z}.
+\end{thebibliography}
+\end{document}
+

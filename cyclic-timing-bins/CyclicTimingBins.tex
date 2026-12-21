@@ -1,0 +1,256 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Worst-phase Fisher information of cyclic timing bins},pdfauthor={Evyavan Choudhary}}
+\setlength{\emergencystretch}{1.8em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\J}{\mathcal J}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Var}{\operatorname{Var}}
+\title{\vspace{-1.2em}Worst-phase Fisher information\\ of cyclic timing bins}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A repeated timing code carries little local information about a fixed phase if the jitter is too small to move it across a bin edge, or so large that wrapping removes the phase. We optimize the least per-record Fisher information over all fixed contiguous bin layouts for a known wrapped Gaussian. For small jitter the largest bin controls the information, with a two-sided asymptotic when no bin exceeds three eighths of the period and a sharp tolerance scale for near-optimal layouts. Equally spaced bins uniquely maximize the worst-phase information at sufficiently small jitter for each fixed bin count, and at sufficiently broad jitter uniformly in the count. For fixed nonzero jitter and a growing bin count, we give the sharp information loss relative to continuous readout and characterize all layouts that attain it to leading order. These are local information limits for repeated static phase sensing, not single-record timing precision or hardware calibration.
+\end{abstract}
+
+\section{Static cyclic timing experiment}
+Normalize the known clock period to one. A fixed unknown phase \(\theta\in\T=\mathbb R/\mathbb Z\) is observed through the bin containing \(\theta+\sigma Z\pmod 1\), where \(Z\) is standard real normal and \(\sigma>0\) is known. Repeated codes have independent jitters. The bin edges \(b_0,\ldots,b_{n-1}\) are fixed, known, and cyclically ordered; write \(B_i=[b_{i-1},b_i)\), with \(b_n=b_0+1\), and use positive widths \(x_i\). All integrals on \(\T\) use its length measure. With \(\phi\) the standard Gaussian density, \(Q(u)=\int_u^\infty\phi(v)\,dv\), and \(q=\exp(-2\pi^2\sigma^2)\), the wrapped density is
+\[
+ k_\sigma(t)=\frac1{\sigma}\sum_{j\in\mathbb Z}\phi((t+j)/\sigma)
+       =1+2\sum_{j\ge1}q^{j^2}\cos(2\pi jt).
+ \tag{1}\label{kernel}
+\]
+For the known partition \(P\) put
+\[
+ p_i(\theta)=\int_{B_i}k_\sigma(y-\theta)\,dy,\quad
+ I_\sigma(P;\theta)=\sum_{i=1}^n\frac{p_i'(\theta)^2}{p_i(\theta)},\quad
+ \J_\sigma(P)=\min_{\theta\in\T} I_\sigma(P;\theta),\quad
+ \J_n^*(\sigma)=\sup_P\J_\sigma(P).
+ \tag{2}\label{object}
+\]
+We may take the closure of the width simplex and set a zero-width term to zero. Continuity follows by writing \(p_i=x_i\) times the bin-averaged density, which is positive and smooth. By continuity this closure does not change the supremum. Rotating all endpoints simply translates the phase. The two-bin case has \(\J_\sigma(P)=0\) for every layout, since the derivative of a smooth periodic Bernoulli probability vanishes at an extremum. Except where stated, \(n\ge3\).
+
+If the physical period is \(T\) seconds, then \(\sigma\) is the timing standard deviation divided by \(T\) and Fisher information for a phase expressed in seconds is \(I_\sigma/T^2\) per record. Independent records add this local information; this statement does not give global phase error at a fixed sample count. The bins are not learned from a phase sweep here. Noise is unrecorded measurement jitter, not a known applied offset, and the output does not include an integer cycle count.
+
+\paragraph{Related work.}
+Gaussian perturbation of timing-code distributions and repeated readings are established time-to-digital converter topics; see Henzler~\cite[Sec.~3.4.1, Eq.~(3.26)]{Henzler}, Zaworski et al.~\cite[Sec.~4]{Zaworski}, and the characterization of unequal bin widths by Baronti et al.~\cite{Baronti}. Papadopoulos, Wornell and Oppenheim~\cite[Sec.~III]{PWO} analyze worst-case information loss for noisy quantizers and improve it with changing offsets. The maximin Fisher information ratio is an established quantizer objective~\cite[Sec.~V-B]{VTS}. Moschitta, Schoukens and Carbone~\cite[Eq.~(13) and App.~B]{MSC} derive the small-noise degradation for uniform unwrapped bins, including the leading midpoint approximation that corresponds to the equal-grid specialization below. Wadhwa and Madhow~\cite[Sec.~III-B]{WM} compute phase-dependent information for fixed equal angular bins with a different, complex additive-noise model. Rapp, Dawson and Goyal~\cite[Sec.~VI-B]{RDG} study MSE and dither in an unwrapped experiment. Wrapped distributions have also been quantized for a known distribution's reconstruction loss~\cite{GSK}. Our target is worst-phase information for one fixed contiguous layout and a wrapped location family, including arbitrary widths, global optimality and width tolerance. Section~\ref{sec:fine} credits the prior high-resolution information expansion directly.
+
+\section{Small jitter: the largest bin determines the loss}
+Let \(\Delta=1/n\), \(h=\max_i x_i\), \(t=h/(2\sigma)\), \(t_0=\Delta/(2\sigma)\), and \(A(t)=t\phi(t)+Q(t)\).
+
+\begin{theorem}[Largest-bin rule and sharp tolerance]\label{th:small}
+For every layout,
+\[
+       \J_\sigma(P)\ \le\ 2\sigma^{-2}A(t).
+ \tag{3}\label{oracle}
+\]
+Uniformly over layouts with \(h\le3/8\) and \(t\to\infty\),
+\[
+       \J_\sigma(P)=2\sigma^{-2}A(t)\bigl(1+O(t^{-4})\bigr).
+ \tag{4}\label{largegap}
+\]
+Consequently, along any sequence \(n\ge3\), \(\Delta/\sigma\to\infty\),
+\[
+ \J_n^*(\sigma)\sim\frac{\Delta}{\sqrt{2\pi}\sigma^3}
+                  \exp\!\left(-\frac{\Delta^2}{8\sigma^2}\right).
+ \tag{5}\label{smallopt}
+\]
+If \(\Delta(h-\Delta)/\sigma^2\to c\in[0,\infty]\), the ratio \(\J_\sigma(P)/\J_n^*(\sigma)\) tends to \(e^{-c/4}\), with value zero at \(c=\infty\). In particular relative asymptotic optimality is equivalent to \(h-\Delta=o(\sigma^2/\Delta)\).
+\end{theorem}
+
+\paragraph{Upper bound.}
+At a particular phase \(\theta_0\) at the midpoint of a largest bin, consider a more informative experiment. It reports the exact unwrapped value \(Y=\theta+\sigma Z\) outside the fixed interval \([\theta_0-h/2,\theta_0+h/2]\), and an erasure inside. The bin label is a function of this experiment: the erasure always maps to that largest bin and the rest are wrapped before binning. The erasure has zero derivative in probability at \(\theta_0\) by evenness. The score on the unwrapped tails is \((Y-\theta_0)/\sigma^2\), giving information \(2\sigma^{-2}\int_t^\infty u^2\phi(u)\,du\). Integrating by parts gives \eqref{oracle}, since passing an observation through a fixed map replaces its score by its conditional mean and cannot increase the information.
+
+\paragraph{Lower bound by grouping codes.}
+Take any phase, placed at zero in a lift, and its containing bin with distances \(d_-,d_+\ge0\) to its edges, \(d_-+d_+\le h\). A true threshold nearest the antipode has a lift \(c\in[B,1-B]\), \(B=(1-h)/2\ge 5h/6\), since no gap is wider than \(h\). Keep the current bin as one label and split the complement at this threshold. If a resulting group is empty it is omitted. At a phase exactly at a bin edge one can take either adjacent bin. The chosen grouping and cuts are held fixed when taking the derivative at that phase. A group on a side with distance \(d\le3h/4\) is nonempty and is the wrapped arc \([d,c]\) in the appropriate reflected coordinate. Its mass is at most \(Q(d/\sigma)+Q(B/\sigma)\): the principal copy has its first edge at \(d\) and all other copies lie in the two far tails, the negative ones at distance at least \(B\) and the positive copies together with the principal copy inside the first positive tail. Differentiation gives the difference of the two wrapped endpoint densities. Since near-edge images are nonnegative and both lifts of the far edge have distance at least \(B\), for \(\sigma\le1\)
+\[
+ \sigma |p'|\ \ge\ \phi(d/\sigma)\bigl(1-Ce^{-c_0(h/\sigma)^2}\bigr),\qquad
+ p\ \le\ Q(d/\sigma)\bigl(1+Ce^{-c_0(h/\sigma)^2}\bigr)
+ \tag{6}\label{groups}
+\]
+for an absolute \(c_0>0\). For example \(B^2-d^2\ge (19/144)h^2\); the more distant Gaussian images sum a geometric tail, and \(Q(v)/Q(u)\le e^{-(v^2-u^2)/2}\) for \(v\ge u\ge0\) by shifting the integration variable. By the score projection, the original information is at least the grouped information.
+
+If the nearer edge has distance at most \(h/4\), that one contribution is larger than \(2\sigma^{-2}A(t)\) by a factor tending to infinity: \(\phi(u)^2/Q(u)\ge c_1\phi(u)\) for \(u\ge0\), and \(\phi(t/2)/A(t)\to\infty\). Otherwise both distances lie in \([h/4,3h/4]\). For \(u\) large, two integrations by parts in the normal tail, followed by one more upper bound, give \(Q(u)\le (\phi(u)/u)(1-u^{-2}+3u^{-4})\). Thus
+\[
+ \frac{\phi(u)^2}{Q(u)}\ge A(u)-3u^{-3}\phi(u)\ge (1-O(u^{-4}))A(u).
+\]
+The function \(A\) is decreasing and convex for \(u\ge\sqrt2\), since \(A'(u)=-u^2\phi(u)\). The two side contributions in \eqref{groups} therefore sum to at least \(2\sigma^{-2} A(t)(1-O(t^{-4}))\): the standardized distances sum to at most \(2t\). This proves \eqref{largegap}.
+
+At an equal grid, \(h=\Delta\le1/3\); \eqref{oracle} and monotonicity of \(A\) bound every competitor by the corresponding oracle for \(\Delta\). This proves \eqref{smallopt}. For \(h\le3/8\), the ratio in the theorem is
+\[
+ (1+O(t_0^{-2}))\,\frac{h}{\Delta}
+      \exp\!\left(-\frac{h^2-\Delta^2}{8\sigma^2}\right).
+ \tag{7}\label{ratio}
+\]
+The same expression with the error replaced by an upper bound applies without the \(3/8\) restriction. If \(\Delta(h-\Delta)/\sigma^2\) is bounded, \(h/\Delta\to1\), so \eqref{ratio} applies eventually. If that scaled excess tends to infinity, use \(\log(h/\Delta)\le ((h/\Delta)^2-1)/2\) in the upper bound. The equivalence follows by subsequences, without assuming convergence of the scaled excess.
+
+\section{Exact optimality for fixed count at sufficiently small jitter}
+The largest-bin asymptotic by itself does not rule out an improvement from a very small departure from uniform widths.
+
+\begin{theorem}\label{th:exactsmall}
+For each fixed \(n\ge3\), the equally spaced partition is the unique maximizer of \(\J_\sigma\), up to rotation, for all sufficiently small \(\sigma>0\).
+\end{theorem}
+
+\paragraph{A differentiated midpoint expansion.}
+Write \(g=\phi^2/Q\). For \(x\) in a fixed sufficiently small neighborhood of the equal vector \(x_*=(\Delta,\ldots,\Delta)\), let \(F_i(x)\) denote the information evaluated at the midpoint of bin \(i\). Then
+\[
+ F_i(x)=2\sigma^{-2}g(x_i/(2\sigma))+R_i(x),\qquad
+ \|D_xR_i(x)\|\ \le C_n\sigma^{-M_n}
+                       e^{-(6\Delta/5)^2/(2\sigma^2)} .
+ \tag{8}\label{diffsmall}
+\]
+The derivatives here are along the width simplex, including the movement of the evaluated midpoint. At the equal layout the corresponding formula at position \(y\) relative to a midpoint, \(|y|\le\Delta/10\), is
+\[
+ I_\sigma(x_*;y+\text{midpoint})
+ =\sigma^{-2}\{g((\Delta/2-y)/\sigma)+g((\Delta/2+y)/\sigma)\}+R(y),
+ \tag{9}\label{middiff}
+\]
+where the noncentral remainder obeys the same type of bound through two \(y\)-derivatives. Constants in these displays are for fixed \(n\), and it suffices to take \(|x_j-\Delta|\le\Delta/20\).
+
+Here are details for derivative control. For either adjacent bin at one-sided nearest distance \(d\), the probability and phase derivative have leading terms \(Q(d/\sigma)\) and \(\pm\sigma^{-1}\phi(d/\sigma)\). Every far endpoint, every nonprincipal copy of that adjacent arc, and the nearest point of any nonadjacent arc have circular or lifted Gaussian distance at least \(6\Delta/5\). In the midpoint calculation the nearest adjacent distances are in \([.475\Delta,.525\Delta]\); in \eqref{middiff} they are in \([.4\Delta,.6\Delta]\), and the far endpoint of a neighboring bin is at least \(1.4\Delta\) away on either side. Gaussian integration or differentiation of the endpoints bounds each omitted piece and the requisite derivatives by a polynomial in \(1/\sigma\) times the Gaussian exponential at its distance; the period images obey the same bound after summation. For an adjacent bin, \(Q(d/\sigma)\ge c_n\sigma\phi(d/\sigma)\) for sufficiently small \(\sigma\) by Mills' inequality. Thus the error in the ratio \(p'^2/p\) and its derivatives keeps the far Gaussian exponential: derivatives of the leading mass or derivative divided by \(Q(d/\sigma)\) are only polynomial, and the error in the mass is exponentially smaller than \(Q(d/\sigma)\). For a nonadjacent bin of nearest distance \(D\), integrate a length \(\sigma^2\) inside the nearest endpoint to get \(p\ge c_n\sigma\phi(D/\sigma)\); all numerators and their derivatives are bounded by polynomials times \(\phi(D/\sigma)\). The quotient rule again preserves one Gaussian factor. The midpoint bin itself has zero phase derivative at its own midpoint by evenness. In \eqref{middiff} its mass is bounded below, and its squared phase derivative and two derivatives have a polynomial bound times \(e^{-(.4\Delta)^2/\sigma^2}\). This last exponential need not have the far-endpoint rate, but it is exponentially smaller than the scale of the second derivative of the leading sum in \eqref{middiff} uniformly for \(|y|\le\Delta/10\): use the nearer distance \(d=\Delta/2-|y|\), so the term is bounded by a polynomial times \(e^{-d^2/\sigma^2}\), and the nearer leading term has exponential \(e^{-d^2/(2\sigma^2)}\). Thus \eqref{middiff} uses this additional central-bin remainder, rather than the far-endpoint bound for that one bin.
+
+At large \(u\), Mills' expansion gives \(g'(u)\sim-u^2\phi(u)\) and \(g''(u)\sim u^3\phi(u)\). These derivative statements also follow without differentiating an asymptotic series: write \(g=r\phi\), \(r=\phi/Q=u+u^{-1}+O(u^{-3})\), and use \(r'=r(r-u)\), \(r''=(2r-u)r'-r\) in the exact derivatives. Consequently \eqref{middiff} is strictly convex near each midpoint at the equal grid for small \(\sigma\), and symmetry gives its minimum there. Outside these midpoint neighborhoods one edge is at distance at most \(.4\Delta\), and its short-side contribution from \eqref{groups} is exponentially larger than the midpoint value. The midpoint is therefore a worst phase of the equal grid.
+
+Finally a layout competing with the equal grid at arbitrarily small \(\sigma\) has \(h-\Delta=o(\sigma^2/\Delta)\) by Theorem~\ref{th:small}, hence for fixed \(n\) enters the neighborhood of \eqref{diffsmall}. Let \(i\) be a widest bin. The leading term of \(F_i\) decreases from \(x_*\) to \(x\) by at least \(h-\Delta\) times a quantity exponentially larger than the derivative bound on \(R_i\). This follows from \(g'<0\) and the above asymptotic uniformly for \(x_i/(2\sigma)\) between \(\Delta/(2\sigma)\) and \(h/(2\sigma)\). Along the straight segment use \(\sum_j|x_j-\Delta|\le 2n(h-\Delta)\) to bound the change in \(R_i\). Hence if \(h>\Delta\), \(F_i(x)<F_i(x_*)=\J_\sigma(x_*)\) for sufficiently small \(\sigma\), and \(\J_\sigma(x)\le F_i(x)\). If \(h=\Delta\) all widths are equal. The argument by sequences excludes any nonuniform competitors for all sufficiently small \(\sigma\) at fixed \(n\).
+
+\section{Broad wrapped jitter: exact optimality uniformly in the count}
+\begin{theorem}\label{th:broad}
+There is an absolute \(q_0>0\) such that whenever \(q=e^{-2\pi^2\sigma^2}\le q_0\), equally spaced bins uniquely maximize \(\J_\sigma\) up to rotation for every \(n\ge3\). Uniformly in \(n\) as \(q\to0\),
+\[
+ \J_n^*(\sigma)=8q^2 n^2\sin^2(\pi/n)+O(q^3).
+ \tag{10}\label{broadvalue}
+\]
+\end{theorem}
+
+Anchor an endpoint at zero and write \(m_i=\sum_{j<i}x_j+x_i/2\), the center of bin \(i\). Set \(\operatorname{sinc}(u)=\sin(u)/u\) with value \(1\) at zero, and
+\[
+ P_q(x,v)=1+2\sum_{j\ge1}q^{j^2}\operatorname{sinc}(\pi jx)\cos(jv),
+ \qquad
+ H_q(x,v)=(2\pi)^2\frac{(\partial_vP_q(x,v)/q)^2}{P_q(x,v)} .
+\]
+By \eqref{kernel}, the \(i\)-th probability is \(x_iP_q(x_i,2\pi(m_i-\theta))\); its contribution to \(I_\sigma/q^2\) is \(x_iH_q\) at these arguments. It extends smoothly to \(x_i=0\). For real \(v\), \(H_q=H_0+O(q)\) in \(C^2\), where
+\[
+ H_0(x,v)=16\pi^2\operatorname{sinc}^2(\pi x)\sin^2 v.
+ \tag{11}\label{leadingharm}
+\]
+Let \(\theta_*\) be a minimizing phase for the equal-width design. For all width vectors take the same \(n\) probe phases \(\theta_*+j/n\) and define
+\[
+ M_q(x)=\frac1n\sum_{j=0}^{n-1} I_\sigma(x;\theta_*+j/n)/q^2 .
+\]
+It majorizes the normalized worst-phase information, and it agrees at \(x_*\) because the equal design has phase period \(1/n\). Its tangent gradient vanishes there. Indeed, cyclically permuting the widths replaces a phase \(\theta\) by \(\theta+x_1\) for the anchored layout. At \(x_*\), \(x_1=1/n\) permutes the probes, and the extra derivative through the shift is zero because every probed phase is an extremum. The width derivative is therefore invariant under cyclic permutation, and vanishes on the sum-zero tangent space.
+
+\paragraph{The mean has a strict global gap.}
+Write \(M_q(x)=\sum_i B_q(x_i)+E_q(x)\), where \(B_q(x)=x\langle H_q(x,\cdot)\rangle\) is the continuous angular mean and \(E_q\) consists of the nonzero harmonics that survive the probes. As \(n\ge3\), the leading second harmonic in \eqref{leadingharm} is removed, and \(B_0(x)=8\sin^2(\pi x)/x\). There is an absolute \(c_2>0\) such that for \(x_0=1/n\)
+\[
+ B_q(x_0)+B_q'(x_0)(x-x_0)-B_q(x)\ \ge\ \frac{c_2}{n}(x-x_0)^2
+ \quad(0\le x\le1)
+ \tag{12}\label{tangent}
+\]
+for all sufficiently small absolute \(q\). To see this at \(q=0\), write \(j(t)=\sin^2(t)/t\). Then the bracket \(t^2\cos2t-t\sin2t+\sin^2t\) in \(j''(t)\) has derivative \(-2t^2\sin2t\). Integrating over \([0,t/2]\) gives \(-j''(t)\ge c t\) on \([0,\pi/2]\). The tangent at \(t=\pi/n\le\pi/3\) is increasing (the derivative at \(\pi/3\) is positive). The function is decreasing on \([\pi/2,\pi]\); on that range the gap is bounded below by an absolute positive constant, by first integrating curvature up to \(\pi/2\) with base point at most \(\pi/3\). On \([0,\pi/2]\) the curvature bound gives a quadratic tangent gap with coefficient \(c(\pi/n)\) by integrating on the half of the interpolation segment closer to \(\pi/n\) if it points left, or on the entire segment if it points right. For small \(q\), write \(B_q-B_0=x\,b_q(x)\). The function \(b_q\) is even and \(\|b_q\|_{C^2}=O(q)\), so \((B_q-B_0)''=O(qx)\). This preserves the curvature bound on \([0,1/2]\), and the uniform value and slope perturbation \(O(q)\) preserves the absolute gap on \([1/2,1]\). This proves \eqref{tangent}.
+
+\paragraph{The remaining harmonic error is small enough for exactness.}
+With \(v\) complex in the strip \(|\Im v|\le\frac12\log(1/q)\), the series gives \(|P_q-1|\le C\sqrt q\), and \(|\partial_vP_q/q|\le Cq^{-1/2}\), with analogous bounds through two \(x\)-derivatives. Thus \(H_q\) is holomorphic in \(v\) there for small \(q\); it and its first two width derivatives are bounded by \(C/q\). Shifting the Fourier integral within the strip bounds the Fourier coefficient at frequency \(k\) and those of its width derivatives by \(Cq^{|k|/2-1}\). The probe average retains only multiples of \(n\). Summing those nonzero coefficients, including angular derivatives up to order two, gives \(C n^2q^{n/2-1}\); this bounds the relevant first and second partial derivatives of the surviving functions of width and angle.
+
+When composing with \(m_i\) and summing \(x_i H_q\), a tangent variation \(w\) obeys \(|D m_i[w]|\le \sqrt n\|w\|_2\), \(\sum_i|w_i|\le\sqrt n\|w\|_2\), and \(\sum_i x_i=1\). The chain and product rules then yield
+\[
+ |D^2E_q(x)[w,w]|\le C n^3 q^{n/2-1}\|w\|_2^2 .
+\]
+The tangent derivative of \(E_q\) vanishes at \(x_*\), since it vanishes for \(M_q\) and for the scalar mean. Summing \eqref{tangent} and integrating the harmonic second derivative along the segment gives a strict negative gap for \(M_q(x)-M_q(x_*)\) when \(x\ne x_*\): choose \(q_0\) so that \(C\sup_{n\ge3}n^4q^{n/2-1}<c_2\). Such a choice exists because the supremum is \(O(\sqrt q)\) as \(q\downarrow0\). This proves the exact optimum. Finally \eqref{leadingharm}, \(\sum_i x_i=1\), and \(\sum_{j=1}^n \sin^2(2\pi(m_j-\theta))=n/2\) at the equal grid give \eqref{broadvalue}. The error is uniform in \(n\), since it is a sum weighted by the widths.
+
+\section{Fine quantization at fixed noise}\label{sec:fine}
+For a known positive smooth periodic density \(k\), define the unbinned score \(s=-(\log k)'\) for location shifts and the constants
+\[
+ I_{\mathrm{cont}}=\int_\T k(y)s(y)^2\,dy,\qquad
+ C_k=\frac1{12}\int_\T k(y)s'(y)^2\,dy .
+ \tag{13}\label{constants}
+\]
+This comparator is the continuous \emph{wrapped} observation when \(k=k_\sigma\); it is not the more informative unwrapped observation used in the oracle. The score-projection identity and the local width-cubed loss are the high-rate expressions of Cabral Farias and Brossier~\cite[Sec.~II]{FB}; we give the uniform version on the cycle for one fixed layout and optimize its worst phase.
+
+\begin{theorem}\label{th:fine}
+For any positive nonconstant \(C^\infty\) density \(k\) on \(\T\), as \(n\to\infty\) the supremum \(\J_n^*\) defined using \(k\) in \eqref{object} satisfies
+\[
+       I_{\mathrm{cont}}-\J_n^*=\frac{C_k+o(1)}{n^2}.
+       \tag{14}\label{finelaw}
+\]
+A sequence of layouts satisfies \(n^2(I_{\mathrm{cont}}-\J(P))\to C_k\) if and only if \(n^2\sum_i x_i^3\to1\). For each such sequence the scaled loss at individual phases converges uniformly to \(C_k\).
+\end{theorem}
+
+To prove this, score projection gives the exact lost information as a sum of within-bin weighted variances:
+\[
+ I_{\mathrm{cont}}-I(P;\theta)
+  =\sum_i\frac1{2p_i(\theta)}
+    \iint_{B_i^2} k(y-\theta)k(z-\theta)
+             [s(y-\theta)-s(z-\theta)]^2\,dy\,dz .
+ \tag{15}\label{variances}
+\]
+Set \(w=k(s')^2\). In a bin of width \(x_i\) about \(m_i\), Taylor expansion yields the \(i\)-th loss \(x_i^3w(m_i-\theta)/12+O_k(x_i^5)\) uniformly in phase. Indeed the two-variable integral of \((y-z)^2\) on a centered square of side \(x_i\) is \(x_i^4/6\), the terms of total degree three integrate to zero, and the denominator uses \(p_i=x_i k(m_i-\theta)+O_k(x_i^3)\). Positivity of \(k\) makes division uniform. On an equal grid a Riemann sum converges uniformly in phase, giving worst loss \(n^{-2}(C_k+o(1))\).
+
+For a competing layout with worst loss \(O(n^{-2})\) one must have \(\max_i x_i\to0\). In fact the phase-averaged variance of one bin of width \(x>0\) is continuous in \(x\) and strictly positive: zero would make the continuous score constant on every translate of that bin, hence constant everywhere, contrary to nonconstant periodic \(k\). Its infimum over widths bounded below is positive. The averaged total loss for the competing sequence is therefore \((C_k+o(1))\sum_i x_i^3\), since the summed remainder is \(O_k((\max x_i)^2\sum_i x_i^3)\). This average is a lower bound on worst loss, and \(\sum_i x_i^3\ge n^{-2}\). It proves \eqref{finelaw} and the necessity of the width criterion, as \(C_k>0\).
+
+Conversely, suppose \(n^2\sum_i x_i^3\to1\) and let \(a_i=n x_i\). Over the uniform count of bins, \(\E a=1\) and \(\E(a-1)^2(a+2)=\E a^3-1\to0\). The inequality \(|a^3-a|\le (a-1)^2(a+2)+2|a-1|\) for \(a\ge0\) shows \(\E|a^3-a|\to0\). Thus, uniformly in \(\theta\),
+\[
+ n^2\sum_i x_i^3 w(m_i-\theta)
+       =\sum_i x_i w(m_i-\theta)+o(1)
+       \longrightarrow \int_\T w.
+\]
+The last Riemann sums are uniform because the mesh tends to zero. This proves the sufficiency and uniform phase assertion.
+
+\section{The useful jitter scale in the ideal experiment}
+If \(\sigma\) is varied as a model parameter as well as the layout, \(\sup_{\sigma>0}\J_n^*(\sigma)\) is of order \(n^2\) as \(n\to\infty\). Any sequence obtaining a fixed positive fraction of this optimum has \(n\sigma\) bounded above and away from zero. Indeed \eqref{oracle} implies \(\J_\sigma(P)/n^2\to0\) when \(n\sigma\to0\); when \(n\sigma\to\infty\), the information bound \(\J_\sigma(P)\le\sigma^{-2}\) follows from observing the full unwrapped Gaussian. At the equal grid and \(\sigma=r/n\) for any fixed \(r>0\), choose a nearest endpoint \(b\) to the evaluation phase and the arc of \(\lfloor n/2\rfloor\) full bins beginning there. Its derivative is the difference of endpoint densities, the nearer at least \(n\phi(1/(2r))/r\) and the remote exponentially small in \(n^2\). The binary observation of being in the arc has information \(p'^2/[p(1-p)]\ge4p'^2\). It gives a phase-uniform lower bound \(c_r n^2\). The bound \(O(n^2)\) overall follows by using \(\sigma^{-2}\) for \(n\sigma\ge1\) and \eqref{oracle} otherwise.
+
+This scale does not identify the best constant or the optimal layout at \(n\sigma\) of order one. It does not say to add jitter in any particular instrument. At a very small \(\sigma\) a time read has small underlying temporal scatter; poor information here means the resulting repeated codes scarcely distinguish phases \emph{inside} a bin. Known offsets, drift, correlated noise, dynamics, effects of circuit calibration and ordinary RMS quantization error are not part of \eqref{object}.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begingroup\raggedright\small
+\begin{thebibliography}{10}
+\bibitem{Henzler}
+S. Henzler, \emph{Time-to-Digital Converters}, Springer, Dordrecht (2010).
+\href{https://doi.org/10.1007/978-90-481-8628-0}{doi:10.1007/978-90-481-8628-0}.
+\bibitem{Zaworski}
+{\L}. Zaworski, D. Chaberski, M. Kowalski, and M. Zieli\'nski,
+\emph{Quantization error in time-to-digital converters}, Metrol. Meas. Syst. 19 (2012), 115--122.
+\href{https://doi.org/10.2478/v10178-012-0010-2}{doi:10.2478/v10178-012-0010-2}.
+\bibitem{Baronti}
+F. Baronti, L. Fanucci, D. Lunardini, R. Roncella, and R. Saletti,
+\emph{On the differential nonlinearity of time-to-digital converters based on delay-locked-loop delay lines}, IEEE Trans. Nucl. Sci. 48 (2001), 2424--2431.
+\href{https://doi.org/10.1109/23.983253}{doi:10.1109/23.983253}.
+\bibitem{PWO}
+H. C. Papadopoulos, G. W. Wornell, and A. V. Oppenheim,
+\emph{Sequential signal encoding from noisy measurements using quantizers with dynamic bias control}, IEEE Trans. Inf. Theory 47 (2001), 978--1002.
+\href{https://doi.org/10.1109/18.915654}{doi:10.1109/18.915654}.
+\bibitem{VTS}
+P. Venkitasubramaniam, L. Tong, and A. Swami,
+\emph{Quantization for maximin ARE in distributed estimation}, IEEE Trans. Signal Process. 55 (2007), 3596--3605.
+\href{https://doi.org/10.1109/TSP.2007.894279}{doi:10.1109/TSP.2007.894279}.
+\bibitem{MSC}
+A. Moschitta, J. Schoukens, and P. Carbone,
+\emph{Information and statistical efficiency when quantizing noisy DC values}, IEEE Trans. Instrum. Meas. 64 (2015), 308--317.
+\href{https://doi.org/10.1109/TIM.2014.2341372}{doi:10.1109/TIM.2014.2341372}.
+\bibitem{WM}
+A. Wadhwa and U. Madhow,
+\emph{Near-coherent QPSK performance with coarse phase quantization: a feedback-based architecture for joint phase/frequency synchronization and demodulation}, IEEE Trans. Signal Process. 64 (2016), 4432--4443.
+\href{https://doi.org/10.1109/TSP.2016.2568169}{doi:10.1109/TSP.2016.2568169}.
+\bibitem{RDG}
+J. Rapp, R. M. A. Dawson, and V. K. Goyal,
+\emph{Estimation from quantized Gaussian measurements: when and how to use dither}, IEEE Trans. Signal Process. 67 (2019), 3424--3438.
+\href{https://doi.org/10.1109/TSP.2019.2916046}{doi:10.1109/TSP.2019.2916046}.
+\bibitem{GSK}
+I. Gilitschenski, G. Kurz, U. D. Hanebeck, and R. Siegwart,
+\emph{Optimal quantization of circular distributions}, Proc. 19th Int. Conf. Information Fusion (2016).
+\href{https://ieeexplore.ieee.org/document/7528103}{IEEE record}.
+\bibitem{FB}
+R. Cabral Farias and J.-M. Brossier,
+\emph{Scalar quantization for estimation: from an asymptotic design to a practical solution}, IEEE Trans. Signal Process. 62 (2014), 2860--2870.
+\href{https://doi.org/10.1109/TSP.2014.2318140}{doi:10.1109/TSP.2014.2318140}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

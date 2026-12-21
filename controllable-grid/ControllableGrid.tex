@@ -1,0 +1,585 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.96in]{geometry}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lmodern}
+\hypersetup{pdftitle={How many controllable lines does a stochastic power grid need?},pdfauthor={Evyavan Choudhary},pdfsubject={Rating and redispatch laws on the square lattice},pdfkeywords={DC power flow, Gaussian injections, redispatch, transmission lines, phase shifter}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\title{\bfseries How many controllable lines does a stochastic power grid need?\\[.4em]\large Rating and redispatch laws on the square lattice}
+\author{Evyavan Choudhary\\[.15em]\normalsize Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An ideal dispatchable tie can redirect active power without satisfying the potential-drop law of a passive line. We quantify the value of such ties in a square grid with Gaussian net injections. At a line rating of $\lambda$ times the nodal noise and an optimal preinstalled tie density $d$, the negative logarithm of the normalized minimum expected backup-plus-overload cost is, up to universal factors,
+$\min\{\lambda^{4/3},\max(\lambda,\lambda^2/\log(2+1/d))\}$. 
+The same rate holds for expected backup when every line must respect its rating on every realization. We also determine the order of the uniform line rating needed to balance a finite square without redispatch for every controller budget and every confidence $1/2\le 1-\delta<1$. A bounded phase shift is not equivalent to an ideal tie: even equipping every line with a fixed shift budget in noise units leaves the passive exponent unchanged.
+The proof combines a localized dipole test for Kirchhoff flows with a construction that routes cut-constrained transfers across cell boundaries. A two-dimensional Gaussian cut estimate of Ding and Wirth, building on Talagrand, supplies the fully routable benchmark. It also contradicts a cut conjecture of Kanoria, Montanari, Tse and Zhang, although the passive-grid cost bound they predicted follows by a different argument. These are asymptotic laws for a lossless linearized lattice with no storage, not estimates for a specific transmission network.
+\end{abstract}
+
+\section{What changes when a line becomes controllable?}
+In a passive network the current around every closed path is constrained by the voltage or phase potential. In a network of programmable ties, by contrast, nodal conservation and the line ratings suffice. On a square grid there are almost as many independent cycles as there are vertices. Must an operator break a positive fraction of them to approach the performance of unconstrained routing? Does the answer change if the controller can impose only a small phase shift? We distinguish these questions from the deterministic question of realizing \emph{every} prescribed flow.
+
+Our setting is the linear active-power approximation, with equal susceptances normalized to one. It omits voltage and reactive-power constraints, losses, contingencies, storage, and dynamics. Each tie replaces an existing nearest-neighbor line; it creates no long-distance shortcut. A programmable transfer can represent an ideal converter-interfaced link. An adjustable series phase shift with unrestricted authority gives the same algebra in this model; a bounded phase shift does not. Neither model identifies an optimal installation on a real grid.
+
+In their study of distributed storage and transmission, Kanoria, Montanari, Tse and Zhang \cite{KMTZ} obtained a passive-grid upper bound on expected balancing costs with a spatially filtered policy. Their matching two-dimensional, no-storage lower bound (Theorem 9 of the extended version) was conditional on their Gaussian cut Conjecture 7.1. The cut premise and the physical conclusion must be separated: unconstrained routing is better than the premise suggests, whereas passive flows obey a new local obstruction. We use the numbering of arXiv:1110.4441 throughout; our argument does not solve their one-dimensional storage question.
+Farivar and Low \cite{FL} characterize a topological role of phase shifters outside a spanning tree in a branch-flow model. Santos and Steinke \cite{SS} optimize robust placement, control and redispatch on specified finite networks with polytopic uncertainty. Leibfried et al. \cite{L} study sparse control buses via structural conditions and benchmark networks. Nesti, Zocca and Zwart \cite{NZZ} bound line overload probabilities on specified passive grids with Gaussian injections. Our question is instead an average and quantile scaling problem over a growing family of random grids. The perpendicular seam placement below need not be a smallest layout for any given finite instance. Likewise, matching bounds below are in order, not in the leading coefficient.
+
+\subsection{Statements}
+Write $a\asymp b$ if their ratio is bounded above and below by positive absolute constants. Throughout, $\log$ is natural. Orient horizontal and vertical edges consistently, write $B$ for net outflow (vertex-by-edge incidence), and set $L=BB^{\mathsf T}$. A current $F$ is a potential flow on the unmarked edges if $F_e=(B^{\mathsf T}\theta)_e$ there for a single function $\theta$ on vertices. Equivalently, the circulation is zero on every finite cycle consisting of unmarked edges. We do not require $\theta$ itself to be stationary.
+
+On $\Z^2$, inject independent $Z_v\sim N(0,\sigma^2)$. Place marks before observing the injections. A feasible policy has a jointly translation-invariant law of the field, marks, currents $F$, and local signed balancing $W$, with $Z=BF+W$ and the potential law on unmarked lines; marks as a field are independent of $Z$. A random independent shift of a deterministic tiling is permitted. The marked-line intensity $d$ counts the mean number of marked east and north edges emanating from a site (thus the density range is $[0,2]$). Positive $W$ denotes spilled surplus; $W^-=(-W)_+$ denotes backup. At rating $C$, minimize the cost
+\begin{equation}\label{eq:cost}
+ \varepsilon_\star(d,C)=\inf\left[\E W_0^-+
+ \frac12\sum_{j=1}^2\E\big(|F_{(0,e_j)}|-C\big)_+\right]
+\end{equation}
+over policies \emph{and} placements of intensity at most $d$. The first term is per vertex; the second is per edge. The factor $1/2$ has no bearing on the rates. A layout selected badly at the same mean density need not achieve the stated upper bounds. Finite cost implies integrability of $F$ and $W$, hence $\E W_0=0$. No causality or locality of dispatch is required for the lower bounds. The upper constructions need no future time samples.
+
+\begin{theorem}[Stationary redispatch]\label{thm:stationary}
+Let $\lambda=C/\sigma$, $H=\log(2+1/d)$, and $H=\infty$ when $d=0$. Uniformly for $0\le d\le2$ and $\lambda$ larger than an absolute constant,
+\[
+  -\log\!\left(\varepsilon_\star(d,C)/\sigma\right)
+  \asymp \min\{\lambda^{4/3},\max(\lambda,\lambda^2/H)\}.
+\]
+\end{theorem}
+For example, if $d=\exp(-\lambda^\alpha)$, then the exponent of $\lambda$ in $-\log(\varepsilon_\star/\sigma)$ is $4/3$ for $0<\alpha\le2/3$, is $2-\alpha$ for $2/3<\alpha<1$, and is $1$ for $\alpha\ge1$. A cut-only calculation would miss the last two regimes. The statement concerns the expected \emph{amount} of backup and overload, not the probability of a blackout.
+
+For a separate finite problem take an $N$-by-$N$ free-boundary square, no balancing $W$, and inject $Z_v=\sigma(g_v-\bar g)$ for independent standard normals $g_v$. For a deterministic marked set $S$, write $D_S(Z)$ for the smallest feasible peak line current. For $0<\delta\le1/2$ let $q_{1-\delta}$ denote the $(1-\delta)$-quantile.
+\begin{theorem}[Rating an optimally placed set of ideal ties]\label{thm:finite}
+For $N\ge4$, $0\le m\le2N(N-1)$ and $0<\delta\le1/2$,
+\[
+ \min_{|S|\le m}q_{1-\delta}\big(D_S(Z)\big)\asymp\sigma
+ \max\left\{(\log N)^{3/4},
+ \sqrt{\log\!\left(2+\frac{N^2}{m+1}\right)
+            \log\!\left(\frac{N}{\delta}\right)}\right\}.
+\]
+\end{theorem}
+For fixed reliability, any polynomially subquadratic budget $m=O(N^{2-\eta})$, $\eta>0$ fixed, leaves the passive order $\sigma\log N$ unchanged. By comparison the optimally routed order $\sigma(\log N)^{3/4}$ is achieved when $\log(2+N^2/(m+1))=O(\sqrt{\log N})$. The distinction is between reproducing all flows and attaining a typical optimum up to multiplicative constants. A third set of bounds below concerns finite actuator authority rather than ideal transfer.
+
+The necessary and sufficient constructions use different length scales. A passive patch of diameter $r$ contains a test field of variance proportional to $\log r$ whose required response cannot be transported away by remote controllers. In the reverse direction, square passive cells of side $b$ can export their mean imbalances through programmable seams. Random deviations within cells cost only a passive Neumann correction. Although an arbitrary placement can guarantee a clean patch only on a scale of order $d^{-1/2}$, the seam partition has spacing of order $d^{-1}$; the two scales have comparable logarithms. This is why the bounds match in order without specifying the optimal layout geometry.
+
+% Input fragment; uses amsmath, amsfonts, amsthm.
+\section{The cut benchmark and its operational meaning}\label{sec:cutbenchmark}
+Write $V_N=\{1,\ldots,N\}^2$ and let $G_N$ have either free or periodic
+nearest-neighbor edges ($N\ge3$). For $A\subset V_N$, let $p_G(A)$ count
+crossing edges of $G_N$, and $p_\infty(A)$ count crossing edges in
+$\mathbb Z^2$. These are not interchangeable at a boundary. Let $g_v$ be
+independent $N(0,\sigma^2)$ variables, put $\bar g=N^{-2}\sum_vg_v$ and
+$z=g-\bar g$, and write $h(A)=\sum_{v\in A}h_v$. With signed net outflux
+denoted by $\operatorname{div}$, the fully actuated rating is
+\[
+ K_G(z)=\min_{\operatorname{div} f=z}\|f\|_\infty
+ =\max_{\varnothing\ne A\subsetneq V_N}|z(A)|/p_G(A).
+\]
+Indeed, install antiparallel arcs of capacity $t$ on each edge, a source feeding
+the positive injections and a sink draining the negative ones. The max-flow/min-cut
+criterion for transmitting the total positive injection is $z(A)\le t p_G(A)$
+for every cut. Taking the complement supplies the other sign; subtracting
+opposing arc flows gives the signed edge capacity.
+
+\paragraph{Known ambient estimate.}
+For an $m$-by-$m$ box $Q_m$, set
+\[
+ M_m^+(g)=\max_{\varnothing\ne A\subset Q_m}g(A)/p_\infty(A),\qquad
+ M_m(g)=\max_{\varnothing\ne A\subset Q_m}|g(A)|/p_\infty(A).
+\]
+Ding and Wirth~\cite[Theorem 1.6, Proposition 2.2 and (11)]{DW}
+give, up to absolute constants and an inessential change of side length,
+\begin{equation}\label{cut:DW}
+ c\sigma(\log m)^{3/4}\le \mathbb E M_m^+(g)
+ \le \mathbb E M_m(g)\le b\sigma(\log m)^{3/4}\qquad(m\ge3).
+\end{equation}
+Their lower bound already holds for simply connected animals containing a
+fixed interior point. Proposition 2.2 gives the unrooted simply connected
+upper bound; symmetry handles either sign. For a connected animal with
+holes, subtract the holes from its filled hull: their perimeters together
+with the hull perimeter sum to the original perimeter, so its absolute
+ratio is bounded by the largest absolute ratio among those pieces. Split
+a disconnected animal into components, whose perimeters add. Ding and
+Wirth explain the connection to Talagrand's matching and discrepancy
+estimates \cite{T}; the exponent in \eqref{cut:DW} is not a new chaining result here.
+Since $p_\infty(A)\ge4\sqrt{|A|}$ (count occupied rows and columns), each
+maximum is $\sigma/4$-Lipschitz in the standard Gaussian vector. Thus a
+one-sided deviation $t$ from its mean has probability at most
+$\exp(-8t^2/\sigma^2)$.
+
+\paragraph{Finite-grid boundary and centering.}
+For $0<|A|\le N^2/2$,
+\begin{equation}\label{cut:relative}
+ 4\sqrt{|A|}\le p_\infty(A)\le 4p_{\rm free}(A)\le4p_G(A).
+\end{equation}
+Let $h,v$ be the numbers of horizontal and vertical internal cut edges,
+and $r,s$ the numbers of fully occupied rows and columns. Each non-full
+row contributes at most as many occupied exterior endpoints as it has
+internal transitions. Thus the horizontal exterior boundary has at most
+$h+2r$ edges; the vertical bound is $v+2s$. If $r>0$ all columns
+are occupied but at most $N/2$ are full, whence $v\ge N/2\ge r$;
+if $r=0$ the bound $r\le v$ is trivial. In the other direction $s\le h$.
+Summing proves \eqref{cut:relative}. By complementation it suffices to
+maximize the balanced cut over such small sets, and therefore
+\[
+ K_G(z)\le4M_N(g)+N|\bar g|.
+\]
+Restricting to an interior box of side $m=\lfloor N/3\rfloor$ gives
+$p_G=p_\infty$ and $|A|/p_\infty(A)\le N$ there, whence
+$K_G(z)\ge M_m^+(g)-N|\bar g|$. Since $\mathbb E N|\bar g|
+=\sigma\sqrt{2/\pi}$, for either boundary convention
+\begin{equation}\label{cut:rating}
+ \mathbb E K_G(z)\asymp\sigma(\log N)^{3/4}.
+\end{equation}
+The orthogonal projection $g\mapsto z$ contracts Euclidean norm and
+$\sqrt{|A|}/p_G(A)\le1$ for the small sets. Each one-sided Gaussian
+deviation probability for $K_G$ is bounded by $\exp[-t^2/(2\sigma^2)]$.
+Every fixed quantile in $(0,1)$ thus has the same order; no sharp
+leading constant is asserted.
+
+\paragraph{A conjecture with a fixed perimeter budget.}
+Kanoria, Montanari, Tse and Zhang~\cite[Conjecture 7.1, (55)]{KMTZ}
+proposed an order-$N\log N$ lower bound in the following uncentered
+unit-variance problem. In fact its order, for general $A$ as stated, is
+\begin{equation}\label{cut:budget}
+ \mathbb E\max_{A\subset V_N,\ p_\infty(A)\le4N}g(A)
+ \asymp \sigma N(\log N)^{3/4}.
+\end{equation}
+The upper bound is immediate from \eqref{cut:DW}. For the matching lower
+bound, pack $\lfloor N/m\rfloor^2$ disjoint $m$-squares with
+$m=\lfloor N^{1/3}\rfloor$. By \eqref{cut:DW} and concentration,
+each independently has probability at least $1/2$, for $N$ large,
+of a witness with $g(A)\ge c'\sigma(\log N)^{3/4}p_\infty(A)$.
+Every witness has perimeter between $4$ and $4m^2$. By a binomial bound,
+with probability tending to one at least $N$ boxes have witnesses.
+Enumerate the good boxes and stop the first time the sum of their witness
+perimeters reaches $N$. The sum lies between $N$ and $N+4m^2\le4N$.
+The witnesses are disjoint; their union has perimeter at most this sum
+and mass at least $c'\sigma N(\log N)^{3/4}$. On the complementary
+event use the empty set. This is a short transfer from established
+discrepancy theory; the argument does not require the directed-path
+restriction used for numerical illustrations in~\cite{KMTZ}. Disproving
+the auxiliary premise does not refute the conditional statements based on it.
+
+\paragraph{Absolute redispatch under a hard capacity cap.}
+On $\mathbb Z^2$ let $g_v$ again be independent $N(0,\sigma^2)$,
+without subtracting a global mean. A stationary control is a jointly
+translation-invariant law of $(g,f,w)$ with $\operatorname{div} f=g-w$
+and $|f_e|\le C$ on every edge; signed $w_v$ is the local redispatch,
+positive for discarded excess and negative for supplied deficit. An
+independent random translation is allowed. Define
+$D(C,\sigma)=\inf\mathbb E|w_0|$ over such controls with arbitrary
+bidirectional flows (not necessarily potential flows). For
+$x=C/\sigma$ sufficiently large there are absolute $a,b>0$ with
+\begin{equation}\label{cut:hardspill}
+ \sigma e^{-b x^{4/3}}\le D(C,\sigma)\le \sigma e^{-a x^{4/3}}.
+\end{equation}
+Stationarity and bounded flows give $\mathbb E w_0=0$, so the expected
+one-sided deficit and surplus are each half the absolute redispatch.
+
+For the upper bound, partition into boxes of side $m=\lfloor
+\exp(\delta x^{4/3})\rfloor$ with uniform random tiling offset. Subtract
+each box mean $\bar g_B$. Choose $\delta>0$ small so that the mean of
+$K_{\rm free}(g-\bar g_B)$ is at most $C/2$ by \eqref{cut:rating}.
+The probability that it exceeds $C$ is at most $e^{-x^2/8}$.
+On a good box route the centered injection internally and set
+$w_v=\bar g_B$; for a measurable tie-break minimize squared flow norm
+over the nonempty finite-dimensional capped feasible polytope. On a
+bad box use $f=0$, $w=g$; all cross-box edges are zero. By
+Cauchy--Schwarz the bad-box contribution to expected absolute redispatch
+at a site is at most $\sigma e^{-x^2/16}$ (no conditional independence
+of its injection is assumed). The good-box contribution is at most
+$\mathbb E|\bar g_B|\le\sigma/m$. This proves the upper bound.
+
+For the reverse inequality put $M=\lceil e^{B x^{4/3}}\rceil$ with
+$B$ sufficiently large. In a fixed $M$-square the signed ambient
+maximum $M_M^+(-g)$ exceeds $2C$ with probability at least $1/2$, by
+\eqref{cut:DW} and concentration. Every cut $A$ in this box satisfies
+\[
+ \sum_{v\in Q_M}w_v^-\ge -g(A)-C p_\infty(A),
+ \qquad w_v^-=\max\{-w_v,0\}.
+\]
+At a witnessing $A$ the right side is at least $C p_\infty(A)\ge4C$.
+Hence $M^2\mathbb E w_0^-\ge2C$. This yields the asserted logarithmic
+order, not a leading coefficient. This is a fully controllable
+hard-cap benchmark, not a hard-cap passive-grid result.
+\section{A necessary rating for every placement}\label{sec:finite-lower}
+Let $V_N=\{1,\dots,N\}^2$ have its nearest-neighbor edges, with free or periodic
+boundary conditions ($N\ge 4$). Orient edges arbitrarily; $B$ denotes the
+vertex-by-edge incidence matrix. A deterministic set $\mathcal C$ of $m$ edges
+is equipped with ideal flow controllers. A feasible flow for balanced injections
+$z$ satisfies $Bf=z$ and $f_e=(B^\top u)_e$ for $e\notin\mathcal C$, for some
+vertex potential $u$. Controlled edges need not obey this potential law but
+are subject to the same rating as all other edges. Define
+\[
+ D_{\mathcal C}(z)=\min\{\|f\|_\infty:f\text{ feasible for }z\},\qquad
+ q_{1-\delta}(X)=\inf\{s:\mathbb P(X\le s)\ge1-\delta\}.
+\]
+Write $\Pi=I-N^{-2}{\bf1}{\bf1}^{\top}$ and $Z=\sigma\Pi g$, where the
+coordinates of $g$ are independent standard Gaussian variables. A controller set
+is selected \emph{before} $Z$ is observed; flows and potentials may subsequently
+depend on all of $Z$.
+
+\paragraph{Lower bound.}
+There is a universal $c>0$ such that, for every placement and $0<\delta\le1/2$,
+\begin{equation}
+ q_{1-\delta}(D_{\mathcal C}(Z))\ \ge\
+ c\sigma\max\left\{(\log N)^{3/4},
+ \sqrt{\log\!\left(2+\frac{N^2}{m+1}\right)
+             \log\!\left(\frac{N}{\delta}\right)}\right\}.
+ \label{eq:finite-lower-all}
+\end{equation}
+The constants are uniform in the choice of $\mathcal C$; this does not permit
+$\mathcal C$ to be optimized after observing $g$.
+
+\paragraph{A localized dipole.}
+Let $\eta$ be smooth, radial, equal to one on the unit disk and zero outside
+the disk of radius two. For an integer $R\ge2$ set
+\[
+ h_R(x)=\eta(x/R)\frac{x_1}{1+|x|^2},\qquad x\in\mathbb Z^2,\qquad
+ (Lh)(x)=4h(x)-\sum_{y:\,|x-y|=1}h(y).
+\]
+Oddness gives $\sum h_R=0$. There are constants $a,b>0$ independent of $R$
+such that
+\begin{equation}
+ a\log(2+R)\le\sum_x h_R(x)^2\le b\log(2+R),\qquad
+ \sum_x |x|_1\, |(Lh_R)(x)|\le b .
+ \label{eq:finite-dipole-norms}
+\end{equation}
+For the first estimate, each dyadic annulus in $2\le |x|\le 2R$ contributes
+at most a constant; restricting to the sector $|x_1|\ge |x|/2$ up to radius
+$R$ gives the matching lower bound. For the second, in $2\le |x|<R-1$ write
+$x_1/(1+|x|^2)=x_1/|x|^2+O(|x|^{-3})$. The leading function is continuum
+harmonic off the origin, with fourth derivatives $O(|x|^{-5})$; the remainder
+$-x_1/[|x|^2(1+|x|^2)]$ has second derivatives $O(|x|^{-5})$. Centered
+second differences therefore give $|Lh_R(x)|=O(|x|^{-5})$. On
+$R-1\le |x|\le2R+1$, a second derivative bound gives $O(R^{-3})$. The weighted
+absolute sums over the inner region and the cutoff annulus are both bounded.
+Bounded radii are absorbed into the constants.
+
+Place a translate $h$ of $h_R$ at a central vertex $v$ of any square of side
+$6R+4$ in $V_N$ with no controlled endpoint in the square. The support and its
+nearest neighbors are strictly interior. For each feasible flow of rating $K$,
+integration by parts twice gives
+\[
+ |\langle z,h\rangle|=|\langle B^\top h,f\rangle|
+ =\left|\sum_x(u(x)-u(v))(Lh)(x)\right|\le bK .
+\]
+Indeed $B^\top h$ is supported on passive edges, $\sum_x Lh(x)=0$, and a
+shortest coordinate path from $v$ to any $x$ in the support of $Lh$ lies
+inside the square and has $|x-v|_1$ passive steps. No restriction is made on
+the boundary currents. The argument works on the torus using squares in a
+fixed coordinate representation. Moreover,
+$\langle Z,h\rangle=\sigma\langle g,h\rangle$ exactly.
+
+\paragraph{Packing and tails.}
+Take $R=\lfloor a_0\min\{\sqrt N,N/\sqrt{m+1}\}\rfloor$ for a sufficiently
+small absolute $a_0>0$. When this minimum exceeds a sufficiently large absolute
+constant, $R\ge2$, and a rectangular packing by disjoint $(6R+4)$-squares
+has size
+\[
+ Q=\left\lfloor N/(6R+4)\right\rfloor^2\ge 4(m+1),\qquad Q\ge c_0N .
+\]
+At most $2m$ squares contain a controlled endpoint. Thus at least $Q/2$
+translates give independent centered Gaussians, each with standard deviation
+at least $c\sigma\sqrt{\log(2+R)}$. For $k$ independent standard Gaussians,
+the $(1-\delta)$-quantile of their maximum absolute value is at least
+$c\sqrt{\log(2k/\delta)}$ uniformly over $k\ge1$ and $0<\delta\le1/2$.
+This follows from independence and the tail lower bound
+$\mathbb P(|g_1|>t)\ge c(1+t)^{-1}e^{-t^2/2}$. Our
+$\log(2+R)$ is comparable to $\log(2+N^2/(m+1))$: taking the indicated
+square roots and truncating at $\sqrt N$ lose only absolute factors in the
+logarithm. This proves the second term of \eqref{eq:finite-lower-all}. If
+the displayed minimum is bounded, $\log(2+N^2/(m+1))=O(1)$ (or $N$ itself
+is bounded). Take $\lfloor N^2/2\rfloor$ disjoint vertex pairs $(v,w)$.
+Conservation and degree at most four imply $|Z_v-Z_w|\le8K$, whereas these
+differences are independent $N(0,2\sigma^2)$ variables. The same quantile
+bound follows. No independence of the flows chosen by the dispatcher is
+assumed.
+
+\paragraph{The obstruction from all cuts.}
+For any $A\subset V_N$, conservation implies
+$D_{\mathcal C}(Z)\ge |Z(A)|/|\partial A|$ for any nontrivial cut, irrespective
+of controller placement. Restrict $A$ to connected animals containing the
+center of an interior square of side comparable to $N$ and contained in that
+square, so that the edge perimeter agrees with full lattice perimeter.
+Ding and Wirth's Theorem~1.6 \cite{DW} gives an expected supremum of
+$g(A)/|\partial A|$ of at least $c(\log N)^{3/4}$. This supremum is uniformly
+Lipschitz in the Gaussian vector, since planar lattice isoperimetry gives
+$\sup_A\sqrt{|A|}/|\partial A|\le1/4$. Gaussian concentration bounds its
+downward fluctuations on the constant scale. Replacing $g$ by $\Pi g$
+changes a normalized sum on any such $A$ by at most $N|\bar g|/4$, also
+bounded in probability on the constant scale. Thus the cut lower bound exceeds
+$c\sigma(\log N)^{3/4}$ with probability tending to one, hence bounds the
+median for all sufficiently large $N$. The pair argument absorbs the remaining
+sizes. Monotonicity in $1-\delta$ gives \eqref{eq:finite-lower-all}.
+
+\paragraph{Gaussian demand with spatial correlation.}
+Both necessary and sufficient rating bounds survive correlations with
+uniformly bounded, nondegenerate covariance on the balanced subspace.
+If $Y$ is centered Gaussian and
+$\alpha\sigma^2\Pi\preceq{\rm Cov}(Y)\preceq\beta\sigma^2\Pi$ for
+$0<\alpha\le\beta<\infty$, then
+\[
+ \sqrt{\alpha}\ q_{1-\delta}(D_{\mathcal C}(Z))
+ \le q_{1-\delta}(D_{\mathcal C}(Y))
+ \le \sqrt{\beta}\ q_{1-\delta}(D_{\mathcal C}(Z)).
+\]
+Indeed $\{z:D_{\mathcal C}(z)\le t\}$ is compact, centrally symmetric and
+convex: it is the linear image under $B$ of the intersection of a box with
+the subspace of flows that are gradients on the passive edges. Apply Anderson's
+Gaussian translation inequality on the balanced subspace, adding an independent
+Gaussian with the positive semidefinite difference of the two covariances
+at each comparison. The assertion does not extend by this argument to
+degenerate or unbounded spatial spectra.
+\section{A placement and a matching construction}\label{sec:finite-upper}
+Take $k=1+\lfloor m/(2N)\rfloor$ and $b=\lceil N/k\rceil$. Split each side of $V_N$ into $k$ intervals of lengths $\lfloor N/k\rfloor$ or $\lceil N/k\rceil$, all in $[b/2,b]$. Mark the $2N(k-1)\le m$ edges joining the resulting rectangular cells. Denote cell areas by $a_i$ and total injections by $Q_i$. For $a=(a_i)_i$,
+\[
+ \sum_i Q_i=0,\qquad
+ {\rm Cov}(Q)=\sigma^2(\operatorname{diag} a-aa^{\mathsf T}/N^2)
+ \preceq \sigma^2 b^2 I .
+\]
+On the free $k$-by-$k$ coarse grid, the necessary and sufficient common flow rating $\mathcal K$ is the maximum of $|Q(A)|/p_G(A)$ over cuts $0<|A|\le k^2/2$, by Section~\ref{sec:cutbenchmark}.
+Sudakov--Fernique applied to the finite index family $\{\pm\mathbf1_A/p_G(A)\}$ compares the expected maximum for $Q$ to that for independent $N(0,\sigma^2b^2)$ coordinates: the covariance bound gives the required increment comparison for every pair of indices. The relative perimeter comparison \eqref{cut:relative} then gives
+\[
+ \E \mathcal K\le K\sigma b(\log(2k))^{3/4},\qquad
+ \Prob\!\left(\mathcal K>\E\mathcal K+t\sigma b\right)\le e^{-ct^2}.
+\]
+The second assertion uses $\sqrt{|A|}/p_G(A)\le1$ and Gaussian concentration. For $k=1$ take $\mathcal K=0$. Split each coarse edge flow uniformly over all physical lines crossing the corresponding interface. Each such line carries at most $2\mathcal K/b$.
+
+\paragraph{Extending the interface currents inside a cell.}
+In a $w$-by-$h$ cell denote the signed per-line west and east flows by $u_0,u_w$, positive east; similarly write $v_0,v_h$ for the vertical boundary values, positive north. Missing exterior faces have zero flow. For the $j$th internal vertical cut through the cell assign the same horizontal flow to every crossing line:
+\[
+ u_j=(1-j/w)u_0+(j/w)u_w,\quad 1\le j<w.
+\]
+Interpolate the vertical flows analogously. These are gradients on the unmarked edges: use the sum of a column potential with successive drops $u_j$ and a row potential with drops $v_j$. Every internal absolute flow is bounded by the largest absolute face value. Node divergence, including its contributions from actual interface edges, is $(u_w-u_0)/w+(v_h-v_0)/h=Q_i/a_i$. Thus the remaining imbalance is precisely the original independent field minus its own sample mean on the cell.
+
+\paragraph{Local Neumann correction.} Write $L_{w,h}^+$ for the pseudoinverse of the rectangle Laplacian. For an interior cell edge $e$ its residual current is $(B^{\mathsf T}L_{w,h}^+ g)_e$ when $g$ denotes the original uncentered Gaussian injection in physical units. Normalized product-cosine eigenfunctions $\phi_{rs}$ have eigenvalues
+\[
+ \ell_{rs}=4\sin^2(\pi r/(2w))+4\sin^2(\pi s/(2h)),\quad 0\le r<w,\ 0\le s<h.
+\]
+The path functions are normalized samples of $\cos(\pi r(x-1/2)/w)$, $1\le x\le w$. Taking an edge difference gives $|(B^{\mathsf T}\phi_{rs})_e|^2\le K\ell_{rs}/(wh)$. The Fourier coefficients off the constant mode are independent with variance $\sigma^2$, so
+\begin{equation}\label{eq:neumann}
+ \Var (B^{\mathsf T}L_{w,h}^+ g)_e \le
+ \frac{K\sigma^2}{wh}\sum_{(r,s)\ne(0,0)}\ell_{rs}^{-1}
+ \le K'\sigma^2\log(2b).
+\end{equation}
+Here $\ell_{rs}\ge c(r^2+s^2)/b^2$, $wh\ge b^2/4$, and the two-dimensional sum of $(r^2+s^2)^{-1}$ is bounded per dyadic annulus. A singleton cell needs no correction. Adding the two fields in each cell satisfies every nodal injection with a single potential there; its additive offset is immaterial across fully marked seams. A union bound over at most $2N^2$ edges and the coarse concentration bound now give
+\[
+ q_{1-\delta}(D_S(Z))\le K\sigma\{(\log(2k))^{3/4}+\sqrt{\log(2/\delta)}
+       +\sqrt{\log(2b)\log(2N/\delta)}\}.
+\]
+Since $b\le K\min(N,1+N^2/(m+1))$, this and \eqref{eq:finite-lower-all} prove Theorem~\ref{thm:finite}. If $k=N$ the residual term may be omitted entirely.
+
+\section{Backup and overload under stationary injections}\label{sec:cost}
+We now prove Theorem~\ref{thm:stationary}. All constants below are absolute. Write $\xi=\tfrac12\sum_j\E(|F_{(0,e_j)}|-C)_+$, and set $H=\log(2+1/d)$, including the convention at zero. For clarity in exponents set
+\[
+ A(\lambda,d)=\min\{\lambda^{4/3},\max(\lambda,\lambda^2/H)\}.
+\]
+We prove a cost at least $\sigma e^{-K A}$ for every policy, and at most $\sigma e^{-c A}$ for appropriate deployments.
+
+\paragraph{The lower bound inherited from transport.}
+Even allowing overload, every finite set $A$ inside an $M$-square $Q$ satisfies
+\[
+ -Z(A)-C p_\infty(A)\le \sum_{v\in Q} W_v^-
+     +\sum_{e:\,e\text{ touches }Q} (|F_e|-C)_+.
+\]
+As in the proof of \eqref{cut:hardspill}, take $M=\lceil\exp(K_0\lambda^{4/3})\rceil$. The left side exceeds $C$ for some $A$ with probability at least $1/2$. Bounding expected right sides by $K M^2(\E W_0^-+\xi)$ gives a lower bound $\sigma e^{-K\lambda^{4/3}}$, for every layout. In particular it proves what is needed when $H$ is at most a constant multiple of $\lambda^{2/3}$.
+
+\paragraph{A stronger obstruction on passive patches.}
+For the dipole $h=h_R$ from \eqref{eq:finite-dipole-norms}, there exists an edge vector $s$ supported on a square of side $K R$ with $Bs=Lh$ and $\|s\|_1\le K$. To obtain it, route the signed mass $(Lh)(x)$ to zero along coordinate paths of length $|x|_1$, using $\sum Lh=0$. Its norm bound is exactly the weighted moment in \eqref{eq:finite-dipole-norms}. Also $\|h\|_1\le K R$ by summing $(1+|x|)^{-1}$ on disks. Include the supports of $s$ and $B^{\mathsf T}h$ in the patch. If it is unmarked then for any dispatch
+\[
+ \langle h,Z-W\rangle=\langle B^{\mathsf T}h,F\rangle
+ =\langle Lh,\theta\rangle=\langle s,F\rangle.
+\]
+Hence
+\[
+ (|\langle h,Z\rangle|-K C)_+
+ \le \sum_e |s_e|(|F_e|-C)_+ +\sum_v |h(v)|\,|W_v|
+ \qquad \text{on the unmarked event}.
+\]
+By the first moment bound for marks the event has probability at least $1-K dR^2$, and is independent of $\langle h,Z\rangle$. The latter is centered Gaussian with standard deviation comparable to $\sigma\sqrt{\log(2R)}$. If $KdR^2\le1/2$, multiply by the event indicator, take expectations, and drop the indicator from the nonnegative right side. Stationarity and $\E|W_0|=2\E W_0^-$ then imply, for $s_0=\log(2R)$,
+\begin{equation}\label{eq:localcost}
+  \E W_0^-+\xi\ge \frac{c\sigma}{R}\sqrt{s_0}
+       \exp[-K(1+\lambda^2/s_0)] .
+\end{equation}
+Indeed $\E(|G|-x)_+\ge c\exp[-K(1+x^2)]$ for a standard normal, by integrating on $[x+1,x+2]$. The right side does not assume the policy independent of the disturbance.
+
+When $H$ exceeds a sufficiently large constant and $\lambda$ is large, choose $R=\lfloor\exp(c_0\min\{\lambda,H\})\rfloor$ with $c_0$ sufficiently small. For $H=\infty$ there are no marks. Otherwise $d\le 2e^{-H}$ for large $H$, so the empty-patch condition holds after adjusting the fixed lower cutoff. Taking logarithms in \eqref{eq:localcost} bounds the negative logarithm of cost by $K\max\{\lambda,\lambda^2/H\}$. Combining this with the independent cut bound, and using that bound alone for bounded $H$, proves the lower estimate on cost.
+
+\paragraph{Passive upper bound.}
+For $d=0$ or as a fallback for any budget, use a screened potential $\theta=(L+t^2 I)^{-1}Z$ with $0<t<1/2$, take $F=B^{\mathsf T}\theta$ and $W=t^2\theta$. This is the spatial filtering mechanism of \cite{KMTZ}; we recall the estimates to fix the comparison. The lattice symbol $\ell(k)=4\sum_{j=1}^2\sin^2(k_j/2)$ is comparable to $|k|^2$ on $[-\pi,\pi]^2$. The squared transfer functions for $W$ and for one edge of $F$ are $t^4/(\ell+t^2)^2$ and $|1-e^{ik_j}|^2/(\ell+t^2)^2$. Integrating in polar coordinates gives
+\[
+ \Var W_0\le K\sigma^2t^2,\qquad
+ \Var F_e\le K\sigma^2\log(2/t).
+\]
+For each $t>0$ the resolvent defines a stationary Gaussian potential in mean square, and the equations hold simultaneously almost surely on the countable lattice. With $t=e^{-a\lambda}$ for a fixed $a>0$, the Gaussian positive-excess bound gives $\E W_0^-+\xi\le \sigma e^{-c\lambda}$ after adjusting constants. This suffices whenever $H\ge c_1\lambda$ for any fixed $c_1>0$.
+
+\paragraph{Lifting a coarse backup policy.}
+When $d>0$, put $b=\lceil2/d\rceil$ and partition into squares of side $b$. Mark the seams only, with independent uniform translation, of intensity $2/b\le d$. The coarse injections $Q_i=\sum_{v\in i}Z_v$ are independent normals of variance $b^2\sigma^2$. Apply the construction in \eqref{cut:hardspill} on this coarse lattice at hard current cap $bC/2$, using superblocks with random offset. It gives a stationary coarse flow $G$ and signed balancing $U$ with $Q=B_{\rm coarse}G+U$,
+\[
+ |G_e|\le bC/2,\qquad \E|U_i|\le K b\sigma e^{-c\lambda^{4/3}}.
+\]
+Equivalently one may realize both offsets by a single uniform shift of the combined tiling. In each fine cell use $W_v=U_i/b^2$ and distribute each $G_e$ evenly over $b$ marked lines. The interior separable interpolation of Section~\ref{sec:finite-upper} has peak $\le C/2$ and divergence $(Q_i-U_i)/b^2$. The remainder at every vertex is $Z_v-Q_i/b^2$, irrespective of coarse success or failure. The Neumann correction for this remainder has a Gaussian marginal at each edge with variance $\le K\sigma^2\log(2b)$ by \eqref{eq:neumann}. Thus for large $\lambda$,
+\[
+ \varepsilon_\star(d,C)\le K\sigma\left[
+ b^{-1}e^{-c\lambda^{4/3}}+
+ \sqrt{\log(2b)}\, e^{-c\lambda^2/\log(2b)}\right].
+\]
+No independence of the lifting and correction is needed: $(|F_e|-C)_+$ is bounded by the excess of the correction beyond $C/2$. Because $\log(2b)\asymp H$, using this estimate for $H\le c_1\lambda$ absorbs the prefactor and proves the result. The coarse flow can be chosen measurably as in Section~\ref{sec:cutbenchmark}; cell potential offsets can be chosen arbitrarily. The construction respects the passive potential law on the entire plane.
+
+\paragraph{Small positive mean and the earlier conditional result.}
+If instead $\E Z_v=\mu\ge0$, a policy for the centered field can be used by increasing $W$ by $\mu$, with no change to $F$ or the marks. Conversely decreasing $W$ by $\mu$ recovers a centered feasible policy. Since $w\mapsto w^-$ is nonincreasing and 1-Lipschitz, the optimal costs obey
+\[
+ \varepsilon_\star(d,C;0)-\mu
+ \le \varepsilon_\star(d,C;\mu)\le \varepsilon_\star(d,C;0).
+\]
+In particular for the passive grid and $0\le\mu\le\sigma\exp(-K_1\lambda)$ with a sufficiently large $K_1$, the cost is still between $\sigma\exp(-K_2\lambda)$ and $\sigma\exp(-c\lambda)$. This gives the two-dimensional no-storage Gaussian lower-bound scaling in \cite[Theorem 9]{KMTZ}, unconditionally in the stationary, unit-susceptance model. On finite periodic grids the dipole inequality can also be summed over every translate for arbitrary, possibly nonhomogeneous dispatch. If the side length exceeds the patch diameter, $|V|^{-1}\sum_v\E|W_v|=\mu+2|V|^{-1}\sum_v\E W_v^-$ follows by summing conservation. Thus this lower bound survives the large-torus spatial-average formulation without assuming homogeneity of the policy. No exchange of a fixed torus size with a growing rating is implicit: the necessary diameter grows with $\lambda$. Without storage the argument applies separately to every time slot with the assumed spatial injection law; it does not use temporal independence of the controls.
+
+% Standalone input fragment; uses amsmath and amsfonts. No separate preamble.
+\section{The same exponents with hard line ratings}\label{sec:hard}
+Here $g_x$ are independent $N(0,\sigma^2)$ on the square lattice.
+A placed line need not follow the node-potential law; every line, including a
+placed line, must now satisfy $|f_e|\le C$ almost surely. With
+$\operatorname{div} f=g-w$, let $D_d$ be the infimum of $\mathbb E|w_0|$
+over joint stationary laws with independently preselected placement of intensity
+at most $d$ (number of controlled east/north edges per vertex). Write
+$\lambda=C/\sigma$, $H=\log(2+1/d)$, $H=\infty$ at $d=0$, and
+\[
+ J=\min\{\lambda^{4/3},\max\{\lambda,\lambda^2/H\}\}.
+\]
+For $\lambda$ larger than an absolute constant and all $0\le d\le2$,
+\[
+ \sigma e^{-KJ}\le D_d\le \sigma e^{-cJ}
+\]
+with uniform absolute constants. Indeed $\mathbb Ew_0=0$ by stationarity
+and bounded flows; $\mathbb Ew_0^-=\tfrac12\mathbb E|w_0|$. The soft-cost
+lower bound applies to every hard-feasible policy. We give two policies
+for the harder upper bound. All random grid offsets below are uniform and
+chosen independently of the injections.
+
+\paragraph{A hard-feasible passive policy.}
+Choose an integer $R=\lceil e^{a\lambda}\rceil$, with $a>0$ fixed and small.
+Impose zero potential on the randomly shifted fence
+$\{x:x_1\in R\mathbb Z\ {\rm or}\ x_2\in R\mathbb Z\}$. In each remaining
+$(R-1)$-square solve $L u=g$ with Dirichlet boundary zero, where $L$ is the
+positive graph Laplacian. The candidate flow is its outgoing potential
+difference. Every internal or fence-incident edge difference has variance
+at most $K\sigma^2\log(2R)$. Indeed the orthonormal eigenfunctions are
+$(2/R)\sin(\pi p i/R)\sin(\pi q j/R)$, $1\le p,q<R$. A horizontal edge
+difference, including an edge incident to the fence, has absolute value
+at most $2\pi p/R^2$ on this eigenfunction; the eigenvalue is at least
+$c(p^2+q^2)/R^2$. Summing the squared ratios gives
+$K\sum_{p,q<R}p^2/(p^2+q^2)^2\le K\log(2R)$; vertical edges are identical.
+If any candidate edge exceeds $C$, set the entire cell potential to zero.
+By the union and Gaussian tail bounds, the probability of this rejection is
+at most $K R^2\exp[-c\lambda^2/\log(2R)]\le K e^{-c'\lambda}$ for $a$
+small enough. Fence values remain zero on both sides: the resulting
+\emph{single} global vertex potential yields hard-feasible flows, with no
+uncontrolled jump. On an interior vertex $w_x$ equals $0$ in an accepted
+cell and $g_x$ otherwise. Cauchy--Schwarz bounds its expected absolute value
+by $\sigma\sqrt{\mathbb P(\text{rejection})}$. Fence vertex density is
+at most $2/R$, and there $|w_x|\le |g_x|+4C$. Averaging yields
+$D_0\le\sigma e^{-c''\lambda}$, after absorbing constants and a polynomial
+factor. This construction does not require a stationary unpinned infinite-volume
+inverse Laplacian.
+
+\paragraph{Sparse seams with rejection confined to the local correction.}
+For $d>0$ use disjoint $b$-by-$b$ cells with uniform random offset,
+$b=\max(2,\lceil2/d\rceil)$. Mark all cross-cell edges, of intensity $2/b$.
+Let $G_T=\sum_{x\in T}g_x$ for each cell $T$. On the coarse lattice
+the $G_T$ are independent Gaussians of standard deviation $b\sigma$.
+Apply the fully controllable hard-cap construction \eqref{cut:hardspill},
+with coarse capacity $bC/2$, obtaining feasible signed face totals $Q$ and
+coarse residual $W_T$ with
+$\mathbb E|W_T|\le Kb\sigma\exp[-c\lambda^{4/3}]$ and
+$\operatorname{div}Q_T=G_T-W_T$. Use $Q/b$ on each fine edge of its face.
+Inside the cell, linearly interpolate the two oriented horizontal face
+values $Q/b$ across the $b$ horizontal intervals, using the same value
+on every row at each horizontal edge position; do the same vertically.
+The resulting internal carrier is a gradient (a sum of a function of each
+coordinate), bounded edgewise by $C/2$, with divergence, including the
+prescribed seam flux, equal to $(G_T-W_T)/b^2$ at every vertex.
+
+For the residual $r_x=g_x-G_T/b^2$, use the internal Neumann gradient
+$\nabla L_T^\dagger r$ with zero extra seam flux. Its unoriented edgewise
+variance is at most $K\sigma^2\log(2b)$: in the normalized tensor cosine
+basis the horizontal differences are at most $Kp/b^2$ and the positive
+eigenvalues at least $c(p^2+q^2)/b^2$, for $0\le p,q<b$ excluding $(0,0)$.
+Sum squared ratios as above. Reject the \emph{whole residual correction}
+in a cell if any internal edge exceeds $C/2$. Its rejection probability
+is at most $Kb^2\exp[-c\lambda^2/\log(2b)]$. On all remaining edges the
+sum of two retained terms is bounded by $C$; on seams it is bounded by
+$C/2$. The carrier and retained residual share one potential in each cell.
+Potentials on disjoint cells assemble to one vertex function: only marked
+seams are exempt from the gradient law. All choices are stationary after
+randomizing the fine and coarse grid phases (equivalently first choose the
+fine offset, then sample a stationary coarse policy conditional on the
+resulting coarse injections). Pointwise,
+\[
+ w_x=W_T/b^2+r_x{\bf1}_{\{T\ {\rm rejects}\}} .
+\]
+Cauchy--Schwarz bounds the last term in mean absolute value by
+$\sigma\sqrt{\mathbb P(T\ {\rm rejects})}$; no independence from the event
+is invoked. For $\log(2b)\le a_0\lambda$ and $a_0$ sufficiently small,
+the union prefactor is absorbed into the exponent. Since $\log(2b)$ is
+comparable to $H$, the cost is at most
+$K\sigma\{\exp(-c\lambda^{4/3})+\exp(-c\lambda^2/H)\}$.
+When $\log(2b)>a_0\lambda$, $J=O(\lambda)$ and the preceding passive policy
+suffices. This proves the hard-cap claim. The free actuators used here are
+ideal: neither unlimited physical phase range nor transfer of this guarantee
+to AC dispatch is asserted.
+\section{Finite phase authority is a different resource}\label{sec:angle}
+Suppose marked lines remain subject to a bounded, programmable bias. With unit susceptance the law on every line is $F=B^{\mathsf T}\theta+a$, where $a=0$ on unmarked lines and $|a_e|\le U$. This $U$ has the units of flow. In the usual linearized branch equation a limit on the phase shift in radians is multiplied by branch susceptance to give an equivalent per-unit flow bias. It is not a limit on line flow itself.
+
+Let $h=h_R$ from \eqref{eq:finite-dipole-norms}, and take the compact $s$ of Section~\ref{sec:cost} with $Bs=Lh$. The vector $v=B^{\mathsf T}h-s$ has divergence zero and $\|v\|_1\le K\log(2R)$: each edge difference of $h$ is bounded by $K(1+|x|)^{-2}$, including the cutoff annulus. Testing conservation gives the deterministic identity
+\begin{equation}\label{eq:angleid}
+ \langle h,Z-W\rangle=\langle s,F\rangle+\langle v,a\rangle .
+\end{equation}
+This exhibits exactly what a bounded controller can contribute to the dipole response.
+
+\paragraph{Stationary balancing.}
+Write $\varepsilon$ for the cost in \eqref{eq:cost} for the phase-limited system. For any predetermined stationary mark field as before, $\E\sum_{e\ {\rm marked}}|v_e|\le K d\log(2R)$. Hence with probability at least one half this absolute sum is at most $2Kd\log(2R)$; if $d=0$ it vanishes. The event is independent of the incoming Gaussian field. Conditional on this event, \eqref{eq:angleid} bounds the excess above $K(C+Ud\log(2R))$ of $|\langle h,Z\rangle|$ by local weighted overload and backup, as in \eqref{eq:localcost}. Consequently, writing $\phi=d U/\sigma$,
+\[
+ \varepsilon\ \ge\ \frac{c\sigma}{R}
+     \exp\!\left[-K\!\left(1+\frac{(\lambda+\phi\log(2R))^2}
+                                             {\log(2R)}\right)\right].
+\]
+When $\lambda\ge2(1+\phi)$ choose $R$ so that $\log(2R)\asymp\lambda/(1+\phi)$. This yields $\varepsilon\ge\sigma e^{-K\lambda(1+\phi)}$. In particular, for fixed $U/\sigma$, even permitting actuation of every line cannot improve the passive order of the negative logarithm. The passive upper bound is always feasible. For a policy to achieve cost at most $\sigma e^{-c_0\lambda^{4/3}}$ requires $dU/\sigma\ge c(c_0)\lambda^{1/3}$ for large $\lambda$; when $\phi>\lambda/2-1$ this necessity is automatic. This is not a sufficiency threshold.
+
+\paragraph{Finite grids.}
+Fix the marked set $S$ with $|S|\le m$, put $\rho=m/N^2$ and let $2\le R\le c\sqrt N$. Use every translate of the compact probe whose support and coordinate transport paths lie in the square. Summing $\sum_{e\in S}|v_e|$ over these $\Omega(N^2)$ eligible translates gives at most $m\|v\|_1$ by counting translations in each orientation. A constant fraction of centers thus has exposure at most $K\rho\log(2R)$. Greedy packing within those centers yields at least $cN^2/R^2\ge c'N$ disjoint probes. Their balanced-Gaussian responses are independent as before, while the set of acceptable centers was chosen before seeing the injections. With probability tending to one as $N\to\infty$, every dispatch with $W=0$ therefore satisfies
+\begin{equation}\label{eq:finiteshift}
+ c\sigma\sqrt{\log N\,\log(2R)}
+ \ \le\ K\|F\|_\infty+K U\rho\log(2R).
+\end{equation}
+The radius here is fixed before seeing the field; simultaneous probability over all choices of $R$ is not needed. For a prescribed target $t=C_0\sigma(\log N)^{3/4}$, choose $\log(2R)\asymp A\sqrt{\log N}$ with $A$ a sufficiently large constant depending on $C_0$. Then attaining $\|F\|_\infty\le t$ at fixed reliability requires
+$U\rho\ge c(C_0)\sigma(\log N)^{1/4}$.
+If $U$ is a fixed multiple of $t$, this requires density at least order $(\log N)^{-1/2}$, much greater than the ideal model needs. Likewise, for fixed $U/\sigma$, using a suitably small fixed multiple of $\log N$ for $\log(2R)$ shows that the typical peak still has passive order $\sigma\log N$, even with $\rho$ as large as $2$.
+
+For perspective, in the ideal seam construction with maximum cell side $b$ and achieved peak $T$, shifting the potential in each cell so its midrange is zero yields $|\theta_v|\le(b-1)T$ by the cell diameter. Thus $U=(2b-1)T$ is a sufficient bias for that particular dispatch. These sufficient bounds and the preceding necessary bounds are not asserted to match for intermediate actuator ranges.
+
+\section{Finite checks and limits of the comparison}
+A synthetic test independently encodes the optimization defining $D_S$. The primal uses edge flows and nodal potentials. For the dual, impose zero circulation on every fundamental cycle of the passive subgraph, with cycle columns in $H$. The dual maximum is $\langle u,z\rangle$ subject to $\|B^{\mathsf T}u+H\alpha\|_1\le1$ for some cycle multipliers $\alpha$. The bases were constructed independently of the primal potential formulation. For $N=4,8,12$, 16 balanced Gaussian samples at each size and four marking choices gave 192 primal--dual pairs, including repetitions for the smallest grid. The largest observed discrepancy across the implemented nodal balance, circulation and objective checks was below $9\cdot10^{-12}$. One four-by-four fully actuated example also agreed with exhaustive enumeration of $32767$ distinct cut representatives. The unactuated cases agreed with an independent grounded Laplacian calculation.
+
+At unit noise, the $12$-by-$12$ sample medians of the optimized peak were $1.806$ without controllers, $1.350$ with four-by-four cell seams, $1.215$ with two-by-two seams, and $1.199$ under unrestricted routing. These paired examples check ordering, normalization and implementations; the sizes cannot distinguish the asserted asymptotic exponents. As a deterministic check, inject a unit current at a vertex of a square ring and withdraw it at its neighbor. If one line can impose bias at most $U$, then splitting a current $x$ along the direct edge and $1-x$ along the three-edge path requires $|4x-3|\le U$ by the loop law. Therefore the optimal peak is exactly $\max\{1/2,(3-U)/4\}$, irrespective of which edge carries the bias. This already separates rating from available phase range.
+
+The proofs rely on two-dimensional area-to-perimeter geometry, equal line parameters and a Gaussian input law. The finite covariance comparison in Section~\ref{sec:finite-lower} covers uniformly nondegenerate bounded spectra; it does not establish the stationary cost exponents for general correlated weather inputs. We have no sharp asymptotic constants or optimal finite layouts. Nonlinear AC constraints, realistic tap ranges, ramp limits, topology, component failures, costs of installation, and time-coupled storage can alter the comparison. Validation against an actual system would require a specified network, operational limits, and a credible model of spatial and temporal errors. The stochastic optimal-placement converse does not apply to deciding which lines to convert \emph{after} seeing the realized injection.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra was used in the development of this research.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{KMTZ} Y.~Kanoria, A.~Montanari, D.~Tse, and B.~Zhang, \emph{Distributed storage for intermittent energy sources: control design and performance limits}, 2011. Extended version: \href{https://arxiv.org/abs/1110.4441}{arXiv:1110.4441}; conference version: 49th Annual Allerton Conference on Communication, Control, and Computing.
+\bibitem{DW} J.~Ding and M.~Wirth, \emph{Correlation length of the two-dimensional random field Ising model via greedy lattice animal}, Duke Math.~J. \textbf{172} (2023), 1781--1811. \href{https://doi.org/10.1215/00127094-2022-0077}{doi:10.1215/00127094-2022-0077}. Numbering here refers to \href{https://arxiv.org/abs/2011.08768v3}{arXiv:2011.08768v3}.
+\bibitem{FL} M.~Farivar and S.~H.~Low, \emph{Branch flow model: relaxations and convexification}, Parts I and II, IEEE Trans.~Power Syst. \textbf{28} (2013). \href{https://arxiv.org/abs/1204.4865}{arXiv:1204.4865}.
+\bibitem{SS} A.~Santos and F.~Steinke, \emph{Robust placement and control of phase-shifting transformers considering redispatch measures}, Energies \textbf{16} (2023), 4438. \href{https://doi.org/10.3390/en16114438}{doi:10.3390/en16114438}.
+\bibitem{L} T.~Leibfried et al., \emph{Operating power grids with few flow control buses}, 2015. \href{https://arxiv.org/abs/1505.05747}{arXiv:1505.05747}.
+\bibitem{NZZ} T.~Nesti, A.~Zocca, and B.~Zwart, \emph{Line failure probability bounds for power grids}, 2016. \href{https://arxiv.org/abs/1611.02338}{arXiv:1611.02338}.
+\bibitem{T} M.~Talagrand, \emph{Upper and Lower Bounds for Stochastic Processes: Modern Methods and Classical Problems}, Springer, 2014. \href{https://doi.org/10.1007/978-3-642-54075-2}{doi:10.1007/978-3-642-54075-2}.
+\end{thebibliography}
+\end{document}
+

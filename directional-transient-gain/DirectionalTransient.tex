@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\hypersetup{pdftitle={Sharp transient gain and the damping crossover in directional chains},pdfauthor={Evyavan Choudhary}}
+\title{Sharp transient gain and the damping crossover\\in directional chains}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A stable open chain with unequal left and right couplings can strongly amplify a disturbance before it decays. We obtain the exact leading worst-case Euclidean gain, peak time, and input profile for a uniform nearest-neighbor chain, including negative backward coupling. The gain is an exponential in chain length times an explicit inverse-square-root prefactor; the peak occurs at a loss-dependent speed, which generally differs from the maximum real-wavenumber group speed. As damping approaches the no-growth threshold, the boundary operator instead has a nontrivial limit on a scale of order the square root of chain length. In this regime an explicit Gaussian Hankel operator determines the normalized peak, and its maximizing time is earlier than the centered traversal time on that scale. We also obtain the gain on either side of this crossover.
+\end{abstract}
+
+\section{The chain and its peak}
+
+Put $S_ne_j=e_{j+1}$ for $1\le j<n$ and $S_ne_n=0$. For $p>|q|$ and $p,q,d$ real, consider
+\[
+ A_n=pS_n+qS_n^*-dI,\qquad
+ G_n=\max_{t\ge0}\|e^{tA_n}\|_2 .
+\]
+The norm is the induced Euclidean norm on the full state, not one fixed input or readout. Set $d_c=p+q>0$. At each finite $n$, $G_n=1$ when $d\ge d_c\cos(\pi/(n+1))$: the Hermitian part is negative semidefinite, so the norm cannot grow. If the reverse strict inequality holds, some initial state grows at small time by differentiation of its squared norm. We work below the limiting threshold $d_c$ but in a stable regime:
+\begin{equation}
+       2\sqrt{\max(pq,0)}<d<d_c .
+ \label{eq:regime}
+\end{equation}
+The chain is Hurwitz: for $q\ne0$ its eigenvalues are $-d+2\sqrt{pq}\cos(\pi j/(n+1))$, $1\le j\le n$, with an imaginary square root when $pq<0$; for $q=0$ all are $-d$. Thus the maximum defining $G_n$ exists.
+
+Use the parameters
+\begin{equation}
+ v=\sqrt{d^2-4pq},\qquad a=(d+v)/2,\qquad b=(d-v)/2,\qquad
+ R=p/a,\qquad \rho=b/a,\qquad T_n=(n-1)/v .
+ \label{eq:params}
+\end{equation}
+Here $R>1$, $a>|b|$, $a+b=d$, $a-b=v$, and $ab=pq$. The inequality $a<p$ follows by comparing $a+pq/a$ with $p+q$ on its increasing positive branch. When $d$ varies with $n$, put a subscript $n$ on these parameters except for the already indexed $T_n$.
+
+\begin{theorem}[Fixed damping]\label{thm:fixed}
+In \eqref{eq:regime}, with $p,q,d$ fixed and $w_j=R^{-j}(1-\rho^{j+1})$ for $j\in\N$,
+\begin{equation}
+ G_n=(1+o(1))\,\frac{R^{n-1}}{\sqrt n}\,
+       \sqrt{\frac{v}{2\pi d}}\sum_{j=0}^\infty w_j^2 .
+ \label{eq:gain}
+\end{equation}
+Every maximizing time equals $T_n+o(\sqrt n)$. More precisely, reverse the output coordinates, keep the input order, and extend the resulting matrix by zero on $\ell^2(\N)$. At time $T_n+u\sqrt n$, the matrix scaled by $\sqrt n\,R^{-(n-1)}$ converges in Hilbert--Schmidt norm, locally uniformly in $u$, to
+\begin{equation}
+       \sqrt{\frac{v}{2\pi d}}\,
+          e^{-v^3u^2/(2d)}\,w\otimes w .
+ \label{eq:rank}
+\end{equation}
+In particular maximizing unit inputs, up to a scalar of modulus one, approach $w/\|w\|_2$ at the upstream end.
+\end{theorem}
+
+\begin{theorem}[Approaching the damping threshold]\label{thm:cross}
+Let $p,q$ be fixed, let $d_n$ satisfy \eqref{eq:regime} and tend to $d_c$, and put $h_n=\log R_n$, $v_0=p-q$. Then:
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item If $\sqrt n\,h_n\to0$, then $G_n=(1+o(1))R_n^{n-1}$.
+\item If $\sqrt n\,h_n\to\gamma\in(0,\infty)$, then $G_n/R_n^{n-1}\to M(\gamma)$, where
+\begin{align}
+ M(\gamma)&=\max_{u\in\R}\|K_{\gamma,u}\|_{\op},\label{eq:M}\\
+ K_{\gamma,u}(x,y)&=\sqrt{\frac{v_0}{2\pi d_c}}\,
+      \exp\left[-\gamma(x+y)-\frac{v_0}{2d_c}(x+y+v_0u)^2\right],
+      \quad x,y>0 .\label{eq:kernel}
+\end{align}
+The operator acts on $L^2(0,\infty)$. Its maximum lies strictly between zero and one. The maximizing $u_\gamma$ in \eqref{eq:M} is unique and negative, and every finite-chain maximizing time satisfies $t_n^*=T_n+u_\gamma\sqrt n+o(\sqrt n)$.
+\item If $\sqrt n\,h_n\to\infty$, then
+\[
+ G_n=(1+o(1))\,\frac{R_n^{n-1}}{2h_n\sqrt n}
+                    \sqrt{\frac{v_0}{2\pi d_c}},
+ \qquad t_n^*=T_n+o(\sqrt n).
+\]
+\end{itemize}
+Moreover $M(\gamma)\to1$ as $\gamma\downarrow0$ and
+$M(\gamma)\sim (2\gamma)^{-1}\sqrt{v_0/(2\pi d_c)}$ as $\gamma\to\infty$.
+\end{theorem}
+
+Since $h_n=(d_c-d_n)/v_0+O((d_c-d_n)^2)$, the crossover corresponds to a damping deficit of order $n^{-1/2}$. In the weak-deficit regime the theorem allows $n(d_c-d_n)$ to be large; in particular if $n(d_c-d_n)\to c\ge0$, the gain tends to $\exp(c/v_0)$. The profile in \eqref{eq:kernel} is not rank one: the Gaussian cross term depends on $xy$. An exact norm calculation cannot in general be replaced by reading one end-to-end entry.
+
+\paragraph{Prior results.}
+B\"ottcher's Toeplitz analysis \cite{Boettcher}, especially Section~9, establishes linear transient length scales for broad classes. His Example~9.2 treats this same $q>0$ chain up to reversal and rescaling, with finite-size gain plots and upper bounds. Greenbaum \cite{Greenbaum} gives exponential lower bounds for a scaled Jordan block in the $q=0$ setting. Exponential amplification and its direction are not new. Midya \cite{Midya} studies a model unitarily equivalent to our $q<0$ chain, gives the finite-chain numerical ordinate, Kreiss estimates, and a singular-vector recipe, and estimates the peak time by real-wavenumber group velocity. We identify exact large-chain asymptotics, including the prefactor, limiting profiles, damping-dependent speed and $\sqrt n$ transition. The underlying use of symmetric interval images or Toeplitz--Hankel formulas for entries is classical \cite{Dowker,Strang,Tatari}. G\'omez-Le\'on et al.\ \cite[Section~IV B]{Gomez} obtain a semi-infinite Bessel response for a specified end-site input in a related coherent chain. The issue here is control at moving times and convergence of the optimized finite-chain operator norm. Ye et al.\ \cite{Ye} observe transient growth of a pulse-driven aggregate voltage envelope in a unilateral circuit cascade, a different observable from the full-state initial-condition gain.
+
+\section{Tilting and the signed lattice kernel}
+
+Let $D=\operatorname{diag}(R^j)_{j=1}^n$ and $B=D^{-1}A_nD=a S_n+b S_n^*-dI$. Its Hermitian part is $d(S_n+S_n^*)/2-dI$, so $\|e^{tB}\|_2\le1$. This remains true when $b<0$. Writing $E_{ij}(t)=(e^{tB})_{ij}$ gives the exact entry relation
+\begin{equation}
+        R^{-(n-1)}(e^{tA_n})_{n-\ell,1+j}
+                  =R^{-\ell-j}E_{n-\ell,1+j}(t)
+                  \quad (0\le\ell,j<n).
+ \label{eq:corner}
+\end{equation}
+We also have $G_n\le R^{n-1}$ from $\|D\|_2\|D^{-1}\|_2=R^{n-1}$.
+
+The bilateral kernel for $B$ is the Laurent coefficient
+\[
+ f_t(m)=[z^m]\exp\{t(az+bz^{-1}-d)\}
+       =\frac1{2\pi}\int_{-\pi}^{\pi}
+         e^{td(\cos\theta-1)+itv\sin\theta-im\theta}\dd\theta .
+\]
+The following bounds hold uniformly for the fixed parameters or when $d=d_n$ tends to $d_c$. In both cases $d$ and $v$ are bounded above and away from zero and $|\rho|$ is bounded strictly below one.
+\begin{lemma}\label{lem:Fourier}
+For $t>0$ and $m\in\mathbb Z$, with fixed positive constants $C,c$,
+\begin{equation}
+ |f_t(m)|\le \frac{C}{\sqrt{1+t}}\,
+         \exp\!\left[-c\min\left\{\frac{(m-vt)^2}{t},|m-vt|\right\}\right].
+ \label{eq:tail}
+\end{equation}
+As $t\to\infty$ one has uniformly in $m$
+\begin{equation}
+ \sqrt{t}\,f_t(m)
+     =\frac{1}{\sqrt{2\pi d}}\,
+            \exp\!\left[-\frac{(m-vt)^2}{2dt}\right]+o(1),
+ \label{eq:local}
+\end{equation}
+also uniformly over the parameter sequences just described.
+\end{lemma}
+
+\begin{proof}
+On a circle $|z|=e^s$ with $|s|$ small, the real part of $az+b/z$ is
+$d_s\cos\theta$, where $d_s=ae^s+be^{-s}\ge d/2$ and
+$d_s=d+vs+O(s^2)$. The absolute integral is bounded by
+$C(1+t)^{-1/2}\exp(t(d_s-d)-ms)$ since $\cos\theta-1\le-c_0\theta^2$ on $[-\pi,\pi]$. Choose the sign of $s$ as that of $m-vt$ and its magnitude as a sufficiently small constant times $\min\{1,|m-vt|/t\}$. This gives \eqref{eq:tail}. For \eqref{eq:local}, put $\theta=\xi/\sqrt t$ and factor out $\exp(-i(m-vt)\xi/\sqrt t)$. The remaining integrand, extended by zero, differs from $\exp(-d\xi^2/2)$ in $L^1(\R)$ by $o(1)$ using uniform Taylor expansion on compact $\xi$-sets and the Gaussian majorant from the cosine bound. Fourier integration gives the result uniformly in the frequency $(m-vt)/\sqrt t$.
+\end{proof}
+
+For $b\ne0$ the interval kernel can be written using a symmetric gauge. Put $N=n+1$, $\zeta=\sqrt{ab}$, and let
+$g_t(m)=[z^m]\exp(t(\zeta(z+z^{-1})-d))$, so $g_t(-m)=g_t(m)$ and $f_t(m)=(a/\zeta)^m g_t(m)$. For $i,j\in\{1,\ldots,n\}$ the finite kernel is
+\begin{equation}
+ E_{ij}(t)=(a/\zeta)^{i-j}
+       \sum_{k\in\mathbb Z}
+          \big[g_t(i-j+2kN)-g_t(i+j+2kN)\big] .
+ \label{eq:images}
+\end{equation}
+Indeed the sum solves the symmetric nearest-neighbor evolution with zero boundary values at $i=0,N$, by parity and reindexing, and is $\delta_{ij}$ at $t=0$. The sums converge locally uniformly in time together with their derivatives by Laurent coefficient bounds on fixed circles outside and inside the unit circle. Diagonal similarity gives \eqref{eq:images}; if $b<0$ the complex gauge is just an algebraic device and the original kernel is real.
+
+For $m=i-j\ge0$, a term with absolute image index $M$ has weight $\rho^{(M-m)/2}$ when expressed using $f_t(M)$. All such $M$ are at least $m$ and the exponent is a nonnegative integer. The four closest-image terms are, for $i=n-\ell$ and column $1+j$,
+\begin{align}
+ E_{n-\ell,1+j}
+ ={}& f_t(m)-\rho^{j+1}f_t(m+2(j+1))
+        -\rho^{\ell+1}f_t(m+2(\ell+1))\nonumber\\
+    &+\rho^{j+\ell+2}f_t(m+2(j+\ell+2))+\mathcal E(t),
+ \label{eq:four}
+\end{align}
+where $m=n-1-\ell-j$. The other indices have $M\ge m+2N$ and form two-sided sequences increasing by $2N$. Consequently $|\mathcal E(t)|\le C|\rho|^N/\sqrt{1+t}$. If $b=0$, use the direct forward kernel $E_{ij}=f_t(i-j)$, zero for $i<j$, with all image corrections omitted; \eqref{eq:four} applies with $\rho=0$ on the indicated half.
+
+Two consequences will provide spatial and temporal control. First, if $\ell+j\le(n-1)/2$, then $m\ge(n-1)/2$ and
+\begin{equation}
+       \sqrt n\,|E_{n-\ell,1+j}(t)|\le C \quad\text{for every }t\ge0.
+ \label{eq:uniform}
+\end{equation}
+For $t$ at least a small constant times $n$, sum the $C/\sqrt{1+t}$ bound with the geometric image weights. At smaller times use the fixed positive circle tilt in Lemma~\ref{lem:Fourier}, with $M\ge m$, giving exponential decay in $n$ for every image. The endpoint $t=0$ is immediate. On the remaining indices use $|E_{ij}(t)|\le1$. Second, if $\ell+j=O(\sqrt n)$ and $(t-T_n)/\sqrt n$ escapes every bounded interval, then $\sqrt n\,E_{n-\ell,1+j}(t)\to0$. For $t/n\to\infty$ this follows from the prefactor bound, and for $t$ sufficiently small relative to $n$ from the contour tilt. For $t/n$ bounded above and away from zero, each of the four indices in \eqref{eq:four} equals $n+O(\sqrt n)$, and $|M-vt|/\sqrt t\to\infty$; apply \eqref{eq:local} or \eqref{eq:tail}. The remaining images are negligible. These statements hold along arbitrary subsequences of times, including when the parameters depend on $n$.
+
+\section{Norm limits and their optimization}
+
+For fixed $\ell,j$ and $t=T_n+u\sqrt n$, each of the four leading images has $(M-vt)/\sqrt t\to-v^{3/2}u$. Summing their weights in \eqref{eq:four} gives $(1-\rho^{\ell+1})(1-\rho^{j+1})$ and proves entrywise convergence to \eqref{eq:rank} after \eqref{eq:corner}. By \eqref{eq:uniform} the entries on $\ell+j\le(n-1)/2$ are dominated by $CR^{-\ell-j}$. On the other half a common square-summable majorant is $CR^{-(\ell+j)/2}$, since $\sqrt n\,R^{-(\ell+j)/2}$ is bounded there. It follows that convergence is in Hilbert--Schmidt norm, and the preceding off-window estimate with the same majorant makes the scaled norm vanish along any escaping sequence of times. The same dominated convergence applies if $u$ varies along a converging sequence, giving uniformity on compact sets. The limiting norm is $\sqrt{v/(2\pi d)}e^{-v^3u^2/(2d)}\|w\|_2^2$, with unique maximum at $u=0$. This gives \eqref{eq:gain} and the asserted peak time. The norm convergence to a nonzero rank-one operator also forces asymptotically maximizing inputs into the span of $w$, proving the profile claim.
+
+Now let $d=d_n\to d_c$ and let $\sqrt n h_n\to\gamma\in(0,\infty)$. Embed the scaled, row-reversed matrix from \eqref{eq:corner} in $L^2(0,\infty)$ by mapping coordinate $\ell$ to the $L^2$-normalized indicator of the $\ell$th interval of width $\delta_n=n^{-1/2}$ starting at zero. Its integral kernel on that cell pair is
+\[
+       \sqrt n\,e^{-h_n(\ell+j)} E_{n-\ell,1+j}(t).
+\]
+It is zero outside the union of cells. For $x,y>0$ fixed the offsets satisfy $\ell/\sqrt n\to x$, $j/\sqrt n\to y$; in \eqref{eq:four} all reflected terms vanish after multiplying by $\sqrt n$, as $|\rho_n|$ is bounded strictly below one and $\ell,j\to\infty$. The direct index obeys $(m-v_n t)/\sqrt t\to -\sqrt{v_0}(x+y+v_0u)$ at $t=T_n+u\sqrt n$. Thus \eqref{eq:local} gives exactly \eqref{eq:kernel}. In the first half of \eqref{eq:uniform}, the scaled kernel is dominated by $Ce^{-c(x+y)}$ for some $c>0$. In the other half one may absorb $\sqrt n$ into $e^{-h_n(\ell+j)/2}$ since $\sqrt n e^{-h_n(n-1)/4}$ stays bounded. This gives the same type of majorant everywhere and at all times. Dominated convergence gives uniform Hilbert--Schmidt convergence on compact $u$-sets; the off-window estimate and the same majorant make the scaled norm tend to zero along escaping times. Hence optimization gives exactly \eqref{eq:M} and the stated restriction on maximizing time limit points.
+
+The case $\sqrt n h_n\to\infty$, $h_n\to0$ uses the same cell embedding with $\delta_n=h_n$, now multiplying the scaled matrix by $\sqrt n h_n$. The cell kernel is again $\sqrt n e^{-h_n(\ell+j)}E_{n-\ell,1+j}$. For fixed $x,y>0$, the offsets are $O(1/h_n)=o(\sqrt n)$ and tend to infinity. So the image corrections vanish, and \eqref{eq:local} gives the rank-one limit
+\[
+       \sqrt{\frac{v_0}{2\pi d_c}}
+              e^{-v_0^3u^2/(2d_c)} e^{-x}e^{-y}.
+\]
+The same exponential domination and off-window estimates apply, since $nh_n/\sqrt n\to\infty$. The norm of the displayed limit is its scalar prefactor times $\int_0^\infty e^{-2x}\dd x=1/2$, with unique maximizing $u=0$. This proves the third part of Theorem~\ref{thm:cross}.
+
+For $\sqrt n h_n\to0$, choose widths $w_n$ satisfying
+$\sqrt n\ll w_n\ll\min(n,h_n^{-1})$. Let $\phi$ be smooth, supported in $(-1,1)$ and normalized in $L^2(\R)$. At site $j$ put
+\[
+    z_j(t)=w_n^{-1/2}\phi((j-c(t))/w_n),\qquad
+    c(t)=1+2w_n+v_n t ,
+\]
+and stop when $c(t)=n-2w_n$. This packet stays away from the ends and has Euclidean norm $1+o(1)$ uniformly by Riemann sums. Taylor expansion at each site gives $\|\dot z-Bz\|_2=O(w_n^{-2})$: the constant term cancels since $a_n+b_n=d_n$, and the first difference matches transport at speed $v_n$. Contractivity and Duhamel's formula give $\|e^{tB}z(0)-z(t)\|_2=O(n/w_n^2)=o(1)$ on this interval. At the final time, project onto the packet's support and then undo the diagonal similarity. The projected norm before undoing is $1-o(1)$. Over the final support the smallest $D$ diagonal is at least $R_n^{n-3w_n-1}$, and the initial support has largest diagonal at most $R_n^{1+3w_n+1}$. Taking the initial state $Dz(0)$ therefore gives gain at least $(1-o(1))R_n^{n-1-O(w_n)}=(1-o(1))R_n^{n-1}$. Together with the similarity upper bound this gives the first regime. It does not assert peak-time localization when the gain can even equal one at finite $n$.
+
+Finally, $K_{\gamma,u}$ is compact, with continuous norm tending to zero as $|u|\to\infty$ by its exponential majorant. Its norm is strictly less than one: the unweighted Gaussian Hankel operator is a compression of a Gaussian convolution composed with a reflection and translation on $L^2(\R)$, of norm at most one, and multiplication by $e^{-\gamma x}$ on each side strictly decreases the norm of any nonzero input. Compactness gives attainment at some input, so the inequality is strict also for the norm. A nonnegative test vector attains the norm as a quadratic form: for a self-adjoint integral operator with positive kernel, replacing any vector by its absolute value can only increase the absolute quadratic form. At $u=0$ the derivative of that maximizing quadratic form with respect to $u$ is strictly negative, as the kernel derivative is $-v_0^2(x+y)K_{\gamma,0}/d_c$. The derivative can be passed under the integral by exponential domination. For $u\ge0$ the kernel is pointwise no larger than at zero. Thus $M(\gamma)$ is positive and strictly below one, and every maximizing $u$ is negative.
+
+To see uniqueness, write $K=K_{\gamma,u}$. For $m\ge1$, the trace $\operatorname{tr}(K^{2m})=\|K^m\|_{\HS}^2$ is the integral on $(0,\infty)^{2m}$ of $\prod_{j=1}^{2m}K(x_j,x_{j+1})$, where $x_{2m+1}=x_1$. This follows from kernel composition and Tonelli's theorem. The integrand is jointly log-concave in $u$ and all $x_j$: its logarithm is a linear term minus a sum of squares of affine forms. Pr\'ekopa's marginal theorem \cite[Theorem~6]{Prekopa} shows that the trace is log-concave in $u$. Taking the $2m$-th root and letting $m\to\infty$ shows that $\|K_{\gamma,u}\|_{\op}$ is log-concave. This norm is also real analytic in $u$. In fact the strictly positive kernel makes the top eigenvalue simple and positive: a real eigenvector of maximum absolute eigenvalue that changes sign would yield a strictly larger absolute Rayleigh quotient after taking its absolute value. An eigenvector of one sign has positive eigenvalue and can be chosen strictly positive almost everywhere, so a second independent top eigenvector (orthogonal to it) is impossible. The kernels are locally analytic in complex $u$ in Hilbert--Schmidt norm, by the exponential majorant on compact complex parameter sets. The rank-one spectral projection obtained by a small resolvent contour about the top eigenvalue is therefore locally analytic, as is that eigenvalue. A positive analytic log-concave function tending to zero at both infinities cannot have two distinct maxima: then it would be constant on their interval and hence everywhere. The time convergence follows from the preceding compactness of scaled maximizing times.
+
+For $\gamma\to\infty$ the pointwise majorant
+$\sqrt{v_0/(2\pi d_c)}e^{-\gamma(x+y)}$ gives the claimed upper asymptotic, and scaling $x,y$ by $1/\gamma$ at $u=0$ gives a matching rank-one limit. For $\gamma\downarrow0$, take $u=-2L/v_0$ and a normalized constant test on $[L-w,L+w]$ with $1\ll w\ll L\ll1/\gamma$. The weights tend uniformly to one there, and its unweighted Gaussian quadratic form tends to one, since the sum of the two centered uniform coordinates gives the triangular integral weight $(1-|s|/(2w))_+$ against the normalized Gaussian. This proves the last assertion of Theorem~\ref{thm:cross}.
+
+\section{Interpretation for directional arrays}
+
+Midya's optical model \cite[Sections~II and V]{Midya} has opposite hopping magnitudes $e^g,e^{-g}$ and loss $\gamma_{\rm opt}$ in hopping units. After orienting the forward shift towards the stronger link and applying a unitary site-phase change with successive factors $-i$, its generator is $pS_n+qS_n^*-dI$ with $p=e^g$, $q=-e^{-g}$ and $d=\gamma_{\rm opt}$. In this case the exact fixed-loss speed in \eqref{eq:params} is $\sqrt{\gamma_{\rm opt}^2+4}$. It agrees with the maximum real-wavenumber group speed $2\cosh g$ at the limiting no-growth threshold $\gamma_{\rm opt}=2\sinh g$, but is strictly smaller at fixed $0<\gamma_{\rm opt}<2\sinh g$. This is a distinction between an optimized full-chain transient and a real-wavenumber wave-packet estimate, not a statement about the speed of every disturbance.
+
+As a control, a strictly one-way chain has $q=0$, $v=d$, $\rho=0$, and \eqref{eq:gain} gives
+\[
+       G_n\sim \frac{(p/d)^{n-1}}{(1-(d/p)^2)\sqrt{2\pi n}},
+       \qquad t_n^*=(n-1)/d+o(\sqrt n).
+\]
+The factor $1/(1-(d/p)^2)$ distinguishes the full-state gain from the opposite-end entry at the centered time, whose prefactor is obtained by Stirling's formula. All gains above are amplitude ratios in the chosen linear state convention. Squaring gives a power or energy ratio only with an appropriate equal-energy normalization. The calculation is for a uniform ideal open-chain initial-value problem, not a driven transfer-function maximum, noise sensitivity, a passive energy gain, or a prediction of hardware saturation or circuit performance.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Boettcher} A. B\"ottcher, Transient behavior of powers and exponentials of large Toeplitz matrices, \emph{Electron. Trans. Numer. Anal.} 18 (2004), 1--41. \href{https://etna.ricam.oeaw.ac.at/vol.18.2004/pp1-41.dir/pp1-41.pdf}{Full text}.
+\bibitem{Greenbaum} A. Greenbaum, Some theoretical results derived from polynomial numerical hulls of Jordan blocks, \emph{Electron. Trans. Numer. Anal.} 18 (2004), 81--90. \href{https://sites.math.washington.edu/~greenbau/PREPRINTS/misc.pdf}{Author manuscript}.
+\bibitem{Midya} B. Midya, Topological directed amplification, \emph{Phys. Rev. A} 106 (2022), 053513. \href{https://doi.org/10.1103/PhysRevA.106.053513}{doi:10.1103/PhysRevA.106.053513}.
+\bibitem{Dowker} J. S. Dowker, Heat-kernels on the discrete circle and interval, \href{https://arxiv.org/abs/1207.2096}{arXiv:1207.2096} (2012).
+\bibitem{Strang} G. Strang and S. MacNamara, Functions of difference matrices are Toeplitz plus Hankel, \emph{SIAM Rev.} 56 (2014), 525--546. \href{https://doi.org/10.1137/120897572}{doi:10.1137/120897572}.
+\bibitem{Tatari} M. Tatari and M. Hamadi, Computing the exponential of tridiagonal Toeplitz matrices with applications to the numerical solution of the heat equation, \emph{Electron. Trans. Numer. Anal.} 65 (2026), 479--499. \href{https://doi.org/10.1553/etna_vol65s479}{doi:10.1553/etna\_vol65s479}.
+\bibitem{Gomez} \'A. G\'omez-Le\'on, T. Ramos, D. Porras and A. Gonz\'alez-Tudela, Decimation technique for open quantum systems: a case study with driven-dissipative bosonic chains, \emph{Phys. Rev. A} 105 (2022), 052223. \href{https://doi.org/10.1103/PhysRevA.105.052223}{doi:10.1103/PhysRevA.105.052223}.
+\bibitem{Prekopa} A. Pr\'ekopa, On logarithmic concave measures and functions, \emph{Acta Sci. Math.} 34 (1973), 335--343. \href{https://acta.bibl.u-szeged.hu/14411/}{Full text}.
+\bibitem{Ye} L. Ye, M. Ye, X. Chen, G. Lin and X. Lin, Time-domain transient growth in non-Hermitian cascaded $LC$ circuits, \emph{Phys. Rev. E} 114 (2026), 044210. \href{https://doi.org/10.1103/g48r-vzs5}{doi:10.1103/g48r-vzs5}.
+\end{thebibliography}
+\end{document}

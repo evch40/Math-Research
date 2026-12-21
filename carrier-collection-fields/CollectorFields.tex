@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Optimal bias fields for collection before recombination},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\,d}
+\newcommand{\bb}{b_*}
+\newcommand{\FF}{F_*}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{\vspace{-1.2em}Optimal bias fields for collection before recombination\\in a one-dimensional semiconductor model}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle\vspace{-1.5em}
+\begin{abstract}
+We maximize the worst-position probability that a diffusing carrier reaches a collector before bulk recombination, under fixed voltage drop and a pointwise field cap. In a one-dimensional slab with a reflecting back surface and ideal collector, the unique optimal field is constant on a central interval and zero on both outer margins. An explicit formula gives the interval, its field strength, and the collection probability. The smallest performance loss at prescribed small field \(L^1\) error is quadratic in the strictly saturated regime and cubic at the saturation boundary. On the unsaturated plateau a fixed \(L^1\) error can instead have vanishing loss, although every regime has quantitative stability in cumulative potential. The proof combines a positive Volterra expansion with a forward--reverse transfer identity. We also give the mean-passage limit and an exact shifted design for a range of finite collection velocities.
+\end{abstract}
+
+\section{Model}
+Let \(L>0\) be the thickness of a one-dimensional slab, with a reflecting back at \(0\) and a collecting surface at \(L\). A carrier has constant diffusivity \(D>0\), collection-directed drift \(v(x)\ge0\), and an independent exponentially distributed recombination time of mean \(\tau>0\). Let \(T_L\) be its first hitting time of \(L\) before introducing recombination. The collection probability is \(u_b(x)=\mathbb E_x[e^{-T_L/\tau}]\), with the convention \(e^{-\infty}=0\). The backward equation is
+\begin{equation}\label{eq:bvp}
+ u_b''+b(x)u_b'-k^2 u_b=0,\qquad
+ u_b'(0)=0,\quad u_b(L)=1,\qquad
+ b(x)=v(x)/D,\quad k=(D\tau)^{-1/2}.
+\end{equation}
+The model may also be defined directly by this boundary-value problem. Its probabilistic interpretation follows from the backward formula (or It\^o's formula with the reflecting local-time contribution canceled by \(u_b'(0)=0\)). Let
+\begin{equation}\label{eq:admiss}
+ \mathcal A_B=\{\,b\in L^\infty(0,L):0\le b\le B\text{ a.e.},\quad
+                          \textstyle\int_0^L b(x)\dd x=M\,\},
+ \qquad 0<M<BL .
+\end{equation}
+In an imposed low-field, single-carrier model, \(v=\mu E_\to\) with constant positive mobility \(\mu\). If \(E_x\) is the physical field component toward the collector, then \(E_\to=E_x\) for holes and \(E_\to=-E_x\) for electrons. Thus \(B=\mu E_{\max}/D\), \(M=\mu\Delta V/D\), and the field integral \(\Delta V=\int E_\to\) is the magnitude of the electrostatic drop between surfaces. The coefficients \(b,k,B\) have units of inverse length and \(M\) is dimensionless. We do not solve the Poisson equation for a realizable field, assume mobility saturation or junction effects, or equate worst-position collection to an absorption-weighted quantum efficiency.
+
+Let \(f_b\) satisfy the same homogeneous equation as \(u_b\) with \(f_b(0)=1\), \(f_b'(0)=0\), and put \(F(b)=f_b(L)\). A positive Volterra formula below shows \(f_b>0\), \(f_b'(x)>0\) for \(x>0\). Therefore \(u_b=f_b/F(b)\) and the worst starting position is the back surface. The optimization is exactly minimization of \(F\) over \(\mathcal A_B\).
+
+\paragraph{Related work.}
+Donolato and Misiakos--Lindholm~\cite{don85,mis,don89} established semiconductor collection reciprocity, including drift and the associated collection-probability boundary equations. Bal and Chou~\cite[Eqs.~(4)--(5)]{bc} used the reflecting--absorbing Laplace-transform equation in an inverse problem. Fok~\cite[Eqs.~(10)--(12), Cor.~1 and the ensuing remark]{fok} proved reflecting-end invariance under spatial reflection of the drift profile in the small-drift setting. Grebenkov and Rupprecht~\cite[Eqs.~(9)--(11)]{gr} formulate survival to arrival for exponential killing as this Laplace transform. Palyulin and Metzler~\cite{pm} optimized a piecewise linear potential family for mean first passage, allowing a barrier. Under bounded potential values, Chupeau et al.~\cite[Constraint A, Eqs.~(1)--(3)]{chu} proved an optimal flat--ramp--flat potential for the mean hitting time; its monotone solution is also the uncapped zero-killing limit here. Our objective is instead collection at a fixed positive recombination rate, with both fixed drop and a drift cap. The results give a finite-lifetime design and quantitative stability with respect to changes of the field.
+
+\section{Exact design and collection probability}
+Let \(a_s\) be the unique solution in \((0,L/2)\) of
+\begin{equation}\label{eq:as}
+ M=(L-2a_s)c_s,\qquad c_s=\frac{2k}{\sinh(2ka_s)} .
+\end{equation}
+The right-hand side as a function of \(a_s\) decreases continuously from infinity to zero. In particular \(c_s>M/L\). Define \(B_c=c_s\).
+
+\begin{theorem}\label{thm:main}
+For every \(k>0\) and \(B>M/L\) the unique maximizer, up to equality almost everywhere, of \(\min_x u_b(x)\) is
+\begin{equation}\label{eq:opt}
+ \bb(x)=c\,\mathbf 1_{(a,L-a)}(x),\qquad
+ (a,c)=
+ \begin{cases}
+  (a_s,c_s), & B\ge B_c,\\[2pt]
+  ((L-M/B)/2,B), & B<B_c .
+ \end{cases}
+\end{equation}
+Put \(\ell=L-2a\), \(\omega=(k^2+c^2/4)^{1/2}\). The maximal worst-position collection probability is \(1/\FF\), where
+\begin{equation}\label{eq:Fexact}
+ \FF=e^{-c\ell/2}\left[
+   \cosh(2ka)\cosh(\omega\ell)
+    +\left(\frac c2+k\sinh(2ka)\right)\frac{\sinh(\omega\ell)}{\omega}\right].
+\end{equation}
+When \(B\ge B_c\) this reduces to
+\begin{equation}\label{eq:Fflat}
+ \FF=\cosh(2ka)\exp\!\big(k\tanh(ka)\ell\big).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write \(P_b(x)=\int_0^x b\). Integrating the equation for \(f_b'\), then for \(f_b\), gives
+\begin{equation}\label{eq:volterra}
+ f_b(x)=1+k^2\int_{0<y<z<x} e^{-[P_b(z)-P_b(y)]}f_b(y)\dd y\dd z .
+\end{equation}
+Iteration gives an absolutely convergent sum of positive terms on ordered simplices:
+\begin{equation}\label{eq:series}
+ F(b)=1+\sum_{n\ge1} k^{2n}
+   \int_{0<x_1<\cdots<x_{2n}<L}
+       \exp\!\left(-\sum_{j=1}^n [P_b(x_{2j})-P_b(x_{2j-1})]\right)
+       \dd x_1\cdots\dd x_{2n}.
+\end{equation}
+For \(b\in\mathcal A_B\), disjointness of the integration intervals puts every exponential between \(e^{-M}\) and \(1\); factorial simplex volume justifies convergence and differentiation along feasible lines. This also gives \(1\le F(b)\le\cosh(kL)\). Strict increase of \(f_b\) follows from the positive integral for \(f_b'\) obtained in deriving \eqref{eq:volterra}. The functional \(F\) is strictly convex: each summand is convex in \(b\), and if two profiles differ on a set of positive measure their primitive difference is nonconstant, so its increments are nonzero on a set of pairs of positive measure in the term \(n=1\).
+
+For its first variation, use the state \((f_b,f_b'/k)^T\), with symmetric generator
+\[
+ A_b(x)=\begin{pmatrix}0&k\\ k&-b(x)\end{pmatrix}.
+\]
+Transposing transfer over an interval is equivalent to reversing the profile on it, by the ordered product identity (or the fundamental-matrix equation). Let \(f_{\mathrm{rev}}\) use the profile \(b(L-x)\) with the same initial data. At every \(x\) the transfer factorization gives
+\[
+ F(b)= f_b(x) f_{\mathrm{rev}}(L-x)
+                   +\frac{f_b'(x) f_{\mathrm{rev}}'(L-x)}{k^2}.
+\]
+Duhamel differentiation of the lower-right entry \(-b\) gives
+\begin{equation}\label{eq:grad}
+ DF_b[h]=-F(b)\int_0^L \Pi_b(x)h(x)\dd x,\quad
+ \Pi_b(x)=\frac{r_b(x)r_{\mathrm{rev}}(L-x)}
+                {k^2+r_b(x)r_{\mathrm{rev}}(L-x)},\qquad r_b=f_b'/f_b.
+\end{equation}
+This also exhibits reversal invariance of \(F\). Here \(r_b(0)=0\) and \(r_b'=k^2-r_b^2-br_b\).
+
+For the symmetric candidate \eqref{eq:opt}, \(r=r_{\bb}\) first grows from zero to \(r_a=k\tanh(ka)\). The drift value which makes \(r_a\) the middle equilibrium is
+\(g(r_a)=k^2/r_a-r_a=2k/\sinh(2ka)\). In the unsaturated case it is precisely \(c_s\), giving a constant \(r\) in the center. In the strictly saturated case \(a<a_s\), so \(B<c_s<g(r_a)\) and \(r\) increases through the center. At equality \(B=B_c\) it is constant there. The last field-free interval also has increasing \(r\), since throughout \(0<r<k\).
+
+Put \(g(r)=k^2/r-r\) for \(r>0\). On the interior, the logarithmic derivative of \(r(x)r(L-x)\) in the symmetric candidate is
+\begin{equation}\label{eq:prod}
+ \frac{\dd}{\dd x}\log[r(x)r(L-x)]=g(r(x))-g(r(L-x)),
+\end{equation}
+as the two occurrences of \(b\) cancel. Since \(g\) is strictly decreasing and \(r\) nondecreasing, \(\Pi_{\bb}\) rises to the midpoint and falls symmetrically; it is flat in the central interval if \(r\) is constant there. With \(q_*=\Pi_{\bb}(a)\), the product
+\((q_*-\Pi_{\bb})(b-\bb)\) is nonnegative for every feasible \(b\): outside the central interval \(\bb=0\), and inside it either \(\bb=B\) or \(\Pi_{\bb}=q_*\). By the mass constraint, \eqref{eq:grad} now gives the minimizing first-variation inequality for the convex functional \(F\). Its strict convexity proves uniqueness.
+
+Finally, the transfer of the constant middle field is
+\(e^{-c\ell/2}[\cosh(\omega\ell)I+\sinh(\omega\ell)(A_c+cI/2)/\omega]\).
+Apply this between two field-free transfers of length \(a\) to obtain \eqref{eq:Fexact}. If \(r\) is constant inside, the state is multiplied by \(e^{r_a\ell}\) there; the two field-free transfers and the resulting state give \eqref{eq:Fflat}.
+\end{proof}
+
+\section{Sharp stability and the saturation boundary}
+For fixed \(L,k,M,B\) and \(b\in\mathcal A_B\), write
+\[
+ d_b=\norm{b-\bb}_{L^1(0,L)},\quad H_b(x)=\int_0^x (b-\bb)(t)\dd t,\quad
+ \bar H_b=L^{-1}\int_0^L H_b ,\quad
+ A_b^*=\int_0^L(q_*-\Pi_{\bb})(b-\bb)\dd x.
+\]
+The latter is nonnegative. The collection deficit is
+\(\Delta_b=\min_x u_{\bb}(x)-\min_x u_b(x)=1/\FF-1/F(b)\).
+For positive quantities \(X,Y\), write \(X\asymp Y\) when their ratio is bounded above and away from zero by fixed constants (allowing the common value zero).
+
+\begin{theorem}\label{thm:stab}
+For all feasible \(b\),
+\begin{equation}\label{eq:stab}
+ \Delta_b\asymp A_b^*+\norm{H_b-\bar H_b}_{L^2(0,L)}^2 .
+\end{equation}
+For \(B<B_c\) the infimum of \(\Delta_b\) at \(d_b=\delta\) is of order \(\delta^2\) as \(\delta\downarrow0\); for \(B=B_c\) it is of order \(\delta^3\). With \(L,k,M\) fixed the joint order, uniformly for \(B\le B_c\) sufficiently close to \(B_c\) and all sufficiently small \(\delta>0\), is
+\begin{equation}\label{eq:cross}
+ \inf_{\substack{b\in\mathcal A_B\\d_b=\delta}}\Delta_b
+                 \asymp (B_c-B)\delta^2+\delta^3 .
+\end{equation}
+For \(B>B_c\) there are feasible fields at one fixed positive \(L^1\) distance from \(\bb\) whose collection deficits tend to zero. Thus no modulus in field \(L^1\) holds there.
+\end{theorem}
+
+\begin{proof}
+Differentiate \eqref{eq:series} twice on the segment between \(\bb\) and \(b\). The \(n\)th integrand acquires the factor
+\((\sum_{j=1}^n [H_b(x_{2j})-H_b(x_{2j-1})])^2\).
+For the lower bound retain \(n=1\), which contributes at least \(k^2e^{-M}\) times
+\[
+ \int_{y<z}(H_b(z)-H_b(y))^2\dd y\dd z=L\norm{H_b-\bar H_b}_2^2.
+\]
+For the upper bound subtract \(\bar H_b\) in every evaluation and use Cauchy--Schwarz to bound that factor by \(2n\sum_{i=1}^{2n}|H_b(x_i)-\bar H_b|^2\). On the ordered simplex the last sum integrates to \(L^{2n-1}\norm{H_b-\bar H_b}_2^2/(2n-1)!\) by permutation symmetry. The resulting weighted sum over \(n\) converges. Taylor's formula, together with \eqref{eq:grad} and the mass constraint, gives \(F(b)-\FF\asymp A_b^*+\norm{H_b-\bar H_b}_2^2\); dividing by \(F(b)\FF\), uniformly positive and bounded, proves \eqref{eq:stab}.
+
+In the strictly saturated case \eqref{eq:prod} gives \(\Pi_{\bb}'(a)>0\), so \(q_*-\Pi_{\bb}(a-x)\asymp x\) at small \(x>0\). At \(B=B_c\) put \(r_a=k\tanh(ka)\), \(\gamma=k^2-r_a^2>0\), and use the two field-free arms to expand
+\(r(a-x)=r_a-\gamma x+O(x^2)\) and \(r(L-a+x)=r_a+\gamma x+O(x^2)\).
+Equation \eqref{eq:prod} then gives
+\begin{equation}\label{eq:edge}
+ q_*-\Pi_{\bb}(a-x)=
+   \frac{k^2(k^2-r_a^2)}{k^2+r_a^2}\,x^2+O(x^3).
+\end{equation}
+The positive profile gap away from the interfaces and symmetry give comparability to the corresponding powers of the distance to the interface on the entire exterior.
+
+For uniformity near \(B_c\) from below, let \(a=(L-M/B)/2\), \(r_a=k\tanh(ka)\), and \(e_B=g(r_a)-B\ge0\). The quantity \(e_B\asymp B_c-B\) near \(B_c\), since \(a\) increases smoothly with \(B\) and \(g(r_a)\) has a strictly negative derivative in \(B\). On the central interval \(z=r-r_a\) solves
+\[
+ z'=r_a e_B-(2r_a+B)z-z^2,\qquad z(a)=0 ,
+\]
+so \(z(L-a)\asymp e_B\) and \(0\le z\lesssim e_B\) throughout, uniformly near \(B_c\). For example, the upper bound follows from the linear damping term, and the resulting bounded coefficient in \(z' = r_a e_B-(2r_a+B+z)z\) gives the lower bound at the right endpoint by variation of constants. The two field-free arms have \(r'\) bounded away from zero in fixed small interface collars uniformly near \(B_c\). Thus \eqref{eq:prod} gives \(q_*-\Pi_{\bb}(a-x)\asymp e_B x+x^2\) on the exterior collar and \(|\Pi_{\bb}(a+x)-q_*|\lesssim e_B x\) on the interior collar. On the rest of the exterior the first bound continues by comparison with the strictly positive gap away from the critical interfaces.
+
+In both saturated cases, including equality, half of \(d_b=\delta\) is the added mass outside the central interval. Exterior collars of width \(\delta/(8B)\) adjacent to both interfaces contain at most \(\delta/4\) added mass. Applying the exterior bounds to the remaining mass and \eqref{eq:stab} proves the required lower orders, including the uniform bound in \eqref{eq:cross}. For the sharp upper bounds, swap a length \(h\) of field \(B\) just inside one interface with a length \(h\) of zero field just outside it. Then \(\delta=2Bh\) and \(H_b\) is supported on the two intervals with height \(Bh\), so its squared centered \(L^2\) norm is \(O(h^3)\). The weighted term \(A_b^*\) is \(O(h^2)\) in the strictly saturated case, \(O(h^3)\) at equality, and \(O(e_B h^2+h^3)\) uniformly near \(B_c\). This proves sharpness.
+
+In the unsaturated case \(\Pi_{\bb}=q_*\) on the central interval. Add there a sinusoid of fixed amplitude \(0<\varepsilon<\min(c_s,B-c_s)\) and \(n\) full oscillations over its length \(\ell\), and leave the exterior fixed. The mean perturbation is zero, \(d_b=2\varepsilon\ell/\pi\) for every \(n\), \(A_b^*=0\), and the primitive has uniform size \(O(n^{-1})\). Its deficit tends to zero by \eqref{eq:stab}.
+\end{proof}
+
+\section{Lifetime limits and a finite-velocity collector}
+At \(k=0\) the perfectly collecting back-to-front probability is one for every field; the comparison then lies in the first correction. The expansion \eqref{eq:series} is uniform on \(\mathcal A_B\) and gives
+\[
+ F(b)=1+k^2\mathcal T(b)+O(k^4),\qquad
+ \mathcal T(b)=\int_{y<z}e^{-\int_y^z b}\dd y\dd z .
+\]
+The mean time to collection from the back, without killing, is \(\mathcal T(b)/D\), either by dividing the first-order correction in \(1/\tau=Dk^2\), or directly by integrating the mean-passage backward equation. The exact optimizer \eqref{eq:opt} has an \(L^1\) limit as \(k\downarrow0\), since \(a_s\to L/(M+2)\) and \(c_s\to(M+2)/L\). Uniform expansion and optimality imply this limit minimizes \(\mathcal T\); strict convexity of its pair integral gives uniqueness. If \(B\ge(M+2)/L\), the limit is a flat--ramp--flat \emph{potential}, with edge length \(L/(M+2)\) and normalized mean \(\mathcal T=L^2/(M+2)\), consistent with the bounded-potential solution of Chupeau et al.~\cite[Eq.~(3)]{chu}. The finite-lifetime theorem does not put a fixed positive rate in place of this mean objective by approximation.
+
+For fixed \(M,L,B\) with \(0<M<BL\), large \(k\) eventually gives the unsaturated case. In fact
+\(a_s\sim\log(4kL/M)/(2k)\) and \(c_s\to M/L\). This follows from \eqref{eq:as}, which first forces \(a_s\to0\), \(ka_s\to\infty\), then gives \(e^{2ka_s}\sim4kL/M\). Comparing to the uniform field \(\bar b=M/L\) gives an exact first relative correction:
+\[
+ \log\frac{\min_x u_{\bb}(x)}{\min_x u_{\bar b}(x)}
+                =\frac{\bar b}{2k}+o(k^{-1}).
+\]
+Indeed \(r_a=\sqrt{k^2+c_s^2/4}-c_s/2\), and \eqref{eq:Fflat} gives
+\(\log\FF=kL-M/2-\log 2+\bar b^2L/(8k)+o(k^{-1})\).
+The single constant-field transfer adds \(\bar b/(2k)+o(k^{-1})\) to this expansion for \(\log F(\bar b)\).
+
+A finite collecting velocity can be represented by the radiation boundary
+\(u_b'(L)=h(1-u_b(L))\), where \(h>0\) is an inverse length (physical surface velocity \(Dh\)). Finite collection velocity is an established semiconductor boundary model~\cite{don94}. The following exact reduction applies to a stated range, not to all such contacts.
+
+\begin{proposition}\label{prop:robin}
+Suppose \(h>k\) and put \(\lambda=k^{-1}\operatorname{artanh}(k/h)\). Compute the optimizer \eqref{eq:opt} on length \(L+\lambda\) with the same cap, drop and \(k\), obtaining outer margin \(a_{\rm ext}\). If \(a_{\rm ext}\ge\lambda\), restricting that optimizer to \([0,L]\) gives the unique optimum for the finite-velocity collector. The optimal right field-free margin is \(a_{\rm ext}-\lambda\), and the worst-position probability is \(\cosh(k\lambda)/F^{\rm ext}_*\).
+\end{proposition}
+\begin{proof}
+The finite-velocity solution is \(u_b=f_b/(f_b(L)+f_b'(L)/h)\). Extending \(b\) by zero for length \(\lambda\), the field-free transfer gives
+\(f_{\rm ext}(L+\lambda)=\cosh(k\lambda)(f_b(L)+f_b'(L)/h)\).
+Since the stated extended optimizer already vanishes on the appended interval, it is feasible in the class of such extensions. Its unique optimality on the larger box-and-drop class implies unique optimality on that subclass and, by the fixed positive factor, for the original radiation boundary.
+\end{proof}
+
+\paragraph{Scope.}
+The results compare imposed collection-directed fields for constant diffusivity, constant mobility and a spatially uniform exponential bulk lifetime. Interfaces of a bang-bang field are admissible in this model, not a fabrication prescription. Finite back-surface loss, band bending determined by coupled device equations, density-dependent recombination, and optimization of a spectrum-dependent generation average are outside the theorem.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}\raggedright
+\bibitem{don85} C. Donolato, A reciprocity theorem for charge collection, \emph{Appl. Phys. Lett.} 46 (1985), 270--272. \href{https://doi.org/10.1063/1.95654}{doi:10.1063/1.95654}.
+\bibitem{mis} K. Misiakos and F. A. Lindholm, Generalized reciprocity theorem for semiconductor devices, \emph{J. Appl. Phys.} 58 (1985), 4743--4744. \href{https://doi.org/10.1063/1.336226}{doi:10.1063/1.336226}.
+\bibitem{don89} C. Donolato, An alternative proof of the generalized reciprocity theorem for charge collection, \emph{J. Appl. Phys.} 66 (1989), 4524--4525. \href{https://doi.org/10.1063/1.343932}{doi:10.1063/1.343932}.
+\bibitem{bc} G. Bal and T. Chou, On the reconstruction of diffusions from first-exit time distributions, \emph{Inverse Problems} 20 (2004), 1053--1065. \href{https://doi.org/10.1088/0266-5611/20/4/004}{doi:10.1088/0266-5611/20/4/004}.
+\bibitem{gr} D. S. Grebenkov and J.-F. Rupprecht, The escape problem for mortal walkers, \emph{J. Chem. Phys.} 146 (2017), 084106. \href{https://doi.org/10.1063/1.4976522}{doi:10.1063/1.4976522}.
+\bibitem{fok} P.-W. Fok, Drift reconstruction from first passage time data using the Levenberg--Marquardt method, \emph{Inverse Probl. Sci. Eng.} 21 (2013), 1288--1309. \href{https://doi.org/10.1080/17415977.2012.757313}{doi:10.1080/17415977.2012.757313}.
+\bibitem{pm} V. V. Palyulin and R. Metzler, How a finite potential barrier decreases the mean first-passage time, \emph{J. Stat. Mech.} (2012), L03001. \href{https://doi.org/10.1088/1742-5468/2012/03/L03001}{doi:10.1088/1742-5468/2012/03/L03001}.
+\bibitem{chu} M. Chupeau, J. Gladrow, A. Chepelianskii, U. F. Keyser, and E. Trizac, Optimizing Brownian escape rates by potential shaping, \emph{Proc. Natl. Acad. Sci. USA} 117 (2020), 1383--1388. \href{https://doi.org/10.1073/pnas.1910677116}{doi:10.1073/pnas.1910677116}.
+\bibitem{don94} C. Donolato, Reciprocity theorem for charge collection by a surface with finite collection velocity: Application to grain boundaries, \emph{J. Appl. Phys.} 76 (1994), 959--966. \href{https://doi.org/10.1063/1.357774}{doi:10.1063/1.357774}.
+\end{thebibliography}
+\end{document}
+

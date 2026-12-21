@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp finite-window observability of passive chains and strips},
+pdfauthor={Evyavan Choudhary}}
+\setlist{nosep}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\sq}{\sigma_{\min}}
+\title{Sharp finite-window observability\\of passive chains and strips}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a nearest-neighbor dissipative chain with \(n\) equally sized state blocks and \(m\) observed blocks, let \(r=\lceil n/m\rceil-1\). We determine the joint dependence of the optimal smallest observation-Gramian eigenvalue on \(r\) and the duration \(T\), in units of a fixed upper decay rate. For \(0<T\le r\), it is \(T(T/r)^{2r}\exp(O(r))\), and for \(T\ge r\) it is \(\exp(-\Theta(r))\) as \(r\to\infty\). One fixed layout of adjacent sensor pairs and, when needed, an endpoint attains both rates uniformly over the bounded coupling class, including ungrounded strips. The short-time impossibility bound allows arbitrary contractive linear measurements of the same rank. An equally spaced common clock attains the same short-time rate with \(r+1+O(r/(1+\log(r/T)))\) snapshots, versus the necessary \(r+1\). A dimension-independent quantitative zero forcing estimate supplies the constructive bound.
+\end{abstract}
+
+\section{The model and sharp rates}
+Write \(x=(x_1,\ldots,x_n)\in(\R^b)^n\) and \(x(t)=e^{tA}x(0)\). The symmetric generator \(A\) satisfies \(-I\preceq A\preceq0\). For a chain, \(A_{ij}=0\) for \(|i-j|>1\), and the interblock couplings satisfy
+\begin{equation}\label{eq:a}
+  \sq(A_{i,i+1})\ge a>0,\qquad i=1,\ldots,n-1 .
+\end{equation}
+All matrix norms are Euclidean operator norms, unless indicated otherwise. Time is normalized by an upper bound on the decay rates. A placement \(S\) observes all coordinates of its specified blocks: \(C=P_S\) is the coordinate restriction. More generally a measurement \(C\) may be any linear map with \(\|C\|\le1\); this excludes merely amplifying the units of the recorded signal. Define
+\[
+ \Gamma(C,A,T)=\inf_{\|x\|=1}\int_0^T\|Ce^{tA}x\|^2\,dt,\qquad
+ \Gamma_m(A,T)=\max_{|S|=m}\Gamma(P_S,A,T).
+\]
+The first expression is the smallest eigenvalue of the observation Gramian. An observation loss in a worst-case initial state is measured here, not a loss after that state has already decayed for time \(T\).
+
+\begin{theorem}[Uniform time and sensor-budget laws]\label{thm:main}
+Let \(1\le m<n\), \(r=\lceil n/m\rceil-1\), and suppose \eqref{eq:a}. There are constants \(K\ge1\) and \(c>0\), depending only on \(a\), such that
+\begin{align}
+ e^{-Kr}(T/r)^{2r}
+ &\le \frac{\Gamma_m(A,T)}{T}
+ \le \frac{T^{2r}}{(2r+1)(r!)^2}
+ \le e^{2r}(T/r)^{2r}, &&0<T\le r,\label{eq:short}\\
+ e^{-Kr}
+ &\le \Gamma_m(A,T)\le K e^{-cr}, &&T\ge r .\label{eq:long}
+\end{align}
+One placement, depending only on \(n,m\), attains the lower estimates for all such generators \(A\). The upper estimates hold, with the same constants, for every contractive \(C\) of rank at most \(mb\), regardless of its support.
+\end{theorem}
+
+In particular the logarithm of the optimal root-mean-square gain for \(T/r\to0\) is \(-r\log(r/T)+O_a(r)\), uniformly in block width \(b\). For a fixed number of observed blocks and fixed duration, even the best layout has a smaller gain than any exponential in the chain length. A bounded ratio \(n/m\) instead keeps the guaranteed gain bounded below for any fixed \(T>0\). The long-time estimate holds even if the generator has a conserved mode. No uniform lower bound is implied for the average \(\Gamma_m(A,T)/T\) as \(T\to\infty\).
+
+\begin{theorem}[A common snapshot clock]\label{thm:grid}
+Use the same placement and fix \(T>0\). Set \(\tau=\min(T,r)\), \(L=\log(r/\tau)\).
+There is an integer \(q\) with
+\[
+ r+1\le q\le r+1+\frac{K r}{1+L}
+\]
+such that the equally spaced times \(t_j=j\tau/(q-1)\), \(j=0,\ldots,q-1\), satisfy
+\[
+ \inf_{\|x\|=1}\frac{1}{q}\sum_{j=0}^{q-1}\|P_S e^{t_jA}x\|^2
+ \ \ge\ e^{-Kr}(\tau/r)^{2r}.
+\]
+This is the same logarithmic rate as continuous observation on the capped window. For \(T\le r\), every common set of times in \([0,T]\), with the same contractive rank-\(mb\) or smaller measurement at every time, has normalized lower gain squared at most \(T^{2r}/(r!)^2\). With fewer than \(r+1\) snapshots the combined map cannot be injective.
+\end{theorem}
+
+Here and throughout constants may be enlarged between statements. If \(m=n\), direct measurement gives \(\int_0^T e^{-2t}\,dt\le\Gamma_n(A,T)\le T\), and a snapshot at zero recovers the state without dynamics. The theorem does not assert that the prescribed schedule or layout maximizes the gain exactly for a given finite network. For \(T/r\to0\), the number of snapshots is asymptotically optimal relative to the dimension bound. If \(T\ge r\), one may simply use the interval \([0,r]\) and ignore later times.
+
+\paragraph{Prior work.}
+Seidman \cite{Seidman} and Schmerling, Janson and Pavone \cite[Lemmas III.1--2]{SJP} give the short-time power law with a fixed finite system and a system-dependent prefactor. That power alone does not specify the factorial dependence on a growing observation depth or control the comparison when the duration also varies. Monshizadeh, Zhang and Camlibel \cite[Theorem IV.4]{MZC} connect zero forcing with strong structural controllability; Hogben et al.\ \cite{Hogben} study its parallel depth. The path placement used here is the serpentine zero forcing construction of Butler and Young \cite[Section 2]{ButlerYoung}, whose contribution is combinatorial, not a bound on the smallest Gramian eigenvalue. Parlangeli and Notarstefano \cite{PN} classify observability for scalar paths and cycles. Moradifam and Waite \cite[Section 3]{MW} obtain zero forcing and a stability bound expressed through the Gramian for the graph wave equation. Baggio and Zampieri \cite[Example 11]{BZ} prove matching exponential infinite-horizon bounds for a scalar homogeneous stable line with one endpoint input. Pasqualetti, Zampieri and Bullo's discrete-time spectral argument \cite[Theorem 3.1 and Corollary 3.2]{PZB} also gives the long-horizon exponential obstruction via the continuous-to-discrete Gramian identity used below. For sampled rank, Absil et al.\ \cite{Absil} treat arbitrary distinct times with as many samples as state dimensions for real-spectrum observable systems, and Huang, Needell and Tang \cite{HNT} study randomized space-time measurements of bandlimited initial signals on graphs. Neither is a uniform gain estimate at this common clock and full-state budget. The new comparison is the joint, dimension-uniform lower and upper conditioning laws, with a near-minimal common clock, not the fixed-system small-time exponent, prior rank criterion or exponential obstruction alone.
+
+\section{Quantitative parallel zero forcing}
+Consider more generally a symmetric block generator on an undirected graph, with off-diagonal blocks zero off the graph and \(\sq(A_{vw})\ge a\) on every edge. A collection of initially known blocks \(\mathcal K_0=S\) forces the entire graph in \(h\) rounds if each new block \(w\) in a round has a neighbor \(v\) in the previously known set whose only unknown neighbor is \(w\). All forces in one round use the known set at the beginning of that round. This is the usual parallel zero forcing rule on the underlying graph. The upper bound on the graph degree is not required.
+
+\begin{lemma}[Uniform inverse for the observation jets]\label{lem:jets}
+If the force completes in \(h\) rounds, then for every state \(x\),
+\[
+ \max_{0\le j\le h}\|P_S A^j x\|\ge F^{-h}\|x\|,
+ \qquad F=\sqrt{1+a^{-2}}+a^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+Let \(u(t)=e^{tA}x\). In a round choose one source \(v\) per new target \(w\). Sources are distinct, because a given source has only one unknown neighbor. If \(\mathcal K\) is the old set and \(\mathcal V\) the selected sources, the equation at \(v\) gives
+\[
+ u_w=A_{vw}^{-1}\bigl(u_v'-(A_{\mathcal V,\mathcal K}u_{\mathcal K})_v\bigr).
+\]
+Order the targets by their associated sources and let \(D\) be the block diagonal map with blocks \(A_{vw}^{-1}\) from source to target. The new known state, including the old part, is \(M u_{\mathcal K}+N u_{\mathcal K}'\), where the old row of \(M\) is the identity, the new row is \(-D A_{\mathcal V,\mathcal K}\), and \(N\) has only the new row \(D P_{\mathcal V}\). The source restriction is a contraction, \(\|A_{\mathcal V,\mathcal K}\|\le\|A\|\le1\), and \(\|D\|\le a^{-1}\). Thus \(\|M\|\le\sqrt{1+a^{-2}}\) and \(\|N\|\le a^{-1}\) in every round. Permuting blocks has norm one. Composing these polynomial differential operators gives \(u=\sum_{j=0}^h Q_j\partial_t^j P_Su\) with \(\sum_j\|Q_j\|\le F^h\), by submultiplicativity of the sum of coefficient norms. Evaluate at \(t=0\).
+\end{proof}
+
+\paragraph{Placement on a chain.}
+Partition the \(n\) ordered blocks into \(\lfloor m/2\rfloor\) intervals with lengths between \(2\) and \(2(r+1)\); if \(m\) is odd, use an additional first interval of length between \(1\) and \(r+1\). These bounds admit total length \(n\) since \(m\le n\le m(r+1)\). In each pair interval put two adjacent observed blocks with at most \(r\) unobserved blocks on either side. In the first single-sensor interval, if present, observe the endpoint of the whole chain. The two fronts of a pair force outwards, and the endpoint forces inwards. Every forcing source before its last target lies in its own interval and has its other neighbor already known (or absent at the physical endpoint). Cross-interval edges therefore do not interfere. All blocks are forced in at most \(r\) rounds. This placement uses no values of \(A\).
+
+\section{Time from jets: continuous and sampled data}
+We give the common approximation estimate explicitly. For a Hilbert-space-valued polynomial \(p(u)=\sum_{j=0}^{s}p_j u^j\) on \([0,1]\), \(s\ge1\), write
+\[
+ \|p\|_{\mathrm c}^2=\sum_{j=0}^s\|p_j\|^2,\quad
+ \|p\|_{\mathrm i}^2=\int_0^1\|p(u)\|^2\,du,\quad
+ \|p\|_{\mathrm g}^2=\frac1{s+1}\sum_{j=0}^{s}\|p(j/s)\|^2 .
+\]
+Then \(\|p\|_{\mathrm c}\le16^s\|p\|_{\mathrm i}\) and
+\(\|p\|_{\mathrm c}\le16^s\|p\|_{\mathrm g}\). For the first inequality expand in orthonormal shifted Legendre polynomials. In degree \(k\) the sum of absolute monomial coefficients is at most \(\sqrt{2k+1}\,6^k\): the unnormalized coefficients have absolute values \(\binom{k}{j}\binom{k+j}{j}\), and \(\binom{k+j}{j}\le2^{k+j}\). Parseval and Cauchy--Schwarz give the stated bound since
+\(\sum_{k=0}^s(2k+1)36^k\le 144^s\) for \(s\ge1\), by summing the geometric majorant \((2s+1)36^s(36/35)\).
+For the second inequality use Lagrange polynomials at \(j/s\). Their numerator coefficient \(\ell^1\) norm is at most \(2^s\); their denominator modulus is \(s^{-s}j!(s-j)!\). Summing their coefficient norms gives \((4s)^s/s!\le(4e)^s\). The maximum sampled norm is at most \(\sqrt{s+1}\|p\|_{\mathrm g}\) and \((4e)^s\sqrt{s+1}\le16^s\). Both arguments use vector norms and have no dependence on output dimension.
+
+We now use an available forcing depth \(r\ge1\); for a chain take the placement above. Take \(0<\tau\le r\), \(q\ge r+1\), and Taylor-expand the observed trace \(f(u)=P_S e^{u\tau A}x\) at \(u=0\) to degree \(q-1\):
+\[
+ p_j=\frac{\tau^j}{j!}P_S A^j x .
+\]
+For every \(0\le j\le r\), \(\tau^j/j!\ge(\tau/r)^r\). By Lemma~\ref{lem:jets}, the coefficient norm is at least \(F^{-r}(\tau/r)^r\|x\|\). Contractivity of \(e^{tA}\) for \(t\ge0\) bounds the pointwise integral Taylor remainder on \([0,1]\) by \(\tau^q/q!\le(e\tau/q)^q\), times \(\|x\|\). Consequently, in either of the two data norms (the integral or the \(q\) snapshot RMS),
+\begin{equation}\label{eq:temporal}
+ \|f\|_{\mathrm{data}}\ \ge\
+ \bigl(16^{-q}F^{-r}(\tau/r)^r-(e\tau/q)^q\bigr)\|x\|.
+\end{equation}
+For a smaller forcing depth than \(r\), the jet bound still applies as stated with depth at most \(r\).
+
+To choose \(q\), write \(c_0=1+\log 16\), \(f_0=\log F\), and \(L=\log(r/\tau)\). The error term in \eqref{eq:temporal} is at most half the first term if
+\[
+ (q-r)L+q\log(q/r)\ \ge\ q c_0+r f_0+\log2 .
+\]
+For \(L\ge2c_0+1\) choose \(q=r+\left\lceil(r(c_0+f_0)+\log2)/(L-c_0)\right\rceil\). The fraction is positive, and \(L-c_0\ge(1+L)/2\). For \(0\le L<2c_0+1\) choose \(q=\lceil Hr\rceil\) with \(H\ge \max(e^{c_0+1},f_0+\log 2)\). Both choices satisfy the inequality and give \(q\le r+1+O_a(r/(1+L))=O_a(r)\). Squaring \eqref{eq:temporal} proves the lower estimates, using \(dt=\tau\,du\) for the integral. For longer continuous windows use only \([0,r]\). The same proof supplies this lower bound on any block graph with the indicated forcing depth, without using its size.
+
+\section{Limitations for arbitrary measurements}
+\paragraph{Short windows and the sampling floor.}
+For any contractive \(C\) of rank at most \(mb\), the first \(r\) maps \(CA^j\), \(0\le j<r\), have a common nonzero kernel since \(rmb<nb\). A unit vector in it satisfies \(\|Ce^{tA}x\|\le t^r/r!\), again by the integral Taylor remainder. Integrating this bound gives the first upper bound in \eqref{eq:short}, and any normalized sum of its squares on \([0,T]\) gives the discrete upper bound. These bounds use only the rank and norm, not the spatial support of \(C\). Irrespective of conditioning, \(q\) snapshots supply a map of rank at most \(qmb\), which proves the stated information bound.
+
+\paragraph{Even unlimited observation can be exponentially weak.}
+Write \(H_0=-A\), with eigenvalues in \([0,1]\). The trace of its compression to any consecutive pair of blocks is at least \(2ba\): use orthonormal left and right singular vectors \(u_i,v_i\) of its coupling block, and test positivity at \((u_i,-v_i)\). Summing on disjoint pairs,
+\[
+ \tr H_0\ge 2ab\lfloor n/2\rfloor\ge (2a/3)nb .
+\]
+Thus for \(\gamma=a/3\) the subspace \(E\) of eigenvalues at least \(\gamma\) has dimension at least \(\gamma nb\). On \(E\) the restriction \(H_E\) is positive definite. Define \(Z=(I-H_E)(I+H_E)^{-1}\) and \(D=\sqrt{2}\,C|_E (I+H_E)^{-1}\). In an orthonormal eigenbasis of \(H_E\), the scalar identity
+\[
+ \frac1{h_i+h_j}
+ =\frac{2}{(1+h_i)(1+h_j)(1-z_i z_j)},\qquad
+ z_i=\frac{1-h_i}{1+h_i},
+\]
+gives the exact Gramian identity on \(E\)
+\[
+ \int_0^\infty e^{-tH_E}(C|_E)^*C|_E e^{-tH_E}\,dt
+   =\sum_{j=0}^\infty Z^j D^*D Z^j .
+\]
+This identity is used only on the strictly decaying subspace. Its discrete rank argument is the one underlying \cite[Theorem 3.1]{PZB}. Put \(k=\lfloor\gamma r/2\rfloor\), and choose a unit vector in \(E\) annihilated by \(D Z^j\) for \(0\le j<k\); the dimension cost is at most \(kmb<\dim E\). With \(\rho=(1-\gamma)/(1+\gamma)<1\), the right side on this vector is at most \(2\rho^{2k}/(1-\rho^2)\), which is bounded by \(K e^{-cr}\) with constants depending only on \(a\). This proves the upper bound at any finite horizon, without requiring that the full infinite-time Gramian be finite.
+
+\section{An aliasing control and application scope}
+Spacing alone is not a substitute for observability. For the scalar uniform path take \(A=-L_{\rm path}/4\), \(n=m(2u+1)\) with integer \(u\ge1\), and observe only the centers \(j=(i-1)(2u+1)+u+1\), \(i=1,\ldots,m\). The path Laplacian mode \(v_j=\cos(\pi m(j-\tfrac12)/n)\) vanishes at all of them, so its data are identically zero at every horizon. The mode has \(m<n\), and the formula holds at the path endpoints as well. This is an instance of the spectral rank obstruction in \cite{PN}; it is not an assertion that all near-uniform layouts fail. The adjacent-pair construction supplies a rate for a layout immune to this cancellation over the entire coupling class.
+
+A passive RC model with known capacitances \(D\), link Laplacian \(L_G\), and nonnegative diagonal conductances \(G_0\) to a common reference satisfies \(D\dot v=-(L_G+G_0)v\) for its homogeneous response. In coordinates \(x=D^{1/2}v\), divide the symmetric generator by a fixed upper decay rate \(\Lambda\) and set \(t=\Lambda t_{\rm physical}\). This gives the stated normalization. For a rectangular strip grouped by columns, with one positive horizontal link per row between adjacent columns, the interblock matrices are diagonal, with magnitudes \(g_{ij}/(\Lambda\sqrt{D_iD_j})\). Uniform positive lower bounds on capacitances and longitudinal links, finite upper bounds on capacitances and on all link and shunt conductances, and bounded physical degree give \eqref{eq:a} with a fixed \(a\), independent of width or length. Shunts need not be positive. Other within-column links enter the diagonal blocks. Raw voltage observations are equivalent to the stated observations by bounded known diagonal gains. The layout does not require calibrated component values, but inversion uses the known generator. A linear thermal model uses heat capacities and a capacity-weighted temperature norm instead of stored electrical energy; see \cite{Tannous} for an engineering use of thermal RC sensor placement with different objectives.
+
+The least-squares reconstruction error in the stated state norm is at most \(\eta/\sqrt{\Gamma}\) for deterministic additive data error of \(L^2\) norm \(\eta\); for data error expressed in aggregate window RMS, use the gain \(\sqrt{\Gamma/T}\). The finite-clock result assumes simultaneous readings from the full chosen columns and does not model aperture, unknown excitations, component identification, quantization or a multiplexer's timing. In particular it is not a fixed-bulk continuum mesh-refinement result: time normalization can depend on mesh spacing in a continuum discretization. Nor is it the terminal-state heat observability problem, which tests the smaller state after diffusion rather than the initial state \cite{Muench}. No hardware measurement is implied.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{10}
+\bibitem{Seidman}
+T. I. Seidman, How violent are fast controls?, \emph{Math. Control Signals Systems} 1 (1988), 89--95. \href{https://userpages.umbc.edu/~seidman/Papers/ctrl_violent1.pdf}{Author copy}.
+\bibitem{SJP}
+E. Schmerling, L. Janson and M. Pavone, Optimal sampling-based motion planning under differential constraints: the drift case with linear affine dynamics, \emph{IEEE CDC} (2015), 2574--2581. \href{https://doi.org/10.1109/CDC.2015.7402604}{DOI}.
+\bibitem{MZC}
+N. Monshizadeh, S. Zhang and M. K. Camlibel, Zero forcing sets and controllability of dynamical systems defined on graphs, \emph{IEEE Trans. Automat. Control} 59 (2014), 2562--2567. \href{https://doi.org/10.1109/TAC.2014.2308619}{DOI}.
+\bibitem{Hogben}
+L. Hogben, M. Huynh, N. Kingsley, S. Meyer, S. Walker and M. Young, Propagation time for zero forcing on a graph, \emph{Discrete Appl. Math.} 160 (2012), 1994--2005. \href{https://arxiv.org/abs/1410.4191}{arXiv:1410.4191}.
+\bibitem{ButlerYoung}
+S. Butler and M. Young, Throttling zero forcing propagation speed on graphs, \emph{Australas. J. Combin.} 57 (2013), 65--71. \href{https://ajc.maths.uq.edu.au/pdf/57/ajc_v57_p065.pdf}{Journal PDF}.
+\bibitem{PN}
+G. Parlangeli and G. Notarstefano, On the reachability and observability of path and cycle graphs, \emph{IEEE Trans. Automat. Control} 57 (2012), 743--748. \href{https://arxiv.org/abs/1109.3556}{arXiv:1109.3556}.
+\bibitem{MW}
+A. Moradifam and O. P. Waite, Inverse wave problems on graphs, 2026. \href{https://arxiv.org/abs/2610.21821}{arXiv:2610.21821}.
+\bibitem{PZB}
+F. Pasqualetti, S. Zampieri and F. Bullo, Controllability metrics, limitations and algorithms for complex networks, \emph{IEEE Trans. Control Netw. Syst.} 1 (2014), 40--52. \href{https://doi.org/10.1109/TCNS.2014.2310254}{DOI}.
+\bibitem{BZ}
+G. Baggio and S. Zampieri, Worst-case control energy of single-input network systems, \emph{IFAC-PapersOnLine} 55(13) (2022), 55--60. \href{https://doi.org/10.1016/j.ifacol.2022.07.235}{DOI}; the related article \emph{Controllability of large-scale networks: the control energy exponents}, \emph{IEEE Trans. Control Netw. Syst.} 11 (2024), 808--820. \href{https://doi.org/10.1109/TCNS.2023.3312251}{DOI}.
+\bibitem{Absil}
+P.-A. Absil, I. Cojuhari, I. Fiodorov and A. L. Tits, Strong versions of impulsive controllability and sampled observability, \emph{Automatica} 169 (2024), 111865. \href{https://doi.org/10.1016/j.automatica.2024.111865}{DOI}.
+\bibitem{HNT}
+L. Huang, D. Needell and S. Tang, Robust estimation of smooth graph signals from randomized space--time samples, \emph{Inf. Inference} 13(2) (2024), iaae012. \href{https://doi.org/10.1093/imaiai/iaae012}{DOI}.
+\bibitem{Tannous}
+P. J. Tannous, S. R. T. Peddada, J. T. Allison, T. Foulkes, R. C. N. Pilawa-Podgurski and A. G. Alleyne, Model-based temperature estimation of power electronics systems, \emph{Control Eng. Pract.} 85 (2019), 206--215. \href{https://doi.org/10.1016/j.conengprac.2019.01.006}{DOI}.
+\bibitem{Muench}
+F. M\"unch, C. Seifert, P. Stollmann and M. Tautenhahn, On controllability, observability and stabilizability of the heat equation on discrete graphs, 2026. \href{https://arxiv.org/abs/2601.20594}{arXiv:2601.20594}.
+\end{thebibliography}
+\end{document}

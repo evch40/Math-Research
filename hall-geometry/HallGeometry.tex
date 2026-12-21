@@ -1,0 +1,202 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.71in]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\T}{T}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\Berg}{\mathcal A^2}
+\title{Power-Limited Drive and Material Geometry\\ for Local Hall Measurements}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study weak-field Hall characterization of a planar disk under a fixed energy of the electrical drive and ideal thermal-noise-limited readout. In a homogeneous sheet, the normalized response is a Bergman Toeplitz operator. This gives an exact comparison of localized-field measurements with and without an unknown uniform background, and of a drive retuned to the target location versus a drive chosen before a survey. For a centered field patch, no positive radial grading of scalar sheet conductivity improves on the homogeneous power-normalized response at fixed Hall mobility; an exact angular-layer construction shows that changing the direction of the material grading can evade that limit. A calibrated centered magnetic dipole gives a separate physically smooth template and an exact height-dependent change of the best low-order drive. The results concern ideal benchtop characterization and local linear response, not measured sensor accuracy.
+\end{abstract}
+
+\section{Reciprocity with an equal drive-energy budget}
+We consider a planar disk with physical radius $R$ and scale its coordinates by $R$ so that the mathematical disk is $D=\{|z|<1\}$. In a homogeneous sheet let $\sigma>0$ denote the zero-field sheet conductivity, and let the first-order conductivity perturbation for a weak perpendicular field $B$ be $\sigma\mu_H B J$, where $J$ is rotation by $90^\circ$ and $\mu_H$ is the (fixed) Hall mobility. Field amplitudes are derivatives at zero field. A drive prescribes a mean-zero boundary current and has zero-field harmonic potential $u$. A voltage readout is paired with a mean-zero boundary test current, whose corresponding potential is $v$.
+
+Differentiating the weak conductivity equation at fixed currents gives, up to the sign convention for $J$, the classical Hall weighting form
+\begin{equation}\label{eq:weak}
+ \mu_H\sigma\int_D B\,\nabla u\cdot J\nabla v\,dA .
+\end{equation}
+Indeed the first-order change in the boundary readout is the zero-field reciprocal energy of the first-order potential and $v$, which the linearized weak equation identifies with the Hall term. This is the established reciprocal sensitivity, not an assumption of pointwise field measurement \cite{Fluitman,Koon,Scherschligt}. The power of the drive is its Dirichlet energy $\sigma\int|\nabla u|^2$. For ideal equilibrium Johnson readout, the covariance of two test functionals is the corresponding mutual resistance (energy pairing) times a common thermal noise and observation factor. We divide out that common factor and $\mu_H$, and absorb the exposure time into each drive norm. Thus all comparisons use the same summed drive energy, not the same externally supplied current, and observe the same ideally whitened readout modes. The linearized Hall resistance is antisymmetric, so it does not change the symmetric equilibrium Johnson covariance to first order. We use the ideal Gaussian thermal-noise model and can take suprema over finite sets of readout tests; no Hilbert-valued white-noise sample is required. Uniform-field power and thermal-noise geometry already have a substantial literature \cite{AusSym,AusNoise}.
+
+Let $\Berg(D)$ denote the holomorphic Bergman space, with normalized area inner product. Under $f=\sqrt{\pi\sigma}(u_x-iu_y)$, the drive norm is $\|f\|^2=\sigma\int_D|\nabla u|^2$. This identification is onto the Bergman space viewed as a real Hilbert space: integrate a holomorphic function on the simply connected disk and take the real part of its primitive, up to constants. If $b$ is a bounded real spatial template, let $\T_b f=P_{\Berg}(bf)$. Formula \eqref{eq:weak}, with the constant units suppressed, becomes $\pm\Im\langle \T_b f,g\rangle$. The normalized, energy-whitened response vector is therefore $\pm i\T_b f$ in the real Hilbert space. The operator is bounded self-adjoint, while a spatially uniform field template $1$ has $\T_1=\Id$.
+
+\begin{theorem}\label{thm:metric}
+Take unit total drive energy. For a known field shape $b$, the optimum normalized local amplitude sensitivity (square root of Fisher information) is
+\[
+ S_{\rm known}=\|\T_b\|.
+\]
+If an additional uniform field of unknown amplitude is shared across the observations, the optimum is instead
+\[
+ S_{\rm uniform}=\frac{\sup\operatorname{spec}\T_b-\inf\operatorname{spec}\T_b}{2}.
+\]
+These values are suprema if a spectral endpoint is not attained.
+\end{theorem}
+\begin{proof}
+For drives $f_j$ with sum of squared norms one, put $\Gamma=\sum_j |f_j\rangle\langle f_j|$. The information for the amplitude is $\tr(\Gamma \T_b^2)$. Projecting its joint response off the common uniform nuisance gives
+\begin{equation}\label{eq:fi}
+ I(\Gamma)=\tr(\Gamma \T_b^2)-\bigl(\tr(\Gamma\T_b)\bigr)^2 .
+\end{equation}
+The known-background supremum is the operator norm squared. In the other case \eqref{eq:fi} is the variance of the spectral value under the probability measure induced by $\Gamma$. A distribution on an interval has variance at most one quarter of the squared diameter, with equality at equal endpoint masses. Unit norm modes at (or arbitrarily close to) the two spectral ends, used at equal energy, attain this bound. Since the response is addressed in full readout space, both components can also be realized by a coherent sum of orthogonal spectral-end drive modes.
+\end{proof}
+An unknown uniform field that is permitted to change independently between exposures is a different nuisance. In particular the proof does not assume that slow background field changes are known or free to subtract. Purely local Fisher information with a given shape is not a global search or detection guarantee.
+
+\section{Known patch and preset survey drives}
+Let $D(a,s)=\{|(z-a)/(1-\bar a z)|<s\}$ be a pseudohyperbolic disk, $|a|<1$, $0<s<1$, and choose the template $b=1_{D(a,s)}$. Under the unitary Bergman action of a disk automorphism taking its center to zero, $\T_b$ is equivalent to the centered disk operator. On the normalized monomials $e_n(z)=\sqrt{n+1}\,z^n$ the latter has eigenvalues $s^{2n+2}$, by radial integration. These standard concentration facts are not novel in themselves \cite{Rozenblum,Ramos}. Theorem~\ref{thm:metric} yields exact ideal sensitivities $s^2$ (background known) and $s^2/2$ (uniform background unknown). The factor of two is in amplitude sensitivity, not in variance; the unknown-background value is a supremum approached with higher harmonics. The indicator is a specified spatial template, not a perfectly sharp field made by a stand-off coil.
+
+Now suppose the possible field positions lie at a specified distance from the disk center, $a=\varrho e^{i\theta}$, $\theta$ unknown to the drive designer, and compare \emph{preset} designs with position-retuned designs. The readout can form the template-specific linear projections afterward from the same full boundary observations. We compare the worst of the local information scores over positions, not a global localization estimator or a multiple-testing threshold.
+
+\begin{theorem}\label{thm:survey}
+For any bounded real template rotated around the disk, put $T=\T_b$ at a reference angle and
+\[
+ A_n=\langle T^2e_n,e_n\rangle,\qquad B_n=\langle Te_n,e_n\rangle .
+\]
+The optimum preset worst-position information with known uniform background is $\sup_n A_n$, approached by a single angular mode. With an unknown common uniform background it is the supremum of
+\begin{equation}\label{eq:two}
+ \sum_n w_n A_n-\left(\sum_n w_n B_n\right)^2,\quad w_n\ge0,\ \sum_n w_n=1 .
+\end{equation}
+At most two angular modes suffice to attain or approach the latter supremum. For a circular patch $D(\varrho,s)$, the exact entries are
+\[
+ B_n=\int_{D(\varrho,s)}|e_n|^2\,\frac{dA}{\pi},
+ \qquad A_n=\int_{D(\varrho,s^2)}|e_n|^2\,\frac{dA}{\pi}.
+\]
+\end{theorem}
+\begin{proof}
+The rotated operators are unitary conjugates by the rotation group. Averaging a drive covariance over that group makes it diagonal in the monomials. The linear or concave information functional (known background or \eqref{eq:fi}) of this averaged design is at least the minimum over the rotated templates for the original design, by Jensen's inequality. Diagonal designs have constant information across angles. Linearity gives the single-mode result; for \eqref{eq:two}, at fixed mean of $B_n$ take the upper boundary of the closed convex hull of the pairs $(B_n,A_n)$. An upper boundary point is in a segment between at most two hull extreme points or is itself extreme. Those extreme points are in the closure of the pairs, giving attainment or approximation by at most two modes. For a patch, the same diagonal decomposition and automorphism give $\T_{1_{D(a,s)}}^2=\T_{1_{D(a,s^2)}}$, which yields the stated integrals.
+\end{proof}
+
+This has a sharp small-patch reading. With $x=\varrho^2$ and $p_n=(n+1)(1-x)^2x^n$, put $p_*=\max_n p_n$. The weighted automorphism carries the top mode to the normalized kernel at the position. Its squared component on mode $n$ is $p_n$. All other eigenvalues of the patch operator are at most $s^4$. Dividing the two survey information scores by $s^4$ gives $p_*+O(s^2)$ when the uniform background is known and $q(1-q)+O(s^2)$ when it is unknown, with $q=\min(p_*,1/2)$. The latter maximization can use mixtures: as $n\to\infty$, $p_n\to0$ at $x<1$. The operator remainder, and hence this absolute error after normalization, is uniform across positions. For the known-background survey the leading sensitivity ratio versus retuning is $\sqrt{p_*}\sim\sqrt{(1-x)/e}$ as $x\uparrow1$, taking the small-patch leading coefficient first. The favorable high harmonic requires an equal-energy budget. If instead one caps the squared boundary-current norm, normalized mode $n$ costs an additional factor $n+1$, and the same leading known-background survey is maximized by $n=0$: $p_n/(n+1)=(1-x)^2x^n$. A current cap cannot be substituted silently for a power cap.
+
+Finite contacts with the same ideal sheet have access to a subset of harmonic drive and test fields; the full-boundary values are upper bounds, not predictions for a contact stencil. Known passive contact losses and their Johnson noise do not create a larger bound at equal \emph{total} dissipated energy; nor have we assumed that dense contacts, amplifiers and switching are free.
+
+
+\section{When conductivity grading helps a centered patch}
+Let the field template be $b=1_{\{|z|<a\}}$, $0<a<1$. Consider variable \emph{scalar} sheet conductivity $\sigma$ at the same constant local Hall mobility, so the response is still \eqref{eq:weak} with $\sigma$ inside the integral.
+
+\begin{theorem}\label{thm:radial}
+For any uniformly positive bounded radial conductivity $\sigma(r)$, the known-background normalized response of the centered patch is at most $a^2$. A homogeneous disk attains it. Thus positive concentric scalar grading cannot improve this response at fixed drive and test energies.
+\end{theorem}
+\begin{proof}
+Radial symmetry separates angular orders. For mode $n\ge1$ write $U(r)\cos(n\theta)$ (or its sine counterpart), normalize $U(1)>0$, and put $J=r\sigma U'$ and $x=\log r$. The finite-energy regular solution satisfies
+\[
+ U_x=J/\sigma,\qquad J_x=n^2\sigma U,\qquad
+ E_n(r)=\pi U(r)J(r),
+\]
+where $E_n(r)$ is the mode energy inside radius $r$, by Green's identity. On every finite interior annulus $U,J>0$: testing the scalar equation with the negative part gives $U\ge0$; $J$ is nondecreasing, and a negative value would force unbounded growth of $U$ toward the origin, contrary to finite angular energy. Interior strict positivity follows from the regular ODE system and a positive boundary value. The energy identity holds across radial material interfaces by flux continuity, and
+\[
+ \frac{d}{dx}\log E_n(e^x)
+   =\frac{J}{\sigma U}+\frac{n^2\sigma U}{J}\ge2n.
+\]
+Thus each mode puts at most $a^{2n}$ of its energy in the patch. Orthogonality over angle gives the bound $a^2$ on the energy fraction for any combination. Cauchy--Schwarz applied to the weighted Hall form in the patch proves the claim. Uniform orthogonal first harmonics have parallel-in-magnitude gradients, with a $90^\circ$ relative rotation, and attain equality.
+\end{proof}
+
+There is a different conclusion for angular grading. Consider a finite scalar two-material disk: alternate conductivities $\sigma_1,\sigma_2>0$ on the two halves of each of $M\ge3$ identical angular periods of length $\ell=2\pi/M$, and keep the same local Hall mobility. This ideal piecewise-constant model is a direct scalar geometry, not an assumption that an anisotropic homogenized tensor has already been fabricated. Put
+\[
+ \beta=\frac{2\sqrt{\sigma_1\sigma_2}}{\sigma_1+\sigma_2},\qquad
+ h(\xi)=\frac2\ell\arcsin\bigl(\beta\sin(\ell\xi/2)\bigr)
+ \quad\text{near }\xi=1.
+\]
+
+\begin{proposition}\label{prop:angular}
+There are two finite-energy boundary patterns on this angular laminate with normalized centered-patch response
+\begin{equation}\label{eq:angular}
+ h'(1)a^{2h(1)}
+ =\frac{\beta\cos(\pi/M)}{\sqrt{1-\beta^2\sin^2(\pi/M)}}\,a^{2h(1)} .
+\end{equation}
+This is achievable, not claimed optimal over two-dimensional material patterns. It exceeds $a^2$ for all sufficiently small $a$ when $\sigma_1\ne\sigma_2$ and $M$ is fixed. As $M\to\infty$, the displayed coefficient tends to $\beta a^{2\beta}$.
+\end{proposition}
+\begin{proof}
+A separated complex solution is $r^h F(\theta)$ with angular equation $-(\sigma F')'=h^2\sigma F$. The angular Bloch phase is imposed by $F(\theta+\ell)=e^{i\ell\xi}F(\theta)$ and the corresponding relation on its flux. For a half-cell of conductivity $\sigma_j$, the transfer matrix on $(F,\sigma F')$ has diagonal entries $\cos q$, off-diagonals $\sin q/(\sigma_j h)$ and $-\sigma_j h\sin q$, with $q=h\ell/2$. Multiplying the two gives half trace $1-2\beta^{-2}\sin^2 q$. Setting it equal to $\cos(\ell\xi)$ gives the stated branch. Its real and imaginary parts at $\xi=1$ are periodic on the whole disk, and $h>0$ makes their origin energy finite and their weak inner-circle flux vanish.
+
+Write $F=f+ig$ on a cell and $W=\sigma(fg'-gf')$, constant by the angular equation and flux matching. The energy of each real pattern $r^h f,r^h g$ is $(h M/2)\int_0^\ell \sigma|F|^2\,d\theta$; the two norms coincide since the sum of doubled Bloch phases vanishes for $M\ge3$. Their Hall form integrated in the patch is $\pi W a^{2h}$. Finally, differentiating the angular eigenproblem in the boundary phase $\ell\xi$, and integrating by parts, gives the boundary term $2\,\Im(\overline F\,\sigma F')=2W$, so
+\[
+ \frac{d(h^2)}{d(\ell\xi)}
+   =\frac{2W}{\int_0^\ell \sigma|F|^2\,d\theta}.
+\]
+Dividing the Hall form by the equal pattern energies yields $h'(1)a^{2h(1)}$.
+\end{proof}
+The direction of grading is therefore material: the concentric scalar upper bound does not apply to angular layers. In the many-period limit, the best value of the displayed $\beta a^{2\beta}$ for $0<\beta\le1$ is attained at $\beta=\min\{1,[2\log(1/a)]^{-1}\}$. For small $a$ it scales as $1/[2e\log(1/a)]$, rather than $a^2$, if the necessary conductivity contrast is available. This asymptotic optimizes the limiting family, not an unspecified finite material budget. The optimized family here grades the whole disk in angle; a separately engineered isotropic core is a different design. Polar-anisotropic shells and angular conducting wedges are established DC current concentrators \cite{Han}; two-dimensional Hall homogenization is also prior \cite{Briane}. The result here is the exact local Hall response for finite scalar Bloch patterns and the comparison against all concentric scalar profiles at the same mobility and energy normalization.
+
+For example, at $a=0.1$, $\sigma_1/\sigma_2=16$ and $M=12$, \eqref{eq:angular} gives $0.05346$, versus $0.01000$ for the best concentric scalar sheet. This is an equal-drive-energy model comparison with known background. The ideal fields have $h(1)<1$ for unequal conductivities; energy is integrable, but the drive gradient grows as $r^{h(1)-1}$ toward the apex. Finite core rounding, local current density and heating limits, and changes in Hall mobility need separate checks.
+
+\section{A physical smooth template: a centered calibration dipole}
+Let a weak vertical dipole of moment $m$ lie at height $h$ above the center of the homogeneous disk. In the normalized coordinate $r$ write $d=h/R>0$. The perpendicular field divided by $\mu_0m/(4\pi R^3)$ is
+\[
+ b_d(r)=\frac{2d^2-r^2}{(r^2+d^2)^{5/2}} .
+\]
+The radial Toeplitz eigenvalues are
+\begin{equation}\label{eq:dipole}
+ \lambda_n(d)=2(n+1)\int_0^1 b_d(r)\,r^{2n+1}\,dr,\qquad n\ge0.
+\end{equation}
+They determine the per-moment sensitivity by Theorem~\ref{thm:metric}; the angular boundary drive order is $n+1$, rather than $n$.
+
+\begin{proposition}\label{prop:dipole}
+With known uniform background, the optimal drive for the centered dipole is always either the linear ($n=0$) or quadrupolar potential ($n=1$). It is quadrupolar for
+\[
+ 0<d<d_*=\frac{q_*}{\sqrt{1-q_*^2}},\qquad q_*=\frac{2}{\sqrt3}-1 ;
+\]
+it is linear for $d>d_*$, with equality of magnitudes at $d=d_*$. For unknown common uniform background, the maximum eigenvalue is always $\lambda_0$. If $d\ge1/2$ the infimum is $b_d(1)$, approached by high orders. If $d<1/2$, the minimum is at a finite order, and as $d\uparrow1/2$ from below any minimizing order satisfies
+\[
+ n_{\min}(1-2d)\longrightarrow1,\qquad
+ \lambda_{\min}-b_d(1)=-\frac{L_*}{4}(1-2d)^2+o((1-2d)^2),
+ \quad L_*=\frac{6}{(5/4)^{7/2}} .
+\]
+Thus the use of a higher order near this height can recover only a quadratically small excess contrast over the rim limit.
+\end{proposition}
+\begin{proof}
+The flux primitive $r^2/(r^2+d^2)^{3/2}$ gives $\lambda_0=2/(1+d^2)^{3/2}$ and
+\[
+ \frac{\lambda_n}{\lambda_0}=(n+1)\left[1-2n\int_0^1
+           r^{2n+1}\left(\frac{1+d^2}{r^2+d^2}\right)^{3/2}dr\right].
+\]
+For $n\ge1$ this ratio strictly increases in $d$, with limit $-(n+1)/(2n-1)$ as $d\downarrow0$. The limit follows by dominated convergence since $n\ge1$. For $n=1$ direct integration gives $2-4/(1+q)^2$, $q=d/\sqrt{1+d^2}$. Thus no $n\ge2$ beats $\lambda_0$ in negative magnitude, and the claimed crossover follows once the positive maximum is established.
+
+Integration by parts gives
+\[
+ \lambda_n=b_d(1)-\int_0^1 b_d'(r)r^{2n+2}dr,\qquad
+ \lambda_{n+1}-\lambda_n=\int_0^1 b_d'(r)r^{2n+2}(1-r^2)dr .
+\]
+Here $b_d'(r)=3r(r^2-4d^2)/(r^2+d^2)^{7/2}$. At $d\ge1/2$ the sequence decreases. At $d<1/2$ its differences change sign at most once, from negative to positive: subtract $(2d)^2$ times a difference from the next difference to get a strictly positive integral. They are eventually positive because the positive region dominates as the radial power grows. In all cases $\lambda_n\to b_d(1)$ and $\lambda_0-b_d(1)=3/(1+d^2)^{5/2}>0$, so $\lambda_0$ is the largest eigenvalue.
+
+For the transition let $s=1-2d\downarrow0$ and set $r=1-st$. If $ns\to c>0$, then $b_d'(1-st)/s\to L_*(1-t)$. In the difference integral the remaining factors give
+\[
+ \frac{\lambda_{n+1}-\lambda_n}{2L_*s^3}
+   \longrightarrow\int_0^\infty t(1-t)e^{-2ct}dt
+             =\frac{c-1}{4c^3}.
+\]
+Dominated convergence follows from a uniform bound by a polynomial in $t$ times $e^{-c't}$ for some $c'>0$ when $ns$ stays near $c$. The single transition in sign forces $n_{\min}s\to1$. Applying the same substitution to $\lambda_n-b_d(1)$ gives the additional asymptotic with $\int_0^\infty(1-t)e^{-2t}dt=1/4$.
+\end{proof}
+
+At small $d$, $\lambda_0\to2$ and $\lambda_1\to-4$: the optimal sensitivity to the \emph{dipole moment}, in the stated units, saturates rather than following the local on-axis field $2/d^3$. Relative to that peak, the sensitivity is of order $d^3$. This is a weak-field derivative: to approach the source one must reduce the moment as needed so $|\mu_H B|\ll1$ throughout the plate. An annulus, anisotropic material, or a different outer shape is not the homogeneous full disk considered here.
+
+\paragraph{Bench controls and finite loops.}
+A physical circular current loop can approximate this dipole, but a comparison uses independently calibrated moments and heights, equal film drive energy (or equal powers and exposure times), equal noise bandwidth, and the same plate. A thin filament loop is a disk average of perpendicular dipoles. If its radius is $\varepsilon R$, the relative planar Fourier factor is $2J_1(\varepsilon k)/(\varepsilon k)$; averaging $\cos$ on the disk bounds its difference from $1$ by $\varepsilon^2k^2/8$. Since the radial dipole field has Bessel representation $\int_0^\infty k^2e^{-dk}J_0(kr)dk$, the normalized field discrepancy is at most $3\varepsilon^2/d^5$ uniformly on the plate. This conservative bound is for fixed positive height; one cannot let $d\to0$ at fixed loop radius and invoke a point model. A coil bench should separately check path and contact geometry, the zero-field noise covariance, and uniform-field and reversal controls. Existing local Hall scans and Hall-probe calibrations demonstrate relevant measurements \cite{Scherschligt,Gerken}, not equal-power tests of these modes or of angular laminate gain. None of the predicted gains here are measured results.
+
+\paragraph{Acknowledgment.}
+OpenAI's GPT-6.2 Astra was used in the development of this research.
+
+\begingroup
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{0pt}
+\bibitem{Fluitman} J. H. J. Fluitman, On the calculation of the response of (planar) Hall-effect devices to inhomogeneous magnetic fields, \emph{Sensors and Actuators} 2, 155--170 (1981/82). \href{https://doi.org/10.1016/0250-6874(81)80035-2}{DOI}.
+\bibitem{Koon} D. W. Koon and C. J. Knickerbocker, What do you measure when you measure the Hall effect?, \emph{Rev. Sci. Instrum.} 64, 510--513 (1993). \href{https://doi.org/10.1063/1.1144224}{DOI}.
+\bibitem{Scherschligt} J. K. Scherschligt and D. W. Koon, Measuring the Hall weighting function for square and cloverleaf geometries, \emph{Rev. Sci. Instrum.} 71, 587--588 (2000). \href{https://doi.org/10.1063/1.1150249}{DOI}.
+\bibitem{AusSym} U. Ausserlechner, The signal-to-noise ratio and a hidden symmetry of Hall plates, \emph{Solid-State Electron.} (2017). \href{https://doi.org/10.1016/j.sse.2017.06.007}{DOI}.
+\bibitem{AusNoise} U. Ausserlechner, The Ultimate Noise Limit for Hall Plates in Voltage, Current, and Hybrid Operating Modes, \emph{J. Appl. Math. Phys.} (2020). \href{https://doi.org/10.4236/jamp.2020.812223}{DOI}.
+\bibitem{Rozenblum} G. Rozenblum, On lower eigenvalue bounds for Toeplitz operators with radial symbols in Bergman spaces, \emph{J. Spectr. Theory} 1, 299--325 (2011). \href{https://doi.org/10.4171/JST/13}{DOI}.
+\bibitem{Ramos} J. P. G. Ramos and P. Tilli, A Faber--Krahn inequality for Wavelet transforms, \emph{Bull. London Math. Soc.} 55, 2018--2034 (2023). \href{https://doi.org/10.1112/blms.12833}{DOI}.
+\bibitem{Briane} M. Briane, D. Manceau, and G. W. Milton, Homogenization of the two-dimensional Hall effect, \emph{J. Math. Anal. Appl.} 339, 1468--1484 (2008). \href{https://doi.org/10.1016/j.jmaa.2007.07.044}{DOI}.
+\bibitem{Han} T. Han et al., Manipulating DC currents with bilayer bulk natural materials, \emph{Adv. Mater.} 26, 3478--3483 (2014). \href{https://doi.org/10.1002/adma.201305586}{DOI}.
+\bibitem{Gerken} M. Gerken et al., Traceably calibrated scanning Hall probe microscopy at room temperature, \emph{J. Sens. Sens. Syst.} 9, 391--399 (2020). \href{https://doi.org/10.5194/jsss-9-391-2020}{DOI}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

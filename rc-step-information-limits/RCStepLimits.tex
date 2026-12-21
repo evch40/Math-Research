@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp information limits for RC step responses from a frequency band},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{\vspace{-1.1em}Sharp information limits for RC step responses\\from a frequency band}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle\vspace{-2em}
+\begin{abstract}
+An impedance sweep need not determine a transient to the accuracy of the sweep. We consider passive RC driving-point impedances with a known compact interval of relaxation rates and known total residue. For adversarial complex error at most \(\epsilon\) on a fixed frequency band, the optimal worst-case error in the unit-current step response, measured uniformly on any fixed time window of positive length, is \(\epsilon^{\theta+o(1)}\). The exponent \(\theta\) is the harmonic measure at infinity of the measured band and its conjugate, with the negative relaxation-rate interval removed. A logarithmic number of designed frequency readings attains this exponent. Fewer than order \(\log(1/\epsilon)\) cannot guarantee any fixed power of the noise level, even for exact adaptive data; we compute the exact noiseless sample exponent. All lower bounds hold for pairs of finite passive networks. The trace result uses a first-moment witness and an entire-function argument, not a formal substitution of a single extrapolated frequency for a time waveform.
+\end{abstract}
+
+\section{Measurement problem and main result}
+Use fixed dimensionless units. Fix \(0<a<b<\infty\) and let \(\mu\) range over finitely supported probability measures on \([a,b]\). The impedance and step response are
+\[
+ Z_\mu(s)=\int_a^b \frac{d\mu(\lambda)}{s+\lambda},
+ \qquad
+ u_\mu(t)=\int_a^b \frac{1-e^{-\lambda t}}{\lambda}\,d\mu(\lambda).
+ \tag{1}
+\]
+Let \(I_\omega\subset(0,\infty)\) be a nonempty finite union of closed intervals of positive length, and let \(J=[T_0,T_1]\), \(0\le T_0<T_1<\infty\). Data at frequency \(\omega\in I_\omega\) are \(Z_\mu(i\omega)\) plus an arbitrary complex error of absolute value at most \(\epsilon\). In the full-band model the data are available at every such \(\omega\). In the \(m\)-reading model a deterministic procedure may choose at most \(m\) frequencies, including adaptively, within that band. Define \(R_{\infty,\epsilon}\) and \(R_{m,\epsilon}\) as the infima over procedures of the worst-case error \(\norm{\widehat u-u_\mu}_{L^\infty(J)}\), over the networks and the allowed errors. The number of RC sections is not bounded a priori. All intervals and normalizations are fixed as \(\epsilon\downarrow0\) or \(m\to\infty\).
+
+Let \(c=(a+b)/2,\ d=(b-a)/2\). The inverse branch \(\phi\) of
+\[
+ s(w)=-c+\frac d2(w+w^{-1}),\qquad |w|<1,\qquad \phi(\infty)=0
+ \tag{2}
+\]
+maps the exterior of the segment \([-b,-a]\) in the Riemann sphere onto \(\D\). Map both bands to \(E=\phi(iI_\omega\cup(-iI_\omega))\). Let \(h\) be the harmonic function on \(\D\setminus E\) equal to \(1\) on both sides of the arcs in \(E\) and \(0\) on the unit circle. Write
+\[
+ \theta=h(0),\qquad \rho_*=\min_{w\in E}|w|.
+\]
+Here \(0<\theta,\rho_*<1\). This is the harmonic measure of the measured conjugate bands at the point representing infinity, with the pole interval acting as the other boundary.
+
+\begin{theorem}\label{th:main}
+The full-band minimax exponent and the noiseless sample exponent are
+\[
+ \lim_{\epsilon\downarrow0}\frac{\log R_{\infty,\epsilon}}{\log\epsilon}
+      =\theta,\qquad
+ \lim_{m\to\infty}-\frac{\log R_{m,0}}m
+      =2\log(1/\rho_*).
+ \tag{3}
+\]
+There are nonadaptive designs with \(m=O(\log(1/\epsilon))\) attaining the first exponent, whereas \(m=o(\log(1/\epsilon))\) cannot guarantee an error \(O(\epsilon^\alpha)\) for any \(\alpha>0\), even with deterministic adaptive noiseless readings. These statements hold for every \(J\) above, including \(T_0>0\).
+\end{theorem}
+
+\paragraph{Context and scope.}
+Frequency fits are routinely converted to transient models; see Gustavsen and Semlyen \cite{GS} and the supercapacitor study of Allagui et al.~\cite{AFE}. Grabovsky \cite{G} treats finite Stieltjes interpolation and uncertainty at a queried frequency; Grabovsky and Hovsepyan \cite{GH,GH2} treat pointwise continuation from passive frequency data and Hardy data, respectively. Brown and Grabovsky \cite{BG} start with observations of a completely monotone time function rather than its complex impedance. Demanet and Townsend \cite{DT} obtain sharp point extrapolation from noisy equally spaced data under a Bernstein-ellipse prior. Finite Blaschke products in optimal recovery and recovery of derivatives of analytic functions are classical \cite{DMR,RSW}; see also Hovsepyan \cite{Hov} for discrete pointwise continuation. The zero-set adversary below uses the classical mechanism. Goel's recent preprint \cite[Theorem~2B]{Goel} applies a related adaptive Blaschke argument to contrast calibration in composite media, not step responses. The result here concerns the entire step trace from impedance data, preserving positivity, a known rate interval and a known total residue. The phase is observed along with amplitude; no statistical noise assumption, fixed-order identification, or fixture claim is used.
+
+\section{From passive impedances to functions on a disk}
+The extension from finite to all probability measures will only be used for intermediate constructions. Put \(\lambda=c-d\cos v\), \(0\le v\le\pi\). Define
+\[
+ F_\mu(w)=\frac{d(1-w^2)}{2w}Z_\mu(s(w))
+   =\int\frac{1-w^2}{1-2w\cos v+w^2}\,d\mu(\lambda).
+ \tag{4}
+\]
+The value at zero is \(1\). The kernel is the average of \((1+we^{iv})/(1-we^{iv})\) and \((1+we^{-iv})/(1-we^{-iv})\). Thus \(F_\mu\) is analytic, real on real radii, and has positive real part. Conversely every such disk function with \(F(0)=1\) has a positive Herglotz probability measure on the circle; real symmetry makes the measure invariant under conjugation, and pushing forward under \(c-d\cos v\) yields (4). We use the classical Herglotz representation; no bound on the representing density is required.
+
+For two measures let \(G=F_{\mu_1}-F_{\mu_2}\), \(\Delta Z=Z_{\mu_1}-Z_{\mu_2}\), and \(U=u_{\mu_1}-u_{\mu_2}\). In particular \(G(0)=0\) and
+\[
+ U''(0)=-\int\lambda\,d(\mu_1-\mu_2)(\lambda)=\frac d2 G'(0).
+ \tag{5}
+\]
+There are constants bounded away from zero and infinity relating \(\norm{G}_E\) and \(\norm{\Delta Z}_{iI_\omega}\) by (4) and real symmetry. Each probability measure gives a disk Hardy bound: for \(0<p<1\), the analytic principal power satisfies
+\[
+ \frac1{2\pi}\int_0^{2\pi}|F_\mu(re^{iv})|^p\,dv
+ \le \frac{1}{\cos(\pi p/2)}\frac1{2\pi}\int_0^{2\pi}
+           \Re\bigl(F_\mu(re^{iv})^p\bigr)\,dv=\frac1{\cos(\pi p/2)} .
+\]
+Hence the circular \(p\)-means of \(G\) are uniformly bounded as well, even when the original measures have atoms at either interval endpoint.
+
+We will use two transfer inequalities. For small \(r>0\), map \(|w|=r\) to an ellipse surrounding the poles. For \(t\in J\), the entire kernel \(K_t(s)=(e^{st}-1)/s\) has a removable value at zero. Cauchy's formula and (1), followed by (4), give
+\[
+ U(t)=\frac{1}{2\pi i}\oint K_t(s)\Delta Z(s)\,ds,\qquad
+ \norm U_J\le C e^{C/r}\sup_{|w|=r}|G(w)|.
+ \tag{6}
+\]
+The contour is taken counterclockwise in the \(s\)-plane. Indeed \(|K_t(s)|\le T_1 e^{T_1|s|}\), the ellipse length is \(O(r^{-1})\), and the factor \(2w/[d(1-w^2)]\) in \(\Delta Z\) is \(O(r)\). Here and below \(C\) may change and depends only on the fixed classes and intervals.
+
+The converse transfer controls a moment by the trace. There are constants \(C_1,C_2,C_3>1\) such that for \(N\ge2\)
+\[
+ \norm U_J\ \ge\
+ C_1^{-N}|U''(0)|-C_2(C_3/N)^N.
+ \tag{7}
+\]
+To prove this, let \(P_N\) be the degree-\(N\) Taylor polynomial of \(U\) at zero. Since \(\lambda\le b\) and the signed measure has total variation at most \(2\), the uniform tail on \([0,T_1]\) is bounded by \(C_2(C_3/N)^N\), by the series of the exponential and the factorial bound. We have \(P_N''(0)=U''(0)\). Rescale \(J\) to \([-1,1]\) and expand \(P_N\) in Chebyshev polynomials. Each coefficient is at most twice \(\norm{P_N}_J\) in modulus. On a fixed complex circle about the original origin, the rescaled Chebyshev polynomials of degree \(k\) are bounded by \(C^k\) by their three-term recurrence. Cauchy's estimate on that circle then gives \(|P_N''(0)|\le C_1^N\norm{P_N}_J\). This proves (7), including for time windows not meeting \(0\). In particular a family with \(|U''(0)|\ge \exp[-(\beta+o(1))L]\) has \(\norm U_J\ge\exp[-(\beta+o(1))L]\), by taking \(N=\lceil K L/\log L\rceil\) for any fixed \(K>\beta\). The statement also applies with an arbitrarily small fixed slack in \(\beta\).
+
+\section{The sharp full-band exponent}
+If the impedance difference on the band is at most a small \(\delta\), write \(D_R=\{|w|<R\}\setminus E\), where \(R<1\) and \(E\) is inside the circle. On \(E\), \(|G|\le C\delta\); on the outer circle take the nonnegative boundary data \(\log^+|G|\) and let \(P_R\) be their Poisson extension to \(|w|<R\). Its value is uniformly bounded for \(w\) in a fixed suitable neighborhood of zero and \(R\) sufficiently close to \(1\), by the \(p\)-mean bounds and \(\log^+x\le x^p/p\). Let \(h_R\) solve the same slit problem as \(h\), with the circle of radius \(R\). The subharmonic maximum principle gives
+\[
+ \log|G(w)|\le h_R(w)\log(C\delta)+P_R(w).
+\]
+It applies also at a zero of \(G\), with the left side interpreted as \(-\infty\). On \(|w|=R\) we have \(0\le h\le o(1)\) uniformly as \(R\uparrow1\), so comparison shows that \(h_R\to h\). Therefore \(|G(w)|\le C\delta^{h(w)}\) uniformly on a sufficiently small fixed disk. On \(|w|=r\) in that disk, \(h(w)\ge\theta-Cr\) by interior harmonic regularity. In (6) take \(r=(\log(1/\delta))^{-1/2}\) for small \(\delta\); then
+\[
+ \norm U_J\le C\exp\bigl(-\theta\log(1/\delta)+C\sqrt{\log(1/\delta)}\bigr).
+ \tag{8}
+\]
+Two networks compatible with the same \(\epsilon\)-noisy data differ by at most \(2\epsilon\) on the band. An estimator can select any compatible network and return its trace; the resulting error is bounded by the diameter (8). No computational guarantee for this selector is required to bound the minimax risk.
+
+For the lower bound use the disk Green kernel
+\[
+ g(w,z)=\log\frac{|1-\overline z w|}{|w-z|}.
+\]
+There is a symmetric probability measure \(\nu\) on \(E\) and \(\gamma>0\) such that \(\int g(w,z)\,d\nu(z)=\gamma h(w)\), with \(h=1\) on \(E\). Here is a direct construction, to clarify the role of the slit endpoints. After overlapping bands are merged, \(E\) is a finite union of disjoint analytic arcs inside the disk, disjoint from zero. The Dirichlet solution is continuous at its boundary: locally flatten each arc, and at a tip use the positive harmonic barrier \(\Re(z^\alpha)\), \(0<\alpha<1/2\), on a disk cut along the negative real axis. At other slit points either side is locally a half-disk and admits the corresponding rotated barrier. The outside circle has ordinary disk barriers. Extend \(h\) by \(1\) on \(E\). It is continuous and superharmonic on the disk (harmonic off \(E\), and satisfies the local supermean property on \(E\) by its maximum value). Its Riesz measure \(-\Delta h/(2\pi)\) is positive, finite, and supported on \(E\). Its Green potential equals \(h\) by Riesz decomposition and the vanishing outer boundary values; the potential tends uniformly to zero near that boundary because its measure is compactly supported. This also gives the pointwise equality on the slit with the superharmonic representative. The measure is nonzero, since \(h=1\) there, and is symmetric by uniqueness and conjugation. Normalize it to obtain \(\nu\), with the inverse mass denoted by \(\gamma\).
+
+Green potentials and minimal Blaschke products are classically linked; see Fisher and Saff \cite{FS}. Choose empirical probability measures \(\nu_N\) on \(E\), with an even number \(N\) of equally weighted points in conjugate pairs, converging weakly to \(\nu\). This can be done by approximating the restriction to the upper or lower set and reflecting. Let \(B_N(w)\) be the product of the finite disk Blaschke factors \((w-z)/(1-\overline z w)\) at those points, counted with multiplicity. It is bounded by one, real-symmetric, and
+\[
+ -N^{-1}\log|B_N(w)|=\int g(w,z)\,d\nu_N(z),\qquad
+ B_N(0)=\exp[-N(\gamma\theta+o(1))]>0.
+ \tag{9}
+\]
+The last relation uses the continuous kernel at zero and conjugate pairs. On \(E\) the potentials have a uniform lower asymptotic \(\gamma-o(1)\). In fact \(g\wedge M\) is continuous on \(E\times E\), including on the diagonal, and its empirical integrals converge uniformly for each \(M\) by compactness and equicontinuity. The limit integrals increase to the constant \(\gamma\) on \(E\), uniformly by Dini's theorem. Thus
+\[
+ \sup_E|B_N|\le \exp[-N(\gamma-o(1))].
+ \tag{10}
+\]
+
+The analytic functions \(F_\pm=1\pm \tfrac12 wB_N(w)\) have positive real part, value \(1\) at zero and real symmetry, hence represent two admissible probability measures apart from possible infinite support. Their difference is \(G=wB_N\), so (5) gives \(|U''(0)|=(d/2)B_N(0)\). The impedance difference on the band is bounded by a fixed constant times (10). Fix any \(0<\eta<\gamma\). For every sufficiently small \(\epsilon\), choose an even \(N\) of size \((\log(1/\epsilon)+O(1))/(\gamma-\eta)\), rounded up, so that the difference is at most \(\epsilon\). By (7) the trace separation is at least
+\[
+ \exp\left[-\left(\frac{\gamma\theta}{\gamma-\eta}+o(1)\right)\log(1/\epsilon)\right].
+ \tag{11}
+\]
+The two measures can be replaced by finite positive quadratures without changing their first moments. More precisely, for degree \(k\) the vector of the first \(k\) moments is a convex combination of at most \(k+1\) moment-curve points, by Carath\'eodory's theorem for convex hulls. The complex kernels \((i\omega+\lambda)^{-1}\), as functions of \(\lambda\), are holomorphic and uniformly bounded on a fixed Bernstein ellipse about \([a,b]\) for all measured \(\omega\). Uniform polynomial approximation there gives a band error \(O(\kappa^{-k})\) for some \(\kappa>1\) when passing to the moment quadrature. Taking \(k=O(\log(1/\epsilon))\) large enough makes both replacement errors at most \(\epsilon/2\). The second derivative remains unchanged, and (7) still gives (11) for the finite pair. Their common midpoint impedance data are within \(\epsilon\) of each network, so half the separation is a lower bound on risk. Letting \(\eta\downarrow0\) and combining with (8) proves the first limit in (3).
+
+\section{Exact and noisy frequency sampling}
+\paragraph{Lower bound, including adaptive queries.}
+Run the deterministic protocol on the reference answers corresponding to \(F_0=1\). Even when this reference is not a finite network, every finite prefix is feasible: the real and imaginary parts of the previous impedance values are continuous functions of \(\lambda\), so Carath\'eodory's theorem matches their expectations by a finite positive measure. Let \(q\le m\) be the number of frequencies queried on the reference transcript. Use the product \(B(w)\) with zeros at the \(q\) mapped sites and their conjugates. Then \(F_\pm=1\pm\tfrac12 wB(w)\) agree with the reference at every queried site, and
+\[
+ |U''(0)|=\tfrac d2|B(0)|
+      =\tfrac d2\prod_{j=1}^{q}|\phi(i\omega_j)|^2
+      \ge \tfrac d2\rho_*^{2m}.
+ \tag{12}
+\]
+Match the \(2q\) real impedance coordinates and the first moment by positive quadrature for each measure, preserving (12) and every sample exactly. Carath\'eodory gives at most \(2q+2\) atoms; at most \(q+1\) also suffice by using Gaussian quadrature with measure \(d\mu(\lambda)/Q(\lambda)\), \(Q(\lambda)=\prod_{j=1}^{q}(\lambda^2+\omega_j^2)\), and multiplying its weights by \(Q\) at the nodes. Indeed multiplying the target integrands \(1,\lambda,\Re(i\omega_j+\lambda)^{-1},\Im(i\omega_j+\lambda)^{-1}\) by \(Q\) gives polynomials of degrees at most \(2q+1\). The finite networks therefore induce the same transcript, including all adaptive decisions. From (7) with \(L=m\), the worst-case error of any protocol is at least \(\exp[2m\log\rho_*-o(m)]\). A fixed finite reading cap also gives a positive error lower bound by (7), taking \(N\) sufficiently large. This lower bound holds without noise, so it precludes a positive power of \(\epsilon\) with \(m=o(\log(1/\epsilon))\).
+
+\paragraph{Matching noiseless upper bound.}
+Choose \(m\) distinct positive-band frequencies with \(|\phi(i\omega_j)|\le \rho_*+m^{-1/2}\), possible by continuity and the positive length of the containing band. For two networks compatible with the exact data, \(G\) vanishes at these points and their conjugates. Dividing by the corresponding product \(B\) gives an analytic function with the same uniform Hardy \(p\)-mean bound: on circles of radii tending to \(1\), the minimum modulus of the finite product tends to \(1\), and the radial means of the quotient's \(p\)-th modulus are nondecreasing. Local subharmonic bounds then give \(|G/B|\le C\) near zero, with a constant independent of \(m\). For \(|w|=m^{-1/2}\), each factor has modulus at most
+\[
+ \frac{\rho_*+2m^{-1/2}}{1-m^{-1/2}(\rho_*+m^{-1/2})}.
+\]
+Use this product bound in (6). The diameter is at most \(C\exp[2m\log\rho_*+O(\sqrt m)]\). This relatively tight noiseless design is not asserted to have stable clustered sampling under noise. For a single band the minimum radius is attained at its upper frequency: each ellipse \(|w|=r\) has semiaxes \(d(r+r^{-1})/2\) and \(d(r^{-1}-r)/2\) in the \(s+c\) plane, and its crossing height on the vertical line \(\Re(s+c)=c\) strictly increases as \(r\) decreases. Together with (12) this proves the second limit in (3).
+
+\paragraph{Noisy upper bound with logarithmically many samples.}
+Use Chebyshev points, separately on each positive-frequency band component. The functions \(\omega\mapsto Z_\mu(i\omega)\) are uniformly bounded and analytic on a fixed complex neighborhood of each component because the rate interval is strictly positive and all measures have mass one. If two compatible functions differ by at most \(2\epsilon\) at \(m_0\) Chebyshev points of one component, interpolation gives a uniform bound \(C(1+\log m_0)\epsilon+C\kappa_0^{-m_0}\) there for some \(\kappa_0>1\). This follows from the logarithmic Lebesgue constant and geometric decay of the interpolation error for bounded functions on a fixed Bernstein ellipse. Taking \(m_0\) a sufficiently large multiple of \(\log(1/\epsilon)\) makes the full-band discrepancy \(\epsilon^{1-o(1)}\). The same selector argument with (8) gives rate \(\epsilon^{\theta-o(1)}\), while the full-band lower bound applies to any procedure using only those data. This proves the sample claim in Theorem~\ref{th:main} without assuming equispaced samples or independent errors.
+
+\paragraph{Arbitrary fixed noiseless designs.}
+For distinct frequencies prescribed in advance, let \(D_m=\prod_{j=1}^{m}|\phi(i\omega_j)|^2\). The noiseless minimax error for that design lies between \(D_m\exp[-C m/\log(m+2)]\) and \(C D_m\exp(C\sqrt m)\), with constants uniform over the design (enlarging them for bounded \(m\)). For the lower bound use the same adversary, which gives \(|U''(0)|=(d/2)D_m\), and (7) with \(N\) a sufficiently large multiple of \(m/\log(m+2)\), using \(D_m\ge\rho_*^{2m}\). For the upper bound each Blaschke factor on \(|w|=m^{-1/2}\) is at most its value in modulus at zero times \(1+O(m^{-1/2})\), since \(|\phi(i\omega_j)|\ge\rho_*\). Equations (4) and (6) and the quotient bound above then apply. Very closely spaced distinct sites are allowed in this exact-arithmetic statement.
+
+\section{An explicit high-band geometry limit}
+For fixed \(a,b\) and fixed \(\beta\le1\), use \(I_\omega=[W,W+W^\beta]\) and send \(W\) to infinity. The corresponding exponent is
+\[
+ \theta(W)=\frac{2}{3-\beta}+O(1/\log W).
+ \tag{13}
+\]
+In particular a fixed angular bandwidth gives a limiting exponent \(2/3\). To see this, parametrize each mapped arc by the image of \(\pm i(W+W^\beta x)\), \(x\in[0,1]\). Every modulus is comparable to \(W^{-1}\) by (2) and the arcs are separated by a comparable distance (their leading imaginary parts have opposite signs). On the same arc, the identity \(s(w)-s(z)=(d/2)(w-z)(1-(wz)^{-1})\) shows that the distance between parameters \(x,y\) is comparable to \(W^{\beta-2}|x-y|\). At these moduli the numerator in \(g\) has logarithm \(O(W^{-2})\). Let \(\tau\) put half its mass on each arc, uniformly in the parameter \(x\). Uniformly on \(E\), its potential is \(\frac{3-\beta}{2}\log W+O(1)\): the cross-arc term is \(\log W+O(1)\), and the same-arc term averages \((2-\beta)\log W-\log|x-y|+O(1)\), where the log integral is uniformly bounded. Integrating the test potential against \(\nu\), and exchanging the two measures, gives \(\gamma=\int(\int g(w,z)d\tau(z))d\nu(w)\), since the equilibrium potential is \(\gamma\) on \(E\). Also \(\int g(0,z)\,d\nu(z)=\log W+O(1)\). Dividing by \(\gamma\) proves (13). It is an iterated limit for the exponent in (3), not an estimate uniform in \(W\) for a fixed noise level. For example the one-section measures \(\delta_a,\delta_b\) have impedance difference at most \((b-a)/W^2\) on the high band, but their fixed time-window step traces stay a strictly positive distance apart. At fixed noise they become indistinguishable for large enough \(W\).
+
+\section{Electrical meaning}
+With physical residue \(A_j>0\) and rate \(\lambda_j>0\), \(A_j/(s+\lambda_j)\) is the impedance of one parallel resistor--capacitor section with \(R_j=A_j/\lambda_j\), \(C_j=1/A_j\). A sum of terms is a series connection of these sections. The rate and angular frequency have units \(\mathrm{s}^{-1}\), \(A_j\) has units \(\Omega/\mathrm{s}=\mathrm{F}^{-1}\), and the step response in (1) scales as impedance. With initially uncharged capacitors and a current step of amplitude \(I_0\), the terminal voltage is \(I_0u_\mu(t)\) in physical units. The known total residue is the coefficient \(\lim_{s\to+\infty}sZ(s)\), the initial voltage slope per ampere, not the DC resistance \(Z(0)\). The model excludes instantaneous series resistance unless it is already known and subtracted.
+
+The theorem compares exact or bounded-error complex \emph{impedance} readings. A negative-frequency value is supplied by conjugation, not by another independent reading. It does not assign an error to measured reflection coefficients, certify a rational-fitting routine, identify the circuit order, or apply to RLC branches, unmodeled relaxation rates, unknown initial charge, or a window length that changes with precision. In particular the same logarithmic exponent for every fixed nondegenerate window does not establish a pointwise lower bound at an isolated prescribed time.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{10}
+\bibitem{AFE} A. Allagui, M. E. Fouda, A. S. Elwakil and C. Psychalinos, Time-domain response of supercapacitors using their impedance parameters and Fourier series decomposition of the excitation signal, \emph{J. Electroanal. Chem.} 947 (2023), 117751. \href{https://doi.org/10.1016/j.jelechem.2023.117751}{doi:10.1016/j.jelechem.2023.117751}.
+\bibitem{BG} H. J. Brown and Y. Grabovsky, On feasibility of extrapolation of completely monotone functions, \emph{SIAM J. Math. Anal.} 56 (2024), 7713--7747. \href{https://doi.org/10.1137/24M1652325}{doi:10.1137/24M1652325}.
+\bibitem{DT} L. Demanet and A. Townsend, Stable extrapolation of analytic functions, \emph{Found. Comput. Math.} 19 (2019), 297--331. \href{https://arxiv.org/abs/1605.09601}{arXiv:1605.09601}.
+\bibitem{DMR} N. Dyn, C. A. Micchelli and T. J. Rivlin, Blaschke products and optimal recovery in \(H^\infty\), \emph{Calcolo} 24 (1987), 1--21. \href{https://doi.org/10.1007/BF02576413}{doi:10.1007/BF02576413}.
+\bibitem{FS} S. D. Fisher and E. B. Saff, The asymptotic distribution of zeros of minimal Blaschke products, \emph{J. Approx. Theory} 98 (1999), 104--116. \href{https://www.math.vanderbilt.edu/saffeb/texts/169.pdf}{Author copy}.
+\bibitem{G} Y. Grabovsky, Reconstructing Stieltjes functions from their approximate values: a search for a needle in a haystack, \emph{SIAM J. Appl. Math.} 82 (2022), 1135--1166. \href{https://doi.org/10.1137/21M1392279}{doi:10.1137/21M1392279}.
+\bibitem{GH} Y. Grabovsky and N. Hovsepyan, On the feasibility of extrapolation of the complex electromagnetic permittivity function using Kramers--Kronig relations, \emph{SIAM J. Math. Anal.} 53 (2021), 6993--7023. \href{https://doi.org/10.1137/20M1369427}{doi:10.1137/20M1369427}.
+\bibitem{GH2} Y. Grabovsky and N. Hovsepyan, Optimal error estimates for analytic continuation in the upper half-plane, \emph{Comm. Pure Appl. Math.} 74 (2021), 140--171. \href{https://doi.org/10.1002/cpa.21901}{doi:10.1002/cpa.21901}.
+\bibitem{Goel} D. Goel, Spatial correlations cannot pin down a composite's conductivity or tell whether it percolates, preprint (2026). \href{https://hexagonmath.org/pdf/2612.04549v1}{hexagon:2612.04549v1}.
+\bibitem{GS} B. Gustavsen and A. Semlyen, Rational approximation of frequency domain responses by vector fitting, \emph{IEEE Trans. Power Deliv.} 14 (1999), 1052--1061. \href{https://doi.org/10.1109/61.772353}{doi:10.1109/61.772353}.
+\bibitem{Hov} N. Hovsepyan, On the optimal analytic continuation from discrete data, \emph{Houston J. Math.} 48 (2022), 281--293. \href{https://www.math.uh.edu/~hjm/Vol48-2.html}{Journal record}.
+\bibitem{RSW} T. J. Rivlin, St. Ruscheweyh, D. Shaffer and K. J. Wirths, Optimal recovery of the derivative of bounded analytic functions, \emph{IMA J. Numer. Anal.} 3 (1983), 327--332. \href{https://doi.org/10.1093/imanum/3.3.327}{doi:10.1093/imanum/3.3.327}.
+\end{thebibliography}
+\end{document}
+

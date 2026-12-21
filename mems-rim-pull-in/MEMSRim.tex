@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Optimal electrode layouts for stationary MEMS pull-in},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{\vspace{-1.1em}Optimal electrode layouts\\for stationary MEMS pull-in}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle\vspace{-2em}
+\begin{abstract}
+For a voltage-controlled tension membrane on a disk, we optimize the stationary pull-in threshold over all bounded electrostatic loading patterns of fixed mass. The unique best pattern concentrates the loading in a rim annulus; competing patterns need not be radial. With no background actuation the smallest possible threshold deficit at a given small \(L^1\) layout error is cubic. With a small positive loading floor \(b\), it is of order the sum of a cubic term and \(b\) times a quadratic term, uniformly as \(b\) vanishes. The proof uses a change of variable and the positive null eigenfunction at the optimal fold to certify the global bound. For a thin active rim, an explicit one-dimensional quadrature gives the leading threshold.
+\end{abstract}
+
+\section{Model and results}
+Let \(B\) be the unit ball in \(\R^n\), \(n\ge1\), and use normalized volume \(dx/|B|\) for ball integrals without an explicit \(dx\). For \(p>1\) let \(f(u)=(1-u)^{-p}\). Define the regular stationary threshold \(\Lambda(q)\) as the supremum of \(\lambda\ge 0\) for which
+\[
+ -\Delta u=\lambda q f(u)\quad\text{in }B,\qquad
+ u|_{\partial B}=0,\qquad 0\le u,\quad \sup_B u<1.
+ \tag{1}
+\]
+Solutions are weak, with zero boundary trace. Interior separation from 1 makes elliptic regularity available up to the boundary for bounded \(q\). We impose \(b\le q\le1\) and
+\[
+ \int_B q\,\frac{dx}{|B|}=b+(1-b)(1-a^n),\qquad 0<a<1,
+ \qquad q_b^*(x)=b+(1-b)\mathbb 1_{\{|x|\ge a\}} .
+ \tag{2}
+\]
+Thus the mass of the normalized loading contrast \((q-b)/(1-b)\) is fixed. For \(b=0\) the coefficient is zero in the inactive part of the optimal pattern. The physical tension model below uses \(n=p=2\); the other exponents and dimensions are mathematical extensions.
+
+\begin{theorem}\label{main}
+Fix \(n,p,a\) as above. There are \(b_0>0\) and \(c,C>0\), depending only on these parameters, such that for every \(0\le b\le b_0\), the unique maximizer of \(\Lambda(q)\) subject to (2) is \(q_b^*\) up to null sets. Write \(D=\norm{q-q_b^*}_{L^1(B,dx/|B|)}\). Then
+\[
+ \Lambda(q_b^*)-\Lambda(q)\ \ge\ c(bD^2+D^3).
+ \tag{3}
+\]
+For every such \(b\) and every sufficiently small \(h>0\), there are volume-preserving interface swaps \(q_{b,h}\) with \(D=2(1-b)h\) and
+\[
+ \Lambda(q_b^*)-\Lambda(q_{b,h})\ \le\ C(bD^2+D^3).
+ \tag{4}
+\]
+All optimizing thresholds are regular folds on the radial shooting branch.
+If \(b=0\) and the shell width \(\delta=1-a\) tends to zero, then
+\[
+ \delta^2\Lambda(q_0^*)=\mathcal L_p+O_{n,p}(\delta),\qquad
+ \mathcal L_p=\max_{Z>1}\frac{p-1}{2Z^{p+1}}
+     \left(\int_1^Z\frac{dt}{\sqrt{1-t^{1-p}}}\right)^2 .
+ \tag{5}
+\]
+\end{theorem}
+
+\paragraph{Related work.}
+Pelesko \cite{Pelesko} uses shooting for prescribed dielectric profiles. Guo, Pan and Ward \cite{GPW} obtain pull-in bounds and bifurcation values for chosen profiles, while Ghoussoub and Guo \cite{GG} establish the stationary threshold and its dependence on the domain and permittivity. Schwarz rearrangement gives a comparison toward \emph{smaller} thresholds for centrally concentrated loading \cite[Proposition~2.2.1]{EGG}. Esteve and Souplet \cite{ES} address parabolic touchdown localization under variable loading. Ring forcing is not itself new: Bayram et al.\ \cite[Section~III]{BYEK} report simulated increases in collapse voltage in an annular electrode family while changing the electrode area, and ring counter-electrodes are used in focusing mirrors and modeled for tunable interferometers \cite{MESF,Huber}. For \(p=2\), the power-profile formula of Cowan and Ghoussoub \cite[Section~4]{CG} and the first-eigenfunction bound of \cite[Proposition~2.5]{GG} already give the order of the best threshold at small mass. Our result identifies its exact optimizing profile and leading thin-rim coefficient, and quantifies the loss for arbitrary, possibly nonsymmetric, competitors.
+
+\section{The regular fold and a global identity}
+We first construct a suitable solution for \(q_0^*\), then continue it for small \(b\). Write a radial shot as
+\[
+ u(r)=1-\frac{w(r)}{w(1)},\qquad
+ (r^{n-1}w')'=\mu r^{n-1}q_b^*(r)w^{-p},\quad
+ w(0)=1,\quad w'(0)=0,\quad
+ \lambda_b(\mu)=\frac{\mu}{w(1)^{p+1}}.
+ \tag{6}
+\]
+The equation at the origin is understood as the radial integral equation. For \(\mu\ge0\) it has a unique solution on \([0,1]\), with \(w\ge1\) and \(w'\ge0\), by the integral equation and ordinary differential equation continuation away from zero. In particular the construction is regular at each finite \(\mu\). Smooth dependence locally on \(\mu,b\) follows from this same integral equation: its twice-integrated radial kernel acts on bounded functions with norm at most \(r^2/(2n)\) on \([0,r]\). One can differentiate the contraction construction on a small initial interval and continue the parameter derivatives away from the origin. The jump at the fixed radius \(a\) causes no problem for the integral equation.
+
+At \(b=0\), \(w=1\) on \(r\le a\). On \(a\le r\le a+\mu^{-1/2}\), for large \(\mu\), \(w''\le\mu\) gives \(w\le3/2\). Integrating the positive source on this interval shows \(r^{n-1}w'(r)\ge c\sqrt\mu\) thereafter. Hence \(w(1)\ge c'\sqrt\mu\) for all sufficiently large \(\mu\), and \(\lambda_0(\mu)\to0\) as \(\mu\to\infty\) because \(p>1\). Since it also starts at zero and is positive for \(\mu>0\), it has a positive maximum at a finite stationary parameter. At such a parameter, differentiation of (1) gives
+\[
+ L_u u_\mu=\lambda_b'(\mu)q_b^* f(u),\qquad
+ L_u=-\Delta-\lambda_b q_b^* f'(u).
+ \tag{7}
+\]
+The derivative \(u_\mu\) is nonzero there, because \(\lambda_b'=0\) in (6) implies \(w_\mu(1)/w(1)=1/[(p+1)\mu]>0\), so \(u_\mu(0)>0\). At the maximum for \(b=0\), the first eigenvalue of \(L_u\) is therefore nonpositive. It is positive at \(\mu=0\); continuity of bounded potentials gives an intermediate parameter with first eigenvalue zero. At that parameter let \(\psi>0\) be a first eigenfunction with zero trace. It is radial by simplicity and normalized in \(L^2\). Pairing (7) with \(\psi\) shows \(\lambda_0'=0\), and then \(u_\mu\) is a positive multiple of \(\psi\), since \(u_\mu(0)>0\). Differentiating once more gives
+\[
+ \lambda_0''(\mu)=-\lambda_0(\mu)
+ \frac{\int_B\psi\,q_0^* f''(u)\,u_\mu^2\,dx}
+      {\int_B\psi\,q_0^* f(u)\,dx}<0.
+ \tag{8}
+\]
+There is thus a smooth nearby stationary parameter for small \(b\ge0\) by the implicit function theorem. Simplicity and the spectral gap of the next eigenvalue imply that the zero eigenvalue obtained by differentiating (6) is still principal there. Write \(u_*,\lambda_*,\psi\) for this fold at \(b\); what follows shows that it is the global threshold for the shell. All regularity and parameter bounds in a fixed small closed neighborhood of this fold may be chosen uniform for \(0\le b\le b_0\), by decreasing \(b_0\) if needed.
+
+\paragraph{The comparison identity.}
+The substitution \((1-u)^3\) appears in the earlier first-eigenfunction bound at \(p=2\) \cite[Eqs.~(2.2.8)--(2.2.10), author version]{EGG}. Here we retain the gradient remainder and pair it with the adjoint at the fold. For \(v=(1-u)^{p+1}\), set \(F(v)=\Delta v-\frac{p}{p+1}|\nabla v|^2/v\). Then
+\[
+ F(v)=(p+1)\lambda q,\qquad v|_{\partial B}=1 .
+\]
+Put \(v_*=(1-u_*)^{p+1}\) and \(\phi=f(u_*)\psi\).
+For \(w=v-v_*\), the corresponding linear perturbation of \(u\) is
+\(\zeta=-f(u_*)\,w/(p+1)\). It has zero trace, and the linearization is
+\[
+ DF(v_*)[w]=(p+1)f(u_*)^{-1} L_{u_*}\zeta .
+\]
+This follows by differentiating \(F(v)=(p+1)f(u)^{-1}(-\Delta u)\). Thus its pairing with \(\phi\) vanishes, by self-adjointness and \(L_{u_*}\psi=0\). All these pairings are justified in the weak formulation: bounded right-hand sides give \(W^{2,t}(B)\) for each finite \(t\), in particular the differentiated compositions remain in \(W^{2,t}\) when the denominator is bounded below. Pointwise the quadratic-over-linear remainder is exact:
+\[
+ \frac{|\nabla v|^2}{v}
+ -\frac{|\nabla v_*|^2}{v_*}
+ -D\left(\frac{|\nabla v_*|^2}{v_*}\right)[w]
+       =v|\nabla\log v-\nabla\log v_*|^2.
+\]
+The derivative on the left denotes the derivative of the map in both the value and the gradient, evaluated at \(v_*\). Consequently for every admissible regular solution, not necessarily radial,
+\[
+ \lambda_* \int_B\phi q_b^*-\lambda\int_B\phi q
+  =\frac{p}{(p+1)^2}\int_B \phi v|\nabla\log v-\nabla\log v_*|^2 .
+ \tag{9}
+\]
+Here and below a displayed ball integral without \(dx\) denotes normalized volume. This is a global upper certificate rather than a stationarity condition on profile perturbations.
+
+\section{Optimality and the sharp layout deficit}
+The radial equations for \(u_*\) and \(\psi\) imply that both are nonincreasing in radius: the equations for \(r^{n-1}u_*'\) and \(r^{n-1}\psi'\) have nonpositive right-hand sides. They are constant in the core if \(b=0\), and strictly decreasing for positive radii if \(b>0\); in all cases the derivatives are strictly negative in the open shell. Since \(f'>0\), the function \(\phi\) is also nonincreasing and strictly decreasing in the shell.
+
+Write \(E=\{|x|\ge a\}\), \(D=\norm{q-q_b^*}_1\) and \(d_0=D/2\). By equal mass and the constraints, the missing loading on \(E\) and the added loading in its complement each equal \(d_0\). Subtracting the constant \(\phi(a)\) from the weighted integrands gives
+\[
+ \int_B\phi(q-q_b^*)\ge \int_E [\phi(a)-\phi(r)](1-q)\ge0 .
+ \tag{10}
+\]
+The discarded inner integral is nonnegative. In the shell there is a uniform \(c>0\) such that
+\[
+ \phi(a)-\phi(a+t)\ge c(bt+t^2),\qquad 0\le t\le1-a .
+ \tag{11}
+\]
+Indeed the radial flux formulas give \(-u_*'(a)\) of order \(b\). Just outside \(a\), the right-hand sides are bounded above and below in magnitude by positive constants, so \(-u_*'(a+t)\) is of order \(b+t\). The same upper bounds hold for \(-\psi'\). With \(f'(u_*)\psi\) uniformly positive near \(a\), the product derivative of \(\phi\) gives (11) there; beyond a fixed small collar, monotonicity and the positive drop in that collar prove the same estimate after changing the constant. In particular a zero floor gives a flat core and a quadratic departure of the adjoint weight at the interface.
+
+A collar of outer width \(t\) has normalized volume at most \(nt\). Thus for \(d_0>0\) at least half the missing mass lies at distance at least \(t_0=d_0/(2n)\) from the interface. Applying (11) in (10) yields \(\int_B\phi(q-q_b^*)\ge c'(bD^2+D^3)\). By (9), every regular solution for profile \(q\) satisfies
+\[
+ \lambda\le \lambda_*\frac{\int_B\phi q_b^*}{\int_B\phi q}.
+ \tag{12}
+\]
+The denominators are bounded above uniformly and the optimal numerator is uniformly positive. Taking suprema proves (3), the uniqueness of the maximizing profile, and \(\lambda_*=\Lambda(q_b^*)\). At equality for \(q_b^*\), (9) also proves uniqueness of the regular threshold state. The vanishing gradient of the log ratio forces the ratio constant, and the boundary value 1 fixes it.
+
+For clarity, there are regular solutions for sufficiently small positive \(\lambda\) by a torsion supersolution below \(1/2\) and monotone iteration from zero. For \(\lambda<\Lambda(q)\), any regular solution at a larger parameter is a supersolution, so a minimal regular solution exists. Its linearized first eigenvalue is positive: if \(u_2\) is the larger-parameter solution and \(u_1\le u_2\) the minimal one, then \(L_{u_1}(u_2-u_1)\ge(\lambda_2-\lambda_1)q f(u_2)\), by convexity of \(f\). Testing with the positive principal eigenfunction gives the claim. This is semilinear branch stability, not a statement about dynamic mechanical pull-in.
+
+\paragraph{Matching swaps.}
+In volume coordinate \(s=r^n\), remove the high contrast from \([a^n,a^n+h]\) and put it on \([a^n-h,a^n]\), leaving the other values \(b\) and \(1\) unchanged. This preserves mass and gives \(D=2(1-b)h\). At fixed center \(u(0)=u_*(0)\), shoot the radial version of (1) for the new coefficient. Let \(\lambda_h\) be chosen to restore \(u(1)=0\), as justified next.
+
+At fixed \(\lambda\) near \(\lambda_*\), the two radial shoots agree below the swapped strips. Within the strips the differences in the flux \(r^{n-1}u'\) and in \(u\) are respectively \(O(h)\) and \(O(h^2)\): integrate their first-order equations on length \(O(h)\), where the radius and \(1-u\) are bounded away from zero. At the outer edge of the swap the signed integral of the coefficient change against \(r^{n-1}dr\) is zero. Subtract the constant \(f(u(a))\) in this contribution to the flux difference. Since the unperturbed field varies by at most \(O(h)\) across the strips, the exit flux difference is \(O(h^2)\); the exit field has that same bound. Gronwall on the common outer equation gives an \(O(h^2)\) difference in both field and derivative to the boundary.
+
+For the original profile at that fixed center, \(\partial_\lambda u(1)\ne0\) at the fold. Indeed with center gap \(t_*=1-u_*(0)\), the shot is \(u=1-t_* w\) with \(\mu=\lambda t_*^{-(p+1)}\). Stationarity of \(\lambda_b(\mu)\) gives \(w_\mu(1)>0\) as above. Continuity, uniform over small \(b\), and the \(O(h^2)\) residual bound give a root \(|\lambda_h-\lambda_*|\le Ch^2\) by taking endpoints of an interval of radius \(Ch^2\) and using the intermediate value theorem. All these shots remain separated from touchdown by continuous dependence. The root shot is nonnegative by radial monotonicity and its boundary value zero.
+
+For the root shot the field and gradient differences are \(O(h^2)\) outside the strips and the gradient difference is \(O(h)\) within them. Hence the right-hand side of (9) is \(O(h^3)\) uniformly in \(b\). Moreover \(\phi\) varies from \(\phi(a)\) by at most \(C(bh+h^2)\) on the swapped strips, by the flux bounds near \(a\) (on the inner strip the slope is \(O(b)\)). Equal mass now gives \(\int_B\phi(q_{b,h}-q_b^*)=O(bh^2+h^3)\). Equation (9), and \(\Lambda(q_{b,h})\ge\lambda_h\), give (4). This proves sharpness for the true stationary threshold without differentiating that threshold in the shape parameter \(h\).
+
+\section{The thin-shell limit}
+For \(b=0\) set \(x=(r-a)/\delta\), \(\nu=\delta^2\mu\) in the shell. The normalized shot obeys
+\[
+ W_\delta''+\frac{(n-1)\delta}{a+\delta x}W_\delta'
+       =\nu W_\delta^{-p},\qquad W_\delta(0)=1,\quad W_\delta'(0)=0 .
+\]
+Then \(\delta^2\Lambda(q_0^*)=\max_{\nu>0}\nu/W_\delta(1)^{p+1}\); the fold already constructed is globally optimizing, and all shots in (6) are admissible. For \(a\ge1/2\) the early-segment flux bound used in Section~2 applies uniformly on \([0,1]\) in the rescaled problem. It gives \(W_\delta(1)\ge c\sqrt\nu\) for large \(\nu\), while \(W_\delta\ge1\) and the trial \(\nu=1\) has \(W_\delta(1)\le3/2\). Thus all maxima lie in a fixed compact \(\nu\)-interval away from zero and infinity. On this interval the drift term is \(O_n(\delta)\), and Gronwall gives \(W_\delta(1)=W_0(1)+O_{n,p}(\delta)\) uniformly. In the flat problem,
+\((W_0')^2=2\nu(1-W_0^{1-p})/(p-1)\). Separating variables with \(Z=W_0(1)\) proves (5). This regime has strictly positive inactive radius; it does not assert regularity for a uniformly actuated high-dimensional ball.
+
+\section{Electrical interpretation}
+For a circular tension membrane of radius \(R\), uniform isotropic in-plane tension \(T\) (force per length), undeformed gap \(g\) and fixed applied voltage \(V\), the local parallel-plate approximation balances the pressure \(\epsilon_0 V^2 q/[2(g-w)^2]\) against \(-T\Delta w\), where \(w\) is the dimensional downward deflection. Rearranging with \(u=w/g\) on the unit disk gives \(p=2\) and
+\[
+ \lambda=\frac{\epsilon_0 V^2R^2}{2Tg^3},\qquad
+ V_*=\sqrt{\frac{2Tg^3\,\Lambda(q)}{\epsilon_0 R^2}}.
+\]
+Cf.~\cite{GG,GPW} for model derivations. A binary \(q\) is an ideal overlap mask. A zero coefficient means no modeled electric traction, not zero dielectric constant or a hole in the membrane. A small floor is an explicit additive background in the defined pressure model, not a model of fringing. For patterned dielectrics, a real coating can change the effective gap rather than simply multiply the traction.
+
+Voltage headroom need not mean efficient deflection. For example, differentiating (1) at \(\lambda=0\) on the unit disk gives center slope \(\int_0^1 r\log(1/r)q(r)\,dr\) for a radial mask. At half coverage the rim and centered disk slopes are respectively \((1-\log 2)/8\) and \((1+\log 2)/8\). The rim therefore needs more voltage for the same infinitesimal center deflection, despite its larger stationary threshold. Thresholds concern the same tension, gap and radius, not optical shape, travel, energy or bandwidth. In particular the thin-rim limit is a statement about (1), not an extrapolation when the real electrode width approaches the gap or a bending boundary-layer scale. Distributed bending stiffness, geometric stiffening, fringe fields, mechanical contact and dynamic pull-in are outside the result.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{BYEK} B. Bayram, G. G. Yaralioglu, A. S. Ergun and B. T. Khuri-Yakub, Influence of the electrode size and location on the performance of a CMUT, \emph{IEEE Ultrasonics Symposium} (2001), 949--952. \href{https://doi.org/10.1109/ULTSYM.2001.991876}{doi:10.1109/ULTSYM.2001.991876}.
+\bibitem{CG} C. Cowan and N. Ghoussoub, Estimates on pull-in distances in microelectromechanical systems models and other nonlinear eigenvalue problems, \emph{SIAM J. Math. Anal.} 42 (2010), 1949--1966. \href{https://doi.org/10.1137/090752857}{doi:10.1137/090752857}.
+\bibitem{EGG} P. Esposito, N. Ghoussoub and Y. Guo, \emph{Mathematical Analysis of Partial Differential Equations Modeling Electrostatic MEMS}, Courant Lecture Notes 20, 2010. \href{https://doi.org/10.1090/cln/020}{Published book}; \href{https://www.birs.ca/~nassif/papers_download/ghoussoub_24-06-08/mems_bookR.pdf}{author draft}.
+\bibitem{ES} C. Esteve and P. Souplet, Quantitative touchdown localization for the MEMS problem with variable dielectric permittivity, \emph{Nonlinearity} 31 (2018), 4883--4934. \href{https://doi.org/10.1088/1361-6544/aad526}{doi:10.1088/1361-6544/aad526}.
+\bibitem{GG} N. Ghoussoub and Y. Guo, On the partial differential equations of electrostatic MEMS devices: Stationary case, \emph{SIAM J. Math. Anal.} 38 (2007), 1423--1449. \href{https://doi.org/10.1137/050647803}{doi:10.1137/050647803}.
+\bibitem{GPW} Y. Guo, Z. Pan and M. J. Ward, Touchdown and pull-in voltage behavior of a MEMS device with varying dielectric properties, \emph{SIAM J. Appl. Math.} 66 (2005), 309--338. \href{https://doi.org/10.1137/040613391}{doi:10.1137/040613391}.
+\bibitem{Huber} C. Huber, \emph{Micromechanical tunable Fabry--P\'erot interferometers with membrane Bragg mirrors based on silicon/silicon carbonitride}, doctoral thesis, KIT, 2019. \href{https://doi.org/10.5445/IR/1000091870}{doi:10.5445/IR/1000091870}.
+\bibitem{MESF} U. M. Mescheder, C. Esta\~n, G. Somogyi and M. Freudenreich, Distortion optimized focusing mirror device with large aperture, \emph{Sens. Actuators A} 130--131 (2006), 20--27. \href{https://doi.org/10.1016/j.sna.2005.09.034}{doi:10.1016/j.sna.2005.09.034}.
+\bibitem{Pelesko} J. A. Pelesko, Mathematical modeling of electrostatic MEMS with tailored dielectric properties, \emph{SIAM J. Appl. Math.} 62 (2002), 888--908. \href{https://doi.org/10.1137/S0036139900381079}{doi:10.1137/S0036139900381079}.
+\end{thebibliography}
+\end{document}
+

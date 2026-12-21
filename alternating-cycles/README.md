@@ -11,7 +11,7 @@ Georgia Institute of Technology
 
 The supplementary archive contains the Python checker, the matching manuscript source, all ten Lean modules, the pinned configuration, a reproduction guide and file checksums. For IEEE review, attach `Supplement.zip` as supplementary material at the same time as the manuscript. Extract it before running the checks in its `README.txt`.
 
-The single-column review manuscript includes both vector figures, the replacement table and the bibliography in one source file. Compile each source twice with pdfLaTeX using IEEEtran and TikZ. For a private copy, fill the empty `\AuthorEmail` definition near the top of `OddCycles.tex`. Leaving it empty suppresses the email field. Keep any private address out of Git history.
+The single-column review manuscript includes both vector figures, the replacement table and the bibliography in one source file. Compile each source twice with pdfLaTeX using IEEEtran and TikZ.
 
 The cover letter records the GitHub preprint, the earlier nine-cycle note, and the two review declarations requested in the [journal instructions](https://www.itsoc.org/it-trans/author-info). These files are prepared for submission. No acceptance or publication is implied.
 

@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The inverse fold of a periodic photon counter with extendable dead time},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\aver}[1]{\langle #1\rangle}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\dist}{dist}
+\title{\vspace{-1.6em}The inverse fold of a periodic photon counter\\with extendable dead time}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle\vspace{-1.4em}
+\begin{abstract}
+Consider an ideal photon counter in which every incoming Poisson event starts a fixed dead interval, even when that event is not recorded. For any strictly positive continuous periodic shape of the mean recorded rate, we give an exact threshold for its amplitude. Below threshold there are precisely two strictly ordered periodic incident intensities, and they generate identical laws for the entire recorded time series. At threshold the inverse has a nondegenerate fold; above it there is no periodic incident intensity of the prescribed class. A positive periodic integral operator gives the threshold and proves that this is also the existence boundary for the corresponding finite-range-dependent point process with strict exclusion. On a specified branch near the fold, \(N\) independent fixed-window timestamp records give sharp minimax incident-mean and waveform errors of order \(N^{-1/4}\), with a crossover to \(N^{-1/2}\) away from the fold. Two distinct calibrated input transmissions remove the exact ambiguity in the ideal model.
+\end{abstract}
+
+\section{Observation law and prior results}
+Let \(P,\tau>0\). The incoming process on the entire real line is Poisson with deterministic intensity \(\lambda\in C(\R/P\mathbb Z)\), with \(\lambda>0\). An incident event at \(t\) is recorded if and only if there was no incident event in \((t-\tau,t)\). This is the ideal \emph{extendable} or \emph{paralyzable} model. The detector is not reset when an observation window begins. Write
+\begin{equation}\label{eq:forward}
+ (K\lambda)(t)=\int_{t-\tau}^{t}\lambda(s)\,ds,\qquad
+ m(t)=\mathcal M(\lambda)(t)=\lambda(t)\exp[-(K\lambda)(t)],\qquad
+ \aver{\lambda}=\frac1P\int_0^P\lambda(t)\,dt .
+\end{equation}
+The mean recorded rate \(m\) in \eqref{eq:forward} follows from Poisson insertion and the void probability of the preceding interval. More generally, the \(k\)th factorial moment density of the recorded process is
+\begin{equation}\label{eq:factor}
+ \rho_k(t_1,\ldots,t_k)=
+ \one_{\{|t_i-t_j|\ge\tau\ \forall\,i\ne j\}}\prod_{j=1}^k m(t_j).
+\end{equation}
+Indeed, insertion of the \(k\) points kills the joint event if a pair is too close; otherwise the preceding intervals are disjoint, and their Poisson void probabilities multiply. Endpoints cause no atoms for diffuse Poisson input. On every bounded window the number of recorded events is bounded by the hard core, so joint factorial moments determine the polynomial probability generating function of counts in any finite collection of disjoint bounded sets. It follows that \(m\) determines the full observation law; the converse follows from the first moment. This holds even before imposing periodicity.
+
+Yu and Fessler~\cite[Appendix C]{yf} give the continuous-time forward law and second moment; Neri et al.~\cite[Sec.~3.2]{neri} give a discretized model. The two stationary inverse values of \(\lambda e^{-\tau\lambda}\) are classical, and the Lambert-\(W\) correction is used by Heemskerk and Defrise~\cite{hd}. M\"uller~\cite[Eq.~(11)]{mul}, citing Feller, gives a stationary interval transform depending only on \(m\); Picinbono~\cite[Sec.~III-C]{pic} gives the stationary second-order density. On the probability side, Hofer--Temmel~\cite[Theorem 3]{ht1} constructs the identical one-sided thinning with homogeneous Poisson input and establishes its \(1/e\) threshold in unit spacing. The intensity-based uniqueness and hard-core factorial moment formula are established ingredients of Hofer--Temmel's Shearer point process theory~\cite[Theorem 2.2 and Proposition 5.1]{ht2}. The converse below uses strict exclusion, stated explicitly. On the delay-equation side, the at-most-two dimension for fixed-sign Floquet histories follows from Mallet-Paret and Sell~\cite[Theorem 3.1]{mps}; see also Mallet-Paret and Nussbaum~\cite[Proposition 5.6]{mpn}. The detector equation is also formally the negative-activity counterpart of the finite-interval positive hard-rod equation of Vanderlick, Scriven, and Davis~\cite[Eq.~(3)]{vsd}. The results below give an explicit nonconstant periodic threshold, determine both positive detector inputs, prove a nondegenerate fold, and quantify the resulting statistical loss.
+
+\section{Complete classification on each periodic output ray}
+Normalize an arbitrary strictly positive continuous \(P\)-periodic shape \(f\) by \(\aver f=1\), and set \(m=cf\) with \(c>0\). Define
+\begin{equation}\label{eq:op}
+ (B_{\mu,f}p)(t)=e^{\mu\tau}\int_0^\infty e^{-\mu s} f(t+s)p(t+s-\tau)\,ds,\quad
+ r_f(\mu)=r(B_{\mu,f}),\quad c_f(\mu)=r_f(\mu)^{-1},\quad \mu>0 .
+\end{equation}
+Here \(r\) is the spectral radius of the complexified operator on continuous \(P\)-periodic functions. A subscript \(f\) is dropped below when the shape is fixed.
+
+\begin{theorem}\label{thm:main}
+The function \(\log r_f\) is real analytic on \((0,\infty)\), tends to \(+\infty\) at both ends, and satisfies
+\begin{equation}\label{eq:curv}
+ (\log r_f)''(\mu)\ \ge\ \frac{P^2e^{-\mu P}}{(1-e^{-\mu P})^2}>0.
+\end{equation}
+It has a unique minimizing mean \(\mu_*\). Let \(c_*=c_f(\mu_*)\). For each \(0<c<c_*\) there are exactly two incident intensities with output \(cf\); they are strictly ordered at every time. For \(c=c_*\) there is one, and for \(c>c_*\) there are none.
+
+The solution curve is analytic in its incident mean \(\mu\). At the maximum it has
+\(c''(\mu_*)<0\). Writing \(\lambda_*\) for the incident profile there and
+\(h=\partial_\mu\lambda_\mu|_{\mu_*}\), one has \(h>0\), \(\aver h=1\), and, in the uniform norm,
+\begin{equation}\label{eq:sqrt}
+ \lambda_{\pm}(c)=\lambda_*\ \pm\ h\sqrt{\frac{2(c_*-c)}{-c''(\mu_*)}}+O(c_*-c).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Given an incident intensity let \(z(t)=\exp(-\int_0^t\lambda(s)\,ds)\). Equation \eqref{eq:forward} becomes
+\[
+ z'(t)=-cf(t)z(t-\tau).
+\]
+Moreover \(z(t)=e^{-\mu t}p(t)\) for \(\mu=\aver{\lambda}\) and \(p>0\) periodic. The unique bounded solution of \((\mu-\partial_t)p=b\) for a continuous periodic \(b\) is \(\int_0^\infty e^{-\mu s}b(t+s)\,ds\). Thus \(p=cB_{\mu,f}p\). Conversely a positive eigenfunction in this equation is \(C^1\), and
+\begin{equation}\label{eq:recon}
+ \lambda_\mu(t)=\mu-\frac{p'(t)}{p(t)}
+   =c_f(\mu)e^{\mu\tau}f(t)\frac{p(t-\tau)}{p(t)}>0
+\end{equation}
+reconstructs the incident intensity with that mean and output. The equality of its output to \(c_f(\mu)f\) follows by integrating \(\lambda_\mu=\mu-(\log p)'\) over each preceding interval.
+
+The resolvent identity gives bounded images in \(C^1\); hence \(B_{\mu,f}\) is compact, and integrating over one period shows it maps nonzero nonnegative functions to strictly positive functions. By the strong positive form of Krein--Rutman its Perron eigenvalue is positive, simple, and the only eigenvalue with a positive eigenfunction. Normalize \(p\) by \(\aver p=1\). The eigenvalue and \(p\) depend analytically on \(\mu\) by the simple isolated eigenvalue theorem, and \eqref{eq:recon} gives analytic dependence in \(C\).
+
+Put \(A_\mu p=\int_0^P e^{-\mu s}f(t+s)p(t+s-\tau)\,ds\). Then
+\(B_{\mu,f}=e^{\mu\tau}(1-e^{-\mu P})^{-1}A_\mu\). If \(p_0,p_1>0\) are the Perron eigenfunctions of \(A_{\mu_0},A_{\mu_1}\), H\"older's inequality with \(0<\theta<1\) gives
+\[
+ A_{(1-\theta)\mu_0+\theta\mu_1}(p_0^{1-\theta}p_1^\theta)
+ \le r(A_{\mu_0})^{1-\theta}r(A_{\mu_1})^\theta\,p_0^{1-\theta}p_1^\theta .
+\]
+This bounds the intervening spectral radius by conjugating with multiplication by \(p_0^{1-\theta}p_1^\theta\) and taking the operator norm. This is a positive-kernel log-convexity argument of the kind studied by Nussbaum~\cite{nuss}. The scalar period factor then gives \eqref{eq:curv}. Also \(B_{\mu,f}\one\ge(\min f)e^{\mu\tau}\one/\mu\), so its radius diverges at both ends. The number of solutions and nondegeneracy follow, and analytic inversion gives the two square-root branches of the mean.
+
+For ordering, the iterates from zero of \(v\mapsto cf\exp(Kv)\) are monotone and bounded by either solution. Dominated convergence gives a fixed point in the limit, which is continuous because \(K\) maps bounded functions to continuous functions. It is the minimal solution and hence the smaller-mean branch. If the two solutions coincide at a time \(t\), their difference is nonnegative and has integral zero on \([t-\tau,t]\) by taking their log ratio. Repeating the argument and using periodicity makes the two solutions identical. Thus ordering is strict. The leading coefficient \(h\) obtained by analytic expansion is nonnegative by this ordering and has mean one. Differentiation of \(\log\lambda_\mu-\log c_f(\mu)-\log f=K\lambda_\mu\) at the fold gives \(h=\lambda_*Kh\); any zero propagates backward by the same argument. This proves \(h>0\) and \eqref{eq:sqrt}.
+\end{proof}
+
+For \(f\equiv1\), the normalized \(p\) is constant and \(c(\mu)=\mu e^{-\mu\tau}\), giving \(c_*=1/(e\tau)\). If \(\tau/P\) is an integer, \(K\lambda=\tau\mu\) for any periodic input, so the same threshold holds for every normalized shape and \(\lambda_\mu=\mu f\). In general, the constant \(1/\tau\) is a supersolution of \(v=cf\exp(Kv)\) when \(c\le1/(e\tau\max f)\), while averaging \(\log \lambda-\log(cf)=K\lambda\) and applying Jensen gives the bounds
+\begin{equation}\label{eq:basic}
+ \frac{1}{e\tau\max f}\ \le\ c_*\ \le\ \frac{\exp[-\aver{\log f}]}{e\tau}.
+\end{equation}
+
+\begin{proposition}\label{prop:sin}
+Let \(f(t)=1+\epsilon\cos(\omega t)\), \(\omega=2\pi j/P\) with integer \(j\ge1\), and \(x=\omega\tau>0\) fixed. Put \(k_x=(1-e^{-ix})/(ix)\). As \(\epsilon\to0\),
+\begin{equation}\label{eq:sin}
+ c_*=\frac1{e\tau}\left[1+\frac{\epsilon^2}{4}
+       \left(1-\frac1{|1-k_x|^2}\right)+O_x(\epsilon^4)\right].
+\end{equation}
+The correction is negative at \(x=\pi/2\) and positive at \(x=\pi\).
+\end{proposition}
+\begin{proof}
+The normalized positive eigenpair depends analytically on \((\mu,\epsilon)\) near \((1/\tau,0)\), and \eqref{eq:curv} makes the optimum analytic by the implicit function theorem. Shifting time by \(\pi/\omega\) reverses \(\epsilon\), so both \(c_*\) and \(\mu_*\) are even. Write \(u=\tau\lambda_*=1+\epsilon v+O(\epsilon^2)\); then \(\aver v=0\). The first variation of \(\log u-\tau^{-1}Ku=\log(\tau c_*)+\log f\) gives
+\(v-\tau^{-1}Kv=\cos(\omega t)\). On the mean-zero space this equation has a unique solution: if \(v=\tau^{-1}Kv\), any maximum of a continuous real \(v\) propagates backward by the averaging identity, forcing a constant. The harmonic solution is \(v(t)=\operatorname{Re}[e^{i\omega t}/(1-k_x)]\), with \(k_x\ne1\) because averaging that nonconstant complex exponential over a positive interval has modulus strictly below one. In the averaged log equation the unknown second-order perturbation of \(u\) cancels, giving the coefficient \(\tfrac12(\aver{\cos^2(\omega t)}-\aver{v^2})\); evenness gives the order-four remainder. Finally
+\(|1-k_x|^2-1=2[(1-\cos x)-x\sin x]/x^2\), giving the signs.
+\end{proof}
+
+\section{The exact hard-core existence boundary}
+Call a simple point process strongly \(\tau\)-dependent if its restrictions to Borel sets at distance at least \(\tau\) are independent. Here \emph{strict exclusion} forbids pairs at distance \emph{at most} \(\tau\), including exact contacts. The recorded process has strict exclusion almost surely because the incoming Poisson law is diffuse, and its finite generating polynomials factor between sets at distance at least \(\tau\) by \eqref{eq:factor}. Exhaustion extends independence to unbounded Borel sets.
+
+\begin{theorem}\label{thm:shear}
+A strictly positive continuous \(P\)-periodic function \(m=cf\) is the intensity of a strongly \(\tau\)-dependent process with no pairs at distance \(\le\tau\) if and only if \(c\le c_*\) in Theorem~\ref{thm:main}. For such \(m\) the unique process law can be realized by one-sided Poisson thinning with a positive continuous periodic input.
+\end{theorem}
+\begin{proof}
+The detector construction gives one direction. For the converse, the factorial moment measure vanishes on forbidden tuples, including those with a gap exactly \(\tau\). On allowed tuples choose arbitrarily small rectangular neighborhoods whose coordinate sets are pairwise at distance at least \(\tau\). Their restrictions are jointly independent by applying strong dependence to each set and the union of the others. On such rectangles the moment measure is therefore the product of the intensities. These rectangles determine the restriction to the open set of allowed tuples, giving \eqref{eq:factor}. For \(Q_L(t)=\Pr(N([L,t])=0)\), set \(Q_L(t)=1\) for \(t\le L\). The finite inclusion--exclusion sum for \(Q_L(t)\), grouped by its last ordered variable, gives
+\begin{equation}\label{eq:voidode}
+ Q_L(t)=1-\int_L^t m(s)Q_L(s-\tau)\,ds,\qquad t\ge L .
+\end{equation}
+At its first hypothetical zero \(t>L\), its derivative would be strictly negative because \(Q_L(t-\tau)>0\), contradicting nonnegativity. Thus \(Q_L>0\). For \(t\ge L\), put \(\lambda_L(t)=m(t)Q_L(t-\tau)/Q_L(t)\); put \(\lambda_L=0\) before \(L\). The equation and the integral of \(-Q_L'/Q_L\) give \(\lambda_L=m e^{K\lambda_L}\) on \([L,\infty)\). These solutions increase as \(L\) decreases: on any compact time interval after the later start the positive part of the difference, in the opposite direction, is bounded by a constant times its preceding integral by local Lipschitz continuity of the exponential. Since it vanishes before the later start, Gronwall gives the assertion.
+
+For \(t\ge L\), integration of \eqref{eq:voidode} up to \(t+\tau/2\) and monotonicity give
+\[
+ Q_L(t)\ \ge\ \int_t^{t+\tau/2}m(s)Q_L(s-\tau)\,ds
+ \ \ge\ \frac{\tau\min m}{2}\,Q_L(t-\tau/2).
+\]
+The same ratio bound is trivial for \(t<L\) since the constant is at most one by the inequality at \(t=L\). Applying it twice gives the uniform bound
+\(\lambda_L\le\max m\,(2/(\tau\min m))^2\). Let \(L=-kP\) and use monotonicity and dominated convergence. The limit solves \(\lambda=m e^{K\lambda}\), is continuous and positive, and is \(P\)-periodic because \(\lambda_L(t+P)=\lambda_{L-P}(t)\) by shift invariance of \eqref{eq:voidode} and uniqueness of its stepwise solution. Theorem~\ref{thm:main} completes the equivalence. Uniqueness of law also follows from \eqref{eq:factor} or \cite[Theorem 2.2]{ht2}.
+\end{proof}
+
+\section{Sharp statistical loss near the fold}
+We observe \(N\) independent records of all retained timestamps in \([0,P]\) including the count, with the same phase. Each record has its own unconditioned Poisson history on \([-\tau,0]\); this history is neither reset nor observed. Records may be taken from same-phase intervals with disjoint enlarged input windows. The shape \(f\) and the branch are known, but the incident mean is unknown.
+
+\begin{theorem}\label{thm:stats}
+On either branch let the distance to the fold \(d=|\mu-\mu_*|\) range over \([\eta,d_0]\), with \(d_0>0\) fixed sufficiently small and \(0\le\eta\le d_0/2\). The minimax expected absolute error for \(\mu\), and the minimax expected uniform error for \(\lambda_\mu\), are both of order
+\begin{equation}\label{eq:stats}
+ \frac{N^{-1/2}}{\eta+N^{-1/4}}
+\end{equation}
+uniformly in \(\eta\) for large \(N\), at fixed \(P,\tau,f,d_0\). In particular the rate is \(N^{-1/4}\) up to the fold. If the branch is not given, a subcritical \(cf\) cannot distinguish the two incident profiles, even with an unbounded number of ideal timestamps.
+\end{theorem}
+\begin{proof}
+The last assertion follows from \eqref{eq:factor} and Theorem~\ref{thm:main} on the entire line. On a known branch, the count in one record is bounded by \(M=\lfloor P/\tau\rfloor+1\) and has mean \(cP\). Project the normalized average count onto the allowable interval of \(c\) and invert \(c=c_f(\mu)\) on the branch. The normalized count estimates \(c\) with mean-square error \(O(N^{-1})\), also after projection. For two points on the branch, analyticity and nonzero second derivative give
+\[
+ |c_f(\mu)-c_f(\mu')|\asymp |d-d'|(d+d').
+\]
+This follows by integrating the derivative, whose magnitude is comparable to \(d\). Thus the count estimator gives expected error at most a constant times
+\(\min(N^{-1/4},N^{-1/2}/\eta)\) (omit the second bound at \(\eta=0\)), equivalent to \eqref{eq:stats}. The map \(\mu\mapsto\lambda_\mu\) is uniformly Lipschitz on the stated branch, so the waveform upper bound follows.
+
+For the lower bound, take the common reference measure consisting of the empty configuration atom and ordered Lebesgue measure on each admissible \(k\)-tuple in \([0,P]\), \(1\le k\le M\), with gaps at least \(\tau\). On the \(k\)-point stratum its density is
+\[
+ j_{k,m}(t_1,\ldots,t_k)
+   =\sum_{\ell=0}^{M-k}\frac{(-1)^\ell}{\ell!}
+       \int_{[0,P]^\ell}\rho_{k+\ell}(t_1,\ldots,t_k,s_1,\ldots,s_\ell)\,ds .
+\]
+This is inclusion--exclusion over the unlisted points; for \(k=0\) it is the void formula. Since \eqref{eq:factor} is a product on a fixed support, \(j_{k,m}\) is uniformly Lipschitz in \(\|m-\widetilde m\|_\infty\) on the compact branch. Moreover, requiring that the underlying Poisson process has precisely these \(k\) arrivals and no others on \([-\tau,P]\) gives the lower bound
+\(j_{k,m}\ge\exp(-\int_{-\tau}^P\lambda_\mu)\prod_{j=1}^k\lambda_\mu(t_j)\).
+This is uniformly positive over the finitely many strata because \(\lambda_\mu\) is continuous and strictly positive jointly on the compact branch and time interval. The same argument includes the empty stratum. Hence the chi-square divergence for one record is bounded by \(C\|m-\widetilde m\|_\infty^2\).
+
+Compare the branch distances \(\eta\) and \(\eta+\delta\), where
+\(\delta=b N^{-1/2}/(\eta+N^{-1/4})\) and \(b>0\) is a sufficiently small constant. Both lie in range for large \(N\); their output difference is at most \(C\delta(2\eta+\delta)=O(bN^{-1/2})\). For \(N\) independent records the chi-square divergence is at most \(\exp(C' b^2)-1\), by multiplication of the second moments of likelihood ratios. Taking \(b\) small bounds total variation away from one and the two-point testing bound gives expected absolute error at least a constant times \(\delta\). The waveform norm dominates the error of the mean, proving the second lower bound.
+\end{proof}
+
+\section{Two calibrated transmissions}
+Let \(0<a<b\le1\) be two separately calibrated, constant upstream transmissions of the same incoming profile. Assume the detector has the same extendable \(\tau\), and align phases and histories. If \(m_a,m_b\) are the corresponding mean recorded rates, then
+\begin{equation}\label{eq:two}
+ \log\frac{\lambda(t)}{\lambda_{\rm ref}}
+   =\frac{b\log[m_a(t)/(a\lambda_{\rm ref})]
+             -a\log[m_b(t)/(b\lambda_{\rm ref})]}{b-a},
+\end{equation}
+where \(\lambda_{\rm ref}>0\) is any fixed reference rate. This follows because
+\(\log(m_j/(j\lambda_{\rm ref}))=\log(\lambda/\lambda_{\rm ref})-jK\lambda\) for \(j=a,b\).
+Two positive rate profiles therefore identify the incident rate without choosing a branch. If each observed log rate has uniform error at most \(e\), the resulting log incident rate has error at most \((a+b)e/(b-a)\). This is a bound for errors in the \emph{recorded mean profiles}; it does not guarantee estimation of those profiles from short noisy records, especially at very low transmitted flux. Merely discarding recorded events digitally cannot distinguish inputs whose recorded laws already coincide.
+
+The rate variables in this model count latent pulse opportunities per second, not absolute radiant power. The period and dead time can be expressed in seconds, and \(K\lambda\) is an expected count. The threshold is for a specified \emph{recorded} temporal shape, not a universal upper bound on mean counts across arbitrary time-varying illuminations. Upstream attenuation is already a detector characterization method; for example, Sobott et al.~\cite[Secs.~3.3 and 4]{sob} measure rate curves with calibrated transmissions and show where ideal dead-time models cease to describe the electronics. The present conclusions apply only to the ideal extendable rule with fixed \(\tau\), deterministic Poisson input, and timestamp-only readout. They do not cover nonextendable hold-off, afterpulsing, independent unknown background, hybrid dead times, pulse-height information, or acquisition started from a known reset state.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{12}
+\small
+\setlength{\itemsep}{3pt}
+\raggedright
+\bibitem{yf} D. F. Yu and J. A. Fessler, Mean and variance of single photon counting with deadtime, \emph{Phys. Med. Biol.} 45 (2000), 2043--2056. \href{https://doi.org/10.1088/0031-9155/45/7/324}{doi:10.1088/0031-9155/45/7/324}.
+\bibitem{neri} L. Neri et al., Generalization of DT equations for time dependent sources, \emph{Sensors} 10 (2010), 10828--10836. \href{https://doi.org/10.3390/s101210828}{doi:10.3390/s101210828}.
+\bibitem{hd} J. W. T. Heemskerk and M. Defrise, Gamma detector dead time correction using Lambert W function, \emph{EJNMMI Physics} 7 (2020), 27. \href{https://doi.org/10.1186/s40658-020-00296-w}{doi:10.1186/s40658-020-00296-w}.
+\bibitem{mul} J. W. M\"uller, Interval densities for extended dead times, BIPM Report 1971/112. \href{https://www.bipm.org/documents/20126/28125623/bipm%20publication-ID-1761/4bd74854-d764-30a9-9102-a264d7f89388}{Author report}.
+\bibitem{pic} B. Picinbono, Measurements of second-order properties of point processes, \emph{IEEE Trans. Instrum. Meas.} 57 (2008), 548--555. \href{https://doi.org/10.1109/TIM.2007.911690}{doi:10.1109/TIM.2007.911690}.
+\bibitem{ht1} C. Hofer-Temmel, Shearer's point process and the hard-sphere model in one dimension, \href{https://arxiv.org/abs/1504.02672}{arXiv:1504.02672}, 2015.
+\bibitem{ht2} C. Hofer-Temmel, Shearer's point process, the hard-sphere model, and a continuum Lov\'asz local lemma, \emph{Adv. Appl. Probab.} 49 (2017), 1--23. \href{https://doi.org/10.1017/apr.2016.76}{doi:10.1017/apr.2016.76}.
+\bibitem{mps} J. Mallet-Paret and G. R. Sell, Systems of differential delay equations: Floquet multipliers and discrete Lyapunov functions, \emph{J. Differ. Equ.} 125 (1996), 385--440. \href{https://doi.org/10.1006/jdeq.1996.0036}{doi:10.1006/jdeq.1996.0036}.
+\bibitem{mpn} J. Mallet-Paret and R. D. Nussbaum, Tensor products, positive linear operators, and delay-differential equations, \emph{J. Dyn. Differ. Equ.} 25 (2013), 843--905. \href{https://doi.org/10.1007/s10884-013-9318-1}{doi:10.1007/s10884-013-9318-1}.
+\bibitem{vsd} T. K. Vanderlick, L. E. Scriven, and H. T. Davis, Solution of Percus's equation for the density of hard rods in an external field, \emph{Phys. Rev. A} 34 (1986), 5130--5131. \href{https://doi.org/10.1103/PhysRevA.34.5130}{doi:10.1103/PhysRevA.34.5130}.
+\bibitem{nuss} R. D. Nussbaum, Convexity and log convexity for the spectral radius, \emph{Linear Algebra Appl.} 73 (1986), 59--122. \href{https://doi.org/10.1016/0024-3795(86)90233-8}{doi:10.1016/0024-3795(86)90233-8}.
+\bibitem{sob} B. A. Sobott et al., Success and failure of dead-time models as applied to hybrid pixel detectors in high-flux applications, \emph{J. Synchrotron Rad.} 20 (2013), 347--354. \href{https://doi.org/10.1107/S0909049513000411}{doi:10.1107/S0909049513000411}.
+\end{thebibliography}
+\end{document}

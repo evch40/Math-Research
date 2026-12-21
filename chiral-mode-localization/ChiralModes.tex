@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Where the near-zero modes of a disordered dimer chain live},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{\vspace{-1.1em}Where the near-zero modes of a disordered dimer chain live}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle\vspace{-2.1em}
+\begin{abstract}
+In an open reciprocal dimer chain, the positive eigenvalues are the singular values of a bidiagonal matrix. We bound the product of its first \(k\) small singular values, at any finite size, by a maximum of \(k\) disjoint increases in the cumulative log coupling ratios. The logarithmic error is at most \(\log\binom nk\) when the endpoint weights are retained. The same calculation locates the modes: when the consecutive optima have unique, nondegenerate, separated intervals, both sublattice intensities of the \(k\)-th mode concentrate near the new endpoints added when the interval budget rises from \(k-1\) to \(k\). We obtain a joint limiting spectrum and spatial marks for Brownian couplings with critical-window drift and for globally balanced couplings with a Brownian-bridge limit. In the zero-drift ensemble the unmarked Brownian spectral law is known. The spatial statement concerns the actual normalized modes, rather than positions inferred from a count or a strongest-barrier approximation.
+\end{abstract}
+
+\section{Model and statements}
+The chain has \(n\) cells, each with sublattices \(\mathsf A,\mathsf B\), and positive, dimensionless bond strengths \(a_1,\ldots,a_n\), \(b_1,\ldots,b_{n-1}\). After harmless sign changes at sites, its real symmetric matrix and one off-diagonal block are
+\[
+ H_n=\begin{pmatrix}0&B_n^{T}\\ B_n&0\end{pmatrix},\qquad
+ (B_n)_{ii}=a_i,\qquad (B_n)_{i+1,i}=-b_i.
+\]
+There are no on-site terms and no bond connecting the ends. Let \(0<\lambda_{1,n}<\cdots<\lambda_{n,n}\) be the ascending singular values of \(B_n\), the positive half of the spectrum of \(H_n\). They are simple: \(B_n^TB_n\) is tridiagonal with nonzero off-diagonals and the first coordinate of an eigenvector determines all the others by recurrence. Choose normalized real singular vectors \(x_{j,n},y_{j,n}\) with \(B_n x_{j,n}=\lambda_{j,n}y_{j,n}\), \(B_n^T y_{j,n}=\lambda_{j,n}x_{j,n}\). The eigenvectors of \(H_n\) at \(\pm\lambda_{j,n}\) are \(2^{-1/2}(x_{j,n},\pm y_{j,n})\); each has exactly half its squared norm on each sublattice.
+
+Put \(S_1=0\), \(S_i=\sum_{\ell<i}\log(b_\ell/a_{\ell+1})\). For \(1\le k\le n\), define
+\[
+ W_{k,n}=\max_{\substack{1\le j_1\le i_1<j_2\le i_2<\cdots<j_k\le i_k\le n}}\ 
+ \sum_{\ell=1}^{k}\bigl(S_{i_\ell}-S_{j_\ell}-\log a_{j_\ell}\bigr),\qquad W_{0,n}=0.
+\]
+\begin{theorem}[Finite-size spectral bound]\label{th:finite}
+For every chain and every \(1\le k\le n\),
+\[
+ W_{k,n}\ \le\ -\sum_{\ell=1}^{k}\log\lambda_{\ell,n}\
+       \le\ W_{k,n}+\log\binom nk.
+\]
+\end{theorem}
+For the limiting statement let \(n\ge2\), \(t_i=(i-1)/(n-1)\). For some sequence \(r_n>0\) assume \(\log n=o(r_n)\), \(\max_i|\log a_i|=o(r_n)\), and the piecewise-linear interpolation of \(S_i/r_n\) at \(t_i\) converges uniformly to \(f\in C[0,1]\). A sequence of \(n\)-dependent bond arrays is allowed. Define
+\[
+ \Phi_0(f)=0,\quad
+ \Phi_k(f)=\max_{0\le s_1\le t_1'\le\cdots\le s_k\le t_k'\le1}
+              \sum_{\ell=1}^k[f(t_\ell')-f(s_\ell)],\qquad
+ d_k(f)=\Phi_k(f)-\Phi_{k-1}(f).
+\]
+The prime on \(t_\ell'\) distinguishes an interval endpoint from a mesh site. If the optimizer is unique, denote its start and end sets by \(P_k\) and \(Q_k\), respectively; let \(P_0=Q_0=\varnothing\).
+
+\begin{theorem}[Pathwise energy and location]\label{th:path}
+For each fixed \(k\), \(-r_n^{-1}\log\lambda_{k,n}\to d_k(f)\), and \(d_k(f)\) is nonnegative, nonincreasing in \(k\), and tends to zero. Suppose that the optima for \(k-1,k\) are unique and their intervals have positive length with strictly positive separation (the empty family is allowed). Then \(P_{k-1}\subset P_k,\ Q_{k-1}\subset Q_k\). Denote the respective new start and end by \(p_k,q_k\). The normalized sublattice intensities satisfy
+\[
+ \sum_i |x_{k,n}(i)|^2\delta_{t_i}\ \longrightarrow\ \delta_{q_k},
+ \qquad
+ \sum_i |y_{k,n}(i)|^2\delta_{t_i}\ \longrightarrow\ \delta_{p_k}
+\]
+weakly. For each fixed neighborhood of the relevant limit, the intensity outside is at most \(\exp(-c r_n)\) for some \(c>0\) and all sufficiently large \(n\). The sites \(p_k,q_k\) need not be endpoints of the same interval in the \(k\)-optimizer.
+\end{theorem}
+
+\begin{theorem}[Joint random spectrum and marks]\label{th:brown}
+Suppose that \(\log n=o(r_n)\), \(\max_i|\log a_i|/r_n\to0\) in probability, and the interpolated potential converges in law in \(C[0,1]\) to
+\[
+ f(t)=\sigma W(t)+\mu t\quad\text{or}\quad
+ f(t)=\sigma[W(t)-tW(1)]+\mu t,\qquad \sigma>0,
+\]
+with \(W\) standard Brownian motion and \(\mu\in\R\). Almost surely, all maximizing tuples are unique, with positive interval lengths and separation, and \(d_1>d_2>\cdots>0\). The eigenvalue and two intensity limits in Theorem~\ref{th:path} hold jointly in distribution for every finite set of ranks. In particular, if \(q_{k,n},p_{k,n}\) are the two intensity centroids, the point measure on \((0,\infty)\times[0,1]^2\) placing one atom at \((-r_n^{-1}\log\lambda_{k,n},q_{k,n},p_{k,n})\) for every \(\lambda_{k,n}<1\) converges vaguely in law to \(\sum_{k\ge1}\delta_{(d_k(f),q_k,p_k)}\).
+\end{theorem}
+
+\paragraph{Scope and prior work.}
+The logarithmic near-zero scale and Brownian barrier picture are established. Kotowski and Vir\'ag \cite[Theorems~1.3 and 3.3]{KV} prove joint unmarked Brownian eigenvalue counts on this open chain at zero drift (their odd edge index gives an even number of sites). Fisher and Young \cite{FY} analyze the lowest gap by real-space renormalization. Monthus \cite[(122), (127) and (140)]{Monthus} obtains the first-gap ascending-barrier picture, keeps the associated segment lengths before integration, and studies the globally constrained first-gap ensemble; Juh\'asz \cite[Sections~III--IV]{Juhasz} gives exact finite-chain bounds for the first gap. Texier and Hagendorf \cite[(3)--(6)]{TexierH} obtain ordered laws via spinor nodes for the analogous continuum mixed boundary, while Texier \cite{Texier} studies continuum supersymmetric spectral statistics. Those node positions are not intensity centers. Schaefer and Drossel \cite[Sections~3.1 and 4.3, journal Fig.~7]{SD} observe separate main peaks numerically for the random-coupling chain with periodic ends. For a closely related reversible diffusion generator on a lattice, Bovier and Faggionato \cite[Theorems~1 and 6]{BF} locate low-energy eigenfunctions at Sinai minima with two Dirichlet ends. Weighted first differences also connect this problem to Witten spectral scales and persistence \cite{LNV}. The results here give an all-rank finite-mesh formula and track the paired positions of the actual two sublattice intensities in the same mixed-end chain, including at fluctuating near-critical drift or under global balance. They do not claim the first barrier or two-peak interpretation, a result on the peak heights, or a new zero-drift unmarked law.
+
+\section{Exact inverse minors and the pathwise spectrum}
+Write \(A=B_n^{-1}\). Solving the bidiagonal equations yields
+\[
+ A_{ij}=\frac{\exp(S_i-S_j)}{a_j}\mathbf 1_{\{j\le i\}}.
+\]
+For sorted row and column sets \(I,J\) of size \(k\), positive row and column weights factor out of \(\det A_{I,J}\). The residual matrix has \(m_u=\#\{v:j_v\le i_u\}\) initial ones in row \(u\) and zeros thereafter. Subtract consecutive rows (starting at the bottom). The resulting row supports are disjoint, with sizes \(m_1,m_2-m_1,\ldots,m_k-m_{k-1}\). Full rank requires each size to be one, so the minor is zero unless \(m_u=u\) for all \(u\). In that case the residual determinant is one. The nonzero minors are exactly the alternating index tuples in \(W_{k,n}\) and have log equal to the corresponding weighted sum.
+
+The \(k\)-fold exterior map \(M=\wedge^k A\) has these minors as its entries in the standard orthonormal wedge bases. Its norm is the product of the \(k\) largest inverse singular values by singular-value decomposition. For a square matrix of size \(N\), its largest absolute entry is a lower bound on its norm, and \(N\) times that entry is an upper bound by the Frobenius norm. With \(N=\binom nk\) this proves Theorem~\ref{th:finite}. The first-gap Frobenius argument is already present in the equivalent chain setting of \cite{Juhasz}; taking logarithmic singular scales is also well established in fixed-dimensional matrix asymptotics \cite{KM}. Here the alternating-support test makes the finite bound explicit and uniform in the dimension.
+
+Write \(f_n\) for the interpolated potential. For fixed \(k\), deleting the \(-\log a_j\) weights changes \(W_{k,n}/r_n\) by at most \(k\max_j|\log a_j|/r_n\), and replacing \(f_n\) by \(f\) changes its unweighted maximum by at most \(2k\norm{f_n-f}_\infty\). The restricted grid maximum for \(f\) converges to \(\Phi_k(f)\). Indeed, any weakly ordered tuple of \(2k\) endpoints can be moved by a vanishing amount to a strictly ordered tuple by taking a convex combination with \(2k\) equally spaced points, and then rounded to distinct mesh sites for a fine enough mesh. This proves the lower limit, and the upper limit holds since the grid tuples are feasible in the continuum. The compound bound now gives the limit of the sums, and subtraction gives each \(d_k(f)\).
+
+Monotonicity in \(k\) of \(d_k(f)\) is inherited from the ordering of the singular values. This applies to \emph{every} continuous \(f\) by taking \(a_i=1\), \(r_n=\sqrt n\), \(b_i=\exp(r_n[f(t_{i+1})-f(t_i)])\), since subtracting a constant from the potential leaves all the maxima unchanged. Adding a zero-length slot proves \(\Phi_k\ge\Phi_{k-1}\). If \(\omega_f(\delta)\) is the uniform modulus of continuity, disjointness gives
+\[
+ 0\le\frac{\Phi_k(f)}{k}\le \omega_f(\delta)+\frac{2\norm{f}_\infty}{k\delta}.
+\]
+Indeed at most \(1/\delta\) of the intervals can have length exceeding \(\delta\). First let \(k\to\infty\) and then \(\delta\downarrow0\). Since \(0\le d_k\le\Phi_k/k\), the heights tend to zero. The interval optimization, including discrete concavity and nesting of optimal covers, has combinatorial precedent \cite[Theorems~1--2 and Corollary~1]{Csuros}. Its penalized version is the upward truncated variation of \cite{Loch}: for threshold \(h>0\), discarding any nonpositive contribution gives \(\sup_k(\Phi_k-kh)=\sum_{k\ge1}(d_k-h)_+\). Thus the interval functional is not itself new.
+
+\section{Localization of each individual mode}
+Fix a rank \(k\) with a unique limiting optimizer, with all intervals positive and separated. Take disjoint neighborhoods of its end sites in order. Call a row index set bad if it lacks exactly one site in each neighborhood. Using sufficiently small open intervals, this is the complement of a neighborhood of the winning ordered row tuple. In the compact continuum simplex, the maximum of the objective under this row restriction is smaller by some \(\alpha>0\), by uniqueness. An empty bad feasible set is harmless. Uniform convergence of the potential and the negligible endpoint weights show that every nonzero entry of the bad-row projection of \(M\) is at most \(\exp(r_n(\Phi_k-\alpha+o(1)))\). The full norm is at least \(\exp(r_n(\Phi_k-o(1)))\) by the finite-size proof. The dimension satisfies \(\log N\le k\log n=o(r_n)\).
+
+Since \(A y_{j,n}=\lambda_{j,n}^{-1}x_{j,n}\), the top left and right singular vectors of \(M\) are the unit wedge vectors
+\[
+ X=x_{1,n}\wedge\cdots\wedge x_{k,n},\qquad
+ Y=y_{1,n}\wedge\cdots\wedge y_{k,n}.
+\]
+Writing \(MY=\norm M X\) and using the restricted Frobenius bound yields \(\norm{\mathbf 1_{\rm bad}X}^2\le e^{-c r_n}\) for all sufficiently large \(n\). Applying the same reasoning to \(M^T X=\norm M Y\) gives the corresponding conclusion for the starts. This uses no assumption on the separation of limiting \emph{energy} levels.
+
+If the columns of an \(n\times k\) matrix \(U\) are orthonormal, the wedge coordinates obey
+\[
+ \sum_{I\ni i}|\det U_I|^2=(UU^T)_{ii}.
+\]
+To see this, rotate the columns so that row \(i\) is \((r,0,\ldots,0)\). In each minor containing \(i\), expansion along this row leaves a minor of the last \(k-1\) columns with row \(i\) removed. Those columns remain orthonormal, so the squares of their minors sum to one by Cauchy--Binet. If row \(i\) is zero the formula is immediate. Thus the sum of the first \(k\) intensity measures on either sublattice is the expected counting measure of the random index set with probabilities equal to squared wedge coordinates. It converges weakly to a unit atom at each end on \(\mathsf A\) and each start on \(\mathsf B\). Moreover, each chosen neighborhood has mass \(1+O(e^{-c r_n})\) and the complement has mass \(O(e^{-c r_n})\).
+
+The difference of the rank \(k\) and rank \(k-1\) projector measures is a positive measure of mass one. The limits are sums of distinct unit atoms, hence the endpoint sets are nested exactly, and subtraction identifies the new atom on each sublattice. For the exponential conclusion choose disjoint neighborhoods of all rank \(k\) endpoint positions, with that of the new one inside any prescribed neighborhood. On each old neighborhood both projector masses differ from one only by an exponentially small amount; the mass outside all of them is exponentially small for the rank \(k\) projector. Subtract to obtain the assertion. As an example, a piecewise-linear \(f\) with values \(0,4,1,5,2\) at \(0,1/4,1/2,3/4,1\) has \(\Phi_1=5,\Phi_2=8\). Its second mode is marked at \(q_2=1/4\) and \(p_2=1/2\), the inserted endpoints rather than either interval in the two-interval optimum.
+
+\section{Brownian optimization and the marked limit}
+\begin{lemma}[Uniqueness and strict heights]\label{lem:bm}
+For either Brownian landscape in Theorem~\ref{th:brown}, with probability one every optimum is unique, with positive interval lengths and positive separation, and \(d_k>d_{k+1}>0\) for every \(k\ge1\).
+\end{lemma}
+\begin{proof}
+Almost surely the path has both strict increases and strict decreases in every nonempty interval. One proof is positive dyadic quadratic variation on every rational subinterval, which excludes monotonicity, and is unchanged by adding a linear function, even with the random slope of a Brownian bridge. The one-interval maximum is therefore positive. To gain strictly from a \(k\)-interval optimum, split any interval of positive length into two along an interior strict decrease. Thus \(\Phi_{k+1}>\Phi_k\) for all \(k\), also when \(k=0\) by the first strict increase. A zero-length or nonpositive-rise interval could be discarded without loss, and touching intervals could be merged without loss. Both contradict strict improvement with the budget. Thus the optimizing union consists of precisely \(k\) nonempty, strictly separated intervals.
+
+Let \(Z\) be the centered Gaussian part of \(f\) at a rational time \(u\in(0,1)\). Decompose the process into an independent Gaussian residual plus \(Z h_u\) and the drift, where \(h_u(s)\) is the covariance with \(Z\) divided by \(\operatorname{Var}Z\). Up to a positive factor, \(h_u(s)=\min(s,u)\) for motion and \(h_u(s)=\min(s,u)-su\) for a bridge. With the residual fixed, the maximum at each rank is a finite convex Lipschitz function of \(Z\), a supremum of affine functions indexed by interval tuples. It is differentiable outside a set of Lebesgue measure zero, so differentiability holds at the realized \(Z\) almost surely by independence and the Gaussian density. Any optimizing affine function has its slope equal to the derivative. These conclusions hold simultaneously at every rank and each rational \(u\).
+
+For an interval union \(E\), the slope, up to the positive factor depending on \(u\), is \(|E\cap[0,u]|\) for motion and \(|E\cap[0,u]|-u|E|\) for the bridge. If two unions optimize, equality of slopes at all rational \(u\) extends to all \(u\) by continuity. The two indicators agree almost everywhere for motion. In the bridge case their difference is a constant almost everywhere, and that constant must also be zero: a nonzero difference would make one union empty and the other full almost everywhere. The nonempty, separated intervals are determined by the union up to null sets, proving uniqueness.
+
+Suppose \(d_k=d_{k+1}\). By deterministic concavity in rank, \(2\Phi_k-\Phi_{k-1}-\Phi_{k+1}\) is nonnegative as a function of \(Z\), so its derivative is zero at the attained equality. Denote the winning unions by \(E_j\), with \(E_0=\varnothing\). For motion this implies \(2\mathbf 1_{E_k}-\mathbf 1_{E_{k-1}}-\mathbf 1_{E_{k+1}}=0\) almost everywhere; for the bridge the same combination is a constant. Zero would make all three unions agree almost everywhere, impossible because they have different component counts. A negative constant is impossible on \(E_k\), and a positive constant forces \(E_k\) to be full almost everywhere, which is possible only if \(k=1\). Then the constant condition \(2-\mathbf 1_{E_2}=\text{constant}\) is impossible because \(E_2\) has two separated intervals. Thus there is no tie.
+\end{proof}
+To pass to the random limits, apply Skorokhod representation in \(C[0,1]\times\R\) to the interpolated potential and the normalized endpoint bound, whose joint limit has second component zero. On this common space extend the coupling to include the bond arrays by their regular conditional laws given the two represented variables (the finite arrays and potential space are standard Borel). This retains their original marginal laws. Theorem~\ref{th:path} and Lemma~\ref{lem:bm} now apply almost surely. For any compact set of heights away from zero, a finite path-dependent rank suffices: take \(K\) with \(d_K\) below its smallest height. Eventually every rank at least \(K\) lies below that value, by convergence at \(K\) and ordering. Finite-rank convergence of heights and centroids yields convergence against every compactly supported continuous test function. The limiting point measure is locally finite by \(d_k\downarrow0\).
+
+For concrete ensembles take \(r_n=\sqrt{n-1}\) and \(X_1,\ldots,X_{n-1}\) independent and identically distributed with mean zero and finite nonzero variance \(\sigma^2\). Set \(\log(b_i/a_{i+1})=X_i+\mu/\sqrt{n-1}\) for the motion case. To fix the net log ratio to \(\mu\sqrt{n-1}\) exactly, set \(\log(b_i/a_{i+1})=X_i-\overline X+\mu/\sqrt{n-1}\), where \(\overline X\) is the sample mean. Donsker's theorem and subtracting the linear interpolation of the terminal sum give the bridge case. This adjustment is not presented as conditioning the increments at finite size. A fixed bound on \(|\log a_i|\) suffices for the endpoint condition; identically distributed \(\log a_i\) with finite second moment also suffice by a union bound and the vanishing second-moment tail. Neither the deterministic theorem nor convergence from a given potential limit requires independence.
+
+\section{Circuit interpretation and limits}
+One ideal realization is the passive LC dimer circuit \cite{Lee}. Use link capacitances \(C_{ij}=C_{\rm ref}\) times the corresponding bond strengths. If \(C_{g,i}\ge0\) is a grounding capacitor, choose the grounded inductor so that
+\[
+ L_i^{-1}=\omega_0^2\left(C_{g,i}+\sum_j C_{ij}\right).
+\]
+At the prescribed angular frequency \(\omega_0\) the diagonal susceptance then cancels at every node, including the endpoints. Kirchhoff's admittance matrix is \(-i\omega_0 C_{\rm ref} H_n\), up to the same site signs as above. Its eigenadmittance magnitudes are \(\omega_0 C_{\rm ref}\lambda_{k,n}\), in siemens; the logarithms in the theorem are of the dimensionless ratios. The marks are voltage intensity locations for a normalized mode, not two resonant frequencies or a guarantee of a large response at a chosen port. Both chiral partners have the same voltage intensities. An even, invertible chiral admittance has an off-diagonal inverse in the sublattice basis, so a scalar probe supported on one sublattice may in fact have zero quadratic response at that frequency.
+
+The theorem separates two questions: how small a mode admittance is, and where either sublattice's modal weight is found. It does not treat on-site detuning, losses, finite instrument resolution, nonlinear devices, or fabrication tolerances that do not preserve the assumed chiral form. The asymptotics describe lumped arrays whose size grows at fixed normalization, not a frequency sweep or a hardware demonstration.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{10}
+\bibitem{BF} A. Bovier and A. Faggionato, Spectral analysis of Sinai's walk for small eigenvalues, \emph{Ann. Probab.} 36 (2008), 198--254. \href{https://doi.org/10.1214/009117907000000178}{doi:10.1214/009117907000000178}.
+\bibitem{Csuros} M. Cs\H{u}r\"os, Maximum-scoring segment sets, \emph{IEEE/ACM Trans. Comput. Biol. Bioinform.} 1 (2004), 139--150. \href{https://doi.org/10.1109/TCBB.2004.43}{doi:10.1109/TCBB.2004.43}.
+\bibitem{FY} D. S. Fisher and A. P. Young, Distributions of gaps and end-to-end correlations in random transverse-field Ising spin chains, \emph{Phys. Rev. B} 58 (1998), 9131--9141. \href{https://arxiv.org/abs/cond-mat/9802246}{arXiv:cond-mat/9802246}.
+\bibitem{Juhasz} R. Juh\'asz, Exact bounds on the energy gap of transverse-field Ising chains by mapping to random walks, \emph{Phys. Rev. B} 106 (2022), 064204. \href{https://doi.org/10.1103/PhysRevB.106.064204}{doi:10.1103/PhysRevB.106.064204}.
+\bibitem{KM} K. Kaveh and P. Makhnatch, Invariant factors as limit of singular values of a matrix, \emph{Arnold Math. J.} 8 (2022), 561--571. \href{https://doi.org/10.1007/s40598-022-00217-y}{doi:10.1007/s40598-022-00217-y}.
+\bibitem{KV} M. Kotowski and B. Vir\'ag, Dyson's spike for random Schroedinger operators and Novikov--Shubin invariants of groups, \emph{Comm. Math. Phys.} 352 (2017), 905--933. \href{https://arxiv.org/abs/1602.06626}{arXiv:1602.06626}.
+\bibitem{Lee} C. H. Lee et al., Topolectrical circuits, \emph{Commun. Phys.} 1 (2018), 39. \href{https://doi.org/10.1038/s42005-018-0035-2}{doi:10.1038/s42005-018-0035-2}.
+\bibitem{LNV} D. Le Peutrec, F. Nier and C. Viterbo, Bar codes of persistent cohomology and Arrhenius law for \(p\)-forms, \emph{Ast\'erisque} 450 (2024). \href{https://doi.org/10.24033/ast.1223}{doi:10.24033/ast.1223}.
+\bibitem{Loch} R. M. \L{}ochowski, Truncated variation, upward truncated variation and downward truncated variation of Brownian motion with drift -- their characteristics and applications, \emph{Stochastic Process. Appl.} 121 (2011), 378--393. \href{https://doi.org/10.1016/j.spa.2010.10.005}{doi:10.1016/j.spa.2010.10.005}.
+\bibitem{Monthus} C. Monthus, Finite-size scaling properties of random transverse-field Ising chains: comparison between canonical and microcanonical ensembles for the disorder, \emph{Phys. Rev. B} 69 (2004), 054431. \href{https://doi.org/10.1103/PhysRevB.69.054431}{doi:10.1103/PhysRevB.69.054431}.
+\bibitem{SD} L. Schaefer and B. Drossel, The scaling behaviour of localised and extended states in one-dimensional tight-binding models with disorder, \emph{Phys. Scr.} 100 (2025), 015991. \href{https://doi.org/10.1088/1402-4896/ad9e44}{doi:10.1088/1402-4896/ad9e44}.
+\bibitem{Texier} C. Texier, Ordered spectral statistics in one-dimensional disordered supersymmetric quantum mechanics and Sinai diffusion with dilute absorbers, \emph{Phys. Scr.} 86 (2012), 058515. \href{https://doi.org/10.1088/0031-8949/86/05/058515}{doi:10.1088/0031-8949/86/05/058515}.
+\bibitem{TexierH} C. Texier and C. Hagendorf, Effect of boundaries on the spectrum of a one-dimensional random mass Dirac Hamiltonian, \emph{J. Phys. A} 43 (2010), 025002. \href{https://doi.org/10.1088/1751-8113/43/2/025002}{doi:10.1088/1751-8113/43/2/025002}.
+\end{thebibliography}
+\end{document}
+

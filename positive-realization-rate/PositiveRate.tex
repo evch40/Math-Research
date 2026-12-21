@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.89in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\He}{\operatorname{He}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\,\mathrm d}
+\hypersetup{pdftitle={The minimum internal rate for positive realizations of nearly vanishing pulses},pdfauthor={Evyavan Choudhary}}
+\title{The minimum internal rate for positive realizations\\of nearly vanishing pulses}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An externally nonnegative impulse can require arbitrarily fast internal rates when all state couplings are nonnegative. We determine the sharp minimum of the largest diagonal decay rate over all finite positive continuous-time realizations of $e^{-at}(P(t)+\varepsilon)$ as $\varepsilon\downarrow0$. Here $P$ is nonnegative, has an interior zero, and is a positive-leading polynomial plus strictly decaying exponential terms. The zeros of smallest even order $2r$ determine the growth $\varepsilon^{-1/r}$; the leading coefficient is given by the minimum of the probabilists' Hermite polynomial $\He_{2r}$. The minimum is attained, with a construction using $O(\varepsilon^{-1/r})$ states. The same optimum is the least maximum total exit rate of a finite absorbing Markov chain for the area-normalized pulse. The transfer poles are fixed as the minimum internal rate diverges.
+\end{abstract}
+
+\section{Problem and result}
+
+A positive realization of a scalar impulse $h$ is
+\[
+  h(t)=c^\top e^{At}b\quad (t\ge0),\qquad
+  A\text{ real Metzler and Hurwitz},\quad b,c\ge0.
+\]
+Metzler means that the off-diagonal entries are nonnegative; Hurwitz means that all eigenvalues have strictly negative real parts. Such a system preserves nonnegative states under nonnegative inputs. Put
+\[
+ \Lambda(h)=\inf\left\{\max_i(-A_{ii}):\ (A,b,c)
+                 \text{ is a finite positive realization of }h\right\}.
+\]
+The dimension is unrestricted in this infimum. The quantity is a cap on each state's own decay rate, not the greatest magnitude of a transfer pole and not a cap on all circuit parameters.
+
+Fix $a>0$ and a real function
+\begin{equation}
+ P(t)=p(t)+c_s^\top e^{tD_s}b_s,\qquad
+ p(t)=\sum_{j=0}^d p_jt^j,\quad p_d>0,\quad D_s\ \text{real Hurwitz}.
+ \label{eq:P}
+\end{equation}
+The second term can be absent. The vectors in \eqref{eq:P} need not be nonnegative. Assume $P\ge0$ on $[0,\infty)$, $P(0)>0$, and $P$ has a zero in $(0,\infty)$. The zeros there form a finite set $\mathcal Z$: $P$ is real analytic and eventually positive. Write their orders and first nonzero coefficients as
+\[
+ P(\tau+u)=c_\tau u^{2r_\tau}+O(u^{2r_\tau+1}),\qquad c_\tau>0.
+\]
+Use the probabilists' normalization
+\[
+ \He_m(x)=m!\sum_{j=0}^{\lfloor m/2\rfloor}
+       \frac{(-1)^j x^{m-2j}}{2^j j!(m-2j)!},\qquad
+ \kappa_r=-\min_{x\in\R}\He_{2r}(x)>0 .
+\]
+The minimum is negative because this nonzero monic even polynomial has mean zero under a standard Gaussian, by the generating function $\exp(xz-z^2/2)$.
+
+\begin{theorem}\label{thm:main}
+For $h_\varepsilon(t)=e^{-at}(P(t)+\varepsilon)$ put
+\[
+ r=\min_{\tau\in\mathcal Z}r_\tau,\qquad
+ C=\kappa_r\max_{\tau:\,r_\tau=r} c_\tau\tau^r .
+\]
+For all sufficiently small $\varepsilon>0$, the infimum is a minimum and
+\begin{equation}
+ \Lambda(h_\varepsilon)
+ =a+\left(\frac C\varepsilon\right)^{1/r}
+        +O_{P,a}\!\left(\varepsilon^{-1/(2r)}\right).
+ \label{eq:main}
+\end{equation}
+At the exact minimum rate there is a positive realization of dimension $O_{P,a}(\varepsilon^{-1/r})$. Any realization at that rate has dimension at least $\Omega_{P,a}(\varepsilon^{-1/(2r)})$. The rate and these dimension bounds also hold for phase-type representations of $h_\varepsilon/\int_0^\infty h_\varepsilon$ with the rate defined to be the maximum total exit rate of a transient state.
+\end{theorem}
+
+\paragraph{Prior results and scope.}
+O'Cinneide's characterization explains qualitative phase-type existence from strict positivity and a real dominant pole \cite{OC}. Maier \cite{Maier}, Lemma~5.1 and Sections~5--6, uses precisely the shifted Taylor signs below, gives a realization once the shifted dominant pole is separated and the signs are nonnegative, and explicitly discusses near-interior zeros of $e^{-at}p(t)$. His Appendix gives a ladder in the single-pole case. Sang\"uesa \cite{Sanguesa} calls the least shift satisfying the derivative signs the \emph{minimal Maier parameter}, proves a pole-based lower bound, and gives equality with the minimum largest exit rate for order-two phase-type laws. Our result is a sharp asymptotic for that parameter in a different regime, with poles fixed and an interior density minimum tending to zero. It also provides an attaining construction and evaluates its size at the optimizing rate. This is not a minimum-order characterization. The positive-system setting, including classical invariant-cone and prefix-shift constructions, is surveyed in \cite{BF}; see \cite{CJM} for an explicit account of the prefix shift.
+
+\section{Feasibility at a prescribed large rate}
+
+Set $\lambda=a+L$, with $L>0$, and use the shifted Taylor sequence
+\begin{equation}
+ v_L(k)=q_L(k)+\varepsilon,\qquad
+ q_L(k)=L^{-k}\left.\frac{\mathrm d^k}{\mathrm dt^k}\big(e^{Lt}P(t)\big)\right|_{t=0},
+ \qquad k\in\N .
+ \label{eq:coeff}
+\end{equation}
+Any positive realization at rate at most $\lambda$ gives
+$v_L(k)=c^\top((A+\lambda I)/L)^k b\ge0$. Multiplying a series with nonnegative Taylor coefficients by $e^{(\lambda'-\lambda)t}$ shows that feasible coefficient signs are preserved at every higher $\lambda'$.
+
+\begin{lemma}\label{lem:construction}
+There is an $L_0$ depending on the fixed representation \eqref{eq:P}, such that for $L\ge L_0$ and $\varepsilon\ge0$, the inequalities $v_L(k)\ge0$ for all $k\in\N$ suffice for a realization with rate at most $a+L$ and dimension $O_P(1+L)$, uniformly over $\varepsilon$. If the stable term is absent, the same conclusion holds for every $L>0$.
+\end{lemma}
+
+\begin{proof}
+Let $(k)_j=k(k-1)\cdots(k-j+1)$ with $(k)_0=1$. Direct differentiation gives
+\begin{equation}
+ q_L(k)=p_L(k)+c_s^\top B_L^kb_s,\qquad
+ p_L(k)=\sum_{j=0}^d p_j\frac{(k)_j}{L^j},\qquad B_L=I+D_s/L.
+ \label{eq:Euler}
+\end{equation}
+If the stable term is present, enlarge $L_0$ so $B_{L_0}$ is strictly Schur (its eigenvalues have modulus less than one). With $\rho(B_{L_0})<\nu<1$, the norm
+$\|x\|_*=\sup_{j\ge0}\nu^{-j}\|B_{L_0}^j x\|_2$ is finite and equivalent to the Euclidean norm, and $\|B_{L_0}\|_*\le\nu$. Convex combination with $I$ yields $\|B_L\|_*\le 1-\gamma/L$ for $\gamma=L_0(1-\nu)>0$.
+
+For a cube about the origin, some power of $B_{L_0}$ sends the cube into itself. The convex hull of the cube and all preceding iterates is a polytope $K$ with interior about zero, invariant under $B_{L_0}$ and hence all $B_L$, $L\ge L_0$. Fix $\zeta>0$, choosing $\zeta<p_0$ if $d=0$, and shrink $K$ so that $|c_s^\top y|\le\zeta$ there. Let
+\[
+ N=\lceil d+RL\rceil
+\]
+where the fixed $R$ will be taken large. The exponential contraction ensures $B_L^Nb_s\in K$. Write $V$ for the matrix of vertices of $K$. Nonnegative barycentric coordinates give a column-stochastic matrix $M$ and probability vector $w$ with $VM=B_LV$ and $Vw=B_L^Nb_s$. Thus $M$ with input $w$ and nonnegative output row $\zeta\mathbf 1^\top+c_s^\top V$ realizes the sequence $\zeta+c_s^\top B_L^{N+k}b_s$ for $k\in\N$. When the stable term is absent, omit this block and let $\zeta=0$.
+
+For the remaining tail $p_L(N+k)+\varepsilon-\zeta$, the Newton coefficients at $k=0$ are all nonnegative for $R$ large. In detail, writing $\Delta f(k)=f(k+1)-f(k)$, one has
+\[
+ \Delta^j p_L(N)=\sum_{i=j}^d p_i (i)_j\frac{(N)_{i-j}}{L^i}.
+\]
+For $d\ge1$, the term with $i=d$ is positive; every lower term divided by it is bounded in magnitude by a fixed coefficient times $(L/(N-d+1))^{d-i}$. The same applies to $-\zeta$ by replacing $p_0$ by $p_0-\zeta$ for $j=0$. For $d=0$ the constant is positive by choice. This proves the signs even before adding $\varepsilon$. For a finite nilpotent shift $J e_j=e_{j+1}$ on the first $d$ coordinate vectors, with $J e_d=0$, $(I+J)^k e_0=\sum_{j=0}^d\binom{k}{j}e_j$. This gives the required tail block by using the Newton coefficients as its output values.
+
+Take the two tails in direct sum and put $N$ prefix states before them. Start at the first prefix state, march through the prefix by a shift, and send its final column into the combined tail input. Read out $v_L(0),\dots,v_L(N-1)$ on the prefix. This realizes $v_L(k)$ by nonnegative discrete data $(B,b,c)$ of dimension $N+O_P(1)$; $B$ is block triangular with a nilpotent prefix, the polynomial block $I+J$, and the stochastic block when present. In particular $\rho(B)=1$. Put $A=LB-(a+L)I$. Then $A$ is Metzler and Hurwitz, since all its eigenvalues have real part at most $-a$. Its diagonal rates are at most $a+L$. Equality of all the Taylor coefficients in \eqref{eq:coeff} gives $c^\top e^{At}b=h_\varepsilon(t)$, by the convergent entire series on both sides.
+\end{proof}
+
+\section{The deepest negative coefficient}
+
+\begin{lemma}\label{lem:hermite}
+As $L\to\infty$,
+\begin{equation}
+ -\min_{k\in\N}q_L(k)=C L^{-r}+O_{P}(L^{-r-1/2}).
+ \label{eq:min}
+\end{equation}
+Moreover, all negative entries for large $L$ are at indices with $k/L$ in $O_P(L^{-1/2})$-neighborhoods of $\mathcal Z$.
+\end{lemma}
+
+\begin{proof}
+Fix a real matrix $D$ with $P(t)=u^\top e^{tD}v$, by adjoining a nilpotent block for $p$ to $D_s$. Then $q_L(k)=u^\top(I+D/L)^kv$. For $t=k/L$ in a fixed compact interval, the matrix logarithm series gives
+\[
+ (I+D/L)^k=e^{tD}\exp\left(t\sum_{\ell\ge1}
+                   \frac{(-1)^\ell D^{\ell+1}}{(\ell+1)L^\ell}\right).
+\]
+All matrices commute. Expanding the exponential to order $R$ in $1/L$, for any fixed integer $R\ge1$ we obtain
+\begin{equation}
+ q_L(k)=P(t)+\sum_{j=1}^R L^{-j}\sum_{m=j+1}^{2j}
+ a_{jm}(t)P^{(m)}(t)+O_P(L^{-R-1}),\qquad
+ a_{j,2j}(t)=\frac{(-t/2)^j}{j!}.
+ \label{eq:expand}
+\end{equation}
+The remainder is uniform on that interval by analytic expansion near $1/L=0$. In the term of order $L^{-j}$, the power of $D$ is $j$ plus the number of factors from the logarithm correction. The greatest power $2j$ comes only from the first-order term taken $j$ times.
+
+At a zero $\tau$ of order $2r_\tau$, set $x=(t-\tau)\sqrt{L/\tau}$ and take $R=r_\tau$. Taylor expansion in \eqref{eq:expand} gives
+\begin{equation}
+ L^{r_\tau}q_L(k)
+       =c_\tau\tau^{r_\tau}\He_{2r_\tau}(x)+O_P(L^{-1/2})
+                  \quad (|x|\le K)
+ \label{eq:local}
+\end{equation}
+for each fixed $K$. Indeed the terms with $m=2j$ have the leading coefficient $(2r_\tau)!c_\tau\tau^{r_\tau}(-1)^j/[2^j j!(2r_\tau-2j)!]$ at the power $x^{2r_\tau-2j}$, including $j=0$. Those with $m<2j$ have an extra factor at most $L^{-1/2}$ after scaling. For monomial notches \eqref{eq:local} is the classical Charlier-to-Hermite transition: the generating expression for the shifted coefficients of $(t-\tau)^m$ is $m![z^m]e^{-\tau z}(1+z/L)^k$, with the usual Hermite limit after rescaling \cite{DLMF}.
+
+It remains to prove that the local negative minima control the full coefficient sequence. In a sufficiently small fixed neighborhood of $\tau$, put $y=t-\tau$, so
+$P(t)\ge c|y|^{2r_\tau}$ and $|P^{(m)}(t)|\le C_m|y|^{2r_\tau-m}$ for $m\le2r_\tau$. For $K/\sqrt L\le|y|\le1$ within that neighborhood, each correction in \eqref{eq:expand} divided by $P(t)$ is at most a constant times $(L y^2)^{-j}$, since $m\le2j$. The ratio for the remainder is $O_P(L^{-1}(L y^2)^{-r_\tau})$. So $q_L(k)>0$ there when $K$ and then $L$ are large. Away from these neighborhoods in a fixed compact time interval, positivity follows from uniform convergence to $P$. In the tail $t\ge R_1$ for fixed large $R_1$ and $L\ge1$, the leading term of $p_L(k)$ is at least $p_d(t/2)^d$ for $k\ge2d$ if $d\ge1$; the smaller terms have size at most a constant times $1+t^{d-1}$. If $d=0$, this polynomial part is the positive constant $p_0$. The stable part in \eqref{eq:Euler} is $O_P(e^{-\gamma t})$ by the preceding norm estimate. The tail is therefore positive, bounded away from zero uniformly there.
+
+Choose the local windows to contain the minimizers of the Hermite polynomials, and choose $k$ nearest their locations on the $x$-grid, whose mesh is $(\tau L)^{-1/2}$. The variation of each Hermite polynomial over such shifts is $O_P(L^{-1/2})$ on the fixed windows. Equation \eqref{eq:local} thus gives a minimum on each window of
+$-c_\tau\tau^{r_\tau}\kappa_{r_\tau}L^{-r_\tau}
+  +O_P(L^{-r_\tau-1/2})$.
+The terms with larger $r_\tau$ are of smaller order and the greatest negative depth among the others gives \eqref{eq:min}.
+\end{proof}
+
+\section{Attainment, rate and phase count}
+
+No bounded sequence of caps can suffice as $\varepsilon\downarrow0$. In fact, if a fixed $\lambda$ were feasible along such a sequence, the nonnegative Taylor coefficients of $e^{\lambda t}h_\varepsilon(t)$ would pass to the limit coefficient by coefficient. The entire function $e^{(\lambda-a)t}P(t)$ would be strictly positive for all $t>0$, as its constant coefficient is $P(0)>0$. This contradicts a zero at $\tau$.
+
+For small $\varepsilon$, all candidate caps are in the range of Lemma~\ref{lem:construction}, since the same contradiction rules out even the shifted Taylor condition at any fixed bounded cap. Thus feasibility is equivalent to $-\min_k q_L(k)\le\varepsilon$. The feasible set is closed relative to $L>0$, since each coefficient is continuous in $L$, and is upper-closed by the exponential shift argument. It is nonempty by Lemma~\ref{lem:hermite}; its endpoint $L_*(\varepsilon)$ is positive and tends to infinity. To locate it, set $L_b=(C/\varepsilon)^{1/r}$. At $L=L_b\pm B\sqrt{L_b}$, \eqref{eq:min} divided by $\varepsilon$ equals $1\mp rB/\sqrt{L_b}+O_P(L_b^{-1/2})$, where the contribution of the error in \eqref{eq:min} is bounded independently of the fixed $B$ as $L_b\to\infty$. The expansion of the principal term has an additional $O(B^2/L_b)$ error. Choose $B$ large, then $\varepsilon$ small, and squeeze $L_*(\varepsilon)$ between these two values. Lemma~\ref{lem:construction} realizes this endpoint and gives its state upper bound.
+
+For the state lower bound, at the endpoint some $v_{L_*}(k)$ must vanish: the uniformly positive tail in the proof of Lemma~\ref{lem:hermite} leaves only finitely many indices to check in a compact interval of rates around $L_*$. If all were positive then continuity would allow a smaller rate. Every zero index $k$ at the endpoint has $q_{L_*}(k)=-\varepsilon<0$, so $k/L_*$ lies in one of the interior windows in Lemma~\ref{lem:hermite}. In particular the last zero $k_*$ has $k_*=\Theta_P(L_*)$. Its subsequent coefficients are strictly positive. By Nagy and Matolcsi's graph bound \cite[Theorem~1]{NM}, a nonnegative realization of the discrete series with impulse $v_{L_*}(k)$ at step $k+1$ must have dimension $n$ satisfying
+$n(n+1)/2-1+n^2\ge k_*+1$. Any positive realization at the optimal rate gives such discrete data by $(A+(a+L_*)I)/L_*$. This gives the asserted lower bound.
+
+Finally we verify the phase-type interpretation. Remove all states without a directed path to the support of $c$; these cannot contribute to the impulse, as seen by expanding a common nonnegative shift of $A$. The retained principal submatrix is still Hurwitz because its positive semigroup is bounded entrywise by the corresponding block of the original stable semigroup. Now
+\[
+ u=-A^{-\top}c=\int_0^\infty e^{A^\top t}c\dd t>0
+\]
+entrywise, by the existence of such a path from every retained state. For $S=\diag(u)$ let $Q=SAS^{-1}$ and $\beta=Sb/(u^\top b)$. The columns of $Q$ sum to the entries of $-c^\top S^{-1}$, which are nonpositive. Thus $Q$ is the transient block of a column-convention Markov generator, with absorption rates $c^\top S^{-1}$ and initial probability vector $\beta$. Its absorption density is
+\[
+ c^\top S^{-1}e^{Qt}\beta = \frac{h_\varepsilon(t)}{\int_0^\infty h_\varepsilon(s)\dd s}.
+\]
+The diagonal entries are unchanged. Conversely, a phase-type generator, its nonnegative initial distribution and its absorption-rate readout give a positive realization, after multiplication by the integral if needed. Hence the minimum rates coincide, and the size bounds transfer. The maximum absolute entry of a transient Markov generator block equals its maximum total exit rate: in any column, each off-diagonal rate is at most the sum of all rates out of that state, including absorption.
+
+\section{Examples and interpretation}
+
+\paragraph{Quadratic notch.} For $P(t)=(t-\tau)^2$, direct evaluation gives
+\[
+ q_L(k)=\left(\frac{k}{L}-\tau\right)^2-\frac{k}{L^2}
+  =\frac{(k-L\tau-\tfrac12)^2}{L^2}-\frac{\tau}{L}-\frac1{4L^2}.
+\]
+Every $L>0$ is feasible exactly when
+\[
+ \varepsilon\ \ge\ \frac{\tau}{L}
+      +\frac{1/4-\operatorname{dist}(L\tau+\tfrac12,\mathbb Z)^2}{L^2}.
+\]
+The closest integers are nonnegative, and Lemma~\ref{lem:construction} holds for all $L>0$ here. A rate no greater than $a$ is impossible, since the first shifted derivative there at $\lambda=a$ equals $-2\tau$. In particular $\Lambda-a=\tau/\varepsilon+O(1/\tau)$: the correction in the displayed criterion lies between $0$ and $1/(4L^2)$.
+
+\paragraph{Quartic and exponential notches.} For $P(t)=(t-\tau)^4$, $\He_4(x)=x^4-6x^2+3$ has minimum $-6$, so $\Lambda-a\sim\sqrt{6}\,\tau/\sqrt{\varepsilon}$. To illustrate a nonpolynomial shape with the same order effect, let $P(t)=(1-e^{-\eta(t-\tau)})^{2r}$ for $\eta,\tau>0$. Here the constant polynomial is $1$, all other exponents are strictly decaying, and $c_\tau=\eta^{2r}$. Thus $\Lambda-a\sim\eta^2\tau(\kappa_r/\varepsilon)^{1/r}$.
+
+\paragraph{Why a large-rate condition is needed.} Without it, the coefficient test alone may not realize the cap. For example let $P(t)=1+e^{(\cos\theta-1)t}\cos(t\sin\theta)$, with $0<\theta<\pi$ and $\theta/\pi$ irrational. This shape is strictly positive for $t>0$ and not in the grazing regime. At $L=1$ the coefficient sequence of $P+\varepsilon$ is $1+\cos(k\theta)+\varepsilon$, nonnegative but with visible peripheral eigenvalues $e^{\pm i\theta}$. A nonnegative realization would contradict the peripheral eigenvalue theorem for nonnegative matrices. To see why hidden modes cannot avoid this, trim to states reached from the input and leading to the output. For every pair of retained states, prepend and append fixed positive-weight paths from and to these supports; each entry of the $k$th power is then at most a constant times a shifted bounded impulse coefficient. Thus the trimmed spectral radius is at most one, and the visible poles force equality. Its peripheral eigenvalues must be roots of unity. This caveat does not affect \eqref{eq:main}, where the rate diverges and all shifted subdominant poles lie strictly inside the unit circle.
+
+\paragraph{Model limits.} In a directed leaky-integrator model, all off-diagonal gains, the input map and the readout are nonnegative. A trough that approaches zero can force faster local decay despite fixed transfer poles and bounded ordinary linear state dimension. In the Markov interpretation those rates govern state holding times, including transitions between transient states and absorption; they are not the hazard rate of the observed output distribution. For a dimensionless shape $(t/t_0-1)^{2r}$ in physical time, the result reads $(\Lambda-a)t_0\sim(\kappa_r/\varepsilon)^{1/r}$. Neither interpretation implies a reciprocal passive resistor--capacitor realization, a component-count minimum, a hardware clock specification or a bandwidth limit.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{OC} C.~A. O'Cinneide, Characterization of phase-type distributions, \emph{Stochastic Models} 6 (1990), 1--57. \href{https://doi.org/10.1080/15326349908807134}{doi:10.1080/15326349908807134}.
+\bibitem{Maier} R.~S. Maier, The algebraic construction of phase-type distributions, \emph{Stochastic Models} 7 (1991), 573--602. \href{https://doi.org/10.1080/15326349108807207}{doi:10.1080/15326349108807207}.
+\bibitem{Sanguesa} C. Sang\"uesa, On the minimal value in Maier's property concerning phase-type distributions, \emph{Stochastic Models} 26 (2010), 124--140. \href{https://doi.org/10.1080/15326340903517139}{doi:10.1080/15326340903517139}.
+\bibitem{BF} L. Benvenuti and L. Farina, A tutorial on the positive realization problem, \emph{IEEE Trans. Automat. Control} 49 (2004), 651--664. \href{https://doi.org/10.1109/TAC.2004.826715}{doi:10.1109/TAC.2004.826715}.
+\bibitem{CJM} W. Czaja, P. Jaming and M. Matolcsi, An efficient algorithm for positive realizations, \emph{Systems Control Lett.} 57 (2008), 436--441. \href{https://math.bme.hu/~matolcsi/efrevisedbekuld.pdf}{Author manuscript}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, Section 18.21(ii), equation \href{https://dlmf.nist.gov/18.21.E9}{18.21.9}, Charlier to Hermite.
+\bibitem{NM} B. Nagy and M. Matolcsi, A lower bound on the dimension of positive realizations, \emph{IEEE Trans. Circuits Syst. I} 50 (2003), 782--784. \href{https://doi.org/10.1109/TCSI.2003.812609}{doi:10.1109/TCSI.2003.812609}.
+\end{thebibliography}
+\end{document}

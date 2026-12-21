@@ -1,0 +1,166 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=.88in,right=.88in,top=.82in,bottom=.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Optimal sheet contacts under nonuniform photovoltaic illumination},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\title{\vspace{-1.15em}Optimal sheet contacts under\\nonuniform photovoltaic illumination}
+\author{Evyavan Choudhary\\{\small Georgia Institute of Technology}}
+\date{}
+\begin{document}
+\maketitle\vspace{-1.7em}
+\begin{abstract}
+Consider one photovoltaic strip with lateral sheet resistance, an increasing local diode law, and a fixed nonuniform illumination profile. Ideal line contacts hold the local voltage at the terminal voltage. Adding a contact can reduce, rather than increase, output current: it does so if the pre-existing local voltage is below the terminal voltage. An upper-obstacle problem gives the exact limiting current over all designs and identifies where dense contacts should occur. For \(N\) optional contacts, the best current has an \(N^{-2}\) deficit with an explicit coefficient supported only on the active contact set. The expansion is uniform in terminal voltage, and every design attaining a positive sharp coefficient has the same limiting contact density. Optimizing voltage for peak power selects the least leading penalty among the limiting maximum-power voltages.
+\end{abstract}
+
+\section{Sheet model and scope}
+Let \(x\in[0,W]\) be transverse to the ideal fingers; all currents and powers are per unit length along the fingers. The sheet conductance \(a(x)\) is positive and Lipschitz, the prescribed photocurrent density \(j(x)\ge0\) is Lipschitz on each of a finite number of pieces (jumps are allowed), and \(d(u)\) is a common \(C^2\) local dark-current law on \(\R\) with \(d(0)=0\) and \(d'>0\). Let \(V\) range over a fixed compact subinterval of \([0,\infty)\). Assume \(d(M)\ge\|j\|_\infty\) for some \(M\) at least as large as all allowed voltages, as holds for the usual increasing exponential law. A finite design \(F\) contains the two compulsory end contacts \(0,W\), plus at most \(N\) optional contacts. Let \(u_F\) be the continuous solution with
+\begin{equation}\label{eq:model}
+ -(a u_F')'+d(u_F)=j\quad\text{between contacts},\qquad
+ u_F|_F=V,\qquad I_F(V)=\int_0^W[j-d(u_F)]\dd x .
+\end{equation}
+All contacts are electrically tied at \(V\) and can carry either sign of current. Ordinary comparison gives \(0\le u_F\le M\). We write \(I_N(V)=\sup_{\#(F\setminus\{0,W\})\le N}I_F(V)\).
+
+With \(a\) the inverse sheet resistance in siemens, the lateral sheet current is \(-a u_F'\), in amperes per metre of finger length, and its derivative off contacts is \(j-d(u_F)\), in amperes per square metre. Thus \(I_F\) is the sum of signed currents delivered to the contacts. Integrating \eqref{eq:model} against \(u_F\) between contacts gives the power identity
+\[
+ VI_F(V)=\int_0^W u_F[j-d(u_F)]\dd x-\int_0^W a|u_F'|^2\dd x .
+\]
+In particular the sheet loss is not subtracted again from the terminal power \(VI_F\), in watts per metre. Illumination does not change when contacts are moved in this model. It excludes contact and finger resistance, metal shading, longitudinal current variation, temperature feedback, and cell-to-cell bypass or reverse-breakdown effects. No fabricated-grid or temperature prediction follows.
+
+Drud Nielsen \cite[Secs.~II--III]{nielsen} derives the nonlinear one-dimensional distributed diode model and the corresponding small-spacing correction for a uniform symmetric finger pitch. Luque et al.\ \cite{luque} analyzed dark and illuminated regions in a nonuniformly illuminated cell; Mellor et al.\ \cite[Secs.~3--4]{mellor} model lateral current flow and current absorption in darker regions. Nonuniform front-grid design is established: Moore \cite[Secs.~4--5 and Fig.~5]{moore} discusses omitting the grid in unlit regions; later work includes numerical variable spacing in Sharma et al.\ \cite[Sec.~3.3 and Figs.~6--7]{sharma} and topology optimization in Gupta et al.\ \cite[Sec.~4]{gupta}. On the mathematical side, Buttazzo and Velichkov \cite[Sec.~5]{bv} identify an obstacle envelope for a signed Poisson source when optimizing over Dirichlet subdomains. Buttazzo, Santambrogio and Varchon \cite[Theorem~5.2]{bsv} give the one-dimensional \(1/12\) cubic-cell asymptotic and density principle for compliance under point constraints. Our aim is an exact transfer of the obstacle method to tied photovoltaic contacts, and a sharp \emph{electrical current} law on its voltage-dependent active region, including optimization of terminal power.
+
+\section{The exact limiting contact problem}
+Let \(D'=d\). For each \(V\), let \(U_V\) minimize
+\begin{equation}\label{eq:energy}
+ \mathcal E(u)=\int_0^W\!\left(\frac{a|u'|^2}{2}+D(u)-ju\right)\dd x
+\end{equation}
+over \(H^1(0,W)\) with both endpoint values \(V\) and \(u\le V\). Define
+\begin{equation}\label{eq:set}
+ C_V=\{x:U_V(x)=V\},\qquad f_V=j-d(V),\qquad
+ m_V=f_V\mathbf 1_{C_V}.
+\end{equation}
+
+\begin{theorem}\label{thm:obstacle}
+The minimizer is unique, \(0\le U_V\le V\), and
+\[
+ -(a U_V')'+d(U_V)=j-m_V,\qquad m_V\ge0\ \text{a.e.}
+\]
+For every finite design \(F\), \(U_V\le u_F\) and
+\begin{equation}\label{eq:env}
+ I_\infty(V):=\sup_{F\ {\rm finite}} I_F(V)=\int_0^W[j-d(U_V)]\dd x .
+\end{equation}
+Contacts chosen increasingly dense in \(C_V\) approach this current. The supremum is attained by a finite design if and only if \(m_V=0\) almost everywhere; in that case the two end contacts alone suffice.
+Inserting a new contact \(c\notin F\) improves, leaves unchanged, or worsens the current according as \(u_F(c)>V\), \(u_F(c)=V\), or \(u_F(c)<V\). For \(V>0\) the strict statements hold for power too. A finite budget has a maximizing layout; if \(m_V\) is nonzero, it uses all \(N\) optional contacts and each optional contact delivers strictly positive current to the bus.
+\end{theorem}
+
+\begin{proof}
+The energy is coercive on the fixed-endpoint space by a supporting affine bound for \(D\) and Poincar\'e's inequality. The constraint is weakly closed, so lower semicontinuity gives existence; the derivative energy provides strict convexity. Truncating below zero cannot increase energy since \(d(0)=0\), \(d\) is increasing and \(j\ge0\). Downward variations show that \(L[U_V]=-(aU_V')'+d(U_V)\le j\) in distributions. On the open free set \(U_V<V\), both variation signs are permitted and \(L[U_V]=j\).
+
+Here is an elementary justification of the residual formula, including a possibly infinite contact set. Use resistance coordinate \(r(x)=\int_0^x a(t)^{-1}\dd t\). In this coordinate the distributional second derivative of \(U_V\) is bounded below, since \(U_{V,rr}\ge a[d(U_V)-j]\), and the latter is bounded. A function with this bound is semiconvex; at an interior contact, the left slope is nonnegative and the right slope nonpositive since \(U_V\le V\). Semiconvexity orders the slopes in the reverse direction, so they are both zero. On every free interval, \(U_{V,rr}=a[d(U_V)-j]\) and is bounded in absolute value by a common constant. The slope, zero on interior contacts, is therefore Lipschitz in \(r\) across the whole strip: across different free intervals, compare each slope to zero at the intervening contact endpoints. The second derivative vanishes almost everywhere on the contact set, by differentiability almost everywhere of this Lipschitz slope and density points of its zero set. This gives \(j-L[U_V]=m_V\) and excludes any additional point residuals. Also, on an open interval where \(f_V>0\), two contacts cannot enclose a free gap: \(V-U_V\) would be positive and strictly convex in \(r\) between zero endpoints. In each component of the open positive-forcing region within a Lipschitz piece, \(C_V\) is thus an interval, a point, or empty. If \(f_V\le-\epsilon<0\) up to a proposed interior contact on either side, continuity of \(U_V\) gives \(U_{V,rr}\ge a[d(U_V)-j]>0\) on that side locally. This contradicts \(U_V\le V\) because the contact slope is zero.
+
+Comparison on each gap of \(F\), using the positive part of \(U_V-u_F\), now gives \(U_V\le u_F\). For recovery take nested finite subsets of \(C_V\), including the ends, with dense union in \(C_V\). The corresponding finite solutions are minimizers of \eqref{eq:energy} subject just to their point values. Their energies are bounded by \(\mathcal E(U_V)\), so they are uniformly bounded in \(H^1\). Every uniform limit equals \(V\) on \(C_V\) and solves \eqref{eq:model} on each of its complementary intervals, by passing to the weak equation there. It must equal \(U_V\) by uniqueness on those intervals. This proves \eqref{eq:env}. Since \(d\) is strictly increasing, equality of the currents forces equality of the continuous voltage profiles. A finite solution solves the differential equation almost everywhere, whereas the residual of \(U_V\) is absolutely continuous. Hence equality requires \(m_V=0\) almost everywhere; conversely that condition makes \(U_V\) the two-endpoint solution. Adding \(c\) changes the Dirichlet value there from \(u_F(c)\) to \(V\) while retaining the old end values in its former gap. Comparison on both new intervals gives the sign throughout; if the change is nonzero, continuity and strict increase of \(d\) give a strictly signed integral.
+
+For a finite budget, take a convergent subsequence of ordered contact coordinates (allow repeated points and endpoints). All solutions have energy bounded by that of the constant \(V\). Uniform subsequential convergence follows from the \(H^1\) bound. The limit has the correct contact values and solves the equation on compact subintervals of each limiting gap, hence is the solution for the limiting design. This proves existence. At an optional contact the atom of \(L[u_F]-j\) is \(\zeta=(a u_F')(c-)-(a u_F')(c+)\), the negative of its collected current. If \(\zeta>0\), dropping the contact lowers the voltage on the merged gap by comparison with the point source and strictly improves current; if \(\zeta=0\), it changes nothing. An optimum with unused budget cannot have \(u_F>V\) anywhere, by the insertion rule. Then each optional contact is a local maximum, so \(\zeta\ge0\). Optimality forces all those atoms to vanish, making \(u_F\) the unconstrained two-endpoint solution below the obstacle, hence \(m_V=0\). This contradiction to nonzero \(m_V\) also excludes redundant zero-current contacts by removal.
+\end{proof}
+
+The equipotential profile \(u=V\) everywhere gives the current \(\int f_V\), which need not be an upper bound. In fact \eqref{eq:env} is strictly larger if \(f_V<0\) on an open interval and is equal to it if \(f_V\ge0\) almost everywhere. In the first case a constant plateau there would contradict \(L[U_V]\le j\); in the second the constant profile satisfies the obstacle inequality. The insertion rule depends on the \emph{actual} finite layout's voltage; an inactive interval in the relaxed solution does not settle the effect of adding a contact to some other finite layout.
+
+\section{Sharp cost of a finite contact budget}
+Define the cube-root weight and its total mass by
+\begin{equation}\label{eq:weight}
+ \omega_V(x)=\left(\frac{d'(V)m_V(x)}{a(x)}\right)^{1/3},
+ \qquad A(V)=\int_0^W\omega_V(x)\dd x .
+\end{equation}
+Null-set values of these densities do not affect any statement.
+
+\begin{theorem}\label{thm:asym}
+Uniformly in \(V\) over the allowed compact range,
+\begin{equation}\label{eq:main}
+ I_\infty(V)-I_N(V)=\frac{A(V)^3}{12N^2}+o(N^{-2}).
+\end{equation}
+Both \(A\) and \(I_\infty\) are continuous. If \(V_N\to V\), \(A(V)>0\), and designs \(F_N\) achieve \(N^2[I_\infty(V_N)-I_{F_N}(V_N)]\to A(V)^3/12\), their measures
+\[
+ \frac1N\sum_{c\in F_N\setminus\{0,W\}}\delta_c
+ \quad\text{converge weakly to}\quad \frac{\omega_V(x)}{A(V)}\dd x .
+\]
+\end{theorem}
+
+\paragraph{A short contact interval.}
+On a gap \(Q=[l,h+l]\) lying in one Lipschitz piece, denote by \(v\) the solution of \eqref{eq:model} with end values \(V\), and use \(s=r(x)\). Comparison with zero-endpoint quadratics for the equation of \(v-V\) gives \(\|v-V\|_\infty=O(h^2)\). For \(f_V\ge0\) in \(Q\), \(v\ge V\) by comparison. Freezing at \(x_0\in Q\), the equation in resistance coordinate has right-hand side \(a(x_0)f_V(x_0)+O(h)\) for \(-(v-V)_{ss}\): the spatial coefficient variations contribute \(O(h)\), the variation in \(d(v)\) only \(O(h^2)\). The corresponding zero-endpoint solution is the quadratic with this constant forcing plus an \(O(h^3)\) uniform remainder, again by comparison. Taylor expansion of \(d\) and integration, using \(\int_0^b s(b-s)/2\dd s=b^3/12\) and \(b=h/a(x_0)+O(h^2)\), give
+\begin{equation}\label{eq:cell}
+ \int_Q[d(v)-d(V)]\dd x
+ =\frac{d'(V)f_V(x_0)}{12a(x_0)}h^3+O(h^4).
+\end{equation}
+The estimates are uniform on the compact voltage range, with constants for finitely many pieces. This local correction is the classical uniform-gap term; the optimization is to determine where it applies and how to allocate the finite budget.
+
+\paragraph{Continuity and persistence of positive active plateaus.}
+For a fixed finite design comparison of solutions at \(V_2\ge V_1\), first with the old solution and then with its shift by \(V_2-V_1\), gives \(0\le u_F(V_2)-u_F(V_1)\le V_2-V_1\). By \eqref{eq:env}'s pointwise recovery and comparison, \(U_V\) is also the pointwise infimum of all finite profiles at \(V\), so the same inequalities apply to \(U_V\). In particular \(C_{V_2}\subseteq C_{V_1}\) and the current envelope is Lipschitz on the allowed range.
+
+If \(V_n\to V\), any compact interval strictly inside an active plateau with \(f_V\) strictly positive stays active for all large \(n\). To see this, enlarge the compact interval slightly within that plateau and let \(w_n=V_n-U_{V_n}\). On the enlarged interval \(0\le w_n\le |V_n-V|\). In every free portion there, \((w_n)_{rr}=a[j-d(V_n-w_n)]\) has a uniform strictly positive lower bound. No free component can lie entirely in the enlargement (both its ends would be zero). One that reaches the smaller interval from its exterior would have a subinterval of a fixed positive resistance length with this curvature, impossible by the midpoint inequality as \(\|w_n\|_\infty\to0\) there. This proves persistence. Outside \(C_V\), uniform convergence implies eventual noncontact pointwise. Within \(C_V\) at positive \(f_V\), almost every point is in the interior of such a plateau, by the contact-interval property in Theorem~\ref{thm:obstacle} and countability of the open positive components. Where \(f_V=0\), \(m_{V_n}\to0\) independently of contact status. Consequently \(m_{V_n}\to m_V\) in \(L^1\), and \(\omega_{V_n}\to\omega_V\) in \(L^1\) by dominated convergence. This proves continuity of \(A\).
+
+\paragraph{Lower bound over all layouts.}
+Prove the bound along an arbitrary \(V_N\to V\). In finitely many compact positive-active intervals at \(V\), take a fixed finite subdivision into pieces \(Q_j\) with lengths at most \(h\). All those points remain in \(C_{V_N}\) for sufficiently large \(N\). Adding their endpoints to any layout can only increase current, because the original voltage is at least \(U_{V_N}=V_N\) at those points. Further, the current deficit on the new layout is an integral of \(d(u_F)-d(U_{V_N})\ge0\); discard all contributions outside the selected pieces. On \(Q_j\) the smaller gaps are ordinary zero-endpoint voltage excesses, so \eqref{eq:cell} bounds their contributions below by \(\ell^3 b_{j,N}/12\) for a gap of length \(\ell\), where
+\[
+ b_{j,N}=\left(\inf_{x\in Q_j}\frac{d'(V_N)f_{V_N}(x)}{a(x)}-C h\right)_+ .
+\]
+The positive part uses the known nonnegativity if the expression in parentheses is negative. The total number of gaps used is at most \(N+O_h(1)\). H\"older's inequality gives
+\[
+ \sum_{\rm gaps} b_{j,N}\ell^3\ \ge\
+ \frac{\left(\sum_j b_{j,N}^{1/3}|Q_j|\right)^3}{(N+O_h(1))^2}.
+\]
+First let \(N\to\infty\), then refine these fixed subdivisions, then exhaust the positive-active weight by such compact intervals. This yields \(\liminf N^2[I_\infty(V_N)-I_N(V_N)]\ge A(V)^3/12\).
+
+\paragraph{Recovery, including infinitely many free gaps.}
+If \(A(V)>0\), fix a finite union \(Q\) of disjoint compact positive-active intervals at the limiting \(V\). Fix \(0<\eta<1\). In each of \(\lfloor\eta N/2\rfloor\) equal closed grid intervals place the first and last points of \(C_{V_N}\) when it meets that interval; this uses at most \(\eta N\) contacts. Add the endpoints of \(Q\), valid contacts for large \(N\). Every gap in the resulting layout either has no contact-set point in its interior or has length \(O((\eta N)^{-1})\). Indeed, if a gap contains a contact-set point in one grid interval, that grid's chosen extremes must lie on or beyond the gap endpoints, so the gap is within that grid interval. Extra contacts inside \(C_{V_N}\) preserve this property.
+
+Spend \((1-\eta)N+O(1)\) of the available places on \(Q\), distributing subintervals with equal mass to leading order according to the strictly positive weight \(\omega_V\) there and allocating integer counts between the finitely many intervals by their masses. The induced maximal gap on \(Q\) is \(O(N^{-1})\). The weight \(\omega_{V_N}\) there converges uniformly to \(\omega_V\). By \eqref{eq:cell} the contribution on \(Q\), multiplied by \(N^2\), is at most \(A_Q^3/[12(1-\eta)^2]+o(1)\), with \(A_Q=\int_Q\omega_V\). This remains an upper bound if the preliminary grid contacts further subdivide those gaps, by comparison.
+
+On each exterior gap, since both ends are in \(C_{V_N}\), the error \(e=u_F-U_{V_N}\) solves
+\[
+ -(ae')'+c(x)e=m_{V_N},\qquad e=0\quad\text{at its ends},
+\]
+where \(c\ge0\) is the divided difference of \(d\) between the two voltages. A gap without contact-set points has zero error. On any other gap of length \(\ell\), comparison with the zero-order-free Dirichlet Green function gives \(\int e\dd x\le C\ell^2\int m_{V_N}\dd x\). For instance that Green function is the linear tents in resistance coordinate with peak bounded by \(C\ell\); integration over the gap gives the stated bound. Since \(d\) is uniformly Lipschitz on the attained voltage range, the exterior deficit multiplied by \(N^2\) is at most \(C\eta^{-2}\int_{[0,W]\setminus Q}m_{V_N}\). Use \(L^1\) convergence of the residual, exhaust its mass with \(Q\) at fixed \(\eta\), then let \(\eta\downarrow0\). If \(A(V)=0\), \(m_V=0\) almost everywhere and the preliminary construction alone with fixed \(\eta\) bounds the scaled deficit by \(C\eta^{-2}\int m_{V_N}\to0\). This proves the upper bound in all cases. The two bounds along every convergent voltage sequence and continuity of \(A\) give the uniform expansion \eqref{eq:main} by compactness.
+
+\paragraph{Rigidity.}
+Let a subsequence of the normalized counting measures have weak limit \(\nu\), of mass at most one. Apply the preceding lower bound separately inside a finite partition into intervals \(B_i\) with no atoms of \(\nu\) at the interior cuts, using compact positive plateaus within each interval. The gap budget in \(B_i\), after finitely many added cuts, is at most its own count plus \(O(1)\). Exhausting the weights there yields the lower bound \(\sum_i A_i^3/[12\nu(B_i)^2]\) on the scaled deficit, where \(A_i=\int_{B_i}\omega_V\). Here a positive numerator with zero denominator gives \(+\infty\), and a zero numerator contributes zero. Since \(\sum A_i=A(V)>0\) and \(\sum\nu(B_i)\le1\), equality with \(A(V)^3/12\) in H\"older's inequality forces \(\nu(B_i)=A_i/A(V)\) for all \(i\). Such partitions determine \(\nu\), giving the stated weak limit. In particular this is a statement about proportions of contacts, not about every individual optimal contact.
+
+\section{Terminal power and a simple shadow example}
+Let \(P_\infty=\max_V VI_\infty(V)\), \(P_N=\sup_V VI_N(V)\), and \(\mathcal M=\{V:VI_\infty(V)=P_\infty\}\) on the allowed voltage range. Then
+\begin{equation}\label{eq:power}
+ P_\infty-P_N=
+ \frac1{12N^2}\min_{V\in\mathcal M}V A(V)^3+o(N^{-2}).
+\end{equation}
+Indeed, the loss \(P_\infty-VI_N(V)\) is the sum of the nonnegative limiting voltage penalty and the finite-contact power deficit in \eqref{eq:main} times \(V\). Testing any voltage in \(\mathcal M\) gives the upper bound. Any sequence approaching \(P_N\) to \(o(N^{-2})\) has limiting voltages in \(\mathcal M\), by continuity and uniform convergence. The uniform expansion then gives the lower bound, and every cluster point of voltages attaining the sharp joint power coefficient minimizes \(V A(V)^3\) over \(\mathcal M\). This optimizes layout and voltage jointly for one specified illumination; it is not a claim of a common optimal layout for changing illumination or voltage.
+
+For an explicit free boundary, take a symmetric strip \([-L,L]\) with constant \(a\), linear leakage \(d(u)=g u\), \(g>0\), dark central half-width \(b\in(0,L)\), and illumination levels \(j_D<gV<j_B\) in the dark and remaining parts respectively. Write \(H=gV-j_D\), \(B=j_B-gV\), and \(\kappa=\sqrt{g/a}\). Beyond the dark interval, the relaxed solution remains below \(V\) out to
+\[
+ x_c=\kappa^{-1}\operatorname{arsinh}\bigl[(1+H/B)\sinh(\kappa b)\bigr]
+\]
+provided \(x_c\le L\); otherwise only the compulsory endpoints are in contact. To check the formula, on the bright free interval \([b,x_c]\) the deficit \(w=V-U_V\) is \((B/g)[\cosh(\kappa(x_c-x))-1]\), with \(w=w'=0\) at \(x_c\). On \([0,b]\) it has form \(H/g+C\cosh(\kappa x)\) by symmetry. Matching value and flux at \(b\) gives the formula, and the matched functions are nonnegative and satisfy the obstacle condition. If that proposed \(x_c\) exceeds \(L\), no interior contact can solve the matching conditions, since an interior contact in the bright region would extend to \(L\) by the plateau property. Thus the contact-free region can extend into a lit region with \emph{positive} local net generation at \(V\). The linear law is an illustration of the free-boundary effect, not a substitute for the nonlinear diode in the theorems.
+
+\medskip
+\noindent\textbf{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{nielsen} L. D. Nielsen, Distributed series resistance effects in solar cells, \emph{IEEE Trans. Electron Devices} \textbf{29}, 821--827 (1982).
+\href{https://doi.org/10.1109/T-ED.1982.20784}{doi:10.1109/T-ED.1982.20784}.
+\bibitem{luque} A. Luque, G. Sala, and J. C. Arboiro, Electric and thermal model for non-uniformly illuminated concentration cells, \emph{Sol. Energy Mater. Sol. Cells} \textbf{51}, 269--290 (1998).
+\href{https://doi.org/10.1016/S0927-0248(97)00228-6}{doi:10.1016/S0927-0248(97)00228-6}.
+\bibitem{mellor} A. Mellor, J. L. Domenech-Garret, D. Chemisana, and J. I. Rosell, A two-dimensional finite element model of front surface current flow in cells under non-uniform, concentrated illumination, \emph{Sol. Energy} \textbf{83}, 1459--1465 (2009).
+\href{https://doi.org/10.1016/j.solener.2009.03.016}{doi:10.1016/j.solener.2009.03.016}.
+\bibitem{moore} A. R. Moore, Optimum grid design for a nonuniformly illuminated sun-concentrator solar cell, \emph{RCA Rev.} \textbf{40}, 153--165 (1979).
+\href{https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Review/RCA-Review-1979-Jun.pdf#page=53}{Original issue}.
+\bibitem{sharma} P. Sharma, A. W. Walker, J. F. Wheeldon, K. Hinzer, and H. Schriemer, Enhanced efficiencies for high-concentration, multijunction PV systems by optimizing grid spacing under nonuniform illumination, \emph{Int. J. Photoenergy} \textbf{2014}, 582083 (2014).
+\href{https://doi.org/10.1155/2014/582083}{doi:10.1155/2014/582083}.
+\bibitem{gupta} D. K. Gupta, M. Barink, and M. Langelaar, CPV solar cell modeling and metallization optimization, \emph{Sol. Energy} \textbf{159}, 868--881 (2018).
+\href{https://doi.org/10.1016/j.solener.2017.11.015}{doi:10.1016/j.solener.2017.11.015}.
+\bibitem{bv} G. Buttazzo and B. Velichkov, A shape optimal control problem with changing sign data, \emph{SIAM J. Math. Anal.} \textbf{50}, 2608--2627 (2018).
+\href{https://doi.org/10.1137/17M1126564}{doi:10.1137/17M1126564}.
+\bibitem{bsv} G. Buttazzo, F. Santambrogio, and N. Varchon, Asymptotics of an optimal compliance-location problem, \emph{ESAIM Control Optim. Calc. Var.} \textbf{12}, 752--769 (2006).
+\href{https://doi.org/10.1051/cocv:2006020}{doi:10.1051/cocv:2006020}.
+\end{thebibliography}
+\end{document}

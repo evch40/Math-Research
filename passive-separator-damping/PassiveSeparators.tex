@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Band-edge damping by finite passive separators in resonator arrays},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\imH}{\operatorname{Im}}
+\title{\vspace{-1.1em}Band-edge damping by finite passive\\separators in resonator arrays}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle\vspace{-2em}
+\begin{abstract}
+In a periodic resonator array separated by finite passive lossy elements, the slowest modes can decay much more slowly than the local losses suggest. For long lossless stretches of \(n\) sites, we obtain the exact \(n^{-3}\) amplitude-decay coefficient for a fixed strictly dissipative separator with two independent ports. A two-by-two response matrix at each free band edge determines the coefficient uniformly in the Bloch phase. An independent real-axis estimate shows that \(n^3\) is also the sharp settling scale for arbitrary initial data, uniformly over the number of cells. For two adjacent lossy sites, the best division of a fixed total loss under worst-phase operation changes from equal to unequal at a total of four times the hopping rate. We also give the finite-ring parity correction and distinguish weak damping from an exact dark mode.
+\end{abstract}
+
+\section{Model and results}
+Use hopping strength one. Let \(J_n\) be the adjacency matrix of the path of \(n\ge2\) lossless sites, \(P=(e_1,e_n)\), and \(K=A-iD\), where \(A=A^*\) and \(D=D^*>0\) are fixed \(q\times q\) matrices. The two columns of a fixed \(q\times2\) matrix \(C\) are linearly independent. Given \(\varphi\in\R/(2\pi\mathbb Z)\), put
+\[
+ V_\varphi=\operatorname{diag}(1,e^{i\varphi}),\quad
+ C_\varphi=CV_\varphi,\quad
+ H_n(\varphi)=
+ \begin{pmatrix}
+ J_n & P C_\varphi^*\\ C_\varphi P^*&K
+ \end{pmatrix}.
+ \tag{1}
+\]
+The fiber describes a periodic array in which the two ends of each lossless stretch connect to the two neighboring separators. A Bloch phase can be placed on either intercell connection by a gauge change. An \(m\)-cell ring uses \(\varphi=2\pi j/m\), \(0\le j<m\); the infinite array is the direct integral over \(\varphi\). Real symmetric \(A,D\) and real \(C\) give the corresponding reciprocal model before the transform. The conclusions also hold for the matrix hypotheses above. Define the amplitude rate \(g_n(\varphi)=\min_{z\in\sigma(H_n(\varphi))}(-\imH z)\) for \(i\dot\psi=H_n(\varphi)\psi\).
+
+For a matrix \(X\) write \(\imH X=(X-X^*)/(2i)\). Let
+\[
+ \Sigma_\varphi(z)=C_\varphi^*(zI-K)^{-1}C_\varphi,\quad
+ M_+(\varphi)=-\imH (I-\Sigma_\varphi(2))^{-1},\quad
+ M_-(\varphi)=\imH (I+\Sigma_\varphi(-2))^{-1}.
+ \tag{2}
+\]
+Both \(M_\pm\) are positive definite. Write \(d_1=(1,1)^T,\ d_2=(1,-1)^T\), \(S_n=\operatorname{diag}(1,(-1)^{n-1})\). Then
+\[
+ \mathcal Q_n(\varphi)=
+ \min_{\ell\in\{1,2\}}\ \ell^2\min
+ \left\{d_\ell^*M_+(\varphi)d_\ell,\,
+ (S_nd_\ell)^*M_-(\varphi)(S_nd_\ell)\right\}.
+ \tag{3}
+\]
+\begin{theorem}[Band-edge coefficient and uniform settling]\label{th:main}
+For every fixed \(K,C\) above,
+\[
+ g_n(\varphi)=\frac{2\pi^2}{n^3}\,\mathcal Q_n(\varphi)+O(n^{-4})
+ \tag{4}
+\]
+uniformly in \(\varphi\). In particular
+\[
+ \lim_{n\to\infty} n^3\min_\varphi g_n(\varphi)
+ =2\pi^2\min_{\pm}\left(\operatorname{tr}M_\pm(0)
+                  -2|(M_\pm(0))_{12}|\right)>0 .
+ \tag{5}
+\]
+There exist constants \(c_0,C_0>0\) independent of \(n,\varphi\) such that, for all sufficiently large \(n\) and all \(t\ge0\),
+\[
+ e^{-C_0t/n^3}\ \le\ \norm{e^{-itH_n(\varphi)}}_{2\to2}\
+ \le\ \min\{1,2e^{-c_0t/n^3}\}.
+ \tag{6}
+\]
+The constants may be taken uniform on compact sets of separators with bounded norms, a uniform positive lower bound on \(D\), and a uniform positive lower bound on the least singular value of \(C\). The estimates transfer to every ring and to the infinite periodic array, independent of cell count.
+\end{theorem}
+
+\paragraph{Related work.}
+The nearest-neighbor coupling and onsite absorption model is standard. Longhi \cite[Eq.~(1) and Fig.~5]{LonghiOpt} studies specially shaped inputs, including a pair of adjacent lossy end sites, for absorption at an open boundary. A random sparse-loss lattice instead exhibits a nonmonotonic optimal loss for transmitted power \cite{LonghiTransmission}, and its approximately isolated loss-free regions have a strong-loss cubic escape-rate approximation \cite[Section~4 and Appendices B--C]{LonghiRare}. Yamanaka and Sasamoto \cite[Section~4.3, Eq.~(61)]{YS} obtain an exact cubic coefficient with independent loss at the two separated end sites of an open chain (their gap is twice the amplitude rate). Barad, Tang and Wen \cite[Section~V]{BTW} compute a single-ended loss coefficient with a conservative interface. For boundary-friction harmonic oscillator chains, Becker and Menegaki \cite{BM} establish cubic spectral scaling and Lu \cite[Theorem~3.2]{Lu} gives a size-uniform norm estimate on that scale. Agliari, M\"ulken and Blumen \cite[Section~IV]{AMB} use the same ring operator for evenly spaced single traps and derive a weak-loss formula for one consecutive cluster. Here the contributions are the phase-resolved two-port coefficient for coherently connected cells, arbitrary-data settling uniform in cell count, and the fixed-sum allocation law.
+
+\section{The spectral gap}
+For an eigenvector \((u,v)\) of (1) with eigenvalue \(z\), normalized in Euclidean norm,
+\[
+ \alpha=-\imH z=v^*Dv .
+ \tag{7}
+\]
+In particular no eigenvalue is real: if \(\alpha=0\), then \(v=0\) and \(C_\varphi P^*u=0\), so \(u_1=u_n=0\) and the path recurrence makes \(u=0\). For real \(x\), the resolvent identity gives
+\[
+ -\imH\Sigma_\varphi(x)=C_\varphi^*(xI-K)^{-*}D(xI-K)^{-1}C_\varphi>0.
+\]
+Consequently both inverses in (2) are defined and have the strict imaginary signs claimed there, by \(\imH B^{-1}=-B^{-*}(\imH B)B^{-1}\).
+
+\paragraph{Characteristic equation.}
+Suppress \(\varphi\) in this calculation. Let \(p_j(z)=U_j(z/2)\) be the free path polynomial, with \(p_0=1,\ p_1=z,\ p_{j+1}=z p_j-p_{j-1}\). The free endpoint resolvent is \(p_n^{-1}\begin{psmallmatrix}p_{n-1}&1\\1&p_{n-1}\end{psmallmatrix}\), by tridiagonal cofactors, and \(p_{n-1}^2-1=p_n p_{n-2}\). Eliminating \(v\) from the eigenvalue equation gives a path perturbation \(P\Sigma(z)P^*\). Wherever \(zI-K\) is invertible the characteristic equation is
+\[
+ F_n(z)=p_n(z)-T(z)p_{n-1}(z)+Q(z)p_{n-2}(z)-L(z)=0,
+ \quad
+ T=\operatorname{tr}\Sigma,\quad Q=\det\Sigma,\quad L=\Sigma_{12}+\Sigma_{21}.
+ \tag{8}
+\]
+For the free endpoint matrix \(G=P^*(zI-J_n)^{-1}P\), expand \(\det(I-G\Sigma)=1-\operatorname{tr}(G\Sigma)+\det G\,\det\Sigma\) and multiply by \(p_n\); this gives (8), including at the canceled poles of \(G\). In the strip \(\imH z>-\lambda_{\min}(D)/2\), \(zI-K\) is uniformly invertible by its imaginary part, so the reduction loses no eigenvalues of interest.
+
+\paragraph{Upper band edge.}
+Put \(z=2\cos k\), \(x=nk\). The Chebyshev formula multiplied by \(\sin k\) rewrites (8) as
+\[
+ \big[(1+Q)\cos k-T\big]\sin x+
+ \sin k\,\big[(1-Q)\cos x-L\big]=0 .
+ \tag{9}
+\]
+Near the upper edge \(n^{-1}F_n(2\cos(x/n))\) converges uniformly on bounded complex \(x\) to \(A_0(\sin x)/x\) with the removable value at zero, where \(A_0=\det(I-\Sigma(2))\ne0\). The convergence and the bound on \(A_0^{-1}\) are uniform in \(\varphi\). Thus every fixed positive \(\ell\) gives exactly one root near \(x=\ell\pi\) for all large \(n\), simple in \(x\), by Rouch\'e's theorem on a small fixed circle. There is no root near \(x=0\). Expanding (9) at \(\ell\pi\) yields
+\[
+ x=\ell\pi-\frac{\ell\pi}{n}\beta_\ell+O(n^{-2}),
+ \qquad
+ \beta_\ell=\frac{1-Q(2)-(-1)^\ell L(2)}{A_0}
+       =d_\ell^*(I-\Sigma(2))^{-1}d_\ell-1 ,
+ \tag{10}
+\]
+where for all \(\ell\) the vector \(d_\ell=(1,(-1)^{\ell+1})^T\) is defined by parity. In more detail (9) first gives \(x-\ell\pi=O(n^{-1})\); the constant term in its second bracket determines the linear correction, while \(\Sigma(2\cos k)-\Sigma(2)=O(n^{-2})\). The last equality in (10) follows by the two-by-two inverse formula. Therefore
+\[
+ z_{\ell,+}=2-\frac{(\ell\pi)^2}{n^2}
+          +\frac{2(\ell\pi)^2}{n^3}\beta_\ell+O(n^{-4}),
+ \qquad
+ -\imH\beta_\ell=d_\ell^*M_+(\varphi)d_\ell .
+ \tag{11}
+\]
+All expansions are uniform in \(\varphi\) for a fixed finite set of \(\ell\).
+
+For the lower edge negate the conjugate of (1), conjugating additionally by the alternating signs on its lossless path. The free block becomes \(J_n\) again, the separator is \(-\overline K\), and its new port self-energy at \(2\) is \(-S_n\overline{\Sigma_\varphi(-2)}S_n\). The resulting eigenvalues are the negatives of the conjugates of the original ones and have the same amplitude rates. Formula (11) thus gives the coefficient \(2(\ell\pi)^2 (S_nd_\ell)^*M_-(\varphi)(S_nd_\ell)\) at the lower edge.
+
+\paragraph{Exclusion of slower modes.}
+There is a uniform \(K_0\) such that at least one mode has \(\alpha\le K_0/n^3\), from (11) with \(\ell=1\). For any such eigenvector, (7) gives \(v=O(n^{-3/2})\); the separator equation \(C_\varphi P^*u=(zI-K)v\) and full column rank imply \(\norm{P^*u}=O(n^{-3/2})\) as \(|z|\le\norm{H_n(\varphi)}=O(1)\). The real part of its Rayleigh quotient is bounded by
+\[
+ |\Re z|\le 2\cos(\pi/(n+1))\norm u^2+
+        2\norm C\,\norm{P^*u}\norm v+\norm A\norm v^2
+      \le 2-c/n^2
+\]
+for large \(n\), uniformly. Write \(z=2\cos k\) with \(\Re k=a\in(0,\pi)\) and \(\Im k=b>0\). Then \(\sin a\ge c/n\) by \(\Re z=2\cos a\cosh b\), and \(b=O(n^{-2})\) by \(\alpha=2\sin a\sinh b\). The free recurrence, with \(u_0=(C_\varphi^*v)_1\), gives
+\[
+ u_j=\frac{\sin(jk)u_1-\sin((j-1)k)u_0}{\sin k},
+ \qquad
+ \norm u^2\le Cn\,\frac{\norm v^2}{\sin^2 a}.
+\]
+Indeed all numerators' sine factors are uniformly bounded since \(nb=O(n^{-1})\), and \(|\sin k|\ge\sin a\). Since \(\norm u^2=1-O(n^{-3})\), this forces \(\sin a=O(n^{-1})\). Thus \(nk\) at the upper edge, or \(n(\pi-k)\) at the lower edge before conjugation, lies in a fixed compact region. Uniform convergence of (8) divided by \(n\) now places every candidate near one of finitely many nonzero \(\ell\pi\), where the preceding simple-root expansions exhaust the roots. At either edge the coefficient within each parity increases like \(\ell^2\); hence only \(\ell=1,2\) can minimize to leading order. This proves (4).
+
+The phase relation \(M_\pm(\varphi)=V_\varphi^*M_\pm(0)V_\varphi\) follows directly from (2). Over all \(\varphi\), either sign pattern of the port vector attains \(\operatorname{tr}M_\pm(0)-2|(M_\pm(0))_{12}|\). This value is positive by positive definiteness. The \(\ell=1\) branch suffices for the phase minimization on each edge, which proves (5).
+
+\section{Settling for arbitrary initial data}
+We first show
+\[
+ \sup_{\omega\in\R}\norm{(\omega I-H_n(\varphi))^{-1}}\le C n^3 .
+ \tag{12}
+\]
+For solution \(x=(u,v)\) with right-hand side \(f\), taking imaginary parts gives \(\norm v^2\le C\norm f\norm x\). If \(|\omega|\le2\), the separator equation bounds \(\norm{P^*u}\) by \(C(\norm v+\norm f)\). Use the forced path recurrence from \(u_0=(C_\varphi^*v)_1\) and \(u_1\). The bound \(|p_j(\omega)|\le j+1\) follows from the sine formula (including its endpoint limits). Contributions of the first two values have \(\ell^2\) norm at most \(C n^{3/2}(\norm v+\norm f)\); the forced convolution has norm at most \(Cn^2\norm f\), by the \(\ell^1\) sum of the recurrence coefficients and the discrete Young inequality. Thus
+\[
+ \norm x\le C n^{3/2}\sqrt{\norm f\norm x}+Cn^2\norm f,
+\]
+which gives (12) by scalar Young's inequality.
+
+If \(\omega\ge2\), the free resolvent has norm at most \(Cn^2\) by its exact real spectrum. Its first and last column norms are at most \(\sqrt n\): by the nonnegative Neumann series they are dominated entrywise by the columns at \(2\), whose entries are \((n+1-j)/(n+1)\) and \(j/(n+1)\). Alternating signs give the corresponding bounds for \(\omega\le-2\). The free equation now gives \(\norm u\le C\sqrt n\,\norm v+Cn^2\norm f\), sufficient for (12). No modal basis conditioning is used.
+
+We give a short quantitative Gearhart--Pr\"uss argument \cite{Wei}. Let \(T(t)\) be the contraction semigroup generated by \(-iH_n(\varphi)\). In the Hilbert norm, \(d\norm{\psi}^2/dt=-2v^*Dv\), so it is a contraction. Let \(M=Cn^3\) be the real-axis resolvent bound. For any \(L>0\), take a triangular cutoff \(\chi\) of height \(1\) on \([0,L]\), zero elsewhere, and \(y(t)=\chi(t)T(t)x\) for \(t\ge0\), zero for \(t<0\). The Fourier transform of \(y'-(-iH_n)y=\chi'Tx\) and Plancherel give
+\[
+ \int \chi(t)^2\norm{T(t)x}^2\,dt
+   \le M^2\int|\chi'(t)|^2\norm{T(t)x}^2\,dt .
+\]
+Since \(\int\chi^2=L/3,\ \int|\chi'|^2=4/L\), contraction and time monotonicity yield \(\norm{T(L)}\le\sqrt{12}M/L\). Take \(L=8M\) and iterate the semigroup to obtain the upper bound in (6). Each fiber has a normalized eigenvector with \(-\imH z\le C_0/n^3\) by (11), giving the lower bound for all nonnegative times. These bounds transfer to the ring by the unitary Bloch decomposition; in the infinite array use the essential supremum over phases (for fixed \(n,t\), the fiber norm is continuous). No eigenvector basis assumption is needed.
+
+\section{Two adjacent lossy sites}
+Take \(q=2,\ C=I,\ A=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}\), \(D=\operatorname{diag}(\gamma_1,\gamma_2)\) with both rates positive. This is one uniform nearest-neighbor chain with two adjacent lossy sites every \(n+2\) sites. Write \(S=\gamma_1+\gamma_2,\ P_0=\gamma_1\gamma_2\). Here \((I-\Sigma_0(2))^{-1}=I+(I-K)^{-1}\). Inverting the two-by-two matrix gives, at the upper edge,
+\[
+ d_\ell^*M_+(\varphi)d_\ell
+   =\frac{S}{P_0^2+S^2}\bigl[P_0+2-2(-1)^\ell\cos\varphi\bigr].
+ \tag{13}
+\]
+At the lower edge replace \(\cos\varphi\) by \((-1)^n\cos\varphi\) in that expression: the minus-edge response reverses the off-diagonal sign, and the path transform \(S_n\) supplies the other sign. Therefore over all phases,
+\[
+ \min_\varphi g_n(\varphi)
+   =\frac{2\pi^2}{n^3}\frac{S P_0}{P_0^2+S^2}+O(n^{-4}).
+ \tag{14}
+\]
+With equal physical rates \(\gamma\) and hopping \(J_0\), the leading amplitude coefficient is \(4\pi^2\gamma J_0^2/(\gamma^2+4J_0^2)\). This coincides algebraically with Longhi's strong-loss approximation for isolated loss-free domains \cite[Appendices B--C]{LonghiRare}; (14) is exact to leading order at each fixed positive loss after minimization over the periodic Bloch phases.
+
+For the finite \(m\)-cell ring replace \(P_0\) in the numerator of (14) by
+\[
+ \min\{P_0+2(1-c_{m,n}),\,4P_0\},\qquad
+ c_{m,n}=\begin{cases}
+ 1,&m\text{ even or }n\text{ odd},\\
+ \cos(\pi/m),&m\text{ odd and }n\text{ even}.
+ \end{cases}
+\]
+This follows by evaluating the two parity branches of (13) on the discrete phase set and its possible shift by \(\pi\). The even branch chooses \(\varphi=0\) at the upper edge. This finite-ring formula need not yield the same optimal load split as (14).
+
+At fixed total \(S>0\), the coefficient in (14) is maximized by \(P_0=\min\{S,S^2/4\}\): \(P_0\) ranges from \(0\) to \(S^2/4\), and the derivative of \(S P_0/(P_0^2+S^2)\) has the sign of \(S^2-P_0^2\). Thus \(\gamma_1=\gamma_2=S/2\) is best for \(S\le4\), whereas for \(S>4\) the two best rates, up to permutation, are \((S\pm\sqrt{S^2-4S})/2\), giving the saturated coefficient \(\pi^2\). This optimizes the worst-phase leading coefficient for fixed loads as \(n\to\infty\). It does not exchange that limit with unconstrained maximization over sequences of loads varying with \(n\).
+
+A single scalar lossy site per period with equal links can support an exactly real Bloch eigenvalue: take a Dirichlet standing wave along the lossless sites and choose the phase so that the two endpoint values cancel in the equation at the lossy site, whose value is zero. For equal links the even-indexed Dirichlet mode cancels at \(\varphi=0\), which belongs to every ordinary finite ring's phase grid; such cancellation need not occur at other phases. Two adjacent positive-loss sites cannot support any exact dark Bloch mode: it would vanish at both, and two consecutive zero values force the full recurrence to vanish. In an infinite array a dark fiber prevents a uniform decay estimate by continuity of the fiber norm, even if the standing wave is not a finite-energy infinite-array state. The pair's finite settling time in (6) is a stronger statement than just absence of a real eigenvalue.
+
+\section{Interpretation}
+In a passive coupled-mode description, \(\psi\) is an energy-normalized complex envelope for temporal resonators or a power-normalized field amplitude for a waveguide lattice; see \cite{SWF,LonghiOpt}. The hopping and the local amplitude loss have units of inverse time or inverse propagation length, respectively. If the physical hopping rate is \(J_0>0\), divide loss rates and all couplings by \(J_0\) before applying these formulas and multiply the dimensionless amplitude rate by \(J_0\). An individual eigenmode's energy or power decays at twice its amplitude exponent. More generally the full norm estimates concern initial stored fields without continuous drive. They are not claims about coherent perfect absorption, transmission through a chosen port, time-dependent switching, or unmodeled loss and detuning. A common intrinsic loss shifts every modal amplitude rate by that loss; nonuniform detunings or additional distributed losses need not preserve the formulas. A common reservoir can produce off-diagonal loss terms; the adjacent-pair allocation assumes two independent local losses. Patterned radiation loss has been measured in waveguide arrays \cite{Eichel}, but this is not a validation of our separator-scale settling law.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{11}
+\bibitem{AMB} E. Agliari, O. M\"ulken and A. Blumen, Continuous-time quantum walks and trapping, \emph{Int. J. Bifurc. Chaos} 20 (2010), 271--279. \href{https://doi.org/10.1142/S0218127410025715}{doi:10.1142/S0218127410025715}.
+\bibitem{BM} S. Becker and A. Menegaki, The optimal spectral gap for regular and disordered harmonic networks of oscillators, \emph{J. Funct. Anal.} 282 (2022), 109286. \href{https://doi.org/10.1016/j.jfa.2021.109286}{doi:10.1016/j.jfa.2021.109286}.
+\bibitem{BTW} R. Barad, Q. Tang and X. Wen, Dissipation meets conformal interface in open quantum systems: How the relaxation rate is suppressed, \emph{Phys. Rev. B} 112 (2025), 235143. \href{https://doi.org/10.1103/zjh4-5n32}{doi:10.1103/zjh4-5n32}.
+\bibitem{Eichel} T. Eichelkraut et al., Mobility transition from ballistic to diffusive transport in non-Hermitian lattices, \emph{Nat. Commun.} 4 (2013), 2533. \href{https://doi.org/10.1038/ncomms3533}{doi:10.1038/ncomms3533}.
+\bibitem{LonghiOpt} S. Longhi, Algebraic absorption in non-Hermitian photonic lattices, \emph{Photonics} 13 (2026), 574. \href{https://doi.org/10.3390/photonics13060574}{doi:10.3390/photonics13060574}.
+\bibitem{LonghiRare} S. Longhi, Statistical quantum Mpemba effect from Griffiths rare regions, \emph{Adv. Quantum Technol.} 9 (2026), e70425. \href{https://doi.org/10.1002/qute.70425}{doi:10.1002/qute.70425}.
+\bibitem{LonghiTransmission} S. Longhi, Griffiths anomalous absorption in sparse-loss photonic lattices, \emph{Opt. Lett.} 51 (2026), 4068--4071. \href{https://doi.org/10.1364/OL.604778}{doi:10.1364/OL.604778}.
+\bibitem{Lu} J. Lu, Log-Sobolev inequalities for boundary-driven anharmonic chains, preprint (2026). \href{https://arxiv.org/abs/2607.13953}{arXiv:2607.13953}.
+\bibitem{SWF} W. Suh, Z. Wang and S. Fan, Temporal coupled-mode theory and the presence of non-orthogonal modes in lossless multimode cavities, \emph{IEEE J. Quantum Electron.} 40 (2004), 1511--1518. \href{https://web.stanford.edu/group/fan/publication/Suh_IEEEJQE_40_1511_2004.pdf}{Author copy}.
+\bibitem{Wei} D. Wei, Diffusion and mixing in fluid flow via the resolvent estimate, \emph{Sci. China Math.} 64 (2021), 507--518. \href{https://doi.org/10.1007/s11425-018-9461-8}{doi:10.1007/s11425-018-9461-8}.
+\bibitem{YS} K. Yamanaka and T. Sasamoto, Exact solution for the Lindbladian dynamics for the open XX spin chain with boundary dissipation, \emph{SciPost Phys.} 14 (2023), 112. \href{https://doi.org/10.21468/SciPostPhys.14.5.112}{doi:10.21468/SciPostPhys.14.5.112}.
+\end{thebibliography}
+\end{document}
+

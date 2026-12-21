@@ -1,0 +1,227 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Optimal whole-foil interleaving under an interface budget},pdfauthor={Evyavan Choudhary}}
+\setlength{\emergencystretch}{1.7em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Fp}{F_{\!+}}
+\newcommand{\Fm}{F_{\!-}}
+\title{\vspace{-1.15em}Optimal whole-foil interleaving\\ under an interface budget}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We optimize the order of prescribed primary and secondary foil layers in a one-dimensional balanced transformer loss model. A telescoping identity reduces the order-dependent Joule loss to a single field-history objective even when the two foil types have different thicknesses and conductivities. Without an interface cap, every optimal order is given by rounding the proportional cumulative layer count. For a cap on primary--secondary interfaces, we give the sharp continuous lower bounds for squared field and peak field, a deficit identity, and whole-layer recovery with a uniform second-order relative gap at sparse interfaces. A greedy test gives exact peak feasibility with a capped number of changes. For equal field steps we solve the capped integer optimization exactly for every cap. The result concerns modeled foil winding loss with prescribed currents, not a claim about complete transformer efficiency, capacitance, or insulation design.
+\end{abstract}
+
+\section{Model and prior work}
+Consider a stack of \(N=n_++n_-\) whole foil layers, where \(n_\pm\) are positive integers. A type \(+\) foil increases the tangential magnetic field by \(a>0\), and a type \(-\) foil decreases it by \(b>0\), with total balance
+\[
+                   n_+ a=n_- b=Q.
+ \tag{1}\label{balance}
+\]
+Here \(a,b,Q\) have units \(\mathrm{A/m}\). We fix the currents, the foil geometry and conductivity within each type, and a common sinusoidal frequency. The sheet currents are in opposite directions with a common phase reference; their net balance makes the two exterior fields equal. The main design problem puts both exterior fields at zero. The \(j\)-th interface field, starting from the first exterior face, is \(H_j\), \(0\le j\le N\); it is the running sum of the field jumps. A current-free spacer has constant \(H\) in this one-dimensional model. An interface counted for the budget is a change of type between consecutive foils, not every physical gap or dielectric boundary.
+
+At angular frequency \(\omega>0\) the tangential RMS phasor \(H(z)\) in a homogeneous foil of conductivity \(\sigma_c>0\) and permeability \(\mu>0\) satisfies \(H''=i\omega\mu\sigma_c H\), with the prescribed fields at its faces. Relative to the foil midpoint its even solution is proportional to the face average \(m\), and its odd solution is proportional to the face half-difference \(d\). The derivative of the former is odd, that of the latter even; their cross term vanishes under integration across the foil. Thus its ohmic loss per unit face area, \(\sigma_c^{-1}\int|H'(z)|^2dz\), has the form
+\[
+    A_t(\omega)|m|^2+D_t(\omega)|d|^2,\qquad t\in\{+,-\},
+ \tag{2}\label{slab}
+\]
+For a thickness \(l\) and \(\kappa=\sqrt{i\omega\mu\sigma_c}\) with positive real part, integration by parts gives \(A_t=2\sigma_c^{-1}\Re[\kappa\tanh(\kappa l/2)]\) and \(D_t=2\sigma_c^{-1}\Re[\kappa\coth(\kappa l/2)]\). Both are positive for \(\omega>0\) and \(l>0\). In particular the \(D_t\) contribution is fixed by the prescribed sheet current. We assume the same face area when summing \eqref{slab}; fixed type-dependent area factors, if used in the same sheet model, can instead be absorbed into the coefficients. We exclude fringing, edge currents, parasitic interwinding networks, saturation, changing current division, heating feedback, and fractional or parallel layers.
+
+Dowell~\cite[Fig.~6 and Secs.~3--4]{Dowell} already identifies equal-height magnetomotive-force peaks for leakage-energy optimization. A classical model with an inverse-square leakage term in the number of alternating interfaces appears in Njiende et al.~\cite[Eq.~(22)]{Njiende}. Ouyang, Thomsen and Andersen~\cite[Eqs.~(2)--(3), Fig.~13 and Table~II]{Ouyang} give the squared face-average field term and compare interleaves, including a paired pattern with fewer interfaces, and Wouters et al.~\cite[Figs.~4--5, 11--12 and Eq.~(8)]{Wouters} give field-balanced half-layer and fractional-turn realizations. Zhou et al.~\cite{Zhou} design partially interleaved structures for unequal turns by recursive magnetomotive-force analysis, and Xie et al.~\cite[Sec.~4]{Xie} compare interconnections with current sharing. Ba et al.~\cite[Eqs.~(12)--(15) and Sec.~2.4]{BaIEICE} enumerate the two-step whole-word peak objective; their related study~\cite[Sec.~2.3 and Eq.~(16)]{Ba} uses peak and absolute-prefix objectives. Independently, the unrestricted nearest-prefix optimization is a classical two-product just-in-time result~\cite[Sec.~7, Thms.~8--9 and Rem.~2]{BC}. McMullen~\cite[Eq.~(6) and App.~A, Eq.~(A1)]{McMullen} treats the squared prefix cost at fixed setup count by search; for unit batches and two types that corresponds to our interface-budget objective up to a factor and an additive constant. The contributions below are the two-type loss reduction with different fixed foil coefficients, an all-orders bound and discrete recovery for a hard interface cap, and the exact equal-step integer cap with exposure dominance. Neither continuous equal peaks nor unrestricted integer rounding are claimed as new.
+
+\section{The same layout objective for both foil types}
+Let \(F(s)\), \(0\le s\le N\), be the \emph{linear interpolation} of the real face-field values in a layer-count coordinate, with each foil occupying length one in \(s\). It is an algebraic device, not an assumption about the physical diffusive field inside the foil. Define
+\[
+ E=\int_0^N F(s)^2\,ds,\qquad
+ G=\sum_{j=1}^{N-1}H_j^2,\qquad
+ E_t=\int_{\text{layers of type }t}F(s)^2\,ds .
+\]
+On a foil, \(\int F^2=m^2+d^2/3\) in this coordinate. By balance, \(F(N)=F(0)\). Integrating \((F^3)'=3F^2F'\) therefore gives
+\[
+ aE_+=bE_- ,\qquad
+ \sum_t A_t E_t=\frac{bA_++aA_-}{a+b}E.
+ \tag{3}\label{collapse}
+\]
+For the zero exterior field, summing the elementary interpolation identity gives
+\[
+ E=G-\frac{n_+a^2+n_-b^2}{6}.
+ \tag{4}\label{relation}
+\]
+For a nonzero common field the same equation holds with the additional endpoint term \((H_0^2+H_N^2)/2\) on the right. All \(d\)-dependent terms are fixed by type counts, so the exact order dependence of modeled total loss is the positive scalar in \eqref{collapse} times \(E\). This permits different foil weights in \eqref{slab}. It also gives the same minimizing orders at every fixed frequency with the same prescribed field-step ratio. For a harmonic sum, the same minimizing orders persist provided the two-type proportionality and exterior-field assumptions of the ordering problem hold at each contributing harmonic.
+
+\section{Exact unconstrained integer sequence}
+Write \(p=n_+/N=b/(a+b)\), and let \(k_j\) count type \(+\) among the first \(j\) foils. Then
+\[
+ H_j=(a+b)(k_j-pj),\qquad
+        k_0=0,\quad k_N=n_+,\quad k_j-k_{j-1}\in\{0,1\}.
+ \tag{5}\label{prefix}
+\]
+
+The nearest-prefix fact is the two-product result of Brauner and Crama~\cite[Sec.~7]{BC}. We record its consequences for the present field model, including the exact interface counts and the symmetric-bias check.
+
+\begin{theorem}[Nearest prefixes]\label{th:nearest}
+With zero exterior field, the minimizing words are exactly those for which every \(k_j\) is a nearest integer to \(pj\), with either choice at a tie. All these words also minimize \(\max_j|H_j|\). If \(d_0=\gcd(n_+,n_-)\) and \(M=N/d_0\), then
+\[
+ G_{\min}=(a+b)^2d_0
+     \begin{cases}
+       (M^2-1)/(12M),&M\text{ odd},\\
+       (M^2+2)/(12M),&M\text{ even},
+     \end{cases}
+ \qquad
+ H_{\mathrm{peak},\min}=(a+b)\frac{\lfloor M/2\rfloor}{M}.
+ \tag{6}\label{closed}
+\]
+There is one word when \(M\) is odd and \(2^{d_0}\) words when \(M\) is even, with the initial face and the two types fixed.
+\end{theorem}
+
+Each squared field in \eqref{prefix} is minimized independently by nearest rounding. These choices form a feasible word: because \(0<p<1\), integer roundings at consecutive indices cannot decrease or increase by more than one, even with ties. Indeed a change of at least two would require \(p\ge1\); a decrease would require \(p\le0\). Thus there is no need to trade one prefix against another, and equality in the sum requires equality at each prefix. The same pointwise comparison yields the peak assertion. The residues of \(pj\) modulo one consist of \(d_0\) repetitions of the multiples of \(1/M\), producing \eqref{closed} by summing the squares of their nearest-integer distances. The half-integer residue occurs exactly \(d_0\) times when \(M\) is even.
+
+If \(n_+<n_-\), each type \(+\) foil is isolated in every optimum and both outside layers have type \(-\): \(2p<1\) precludes two successive increments of one in the nearest prefixes and \(p<1/2\) fixes the endpoint types. The reversed assertion holds for \(n_-<n_+\). Thus an unconstrained optimum in the unequal-count case uses exactly \(2\min(n_+,n_-)\) type changes. If \(n_+=n_-=m\), each consecutive pair consists of unlike foils, with independent ordering of the pairs. Each pair forces one change, and varying the boundary between successive pairs gives all change counts from \(m\) to \(2m-1\). The alternating-pair construction with only \(m\) changes has the familiar four-layer repetition in its interior.
+
+\paragraph{An unknown common exterior bias.}
+Suppose both exterior fields equal the same real \(\beta\) on the current phase axis, with \(|\beta|\le B_0\), and the increments remain fixed. Let \(e\) be the zero-exterior-field interpolation of a given word. Its worst integrated square is
+\[
+ \max_{|\beta|\le B_0}\int_0^N(e+\beta)^2ds
+      =E+2B_0\left|\sum_{j=1}^{N-1}H_j\right|+NB_0^2 ,
+ \tag{7}\label{bias}
+\]
+where \(H_j=e(j)\) on the right. There is a nearest-prefix word simultaneously minimizing \(E\) and the absolute sum. Pair indices \(j,N-j\), choosing mirror nearest integers with \(k_{N-j}=n_+-k_j\), and choose either nearest value at the central index if it is a tie. This makes the sum zero, except when \(N\) is even and \(n_+\) is odd, in which case its magnitude is \((a+b)/2\). The latter is the smallest possible: \(\sum_j H_j/(a+b)=\sum_j k_j-n_+(N-1)/2\) lies on the integer or half-integer lattice indicated. By \eqref{collapse} and \eqref{bias}, this word also minimizes worst modeled foil loss for every \(B_0\) simultaneously. The uncertain bias here is a stipulated common field, not a model for a spatial fringing profile.
+
+\section{An interface budget with unequal foil counts}
+Let \(B\ge1\) be a cap on the number of changes between types and let \(E_B\) and \(H_B\) denote the minimum \(E\) and the minimum absolute peak of \(F\) over these words, respectively. The maximum feasible number of changes is
+\[
+ B_{\max}=\min\{N-1,\,2\min(n_+,n_-)\}.
+\]
+It suffices to consider \(1\le B\le B_{\max}\); larger caps are redundant. For an actual word with \(B'\) changes, its \(B'+1\) single-type runs have field swings \(\ell_r>0\). Give endpoint runs \(w_r=1/2\) and interior runs \(w_r=1\). For each type separately,
+\[
+          \sum_{r:t_r=t}\ell_r=Q,\qquad
+          \sum_{r:t_r=t}w_r=B'/2 .
+ \tag{8}\label{weightcount}
+\]
+The second identity holds because each type change contributes one incidence of each type to the runs, and each run has one or two incidences. Set \(d_+=a,d_-=b\), \(L=2Q/B'\), \(v_r=\ell_r/(w_rL)\), and let \(\bar F_r\) be the midpoint field of an interior run.
+
+\begin{theorem}[Sharp interface bound and whole-layer recovery]\label{th:cap}
+The continuous relaxation, allowing positive real numbers of layers per run while preserving totals \(n_\pm\), has simultaneous optima
+\[
+          E_B^{\rm cont}=\frac{NQ^2}{3B^2},\qquad H_B^{\rm cont}=\frac{Q}{B}.
+ \tag{9}\label{cont}
+\]
+They are attained by alternating turning fields \(\pm Q/B\), with the first and last ramps terminating at zero exterior field. They give lower bounds for all whole-foil words. For \(1\le B\le B_{\max}\) there is a whole-foil word with \(B\) changes and with
+\[
+ \frac{NQ^2}{3B^2}\ \le E\ \le
+ \frac{NQ^2}{3B^2}+\frac{5N}{12}(a+b)^2,\qquad
+ \max_j|H_j|\le \frac{Q}{B}+\frac{a+b}{2}.
+ \tag{10}\label{roundbound}
+\]
+If \(B\le \min(n_+,n_-)\) the energy correction in \eqref{roundbound} can be replaced by \(N(a+b)^2/3\); the relative gap is \(O((B/\min(n_+,n_-))^2)\). Exact equality in \eqref{cont} is possible for whole layers precisely when the endpoint lengths \(n_t/B\) and the interior lengths \(2n_t/B\) of the required runs of each type are integers for at least one starting type.
+\end{theorem}
+
+\paragraph{Lower bound and exact deficit.}
+A run with slope magnitude \(d_t\) integrates to \(\ell_r^3/(12d_t)+(\ell_r/d_t)\bar F_r^2\) if it is interior, and to \(\ell_r^3/(3d_t)\) if it touches the zero exterior field. Consequently, for every such word,
+\[
+ E-\frac{NQ^2}{3(B')^2}
+ =\sum_{\text{interior }r}\frac{\ell_r}{d_{t_r}}\bar F_r^2
+  +\sum_{t=\pm}\frac{L^3}{12d_t}\sum_{r:t_r=t}
+       w_r(v_r-1)^2(v_r+2).
+ \tag{11}\label{deficit}
+\]
+To see the second term, expand \(\sum w_r v_r^3-\sum w_r\), using \(\sum w_r(v_r-1)=0\) for each type from \eqref{weightcount}. Both terms on the right are nonnegative. Equality requires the endpoint swings \(Q/B'\) and interior swings \(2Q/B'\) with zero interior centers, exactly the alternating turning fields. The total variation is \(2Q\); at absolute peak \(H\), at most \(2H\) contributes from the first and last runs together and at most \(2H\) from each interior run, so \(H\ge Q/B'\). This also has equality only at full alternating turns. Using fewer than \(B\) changes strictly increases both continuous lower bounds. In the discrete setting, the same equality pattern fixes each run length in layers, proving the asserted divisibility condition. In particular for odd \(B\) both \(n_t\) must be divisible by \(B\). For even \(B\) the endpoint type needs \(B\mid n_{\rm end}\) and the other type needs \(B\mid 2n_{\rm other}\).
+
+\paragraph{Cumulative rounding.}
+Choose a starting type for which the corresponding \(B+1\) runs fit the two whole-layer counts. Round the consecutive cumulative counts of each type separately in the continuous optimizer, by \(\lfloor x+1/2\rfloor\), and take increments of these rounded cumulative counts as run lengths of that type. The totals are unchanged. Every ideal interior run contains at least one layer, since \(2n_t/B\ge1\). Outer runs contain more than half a layer: at odd \(B\) there is one outer run of either type and both counts are at least \((B+1)/2\); at even \(B\) the type of the endpoints has count at least \(B/2+1\). Hence even the first and last increments within the outer type counts stay positive; ties in interior cumulative rounding cannot collapse a length that is at least one. At every turn the field error is at most \(D=(a+b)/2\), as each cumulative count changes by at most half a layer.
+
+For a short bound on the error, choose the first run positive by reversing all field signs and relabeling the types if needed. At the \(r\)-th turn set \(z_r=(-1)^{r+1}H_{\rm turn,r}\) for \(1\le r\le B\). By telescoping the signed increments through all the runs,
+\[
+ \sum_{r=1}^B z_r=Q,\qquad
+ E=\frac{1/a+1/b}{3}\sum_{r=1}^B z_r^3 .
+ \tag{12}\label{cubic}
+\]
+The first equality follows by summing the swings of all runs: endpoint swings are \(z_1,z_B\), and each interior one is \(z_r+z_{r+1}\). The second follows by integrating \(F^2\,dF\) for each linear run, where consecutive types contribute the same sign at each turn after multiplication by \((-1)^{r+1}\). These identities allow negative values of a signed turning field. In the rounded word let \(e_r=z_r-Q/B\); then \(\sum e_r=0\) and \(|e_r|\le D\). Expanding the cubic shows that the excess in \eqref{roundbound} is at most \(N D^2(1+BD/(3Q))\). Since \(B\le B_{\max}\le2\min(n_+,n_-)\), \(BD/Q\le2\); for \(B\le\min(n_+,n_-)\) it is at most \(1\). The peak bound follows from the turn errors. This proves \eqref{roundbound}; \eqref{deficit} also quantifies how near-optimality forces small run centers and relative swing variation.
+
+\section{Exact integer budget for equal field steps}
+\begin{theorem}[Balanced integer peaks]\label{th:integer}
+If \(a=b\) and \(n_+=n_-=m\), put \(k=\min(B,m)\), \(d=\lfloor m/k\rfloor\), \(r=m-kd\). Then
+\[
+ E_B=\frac{2a^2}{3}\{(k-r)d^3+r(d+1)^3\},\qquad
+ H_B=a\lceil m/k\rceil .
+ \tag{13}\label{exactequal}
+\]
+One word with exactly \(k\) changes attains both optima. In fact it minimizes the length in the layer-count coordinate on which \(|F|>az\) for every \(z\ge0\). This last assertion concerns the interpolation \(F\), not the diffusive field inside a foil.
+\end{theorem}
+
+Use the sign convention of \eqref{cubic} and write \(u_j=z_j/a\) for an actual word with \(B'\) changes. The integer feasibility conditions are exactly
+\[
+ u_1,u_{B'}\ge1,\quad u_j+u_{j+1}\ge1,\quad \sum_j u_j=m.
+ \tag{14}\label{turnconstraints}
+\]
+Indeed the first two families give positive integer run lengths \(u_1,u_1+u_2,\ldots,u_{B'-1}+u_{B'},u_{B'}\). The alternating changes return to zero and the sum fixes each type's total \(m\). The peak is \(a\max_j|u_j|\) and \(E=(2a^2/3)\sum u_j^3\).
+
+\paragraph{Removing wrong-sign turns.}
+If some \(u_j<0\), let \(-s\), \(s\ge1\), be the most negative value. Any neighbor \(v\) of an occurrence of \(-s\) has \(v\ge s+1\). If some such neighbor has \(v\ge s+2\), decrease it by one and increase the negative turn by one. Every other neighbor of the decreased turn is at least \(-s\), so \eqref{turnconstraints} still holds. Otherwise all neighbors of these most negative turns equal \(s+1\). Take one maximal cluster of these turns linked through common neighbors of value \(s+1\). If it has \(\ell\) negative turns, its alternating chain has \(\ell+1\) distinct positive neighbors, since no negative is an endpoint. Increase the \(\ell\) negative turns by one and decrease any \(\ell\) of their positive neighbors by one. If a decreased neighbor touches a turn outside the cluster, that turn is greater than \(-s\), since otherwise it would be linked to the cluster. This verifies \eqref{turnconstraints}, including at the endpoints. In both versions the cubic sum strictly decreases: the cost of raising \(-s\) is \(s^3-(s-1)^3\), strictly smaller than the decrease from \(v\ge s+1\). The peak does not increase. Repeating removes negatives, since the total absolute negative mass decreases at each step.
+
+For nonnegative \(u\) the cubic sum is minimized at values differing by at most one. If \(B'\le m\), such a balanced vector satisfies \eqref{turnconstraints}; increasing the number of parts before reaching \(m\) strictly decreases the minimum (split a part at least two). With more than \(m\) changes the cubic sum cannot be below \(m\), attained by the \(m\)-part all-one vector. This proves the first formula in \eqref{exactequal}. The peak lower bound follows from \(\max_j|u_j|\ge\lceil m/B'\rceil\) and the positive first run; it is achieved by the same balanced vector.
+
+For the assertion about exposure, replace \(u^3/3\) in the run telescoping by the odd primitive \(C_z(u)=\operatorname{sgn}(u)(|u|-z)_+\), where \(x_+=\max(x,0)\). The length on which \(|F|>az\) is \(2\sum C_z(u_j)\). In the elimination above, raising \(-s\) loses negative mass at the rate integrated over \([s-1,s]\) of the increasing indicator of exceeding \(z\), while decreasing \(v\ge s+1\) saves at least as much by integrating that indicator over \([v-1,v]\). Hence exposure never increases. For nonnegative integers, the function \((u-z)_+\) is convex, so balancing also minimizes exposure at a fixed count; splitting a part cannot increase it. If \(B'>m\), a nonnegative integer vector of sum \(m\) always has \(\sum (u_j-z)_+\ge m(1-z)_+\), with equality for the all-one \(m\)-part vector. This proves the claimed simultaneous minimum across budgets.
+
+\paragraph{The rounding order cannot be improved uniformly.}
+For example take \(B\) multiples of four tending to infinity, and \(m=B^2+B/4\). Formula \eqref{exactequal} uses \(d=B,\ r=B/4\). Its excess above \(NQ^2/(3B^2)\) is of order \(Na^2\), by subtracting the cube of \(B+1/4\) from the corresponding mean of the cubes of \(B\) and \(B+1\). Thus the scale \(N(a+b)^2\) in \eqref{roundbound} is necessary in general even when \(B/\min(n_+,n_-)\to0\).
+
+\paragraph{Exact peak-only feasibility for unequal steps.}
+An exact peak test uses only the turns, without a table over all prefix counts. Reject a proposed cap \(T<H_{\mathrm{peak},\min}\) from \eqref{closed}. Otherwise try both possible starting types (discarding an illegal first step). At a state with \(i,j\) completed foils of each type, extend a type \(+\) run to
+\[
+        \min\left(n_+,\,\left\lfloor\frac{T+bj}{a}\right\rfloor\right)
+\]
+total \(+\) foils, or a type \(-\) run to
+\[
+        \min\left(n_-,\,\left\lfloor\frac{T+ai}{b}\right\rfloor\right)
+\]
+total \(-\) foils, before alternating. If one type is exhausted the remaining run returns monotonically to zero. Before exhaustion, a state cannot be blocked in both directions: \(H+a,H-b\) would then lie on opposite sides of the band, and these heights are adjacent members of the spacing-\((a+b)\) lattice for the next prefix. No height at that prefix would lie inside the band, contrary to \(T\ge H_{\mathrm{peak},\min}\) and Theorem~\ref{th:nearest}. After a maximal run the other sign is therefore available. This stopping rule is exact: for each starting type, after every corresponding run the greedy counts dominate the two counts of any feasible competitor, by induction and monotonicity of the two upper-count maps in the opposite count. Thus the greedy word finishes in the fewest runs for that start. The test needs at most \(B+1\) runs per start to decide feasibility. In this balanced setting all attainable peaks are integer multiples of \((a+b)/M\); if desired the minimum feasible peak under \(B\) changes follows by binary search on this lattice between the unrestricted floor and \(Q\).
+
+\paragraph{An exact finite recursion for unequal counts.}
+For unequal steps at an arbitrary cap one can retain the number \(i,j\) of foils of each type used, the last type, and the number of changes as a state, storing the least accumulated \(E\). The current field is \(h=ia-jb\), and appending a foil of signed step \(u\) costs \(h^2+hu+u^2/3\) in the interpolation. Starting from the empty word and keeping legal counts and changes gives the optimum with \(O(Bn_+n_-)\) arithmetic operations; retaining a predecessor recovers a word. A hard peak cap can be imposed by excluding transitions whose new endpoint exceeds it in absolute value. This recursion is a finite complement to the sharp budget and exact equal-step formula, not a hardware optimizer for general windings.
+
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begingroup\raggedright\small
+\begin{thebibliography}{10}
+\bibitem{Dowell}
+P. L. Dowell, \emph{Effects of eddy currents in transformer windings}, Proc. IEE 113(8) (1966), 1387--1394.
+\href{https://doi.org/10.1049/piee.1966.0236}{doi:10.1049/piee.1966.0236}.
+\bibitem{Njiende}
+H. Njiende, H. Wetzel, N. Froehleke, and W. A. Cronje, \emph{Models of integrated magnetic components for simulation based design of SMPS with SIMPLORER}, Proc. EPE (2003).
+\href{https://ei.uni-paderborn.de/fileadmin/elektrotechnik/fg/lea/Forschung/Publikationen/2003/03epe-njiende-wetzel-froehleke-cronje.pdf}{Primary text}.
+\bibitem{Ouyang}
+Z. Ouyang, O. C. Thomsen, and M. A. E. Andersen, \emph{Optimal design and tradeoff analysis of planar transformer in high-power DC--DC converters}, IEEE Trans. Ind. Electron. 59(7) (2012), 2800--2810.
+\href{https://doi.org/10.1109/TIE.2010.2046005}{doi:10.1109/TIE.2010.2046005}.
+\bibitem{Wouters}
+H. Wouters, W. Vanderwegen, T. Jochmans, P. Puskarczyk, M. Ry{\l}ko, and W. Martinez, \emph{Field-balanced windings for high-frequency transformers}, IEEE Open J. Power Electron. 7 (2026), 2174--2196.
+\href{https://doi.org/10.1109/OJPEL.2026.3711198}{doi:10.1109/OJPEL.2026.3711198}.
+\bibitem{Zhou}
+X. Zhou et al., \emph{A design method of partially interleaved winding structure with low leakage inductance for planar transformer application}, IEEE Trans. Power Electron. 38(5) (2023), 6366--6379.
+\href{https://doi.org/10.1109/TPEL.2023.3242109}{doi:10.1109/TPEL.2023.3242109}.
+\bibitem{Xie}
+J. Xie, M. He, S. Lin, and W. Chen, \emph{Investigation and architectural design of optimal interconnections pertaining to losses in planar transformer windings}, Electronics 15 (2026), 2032.
+\href{https://doi.org/10.3390/electronics15102032}{doi:10.3390/electronics15102032}.
+\bibitem{BaIEICE}
+D. Ba, Y. Wang, F. Yu, and X. Lyu, \emph{A universal winding design for loss and leakage inductance reduction in high-frequency planar transformers with experimental validation}, IEICE Electron. Express 23 (2026), 20260283.
+\href{https://doi.org/10.1587/elex.23.20260283}{doi:10.1587/elex.23.20260283}.
+\bibitem{Ba}
+D. Ba, Y. Wang, F. Yu, and X. Lyu, \emph{Automated design of multi-layer planar transformers: an EDA tool based on a constraint-preserving genetic algorithm}, Electronics 15 (2026), 2392.
+\href{https://doi.org/10.3390/electronics15112392}{doi:10.3390/electronics15112392}.
+\bibitem{BC}
+N. Brauner and Y. Crama, \emph{The maximum deviation just-in-time scheduling problem}, Discrete Appl. Math. 134 (2004), 25--50.
+\href{https://doi.org/10.1016/S0166-218X(03)00222-1}{doi:10.1016/S0166-218X(03)00222-1}.
+\bibitem{McMullen}
+P. R. McMullen, \emph{JIT mixed-model sequencing with batching and setup considerations via search heuristics}, Int. J. Prod. Res. 48(22) (2010), 6559--6582.
+\href{https://doi.org/10.1080/00207540903321640}{doi:10.1080/00207540903321640}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

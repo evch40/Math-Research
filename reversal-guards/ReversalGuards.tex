@@ -1,0 +1,210 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Optimal finite-record polarity reversal with guard time},pdfauthor={Evyavan Choudhary}}
+\setlength{\emergencystretch}{1.7em}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Optimal finite-record polarity reversal\\with guard time}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We optimize the reversal times for estimating a constant voltage response in a finite record with white noise and a stationary Gaussian drift of one exponential correlation scale. The polarity alternates, and each reversal consumes a prescribed zero-drive guard. For a known offset and two or more reversals, we give an explicit rule for equal interior dwells and two shorter equal end dwells. With one reversal the two dwells are equal. For odd reversal counts the same designs remain optimal with an unknown constant offset. The proof gives an exact deficit identity and covers both discarded and retained guard readings. For known offset the optimal count can be found by a scalar convex relaxation. At small guard time we give the count and information deficit with quantitative remainders, also with an unknown constant offset. The result concerns the stated Gaussian observation model, not amplifier settling or instrument accuracy.
+\end{abstract}
+
+\section{Finite-record experiment}
+We observe a response of unknown amplitude \(\theta\) over \(0\le t\le T\), in the model
+\begin{equation}
+ \dd Y_t=(\theta f(t)+\xi+Z_t)\dd t+\sigma\dd W_t,\qquad
+ \Cov(Z_t,Z_s)=v\,e^{-a|t-s|}.
+ \label{exp}
+\end{equation}
+Here \(a,v,\sigma,T>0\) are known, \(Z\) is stationary centered Gaussian, \(W\) is independent standard Brownian motion, and \(\xi\) is a constant offset, known or unknown as specified. For example, with a linear stationary resistor and prescribed current amplitude \(I_0\), \(\theta=I_0R\) is the signed voltage amplitude for the positive drive. The units of \(a,v,\sigma^2\) are \(\mathrm{s}^{-1},\mathrm{V}^2,\mathrm{V}^2\mathrm{s}\) respectively. In \eqref{exp} the deterministic waveform \(f\) takes alternating values \(+1,-1\) on \(m+1\) active intervals, with exactly \(m\) intervening zero-drive guards, each of length \(g\). We can take the first sign positive without loss. The active lengths \(s_0,\ldots,s_m\) sum to \(S=T-mg\). We assume \(g\ge0\); for fixed positive \(m\) our main case is \(S>0\). We optimize over the closed simplex \(s_j\ge0\), including boundary schedules as limits. There is no guard at the beginning or end. A guard may be unobserved, in which case only increments within active intervals are available, not across the gaps. Alternatively we retain voltage data there with the same stationary noise law and zero drive. This is a model of a quiet guard, not a model of a switching transient. A single exponential covariance produces a Lorentzian spectrum, not general flicker noise.
+
+Current reversal and discarded settling waits are established in resistance measurement \cite[Sec.~2.2 and Fig.~2]{Goodrich}. A BIPM comparison describes a distinct actual cycle with both a zero-current wait and separate ramps \cite[Sec.~3.2 and Fig.~2]{BIPM}. Amplifier guard timing to suppress charge injection predates this work \cite[Fig.~23.3.1]{Huang}; it is not the same experiment as \eqref{exp}. Skidmore \cite{Skidmore} derives minimum-variance finite-record filtering for given signals in rational noise, and Swanson and Schlamminger \cite{Swanson} analyze drift cancellation for equally spaced alternating measurements. Williams et al.\ \cite[Sec.~7]{Williams} study reversal and settling overhead empirically. Schieder and Kramer \cite[Sec.~4.1, Eq.~(16)]{Schieder} optimize a repeated equal-dwell ON/OFF scheme with switch overhead and Allan drift; their slope-one case already gives a cube-root small-overhead dwell law. The corresponding exponent is not claimed as new here. Giuliani, Lebowitz and Lieb \cite[Theorem~1 and Sec.~3]{GLL} prove equally spaced switches in the balanced sharp-interface problem with a reflected (Neumann) extension. For a direct exponential covariance quadratic, Sagi et al.\ \cite[Eq.~(2) and supplement]{Sagi} numerically identify a near-optimal pattern with equal interior dwells and equal shorter end dwells. Those geometries are not priority claims here. We optimize the stationary finite-record inverse covariance, with its Robin boundary and with guards, and identify the exact dwell and count rules.
+
+\paragraph{The information operator.}
+Let \(D\subset[0,T]\) be the observed time set (the full record or just the active intervals), \(J:L^2(D)\to L^2(0,T)\) extension by zero, and \(P=JJ^*\). Set
+\begin{equation}
+ \kappa=\frac{2av}{\sigma^2},\qquad
+ \beta=\sqrt{a^2+\kappa},\qquad
+ L=-\partial_t^2+a^2+\kappa {\bf1}_D .
+ \label{op}
+\end{equation}
+The boundary conditions are \(u'(0)=au(0)\), \(u'(T)=-au(T)\), and for piecewise-constant coefficients both \(u,u'\) match across interfaces. In particular write \(b=\beta\) when guards are retained and \(b=a\) when discarded, so the potential in \(L\) is \(\beta^2\) on active intervals and \(b^2\) on guards. To see the origin of the boundary conditions, the kernel of \(L_0^{-1}=(-\partial_t^2+a^2)^{-1}\) with these conditions is \(e^{-a|t-s|}/(2a)\): its derivative has jump \(-1\) at \(t=s\) and each end has the stated Robin trace. Thus the positive-definite covariance operator \(C_D\) for deterministic test integrals of the noise on \(D\) obeys
+\begin{equation}
+ C_D=\sigma^2(I+\kappa J^*L_0^{-1}J),\qquad
+ C_D^{-1}=\sigma^{-2}(I-\kappa J^*L^{-1}J).
+ \label{cov}
+\end{equation}
+The inverse follows by multiplication using \(L=L_0+\kappa P\). No resetting of the drift is implied by discarding a guard.
+
+The Fisher information for known \(\xi\) is \(\mathcal I(f)=\ip{J^*f}{C_D^{-1}J^*f}\). For unknown \(\xi\), put \(e=1\) on \(D\) and
+\[
+ z=\frac{\ip{J^*f}{C_D^{-1}e}}{\ip{e}{C_D^{-1}e}},\qquad
+ r=J^*f-ze,\qquad \mathcal I_{\rm off}(f)=\ip{r}{C_D^{-1}r}.
+\]
+This is the Schur complement for the offset. In both cases these Gaussian information values are achievable for unbiased estimation when positive: use \(\int_D(C_D^{-1}r)\dd Y/\ip{r}{C_D^{-1}r}\) with the known offset term \(\xi\dd t\) subtracted and \(r=J^*f\) if \(\xi\) is known. In the unknown case \(C_D^{-1}r\) is orthogonal to \(e\). These formulas can also be derived by Cauchy--Schwarz in the covariance norm, and testing the two mean directions in the Gaussian likelihood. Consequently, for known offset,
+\begin{equation}
+ \sigma^2\mathcal I(f)=T-mg-\kappa E(f),\qquad
+ E(f)=\ip{f}{L^{-1}f}.
+ \label{criterion}
+\end{equation}
+The fixed-\(m\) problem is to minimize \(E(f)\) over all allowed active lengths; the operator itself moves with the gaps if they are discarded. On the closed simplex the information is continuous: \(f\) and the observed indicator converge in \(L^2(0,T)\) as the endpoints move, the projections \(P\) converge strongly, and the resolvent identity with \(\|L^{-1}\|\le a^{-2}\) gives strong convergence of the inverses. If \(S>0\), the offset denominator is positive. Thus both information criteria attain their maxima for each feasible count.
+
+\section{Exact dwell placement}
+Set \(q=g/2\) and, for \(t\ge0\), use the functions
+\begin{align}
+ c&=\cosh(bq), & K&=\frac{\sinh(bq)}{b}, &
+ D_p(t)&=\cosh t+p\sinh t,\nonumber\\
+ A_p(t)&=\frac{D_p'(t)-p}{\beta[cD_p(t)+\beta K D_p'(t)]},&
+ A_I(s)&=A_0(\beta s/2),&
+ A_B(s)&=A_{a/\beta}(\beta s).
+ \label{slopes}
+\end{align}
+The end and interior cell energies will be denoted \(B(s),H(s)\), respectively. Define them by \(B(0)=H(0)=0\) and
+\begin{equation}
+ B'(s)=\psi(A_B(s)),\qquad H'(s)=\psi(A_I(s)),\qquad
+ \psi(A)=A^2+2KA-(\beta^2-b^2)K^2A^2 .
+ \label{psidef}
+\end{equation}
+
+\begin{theorem}[Fixed reversal count]\label{fixed}
+For \(m\ge2\) and \(S>0\), the unique optimal active lengths for known offset, up to overall sign, are \(d,\ell,\ldots,\ell,d\), where
+\begin{equation}
+ 2d+(m-1)\ell=S,\qquad A_B(d)=A_I(\ell),\qquad \frac{\ell}{2}<d<\ell .
+ \label{rule}
+\end{equation}
+The minimum of \(E\) is \(2B(d)+(m-1)H(\ell)\). For \(m=1\) the two lengths are \(S/2\), with energy \(2B(S/2)\). With unknown offset the same schedule is optimal and attains the same information for each odd \(m\).
+\end{theorem}
+
+\begin{proof}
+Write \(\mathfrak a(u,u)=\int_0^T(|u'|^2+[a^2+\kappa{\bf1}_D]u^2)\dd t+a(u(0)^2+u(T)^2)\) on \(H^1(0,T)\), and use the identity
+\[
+ E(f)=\sup_{u\in H^1(0,T)}\{2\ip{f}{u}-\mathfrak a(u,u)\}.
+\]
+The maximizer is \(u=L^{-1}f\). Impose an additional zero trace at the midpoint of each guard (at the switch if \(g=0\)). The restricted supremum splits across cells. An interior cell of active width \(s\) has two \(q\)-pads with zero forcing, and zero outer traces. An end cell of active width \(s\) has a Robin end and one \(q\)-pad ending at a zero trace. The sign of \(f\) on the cell does not affect its energy. For positive forcing, reflection reduces the interior cell to two identical half-cells with Neumann condition at the center. The end cell is already a half-cell with Robin condition.
+
+On each half-cell let the active width be \(x\), measured from the Neumann or Robin endpoint. Take \(p=0\) or \(a/\beta\) respectively. On the active part the homogeneous solution with unit left value is \(D_p(\beta t)\). Propagate it through the guard of length \(q\) with rate \(b\); its rightmost value becomes \(cD_p(\beta x)+\beta K D_p'(\beta x)\). Green's identity against this homogeneous solution shows the magnitude of the slope of the solution at the zero trace is the integral of the homogeneous solution over the active part divided by this rightmost value. This is exactly \(A_p(\beta x)\). The pad solution is \(A\sinh(b(x+q-t))/b\); at its left edge the value is \(KA\).
+
+For clarity, differentiate the half-cell energy \(\int_0^x u(t)\dd t\) with respect to \(x\), varying the right boundary \(x+q\) while keeping the guard length fixed. When \(q>0\), the derivative \(\dot u\) solves the same linear equation with the interface source \((1-(\beta^2-b^2)u(x))\delta_x\) and boundary trace \(\dot u(x+q)=A\). The moving-interface identity follows by differentiating the explicit two-component solution, or by the jumps from differentiating continuity of \(u,u'\). Green's identity gives
+\[
+ \int_0^x\dot u = \big[1-(\beta^2-b^2)u(x)\big]u(x)+A^2 .
+\]
+Together with the endpoint term \(u(x)=KA\) this gives \(\psi(A)\). If \(q=0\) there is no interface source and the derivative is \(A^2\) directly. For an interior cell the factor two from the half-cell energy cancels the \(1/2\) from varying its full width. This proves \eqref{psidef}.
+
+Both slope functions are strictly increasing from zero to \(1/[\beta(c+\beta K)]\). Indeed the derivative numerator of \((D'_p-p)/(cD_p+\beta K D'_p)\) is \(c(1-p^2)+p(cD'_p+\beta K D_p)>0\). The function \(\psi\) is strictly increasing on this range: \(\psi'(A)/2= A+K[1-(\beta^2-b^2)KA]\), and \(KA\le1/\beta^2\) at any length by comparison with the constant supersolution \(1/\beta^2\) of the cell problem. For \(q=0\) the assertion is immediate. Hence the split objective \(B(s_0)+B(s_m)+\sum_{j=1}^{m-1}H(s_j)\) is strictly convex. Each derivative at zero is zero, so its minimizer for \(S>0\) has positive lengths. The convex first-order equations give \eqref{rule} and the equal-length \(m=1\) case. The inequalities for \(d\) follow from \(A_B(\ell/2)<A_I(\ell)<A_B(\ell)\). For the first, differentiating the ratio defining \(A_p(t)\) with respect to \(p\) has numerator \(c(1-\cosh t)-\beta K\sinh t<0\); for the second, substituting \(e^{-\beta\ell}\) and putting both ratios over a common positive denominator gives the sign of \(c-aK>0\).
+
+At the optimal lengths all cut slopes have the same magnitude. At each guard midpoint, alternating signs make the derivatives from the adjacent cells equal, not opposite. The concatenated solution therefore solves the full equation with no atom at the cut, and the lower bound is exact. Any other lengths have strictly greater split energy. If \(m\) is odd, the schedule is antisymmetric under \(t\mapsto T-t\). The observation set, the noise covariance and the constant \(e\) are reflection-invariant, so \(\ip{J^*f}{C_D^{-1}e}=0\). The known-offset bound applies to every competitor and is attained by this schedule.
+\end{proof}
+
+\paragraph{The unguarded exponential comparator.}
+The fixed-count energy proof also allows a prescribed Robin coefficient \(a=\beta\) when \(g=0\): the positive slope derivative and the endpoint comparison remain strict. In this case \(2\beta L^{-1}\) is the direct exponential kernel \(e^{-\beta|t-s|}\). Since \(A_B(d)=(1-e^{-\beta d})/\beta\) and \(A_I(\ell)=\tanh(\beta\ell/2)/\beta\), this gives the exact relation \(d=\beta^{-1}\log[(1+e^{\beta\ell})/2]\) for the previously computed shorter-end geometry of Sagi et al.\ \cite{Sagi}. This kernel comparison is separate from the statistical model with \(v>0\).
+
+\paragraph{Quantitative certificate.}
+Let \(u_{\rm cut}\) be the maximizing test with zero cut traces for any candidate lengths, and let \(s_j^*\) be the optimal lengths at fixed \(m\). If \(Q_0=Q_m=B\) and \(Q_j=H\) otherwise, then
+\begin{equation}
+ E(f)-E_{\min}
+ =\mathfrak a(u-u_{\rm cut},u-u_{\rm cut})
+   +\sum_{j=0}^m [Q_j(s_j)-Q_j(s_j^*)-Q_j'(s_j^*)(s_j-s_j^*)].
+ \label{deficit}
+\end{equation}
+The variational quadratic identity gives the first term, and the common derivative and fixed total active time give the second. For fixed parameters and \(S>0\), this controls \(\sum_j(s_j-s_j^*)^2\) with a positive constant: each quotient of its convex deficit by \((s-s_j^*)^2\) extends continuously with positive value at \(s_j^*>0\), and is positive everywhere else on \([0,S]\).
+
+\section{Guard readings and the choice of reversal count}
+\paragraph{When observing the guard helps.}
+For positive \(\kappa,g\), at least one guard and a positive first active length, keeping quiet guard readings strictly increases the information of the \emph{same} schedule, with or without a constant offset. To see this, write the full covariance in blocks \(C_{AA}\), \(C_{AG}\), \(C_{GA}\) and \(C_{GG}\) for the active and guard observations. For any real trial offset coefficient \(z\), let \(r_A=f|_A-z\), \(r_G=-z\); the difference between full and active quadratic information at this \(z\) is the squared inverse-covariance norm of
+\[
+ r_G-C_{GA}C_{AA}^{-1}r_A
+\]
+for the positive guard Schur complement \(C_{GG}-C_{GA}C_{AA}^{-1}C_{AG}\). By \eqref{cov} and \(L_0+\kappa {\bf1}_A\), the conditional mean correction \(C_{GA}C_{AA}^{-1}r_A\) equals \(\kappa u|_G\), where \(u=(L_0+\kappa{\bf1}_A)^{-1}J_A r_A\) and \(J_A\) extends from \(A\) by zero. If the difference were zero, \(u\) would be constant \(-z/\kappa\) on the first guard. Since \(u''=a^2 u\) there and \(a>0\), \(z=0\) and both traces vanish. On the first active interval of length \(s_0>0\) and sign \(\epsilon_0\), this would give \(u(0)=\epsilon_0(1-\cosh(\beta s_0))/\beta^2\) and \(u'(0)=\epsilon_0\sinh(\beta s_0)/\beta\), inconsistent with \(u'(0)=a u(0)\). Take \(z=0\) for known offset; for unknown offset take \(z\) minimizing the full quadratic, and bound the active optimum by its value at that same \(z\).
+
+\paragraph{Exact count for known offset.}
+For \(g>0\), the feasible positive counts have \(1\le m<T/g\); zero active time, when it occurs, gives zero information. Define \(B^*(y),H^*(y)\) as the convex conjugates of \(B,H\) on nonnegative lengths. The common limiting derivative is \(\bar y=1/\beta^2\), by substituting the slope limit in \eqref{psidef} and using \(c^2-b^2K^2=1\). For \(0<y<\bar y\), \(B^{*\prime}\) and \(H^{*\prime}\) are the respective inverse derivatives and strictly increase from zero to infinity. Extending the optimal loss \(T-\sigma^2\mathcal I\) to real counts \(x\in[1,T/g)\) gives
+\begin{equation}
+ \mathcal L(x)=gx+\kappa\left[y(T-gx)-2B^*(y)-(x-1)H^*(y)\right],\quad
+ 2 B^{*\prime}(y)+(x-1)H^{*\prime}(y)=T-gx .
+ \label{count}
+\end{equation}
+This agrees with Theorem~\ref{fixed} at every positive integer in the range, including \(1\). The unique \(y(x)>0\) decreases strictly, by the second equation. Differentiating,
+\[
+ \mathcal L'(x)=g-\kappa\big[g y+H^*(y)\big].
+\]
+Hence \(\mathcal L\) is strictly convex and its derivative tends to \(g\) as \(x\uparrow T/g\). The minimum is at \(x=1\) if \(\mathcal L'(1)\ge0\); otherwise solve \(gy+H^*(y)=g/\kappa\) and substitute into \eqref{count} to recover \(x\). Only the adjacent feasible integers around this minimum need to be tested, then compared with the constant-drive \(m=0\) value from \eqref{criterion}. No positive count leaves positive active time when \(T\le g\). In the unknown-offset setting the same relaxation restricts the exact comparison of odd counts to neighboring odd integers (on the odd subset); it is not asserted to solve the even-count nuisance problem. Constant drive alone does not identify a signal with unknown constant offset. If \(g=0\) and the count is unbounded, the white-noise information \(T/\sigma^2\) is a supremum, not attained: \(E>0\) for each finite schedule, while the alternating half-end construction below has \(E\to0\) with odd count.
+
+\begin{theorem}[Small guards]\label{small}
+With \(T,a,v,\sigma>0\) fixed, let \(g\downarrow0\), and let
+\[
+ m_* = T\left(\frac{\kappa}{6g}\right)^{1/3}.
+\]
+For either observation mode and either offset model, every maximizing count satisfies \(m=m_*+O(1)\), and the maximum information \(\mathcal I_{\max}\) satisfies
+\[
+ T-\sigma^2\mathcal I_{\max}=\frac{3}{2}g m_*+O(g^{4/3}).
+\]
+An odd integer nearest \(m_*\) with the fixed-count schedule in Theorem~\ref{fixed} attains this asymptotic even when the offset is unknown.
+\end{theorem}
+
+\begin{proof}
+For any allowed schedule with active lengths \(s_j\), one may restrict the maximizing test in the variational characterization of \(E\) to zero traces at both ends of each active interval and zero on every guard. Solving on a constant-forcing active interval gives the energy
+\[
+ H_D(s)=\frac{s}{\beta^2}-\frac{2}{\beta^3}\tanh(\beta s/2)
+       =\frac{s^3}{12}+O(s^5),
+\]
+which is strictly convex for \(s>0\) and has \(H_D(s)\ge c_Ts^3\) on \([0,T]\) for some \(c_T>0\). We obtain for every layout the lower bound \(E\ge(m+1)H_D(S/(m+1))\).
+
+Conversely, for \(m\ge1\) take active end lengths \(S/(2m)\) and interior lengths \(S/m\), with fixed guards. The primitive \(V(t)=\int_0^t f(s)\dd s\) is zero at both endpoints. It is piecewise linear between the values \(\pm S/(2m)\) on the active parts (with the truncated end parts), and constant on each guard. Integrate the linear term by parts in the variational formula and keep only the derivative penalty to bound the energy:
+\[
+ E\le \int_0^T V(t)^2\dd t=\frac{S^3}{12m^2}+\frac{gS^2}{4m}.
+\]
+For odd \(m\), reflection makes the trial waveform odd and its offset cross term zero, so the same information bound is attainable in both offset models. Taking odd \(m\sim m_*\) yields loss \(O(g^{2/3})\). Every optimizer therefore has \(mg=O(g^{2/3})\) and, by the lower energy bound and \(S\sim T\), \(m\ge c g^{-1/3}\). Hence \(m\) is confined to \(m\asymp g^{-1/3}\). In this range the lower bound gives loss at least
+\[
+ mg+\frac{\kappa T^3}{12m^2}(1+o(1))
+\]
+uniformly, and the odd trial gives the matching upper bound at \(m\sim m_*\). We next use the exact cells to sharpen the error. Uniformly for small \(s,q\), \eqref{slopes} and \eqref{psidef} give
+\[
+ \begin{aligned}
+ A_I(s)&=s/2+O(s^3+qs), & H(s)&=s^3/12+O(s^5+qs^2),\\
+ A_B(s)&=s+O(s^2+qs), & B(s)&=s^3/3+O(s^4+qs^2).
+ \end{aligned}
+\]
+In the localized range \(m\asymp g^{-1/3}\), \eqref{rule} yields \(d=\ell/2+O(\ell^2+q\ell)\) and \(\ell=S/m+O(m^{-3})\). It follows that
+\[
+ 2B(d)+(m-1)H(\ell)=\frac{T^3}{12m^2}+O(g^{4/3}).
+\]
+In fact the end-cell leading term replaces one full interior cell, and the bulk error is \(O(m\ell^5+mg\ell^2)\); replacing \(S\) with \(T\) costs \(O(g/m)\). Thus the loss of every candidate is at least \(F(m)-O(g^{4/3})\), with \(F(x)=gx+\kappa T^3/(12x^2)\). The exact fixed-count schedule achieves \(F(m)+O(g^{4/3})\) at the nearest odd integer to \(m_*\) for both offset models. The real minimum of \(F\) is at \(m_*\) and \(F''\asymp g^{4/3}\) uniformly on the localized count range. Rounding to an odd integer therefore costs \(O(g^{4/3})\); Taylor's inequality also forces every maximizing count to be within \(O(1)\) of \(m_*\).
+\end{proof}
+
+\paragraph{Scope.}
+No switch waveform, bandwidth constraint, source/current calibration error, Peltier effect, heating feedback, or transient response is included. In particular changing \(m\) at fixed \(T\) changes the total driven time and thus the ideal Joule exposure. Reversal timing can also change the apparent resistance itself in a real standard \cite{Fletcher}. The retained-guard statement applies only to valid baseline readings, not to data corrupted by settling. The results prescribe timing within the model, not an instrument accuracy or a recommendation to shorten a physical settling bound.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{12}
+\bibitem{Goodrich}
+L. F. Goodrich and A. N. Srivastava, \emph{Software techniques to improve data reliability in superconductor and low-resistance measurements}, J. Res. Natl. Inst. Stand. Technol. 95 (1990), 575--589. \href{https://doi.org/10.6028/jres.095.045}{doi:10.6028/jres.095.045}.
+\bibitem{BIPM}
+P. Gournay, B. Rolland, T. Oe, and N.-H. Kaneko, \emph{On-site comparison of quantum Hall effect resistance standards of the NMIJ-AIST and the BIPM: Ongoing key comparison BIPM.EM-K12}, Metrologia 57(1A) (2020), 01005. \href{https://doi.org/10.1088/0026-1394/57/1A/01005}{doi:10.1088/0026-1394/57/1A/01005}.
+\bibitem{Huang}
+Q. Huang and C. Menolfi, \emph{A 200 nV offset 6.5 nV/\(\sqrt{\mathrm{Hz}}\) noise PSD 5.6 kHz chopper instrumentation amplifier in 1 \(\mu\)m digital CMOS}, IEEE ISSCC Digest (2001), 362--363. \href{https://doi.org/10.1109/ISSCC.2001.912674}{doi:10.1109/ISSCC.2001.912674}.
+\bibitem{Skidmore}
+L. J. Skidmore, \emph{Discrete and continuous estimation in correlated noise with finite observation time}, Ph.D. thesis, California Institute of Technology, 1964. \href{https://doi.org/10.7907/1V5T-2J86}{doi:10.7907/1V5T-2J86}.
+\bibitem{Swanson}
+H. E. Swanson and S. Schlamminger, \emph{Removal of zero-point drift from AB data and the statistical cost}, Meas. Sci. Technol. 21 (2010), 115104. \href{https://doi.org/10.1088/0957-0233/21/11/115104}{doi:10.1088/0957-0233/21/11/115104}.
+\bibitem{Williams}
+J. M. Williams, T. J. B. M. Janssen, G. Rietveld, and E. Houtzager, \emph{An automated cryogenic current comparator resistance ratio bridge for routine resistance measurements}, Metrologia 47 (2010), 167--174. \href{https://doi.org/10.1088/0026-1394/47/3/007}{doi:10.1088/0026-1394/47/3/007}.
+\bibitem{Schieder}
+R. Schieder and C. Kramer, \emph{Optimization of heterodyne observations using Allan variance measurements}, Astron. Astrophys. 373 (2001), 746--756. \href{https://doi.org/10.1051/0004-6361:20010611}{doi:10.1051/0004-6361:20010611}.
+\bibitem{Sagi}
+Y. Sagi, I. Almog, and N. Davidson, \emph{Process tomography of dynamical decoupling in a dense cold atomic ensemble}, Phys. Rev. Lett. 105 (2010), 053201. \href{https://doi.org/10.1103/PhysRevLett.105.053201}{doi:10.1103/PhysRevLett.105.053201}; see the \href{https://arxiv.org/abs/1004.1011}{author version and supplement}.
+\bibitem{GLL}
+A. Giuliani, J. L. Lebowitz, and E. H. Lieb, \emph{Modulated phases of a one-dimensional sharp interface model in a magnetic field}, Phys. Rev. B 80 (2009), 134420. \href{https://doi.org/10.1103/PhysRevB.80.134420}{doi:10.1103/PhysRevB.80.134420}.
+\bibitem{Fletcher}
+N. Fletcher, M. G\"otz, B. Rolland, and E. Pesel, \emph{Behavior of 1 \(\Omega\) resistors at frequencies below 1 Hz and the problem of assigning a dc value}, Metrologia 52 (2015), 509--513; corrigendum 56 (2019), 019501. \href{https://doi.org/10.1088/0026-1394/52/4/509}{doi:10.1088/0026-1394/52/4/509}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,513 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,lmodern,graphicx}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cm}{\,\mathrm{cm}^{-1}}
+\DeclareMathOperator{\diag}{diag}
+\title{Spectral reach is not spectral resolution:\\ Exposure limits for cascaded interferometric spectrometers}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A cascaded interferometric spectrometer can create exponentially many
+Fourier components without measuring them with comparable precision.
+For a passive cascade of $s$ single-harmonic Mach--Zehnder stages,
+we prove that distinguishing two nonnegative spectra at the top
+harmonic requires exposure of order at least $16^s$ in white read
+noise and at least $4^s$ in ideal photon counting, at fixed contrast
+and error. When zero has a unique signed-delay representation,
+the photon bound is $8^s$ and is attained with balanced stages.
+These are limits on any decoder, including ones that adaptively tune
+the stages. We test the practical distinction on all 200 measured
+phase responses of the published optical convolutional spectrometer.
+On the nominal band, the strongest and weakest gains among modes
+1--78 differ by about 3,850. A positive equal-power pair selected
+without access to each held-out block still differs by 27--36\% RMS
+from its common incident spectrum, yet its predicted transmitted
+modulation is only 0.010--0.015\% RMS of the mean output in interleaved holds,
+and 0.022--0.056\% in contiguous holds.
+This is evidence from the measured optical transfer calibration,
+not a new detector trial or a refutation of the published two-line
+experiment. The results separate reach, exposure-qualified
+reconstruction, and line separation; they also identify when
+coherent switched delays are preferable to serial intensity losses.
+\end{abstract}
+
+\section{Three different resolution claims}
+A recent convolutional spectrometer uses tunable optical stages to
+translate the product of their spectral transmissions across an
+incident band \cite{Yao}. The product can carry unusually high
+Fourier indices. This creates a useful compact architecture, but
+there are three distinct questions:
+\emph{reach} (does a transfer coefficient exist?),
+\emph{stable reconstruction} (can a class of spectra be recovered
+at a specified exposure and accuracy?), and
+\emph{line separation} (can two lines in a specified family be
+resolved at a given power and noise?). None implies the other
+without assumptions on the signals and noise.
+
+The main article defines resolution by the last nonzero coefficient
+and states that the inverse operation transmits measurement noise
+without amplification. Supplementary Eq.~(S3) divides every
+Fourier bin by that transfer coefficient before the inverse
+transform \cite{Yao,SI}. If $U$ is a unitary discrete Fourier
+transform, $D=\diag(\lambda_k)$ holds the eigenvalues of the actual
+circulant forward matrix, and raw samples have white covariance
+$\sigma_0^2 I$, the inverse on supported modes has noise covariance
+\begin{equation}
+ \sigma_0^2 U^*\diag\bigl(|\lambda_k|^{-2}\bigr)U.
+ \label{eq:cov}
+\end{equation}
+In this formula a deliberately omitted mode has zero output noise
+\emph{and zero recovered signal}. The two transforms cannot cancel
+their intermediate division. The reconstructed noise is not
+white unless the inverse gains are flat, and its magnitude is not
+unchanged unless those gains also have unit modulus in the stated
+units. Regularization can change this variance at the expense of
+bias; it does not guarantee recovery of the discarded signal.
+Noise propagation and measurement-matrix conditioning are well
+established \cite{Wuttig,Peters,Robust}. The issue here is the
+exact stage-dependent resource penalty, which persists without
+using a Fourier inverse.
+
+\section{A stage-count exposure bound}
+Use the normalized coordinate $v\in[0,2\pi)$ for one free spectral
+range, with integral measure $\mathrm{d}v/(2\pi)$. The incident
+spectrum $f\ge0$ has integral 1, so its power or photon rate
+(depending on the detector model) is fixed. Stage $i$ has
+a positive integer delay index $d_i$ and passive single-output
+power transfer
+\[
+ r_i(v;\phi_i)=a_i+2\operatorname{Re}(b_i e^{\mathrm{i}(d_i v+\phi_i)}),
+ \qquad 0\le r_i\le1.
+\]
+The device measures the weighted integral
+$\mu_f(\phi)=\langle f,r_\phi\rangle$, where
+$r_\phi=\prod_{i=1}^s r_i$. Let $R_k(\phi)=
+\int r_\phi e^{-\mathrm{i}kv}\,\mathrm{d}v/(2\pi)$.
+These ideal transfer functions are power transmissions, not
+coherently recombined amplitudes. A previous programmable
+interferometer demonstrated spectral reconstruction with
+sparsity assumptions in this general device family\cite{Yao23}. Couplers and relative phase
+are modeled as frequency independent apart from the displayed
+differential delay, within this one band.
+
+In the white model a measurement of duration $t$ yields
+a normal rate observation of mean $\mu_f$ and variance
+$\sigma^2/t$, where $\sigma^2$ is the integrated white-noise
+constant in those rate units. This is not an assumption that
+arbitrary read-and-reset electronics have that law. In the
+photon model a measurement given incident dose $B_j$ yields a
+Poisson count of mean $B_j\mu_f$, with no dark count or excess
+source noise, and flat unit efficiency (or a common efficiency
+absorbed into the effective dose). The observation laws apply conditional on the history and the
+chosen phase and exposure. A protocol can choose the phases,
+duration or dose based on all its previous observations. We charge total
+duration $T$ or total incident dose $B$, not detected counts.
+
+\begin{theorem}[A hidden edge harmonic]\label{th:edge}
+Let $K=\sum_i d_i$, and consider the equal-power alternatives
+$f_\pm=1\pm a\cos(Kv+\psi)$, where $0<a\le1/2$.
+For both error probabilities to be at most $0.1$,
+any protocol with a fixed budget must satisfy
+\[
+ T\gtrsim\frac{\sigma^2}{a^2}\,16^s,
+ \qquad
+ B\gtrsim\frac{4^s}{a^2},
+\]
+in the respective detector models. If $\sum_i e_i d_i=0$ for
+$e_i\in\{-1,0,1\}$ only when all $e_i=0$, the photon lower bound
+improves to $B\gtrsim 8^s/a^2$. The improved orders are achieved
+by balanced stages in this unique-zero case. The universal
+$4^s$ photon order is sharp for this single edge test, not for
+recovering all intervening modes.
+\end{theorem}
+
+\begin{proof}
+Passivity gives $2|b_i|\le\min(a_i,1-a_i)$, hence
+$|b_i|\le1/4$. At $K$ all choices of a term from the product
+must be the positive-frequency ones. Thus $|R_K|=\prod_i|b_i|$
+regardless of the commanded phases. Also $R_0\ge2|R_K|$:
+write each nonnegative stage as
+$|u_i+w_i e^{\mathrm{i}(d_i v+\phi_i)}|^2$,
+using $|u_i|^2+|w_i|^2=a_i$ and $\overline{u_i}w_i=b_i$.
+The constant and highest coefficients of the resulting
+amplitude polynomial contribute at least twice the magnitude
+of their product to its squared norm. If the zero signed sum
+is unique, then $R_0=\prod_i a_i$, so
+$|R_K|^2/R_0\le\prod_i (|b_i|/2)\le8^{-s}$.
+
+The conditional mean difference is bounded by $2a|R_K|$.
+The Gaussian Kullback--Leibler divergence per observation is
+at most $2a^2|R_K|^2t/\sigma^2$. For Poisson observations it
+is at most $4a^2B_j|R_K|^2/[(1-a)R_0]$, by the elementary
+bound $D(\mathrm{Poi}(p)\Vert\mathrm{Poi}(q))
+\le(p-q)^2/q$. A zero transfer contributes no information.
+The chain rule sums these bounds under the same adaptive
+policy at each history. Errors both at most $0.1$ require
+total variation at least $0.8$; Pinsker's inequality now gives
+the asserted bounds.
+
+For balanced lossless stages $r_i=(1+\cos(d_i v+\phi_i))/2$
+and unique zero, $|R_K|=4^{-s}$ and $R_0=2^{-s}$.
+Choose a phase aligning the coefficient with the pair, then
+threshold the single rate about $R_0$. A Gaussian tail bound
+or the Poisson variance proves the matching upper orders.
+For sharpness of the weaker photon exponent, take all
+$d_i=d$ and initial phases equally spaced around the circle:
+the product is $4^{-s}|1\pm e^{\mathrm{i}sdv}|^2$
+up to a common shift. Its $R_0$ is $2\cdot4^{-s}$ and its
+top coefficient has magnitude $4^{-s}$, but intermediate
+harmonics are absent.
+\end{proof}
+
+\paragraph{Dimension and severity.}
+The power product is supported on $\sum_i e_i d_i$ with
+$e_i\in\{-1,0,1\}$, a support count already noted in
+\cite[Sec.~2]{SI}. Therefore all ideal phase settings, even
+arbitrary independently varied ones, span at most $3^s$ real
+spectral dimensions including DC. A missing Fourier mode
+gives perfectly identical data for two nonnegative spectra
+differing in that mode. For $s=2$, indices $1$ and $K-1$
+can give arbitrarily large nominal reach with at most nine
+dimensions. Four stages can have at most 40 positive modes,
+whereas contiguous modes 1--78 have 156 real dimensions with
+DC fixed. Frequency-dependent couplers, chromatic phase and
+other transfer mechanisms can fill in ideal zeros; the laboratory
+calibration below does not assume they are zero.
+
+In the maximal contiguous design $d_i=3^{i-1}$, every supported
+index has a unique balanced ternary expansion. With balanced
+splitters and $w(k)$ nonzero digits, $|R_k|=2^{-s-w(k)}$.
+A known harmonic contrast test consequently has white exposure
+order $\sigma^2 2^{2s+2w(k)}/a^2$ and photon order
+$2^{s+2w(k)}/a^2$. The first positive index of weight $w$ is
+$(3^{w-1}+1)/2$: choose the $w$ smallest available positions
+and subtract the $w-1$ lower powers from the highest.
+At fixed exposure, adding stages beyond the budget needed
+to sense the additional modes can reduce rather than increase
+the contiguous band qualified at that exposure. For a declared
+tolerance on \emph{each known-mode test}, optimizing stage
+count within this balanced family gives a largest contiguous
+index of order $(Ba^2)^{\log_2(3)/3}$ for the photon model and
+$(Ta^2/\sigma^2)^{\log_2(3)/4}$ for white read noise, up to
+constant factors and at large budgets. These are per-mode
+qualification laws, not a simultaneous confidence claim for
+a high-dimensional reconstruction.
+
+\paragraph{Whole-band reconstruction.}
+There is also a separate squared-error limit. In the balanced
+contiguous design, the known-DC inverse under equal exposure
+and $3^s$ equally spaced common shifts has exact expected
+squared integral error for spectra supported in its full band
+\[
+ V_{\rm w}=\frac{\sigma^2}{T}(36^s-4^s),\qquad
+ V_{\rm p}=\frac{18^s-2^s}{B}.
+\]
+Indeed the inverse variance is constant before division in
+the white case, and in the Poisson case its diagonal Fourier
+variance is the mean count rate $2^{-s}$ divided by $B$.
+Summing inverse squared transfer gains uses
+$\sum_{k\ne0}|R_k|^{-2}=4^s(9^s-1)$. Correlations between
+Fourier bins in the photon model do not change the summed
+risk. An estimator using arbitrary adaptive phases has
+worst-case squared error at least
+$c\min\{1/(s+1),V\}$ for the respective $V$, even among
+unit-mean bandlimited $f$ between $1/2$ and $3/2$.
+This is sharp up to constants when the exposure puts $V$
+below order $1/(s+1)$, not a claim of a constant-risk threshold.
+
+For completeness, use an orthonormal real sine/cosine basis and
+perturb the flat input with independent signed coefficients
+of sizes $h_j$. Choose $h_j^2$ a sufficiently small multiple
+of the corresponding inverse Fourier variance, with all
+sizes scaled down together if necessary so that
+$\sum_j h_j^2\le c_0/(s+1)$. Changing one sign changes a
+measurement rate by at most $2\sqrt2 h_j|R_k|$. With
+Poisson means clipped to $[R_0/2,3R_0/2]$ (which is
+inoperative at physical vertices), the previous adaptive
+divergence calculation applies to all pairs of adjacent
+vertices. Clipping does not increase their rate separation.
+The total variation between each pair is bounded away from
+one. Averaging sign errors coordinate by coordinate gives
+squared-error risk at least a constant times $\sum h_j^2$.
+All but an arbitrarily small fixed fraction of these vertices
+give spectra in $[1/2,3/2]$: Hoeffding's inequality on a
+uniform grid of order $3^s$ points gives this by the union
+bound and the Bernstein inequality for trigonometric
+polynomials. Clip each estimated coordinate to $[-h_j,h_j]$
+to bound the squared coefficient error by $4\sum h_j^2$ at
+every vertex. Removing the exceptional vertices then preserves
+the lower bound; on the other vertices no Poisson mean was
+changed. This establishes the result for the physical class.
+
+\section{Measured optical transfer}
+We used the publisher's unmodified Fig.~2 source workbook
+\cite{Source}. The Fig.~2e sheet contains 3,001 wavelength
+settings, expressed on a wavenumber axis, and measured optical
+transmission at 200 successive phase settings. We use the
+6250--6670~$\mathrm{cm}^{-1}$ band of the primary test, not the
+different wider-band device used for other demonstrations.
+The file is an optical calibration and does not contain
+synchronized photodiode time series, per-setting exposure,
+absolute detector input power, or calibrated white/dark noise
+for the Fig.~3 test.
+
+\paragraph{Predeclared signal class and units.}
+We consider the advertised band of indices 1--78, hence the
+span of 156 orthonormal real sine and cosine modes with DC
+removed. With $x$ normalized to $[0,1]$ across the band, let
+$u_\ell(x)$ be these basis functions and $T_j(x)$ the calibrated
+transmission of setting $j$. Compute
+$A_{j\ell}=\int_0^1 T_j(x)u_\ell(x)\,\mathrm{d}x$.
+For equal dwell we compare output in the common RMS norm
+$\|A\theta\|_2/\sqrt{200}$. We integrate the piecewise-linear
+interpolant of each measured trace against the basis exactly.
+This does not assume a circulant matrix, an FFT amplitude
+convention for Fig.~2d, or any transfer symmetry. Output units
+are the workbook's transmission units; a common unknown
+multiplicative gain changes neither the gain ratio nor
+contrast divided by the mean flat-input output. Exactly
+known wavelength-dependent responsivity would belong in
+$T_j$ if predicting photocurrent, rather than optical power.
+
+\paragraph{Unequal gains within the claimed band.}
+For modes 1--78, the largest RMS gain is $0.04599$, the
+minimum $1.195\times10^{-5}$, a factor of 3,849.
+Fifty-seven of the 156 gains lie below 1\% of the largest.
+For the nested modes 1--20, 1--40 and 1--60 the spreads
+are 47, 144 and 1,239. Changing the start of the fixed-width
+band to $6246.096\cm$ gives a spread of 3,646 at cutoff 78.
+Direct interpolation on the paper's 200-point grid gives
+about 2,895 rather than 3,849; no conclusion here depends
+on either number exactly. In a model with homoscedastic
+white measurement noise, equal dwell, and the same incident
+rate, these ratios are squared to compare the exposure for
+unit-RMS directions. For the 3,849 ratio the result is
+$1.48\times10^7$, a \emph{relative} exposure penalty, not an
+inferred acquisition time. A common reference scale cannot
+eliminate the ratio.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{calibration.pdf}
+\caption{Optical calibration, not a new detector acquisition.
+(a) Singular gains from the 200 measured phase settings.
+(b) Equal-integral positive spectra obtained from the least-gain
+direction in the 1--78 band; this panel uses the full calibration.
+(c) Predicted half-difference of their measurements, relative
+to the flat-input mean. Separate held-out calculations are reported
+in the text.}
+\label{fig:calibration}
+\end{figure}
+
+\paragraph{Nonnegative witnesses and within-calibration holdouts.}
+Scale the least-gain real mode to $v$ such that
+$|v|\le1$, certified over the continuous band by a grid
+maximum and a derivative bound. Then $1+v$ and $1-v$
+are valid spectra with the same incident integral.
+For the exact continuous basis their half-difference
+has $26.7\%$ RMS relative to the flat input. The optical
+half-difference is $3.19\times10^{-6}$ RMS in the workbook
+units and $8.50\times10^{-6}$ at its largest measured
+setting. The RMS is $0.00080\%$ of the mean flat-input output
+and the maximum is $0.00213\%$. Reallocating dwell among
+these settings can use the maximum response, but cannot
+exceed it for this same pair. The best phase need not attain
+a common shift model.
+
+To test for sensitivity to small interpolation errors or
+fit to the same phase settings, a separate script fitted
+the two analytic spectra on 160 of the 200 phase states
+and alternate native wavelength samples. The other wavelength
+samples and 40 disjoint phase states were used only for
+evaluation. Across five interleaved-state folds the input
+half-difference remained about 27--36\% RMS and the held-out
+output RMS was 0.0096--0.0150\% of the flat-input mean.
+Across contiguous 40-state holds the corresponding ranges
+were 30.6--33.6\% and 0.0219--0.0558\%, respectively, with
+a maximum single-setting contrast below $0.135\%$.
+Those are held-out measurements of the \emph{transfer
+operator}; predictions for these new input pairs were
+not themselves measured. All holds share a device and calibration sequence.
+
+A simpler wavelength-window witness uses a common
+raised-cosine envelope from 6270 to $6540\cm$, with
+$24\cm$ tapers and opposite $20\%$ sinusoidal ripples
+of period $(420/78)\,\mathrm{cm}^{-1}$. Correct their
+weighted mean so both incident integrals match, and add a
+common $1.25\times10^{-4}$ pedestal from 6247 to $6557\cm$.
+The predicted RMS optical half-contrast of this pair is
+about $0.065\%$ of its common baseline output and about $0.11\%$
+maximum contrast over measured states. Its modulation
+period is about 161 GHz. An optical waveshaper with the
+appropriate C+L coverage and independent optical reference
+can test such an input without relying on a near-resolution
+edge or a spectrum of infinitesimally narrow lines.
+The hardware band variant, fixed baseline and attenuation
+settings would have to be verified in that test.
+
+\paragraph{Why the reported two-line result can hold.}
+The authors report separating two optical lines at
+$5.8\cm$ spacing. Their figure source data show two peaks
+in both reference and reconstructed spectra; the archived
+plot grid alone does not determine that off-grid input spacing. These lines are a few-parameter
+input class. In the published transfer operator, a
+simple hypothetical comparison of an equal doublet at
+$\pm2.9\cm$ about $6452.198\cm$ with one central
+equal-power line has RMS optical half-contrast about
+$28.5\%$ of the mean central-line output. That large magnitude is
+compatible with measured two-line success and small
+contrast for other, broadband spectra. The published
+Fig.~3d broadband references also have less than half a
+percent of their spectral $L^2$ norm in indices
+above 40 on the archived grid; they are not high-mode
+challenge pairs. None of our calculations claims the
+authors failed to separate the lines, or that a given
+electrical noise floor was reached. The two effects are also
+compatible in the ideal model: darkening the longest-delay stage
+at a known line center while brightening shorter stages there
+gives zero response to the center line and a nonvanishing
+response to a doublet at a fixed multiple of the reciprocal delay.
+For balanced ternary delays the product of the shorter-stage
+transmissions at the displaced centers is bounded away from
+zero as the stage count grows.
+
+\section{What would change an instrument decision?}
+\paragraph{Choose the comparator by optical budget, not last Fourier index.}
+A coherent single interferometer can set the differential
+delay independently in each measurement, using switched
+waveguide paths. This is an existing architecture
+\cite{Kita,Du}. It splits light into two arms and recombines
+once rather than projecting it to the selected output of
+every stage. For power throughputs $\tau_1,\tau_2$ of the
+two paths before the final balanced combiner, including
+the assigned branch propagation and switch losses but
+not the balanced couplers, its selected-port DC and
+first-harmonic coefficient are
+\[
+ a_H=(\tau_1+\tau_2)/4,qquad
+ |b_H|=\sqrt{\tau_1\tau_2}/4.
+\]
+This uses the same longest differential delay for the
+top mode as the cascade. It need not have the same
+waveguide footprint, insertion loss or switching time.
+For a locally flat input in the photon model, information
+about an aligned unit sinusoidal coefficient per incident
+photon is $|b_H|^2/a_H$; in the white rate model, information
+per unit time is $|b_H|^2/\sigma^2$. A factor $1/2$ applies
+to the worst of two quadratures if exposure is
+split equally. These statements compare the same incident
+measurement budget and do not assume equal detected counts.
+
+For equal lossless throughputs the coherent control gives
+$1/8$ aligned photon information per photon. A passive
+product-cascade has at most $1/(2\cdot4^s)$ for its top
+mode, or $8^{-s}$ in the unique-zero case. The corresponding
+coherent-to-cascade ratios are at least $4^{s-1}$ and
+$8^{s-1}$, respectively; the white-noise ratio is
+$16^{s-1}$. The exact ratios with unequal coherent
+throughputs follow by the formulas above. These are
+comparisons for the \emph{same top mode}, not complete-scan
+ratios. For a coherent scan of $M$ modes with a fixed
+budget and equal nonzero gains, dividing dwell among the
+modes costs a factor $M$. If gains $q_k$ differ, the optimal
+mode shares for a worst-quadrature information objective are
+proportional to $1/q_k$; the worst normalized information
+is $1/(2\sum_k1/q_k)$, where $q_k=|b_H|^2/a_H$ in the shot
+model or $q_k=|b_H|^2/\sigma^2$ for white read noise.
+
+A 64-state device in \cite{Kita} measured roughly
+$1.7\pm0.4\,\mathrm{dB}$ loss per switching stage on a
+20-nm test band. As a sensitivity example only, suppose
+a seven-bit coherent delay bank divides three and four
+such losses across the arms, and has the same
+propagation and coupling aside from the stated loss.
+The arm throughputs are about $0.309$ and $0.209$.
+The top-only lower bounds on the modeled information ratio
+versus an ideal lossless four-stage product are about 264.5 in
+white read noise and 16.0 in the universal Poisson comparison.
+For worst-quadrature information across 40 equally dwelt modes
+including the edge, assuming those coherent throughputs at every
+selected state in this example, the corresponding bounds are
+about 6.61 and 0.399;
+the latter does \emph{not} guarantee a photon-precision win
+on every design. This sensitivity comparison is not an
+experiment across the full ConvSpec band. Relative
+calibration, wavelength-dependent losses, switching and
+settling time, stabilization, achievable extinction and
+the selected spectral class must be included before
+choosing hardware.
+
+\paragraph{An exposure-qualified specification.}
+Specify the set of spectra to distinguish and an
+incident-power and acquisition-time budget. Calibrate
+the response or the noise-whitened operator and report
+a lower gain on this set, rather than counting the last
+nonzero coefficient. Separate a line-pair benchmark from
+an arbitrary-spectrum benchmark. For the example here,
+a defensible experiment would randomly interleave the
+positive broadband pair and a reference line-doublet pair
+at the same incident spectrum integral and time, record
+raw photodiode values and dwell, acquire independent dark
+and flat traces, and use an independent optical spectrum
+analyzer to verify both inputs. The archive makes this
+comparison testable and gives the scale of the two
+contrasts, but lacks the new acquisitions. Dispersion,
+other detector channels, reinjection, a-priori restrictions
+or coherent recombination can change our ideal bounds;
+our exact calculation does not rule out other
+spectrometers or all passive optical inverse problems.
+
+\paragraph{Reproducibility and scope.}
+The primary analysis uses only nonbiological optical
+characterization from Figs.~2 and 3. Both the continuous
+calculation and the blocked checks use the original
+publisher archive. We do not infer exposure or
+noise from normalized plotted outputs. Detector dark current,
+relative responsivity, settling guard times and raw noise would
+be required for an absolute experimental comparison. ChatGPT was
+used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Yao} C. Yao, J. Ma, N. Wang, et al.,
+Optical convolutional spectrometer,
+\emph{Nature Photonics} \textbf{20}, 664--672 (2026).
+\href{https://doi.org/10.1038/s41566-026-01891-6}{DOI}.
+\bibitem{SI} C. Yao et al., Supplementary Information for
+Ref.~\cite{Yao}, Secs.~2 and 3,
+\href{https://static-content.springer.com/esm/art\%3A10.1038\%2Fs41566-026-01891-6/MediaObjects/41566_2026_1891_MOESM1_ESM.pdf}{publisher PDF}.
+\bibitem{Source} C. Yao et al., Source Data for
+Optical Convolutional Spectrometer, University of Cambridge
+(2026).
+\href{https://doi.org/10.17863/CAM.126013}{Data record};
+\href{https://static-content.springer.com/esm/art\%3A10.1038\%2Fs41566-026-01891-6/MediaObjects/41566_2026_1891_MOESM6_ESM.xlsb}{Fig.~2 optical source}.
+\bibitem{Wuttig} A. Wuttig, Optimal transformations for optical
+multiplex measurements in the presence of photon noise,
+\emph{Applied Optics} \textbf{44}, 2710--2719 (2005).
+\href{https://doi.org/10.1364/AO.44.002710}{DOI}.
+\bibitem{Peters} M. R. A. Peters et al., Integrated photonic
+spectrometers: a critical review,
+\emph{Photonics Insights} \textbf{4}, R10 (2025).
+\href{https://doi.org/10.3788/PI.2025.R10}{DOI}.
+\bibitem{Robust} W. Ma, R. Pestourie, Z. Lin and S. G. Johnson,
+Inverse design for robust inference in integrated computational
+spectrometry, \emph{Nanophotonics} \textbf{15}, e70054 (2026).
+\href{https://doi.org/10.1002/nap2.70054}{DOI}.
+\bibitem{Yao23} C. Yao et al., Integrated reconstructive
+spectrometer with programmable photonic circuits,
+\emph{Nature Communications} \textbf{14}, 6376 (2023).
+\href{https://doi.org/10.1038/s41467-023-42197-3}{DOI}.
+\bibitem{Kita} D. M. Kita et al., High-performance and scalable
+on-chip digital Fourier transform spectroscopy,
+\emph{Nature Communications} \textbf{9}, 4405 (2018).
+\href{https://doi.org/10.1038/s41467-018-06773-2}{DOI}.
+\bibitem{Du} J. Du et al., High-resolution on-chip Fourier
+transform spectrometer based on cascaded optical switches,
+\emph{Optics Letters} \textbf{47}, 218--221 (2022).
+\href{https://doi.org/10.1364/OL.437867}{DOI}.
+\end{thebibliography}
+\end{document}

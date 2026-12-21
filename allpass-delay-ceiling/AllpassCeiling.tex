@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Pole decay and the analog all-pass delay ceiling},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{\vspace{-1.2em}Pole decay and the analog all-pass delay ceiling}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle\vspace{-1.5em}
+\begin{abstract}
+For a real, causal all-pass transfer function of fixed order, we quantify the cost of keeping every pole a prescribed distance from the imaginary axis when approximating a pure delay. Near the known unconstrained delay--bandwidth ceiling we prove a sharp joint phase-error expansion as the distance to the ceiling and the pole-decay floor both tend to zero. The optimal pole widths cross from a quadratic collapse to the imposed floor. We give the harmonic-number coefficient of the resulting ceiling loss and its order-\(3/2\) correction, caused by an inward shift of conjugate pairs. With no floor, the best uniform phase approximation develops arbitrarily large group-delay peaks. The proof uses endpoint phase loss and a local two-sided arctangent estimate, rather than assuming that a constrained minimizer equioscillates.
+\end{abstract}
+
+\section{Phase approximation by real all-pass transfers}
+Let \(B>0\) be the one-sided angular-frequency edge of a band \([-B,B]\) and \(T>0\) the desired delay. With \(x=\Omega/B\) and \(\omega=BT\), the target is \(e^{-i\omega x}\) on \([-1,1]\). An order-\(m\) real rational all-pass transfer \(R\), with poles in the open left half-plane and normalized by \(R(0)=1\), has the factorization
+\begin{equation}\label{eq:R}
+ R(s)=\prod_{j=1}^m\frac{a_j-(s-i b_j)}{a_j+(s-i b_j)},
+ \qquad a_j>0,\qquad
+ \{(a_j,b_j)\}_j=\{(a_j,-b_j)\}_j .
+\end{equation}
+Here \(s\) is the normalized Laplace variable, \(-a_j+i b_j\) are the poles, and order means degree after cancellation. Indeed, real coefficients and unit modulus on the imaginary axis give \(R(s)R(-s)=1\) as a rational identity. Conjugate pairing, reflection of poles to zeros, and the normalization at zero give \eqref{eq:R}. A real all-pass transfer with \(R(0)=-1\) already has maximum complex error \(2\) at zero. We include \(m=0\), the constant \(R=1\).
+
+Define the odd continuous phase lift and its error by
+\[
+ R(ix)=e^{-ig(x)},\quad
+ g(x)=\sum_{j=1}^m 2\arctan((x-b_j)/a_j),\qquad e(x)=g(x)-\omega x .
+\]
+The arctangents are principal; symmetry makes \(g(0)=0\). Fix \(n\ge 1\) and a normalized pole-decay floor \(\gamma\ge 0\). Let \(\mathcal A_{n,\gamma}\) contain the transfers in \eqref{eq:R} with \(m\le n\) and \(a_j\ge\gamma\). Define
+\begin{equation}\label{eq:def}
+ E_n(\omega,\gamma)=\inf_{R\in\mathcal A_{n,\gamma}}\norm{g-\omega x}_{L^\infty[-1,1]},
+ \qquad \eta_n(\omega,\gamma)=\pi-E_n(\omega,\gamma).
+\end{equation}
+Thus \(\eta_n\) is a signed margin below \(\pi\) of the uniform phase error, not a bound on its derivative. Since \(e\) is continuous with \(e(0)=0\), its range contains every value between zero and an extremum. The least uniform complex-response error over the same class (or also allowing \(R(0)=-1\)) is therefore
+\begin{equation}\label{eq:chord}
+ \mathcal E_n(\omega,\gamma)=2\cos\!\left(\frac{(\eta_n(\omega,\gamma))_+}{2}\right),
+ \qquad v_+=\max(v,0).
+\end{equation}
+For \(\eta_n\le0\) the error is exactly \(2\): the signed phase objective distinguishes designs even when the complex norm has saturated.
+
+\paragraph{Prior work.}
+Gregorian and Temes~\cite{gt} treat the analog and digital all-pass linear-delay problem. Bult and Wallinga~\cite{bw} experimentally demonstrate continuous-time CMOS delay with cascaded all-pass sections, and Liu and Yariv~\cite{ly} use all-pass Bessel responses for reflecting optical resonators. Osuch and Stander~\cite{os} study minimax prescribed \emph{group delay}, a derivative objective distinct from \eqref{eq:def}. Chan et al.~\cite[Sect.~III-B]{ccp} explicitly impose a pole-radius stability constraint in digital minimax phase synthesis, using sufficient conditions in a numerical design. The present problem instead asks for sharp fixed-order asymptotics for an analog pole floor.
+
+For the unitary rational approximation problem itself, Jawecki and Singh~\cite[Prop.~4.5, Thm.~5.1, Cor.~6.3, Prop.~10.2]{js} give the exact unrestricted ceiling \((n+1)\pi\) for error below \(2\), the unique equioscillating optimizer below it, real symmetry and stability (their positive-exponential convention reflects the poles). They give the limiting equally spaced imaginary pole locations and the paired extrema~\cite[Props.~9.4--9.5]{js}. Their equally spaced, equal-width comparison construction already certifies subcritical approximation~\cite[Prop.~4.4 and App.~B]{js}; the bound on each optimally pinching pole width in \cite[Eq.~(B.39)]{js} is linear in the gap to the ceiling. Jawecki~\cite[Sect.~3]{j} studies numerical frequency/error calibration and a small-\(\omega\) expansion. Here we quantify the optimal width and phase error at the opposite endpoint and allow a nonzero floor, without using the unconstrained equioscillation characterization.
+
+\section{The joint edge law}
+Set
+\[
+ W=(n+1)\pi,\quad \delta=W-\omega,\quad
+ \beta_j=\frac{2j-n-1}{n+1},\quad
+ C_n=(n+1)\sum_{j=1}^n\frac1j,\quad
+ A=\max\{\gamma,\delta^2/(8W)\}.
+\]
+The order \(n\) is fixed in all limits.
+
+\begin{theorem}\label{thm:main}
+As \((\delta,\gamma)\to(0,0)\) with \(\delta,\gamma\ge0\), not both zero,
+\begin{equation}\label{eq:main}
+ \eta_n(W-\delta,\gamma)=\delta-C_n A+O_n(A^{3/2}).
+\end{equation}
+For any family of filters with phase errors within \(o(A)\) of the infimum, the orders are eventually \(n\), and after sorting by pole centers,
+\begin{equation}\label{eq:rigid}
+ b_j=\beta_j+O_n(\sqrt A),\qquad a_j=A+o(A).
+\end{equation}
+The width conclusion applies even when \(\mathcal E_n=2\), provided near-optimality is measured in the phase objective.
+\end{theorem}
+
+\begin{proof}
+We first construct a comparison filter with
+\begin{equation}\label{eq:trial}
+ a_1=\cdots=a_n=a=\max\{\gamma,\delta^2(1+K\delta)/(8W)\},
+ \qquad b_j=\frac{(2j-n-1)\pi}{\omega},
+\end{equation}
+where \(K>0\) will be fixed depending only on \(n\). The centers converge to distinct interior points \(\beta_j\). In disjoint fixed-radius collars \(x=b_j+y\), \(|y|\le r\), the other arctangent terms differ from their limiting signs by \(O_n(a)\), so
+\[
+ e(b_j+y)=2\arctan(y/a)-\omega y+O_n(a).
+\]
+Choose \(r\) small enough that \(\omega r<\pi/4\) near \(W\). The odd local function here has maximum modulus
+\(\pi-\sqrt{8\omega a}+O_n(a^{3/2})\). Indeed, on \(y\ge0\) its sole critical maximum occurs at \(y=\sqrt{2a/\omega-a^2}\) for small \(a\). Evaluating there using
+\(\arctan(y/a)=\pi/2-\arctan(a/y)\) gives the displayed expansion; any negative value in this half-collar is no smaller than \(-\omega r\). The collar margin is therefore at least \(\sqrt{8\omega a}-C a\) for a fixed \(C\). This quantity increases with \(a\) for all small \(a>0\), uniformly in \(\omega\) near \(W\). At \(a=\delta^2(1+K\delta)/(8W)\) its expansion is
+\[
+ \delta+\left(\frac{K-1/W}{2}-\frac{C}{8W}\right)\delta^2+O_n(\delta^3).
+\]
+For fixed sufficiently large \(K\) the collar margin is at least \(\delta\); this also holds when \(\delta=0\).
+
+On each interior gap between collars, the limiting staircase phase minus \(Wx\) stays uniformly strictly inside \((-\pi,\pi)\); the same remains true with a fixed margin for small parameters. On the two outer gaps \(e'=g'-\omega<0\) since every arctangent derivative there is \(O_n(a)\). By oddness and the collar bound, it remains to evaluate the endpoint. Define for any degree-\(n\) filter the nonnegative endpoint loss \(D=n\pi-g(1)\). For the comparison filter,
+\begin{align}
+ D&=2\sum_{j=1}^n\arctan\!\left(\frac{a}{1-b_j}\right)
+    =C_n a+O_n(a\delta+a^3), \label{eq:endtrial}\\
+ -e(1)&=\pi-\delta+D,\nonumber
+\end{align}
+because \(2\sum_j(1-\beta_j)^{-1}=C_n\). Thus the endpoint bounds the phase modulus in every collar and gap. Since \(a=A+O_n(\delta^3)\) and \(\delta=O_n(\sqrt A)\), this proves
+\(\eta_n\ge\delta-C_n A-O_n(A^{3/2})\).
+
+For the reverse bound, take a family within \(o(A)\) of the infimum; for the value estimate we choose errors within \(o(A^{3/2})\). Write \(\eta=\pi-\norm{e}_\infty\). The comparison gives \(\eta\ge\delta-O_n(A)\). A smaller order \(m<n\) has \(g(1)\le m\pi\), hence \(\norm e_\infty\ge\omega-m\pi\ge2\pi-\delta\), impossible here. Consequently \(m=n\) eventually, and the endpoint gives
+\begin{equation}\label{eq:Du}
+ 0\le D=n\pi-g(1)\le\delta-\eta=O_n(A).
+\end{equation}
+The terms \(\pi-2\arctan((1-b_j)/a_j)\) in \(D\) are positive. Each is small, hence \(b_j<1\), and symmetry gives \(b_j>-1\). Because \(1-b_j\le2\), their smallness also gives \(a_j=O_n(A)\).
+
+Pass along a subsequence on which the sorted centers have limits in \([-1,1]\). At any point other than a limiting center, the lifted phase tends to a staircase with jumps of size \(2\pi\) times the multiplicity; its error from \(Wx\) stays in \([-\pi,\pi]\). If \(r_+\ge1\) centers limit to \(1\), the error approaching \(1\) from below would limit to \(n\pi-2r_+\pi-W<-\pi\). The symmetric argument excludes \(-1\). A repeated interior limit would jump by more than \(2\pi\), also impossible. At each simple jump the left and right limiting errors must be \(-\pi\) and \(+\pi\), fixing the \(j\)th location to \(\beta_j\). This proves convergence along all joint sequences and hence uniform separation and interiority for small parameters.
+
+To control width, set \(h_j=\sqrt{2a_j/\omega}\) and evaluate \(e\) at \(b_j\pm h_j\); both points lie inside the band. All other phase terms are increasing, so
+\[
+ \norm e_\infty\ge\frac{e(b_j+h_j)-e(b_j-h_j)}2
+     \ge2\arctan(h_j/a_j)-\omega h_j.
+\]
+Using \(\arctan(a_j/h_j)\le a_j/h_j\) gives the exact bound
+\begin{equation}\label{eq:local}
+ \eta\le\sqrt{8\omega a_j}.
+\end{equation}
+When \(A=\delta^2/(8W)\), \(\eta\ge\delta-O_n(A)>0\) for small \(\delta>0\), so \(a_j\ge A-O_n(A^{3/2})\). When \(A=\gamma\) the floor itself gives that bound.
+
+For the location estimate, set \(L_j=(2j-n-1)\pi\). At those same two points the other phase terms sum to \(L_j+O_n(A)\) by separation. The own term minus \(\omega(x-b_j)\) is
+\(\pm(\pi-\sqrt{8\omega a_j}+O_n(a_j^{3/2}))\) at the right and left points, respectively. Comparing the right value with \(\pi-\eta\) and the left with \(-\pi+\eta\) yields
+\begin{equation}\label{eq:pin}
+ |L_j-\omega b_j|\le\sqrt{8\omega a_j}-\eta+O_n(A).
+\end{equation}
+Since \(\eta\ge\delta-O_n(A)\), we obtain \(|b_j-\beta_j|=O_n(\sqrt A)\). Now
+\[
+ D=2\sum_j\frac{a_j}{1-\beta_j}+O_n(A^{3/2})
+       \ \ge\ C_n A-O_n(A^{3/2}).
+\]
+Combined with \eqref{eq:Du} this proves the reverse bound in \eqref{eq:main}. For phase error within \(o(A)\) of optimal, \(D\le C_n A+o(A)\); the termwise width lower bounds and positive endpoint weights force \(a_j=A+o(A)\) for all \(j\).
+\end{proof}
+
+For sufficiently small nonzero pairs \((\delta,\gamma)\), the phase infimum at \(\omega=W-\delta\) is attained. A minimizing sequence eventually has a fixed number of separated interior centers and bounded widths, by the uniform bounds of the proof. If \(\gamma>0\) the widths are bounded away from zero. If \(\gamma=0<\delta\), the comparison gives positive margin for that fixed \(\delta\), so \eqref{eq:local} gives a positive width lower bound. Compactness and continuity give a minimizer. The expansion does not assert uniqueness under the floor.
+
+\section{Inward pole shift at the floor-limited ceiling}
+For \(0\le b<1\) put \(P(b)=4/(1-b^2)\), and define
+\begin{equation}\label{eq:K}
+ K_n=2\sqrt{2/W}\sum_{\beta_j>0}P'(\beta_j)
+     =2\sqrt{2/W}\sum_{\beta_j>0}\frac{8\beta_j}{(1-\beta_j^2)^2}.
+\end{equation}
+In particular \(K_1=0\), while \(K_n>0\) for \(n\ge2\).
+
+\begin{theorem}\label{thm:second}
+For each fixed \(M_0>0\), uniformly for \(0\le\delta\le M_0\gamma\) as \(\gamma\downarrow0\),
+\begin{equation}\label{eq:second}
+ \eta_n(W-\delta,\gamma)=\delta-C_n\gamma+K_n\gamma^{3/2}
+                           +O_{n,M_0}(\gamma^2).
+\end{equation}
+For phase errors within \(O(\gamma^2)\) of the infimum in this regime, every width is \(\gamma+O(\gamma^2)\). Each positive center is
+\(b_j=\beta_j-2\sqrt{2\gamma/W}+O(\gamma)\), with negative centers reflected and, for odd \(n\), the center pole at zero.
+\end{theorem}
+
+\begin{proof}
+Here \(A=\gamma\) for small \(\gamma>0\). Choose a near-minimizer within \(O(\gamma^2)\); by the joint result \(\eta=O(\gamma)\), every \(a_j=O(\gamma)\), and the centers are separated. Write \(S=2\sqrt{2/W}\). Equation \eqref{eq:pin} implies, for every positive center,
+\begin{equation}\label{eq:bright}
+ b_j\ge \beta_j-S\sqrt{a_j}-O_{n,M_0}(\gamma),
+\end{equation}
+using \(\omega=W+O(\gamma)\). A conjugate pair of width \(a_j\) contributes \(P(b_j)a_j+O_n(a_j^3)\) to \(D\); if present, the real pole at zero contributes \(2a_j+O(a_j^3)\). Since \(P\) increases on the positive half-axis, \eqref{eq:bright} gives the lower pair contribution
+\[
+  P(\beta_j)a_j-S P'(\beta_j)a_j^{3/2}-O_{n,M_0}(\gamma^2).
+\]
+The expression before the remainder increases with \(a_j=O(\gamma)\), with derivative bounded away from zero. Its minimum occurs at \(\gamma\). Summing gives \(D\ge C_n\gamma-K_n\gamma^{3/2}-O_{n,M_0}(\gamma^2)\) and thus the upper bound on \(\eta\).
+
+For a matching design put every \(a_j=\gamma\), and for each positive limiting center set
+\begin{equation}\label{eq:shift}
+ b_j=L_j/\omega-2\sqrt{2\gamma/\omega}+K\gamma ,
+\end{equation}
+with the others determined by symmetry and a center at zero when \(n\) is odd. For fixed \(K\) and small \(\gamma\), the centers remain in order. In the positive center's collar,
+\[
+ e(b_j+y)=L_j-\omega b_j+2\arctan(y/\gamma)-\omega y+O_n(\gamma).
+\]
+Now \(L_j-\omega b_j=\sqrt{8\omega\gamma}-K\omega\gamma>0\), so the absolute error in the collar is at most \(\pi-K\omega\gamma+O_n(\gamma)\) by the same local maximum calculation. The error constant is uniform for all these separated centers. The negative centers follow by oddness and the possible center zero has slack of order \(\sqrt\gamma\). Choose \(K\) large enough that these collar margins exceed \(M_0\gamma\); the gaps are handled as in \eqref{eq:trial}. The endpoints determine the norm. Taylor expansion of the pair contribution gives \(D=C_n\gamma-K_n\gamma^{3/2}+O_{n,M_0}(\gamma^2)\), proving the other bound in \eqref{eq:second}.
+
+For rigidity, use as \(b_{j,\min}\) the lower bound on \(b_j\) in \eqref{eq:bright}, with a fixed sufficiently large constant in the \(O(\gamma)\) term. On small fixed neighborhoods of positive \(\beta_j\), \(P'\) is bounded below by a positive constant. The lower bound for each pair contribution can thus retain an extra positive multiple of \((a_j-\gamma)+\gamma(b_j-b_{j,\min})\), by monotonicity in the width and the mean value theorem in the center. The possible zero-center contribution retains a positive multiple of \(a_j-\gamma\). The endpoint upper bound \(D\le\delta-\eta\) and \eqref{eq:second} show that the total of these nonnegative extras is \(O(\gamma^2)\). This yields both claims.
+\end{proof}
+
+\section{Ceiling and group delay}
+For \(\gamma\ge0\) let \(W_n(\gamma)=\sup\{\omega>0:\mathcal E_n(\omega,\gamma)<2\}\).
+The dilation in \cite[proof of Prop.~4.5]{js} also proves that \(E_n\) is nondecreasing in \(\omega\): if \(\omega_1\le\omega_2\), precompose a phase at \(\omega_2\) by \(x\mapsto(\omega_1/\omega_2)x\), which widens the poles in the normalized coordinates and preserves the floor. The error is restricted to a subinterval. Also \(E_n\) is \(1\)-Lipschitz in \(\omega\) by the triangle inequality. Thus the positive-margin range is an interval, nonempty using \(R=1\), and bounded by \(W\) since \(g(1)\le n\pi\). The comparison shows \(W_n(0)=W\). When \(\gamma>0\) is small, evaluating \eqref{eq:main} at \(\delta=(C_n\pm\epsilon)\gamma\) traps the cutoff in the regime \(\delta=O(\gamma)\). Its margin is zero by continuity, so \eqref{eq:second} gives
+\begin{equation}\label{eq:ceiling}
+ W_n(\gamma)=W-C_n\gamma+K_n\gamma^{3/2}+O_n(\gamma^2).
+\end{equation}
+This is the boundary at which the complex error reaches \(2\), not a small-distortion bandwidth specification.
+
+For order one the cutoff checks directly: every nonconstant real candidate has \(b_1=0\). The endpoint forces \(\omega<\pi+2\arctan(1/a_1)\) for error below \(2\). At \(a_1=\gamma>0\) this is also sufficient, since \(2\arctan(x/\gamma)-\omega x\) is concave on \([0,1]\), starts at zero and is strictly below \(\pi\). Thus \(W_1(\gamma)=2\pi-2\arctan\gamma\), consistent with \(C_1=2\) and \(K_1=0\).
+
+The physical pole decay rates are \(Ba_j\) in inverse seconds and their detuning angular frequencies are \(Bb_j\). The phase derivative is a sum of Lorentzians:
+\begin{equation}\label{eq:group}
+ g'(x)=\sum_j\frac{2a_j}{a_j^2+(x-b_j)^2},\qquad
+ \tau_g(Bx)=\frac{g'(x)}B .
+\end{equation}
+For families as in \eqref{eq:rigid}, the separated centers and widths imply \(A\,g'(b_j+Ay)\to 2/(1+y^2)\) uniformly for \(y\) in compact intervals. Hence
+\(\max_{|\Omega|\le B}\tau_g(\Omega)\sim 2/(B A)\): within each collar the other terms are \(O_n(A)\), and off the collars every term is \(O_n(A)\). With no floor this peak is asymptotic to \(16W/(B\delta^2)\). Also \eqref{eq:main}--\eqref{eq:chord} give \(2-\mathcal E_n(W-\delta,0)\sim\delta^2/4\); the complex error is still large in this regime. The uniform complex error equals the induced \(L^2\) norm of the difference from the ideal delay on bandlimited inputs, by the Fourier multiplier formula and continuity. It is not a group-delay ripple bound. A pole floor constrains modal decay rates, not component sensitivity, settling to a tolerance, or internal stability margins of a realization. These theorems concern finite rational all-pass transfers, not distributed delay lines or a fabricated circuit.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{7}
+\small\setlength{\itemsep}{3pt}\raggedright
+\bibitem{gt} R. Gregorian and G. C. Temes, Design techniques for digital and analog all-pass circuits, \emph{IEEE Trans. Circuits Syst.} 25 (1978), 981--988. \href{https://doi.org/10.1109/TCS.1978.1084422}{doi:10.1109/TCS.1978.1084422}.
+\bibitem{bw} K. Bult and H. Wallinga, A CMOS analog continuous-time delay line with adaptive delay-time control, \emph{IEEE J. Solid-State Circuits} 23 (1988), 759--766. \href{https://doi.org/10.1109/4.316}{doi:10.1109/4.316}.
+\bibitem{ly} H.-C. Liu and A. Yariv, \textquotedblleft Ideal\textquotedblright{} optical delay lines based on tailored-coupling and reflecting, coupled-resonator optical waveguides, \emph{Opt. Lett.} 37 (2012), 1964--1966. \href{https://doi.org/10.1364/OL.37.001964}{doi:10.1364/OL.37.001964}.
+\bibitem{os} P. J. Osuch and T. Stander, A geometric approach to group delay network synthesis, \emph{Radioengineering} 25 (2016), 351--364. \href{https://doi.org/10.13164/re.2016.0351}{doi:10.13164/re.2016.0351}.
+\bibitem{ccp} S. C. Chan, H. H. Chen, and C. K. S. Pun, The design of digital all-pass filters using second-order cone programming (SOCP), \emph{IEEE Trans. Circuits Syst. II} 52 (2005), 66--70. \href{https://doi.org/10.1109/TCSII.2004.840285}{doi:10.1109/TCSII.2004.840285}.
+\bibitem{js} T. Jawecki and P. Singh, Unitary rational best approximations to the exponential function, arXiv:2312.13809 (2023). \href{https://arxiv.org/abs/2312.13809}{arXiv:2312.13809}.
+\bibitem{j} T. Jawecki, Computing the unitary best approximant to the exponential function, arXiv:2504.10062 (2025). \href{https://arxiv.org/abs/2504.10062}{arXiv:2504.10062}.
+\end{thebibliography}
+\end{document}
+

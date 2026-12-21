@@ -7,7 +7,9 @@ Georgia Institute of Technology
 
 ## IEEE review files
 
-[Cover letter (PDF)](CoverLetter.pdf) · [Letter source](CoverLetter.tex) · [Independent checks](verify.py)
+[Cover letter (PDF)](CoverLetter.pdf) · [Letter source](CoverLetter.tex) · [Supplement.zip](Supplement.zip) · [Independent checks](verify.py)
+
+The supplementary archive contains the Python checker, the matching manuscript source, all ten Lean modules, the pinned configuration, a reproduction guide and file checksums. For IEEE review, attach `Supplement.zip` as supplementary material at the same time as the manuscript. Extract it before running the checks in its `README.txt`.
 
 The single-column review manuscript includes both vector figures, the replacement table and the bibliography in one source file. Compile each source twice with pdfLaTeX using IEEEtran and TikZ. For a private copy, fill the empty `\AuthorEmail` definition near the top of `OddCycles.tex`. Leaving it empty suppresses the email field. Keep any private address out of Git history.
 

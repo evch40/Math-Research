@@ -22,11 +22,11 @@ Dear Editor-in-Chief,
 
 Please consider my manuscript \emph{When Does Sperner Capacity Exceed Two?} for publication in \emph{IEEE Transactions on Information Theory} in the area of Shannon theory and zero-error information theory.
 
-A single directed edge supports a binary ordered code. This paper determines when a finite loopless digraph supports a strictly higher rate. The answer is the presence of an alternating odd cycle. The new step is a construction that beats the binary count for every such cycle, resolving the question raised by Csonka and Simonyi in their 2024 \emph{Transactions} paper on the Mycielski construction (doi: \href{https://doi.org/10.1109/TIT.2024.3394775}{10.1109/TIT.2024.3394775}).
+This manuscript resolves a question that Csonka and Simonyi left open in their 2024 paper in \emph{IEEE Transactions on Information Theory} (\href{https://doi.org/10.1109/TIT.2024.3394775}{doi: 10.1109/TIT.2024.3394775}). Does the alternating orientation of an odd cycle of length at least nine have Sperner capacity greater than two? The construction proves that it does for every such length. For the nine-cycle it gives 257 words in eight coordinates, exceeding the binary count of 256.
 
-The proof gives a uniform substitution extending codes to longer cycles. A separate construction yields 257 words in eight coordinates for the alternating nine-cycle. Combining the coding result with earlier work on directed local coloring gives a linear-time test that returns a cycle or a coloring certificate. The manuscript contains the mathematical arguments and links to the Lean formalization and finite checks.
+The result extends beyond cycles. Combined with known directed coloring and homomorphism results, the construction shows that a finite loopless digraph has capacity greater than two exactly when it contains an alternating odd cycle. A linear-time algorithm returns either a cycle or a coloring certifying the upper bound. The supplementary archive includes the Lean proofs, a Python checker, and reproduction instructions.
 
-The \href{https://github.com/EVCH40/Math-Research/tree/main/alternating-cycles}{manuscript and proof files} are public on GitHub. Reference [6] identifies my earlier research note on a fourteen-coordinate construction for the nine-cycle. The present paper gives a shorter construction, treats all odd lengths, and establishes the threshold for arbitrary finite loopless digraphs. The acknowledgment describes the use of AI tools.
+The \href{https://github.com/EVCH40/Math-Research/tree/main/alternating-cycles}{manuscript and proof files} are public on GitHub. Reference [6] identifies my earlier research note on a fourteen-coordinate construction for the nine-cycle. The acknowledgment describes the use of AI tools.
 
 \textbf{Review declarations}\\[3pt]
 Posted on arXiv: \textbf{No.}\\

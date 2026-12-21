@@ -18,7 +18,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A single arc in a directed graph guarantees a Sperner capacity of at least two in the nonlogarithmic convention. We characterize the graphs for which a code can exceed this binary benchmark. A finite loopless directed graph has capacity greater than two if and only if it contains an odd cycle oriented so that exactly one vertex has both an incoming and an outgoing cycle edge. The key step is a construction for alternating odd cycles of arbitrary length. We encode all binary patterns by words on a path, so that each word contains an endpoint of the path. This allows one additional word to point to the entire code. Replacing each letter by one of four triples extends the construction to a cycle two vertices longer. A separate initial construction gives 257 words in eight coordinates for the alternating nine-cycle. The characterization yields a linear-time algorithm that returns either an alternating odd cycle or a coloring certifying the upper bound of two.
+An odd cycle is alternating if exactly one vertex has both an incoming and an outgoing cycle edge. We prove that every alternating odd cycle has Sperner capacity strictly greater than two in the nonlogarithmic convention, resolving the open question for cycles of length nine and above. It follows that a finite loopless directed graph has capacity greater than two if and only if it contains an alternating odd cycle. The construction represents every binary pattern by a word that uses at least one endpoint of a path. An additional word can then point to every word in the code. Replacing each letter by one of four triples extends the construction to a cycle two vertices longer. A separate construction gives 257 words in eight coordinates for the alternating nine-cycle, one more than the 256 words obtained from a single arc. A linear-time algorithm returns either an alternating odd cycle or a coloring certifying the upper bound of two.
 \end{abstract}
 \begin{IEEEkeywords}
 Sperner capacity, zero-error information theory, digraphs, graph homomorphisms.
@@ -71,7 +71,7 @@ Here $1$ is the defect and $D_1$ is a transitive triangle. Figure~\ref{pent} ill
 \caption{An ordered code for $D_2$. Read the shaded word first, then the four boxed words from left to right. Each boxed word contains a $1$ or a $4$, so $00$ points to it. The bottom row records even letters as ones.}\label{pent}
 \end{figure}
 
-Bohman and Holzman~\cite{BH} proved a strict gain for every undirected odd cycle in the OR convention, equivalently for the Shannon capacity of its complement. That result allows either direction in each distinguishing coordinate. For a fixed orientation, K\"orner, Pilotto, and \mbox{Simonyi}~\cite{KPS} showed that every nonalternating orientation has capacity two. They discussed the gains at lengths five and seven and the obstruction to extending their construction to nine. Csonka and \mbox{Simonyi}~\cite{CS} asked whether the capacity of $D_r$, their generalized Mycielskian $M_r(T_2)$, can exceed two for $r\ge4$.
+Bohman and Holzman~\cite{BH} proved a strict gain for every undirected odd cycle in the OR convention, equivalently for the Shannon capacity of its complement. That result allows either direction in each distinguishing coordinate. For a fixed orientation, K\"orner, Pilotto, and \mbox{Simonyi}~\cite{KPS} showed that every nonalternating orientation has capacity two. They discussed the gains at lengths five and seven and the obstruction to extending their construction to nine. In 2024, Csonka and \mbox{Simonyi}~\cite{CS} asked whether the capacity of $D_r$, their generalized Mycielskian $M_r(T_2)$, can exceed two for $r\ge4$.
 
 \begin{theorem}\label{decision}
 For a digraph $D$ the following conditions are equivalent.
@@ -84,7 +84,7 @@ For a digraph $D$ the following conditions are equivalent.
 Given adjacency lists, one can return either such a cycle or a coloring of directed local count at most two in $O(|V|+|E|)$ time. In the latter case the capacity is two if there is an arc and one otherwise.
 \end{theorem}
 
-Simonyi and Tardos~\cite[Prop.~14 and its proof]{ST} established the graph-theoretic equivalences in Theorem~\ref{decision}. The implication from condition 1 to condition 4 follows from the directed local coloring bound of~\cite{KPS}. The remaining implication, from condition 3 to condition 1, follows by transferring the codes in the next theorem along the map in condition 3.
+The new result is the capacity characterization in Theorem~\ref{decision}. Simonyi and Tardos~\cite[Prop.~14 and its proof]{ST} established the equivalence of conditions 2--4. The directed local coloring bound of~\cite{KPS} gives $1\Rightarrow4$. We prove the missing implication $3\Rightarrow1$ by constructing an ordered code larger than the binary count on every $D_r$. The map in condition 3 then carries this code into $D$.
 
 \begin{theorem}\label{main}
 Set $d_1=1$, $d_2=2$, $d_3=6$, and $d_r=8\cdot3^{r-4}$ for $r\ge4$. Then
@@ -162,7 +162,7 @@ Then $D_s$ has a complete code of length $kd$.
 For each word $a_1\ldots a_d$ of $P$ in order, list all concatenations from $S_{a_1}\times\cdots\times S_{a_d}$ in lexicographic order of the row indices. Within a product the first differing block supplies a forward arc. Between products any old forward arc works for all replacements by condition 1. Condition 2 preserves a mark in each word. There are $2^d(2^{k-1})^d=2^{kd}$ rows, and the forward arcs ensure they are distinct.
 \end{proof}
 
-The exponent $k-1$ is forced if each list has the same size and the expansion is to fill the larger binary cube. With $k=3$ we can split the eight masks into two groups of four by Hamming weight.
+Why use triples? If each replacement list has size $L$, filling the larger binary cube requires $2^d L^d=2^{kd}$, hence $L=2^{k-1}$. For $k=3$, assign the four masks of weight at most one to each odd source letter and the four masks of weight at least two to each even target letter. For any such pair of masks, the target has a one where the source has a zero. This gives the required odd-to-even direction in at least one coordinate. For example, $100$ and $110$ force the second coordinate. The remaining task is to choose actual path letters that differ by one in a suitable coordinate for every required pair, while preserving the order within each list and the endpoint marks. Lemma~\ref{triple} gives these choices.
 
 \subsection{Extending a cycle by two vertices}
 \begin{lemma}\label{triple}
@@ -250,18 +250,18 @@ Replace each row $axyz$ by the sixteen words $wxyz$ in the order of $w\in S_a$. 
 For $r>4$ apply Lemma~\ref{triple} to the complete positive code $r-4$ times before prepending the zero word. The resulting length is $8\cdot3^{r-4}$, and~\eqref{cap} gives~\eqref{gain}.
 \end{proof}
 \section{Verification and conclusions}\label{finish}
-The repository includes a standalone Python script, \href{https://github.com/evch40/Math-Research/blob/main/alternating-cycles/verify.py}{\texttt{verify.py}}, that reads the table and mixed list from the manuscript source. It checks all $32{,}896$ forward pairs of the resulting code and compares the cycle algorithm with direct enumeration on every labeled loopless digraph of orders one through five.
+The supplementary file \texttt{Supplement.zip} contains the ten Lean modules, pinned build configuration, manuscript source, Python checker, and reproduction instructions. The checker reads Table~\ref{lists} and the mixed list directly from the source. It tests all $32{,}896$ forward pairs in the expanded code and compares the algorithm of Section~\ref{graphs} with direct cycle enumeration on all $1{,}052{,}741$ labeled loopless digraphs of orders one through five.
 
-The public proof archive~\cite{code} formalizes the arc relation, the ordered-code construction and the passage to real capacity in Lean. In particular, \texttt{FourGrowth} verifies the length-three recursion, and \texttt{Ten} and \texttt{EightPositive} verify the finite lists, their expansion and the strict decimal bound. The formalization in \texttt{Digraph} and \texttt{Decision} uses reachability by common-predecessor steps, equivalently connectivity between target copies in $B$. It establishes the equivalences of the capacity condition with the component obstruction and the existence of a homomorphism. The extraction of a simple cycle, the running-time analysis, the coloring interpretation and the comparison with bidirectional codes are proved here on paper.
+The Lean proofs~\cite{code} verify the capacity bounds. The modules \texttt{FourGrowth}, \texttt{Ten} and \texttt{EightPositive} verify the recursion, finite lists, expansion and decimal inequality. The modules \texttt{Digraph} and \texttt{Decision} prove the threshold using homomorphisms and paths of common predecessors. These paths correspond to connectivity between target copies in $B$. The simple-cycle extraction, running time, coloring interpretation and equivalence with bidirectional codes are proved on paper.
 
-For every odd cycle the alternating orientation is consequently the unique maximizer of Sperner capacity up to isomorphism. For a general digraph the two certificates have different uses. A coloring bounds every block length at once. A cycle of length $2r+1$ gives an explicit witness at block length $d_r$, even if the graph contains many additional arcs. The linear-time bound applies to finding the certificate, not to listing all the words it specifies.
+Thus the alternating orientation uniquely maximizes Sperner capacity among orientations of an odd cycle, up to isomorphism. For general digraphs a coloring bounds all block lengths at once, whereas a cycle of length $2r+1$ gives a code at length $d_r$. The linear-time bound covers finding the certificate, not listing the codewords.
 
-Two quantitative questions remain. What is the shortest length at which an alternating cycle beats the binary count? Does its capacity equal that of the corresponding undirected cycle in the OR convention, as suggested in~\cite{KPS}? The construction gives lower bounds without deciding either question in general.
+Two questions remain open in general. What is the shortest block length that beats the binary count? Does the alternating orientation attain the undirected capacity in the OR convention, as suggested in~\cite{KPS}?
 
 \section*{Acknowledgment}
 OpenAI ChatGPT (GPT-6.3 Astra) assisted in developing the constructions, proofs, and Lean formalization described in Sections II--V. OpenAI ChatGPT (Codex) drafted and revised the abstract and Sections I--V, including the cycle-extraction argument in Section II, and generated both figures and the accompanying finite-check code.
 
-\clearpage
+
 \begin{thebibliography}{9}
 \bibitem{CS}
 B. Csonka and G. Simonyi, ``Shannon capacity, Lov\'asz theta number and the Mycielski construction,'' \emph{IEEE Trans. Inf. Theory}, vol. 70, no. 11, pp. 7632--7646, Nov. 2024, doi: \href{https://doi.org/10.1109/TIT.2024.3394775}{10.1109/TIT.2024.3394775}. See also \href{https://arxiv.org/abs/2312.09224}{arXiv:2312.09224}, Sec.~4.2.
@@ -274,10 +274,10 @@ J. K\"orner, C. Pilotto, and G. Simonyi, ``Local chromatic number and Sperner ca
 \bibitem{ST}
 G. Simonyi and G. Tardos, ``On directed local chromatic number, shift graphs, and Borsuk-like graphs,'' \emph{J. Graph Theory}, vol. 66, no. 1, pp. 65--82, 2011, doi: \href{https://doi.org/10.1002/jgt.20494}{10.1002/jgt.20494}. Proposition numbering follows \href{https://arxiv.org/abs/0906.2897}{arXiv:0906.2897}.
 \bibitem{N}
-E. Choudhary, ``The alternating nine-cycle has Sperner capacity greater than two,'' research note, 2026. [Online]. Available: \href{https://github.com/evch40/Math-Research/blob/ac226b45f7b5d50ee3893842206aefd73bd291cc/sperner-nine/SpernerNine.pdf}{GitHub, Math-Research, sperner-nine, rev. ac226b4}.
+E. Choudhary, ``The alternating nine-cycle has Sperner capacity greater than two,'' research note, 2026. [Online]. Available:\newline{\fontsize{7.8}{9}\selectfont\href{https://github.com/evch40/Math-Research/blob/ac226b45f7b5d50ee3893842206aefd73bd291cc/sperner-nine/SpernerNine.pdf}{https://github.com/evch40/Math-Research/blob/ac226b45f7b5d50ee3893842206aefd73bd291cc/sperner-nine/SpernerNine.pdf}}.
 \bibitem{AS}
 N. Alm\'asi and G. Simonyi, ``Alternating odd cycles and orientations of Kneser-like graphs,'' 2025, \href{https://arxiv.org/abs/2508.18487}{arXiv:2508.18487}.
 \bibitem{code}
-E. Choudhary, ``Alternating odd cycles and Sperner capacity,'' Lean source, 2026. [Online]. Available: \href{https://github.com/evch40/Math-Research/tree/b599dca5b65385e1d50de620ac7a7f6c7b09af3e/alternating-cycles/Lean}{GitHub, Math-Research, alternating-cycles/Lean, rev. b599dca}.
+E. Choudhary, ``Alternating odd cycles and Sperner capacity,'' Lean and Python sources, 2026. [Online]. Available:\newline{\fontsize{7.8}{9}\selectfont\href{https://github.com/evch40/Math-Research/tree/a581e05208995e93067d4c1e10fc3e210412a282/alternating-cycles}{https://github.com/evch40/Math-Research/tree/a581e05208995e93067d4c1e10fc3e210412a282/alternating-cycles}}.
 \end{thebibliography}
 \end{document}

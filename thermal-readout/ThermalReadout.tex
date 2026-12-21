@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.81in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\NEP}{\operatorname{NEP}}
+\newcommand{\range}{\operatorname{range}}
+\newcommand{\capG}{\operatorname{cap}_{G}}
+\title{Two Temperature Readouts Suffice at the Thermal Fluctuation Limit}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a reciprocal linear heat network in equilibrium, two fixed nonnegative spatial readouts attain the full-field thermal-fluctuation limit for measuring absorbed power. With known absorption, the first weights temperature by the deposition profile and the second by heat capacity times the steady temperature response. With unknown deposition moving within a specified region, the readouts follow from a single Dirichlet solve, and the exact input noise is set by the region's effective conductance to the bath. The channel count matters quantitatively: on a separated \(n\)-mode family the best one fixed readout retains only about \(1/n\) of the full-field information somewhere in the band. If all thermometers are remote from a known source, the thermal-fluctuation noise-equivalent power grows as a power of frequency whose exponent is the shortest thermal-path distance. These statements concern spatial channels and intrinsic equilibrium noise, not the number of physical transducers or measured detector bandwidth.
+\end{abstract}
+
+\section{Model}
+Let \(\theta\) be the vector of small temperature deviations, \(C=\operatorname{diag}(c_i)>0\) in J/K, and \(G\) the reciprocal conductance matrix in W/K. Each off-diagonal entry is minus the nonnegative conductance of the corresponding link. Each row sum is the local bath conductance, and every connected component has a bath shunt. At common equilibrium temperature \(T_0\) use the classical small-signal model
+\begin{equation}
+ C\dot\theta+G\theta=p+\eta,\qquad
+ S_\eta(f)=\alpha G,\qquad \alpha=4k_{\rm B}T_0^2.
+ \label{eq:model}
+\end{equation}
+The spectrum is one-sided per Hz; \(\omega=2\pi f\). A link contributes equal and opposite stochastic powers at its endpoints. Summing the spectra \(\alpha g_{ij}(e_i-e_j)(e_i-e_j)\tr\) and \(\alpha g_i e_i e_i\tr\) over independent links and bath shunts gives \(\alpha G\), rather than independent nodal thermal noises. The model excludes an uncontrolled drifting bath, non-equilibrium gradients, and backaction or electrothermal feedback not represented by this \(C,G\). See \cite{Mather,Maasilta} for established multi-body and nonequilibrium bolometer noise theory.
+
+A static readout is one simultaneous real linear functional of the temperature field with a frequency-independent spatial weight. We allow complex spectral fusion of several outputs. Squared noise-equivalent power (\(\NEP^2\)) denotes one-sided input-referred noise for unit signal gain. The optimum minimizes noise among linear unbiased estimates of arbitrary Fourier amplitudes; the information interpretation is exact for the Gaussian location model. The measured quantity is absorbed, not incident power.
+
+\section{Exact full-field compression}
+\begin{theorem}[Source subspace]\label{thm:main}
+Let \(p=Bq\) for a real matrix \(B\) of full column rank and let the target be \(\ell\tr q\), with \(\ell\ne0\). Set
+\[
+ A_\omega=G+i\omega C,\quad K=B\tr G^{-1}B,\quad
+ v=G^{-1}BK^{-1}\ell .
+\]
+The full-field squared input noise is \(\alpha\,\ell\tr K^{-1}\ell\). Two fixed real readouts \(y_G=(Gv)\tr\theta\) and \(y_C=(Cv)\tr\theta\) attain it: use \(y_G+i\omega y_C\). At any nonzero frequency an ideal bank of static real readouts attains the full-field optimum if and only if its span contains both \(Gv\) and \(Cv\). To attain the full-field covariance for all components of \(q\) the exact minimum count is \(\operatorname{rank}[B,CG^{-1}B]\).
+\end{theorem}
+\begin{proof}
+Observing the full field at a fixed frequency is equivalent to observing \(A_\omega\theta=Bq+\eta\), since \(A_\omega\) is invertible. An estimator \(u^*(Bq+\eta)\) is unbiased if \(B\tr u=\ell\), and its noise is \(\alpha u^*Gu\). The unique minimizer is the stated real \(v\): any feasible difference \(u-v\) satisfies \(B\tr(u-v)=0\), and the energy cross term vanishes since \(Gv\in\range B\). This also gives the optimum noise. The unique row acting on \(\theta\) is \(v\tr A_\omega\). It belongs to the complexified real readout span exactly when both its real and imaginary coefficient vectors do. Taking the union over the component targets gives the stated rank. In the Gaussian location model the componentwise constrained quadratic gives the Cram\'er--Rao bound, attained by this linear estimate.
+\end{proof}
+For one normalized deposition profile \(b\ge0\), take \(p=bP\), \(\mathbf{1}\tr b=1\), and \(\kappa=b\tr G^{-1}b\). Then
+\begin{equation}
+ w_G=b/\kappa,\qquad w_C=CG^{-1}b/\kappa,\qquad
+ \NEP_\star^2=\alpha/\kappa .
+ \label{eq:known}
+\end{equation}
+Both masks are nonnegative because \(G^{-1}\) is entrywise nonnegative. For multiple known nonnegative deposition profiles, the spanning bank \([B,CG^{-1}B]\) is nonnegative and a basis can be chosen from its columns. One-channel equality for known \(b\) requires \(b,CG^{-1}b\) collinear, or equivalently that \(C^{-1/2}b\) lie in one eigenspace of \(C^{-1/2}GC^{-1/2}\).
+
+\begin{theorem}[Unknown deposition location]\label{thm:region}
+Suppose \(p\) is arbitrary on a nonempty set \(S\) and zero off \(S\). The spatial profile may change with time. For \(P=\mathbf{1}\tr p\), solve
+\begin{equation}
+ v_i=1\quad(i\in S),\qquad
+ (Gv)_i=0\quad(i\notin S).
+ \label{eq:dirichlet}
+\end{equation}
+The two masks \(Gv,Cv\) are nonnegative and attain
+\[
+ \NEP_{\star,S}^2=\alpha\,\capG(S),\qquad \capG(S)=v\tr Gv.
+\]
+If a thermal edge joins \(S\) to its complement, one fixed real mask cannot attain this limit at any nonzero frequency.
+\end{theorem}
+\begin{proof}
+Set \(B\) equal to the injection matrix on \(S\) and \(\ell=\mathbf{1}\). The constraint \(v|_S=1\) makes \(v\tr p=P\); minimizing \(v\tr Gv\) on that affine set gives \eqref{eq:dirichlet}. The discrete maximum principle gives \(0\le v_i\le1\); thus \(Gv\ge0\) on \(S\) and is zero off \(S\). A neighboring external node has \(v_i>0\) from its harmonic equation; consequently \(Cv\) has a positive entry where \(Gv\) vanishes. The two masks are not collinear.
+\end{proof}
+Here \(\capG(S)\) is an effective conductance (W/K) when \(S\) is held isothermal, not a heat capacity; the minimization is the classical electrical Dirichlet principle \cite{DoyleSnell}. Write \(b_{\rm eq}=Gv/\capG(S)\). For every unit-sum profile \(b\) on \(S\),
+\[
+ b\tr G^{-1}b=\frac1{\capG(S)}
+ +(b-b_{\rm eq})\tr G^{-1}(b-b_{\rm eq}) .
+\]
+Thus the unknown-location NEP matches the known-profile one only for \(b=b_{\rm eq}\). Expand the right side using \(v\tr b=1\). When \(S\) is all nodes, \(v=\mathbf 1\): the two readings are simply bath leakage and stored heat. The partial-region result instead chooses the extension off \(S\) that minimizes intrinsic noise.
+
+The distinction can be one of identifiability, not only noise. For one real mask \(w\), let \(h_i(s)=w\tr(G+sC)^{-1}e_i=n_i(s)/d(s)\) be its rational input transfers with common real denominator. If two transfers on \(S\) differ, take a smooth function \(g\) supported on a compact interior time interval and add \(\varepsilon n_j(\partial_t)g\) at \(i\) and \(-\varepsilon n_i(\partial_t)g\) at \(j\) to a common baseline strictly positive on the perturbation support. The scalar output is unchanged for the entire history, but total input changes by \(\varepsilon(n_j-n_i)(\partial_t)g\), nonzero for nonzero compactly supported \(g\). A sufficiently small perturbation makes both inputs nonnegative on their support. The same additive-noise observation law then cannot distinguish them. If \(S\) is the whole network, the transfers can all be identical for a nonzero real \(w\) only if \(G\mathbf{1}\) and \(C\mathbf{1}\) are proportional: the identity \(w\tr(G+sC)^{-1}=a(s)\mathbf{1}\tr\) forces \(w\) to be collinear with \(G\mathbf{1}+sC\mathbf{1}\) for all real \(s>0\). For smaller \(S\) a common transfer may exist without attaining the noise optimum. Neither result excludes a constrained signal model with known deposition dynamics.
+
+\section{One fixed readout can lose almost all the information}
+For a known source define \(K_C=G^{-1/2}CG^{-1/2}\), \(h=G^{-1/2}b\). Let \(h_j,x_j\) be the real coordinates of \(h,G^{-1/2}w\) in an orthonormal eigenbasis of \(K_C\) with eigenvalues \(\tau_j>0\), where \(w\) is the thermometer mask. Its full-field information fraction is
+\begin{equation}
+ {\cal E}_x(\omega)=
+ \frac{\big|\sum_j h_j x_j/(1+i\omega\tau_j)\big|^2}
+ {\big(\sum_j h_j^2\big)\big(\sum_j x_j^2/(1+\omega^2\tau_j^2)\big)}.
+ \label{eq:efficiency}
+\end{equation}
+This follows by congruence \(A_\omega=G^{1/2}(I+i\omega K_C)G^{1/2}\) in the signal and covariance. The fraction is relative Fisher information in the Gaussian model, equivalently the ratio of squared full-field NEP to squared one-channel NEP. The comparison assumes equal observation time on the same unperturbed network and ideal noiseless thermometry.
+
+\begin{theorem}[Separated modes]\label{thm:separated}
+Suppose \(\tau_{j+1}/\tau_j\ge R>1\) and every \(|h_j|\) is the same nonzero value. At the \(n\) test frequencies \(\omega_j=1/\tau_j\),
+\[
+ \frac1n\ \le\ \sup_{x\ne0}\min_j{\cal E}_x(\omega_j)
+ \ \le\ \min\!\left\{1,\frac{[1+2\sqrt{2}/(\sqrt R-1)]^2}{n}\right\}.
+\]
+The lower bound holds throughout the band, and the two masks of \eqref{eq:known} retain fraction one at every frequency.
+\end{theorem}
+\begin{proof}
+For arbitrary \(x\ne0\), choose \(j\) maximizing \(|x_j|/\sqrt{\tau_j}\). Write \(a_i=x_i/(1+i\omega_j\tau_i)\). For \(s=\tau_i/\tau_j\),
+\[
+ \frac{|a_i|}{|a_j|}\le\Big(\frac{2s}{1+s^2}\Big)^{1/2}
+ \le\sqrt{2}\min(\sqrt{s},1/\sqrt{s})
+ \le\sqrt{2}\,R^{-|i-j|/2}\quad(i\ne j).
+\]
+Apply the triangle inequality in the signal and keep \(|a_j|^2\) in the noise denominator of \eqref{eq:efficiency}, then sum the geometric tails. A mask selecting one mode attains \(1/n\) at all frequencies.
+\end{proof}
+For example, \(n\) shunted thermal islands with \(c_j/g_j=\tau_j\) and known optical split \(b_j\propto\sqrt{g_j}\) realize the construction with nonnegative optimal two-mask readouts. The one-mode lower bound is also attained by a positive thermometer in this example. Small reciprocal bridges preserve any strict finite-frequency gap by continuity and compactness of normalized one-mask choices. For \(n=4,R=100\) the bound certifies a worst-band fraction below \(0.432\), despite optimizing the one mask and allowing signs. The six-decade span in this example is a modeled comparison, not a hardware bandwidth estimate.
+
+For two such islands with \(\tau_2/\tau_1=L\), the optimum one-channel worst fraction across \(0\le \omega<\infty\) is exactly \(1/2+\sqrt L/(1+L)\). With \(r=x_2/x_1>0\), \eqref{eq:efficiency} reduces to
+\[
+ \frac12+\frac{r(1+\omega^2\tau_1\tau_2)}
+ {1+r^2+\omega^2(\tau_2^2+r^2\tau_1^2)}.
+\]
+The expression is monotone or constant in \(\omega^2\). Its endpoint values are balanced optimally at \(r=\sqrt L\), since \(r/(1+r^2)\) decreases above \(1\), and \((r/L)/(1+(r/L)^2)\) increases below \(L\). Negative ratios cannot help. The same optimum holds in any band containing \(\omega=1/\sqrt{\tau_1\tau_2}\): at that frequency \(r=\sqrt L\) already maximizes the single-frequency fraction. For a predetermined single frequency, by contrast, one real mask tuned to that frequency can always obtain at least one-half of full-field information: the optimum complex field row splits into real and imaginary rows whose noise-whitened sum of squared norms is the full information. The largest eigenvalue of their rank-two real Gram operator is at least half its trace. For the nonnegative known-profile masks at equilibrium and nonzero frequency, the Gram cross term is positive since it is proportional to \(h\tr K_C(I+\omega^2K_C^2)^{-1}h\). The best tuned real mask can therefore be a nonnegative combination of the two. A wideband static-mask impossibility is not an impossibility for a programmable, frequency-dependent, time-multiplexed or intrinsically dynamic transducer.
+
+\section{Remote thermometry}
+\begin{proposition}[Graph distance]\label{prop:remote}
+Let \(p=bP\), \(b\ge0\). Let \(U\) be the accessible thermal nodes and \(r\) the finite shortest thermal-edge distance from \(U\) to \(\operatorname{supp}b\). Even with unrestricted readout and joint processing of the temperatures on \(U\), the best thermal-fluctuation \(\NEP\) grows as \(\Theta(|\omega|^r)\) as \(|\omega|\to\infty\) in the finite model. An unreachable set has zero signal transfer.
+\end{proposition}
+\begin{proof}
+Let \(E_U\) select the accessible coordinates. The first nonzero term in the resolvent expansion of \(E_U A_\omega^{-1}b\) is \((i\omega)^{-(r+1)} d\) with \(d=E_U(-C^{-1}G)^r C^{-1}b\). Shorter terms vanish, and at order \(r\) every nonzero path contribution to a nearest node uses off-diagonal conductances at every step and is positive. The noise covariance is
+\[
+ \alpha E_U A_\omega^{-1}G A_\omega^{-*}E_U\tr
+ =\alpha\omega^{-2}\big(H+O(\omega^{-2})\big),\qquad
+ H=E_U C^{-1}GC^{-1}E_U\tr>0 .
+\]
+Indeed \(A_\omega^{-1}G A_\omega^{-*}=\Rea A_\omega^{-1}\) and its expansion has only even inverse powers. The first signal power is the network relative degree \cite{Leitold}; the additional noise factor is needed for the NEP law. The optimum inverse square NEP is the squared inverse-covariance norm of the signal, asymptotic to \(\omega^{-2r}d\tr H^{-1}d/\alpha\).
+\end{proof}
+For a connected network and known \(b\ge0\) not identically zero, \(CG^{-1}b\) is strictly positive at every node. Likewise \(Cv>0\) for \eqref{eq:dirichlet} on every component that touches \(S\). Thus the exact two-bank reduction still needs weighted spatial access to the relevant components at nonzero frequency. It does not replace full spatial access by two point thermometers.
+
+A continuum can produce another scaling. For the infinite one-dimensional rod with heat capacity per length \(c\), axial conductance coefficient \(k\) and bath leakage per length \(g>0\), a point source at 0 and point thermometer at \(x\) have transfer \(h_x=e^{-q|x|}/(2kq)\), \(q=\sqrt{(g+i\omega c)/k}\), \(\Rea q>0\). In the generalized spectral point limit, the equilibrium temperature spectrum is \(\alpha\Rea h_0\), so
+\[
+ \NEP_x^2=2\alpha k\,\Rea(q)\exp(2|x|\Rea(q)).
+\]
+Remote sensing thus has an exponential in \(\sqrt{|\omega|}\) in this diffusion model, while even the \(x=0\) point-limit NEP grows as \(|\omega|^{1/4}\). Neither the finite-network exponent nor physically bounded distributed masks are asserted for a singular continuum source.
+
+\section{What changes with practical readout noise}
+With calibrated additive output noises independent of the thermal noise, let \(N(f)\) be their one-sided cross-spectrum in the units of \(y_G,y_C\) (W and J). The stated estimator has input noise
+\begin{equation}
+ \NEP^2=\alpha v\tr Gv+(1,i\omega)N(f)(1,-i\omega)\tr .
+ \label{eq:outputnoise}
+\end{equation}
+For independent channels the increment is \(N_{GG}+\omega^2 N_{CC}\). A stable causal realization applies a common proper filter to \(y_G+\dot y_C\), for instance \(F(s)=(1+s\tau)^{-2}\); the target becomes \(F(s)P\) and \eqref{eq:outputnoise} is input-referred using this calibrated passband response. Differentiation does not give a noise-free infinite hardware bandwidth.
+
+For known \(b\), a practical comparison is the existing deposition-weighted thermometer \(b\tr\theta/\kappa\). Write \(h_\omega=b\tr A_\omega^{-1}b\). This single thermometer has squared input noise \(\alpha\Rea(1/h_\omega)+N_{GG}\kappa^2/|h_\omega|^2\), by the equilibrium covariance identity in Proposition~\ref{prop:remote}. With its same electronics noise kept on the first channel, and independent additional readout noise, the stated two-mask estimator improves on this thermometer if and only if
+\[
+ \omega^2 N_{CC} <
+  \alpha\big[\Rea(1/h_\omega)-1/\kappa\big]
+  +N_{GG}\big[\kappa^2/|h_\omega|^2-1\big].
+\]
+This is a specification against a stated reference channel. It is not a comparison at equal total electrical or optical power unless the noise values and any thermal loading are measured at that same budget. If an already-read thermometer array supplies both sums, the output losses may be correlated as in \eqref{eq:outputnoise}; there is no implied reduction in the number of transducers.
+
+\begin{proposition}[A noisy array can need all its channels]\label{prop:noisy}
+Suppose an array reports \(z=\theta+e\), with independent, equal white thermometer noise \(S_e=\sigma I\), \(\sigma>0\), and the allowed compression acts on this same already-noisy array. For \(G=\operatorname{diag}(g_j), C=\operatorname{diag}(c_j)\) and known \(b_j>0\), if the \(n\) numbers
+\[
+  \mu_j=\frac{\sqrt{g_j^2+\alpha g_j/\sigma}}{c_j}
+\]
+are distinct, exact full-array information on any open frequency band requires \(n\) fixed readout modes.
+\end{proposition}
+\begin{proof}
+The signal component is \(b_j/(g_j+i\omega c_j)\); the diagonal combined noise is \(\sigma+\alpha g_j/(g_j^2+\omega^2 c_j^2)\). The matched row (up to an irrelevant common normalization) has components
+\[
+ r_j(\omega)=\frac{b_j(g_j+i\omega c_j)}
+ {\alpha g_j+\sigma(g_j^2+\omega^2 c_j^2)} .
+\]
+If a fixed complexified real span omits any direction but contains the optimum at every frequency in an open interval, a nonzero constant linear combination of the \(r_j\) vanishes there. Its rational continuation is identically zero. Each \(r_j\) has distinct simple poles at \(\pm i\mu_j\) with nonzero residues, hence its constant coefficient must vanish. This contradiction also implies a finite set of frequency rows has full rank, a property preserved under sufficiently small reciprocal coupling of the islands.
+\end{proof}
+This exact obstruction is quantitatively large in an electronics-dominated example. Take \(g_j=g\), \(\lambda_j=g/c_j=\lambda_0 R^j\), \(b_j\propto\lambda_j^{-1/2}\), and \(\alpha/g\le\delta\sigma\). The array covariance lies between \(\sigma I\) and \((1+\delta)\sigma I\). At \(\omega=\lambda_i\) the sum of squared signal components other than \(i\), divided by the square at \(i\), is at most \(4/(R-1)\): each ratio is \(2\lambda_i\lambda_j/(\lambda_i^2+\lambda_j^2)\). For any rank-\(k\) real mask span \(W\) some \(\|P_W e_i\|^2\le k/n\) since these squared norms sum to \(k\). The covariance bounds and triangle inequality therefore give, at some tested frequency, a compressed/full information ratio at most
+\[
+ (1+\delta)\big(\sqrt{k/n}+2/\sqrt{R-1}\big)^2 .
+\]
+Here \(P_W\) is orthogonal projection extended to complex vectors. This is a constraint under common already-noisy thermometry, not on two separate physical transducers with a different noise or power budget.
+
+Conversely, if the additive array covariance is uniformly at most \(\delta\) times the thermal covariance in spectral positive-semidefinite order, the equilibrium two masks are nearly optimal even for this noisy array. In forcing coordinates the true covariance \(Q\) lies between \(\alpha G\) and \((1+\delta)\alpha G\). For known \(b\), put \(u=G^{-1/2}b/\|G^{-1/2}b\|\) and \(L=(\alpha G)^{-1/2}Q(\alpha G)^{-1/2}\). The noise ratio of the equilibrium estimate to the full noisy optimum satisfies the Kantorovich bound \((u^*Lu)(u^*L^{-1}u)\le 1+\delta^2/[4(1+\delta)]\). To see the bound, for \(x\in[1,1+\delta]\) use \(x+(1+\delta)/x\le 2+\delta\), average in the eigenspace distribution of \(u\), and apply the arithmetic--geometric mean inequality. For unknown deposition on \(S\), the same bound follows by using \(b_{\rm eq}\): the equilibrium estimator is the same, and the noisy optimum for that known profile is no larger than the one robust to all profiles on \(S\). Exact rank is thus fragile, while performance can be robust when thermometer self-noise is small in the tested band.
+
+\section{Prior work and an experimental test}
+Multi-body bolometer noise and readout covariance \cite{Mather,Maasilta}, joint calorimeter readout accounting for correlated thermal noise \cite{Figueroa}, measured thermometry cross-spectra \cite{Day}, and the frequency-independent thermal NEP of a single effective thermal mode \cite{Zhang} predate this result. Zhang et al.\ reported near-thermal-fluctuation-limited operation to 54 Hz with a 1.8 Hz thermal cutoff. The distinct results here are the exact dimension and construction of fixed spatial measurements, the conductance limit for unknown deposition, and the converse for one fixed mask and for an everywhere-remote readout. General Fisher-preserving data compression \cite{Heavens} does not constrain the same real readout rows across a band. Two-thermometer heat-loss compensation predates this analysis \cite{Domen}. Inverse heat-conduction work already estimates integrated surface flux under spatially varying heating, including plate experiments \cite{Chen,Myrick}. Here the measurement span is fixed, positivity and broadband optimality are exact, and the limiting sensitivity is determined. We do not dispute prior detector measurements or claim a new intrinsic thermal fluctuation law.
+
+The required design data are a deposition map, one DC thermal map, and the heat-capacity weights. For unknown position the calibration instead uses a region held isothermal: record the resulting steady map \(v\) and model or measure the spatial holding powers \(Gv\). A total holding-power measurement alone gives only the conductance, not the first mask. The masks could be synthesized as analog sums of local thermometers or by independently patterned distributed transducers. Existing paired and multi-site suspended thermometry \cite{Tavakoli,Jiang} establishes feasible access patterns but is not a matched experiment for these masks. Jiang et al.\ integrated a \(50\,\mu\mathrm{m}\) central heater and five thermometers \(75\)--\(235\,\mu\mathrm{m}\) away on a suspended silicon nitride membrane. The readout was relay-scanned for driven measurements, not simultaneous equilibrium-noise acquisition. For a matched test, acquire simultaneous thermometry with calibrated heater transfer, cross-channel receiver noise, and a stable shared bath. Freeze the two spatial masks and train the best one \emph{fixed} mask on calibration data. Evaluate both reductions and the full array on the same synchronous held-out runs spanning relevant thermal rates and heater locations (with matched dwell and anti-alias filtering). A separate comparison of physical transducers at equal power requires recalibrating \(G,C\) and noise after any loading change.
+
+The algebra also applies to lumped passive reciprocal RC circuits at common temperature, using the classical multiport Nyquist law \cite{Twiss}, with nodal voltages replacing \(\theta\), \(4k_{\rm B}T_0G\) the classical Johnson nodal current noise, and input current replacing power. No extension to active, nonreciprocal, or general nonequilibrium devices is implied.
+
+\paragraph{Acknowledgment.} OpenAI's GPT-6.2 Astra was used in the development of this research.
+
+\begin{thebibliography}{99}\small
+\bibitem{Mather} J. C. Mather, Bolometer noise: nonequilibrium theory, \textit{Appl. Opt.} 21, 1125--1129 (1982), \href{https://doi.org/10.1364/AO.21.001125}{doi:10.1364/AO.21.001125}.
+\bibitem{Maasilta} I. J. Maasilta, Complex impedance, responsivity and noise of transition-edge sensors: Analytical solutions for two- and three-block thermal models, \textit{AIP Adv.} 2, 042110 (2012), \href{https://doi.org/10.1063/1.4759111}{doi:10.1063/1.4759111}.
+\bibitem{Figueroa} E. Figueroa-Feliciano, \textit{Theory and Development of Position-Sensitive Quantum Calorimeters}, Ph.D.\ thesis, Stanford University (2001), \href{https://web.mit.edu/figueroagroup/Publication_PDFs/FigueroaThesis.pdf}{author copy}, \S4.5.
+\bibitem{Day} P. Day et al., The fluctuation-imposed limit for temperature measurement, \textit{J. Low Temp. Phys.} (1997), \href{https://doi.org/10.1007/BF02397463}{doi:10.1007/BF02397463}.
+\bibitem{Zhang} C. Zhang et al., Enhanced bandwidth in radiation sensors operating at the fundamental temperature fluctuation noise limit, \textit{Nano Lett.} 25, 14660--14667 (2025), \href{https://doi.org/10.1021/acs.nanolett.5c03415}{doi:10.1021/acs.nanolett.5c03415}.
+\bibitem{Tavakoli} A. Tavakoli et al., Heat conduction measurements in ballistic 1D phonon waveguides indicate breakdown of the thermal conductance quantization, \textit{Nat. Commun.} 9, 4287 (2018), \href{https://doi.org/10.1038/s41467-018-06791-0}{doi:10.1038/s41467-018-06791-0}.
+\bibitem{Jiang} F. Jiang et al., Micro-Joule heater and temperature sensor array on a suspended silicon nitride membrane for measurement of in-plane thin film thermal diffusivity, \textit{Sens. Actuators A Phys.} 362, 114635 (2023), \href{https://doi.org/10.1016/j.sna.2023.114635}{doi:10.1016/j.sna.2023.114635}.
+\bibitem{DoyleSnell} P. G. Doyle and J. L. Snell, \textit{Random Walks and Electric Networks}, Carus Mathematical Monographs 22 (1984), \href{https://math.dartmouth.edu/~doyle/docs/walks/walks.pdf}{author edition}.
+\bibitem{Leitold} D. Leitold, A. V\'athy-Fogarassy and J. Abonyi, Network distance-based simulated annealing and fuzzy clustering for sensor placement ensuring observability and minimal relative degree, \textit{Sensors} 18, 3096 (2018), \href{https://doi.org/10.3390/s18093096}{doi:10.3390/s18093096}.
+\bibitem{Heavens} A. Heavens, R. Jimenez and O. Lahav, Massive lossless data compression and multiple parameter estimation from galaxy spectra, \textit{MNRAS} 317, 965--972 (2000), \href{https://doi.org/10.1046/j.1365-8711.2000.03692.x}{doi:10.1046/j.1365-8711.2000.03692.x}.
+\bibitem{Chen} H. Chen, J. I. Frankel and M. Keyhani, Two-dimensional formulation for inverse heat conduction problems by the calibration integral equation method (CIEM), \textit{Appl. Math. Model.} 40, 6588--6603 (2016), \href{https://doi.org/10.1016/j.apm.2016.02.003}{doi:10.1016/j.apm.2016.02.003}.
+\bibitem{Twiss} R. Q. Twiss, Nyquist's and Thevenin's theorems generalized for nonreciprocal linear networks, \textit{J. Appl. Phys.} 26, 599--602 (1955), \href{https://doi.org/10.1063/1.1722048}{doi:10.1063/1.1722048}.
+\bibitem{Domen} S. R. Domen, A heat loss compensated calorimeter and related theorems, \textit{J. Res. Natl. Bur. Stand. C} 73C, 17--20 (1969), \href{https://doi.org/10.6028/jres.073C.004}{doi:10.6028/jres.073C.004}.
+\bibitem{Myrick} J. A. Myrick, M. Keyhani and J. I. Frankel, Calibration of a plate sensor for determination of total heat transfer into a surface with a spatially varying heat flux, \textit{Exp. Therm. Fluid Sci.} 97, 145--159 (2018), \href{https://doi.org/10.1016/j.expthermflusci.2018.04.005}{doi:10.1016/j.expthermflusci.2018.04.005}.
+\end{thebibliography}
+\end{document}
+

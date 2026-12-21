@@ -1,0 +1,261 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Minimum work and termination matching for fast charging of a distributed RC line},pdfauthor={Evyavan Choudhary}}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Einf}{\mathcal E_\infty}
+\newcommand{\Ef}{\mathcal E_{\Lambda,\beta}}
+\newcommand{\Minf}{\mathcal M_\infty}
+\newcommand{\Mf}{\mathcal M_{\Lambda,\beta}}
+\title{\bfseries Minimum work and termination matching for\\ fast charging of a distributed RC line}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We minimize source work on an initially relaxed distributed RC line over nonnegative input currents with fixed injected charge, deadline, and peak. A finite resistive termination changes the semi-infinite optimal work by an exponentially small reflected term. We determine its sign, prefactor, and uniform current-cap crossover. In the fast limit the matching conductance, for which the two optimized works are exactly equal, has normalized value \(\Lambda+7/4\) up to vanishing error when the cap is large compared with \(\Lambda^{1/4}\) times the mean, and \(\Lambda+9/4\) when it is small compared with that scale; \(\Lambda\) is the line diffusion time divided by the charging window. An incomplete-gamma law resolves the entire crossover. The proof combines the known capped Riesz equilibrium, a signed Robin image expansion, and a coercive estimate that makes reoptimization a strictly smaller effect. Matching one scalar work is not broadband impedance matching.
+\end{abstract}
+
+\section{Model and result}
+A uniform RC line of length \(L\), series resistance \(r\) and shunt capacitance \(c\) per unit length, starts at zero voltage. Its far end is shunted by a passive resistor \(R_L\). For physical time \(t\) and position \(X\) the diffusion model is
+\begin{equation}\label{pde}
+ rc\,v_t=v_{XX},\qquad -v_X(0,t)=r I(t),\qquad
+ v_X(L,t)=-r\,v(L,t)/R_L.
+\end{equation}
+An open end has \(R_L=\infty\); a grounded end has \(R_L=0\) and \(v(L,t)=0\). Over a time window \([0,T]\), impose \(0\le I\le I_{\max}\) and \(\int_0^T I=Q>0\). We minimize \(W=\int_0^T I(t)v(0,t)\dd t\), not the resistive loss alone. Write
+\[
+ \begin{gathered}
+ x=t/T,\qquad f(x)=TI(Tx)/Q,\qquad B=I_{\max}T/Q\ge1,\\
+ \Lambda=rcL^2/T,\qquad \beta=rL/R_L,\qquad
+ {\cal A}_B=\{0\le f\le B,\ \textstyle\int_0^1 f=1\}.
+ \end{gathered}
+\]
+The semi-infinite line uses decay as \(X\to\infty\) instead of the far boundary. Let \(\Mf(B)\) and \(\Minf(B)\) be the respective minimum works in units of
+\begin{equation}\label{units}
+ W_0=\frac{\sqrt{r/c}\,Q^2}{2\sqrt{\pi T}}.
+\end{equation}
+The semi-infinite problem in these units is the Riesz energy
+\begin{equation}\label{riesz}
+ \Einf(f)=\int_0^1\int_0^1 |x-y|^{-1/2} f(x)f(y)\dd x\dd y .
+\end{equation}
+
+We use \(\alpha=1/4\), \(s_\alpha=\sin(\pi\alpha)/\pi\), and \(Z=\operatorname{B}(1/2,1-\alpha)\), with \(\operatorname{B}\) the beta function. Define \(\eta=\eta(B)\in(0,1]\) by
+\begin{equation}\label{mass}
+ 1=\frac{Bs_\alpha Z}{2}\int_0^\eta t^{\alpha-1}(1-t)^{1/4}\dd t ,
+ \qquad w=\frac{\Lambda\eta}{4}.
+\end{equation}
+In particular \(\eta(1)=1\), and \(B\eta^\alpha\to 2\alpha/(s_\alpha Z)\) as \(B\to\infty\). Let \(\gamma(a,w)=\int_0^w t^{a-1}e^{-t}\dd t\) be the lower incomplete gamma function. Put
+\begin{equation}\label{gamma}
+ {\cal P}(w)=\frac{\gamma(\alpha,w)}{\Gamma(\alpha)},\qquad
+ m(w)=1-\alpha+\frac{\gamma(\alpha+1,w)}{\gamma(\alpha,w)}.
+\end{equation}
+
+\begin{theorem}\label{main}
+For every \(\Lambda>0\) and finite \(B\ge1\), there is exactly one \(\beta_{\mathrm{match}}\in(0,\infty)\) with \(\mathcal M_{\Lambda,\beta_{\mathrm{match}}}(B)=\Minf(B)\). The minimum work decreases strictly as \(\beta\) increases. Uniformly over all \(B\ge1\) and \(0\le\beta\le\infty\), as \(\Lambda\to\infty\),
+\begin{equation}\label{first}
+ \Mf(B)-\Minf(B)=
+ 4 e^{-\Lambda}\left(\frac{B{\cal P}(w)}{\Lambda}\right)^2
+ \left[\frac{\Lambda-\beta}{\Lambda+\beta}+O(\Lambda^{-1})\right],
+\end{equation}
+where the fraction is \(-1\) at \(\beta=\infty\). If \(\beta=\Lambda+\zeta\) and \(\zeta\) stays in a bounded set, then
+\begin{equation}\label{second}
+ \Mf(B)-\Minf(B)=
+ \frac{4 e^{-\Lambda}}{\Lambda}
+ \left(\frac{B{\cal P}(w)}{\Lambda}\right)^2
+ \left[m(w)-\frac{\zeta}{2}+\frac18+O(\Lambda^{-1})\right].
+\end{equation}
+Consequently,
+\begin{equation}\label{matching}
+ \beta_{\mathrm{match}}=
+ \Lambda+2m(w)+\frac14+O(\Lambda^{-1}).
+\end{equation}
+The error in \eqref{matching} is uniform in \(B\). The interpolating offset \(2m(w)+1/4\) increases strictly from \(7/4\) to \(9/4\) as \(w\) runs from zero to infinity.
+\end{theorem}
+
+For fixed finite \(B\), or more generally \(B/\Lambda^{1/4}\to0\), \({\cal P}(w)\to1\). In the opposite regime \(B/\Lambda^{1/4}\to\infty\),
+\begin{equation}\label{limits}
+ \frac{B}{\Lambda}{\cal P}(w)\ \sim\
+ \frac{\sqrt2\,\Gamma(3/4)}{Z}\Lambda^{-3/4}.
+\end{equation}
+For \(B/\Lambda^{1/4}\to b\in(0,\infty)\), \(w\to (2\alpha/(s_\alpha Zb))^{1/\alpha}/4\). Away from the matched region, \eqref{first} thus gives prefactors of orders \(e^{-\Lambda} B^2/\Lambda^2\) in the cap-dominated regime and \(e^{-\Lambda}\Lambda^{-3/2}\) in the opposite regime, whenever the reflection factor stays away from zero. Equation \eqref{second} supplies the additional \(1/\Lambda\) scale at the transition in sign.
+
+\paragraph{Prior work.}
+Rao \cite[Sec.~3]{Rao} treats distributed RC lines with a general terminal admittance; Kahng and Muddu \cite[Secs.~2--4]{KM} use diffusion images for ramp responses. Paul et al.~\cite{PSN} minimize transient loss when charging lumped capacitors. The Robin delayed Gaussian image is classical; see Bondurant and Fulling \cite[Sec.~ III.C, Eqs.~(3.18)--(3.19)]{BF} and their historical references. Halpern and Rauch \cite[Sec.~5]{HR} study nonlocal transparent and approximate absorbing boundaries for diffusion. Here a scalar work, not the voltage response or a transparent boundary operator, is matched. Hartley et al.~\cite[Secs.~4.1--4.2]{HVAL} distinguish stored and lost energy for several drives of fractional circuit elements, including a half-order RC line. Allagui and AbdelAty \cite{AA} optimize a storage-to-input efficiency ratio for a constant phase element. Neither objective is the capped fixed-charge work in \eqref{pde}. The semi-infinite problem is the \(d=1\) constant-constraint problem of Coroian, Dragnev, Legg and Orive \cite[Sec.~3]{CDLO}. Our nested-interval proof gives the density in the form corresponding to their reciprocal-variable beta integral in the proof of Lemma~3.2 (the power of \(v\) in the printed Eq.~(33) appears to be off by one). The results here are the finite-line correction and matching law, not discovery of endpoint saturation or the Riesz equilibrium.
+
+\section{The reference profile and its endpoint transform}
+Define, for \(v\ge0\),
+\begin{equation}\label{shape}
+ R(v)=
+ \begin{cases}
+ 1,&0\le v\le1,\\
+ s_\alpha\displaystyle\int_0^1 t^{\alpha-1}(v-t)^{-\alpha}\dd t,&v>1 .
+ \end{cases}
+ \qquad
+ f_B(x)=B R\!\left(\frac{4x(1-x)}{\eta}\right).
+\end{equation}
+The expression for \(R\) also holds for \(0<v\le1\) if the upper integration limit is replaced by \(v\), by the beta integral. Thus \(f_B\) is a positive mixture of concentric interval equilibrium densities. Specifically with \(z=2x-1\) its density value is
+\[
+  B s_\alpha\int_0^\eta t^{\alpha-1}
+  {\boldsymbol 1}_{z^2<1-t}\,(1-t-z^2)^{-\alpha}\dd t.
+\]
+Integrating in \(x\) gives \eqref{mass}, since the mass of the interval density for radius \(\sqrt{1-t}\) in the \(z\)-coordinate is \(Z(1-t)^{1/4}\). The right side of \eqref{mass} ranges continuously and strictly from zero to \(B\); at \(\eta=1\), \eqref{shape} is the constant \(B\).
+
+For clarity, the potential of \((a^2-z^2)^{-\alpha}\boldsymbol 1_{|z|<a}\) with kernel \(|z-z'|^{-1/2}\) is constant on \([-a,a]\), and decreases strictly as \(|z|\) increases beyond \(a\). This reduces by scaling to \(a=1\). For \(|z|<1\), substituting \(z'=(z+q)/(1+zq)\), symmetrizing in \(q\), and setting \(t=q^2\), gives
+\[
+ (1-z^2)^\alpha\int_0^1
+ \frac{t^{\alpha-1}(1-t)^{-\alpha}}{1-z^2t}\dd t
+ =\operatorname B(\alpha,1-\alpha).
+\]
+Expand the denominator by a geometric series and integrate term by term. At the endpoints the same constant is a beta integral; outside the interval the distance to every interior point strictly increases on each ray. The mixture therefore has constant potential \(U_*\) on \(4x(1-x)\ge\eta\) and potential at most \(U_*\) on the remaining set where the cap is saturated. If \(g\in{\cal A}_B\) and \(h=g-f_B\), then \(\int h=0\) and the first variation is nonnegative. Hence
+\begin{equation}\label{coercive}
+ \Einf(g)-\Einf(f_B)\ \ge\ \Einf(h),\qquad
+ \Einf(h)=c_0\int_{\mathbb R}|\widehat h(\xi)|^2|\xi|^{-1/2}\dd\xi ,
+ \quad c_0>0 ,
+\end{equation}
+where signed densities are extended by zero. The standard Fourier identity follows, for example, by writing the kernel as a Gamma mixture of \(e^{-a|x|}\), whose Fourier transform is \(2a/(a^2+\xi^2)\) in the angular convention. Positivity proves uniqueness. When \(B=1\) there is just one admissible current.
+
+For possible comparison across caps, the nested mixture also gives an exact value for \(\Minf(B)\). Let \(U,U'\) be independent with density \(\alpha u^{\alpha-1}\) on \(0<u<1\) and write \(d_0=1/4\). The Riesz energy of two nested interval densities is the common potential of the larger interval times the mass of the smaller. Normalizing the mass in the mixture consequently gives
+\begin{equation}\label{capenergy}
+ \Minf(B)=
+ \frac{2\pi}{Z}\,
+ \frac{\mathbb E[(1-\eta\max(U,U'))^{d_0}]}
+      {(\mathbb E[(1-\eta U)^{d_0}])^2}
+ =\frac{2\pi}{Z}\left[1+\frac{\eta}{60}+O(\eta^2)\right]\quad(\eta\downarrow0).
+\end{equation}
+Here the potential of the interval density in \(z\) is \(\operatorname B(\alpha,1-\alpha)\), converting to \(x\) gives kernel factor \(\sqrt2\), and \(2\mathbb E(U)-\mathbb E(\max(U,U'))=\mathbb E(\min(U,U'))=1/15\). Thus the normalized work penalty relative to the uncapped reference \(2\pi/Z\) has order \(B^{-4}\).
+
+Put
+\[
+ F_\Lambda=\int_0^1 e^{-\Lambda x}f_B(x)\dd x,\qquad
+ \bar m_\Lambda=\frac{\int_0^1 \Lambda x\,e^{-\Lambda x}f_B(x)\dd x}{F_\Lambda}.
+\]
+The following estimates hold uniformly for all finite \(B\ge1\):
+\begin{equation}\label{moments}
+ F_\Lambda=\frac{B}{\Lambda}{\cal P}(w)[1+O(\Lambda^{-1})],
+ \qquad \bar m_\Lambda=m(w)+O(\Lambda^{-1}).
+\end{equation}
+To prove them, let \(H_j(w)=\int_0^\infty u^j e^{-u}R(u/w)\dd u\) for integers \(j\ge0\). The beta representation in \eqref{shape} reads
+\[
+ R(u/w)=s_\alpha\int_0^{\min(u,w)} t^{\alpha-1}(u-t)^{-\alpha}\dd t.
+\]
+Interchange the positive integrations and put \(v=u-t\). This gives \(H_0(w)=\gamma(\alpha,w)/\Gamma(\alpha)\) and \(H_1(w)/H_0(w)=m(w)\). The ratio of incomplete gamma functions in \eqref{gamma} is the conditional mean of a Gamma\((\alpha,1)\) variable truncated at \(w\); it grows strictly from zero to \(\alpha\). Also \(R\) is nonincreasing with \(R(v)\asymp\min(1,v^{-\alpha})\) for \(v>0\), so for every fixed \(j\), \(H_j(w)\asymp\min(1,w^\alpha)\). These bounds follow by integrating on \([1,2]\) for a lower bound and splitting at \(u=w\) for an upper bound.
+
+On \(x\le1/2\), substitute \(u=\Lambda x(1-x)\) and \(v=\Lambda x\). For \(u\le\Lambda/8\),
+\(0\le v-u\le C u^2/\Lambda\) and \(dv/du=1+O(u/\Lambda)\). For \(j=0,1\), replacing \(e^{-v}v^j\,dv/du\) by \(e^{-u}u^j\) costs at most \(C\Lambda^{-1}e^{-u}u^j(u+u^2)\). Weighted with \(R(u/w)\) this is \(O(H_j(w)/\Lambda)\). The rest of the original integral has \(x\ge c_1>0\) and contributes at most \(\Lambda^j e^{-c_1\Lambda}\) in the original units, by mass one. On the comparison side the \(H_j\) tail \(u>\Lambda/8\) is exponentially small relatively, by monotonicity of \(R\) and a lower integral on \([1,2]\). Since \eqref{mass} gives \(B\eta^\alpha\ge c_2>0\), \(B H_j(w)\ge c_3>0\) for \(\Lambda\ge1\). Substituting back proves \eqref{moments}. These estimates and \eqref{mass} imply \eqref{limits} using \({\cal P}(w)\sim w^\alpha/\Gamma(1+\alpha)\) at zero.
+
+We will also use uniform bounded moments of all fixed orders for the probability measure
+\begin{equation}\label{tilt}
+ d\mu_\Lambda(x)=F_\Lambda^{-1}e^{-\Lambda x}f_B(x)\dd x
+ \quad\text{in the variable \(\Lambda x\).}
+\end{equation}
+Indeed \eqref{moments} also at \(\Lambda/2\), with \(H_0(w/2)\asymp H_0(w)\), bounds the expectation of \(e^{\Lambda x/2}\) uniformly. In particular \(F_\Lambda\gtrsim\Lambda^{-1}\).
+
+\section{Robin reflections and the effect of reoptimization}
+Solving the Laplace-transformed equation \eqref{pde} with Laplace variable \(p>0\) gives the driving-point impedance
+\begin{equation}\label{lap}
+ Z_\beta(p)=\sqrt{\frac r c}\,p^{-1/2}
+ \frac{1+\mathfrak r_\beta(q)e^{-2q}}{1-\mathfrak r_\beta(q)e^{-2q}},
+ \qquad q=\sqrt{p\,rcL^2},\qquad
+ \mathfrak r_\beta(q)=\frac{q-\beta}{q+\beta}.
+\end{equation}
+For example, using \(Ae^{-qX/L}+De^{qX/L}\) yields \(D/A=\mathfrak r_\beta(q)e^{-2q}\). The semi-infinite impedance omits the ratio. Inverting its leading factor gives the causal \(t^{-1/2}\) voltage kernel in the normalization \eqref{units}. The factor of two in \eqref{units} comes from symmetrizing causal work on the square. The full normalized energy is
+\begin{equation}\label{pert}
+ \Ef(f)=\Einf(f)+\int_0^1\int_0^1 h_{\Lambda,\beta}(|x-y|) f(x)f(y)\dd x\dd y ,
+\end{equation}
+with \(h_{\Lambda,\beta}(0)=0\) and
+\begin{equation}\label{images}
+ h_{\Lambda,\beta}(d)=\frac{2}{\sqrt d}
+ \sum_{n=1}^\infty\int_{[0,\infty)}
+ \exp[-\Lambda(n+u/2)^2/d]\dd\nu_\beta^{*n}(u),
+ \qquad
+ \nu_\beta=\delta_0-2\beta e^{-\beta u}\dd u .
+\end{equation}
+Use \(\nu_0=\delta_0\), \(\nu_\infty=-\delta_0\). To verify the formula, \(\nu_\beta\) has Laplace transform \(\mathfrak r_\beta\) and total variation at most three. Expand the ratio in \eqref{lap}, and invert each factor \(p^{-1/2}e^{-a\sqrt p}\) as \(e^{-a^2/(4t)}/\sqrt{\pi t}\). On the whole positive time axis the sum can be transformed absolutely at sufficiently large \(p\), because \(3 e^{-2q}<1\) there. This verifies the causal image sum by uniqueness of the transform.
+
+For each fixed \(\Lambda>0\), the series and its first derivative converge uniformly on \(0\le d\le1\), uniformly in \(0\le\beta\le\infty\). For large \(\Lambda\), the part \(n\ge2\) is \(O(e^{-4\Lambda})\) in supremum norm, and
+\begin{equation}\label{imagebound}
+ \|h_{\Lambda,\beta}\|_{C^1[0,1]}\le C\Lambda e^{-\Lambda}.
+\end{equation}
+In fact \(d^{-1/2} e^{-A/d}\) and its derivative have suprema bounded by \(C e^{-A}\) and \(C(1+A)e^{-A}\) for \(A\ge2\); both majorants decrease for sufficiently large \(A\). Take \(A\ge \Lambda n^2\) in \eqref{images} and sum with weights \(3^n\). The kernel depends continuously on \(\beta\) in supremum norm, including at the open and grounded ends. For \(0<\beta<\infty\) this follows from total variation continuity of the measure. At the ends, the exponential distribution of rate \(\beta\) respectively escapes to infinity or concentrates at zero; each bounded Gaussian integrand vanishes at infinity, giving pointwise convergence, and the uniform derivative bound and summable tails give uniform convergence.
+
+For fixed finite \(B\), weak-star compactness of \({\cal A}_B\) gives attained minima. In \eqref{pert}, weak-star continuity follows by approximation of the integrable square kernel in \(L^1\) by linear combinations of rectangle indicators, using \(f\le B\). Let \(g\in{\cal A}_B\). The difference of reflected terms at \(g\) and \(f_B\) pairs \(g-f_B\) with
+\[
+ \phi(x)=\int_0^1 h_{\Lambda,\beta}(|x-y|)(g+f_B)(y)\dd y .
+\]
+By \eqref{imagebound} and mass two, extend \(\phi\) to a compactly supported \(H^1(\mathbb R)\) function of norm at most \(C\Lambda e^{-\Lambda}\), for instance by linear tapers outside \([0,1]\). Fourier Cauchy--Schwarz and \eqref{coercive} give
+\[
+ \Ef(g)-\Ef(f_B)
+ \ge \Einf(g-f_B)-C\Lambda e^{-\Lambda}\sqrt{\Einf(g-f_B)}.
+\]
+Taking the infimum and testing \(f_B\) give the uniform squeeze
+\begin{equation}\label{squeeze}
+ -C\Lambda^2e^{-2\Lambda}
+ \ \le\ \Mf(B)-\Ef(f_B)\ \le0 .
+\end{equation}
+In particular any line optimizer has Riesz-energy distance at most \(C\Lambda^2e^{-2\Lambda}\) from \(f_B\) (the distance here is the quadratic energy of the difference). No identification of the finite-line saturation set is needed.
+
+\section{Endpoint evaluation and exact matching}
+In the first image of \eqref{images}, put \(A=\Lambda/d\). Its factor multiplying \(2d^{-1/2}e^{-\Lambda/d}\) is
+\begin{align}
+ K(A,\beta)
+ &=1-2\beta\int_0^\infty e^{-(A+\beta)u-Au^2/4}\dd u \notag\\
+ &=\frac{A-\beta}{A+\beta}
+   +\frac{\beta A}{(A+\beta)^3}
+   +O\!\left(\frac{\beta A^2}{(A+\beta)^5}\right).
+ \label{firstimage}
+\end{align}
+Expand the last Gaussian factor in the integral through its linear term, bounding the remainder by \((Au^2/4)^2/2\) and integrating. The bound is absolute, uniform in \(\beta\), and the limit at infinity gives the grounded-end convention.
+
+The set \(d=|x-y|\le1/2\) contributes \(O(e^{-2\Lambda})\) to the reflected work, by \eqref{images} and mass one. On the half \(x\le y\) with \(d\ge1/2\), set
+\[
+ u=\Lambda x,\qquad v=\Lambda(1-y),\qquad z=u+v,\qquad d=1-z/\Lambda .
+\]
+There \(A=\Lambda+z+O(z^2/\Lambda)\), and
+\[
+ d^{-1/2}e^{-\Lambda/d}
+ =e^{-\Lambda-z}\left[1+O\!\left(\frac{z+z^2}{\Lambda}\right)\right].
+\]
+The latter bound uses \(1-e^{-z^2/(\Lambda-z)}\le z^2/(\Lambda-z)\). The derivative of \((A-\beta)/(A+\beta)\) with respect to \(\log A\) has absolute value at most \(1/2\). Thus for general \(\beta\), replacing \(A\) by \(\Lambda\) in the displayed fraction incurs \(O(z/\Lambda)\), and the other terms of \eqref{firstimage} are \(O(\Lambda^{-1})\). For \(\beta=\Lambda+\zeta\) with bounded \(\zeta\), Taylor expansion of the two rational terms gives instead
+\[
+ K(A,\Lambda+\zeta)
+   =\frac{(z-\zeta)/2+1/8}{\Lambda}
+    +O\!\left(\frac{1+z^2}{\Lambda^2}\right).
+\]
+Multiplying by the Gaussian prefactor makes the corresponding error at most \(C e^{-\Lambda-z}(1+z^3)/\Lambda^2\).
+
+By symmetry of \(f_B\) in time, the factor \(e^{-z}f_B(x)f_B(y)\) leads to the product of the endpoint laws \eqref{tilt}, times \(F_\Lambda^2\). In that product law the mean of \(z\) is \(2\bar m_\Lambda\); all required moments are bounded, and restriction to \(z\le\Lambda/2\) changes the moment integrals only exponentially. The two triangles and the factor two in \eqref{images} give the total factor four. For \(\beta\) general we obtain \(4e^{-\Lambda}F_\Lambda^2\) times \((\Lambda-\beta)/(\Lambda+\beta)+O(\Lambda^{-1})\); in the bounded \(\zeta\) regime we obtain \(4e^{-\Lambda}F_\Lambda^2/\Lambda\) times \(\bar m_\Lambda-\zeta/2+1/8+O(\Lambda^{-1})\). Because \(F_\Lambda\gtrsim1/\Lambda\), the errors in \eqref{squeeze}, the higher images, and the \(d\le1/2\) region are smaller than the error displayed even in the second regime. This proves \eqref{first} and \eqref{second} by \eqref{moments}, without any smoothness assumption on optimizing currents at the cap.
+
+For the exact matching claim, for any nonnegative prescribed \(I\), its voltage is nonnegative, strictly positive at interior and Robin points after any nonzero earlier injection, by positivity of the mixed-boundary heat kernel. Increasing \(\beta\) from \(\beta_1\) to \(\beta_2<\infty\) makes the difference \(v_{\beta_1}-v_{\beta_2}\) solve a diffusion equation with zero input flux and a nonnegative Robin boundary source proportional to \((\beta_2-\beta_1)v_{\beta_1}(L,t)\). Its input voltage is therefore strictly positive after positive earlier injection. The same strict comparison with a grounded end follows using the positive Dirichlet boundary value \(v_{\beta_1}(L,t)\) for the difference. These comparisons apply to bounded measurable \(I\): the solution with nonnegative flux or Robin forcing is the integral against the positive boundary heat kernel. For every admissible \(I\), the set of times of injection with positive preceding injection has positive measure, so work decreases strictly. Testing the optimizer at \(\beta_1\) proves strict decrease of the attained minimum. Continuity of the minima follows from the uniform kernel continuity and mass one.
+
+For every prescribed admissible \(I\), the semi-infinite voltage at \(X=L\) is strictly positive after injection, and its spatial derivative there is strictly negative. Indeed, at distance \(L\) the corresponding positive kernel has the factor \(e^{-rcL^2/(4t)}\) and its spatial derivative is strictly negative. Restricting to the finite interval and comparing end data shows that the open end raises the input work and the grounded end lowers it, both strictly. Testing the open-end optimizer against the semi-infinite problem and the semi-infinite optimizer against the grounded end gives strict bracketing of \(\Minf(B)\). This proves existence and uniqueness of the match for any \(\Lambda>0\). For large \(\Lambda\), \eqref{second} gives opposite signs at \(\zeta=0\) and \(\zeta=4\) uniformly in \(B\). Substitution of the root into the same estimate proves \eqref{matching}.
+
+\section{Physical meaning and scope}
+Taking \(v\) times the diffusion equation and integrating by parts gives, for \(0<R_L<\infty\),
+\[
+ W=\frac12\int_0^L c\,v(X,T)^2\dd X+
+ \int_0^T\int_0^L\frac{v_X(X,t)^2}{r}\dd X\dd t+
+ \int_0^T\frac{v(L,t)^2}{R_L}\dd t .
+\]
+The last term is zero at an ideal open or grounded end, with the appropriate boundary condition in each case. The injected charge \(Q\) does not equal retained charge when the end drains current. In particular a smaller work for larger conductance does not prove higher storage efficiency, lower dissipation at equal final stored charge, or a preferred far-end load. The match makes the optimized source work on two different models equal at one chosen \(T,Q,I_{\max}\); their waveforms and final states need not agree. In physical units the leading matched resistance is \(T/(cL)\). At the leading value \(\beta=\Lambda\), the reflection coefficient in \eqref{lap} vanishes at the positive real Laplace variable \(p=rcL^2/T^2\); this is not matching the complex characteristic impedance over harmonic frequencies. The correction in \eqref{matching} is due to time integration near the two ends of the current window, not equality of transfer functions.
+
+The large-\(\Lambda\) statement refers to the continuum RC model subject to \(B\ge1\), for instance by changing the scale of the line or varying the current ceiling along with the window. At fixed positive \(Q\) and fixed \(I_{\max}\), \(T\) cannot be shorter than \(Q/I_{\max}\). No voltage compliance, source slew, inductance, discrete section cutoff, or switching losses are modeled. In particular no physical accuracy is claimed at arbitrarily short times or below a device's continuum range.
+
+\paragraph{Acknowledgment.}
+ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{AA} A. Allagui and A. M. AbdelAty, Maximizing the charging efficiency of a constant phase element via fractional calculus of variations, \emph{J. Phys. Chem. C} \textbf{130} (2026), 12885--12893. \href{https://doi.org/10.1021/acs.jpcc.6c04376}{doi:10.1021/acs.jpcc.6c04376}.
+\bibitem{BF} J. D. Bondurant and S. A. Fulling, The Dirichlet-to-Robin transform, \emph{J. Phys. A} \textbf{38} (2005), 1505--1532. \href{https://doi.org/10.1088/0305-4470/38/7/007}{doi:10.1088/0305-4470/38/7/007}.
+\bibitem{CDLO} D. Coroian, P. Dragnev, A. Legg, and R. Orive, On constrained Riesz minimum energy problems, \href{https://arxiv.org/abs/2608.11987v1}{arXiv:2608.11987v1} (2026).
+\bibitem{HR} L. Halpern and J. Rauch, Absorbing boundary conditions for diffusion equations, \emph{Numer. Math.} \textbf{71} (1995), 185--224. \href{https://www.math.univ-paris13.fr/~halpern/Publis/1995NumMathHalpernRauch.pdf}{Author copy}.
+\bibitem{HVAL} T. T. Hartley, R. J. Veillette, J. L. Adams, and C. F. Lorenzo, Energy storage and loss in fractional-order circuit elements, \emph{IET Circuits Devices Syst.} \textbf{9} (2015), 227--235. \href{https://doi.org/10.1049/iet-cds.2014.0132}{doi:10.1049/iet-cds.2014.0132}.
+\bibitem{KM} A. B. Kahng and S. Muddu, Analysis of RC interconnections under ramp input, \emph{ACM Trans. Des. Autom. Electron. Syst.} \textbf{2} (1997), 168--192. \href{https://doi.org/10.1145/253052.253137}{doi:10.1145/253052.253137}.
+\bibitem{PSN} S. Paul, A. M. Schlaffer, and J. A. Nossek, Optimal charging of capacitors, \emph{IEEE Trans. Circuits Syst. I} \textbf{47} (2000), 1009--1016. \href{https://doi.org/10.1109/81.855456}{doi:10.1109/81.855456}.
+\bibitem{Rao} V. B. Rao, Delay analysis of the distributed RC line, \emph{Proc. ACM/IEEE Design Automation Conf.} (1995), 370--375. \href{https://doi.org/10.1145/217474.217557}{doi:10.1145/217474.217557}.
+\end{thebibliography}
+\end{document}
+

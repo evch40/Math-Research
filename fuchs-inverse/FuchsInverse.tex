@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\bbR}{\mathbb R}
+\title{What Thickness Sweeps Identify in Fuchs--Sondheimer Transport}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A film thickness sweep is often used to separate bulk mean free paths from scattering at its faces. In the mode-preserving Fuchs--Sondheimer relaxation model, one sweep determines exactly a diffuse-equivalent projected spectrum, not its intrinsic spectrum and specularities. Two ideal continuum sweeps with distinct unknown, imperfect top specularities and a common unknown, imperfect bottom face do identify the shared spectrum and all three constants. By contrast, for a partly specular bottom and a spectrum with positive smooth density on an interval, any finite set of exact thicknesses admits nearby alternative parameters and smoothly perturbed spectra giving the same data. Independently certifying a diffuse bottom changes the design: two treatments observed at three suitable dyadically spaced thicknesses suffice to identify both top specularities, with an explicit noise diagnostic. The conclusions are exact statements about the model, not estimates of actual face specularity, validations of a cap treatment, or numerical guarantees for analytic continuation.
+\end{abstract}
+
+\section{Model and the observable spectrum}
+Let \(d>0\) be the physical film thickness and \(\Lambda>0\) the projected bulk mean free path of a mode, namely the magnitude of its normal velocity times its intrinsic relaxation time. Weight the modes by their contribution to bulk \emph{in-plane} conductivity. Fix the temperature and take a finite nonzero positive measure \(\mu\) of projected paths; its mass is the bulk conductivity. Normalize it to a probability by dividing by that mass. The normalized conductivity deficit is
+\[
+ L_{p,q}(d)=\int D_{p,q}(d/\Lambda)\,d\mu(\Lambda).
+\]
+Here \(p,q\) are the specular reflection probabilities at the top and bottom faces, respectively. The model is semiclassical, thickness-independent in the bulk, and specular reflection preserves the relevant modal in-plane flux and projected path. It excludes additional conducting cap layers not subtracted from the measurement, transmission into conducting substrates, bulk changes under treatment, and intermode scattering beyond the adopted relaxation model. The modes may carry different face specularities for the single-sweep result; later identification statements assume constants. In the mode-dependent case the integral implicitly runs over the joint law of the path and both specularities, with marginal \(\mu\) on the path.
+
+The classical unequal-face Fuchs--Sondheimer kernel \cite{Fuchs,Sondheimer,Lucas} can be written, with \(x=d/\Lambda\) and \(z=e^{-x}\), as
+\begin{equation}
+ D_{p,q}(x)=\frac{(1-z)\{2-p-q+(p+q-2pq)z\}}
+                   {2x(1-pqz^2)} .
+ \label{eq:kernel}
+\end{equation}
+Indeed the amplitudes of the decaying boundary deficits satisfy \(u=1-p+pzv\), \(v=1-q+qzu\); their thickness average is \((u+v)(1-z)/(2x)\). The bulk normalization from thick films is unaffected for finite projected paths. We work with the deficit in 3D in-plane conductivity, not directly with sheet conductance or resistivity.
+
+\begin{theorem}[Exact single-sweep quotient]\label{thm:quotient}
+For \(p,q\in[0,1)\), put \(r=pq\) and
+\[
+ a_{2k}=r^k(2-p-q)/2,\qquad
+ a_{2k+1}=r^k(p+q-2pq)/2,\quad
+ w_m=m(a_{m-1}-a_m)\quad(m\ge1).
+\]
+Then \(w_m\ge0\), \(\sum_m w_m=1\), and
+\begin{equation}
+ D_{p,q}(d/\Lambda)=\sum_{m\ge1}w_m D_{0,0}(md/\Lambda).
+ \label{eq:mixture}
+\end{equation}
+For a distribution of intrinsic modes and even mode-dependent specularity, an exact sweep determines a unique \emph{diffuse-equivalent} projected spectrum \(\nu\): replace each mode \(\Lambda\) by the random apparent path \(\Lambda/m\) with probabilities \(w_m\). It does not in general determine \(\Lambda\) and the face specularities individually.
+\end{theorem}
+\begin{proof}
+Divide \(xD_{p,q}(x)\) by \(1-z\) in \eqref{eq:kernel} to obtain \(\sum_{k\ge0}a_k z^k\). Successive even-to-odd differences are \(r^k(1-p)(1-q)\); the odd-to-even differences are \(r^k[p(1-q)^2+q(1-p)^2]/2\). Both are nonnegative. Summation by parts gives \(\sum_m m(a_{m-1}-a_m)=\sum_k a_k=1\). Since \(D_{0,0}(mx)=(1-z^m)/(mx)\), telescope \(\sum_m w_m(1-z^m)/m\) to get \eqref{eq:mixture}. The forward map on the mixture is exactly
+\[
+ dL(d)=\int\lambda(1-e^{-d/\lambda})\,d\nu(\lambda),\qquad
+ (dL(d))'=\int e^{-d/\lambda}\,d\nu(\lambda).
+\]
+Differentiation under the finite measure and uniqueness of the Laplace transform of \(1/\lambda\) give uniqueness of the observable \(\nu\). The kernels are analytic in \(\Re d>0\), since \(D_{0,0}(md/\Lambda)=\int_0^1 e^{-tmd/\Lambda}\,dt\) is bounded there and the measure is finite. The diffuse realization is therefore identical for every thickness. This shows structural ambiguity wherever an admissible specular realization exists; it does not assert that every diffuse spectrum has a nondiffuse realization under arbitrary prior constraints.
+\end{proof}
+
+For equal faces, \(w_m=(1-p)^2 m p^{m-1}\): the positive multiple-bounce expansion is classical \cite{Sondheimer,Steinhoegl}. The question here is what it implies for an inverse measurement and how to remove the ambiguity by design. The appearance of shorter diffuse paths does not signify that bulk scattering has increased. Independent dispersion, transport moments or a restrictive bulk spectral model can exclude a diffuse realization. With a perfectly specular and a perfectly diffuse face, \eqref{eq:kernel} gives \(D_{1,0}(x)=D_{0,0}(2x)\). Two perfectly specular faces instead produce zero deficit; such modes are invisible in the deficit and are not part of the positive-path quotient claimed for \(p,q<1\).
+
+\section{Two treatments, one unknown common bottom}
+\begin{theorem}[Continuum identification]\label{thm:two}
+Suppose two measured thickness curves have the same intrinsic \(\mu\), a common unknown \(q\in[0,1)\), and two different unknown top constants \(p_A,p_B\in[0,1)\). Then their exact continuum curves uniquely determine \(p_A,p_B,q\) and \(\mu\). No moments of the positive projected path distribution are required. Exact values on open thickness intervals suffice by analytic continuation. This is an injectivity result, not a stable fitting procedure.
+\end{theorem}
+\begin{proof}
+Let \(\nu_A,\nu_B\) be the two observable spectra given by Theorem~\ref{thm:quotient}, and define
+\[
+ F_{p,q}(s)=\sum_{m\ge1} w_m(p,q)m^{-s}.
+\]
+The exponentially decaying weights make \(F_{p,q}\) entire, including when the series terminates. The characteristic functions of the logarithmic paths satisfy
+\[
+ \widehat{\nu_i^{\,\log}}(t)
+   =\widehat{\mu^{\,\log}}(t)\,F_{p_i,q}(it),\qquad i=A,B .
+\]
+All three characteristic functions are nonzero in a neighborhood of zero. Their ratio therefore specifies \(R=F_{p_A,q}/F_{p_B,q}\) on an interval of the imaginary axis, and hence its unique meromorphic continuation. For sufficiently large \(\Re s\), expand \(R=\sum_{m\ge1}r_m m^{-s}\): the nonzero constant \(w_1\) of the denominator permits a convergent Dirichlet-series geometric expansion. The coefficients are determined by successive large-real-\(s\) leading terms. In particular,
+\begin{align*}
+ r_1&=\frac{1-p_A}{1-p_B},\\
+ r_m&=r_1\,m\big[(p_Aq)^{(m-1)/2}-(p_Bq)^{(m-1)/2}\big]
+             \qquad (m\text{ an odd prime}).
+\end{align*}
+For the second formula, prime \(m\) has only two divisors in \(F_A=RF_B\), and \(w_m/w_1=m(pq)^{(m-1)/2}\) for odd \(m\). Thus
+\[
+ c=\frac{r_3}{3r_1}=q(p_A-p_B),\qquad
+ s_0=\frac{r_5}{5r_1 c}=q(p_A+p_B)\quad(c\ne0).
+\]
+For \(c\ne0\), recover \(q=(s_0-c)/2+c/(1-r_1)\), \(p_B=(s_0-c)/(2q)\), and \(p_A=p_B+c/q\). For \(c=0\) the distinct tops imply \(q=0\). Now \(F_{p,0}(s)=1-p+p2^{-s}\). With \(u_i=1-p_i\), \(r_1=u_A/u_B\) and \(R(1)=(1+u_A)/(1+u_B)\) determine both \(u_i\), since \(r_1\ne1\). Finally known \(F_{p_i,q}\) identifies \(\widehat{\mu^{\,\log}}\) away from its factor's isolated zeros, and continuity determines the remaining values.
+\end{proof}
+
+The two curves are labelled by their treatments. The inference uses the fact that only one face changes; no assumed diffuse value or independent spectral moment is needed. It is not valid for two films with different intrinsic spectra, or for unknown mode-dependent specularity in either treatment. For example, even if \(q=0\), let \(T_2\) push \(\Lambda\) to \(\Lambda/2\) and write the effective laws as \(\nu_i=\mu+(T_2-I)\eta_i\) where \(0\le\eta_i\le\mu\) encodes mode-dependent specularity. Replacing \(\mu\) by \(\mu+(T_2-I)h\) and both \(\eta_i\) by \(\eta_i-h\) preserves both curves. Take \(\mu\) positive at paths 1 and 2 and both original \(p_i\) interior; sufficiently small \(h=\epsilon\delta_2\) keeps all measures admissible. Neither equal treatments nor perfect specular faces are included in the theorem; for instance, with both faces perfect in one treatment that curve gives no deficit at all.
+
+\section{Why a finite series is not the continuum experiment}
+\begin{theorem}[Finite-thickness nonidentifiability]\label{thm:finite}
+For \(0<q<1\) and distinct \(p_A,p_B<1\), fix any finite set of positive measured thicknesses. Suppose the intrinsic spectrum has a smooth positive density on some compact interval inside \((0,\infty)\). Then every sufficiently nearby admissible triple of specularities has a common intrinsic spectrum giving the identical finite record, with a smooth perturbation supported inside that same interval. The assertion remains true for a finite deterministic adaptive design along its actually observed thicknesses.
+\end{theorem}
+\begin{proof}
+Enlarge the record if necessary to include both treatments at every measured thickness; duplicates can be discarded. Let \(d_1<\cdots<d_n\) be the distinct thicknesses. The functions \(1\) and \(D_{p_i,q}(d_j/\Lambda)\), \(i=A,B\), are linearly independent on any interval in \(\Lambda>0\). To see this, let a linear combination vanish there, set \(y=1/\Lambda\), and extend by real analyticity to all \(y>0\). The constant term must vanish by taking \(y\to\infty\). Multiplying by \(y\) and using \eqref{eq:mixture} gives a finite signed Laplace measure supported on zero and on the exponents \(md_j\), with coefficients at \(md_j\) proportional to \(w_m(p_i,q)/(md_j)\). Uniqueness of the Laplace transform makes this measure zero.
+
+At the smallest remaining thickness \(d_j\), exponent \(d_j\) occurs only there. Choose an odd prime \(P\) that is not a numerator, in lowest terms, of any rational \(d_k/d_j>1\). Exponent \(P d_j\) likewise occurs only from thickness \(d_j\): a collision would require that numerator to divide \(P\). The two equations from those exponents are independent, since \(w_P(p_i,q)/w_1(p_i,q)=P(p_iq)^{(P-1)/2}\) differs between treatments. Thus both coefficients at \(d_j\) vanish, and induction proves independence.
+
+Fix a closed subinterval where the original density has a positive lower bound. The evaluation vectors of the independent functions span the whole record space including normalization. Pick that many smooth, normalized bumps tightly supported near independent evaluation points inside the subinterval. Their moment matrix is invertible. After a small parameter perturbation it remains invertible, and solving this finite linear system validly corrects the record by a linear combination of the same bumps. The corrections tend to zero with the parameter perturbation, hence preserve positivity; the normalization row keeps the total mass fixed. If the next thickness is chosen deterministically from the preceding readings, matching the full finite record forces the same sequence of choices. No claim is made here for a continuously randomized design with a common alternative required to work for all its possible outcomes.
+\end{proof}
+
+The theorem allows exact, positive, smooth alternatives, not merely near-collinear least-squares fits or numerical instability. There is also an exponential loss of contrast for a thick-only range. If all paths obey \(\Lambda\le L\) and all measured thicknesses obey \(d\ge D\), shift \(q\) by \(+\delta\) and both \(p_i\) by \(-\delta\), staying admissible and keeping the spectrum fixed. Since \(xD_{p,q}(x)=a_0-\sum_m (w_m/m)e^{-mx}\), the two remainders lie in the same interval \([0,a_0e^{-x}]\) and have the same \(a_0\). Hence each normalized curve changes by at most \((L/D)e^{-D/L}\), at most \(4.54\) parts per million for \(D=10L\), even with a nonzero parameter shift. Theorem~\ref{thm:two} is therefore not a recommendation to fit a thick-only or otherwise finite record by analytic continuation. A bulk spectrum constraint, separately measured boundary property, or another physical observable is essential for a finite experiment that aspires to a unique parameter inference in this class.
+
+\section{A finite design when the bottom is certified diffuse}
+Suppose a separate physical calibration justifies \(q=0\). Let \(U(d)\) be the unknown both-diffuse 3D conductivity, in ordinary conductivity units or divided by any common bulk value. Equation~\eqref{eq:mixture} becomes the exact dilation relation
+\begin{equation}
+ G_i(d)=(1-p_i)U(d)+p_iU(2d),\qquad i=A,B.
+ \label{eq:dilation}
+\end{equation}
+where \(G_i\) denotes conductivity, not sheet conductance. With \(Tf(d)=f(2d)\) and \(\Delta=T-I\), the two commuting mixtures give
+\begin{equation}
+ G_A(d)-G_B(d)=p_A\,\Delta G_B(d)-p_B\,\Delta G_A(d).
+ \label{eq:finiteinv}
+\end{equation}
+This needs neither a known bulk conductivity nor a model for the intrinsic spectrum.
+
+\begin{proposition}[Three-thickness test]\label{prop:rank}
+Measure both treatments at \(d,2d,4d\), and form the two-row matrix \(M\) whose row at \(u=d,2d\) is \((\Delta G_B(u),-\Delta G_A(u))\). With a nonzero determinant, \eqref{eq:finiteinv} identifies both top constants exactly. On any full dyadic ladder of candidate thicknesses, with distinct tops and nonzero positive-path conduction, at least one choice of these three consecutive levels has nonzero determinant. Particular finite choices can fail.
+\end{proposition}
+\begin{proof}
+Write \(X_j=U(2^{j+1}d)-U(2^jd)>0\). The determinant is, up to sign, \((p_A-p_B)(X_jX_{j+2}-X_{j+1}^2)\). If it vanished for all \(j\in\mathbb Z\), the positive \(X_j\) would form a geometric sequence on the whole integer line. This is impossible because their sum telescopes to the finite difference between the thick and thin limits of \(U\). To see that failure is possible, the single-path increment \(g(x)=(1-e^{-x})^2/(2x)\) has strictly decreasing ratio \(g(2x)/g(x)\), so its three-level determinant is negative. An equal mixture of paths with \(d/\Lambda=\eta,\eta^{-1}\) for small \(\eta>0\) instead has successive increments \(X_j=\tfrac{\eta}{4}(2^j+2^{-j})+o(\eta)\) in bulk units for \(j=0,1,2\), with positive determinant. Continuously varying the weights from a single path to this mixture gives zero at an intermediate choice.
+\end{proof}
+
+Suppose every conductivity observation has deterministic error at most \(\epsilon\). At the true \(p_A,p_B\), the residual for each row of \eqref{eq:finiteinv}, formed using noisy observations, is bounded in magnitude by \(2\epsilon\). Indeed the signed residual coefficients are \(1-p_B,-(1-p_A),p_B,-p_A\) at \(G_A(u),G_B(u),G_A(2u),G_B(2u)\), respectively. Their absolute values sum to 2; using a reused thickness does not create independent errors. With \(\widehat M\) the measured matrix, the inversion error is therefore at most \(2\sqrt{2}\epsilon/\sigma_{\min}(\widehat M)\) whenever \(\widehat M\) is invertible. The same residual bounds define feasibility strips on \([0,1]^2\); they are necessary consistency conditions, not confidence intervals. If a top is independently known diffuse as well, e.g.\ \(p_B=0\), three separate readings suffice: \(p_A=[G_A(d)-G_B(d)]/[G_B(2d)-G_B(d)]\).
+
+A partly diffuse rather than exactly diffuse bottom does not enjoy this exact finite inversion. If \(0\le q\le q_{\max}<1\) and the bulk normalization is fixed, the model-error contribution to each observation relative to \(q=0\) lies in
+\[
+ [0,\,q_{\max}].
+\]
+Subtracting the kernels gives the nonnegative correction \(q(1-z)^2(1+pz)^2/[2x(1-pqz^2)]\le q(1-e^{-2x})/(2x)\le q\). The row error due to this perturbation is at most the interval length because the positive and negative residual coefficients each sum to one. In non-normalized units multiply by bulk conductivity. Without a justified bound on \(q\), the finite design is not licensed by agreement of a regression residual alone.
+
+The same kernel gives a simpler observation requiring no diffuse-bottom calibration: for fixed \(q\) and \(p_A>p_B\),
+\[
+ D_{p_B,q}(x)-D_{p_A,q}(x)=
+ \frac{(p_A-p_B)(1-z)^2(1+qz)^2}
+ {2x(1-p_Aqz^2)(1-p_Bqz^2)}>0 .
+\]
+A true reversal of treatment conductivity ordering at different thicknesses rules out the shared-spectrum, constant-specularity one-face intervention. When \(q=0\), even changing a fully diffuse top to a perfectly specular one raises conductivity by at most \(0.203632\ldots\) times bulk at any fixed thickness: maximize \((1-e^{-x})^2/(2x)\), whose nonzero critical point satisfies \(e^x=1+2x\). The bound is attained for a single projected path. The perfect top gives the 3D conductivity of the both-diffuse film of twice the thickness, not its sheet conductance.
+
+\section{Experimental meaning and the prior boundary}
+Classical size-effect theory supplies the forward laws and the repeated-reflection series \cite{Fuchs,Sondheimer,Lucas,Steinhoegl}; Cottey \cite{Cottey} treated nearly specular surfaces by an approximate effective-path method. Existing work has already reconstructed mean-free-path spectra with a prescribed suppression model \cite{Minnich,Cuffe}. Jacob et al.\ \cite{Jacob} used surface coating to separate a mean free path from specularity under an assumed diffuse coated face and a scalar thick-film model. Cu/Ta and Ru/oxide experiments \cite{Chawla,ChawlaPRB,Ezzat} already vary one face and show why fitting specularity requires bulk and surface assumptions. In particular, Ezzat et al.\ explicitly note the indistinguishability of the path length and specularity in their thick-film approximation. The contributions here are the exact inverse quotient, continuum-versus-finite distinction with an uncalibrated bottom, and a certified-boundary finite design and error test, not the claim that such confounding or coating experiments were previously unknown.
+
+A controlled test would repeat both top treatments on matched films spanning the required thicknesses, measure sheet conductance and thickness separately, and justify the same bottom and intrinsic spectrum. Sharing a substrate establishes a common bottom only under a reproducible process; it does not establish \(q=0\). A shunting cap adds parallel sheet conductance; cap chemistry, interface diffusion, microstructure or a temperature change can alter the spectrum itself. An insulating-cap or separately characterized cap-only control, sham processing, and independent structure and bottom measurements are therefore relevant. Cu/Ta and Ru/oxide measurements demonstrate practical top interventions but do not implement the required matched thickness sweeps or independently certify a diffuse bottom. In Ezzat et al.'s five paired coupons (Table II, steps 2--3), room-temperature SiO\(_2\) capping increased resistivity by \(4.7\)--\(6.3\%\) at essentially one Ru thickness (about \(21\) nm); that is not a paired thickness sweep. Recent paired cap measurements on PtCoO\(_2\) and PdCoO\(_2\) \cite{Nishat} likewise use real films under different material and processing conditions, not the full controlled design here. Nothing in the exact inverse licenses a material parameter claim from these existing finite records. Extending the modeled lines to atomically thin films or beyond a mode-preserving relaxation model requires separate physics.
+
+\paragraph{Acknowledgment.} OpenAI's GPT-6.2 Astra was used in the development of this research.
+
+\begin{thebibliography}{99}
+\bibitem{Fuchs} K. Fuchs, The conductivity of thin metallic films according to the electron theory of metals, \textit{Proc. Cambridge Philos. Soc.} 34, 100--108 (1938), \href{https://doi.org/10.1017/S0305004100019952}{doi:10.1017/S0305004100019952}.
+\bibitem{Sondheimer} E. H. Sondheimer, The mean free path of electrons in metals, \textit{Adv. Phys.} 1, 1--42 (1952), Eq.~(31), \href{https://doi.org/10.1080/00018735200101151}{doi:10.1080/00018735200101151}.
+\bibitem{Lucas} M. S. P. Lucas, Electrical conductivity of thin metallic films with unlike surfaces, \textit{J. Appl. Phys.} 36, 1632--1635 (1965), \href{https://doi.org/10.1063/1.1703100}{doi:10.1063/1.1703100}.
+\bibitem{Steinhoegl} W. Steinh\"ogl, G. Schindler, G. Steinlesberger and M. Engelhardt, Size-dependent resistivity of metallic wires in the mesoscopic range, \textit{Phys. Rev. B} 66, 075414 (2002), \href{https://doi.org/10.1103/PhysRevB.66.075414}{doi:10.1103/PhysRevB.66.075414}.
+\bibitem{Cottey} A. A. Cottey, The electrical conductivity of thin metal films with very smooth surfaces, \textit{Thin Solid Films} 1, 297--307 (1968), \href{https://doi.org/10.1016/0040-6090(68)90047-3}{doi:10.1016/0040-6090(68)90047-3}.
+\bibitem{Minnich} A. J. Minnich et al., Thermal conductivity spectroscopy technique to measure phonon mean free paths, \textit{Phys. Rev. Lett.} 107, 095901 (2011), \href{https://doi.org/10.1103/PhysRevLett.107.095901}{doi:10.1103/PhysRevLett.107.095901}.
+\bibitem{Cuffe} J. Cuffe et al., Reconstructing phonon mean-free-path contributions to thermal conductivity using nanoscale membranes, \textit{Phys. Rev. B} 91, 245423 (2015), \href{https://doi.org/10.1103/PhysRevB.91.245423}{doi:10.1103/PhysRevB.91.245423}.
+\bibitem{Jacob} U. Jacob, J. Vancea and H. Hoffmann, A new method for determining the electronic mean free path in polycrystalline metals, \textit{J. Phys. Condens. Matter} 1, 9867 (1989), \href{https://doi.org/10.1088/0953-8984/1/49/007}{doi:10.1088/0953-8984/1/49/007}.
+\bibitem{Chawla} J. S. Chawla and D. Gall, Specular electron scattering at single-crystal Cu(001) surfaces, \textit{Appl. Phys. Lett.} 94, 252101 (2009), \href{https://doi.org/10.1063/1.3157271}{doi:10.1063/1.3157271}.
+\bibitem{ChawlaPRB} J. S. Chawla et al., Electron scattering at surfaces and grain boundaries in Cu thin films and wires, \textit{Phys. Rev. B} 84, 235423 (2011), \href{https://doi.org/10.1103/PhysRevB.84.235423}{doi:10.1103/PhysRevB.84.235423}.
+\bibitem{Ezzat} S. S. Ezzat et al., Resistivity and surface scattering of (0001) single crystal ruthenium thin films, \textit{J. Vac. Sci. Technol. A} 37, 031516 (2019), \href{https://doi.org/10.1116/1.5093494}{doi:10.1116/1.5093494}.
+\bibitem{Nishat} S. S. Nishat et al., Electron scattering at PtCoO\(_2\) and PdCoO\(_2\) surfaces for interconnects \(<10\) nm, \textit{Adv. Electron. Mater.} 12, e70642 (2026), \href{https://doi.org/10.1002/aelm.70642}{doi:10.1002/aelm.70642}.
+\end{thebibliography}
+\end{document}
+

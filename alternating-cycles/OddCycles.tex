@@ -112,7 +112,7 @@ If the component coloring is proper, use distinct real numbers for its colors $c
 \[
 R_{uv}=c(v)-b(u)
 \]
-is the difference of two matrices of rank at most one. Its diagonal is nonzero and every arc gives a zero entry. Restrict the rows and columns of $R^{\otimes d}$ to an ordered code in list order. Each entry above the diagonal vanishes because one coordinate contributes a zero factor. The resulting triangular matrix has full rank, so the code has at most $2^d$ words. The binary construction attains this bound whenever there is an arc. With no arcs, every code has at most one word.
+is the difference of two matrices of rank at most one. Its diagonal is nonzero and every arc gives a zero entry. Restrict the rows and columns of $R^{\otimes d}$ to an ordered code in list order. Each entry above the diagonal vanishes because one coordinate contributes a zero factor. The triangular submatrix has full rank, so the code size is at most $\operatorname{rank}(R^{\otimes d})=\operatorname{rank}(R)^d\le2^d$. The binary construction attains this bound whenever there is an arc. With no arcs, every code has at most one word.
 
 \emph{The cycle certificate.}
 Otherwise, choose any arc $u\to v$ with $t_v,t_u$ in the same component. A simple path in $B$ between them has the form
@@ -216,13 +216,11 @@ For $D_1$ use the two one-letter words $1,2$. For $D_2$ the ordered list $13,34,
 
 \subsection{Why three coordinates are needed}
 
-The requirements in Lemma~\ref{sub} put a restriction on the width even if the entries of the lists can be chosen freely.
-
 \begin{theorem}\label{width}
 For $s>r\ge2$, any family of lists satisfying Lemma~\ref{sub} has $k\ge3$. Consequently width three is optimal for extending $D_r$ to $D_{r+1}$ under these substitution rules.
 \end{theorem}
 \begin{proof}
-At width one the endpoint marks force $1$ and $2s$ at the ends of a walk of length $2r-1$ on the new path. Their distance is $2s-1>2r-1$, which is impossible.
+At width one arc preservation forces parity preservation. The marks force $1$ and $2s$ at the ends of a walk of length $2r-1$ on the new path. Their distance is $2s-1>2r-1$, which is impossible.
 
 At width two the two masks in each list are distinct. Adjacent lists have disjoint mask sets since every source row points to every target row. They must therefore partition the four masks. Along the old path all odd letters have the same mask set, as do all even letters. The source set contains $00$ since no mask can point to $00$, and the target set contains $11$ since $11$ cannot point to any mask. After interchanging coordinates if needed, sources have $00,10$ and targets have $01,11$.
 
@@ -329,8 +327,7 @@ For a digraph of capacity greater than two, define its first gain length
 \[
  \ell(D)=\min\{d\ge1:\tr(D^{\vee d})>2^d\}.
 \]
-Write $g(D)$ for the length of its shortest alternating odd cycle.
-Theorem~\ref{main} gives an upper bound from any such cycle. There is also a converse that uses only the coordinates of a code.
+This minimum concerns ordered codes. Section~I equates capacities, not finite lengths. Let $g(D)$ be the length of a shortest alternating odd cycle.
 
 \begin{theorem}\label{girth}
 If $\ell(D)=d$, then $g(D)\le 2^d+1$. More precisely, in any ordered code of $2^d+1$ words, the letters in at least one coordinate induce a digraph containing an alternating odd cycle.
@@ -399,11 +396,11 @@ Table~\ref{bounds} summarizes the first five cases. For $r\ge5$ the construction
  (2^d+1)^{1/d}=2\exp\left(\frac{\log(1+2^{-d})}{d}\right).
 \]
 \section{Verification and conclusions}\label{finish}
-The supplementary file \texttt{Supplement.zip} contains the ten Lean modules, pinned build configuration, manuscript source, Python checker, and reproduction instructions. The checker reads the seven-cycle list, both tables and the sixteen mixed rows directly from the source. It checks the local substitutions for the eleven-cycle and independently tests the graph decomposition excluded in Corollary~\ref{seven}. It tests all $32{,}896$ forward pairs in the nine-cycle code and compares the algorithm of Section~\ref{graphs} with direct cycle enumeration on all $1{,}052{,}741$ labeled loopless digraphs of orders one through five.
+\texttt{Supplement.zip} contains ten Lean modules, pinned dependencies, the manuscript source, a Python checker and instructions. The checker reads the seven-cycle list, Tables~\ref{lists} and~\ref{eleven}, and the sixteen mixed rows directly from the source. It checks the eleven-cycle substitutions and all $2^{21}$ positive words for distinct masks and endpoint marks. It independently excludes the decomposition in Corollary~\ref{seven}. It tests all $32{,}896$ forward pairs in the nine-cycle code and compares the algorithm of Section~\ref{graphs} with direct cycle enumeration on all $1{,}052{,}741$ labeled loopless digraphs of orders one through five.
 
 The Lean development~\cite{code} verifies strict gain for every alternating odd cycle, including the bound at length $8\cdot3^{r-4}$ for $r\ge4$. It verifies the eight-coordinate witness and its decimal bound, and the threshold in terms of homomorphisms and common predecessors. The shorter lengths at $r=3$ and $r\ge5$, the width obstruction and the finite-length converses are proved here outside Lean. The same applies to simple-cycle extraction, the running time, the coloring interpretation and equivalence with bidirectional codes.
 
-Thus the alternating orientation uniquely maximizes Sperner capacity among orientations of an odd cycle, up to isomorphism. For general digraphs a coloring bounds all block lengths at once, whereas a cycle of length $2r+1$ gives a code at length $d_r$. The linear-time bound covers finding the certificate, not listing the codewords.
+Together with~\cite{KPS}, Theorem~\ref{main} shows that the alternating orientation uniquely maximizes Sperner capacity among orientations of an odd cycle, up to isomorphism. For general digraphs a coloring bounds all block lengths at once, whereas an alternating cycle of length $2r+1$ gives a code at length $d_r$. The linear-time bound covers finding the certificate, not listing the codewords.
 
 The first unresolved length in our analysis is $\ell(D_4)$. Can an ordered code beat the binary count in four, five, six or seven coordinates? More generally, can the exponential dependence of $d_r$ on $r$ be reduced? Does the alternating orientation attain the undirected capacity in the OR convention, as suggested in~\cite{KPS}?
 
@@ -425,7 +422,7 @@ G. Simonyi and G. Tardos, {\fontencoding{T1}\selectfont\textquotedbl}On directed
 \bibitem{N}
 E. Choudhary, {\fontencoding{T1}\selectfont\textquotedbl}The alternating nine-cycle has Sperner capacity greater than two,{\fontencoding{T1}\selectfont\textquotedbl} research note, 2026. [Online]. Available:\newline{\fontsize{7.8}{9}\selectfont\href{https://github.com/evch40/Math-Research/blob/ac226b45f7b5d50ee3893842206aefd73bd291cc/sperner-nine/SpernerNine.pdf}{https://github.com/evch40/Math-Research/blob/ac226b45f7b5d50ee3893842206aefd73bd291cc/sperner-nine/SpernerNine.pdf}}.
 \bibitem{Zhu}
-D. G. Zhu, {\fontencoding{T1}\selectfont\textquotedbl}An improved lower bound on the Shannon capacities of complements of odd cycles,{\fontencoding{T1}\selectfont\textquotedbl} 2025, \href{https://arxiv.org/abs/2402.10025v3}{arXiv:2402.10025v3}.
+D. G. Zhu, {\fontencoding{T1}\selectfont\textquotedbl}An improved lower bound on the Shannon capacities of complements of odd cycles,{\fontencoding{T1}\selectfont\textquotedbl} 2025,\newline\mbox{\href{https://arxiv.org/abs/2402.10025v3}{arXiv:2402.10025v3}}.
 \bibitem{AS}
 N. Almasi and G. Simonyi, {\fontencoding{T1}\selectfont\textquotedbl}Alternating odd cycles and orientations of Kneser-like graphs,{\fontencoding{T1}\selectfont\textquotedbl} 2025, \href{https://arxiv.org/abs/2508.18487}{arXiv:2508.18487}.
 \bibitem{Z3}

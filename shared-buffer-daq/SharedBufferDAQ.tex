@@ -1,0 +1,124 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.82in]{geometry}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\clip}{\operatorname{clip}}
+\title{One Adaptive Revisit for Blind\\ Shared-Buffer Data Acquisition}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An incompletely settled multiplexed measurement retains information about its predecessor. We ask how many equal-duration conversions are needed to recover $m$ unknown static inputs when the analog readout has one observable state and an unknown settling pole, with no selectable calibration reference. Every fixed schedule needs $2m$ conversions for uniform exact recovery. An adaptive schedule needs only $m+1$: scan each channel once and revisit the channel whose original predecessor is farthest from the last reading. The saving extends to known groups of channels with $g$ independently unknown poles, requiring exactly $m+g$ adaptive conversions, and disappears when each channel has its own pole. The rule is uniformly stable under bounded readout and transition errors, even when the pole itself is unidentifiable. At the minimum adaptive budget the slow-settling error scaling is minimax sharp. These are conversion-count and accuracy results for a fixed-dwell first-order model, not measured acquisition time or a general ADC calibration method.
+\end{abstract}
+
+\section{Model and what is counted}
+Let $x_1,\ldots,x_m$ be unknown voltages that remain constant over a scan. A multiplexer selects channel $c_t$ for conversion $t$. Each selection is held for the same duration, and the state at its end is available to a single voltage measurement:
+\begin{equation}\label{eq:state}
+ y_t=\rho_{g(c_t)}y_{t-1}
+        +(1-\rho_{g(c_t)})x_{c_t}+r_t,\qquad
+ z_t=y_t+e_t,\qquad
+ |r_t|\le\zeta,\quad |e_t|\le\eta.
+\end{equation}
+The channel-to-group map $g(\cdot)$ is known. Each of its $g$ nonempty groups has a fixed unknown coefficient in $[0,\bar\rho]$, with $0<\bar\rho<1$ and $\gamma=1-\bar\rho$. One group represents a common shared pole; multiple groups allow known ranges or source paths with distinct common rates. The analog state is a single scalar and is retained across selections. The first state $y_0$ is known for the exact comparison; the stability result also allows an initial snapshot $z_0$ with the same read-error allowance. If an initial state measurement is needed, it is charged equally to both schedules in addition to the stated conversion counts.
+
+A fixed schedule preassigns every label. An adaptive schedule may select a label or stop based only on earlier counted readings. We compare deterministic worst-case guarantees, not typical identifiability for random input contrasts. There is no selectable known voltage, uncounted intermediate read, reset, or longer settling dwell. Recovering the vector $x$ is the goal; the poles need not be identifiable on a constant transcript. For lower bounds inputs may be restricted to $|x_i-y_0|\le R$ for any fixed $R>0$.
+
+A dominant retained settling pole is a useful acquisition model, and vendor examples already document previous-channel dependence, dummy readings, controlled switching tests and use of known reference conversions \cite{TI,NI,LabJack,TIdesign}. Digital correction of partially settled readings also precedes this work, including inversion with a known settling curve \cite{Petrovic,SettlingReadout}. The scalar recurrence and geometric-extrapolation algebra are not new (compare Aitken \cite{Aitken}). The question is the blind conversion budget, at the same dwell and with the same initial information, when the calibration step itself must be chosen from the unknown channels.
+
+\section{The exact count separation}
+\begin{theorem}\label{thm:counts}
+For noiseless \eqref{eq:state}, $2m$ is the minimum fixed conversion budget that recovers every input vector. The minimum adaptive worst-case budget is $m+g$. Both statements hold for every $R>0$ on the input box above. The adaptive schedule needs only one data-dependent decision per group, after a first pass through that group.
+\end{theorem}
+
+\paragraph{Fixed schedules: the predecessor criterion.}
+First consider one shared pole and a fixed schedule covering all labels. Put $c_0=0$, representing the initial state. Form an undirected graph on labels $0,1,\ldots,m$. For each channel $i$ let $s_i$ be its first appearance. For each later appearance $t$ of $i$, add an edge between predecessor labels $c_{s_i-1}$ and $c_{t-1}$. Then the following criterion holds: the schedule works uniformly if and only if the graph is connected.
+
+To see sufficiency, repeated visits to the same channel satisfy
+\begin{equation}\label{eq:subtract}
+ y_t-y_{s_i}=\rho\,(y_{t-1}-y_{s_i-1}).
+\end{equation}
+Any nonzero denominator reveals the pole and then all inputs. Otherwise all outputs of each given channel coincide by \eqref{eq:subtract}. Their values can be regarded as attached to the labels, and the values at the endpoints of each graph edge coincide. If the graph is connected, every label value equals $y_0$ and the inputs are already identified.
+
+Conversely a disconnected graph gives a single tape consistent with distinct input vectors. Assign a value $v_i$ to each label, constant on components, with $v_0=y_0$. Give a noninitial component the value $y_0+\gamma R$ and all others $y_0$, and prescribe $y_t=v_{c_t}$. For every pole in $[0,\bar\rho]$ this tape is realized by
+\begin{equation}\label{eq:tape}
+ x_i(\rho)=\frac{v_i-\rho\,v_{c_{s_i-1}}}{1-\rho}.
+\end{equation}
+All such inputs lie in the stated box. The first upward jump of the tape comes from a channel's first occurrence and gives a separation of $\bar\rho R$ in that input between $\rho=0$ and $\rho=\bar\rho$. The ambiguity is not due to insufficient numerical precision.
+
+With $N$ conversions there are at most $N-m$ edges, so $N<2m$ cannot connect $m+1$ labels. This lower bound applies to every grouping by the subclass of equal poles. If a label is missing, that alone makes uniform recovery impossible. Two successive visits to each channel attain $2m$: a nonzero first step in a group yields its common rate from a pair, and if all such steps vanish the corresponding input values are already known. In particular, a fixed schedule with fewer conversions could succeed on generic data but has noiseless worst-case error at least $\bar\rho R/2$ (or $R$ if a label is unused), independently of the allowed number of bits.
+
+\paragraph{Adaptive schedules: take the last decision after the first pass.}
+Process each group contiguously. Within a group make one pass through its $n$ channels, reindexing locally so that its first-pass states are $y_1,\ldots,y_n$. Revisit the channel originally read at
+\[
+ j\in\operatorname*{arg\,max}_{1\le i\le n}|y_n-y_{i-1}|.
+\]
+The new reading satisfies $y_{n+1}-y_j=\rho(y_n-y_{j-1})$. If the maximized denominator is nonzero this reveals the rate, irrespective of the values of the other channels. If it is zero all state readings in the first pass equal its initial state, and all its inputs equal that state. Process the next group beginning at the state produced by the revisit. There are $m+g$ conversions in total.
+
+For minimality consider any policy with worst-case budget below $m+g$. Run it with all rates zero and pairwise distinct strictly interior input voltages, all different from $y_0$. If some channel is unseen, changing its value is undetectable. Otherwise some group has no repeat. Change that group's pole to a small positive value, and redefine each of its once-observed inputs by the inverse formula $(y_t-\rho y_{t-1})/(1-\rho)$, using the original predecessor and output. The values stay strictly in range. All other channels are unchanged and the complete sequence of readings is identical, so the policy makes the same decisions. There is a nonzero departure on each first visit in that group, so its input vector changed. This completes the proof of Theorem~\ref{thm:counts}.
+
+\section{Uniform robustness at the minimum budget}
+Define $B=\zeta+(1+\bar\rho)\eta$. In a group, choose the revisit using the observed values, $j\in\arg\max_i|z_n-z_{i-1}|$, and denote $D=z_n-z_{j-1}$, $M=|D|$. Estimate $\rho$ by projecting $(z_{n+1}-z_j)/D$ onto $[0,\bar\rho]$ if $M>0$, and by any number in this interval if $M=0$. Projection cannot increase the error in an admissible true pole. The revisit identity with bounded innovations gives
+\begin{equation}
+ |z_{n+1}-z_j-\rho D|\le2B,\qquad
+ |\widehat\rho-\rho|\,M\le2B.
+\end{equation}
+Every first-pass observed increment satisfies $|z_i-z_{i-1}|\le2M$: both states are no farther than $M$ from $z_n$, including $z_n$ itself. The obvious inverse is
+\[
+ \widehat x_{c_i}=z_{i-1}+\frac{z_i-z_{i-1}}{1-\widehat\rho}.
+\]
+With the true $\rho$ substituted this differs from $x_{c_i}$ by at most $B/\gamma$. Replacing $\rho$ by $\widehat\rho$ adds at most $|z_i-z_{i-1}||\widehat\rho-\rho|/\gamma^2$. Consequently
+\begin{equation}\label{eq:robust}
+  \|\widehat x-x\|_\infty\le B/\gamma+4B/\gamma^2 .
+\end{equation}
+There is no needed lower bound on contrast. At $M=0$ the observed increments are all zero and the rate estimate drops out. In other words, a pole can be hard to estimate precisely exactly when improving that estimate has little effect on the recovered inputs. The argument is local to the group, so the errors in \eqref{eq:robust} do not grow with the number of channels or groups. A fixed schedule of consecutive pairs can similarly use the maximum first-read step per group to calibrate its pole, giving $B/\gamma+2B/\gamma^2$ under the same read and transition assumptions.
+
+\begin{theorem}\label{thm:minimax}
+At the conversion budget $m+g$, in the model of Theorem~\ref{thm:counts} with bounded errors, the deterministic minimax error is of order
+\[
+ \min\left\{R,\frac{\eta+\zeta}{\gamma^2}\right\}
+\]
+with absolute multiplicative constants, for all known groupings, all $0<\gamma<1$, and a known initial state $y_0$. The lower bound uses no hardware noise model beyond the allowances in \eqref{eq:state}.
+\end{theorem}
+
+\begin{proof}
+The upper bound follows from \eqref{eq:robust} or the trivial estimator $y_0$. Translate $y_0=0$. Let $q=\max(\eta,\zeta)$. For $\gamma>1/2$, take all rates zero and all inputs $+\min(R,q)$ or all $-\min(R,q)$. A zero tape is possible in both cases by absorbing the entire difference in the permitted read or transition error. This gives the claimed lower bound in that regime. The case $q=0$ is trivial.
+
+For $0<\gamma\le1/2$, consider an arbitrary deterministic policy with budget $m+g$. Generate a noiseless baseline tape with all group rates $\rho_+=1-\gamma$. Before the first repeated visit, assign each newly sampled voltage so its output alternates between $h$ and $-h$, starting at $h=\gamma R/8$. After the first repeated visit, on first encountering a new group, choose that new channel's voltage to have magnitude $R/4$ and sign opposite the previous state (either sign if zero); assign zero to other newly visited channels. On a repeat use its already assigned voltage. This defines a physically possible static set of voltages, since each one is fixed at its first visit and influences no earlier observation. All states and assigned values have magnitude at most $R/4$. Each group's first step has magnitude at least $h$.
+
+If some channel was never visited, it could take either endpoint of $[-R,R]$ without changing the tape. If a group was visited but never repeated, decrease its pole by $\gamma$ (still nonnegative), and for its channels define
+\begin{equation}\label{eq:alt}
+ x_i'=\frac{\gamma x_i+d\,y_{t_i-1}}{\gamma+d},
+\end{equation}
+with $d=\gamma$ and $t_i$ its first visit, using the baseline predecessor. This keeps the \emph{entire} tape unchanged and all voltages in range. The first channel of that group changes by at least $h/(2\gamma)=R/16$. These cases already furnish the required bound.
+
+Otherwise every group has exactly one repeat. Select the group whose repeat occurs first in the complete tape; write $t$ for this repeat and $s$ for the earlier acquisition of that channel. Decrease only this group's rate by $d=\min(\gamma,q/(2h))$ and use \eqref{eq:alt} for all of its channels. The analog tapes are identical up to the repeat. At that repeat the change in state is $-d(y_{t-1}-y_{s-1})$; both predecessors have magnitude at most $h$, since there was no earlier repeat. The change is therefore at most $q$. If $q=\zeta$, cancel it there by one allowed transition error. If $q=\eta$, hide it by read error; at every subsequent sample the state difference contracts by a factor in $[0,\bar\rho]$, because all first visits in the changed group satisfy the baseline recurrence when given its baseline predecessor, that group has no other repeats, and the other groups are unchanged. All observations can thus be kept exactly equal to the baseline tape. In particular the same adaptive decisions are made. Yet for the first channel in the altered group, acquired before its repeat, the voltage separation is at least $hd/[\gamma(\gamma+d)]$. Half the separation is at least $\min(R/32,q/(8\gamma^2))$. Since $q\ge(\eta+\zeta)/2$, this proves the claimed order.
+\end{proof}
+
+\section{Readout architecture and independent checks}
+\paragraph{When the conversion gap does and does not apply.}
+The two-sided range about the initial state is material. For example, with one common rate, $y_0=0$ and all inputs nonnegative, the fixed schedule $1,2,\ldots,m,1$ identifies the voltages noiselessly. If the final first-pass state is positive, \eqref{eq:subtract} identifies the rate at once. If that state is zero after some positive excursion, the positive-memory alternative would have left a positive state, so the rate is zero. If there is no excursion every input is zero. Nor is the theorem a bound for instruments with a known selectable pilot sharing the buffer pole: reading a known voltage distinct from the starting state at the start identifies the pole in one extra fixed conversion. This one-sided counterexample is noiseless: the final contrast can be small after a large earlier excursion. Known ground/reference, external excitation, different per-channel dwell lengths, deliberate precharge or additional observable states are resources not granted to either schedule in the blind comparison.
+
+The grouping condition also matters. If each channel has an independent unknown pole, $g=m$ and adaptation saves no conversions. If physical poles differ only slightly from the assigned group pole, their effect can be included in $\zeta$ provided the resulting per-step deviation is bounded. For example, at an ideal first-order step a pole discrepancy $\Delta\rho_t$ gives residual $\Delta\rho_t(y_{t-1}-x_{c_t})$. The robustness guarantee uses the bound on this innovation, not a claim every analog input has the same physical time constant.
+
+\paragraph{Model check before scheduling.}
+A concrete bench is a multiplexer driving one explicit shared RC state, isolated from internal ADC reset by a sufficiently fast high-impedance monitor. Set $T_{\rm dwell}$ and verify continuity of the shared state; in the simple passive case $\rho=\exp(-T_{\rm dwell}/RC)$. Use stable sources, independently measure their levels and timing, and ensure the deliberately shared resistance dominates source and switch variations or group those variations explicitly. Calibrate residuals on held-out up/down transitions, voltage ranges, and channel orders before using a common rate assumption. Multipole settling, saturation, feedthrough and charge sharing may invalidate \eqref{eq:state}; the recurrence uses the observed state, not a hidden node reconstructed from a conversion pipeline. Some actual devices reset the sample capacitor on certain transitions, and source impedance can materially change the decay \cite{TI,LabJack,ADI}. Thermally fluctuating or quantized measurements need a calibration or statistical interpretation of $\eta$; the theorem is deterministic and does not assume that quantization is independent.
+
+The one decision after each pass uses only the minimum and maximum predecessor readings and their channel labels, because the farthest predecessor from the terminal state must be one of these extremes. At equal dwell, for example, sixteen channels in two groups need eighteen conversions instead of thirty-two for the uniform blind task. If a conversion slot takes $T_s$ and the extra decision latency across the groups is $L_{\rm dec}$, the conversion saving only improves frame time when $L_{\rm dec}<(m-g)T_s$, all else equal. Any decision wait must preserve the assumed state; otherwise the acquisition has a different dwell and must be re-modeled and re-tested. Actual timing depends on conversion pipelining, scan programming, and switching overhead. A hardware comparison would need to account for these, hold the same interval and initial information, and measure source-voltage error independently using identical input conditions, not treat a model count as a measured sample-rate increase. Reference-guided and pre-sampling correction protocols are established \cite{Petrovic,TI}; they solve a different experiment.
+
+\paragraph{Acknowledgment.}
+OpenAI's GPT-6.2 Astra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{TI} Texas Instruments, \emph{Methods for Mitigating ADC Memory Cross-Talk}, application report SPRACW9A. \href{https://www.ti.com/lit/an/spracw9a/spracw9a.pdf}{Report}.
+\bibitem{NI} National Instruments, \emph{How to Eliminate Ghosting in Multiplexed DAQ Measurements}, support documentation. \href{https://knowledge.ni.com/KnowledgeArticleDetails?id=kA03q000000YHy6CAG&l=en-US}{Article}.
+\bibitem{LabJack} LabJack, \emph{Analog Input Settling Time}, application note. \href{https://support.labjack.com/docs/analog-input-settling-time-app-note}{Article}.
+\bibitem{TIdesign} Texas Instruments, \emph{16-Bit, 400-kSPS, Four-Channel MUX Data Acquisition System for High-Voltage Inputs Reference Design (Rev. B)}, TIDU181B. \href{https://www.ti.com/lit/ug/tidu181b/tidu181b.pdf}{Design guide}.
+\bibitem{Petrovic} B. Petrovic, Method and system for accelerated analog to digital conversion, \href{https://patents.google.com/patent/US8223046B2/en}{US Patent 8223046 B2} (2012).
+\bibitem{SettlingReadout} J. M. Rothberg and T. Rearick, readout settling model in \href{https://patents.google.com/patent/US20180313782A1/en}{US Patent Application 20180313782 A1}, Eqs.~22--23 (2018).
+\bibitem{Aitken} A. C. Aitken, On Bernoulli's numerical solution of algebraic equations, \emph{Proc. Roy. Soc. Edinburgh} 46, 289--305 (1927). \href{https://doi.org/10.1017/S0370164600022070}{DOI}.
+\bibitem{ADI} Analog Devices, \emph{Performance Optimization of Multichannel Data Acquisition (DAQ) Systems}. \href{https://www.analog.com/en/resources/analog-dialogue/articles/performance-optimization-of-multichannel-data-acquisition-daq-systems.html}{Technical article}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rms}{\mathrm{rms}}
+\hypersetup{pdftitle={One voltage pattern is optimally conditioned for a buried leakage layer},pdfauthor={Evyavan Choudhary}}
+\title{One voltage pattern is optimally conditioned\\for a buried leakage layer}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the exact global inverse Lipschitz constant for recovering unknown shunt conductances on one known buried layer of a calibrated resistor stack from a uniform top voltage and the vector of top currents. The constant is the reciprocal of the product of the zero- and highest-mode transfers at the uniform maximal leakage. For a weighted regular bipartite lateral graph, even the full boundary response has the same worst-case constant in operator norm. In that case the same single drive is first-order minimax under bounded deterministic current error, even against adaptive unit-voltage experiments. The result is for a discrete ohmic model with separate current readouts at all top nodes; it does not hold with only total current. A homogeneous stack gives explicit exponential depth loss, with an additional inverse-depth factor in the unshunted background.
+\end{abstract}
+
+\section{Setting and main results}
+
+Let $L$ be the Laplacian of a known connected undirected weighted graph on $N\ge2$ vertices, and let $\lambda_*=\lambda_{\max}(L)$. The stack has layers $0,1,\ldots,H$, $H\ge2$. Its lateral conductance Laplacian in layer $j$ is $h_jL$, $h_j\ge0$. Adjacent layers $j,j+1$ are joined pointwise with conductance $v_j>0$, $0\le j<H$. Every interior node of layer $j$ has known conductance $\mu_j\ge0$ to the ideal reference. The bottom layer $H$ is held at that reference. The top layer $0$ is accessible: prescribed voltages $f$ give the vector of currents entering the entire stack, $\Lambda(u)f$. The only unknowns are additional shunts $u\in[0,U]^N$, $U>0$, to the same reference at a known layer $d\in\{1,\ldots,H-1\}$. Any known top shunts can be included in $\Lambda$ and cancel in response differences.
+
+All vectors on a layer use $\|y\|_{\rms}=(N^{-1}\sum_i|y_i|^2)^{1/2}$. The induced operator norm $\|\cdot\|_{\op}$ of a top response matrix is its usual spectral norm, since the input and output norms are scaled the same way. In particular $\mathbf 1$ is a unit drive. The dimensionless number comparing conductance differences with normalized current differences will be denoted by $c$.
+
+For a lateral Laplacian eigenvalue $x\ge0$, write $M(x)$ for the baseline interior vertical tridiagonal matrix. Its $j$th diagonal is $v_{j-1}+v_j+\mu_j+h_jx$, and its $(j,j+1)$ and $(j+1,j)$ entries are $-v_j$, for the interior index range. Define
+\begin{equation}
+ t(x)=v_0(M(x)^{-1})_{d1},\qquad
+ g(x)=(M(x)^{-1})_{dd},\qquad
+ F_U(x)=\frac{1+U g(x)}{t(x)}.
+ \label{eq:mode}
+\end{equation}
+Thus $1/F_U(x)$ is the voltage transfer to the target layer when all its unknown shunts are set to their maximal value. Put
+\begin{equation}
+             c=\frac1{F_U(0)F_U(\lambda_*)}.
+ \label{eq:constant}
+\end{equation}
+
+\begin{theorem}[Exact one-drive conditioning]\label{thm:main}
+For every calibrated stack described above,
+\begin{equation}
+ \inf_{u\ne w\in[0,U]^N}
+     \frac{\|(\Lambda(u)-\Lambda(w))\mathbf1\|_{\rms}}
+          {\|u-w\|_{\rms}} = c .
+ \label{eq:one}
+\end{equation}
+If the lateral graph is weighted regular and bipartite, the infimum remains $c$ with the numerator replaced by $\|\Lambda(u)-\Lambda(w)\|_{\op}$. Its least distinguishable direction in the proof is a sign change across the two color classes, at a parameter tending to $U\mathbf1$ from within the box.
+\end{theorem}
+
+\begin{theorem}[Small-noise optimality]\label{thm:noise}
+For a fixed stack with regular bipartite lateral graph, the minimax RMS parameter error with one uniform drive and current error of RMS at most $\epsilon$ is
+\[
+              \epsilon/c+O(\epsilon^2)
+               \qquad (\epsilon\downarrow0).
+\]
+The same leading term holds when optimizing over strategies allowed any positive number of adaptive drives of norm at most one, with an adversarial current error of RMS at most $\epsilon$ on each reply. It also holds with the full response matrix if its error is bounded by $\epsilon$ in operator norm.
+\end{theorem}
+
+The equality with full data is geometric, not a property of arbitrary stacks. For example, if $N$ is odd and at least one interior lateral multiplier is positive, the full-data infimum is strictly greater than $c$ (Theorem~\ref{prop:odd}). No topology is unknown in these statements.
+
+\paragraph{Prior results.}
+Boyer, Garzella and Guevara Vasquez \cite[Section~6]{Boyer} study recovery of diagonal potentials on finite networks from full boundary maps, give the relevant two-solution identity, and establish generic solvability criteria. The product-stack Cauchy recurrence and its vertical resolvent are also known; see Ara\'uz, Carmona and Encinas \cite[Section~3]{Arauz} for generalized cylinders. Lam and Pylyavskyy \cite{Lam} study a cylindrical inverse problem for edge conductances rather than one nodal leakage sheet. Closely related continuum problems include single-measurement boundary corrosion \cite{Alessandrini,Sincich} and interior Robin transmission with finite measurements and stability guarantees \cite{Harrach,Brojatsch}. The results here do not assert that one-drive uniqueness or layer continuation is new. The issue is exact optimal conditioning over an entire shunt box, including equality with all top patterns in the specified graph class and the resulting deterministic minimax constant.
+
+\section{Layer transfer and a nonlinear inverse}
+
+Use the real symmetric interior conductance matrix $K$ at $u=0$. It is positive definite: its energy is a sum of edge and shunt terms with both end layers fixed at zero, and every interior node has a vertical path to a fixed layer. Its off-diagonal entries are nonpositive. The same holds for $K_u=K+E_dD_u E_d^\top$, where $D_u=\diag(u)$ and $E_d$ inserts a vector at layer $d$. These grounded matrices have entrywise nonnegative inverses by the discrete maximum principle. Let $C=v_0E_1$ be the interior source induced by the top voltage, and put
+\[
+ T_u=E_d^\top K_u^{-1}C,\quad T=T_0=t(L),\quad
+ G=E_d^\top K^{-1}E_d=g(L).
+\]
+The functions of $L$ follow from simultaneous diagonalization of the known layer blocks. The bottom does not contribute to the source because it is fixed at zero. From the equations and block elimination,
+\begin{equation}
+ T_u=(I+G D_u)^{-1}T,\qquad
+ \Lambda(u)-\Lambda(w)=T_w^\top D_{u-w}\,T_u .
+ \label{eq:two}
+\end{equation}
+For the second identity, the top Schur complement is the known top block minus $C^\top K_u^{-1}C$, and the difference of the inverses factors through $E_d D_{u-w}E_d^\top$. The first identity also follows by viewing $D_uT_u f$ as a sheet current subtracted from the baseline interior source.
+
+For one uniform drive there is a closed-form noiseless reconstruction. If $y=(\Lambda(u)-\Lambda(0))\mathbf1$ and $z=D_uT_u\mathbf1$ are the additional top-response vector and the actual sheet leakage current, then
+\begin{equation}
+          z=T^{-1}y,\qquad a=T\mathbf1-Gz,\qquad
+                       u_i=z_i/a_i .
+ \label{eq:inverse}
+\end{equation}
+Indeed \eqref{eq:two} gives $y=Tz$, and subtracting the sheet-current response from the baseline gives the sheet voltage $a=T_u\mathbf1$. Invertibility of $T$ and a uniform positive denominator are proved below. This inverse is nonlinear, even though each forward resistor network is linear in the applied voltage.
+
+\begin{lemma}\label{lem:ratio}
+The functions $1/t$ and $g/t$ are positive and nondecreasing on $[0,\infty)$. The function $F_U$ is positive, nondecreasing and log-concave there. If some interior $h_j>0$, $F_U$ is strictly increasing.
+\end{lemma}
+\begin{proof}
+Let $P_d=\prod_{j=0}^{d-1}v_j$. Write $M_L=M[1:d-1]$ and $M_R=M[d+1:H-1]$ for the leading and trailing principal blocks; an empty determinant is 1. Tridiagonal cofactors give
+\begin{equation}
+ \frac1{t}=\frac{\det M}{P_d\det M_R},\qquad
+ \frac{g}{t}=\frac{\det M_L}{P_d},\qquad
+ F_U=\frac{\det(M+U e_de_d^\top)}{P_d\det M_R}.
+ \label{eq:det}
+\end{equation}
+For instance the cofactor from the $(d,1)$ inverse entry has the forced chain of $d-1$ consecutive off-diagonal factors and the determinant of the trailing block. The diagonal inverse entry at $d$ separates into leading and trailing determinants. The last formula follows by expanding the determinant in the added diagonal entry. These identities show positivity. The leading determinant is nondecreasing because its logarithmic derivative is the trace of a product of two nonnegative definite matrices.
+
+First take all $h_j>0$. Congruence by $\diag(h_j)^{-1/2}$ makes the numerator matrix pencil in the last ratio $P+xI$ for a fixed positive definite $P$; its corresponding trailing pencil is a principal submatrix $P_R+xI$. The congruence changes the ratio by a positive constant independent of $x$. Write the ascending eigenvalues of $P$ and $P_R$ as $\alpha_1,\ldots,\alpha_{H-1}$ and $\beta_1,\ldots,\beta_{H-d-1}$. Interlacing gives $\alpha_j\le\beta_j$ when $\beta_j$ is present. The first derivative of the logarithm of the ratio is $\sum_j(x+\alpha_j)^{-1}-\sum_j(x+\beta_j)^{-1}\ge0$. Its second derivative is $-\sum_j(x+\alpha_j)^{-2}+\sum_j(x+\beta_j)^{-2}\le0$. The same argument with $U=0$ yields monotonicity of $1/t$. For some $h_j=0$, replace each $h_j$ by $h_j+\delta$ and pass to the pointwise limit as $\delta\downarrow0$ in the order and log-concavity inequalities. Finally, $1/F_U=v_0[(M+Ue_de_d^\top)^{-1}]_{d1}$. Its $x$ derivative is strictly negative when any $h_j>0$: differentiate the inverse and use the strictly positive entries of the inverse of this connected grounded tridiagonal matrix.
+\end{proof}
+
+\section{The sharp constants}
+
+Set $\tau_U(x)=1/F_U(x)$. Adding positive shunts decreases sheet voltages for the nonnegative top drive $\mathbf1$:
+\begin{equation}
+         T_u\mathbf1\ \ge\ T_{U\mathbf1}\mathbf1
+                        =\tau_U(0)\mathbf1 .
+ \label{eq:order}
+\end{equation}
+This is entrywise: the difference of the interior solutions equals $K_u^{-1}(K_{U\mathbf1}-K_u)K_{U\mathbf1}^{-1}C\mathbf1$, a product of entrywise nonnegative matrices and vectors. In particular the denominator in \eqref{eq:inverse} has a positive known lower bound. On the other hand, by \eqref{eq:two} and Lemma~\ref{lem:ratio},
+\begin{align}
+ \|T_w^{-1}\|_{\op}&\le
+       \|T^{-1}\|_{\op}+\|T^{-1}G\|_{\op}\,\|D_w\|_{\op}\nonumber\\
+ &\le \frac1{t(\lambda_*)}
+          +U\frac{g(\lambda_*)}{t(\lambda_*)}
+    =F_U(\lambda_*).
+ \label{eq:invbound}
+\end{align}
+Applying the second identity of \eqref{eq:two} to $\mathbf1$ and using \eqref{eq:order} and \eqref{eq:invbound} gives
+\begin{equation}
+ \|(\Lambda(u)-\Lambda(w))\mathbf1\|_{\rms}
+       \ge c\|u-w\|_{\rms}.
+ \label{eq:lb}
+\end{equation}
+The same lower bound holds for the full matrix norm, since $\|\mathbf1\|_{\rms}=1$.
+
+To prove sharpness for the one drive, let $\phi$ be a real $\lambda_*$-eigenvector of $L$ of RMS one. Approach $U\mathbf1$ by two feasible parameters whose difference is $\delta\phi$; for example, take midpoint $(U-\delta\|\phi\|_\infty/2)\mathbf1$ and half-difference $\delta\phi/2$. For small $\delta>0$ both are in the box. The derivative from \eqref{eq:two} is
+\[
+    \mathcal A_\phi=\mathrm D\Lambda(U\mathbf1)[\phi]
+              =\tau_U(L)D_\phi\tau_U(L),\qquad
+              \mathcal A_\phi\mathbf1 = c\phi .
+\]
+This proves \eqref{eq:one} by taking the limit of the secant ratios.
+
+Now suppose every lateral weighted degree is $s>0$ and the graph is bipartite. Let $\chi_i$ be $1$ or $-1$ on the two classes, and $J=D_\chi$. Each class has the same total degree, and $JLJ=2sI-L$, with $\lambda_*=2s$ because $L\chi=2s\chi$. Therefore the full response derivative in the sign direction satisfies
+\begin{equation}
+ \|\mathcal A_\chi\|_{\op}
+    =\max_{x\in\operatorname{spec}(L)}\tau_U(x)\tau_U(2s-x)
+    =\tau_U(0)\tau_U(2s)=c .
+ \label{eq:fullsharp}
+\end{equation}
+For the last equality, $\log \big(F_U(x)F_U(2s-x)\big)$ is concave on $[0,2s]$ and its equal endpoint values bound it below. Both endpoints are spectral values. The same feasible secants now prove sharpness for the full matrix. This concludes Theorem~\ref{thm:main}. In particular splitting a total squared voltage budget $\sum_j\|f_j\|_{\rms}^2\le1$ among many nonadaptive drives cannot improve this worst-case modulus in the direct sum of their RMS data spaces: the stacked difference norm is bounded by the full matrix norm, while the single uniform drive already attains its worst-case modulus.
+
+\begin{theorem}[A necessary condition for equality]\label{prop:odd}
+If the lateral graph is connected and some interior $h_j>0$, equality of the full-data lower modulus with $c$ requires that the $\lambda_*$-eigenspace of $L$ contain a real vector with every entry of modulus one. Thus for odd $N$ the full-data lower modulus is strictly larger than $c$.
+\end{theorem}
+\begin{proof}
+The graph of the interior matrix is connected under the stated hypotheses. Hence $K_u^{-1}$ is strictly positive entrywise; this follows by the path expansion after a common nonnegative shift, integrating the positive semigroup. Thus \eqref{eq:order} is strict at every vertex if $u\ne U\mathbf1$. Any sequence of nontrivial secants whose full-data ratios tend to $c$ has, after extracting subsequences, endpoints converging to the same parameter: if the limiting endpoints were distinct, applying \eqref{eq:lb} in the order using the strictly larger sheet voltages at an endpoint different from $U\mathbf1$ would give a strict inequality. If the common limit were $w\ne U\mathbf1$, continuity of the derivative and the strict sheet voltage comparison at $w$ would give the same strict inequality for the limiting normalized direction. The common limit is thus $U\mathbf1$.
+
+Pass to a further subsequence so that the directions converge to an RMS-unit $\phi\in\R^N$. Then $\|\mathcal A_\phi\|_{\op}=c$. Since $\mathcal A_\phi\mathbf1=\tau_U(0)\tau_U(L)\phi$ and $\tau_U$ is strictly decreasing by Lemma~\ref{lem:ratio}, equality forces $\phi$ into the $\lambda_*$-eigenspace and $\mathcal A_\phi\mathbf1=c\phi$. The matrix $\mathcal A_\phi$ is self-adjoint, and $\|\mathcal A_\phi\mathbf1\|_{\rms}=c=\|\mathcal A_\phi\|_{\op}$ implies $\mathcal A_\phi^2\mathbf1=c^2\mathbf1$ by positivity of $c^2I-\mathcal A_\phi^2$. Thus $\mathcal A_\phi\phi=c\mathbf1$. But $\mathcal A_\phi\phi=\tau_U(\lambda_*)\tau_U(L)(\phi^2)$, where $\phi^2$ is entrywise, so invertibility gives $\phi^2=\mathbf1$. Such a real vector cannot be orthogonal to $\mathbf1$ when $N$ is odd, whereas an eigenvector for $\lambda_*>0$ must be orthogonal to $\mathbf1$.
+\end{proof}
+
+\section{Deterministic measurement error}
+
+For the upper bound in Theorem~\ref{thm:noise}, the inverse on the noiseless one-drive data set is $1/c$-Lipschitz by \eqref{eq:lb}. Kirszbraun's theorem \cite{Kirszbraun} extends it to the ambient Euclidean data space without changing this Lipschitz constant, and projection to the box cannot increase the error. Thus the optimal one-drive risk is at most $\epsilon/c$ for every $\epsilon$. If an explicit estimate is desired at small $\epsilon$, use \eqref{eq:inverse} with the observed data and clip to the box. In fact the noisy $\widetilde z=z+T^{-1}e$ gives $\widetilde a=a-GT^{-1}e$, and
+\[
+ \widetilde u-u=\diag(\widetilde a)^{-1}(I+D_uG)T^{-1}e .
+\]
+For a fixed stack, $\min_i\widetilde a_i\ge\tau_U(0)-O(\epsilon)$ by \eqref{eq:order} and norm equivalence. The transpose of \eqref{eq:invbound} bounds the operator multiplying $\diag(\widetilde a)^{-1}$ by $F_U(\lambda_*)$. Thus this explicit estimator has error at most $\epsilon/c+O(\epsilon^2)$. With a noisy full matrix, applying it to $\mathbf1$ gives a noisy one-drive data vector with the same error bound.
+
+For the lower bound take the two checkerboard parameters $u_\pm=U\mathbf1-\delta(\mathbf1\mp\chi)/2$. They are feasible for $\delta\le U$ and have RMS separation $\delta$. Analyticity of the finite grounded inverse and \eqref{eq:fullsharp} give
+$\|\Lambda(u_+)-\Lambda(u_-)\|_{\op}\le c\delta+O(\delta^2)$.
+Choose $\delta=2\epsilon/c-O(\epsilon^2)$ with sufficiently large fixed constant in the subtraction, so the matrix midpoint is within $\epsilon$ of both responses. For any drive of norm at most one, return this same midpoint applied to that drive. These replies meet the per-query error constraint in both worlds even if the drives are chosen adaptively. A single shared estimate must have error at least $\delta/2$ for one world, by the triangle inequality. The matrix midpoint also yields the lower bound for a noisy full matrix. This proves Theorem~\ref{thm:noise} for fixed stacks, with constants not asserted uniform as conditioning deteriorates. It is not a model of independent errors that could average away across repeated observations.
+
+\section{Depth loss in a homogeneous stack}
+
+For constant interior $h,\mu$ and constant vertical conductance $v$, let
+\[
+ \kappa(x)=\operatorname{arcosh}\!\left(1+\frac{\mu+hx}{2v}\right).
+\]
+The homogeneous vertical recurrence and the centered discrete Green function give
+\begin{equation}
+ t(x)=\frac{\sinh((H-d)\kappa(x))}{\sinh(H\kappa(x))},\qquad
+ g(x)=\frac{\sinh(d\kappa(x))\sinh((H-d)\kappa(x))}
+              {v\sinh(\kappa(x))\sinh(H\kappa(x))}.
+ \label{eq:hyper}
+\end{equation}
+Indeed the homogeneous mode from the top with a grounded back is proportional to $\sinh((H-j)\kappa)$; the Green function is obtained by matching it to the solution $\sinh(j\kappa)$ from the grounded top at the source layer. These formulas also follow from \eqref{eq:det} by the tridiagonal determinant recurrence. At $\kappa=0$ they read $t=(H-d)/H$ and $g=d(H-d)/(vH)$.
+
+For fixed $\mu>0$, as $d\to\infty$ with $H\ge2d$, \eqref{eq:constant} and \eqref{eq:hyper} give
+\[
+ c\sim \frac{e^{-d(\kappa(0)+\kappa(\lambda_*))}}
+ {\big(1+U/(2v\sinh\kappa(0))\big)
+  \big(1+U/(2v\sinh\kappa(\lambda_*))\big)}.
+\]
+In the same depth regime $H\ge2d$, if $\mu=0$ and $h\lambda_*>0$, $F_U(0)=H/(H-d)+Ud/v$ instead, and
+\[
+       c\sim \frac{v}{Ud}\,
+            \frac{e^{-d\kappa(\lambda_*)}}{1+U/(2v\sinh\kappa(\lambda_*))}.
+\]
+Thus the burial penalty involves the best-transmitted and worst-transmitted lateral modes together, not two copies of the worst-transmitted mode. If both $\mu$ and $h$ vanish, then both endpoint modes use the zero-decay formula and $c\sim (v/(Ud))^2$.
+
+\paragraph{Readout and model limits.}
+An even ring or periodic rectangular mesh is a regular bipartite example, provided any periodic lengths are even. A general open rectangular grid is not regular and does not automatically have the full-data equality. One uniform drive still requires the separate top currents. For a regular bipartite graph, consider two distinct checkerboards $u_\pm=b\mathbf1\pm h'\chi$ in the box. The span of $\mathbf1,\chi$ is invariant in the layer equations for these profiles. Changing the sign of $h'$ conjugates this two-mode system by the operator fixing $\mathbf1$ and negating $\chi$, hence the uniform-drive total top current is identical for both. Thus a tied-pad ammeter does not implement the observation model.
+
+For physical RMS top voltage $V_{\rm drive}$ and current error radius $\epsilon_I$, the leading bound for conductance RMS error is $\epsilon_I/(V_{\rm drive}c)$ in siemens. The voltage constraint is not a power budget. The calculation assumes calibrated ohmic layers, known defect depth, known grounds and separately observable currents. It does not determine unknown interlayer links, defect geometry or depth, contact corrections, a laboratory noise floor or a production test threshold.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{9}
+\bibitem{Boyer} J. Boyer, J. J. Garzella and F. Guevara Vasquez, On the solvability of the discrete conductivity and Schr\"odinger inverse problems, \emph{SIAM J. Appl. Math.} 76 (2016), 1053--1075. \href{https://doi.org/10.1137/15M1043479}{doi:10.1137/15M1043479}.
+\bibitem{Arauz} C. Ara\'uz, A. Carmona and A. M. Encinas, Overdetermined partial resolvent kernels for finite networks, \emph{J. Math. Anal. Appl.} 435 (2016), 96--111. \href{https://doi.org/10.1016/j.jmaa.2015.10.028}{doi:10.1016/j.jmaa.2015.10.028}.
+\bibitem{Lam} T. Lam and P. Pylyavskyy, Inverse problem in cylindrical electrical networks, \emph{SIAM J. Appl. Math.} 72 (2012), 767--788. \href{https://doi.org/10.1137/110846476}{doi:10.1137/110846476}.
+\bibitem{Alessandrini} G. Alessandrini, L. Del Piero and L. Rondi, Stable determination of corrosion by a single electrostatic boundary measurement, \emph{Inverse Problems} 19 (2003), 973--984. \href{https://doi.org/10.1088/0266-5611/19/4/312}{doi:10.1088/0266-5611/19/4/312}.
+\bibitem{Sincich} E. Sincich, Lipschitz stability for the inverse Robin problem, \emph{Inverse Problems} 23 (2007), 1311--1326. \href{https://doi.org/10.1088/0266-5611/23/3/027}{doi:10.1088/0266-5611/23/3/027}.
+\bibitem{Harrach} B. Harrach, Uniqueness, stability and global convergence for a discrete inverse elliptic Robin transmission problem, \emph{Numer. Math.} 147 (2021), 29--70. \href{https://doi.org/10.1007/s00211-020-01162-8}{doi:10.1007/s00211-020-01162-8}.
+\bibitem{Brojatsch} A. Brojatsch and B. Harrach, On the required number of electrodes for uniqueness and convex reformulation in an inverse coefficient problem, \emph{Inverse Problems} 41 (2025), 105011. \href{https://doi.org/10.1088/1361-6420/ae1055}{doi:10.1088/1361-6420/ae1055}.
+\bibitem{Kirszbraun} M. Kirszbraun, \"Uber die zusammenziehende und Lipschitzsche Transformationen, \emph{Fund. Math.} 22 (1934), 77--108. \href{https://doi.org/10.4064/fm-22-1-77-108}{doi:10.4064/fm-22-1-77-108}.
+\end{thebibliography}
+\end{document}

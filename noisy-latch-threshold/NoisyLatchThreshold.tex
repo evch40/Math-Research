@@ -1,0 +1,214 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two-stage resolution delay in a noisy regenerative latch model},pdfauthor={Evyavan Choudhary}}
+\setlength{\emergencystretch}{1.7em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{\vspace{-1.25em}Two-stage resolution delay\\ in a noisy regenerative latch model}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An internal readout close to a stable voltage is a different first-passage problem from detecting initial regeneration. For a scalar cubic latch driven by weak additive white noise, we prove a joint delay and polarity limit at thresholds within a noise-scale window of the stable voltages. The delay has a \((3/2)\log(1/\epsilon)\) center in units of the regenerative time constant, rather than the \(\log(1/\epsilon)\) center for a fixed interior threshold. Its random shift is a sum of a negative log Gaussian amplitude and an independent stable Ornstein--Uhlenbeck entrance time. At the nominal stable voltage it reduces to a sum of two log absolute Gaussians. We also give the change of slope and the \(t e^{-t}\) transition in the late tail of the \emph{limiting} delay law. This is an analytical scalar model for an internal voltage event, not a transistor-level timing or failure-rate claim.
+\end{abstract}
+
+\section{An internal voltage threshold}
+Consider the ideal differential voltage equation \(dV=(aV-bV^3)\,dt+\sigma\,dW_t\), with \(a,b>0\), \(\sigma>0\), and standard Brownian motion. The coefficients have units \(\mathrm{s}^{-1}\), \(\mathrm{V}^{-2}\mathrm{s}^{-1}\), and \(\mathrm{V}\,\mathrm{s}^{-1/2}\), respectively. Let \(V_s=\sqrt{a/b}\) be the magnitude of the noiseless attracting voltage, then normalize \(X=V/V_s\) and time by \(a^{-1}\). With \(\epsilon=\sigma/(V_s\sqrt a)\), the dimensionless model is
+\[
+ dX_t=(X_t-X_t^3)\,dt+\epsilon\,dW_t,\qquad X_0=\epsilon\xi,\qquad
+ T_{\epsilon,k}=\inf\{t\ge0:\ |X_t|\ge1+k\epsilon\}.
+ \tag{1}\label{model}
+\]
+Here \(\xi,k\in\mathbb R\) are fixed as \(\epsilon\downarrow0\); \(\epsilon\) is small enough that the threshold is positive and the start lies inside. Write \(S_{\epsilon,k}=\sgn X_{T_{\epsilon,k}}\). The physical initial voltage is \(\sigma\xi/\sqrt a\); the physical threshold magnitude is \(V_s+k\sigma/\sqrt a\). The local stable slope in normalized time is \(-2\), and its linear noise standard deviation in volts is \(\sigma/(2\sqrt a)\). For \(k>0\), the readout asks for a stochastic excursion beyond a local equilibrium, not beyond a literal supply rail. The criterion is a first crossing, not how long the selected state is retained.
+
+Regenerative comparator timing and input dependence are established engineering topics (Razavi~\cite{Razavi}, Figs.~11--12); Figueiredo~\cite{Figueiredo} studies noisy comparator metastability and deadline probabilities. The leading exit time and log Gaussian fluctuation at a \emph{fixed} neighborhood of a repelling equilibrium are classical~\cite{Bakhtin08,Bakhtin12,BPG}; Bakhtin and Pajor-Gyulai~\cite{BPG} also give atypically late fixed-window estimates. Barrera and Jara~\cite[Thm.~2.1 and Sec.~5]{BJ} analyze logarithmic equilibration inside a stable well rather than this moving first crossing. Standard Ornstein--Uhlenbeck passage and Brownian square-root-boundary persistence are known separately~\cite{Breiman,Uchiyama,APP,Denisov}. Blassel, Leli\`evre and Stoltz~\cite{BLS} give spectral asymptotics for low-noise diffusions with moving absorbing boundaries, a distinct limit from the finite centered time law below. Our result joins the two stages of \eqref{model} when the readout approaches a stable equilibrium on the noise scale and derives the deadline tail of that joined law.
+
+\begin{theorem}[Joint delay and polarity]\label{th:path}
+Let \(A=\xi+G/\sqrt2\) for \(G\) standard normal. Let \(U\) be a stationary Ornstein--Uhlenbeck process on \(\mathbb R\) with \(dU=-2U\,dt+dW\), independent of \(A\); its variance is \(1/4\). Define
+\[
+ \tau_k=\inf\{u\in\mathbb R:\ U(u)-e^{-2u}\ge k\},\qquad
+ D_k=-\log|A|+\tau_k-\tfrac12\log 2.
+ \tag{2}\label{tau}
+\]
+Then the infimum in \eqref{tau} is almost surely finite and real, and
+\[
+ \left(T_{\epsilon,k}-\tfrac32\log(1/\epsilon),S_{\epsilon,k}\right)
+       \ \Longrightarrow\ \bigl(D_k,\sgn A\bigr).
+ \tag{3}\label{joint}
+\]
+In particular the positive exit probability tends to \(\Phi(\sqrt2\,\xi)\), where \(\Phi\) is the standard Gaussian distribution function. At \(k=0\) one has
+\[
+       D_0\ \stackrel{\mathrm{law}}=\ -\log|A|-\tfrac12\log|G'|,
+ \tag{4}\label{closed}
+\]
+where \(G'\) is an independent standard Gaussian. Only the stable-stage random contribution is independent of the initial amplitude and its sign; the delay and polarity need not be independent for \(\xi\ne0\).
+\end{theorem}
+
+\section{Path matching between the two equilibria}
+\paragraph{Unstable stage.}
+Choose any intermediary \(h\in(1/\sqrt3,1)\) and stop at \(\sigma_h=\inf\{t:|X_t|=h\}\). Set \(g(x)=x/\sqrt{1-x^2}\) for \(|x|\le h\); then \(g'(x)(x-x^3)=g(x)\). It\^o's formula up to \(\sigma_h\) gives
+\[
+ A_\epsilon:=\frac{e^{-\sigma_h}g(X_{\sigma_h})}{\epsilon}
+ =\frac{g(\epsilon\xi)}{\epsilon}
+   +\int_0^{\sigma_h} e^{-t}g'(X_t)\,dW_t
+   +\frac{\epsilon}{2}\int_0^{\sigma_h}e^{-t}g''(X_t)\,dt .
+ \tag{5}\label{early}
+\]
+On any fixed time interval the stopped path converges to zero in probability, by a Lipschitz extension on \([-h,h]\) and the standard Gronwall bound on the Brownian perturbation. In particular \(\sigma_h\to\infty\) in probability. Boundedness of \(g'\) and \(g''\) on \([-h,h]\), It\^o isometry and the exponential integrand tail give \(A_\epsilon\Longrightarrow A\), with stochastic limit \(\int_0^\infty e^{-t}dW_t\) of variance \(1/2\). Therefore, with \(c_h=h^{-2}-1\),
+\[
+ \left(\sigma_h-\log(1/\epsilon),\sgn X_{\sigma_h}\right)
+  \ \Longrightarrow\ \left(-\tfrac12\log c_h-\log|A|,\ \sgn A\right).
+ \tag{6}\label{prelim}
+\]
+This fixed-threshold part recovers the standard unstable exit law rather than supplying the new delay mechanism.
+
+\paragraph{Stable stage on the logarithmic window.}
+After hitting \(\pm h\), reflect the entire post-hit path by the sign of \(X_{\sigma_h}\). Oddness of the cubic drift and the strong Markov property make the reflected path exactly a process started at \(h\), independent of the pre-hit variables. We analyze this fresh path. Its deterministic solution is
+\[
+ x_h(t)=(1+c_h e^{-2t})^{-1/2},\qquad
+ t_\epsilon=\tfrac12\log(1/\epsilon).
+ \tag{7}\label{det}
+\]
+Choose a fixed tube \([h-\delta,1+\delta]\) with \(h-\delta>1/\sqrt3\). Extend \(b(x)=x-x^3\) on that tube to a globally Lipschitz \(C^2\) drift \(\widetilde b\) with bounded second derivative and \(\widetilde b'\le-\gamma<0\) everywhere; extend the derivative smoothly to negative constants outside a slightly larger interval and integrate. Denote the process with this drift started at \(h\) by \(\widetilde X\), driven by the same Brownian motion as the original on this stage. For \(Z=(\widetilde X-x_h)/\epsilon\) the scaled drift is uniformly Lipschitz in \(Z\), vanishes at zero and satisfies \(Z\,\mathrm{drift}(Z)\le-\gamma Z^2\). It\^o's formula gives \(\sup_{t\ge0}\E Z(t)^2<\infty\), and the integral equation on every unit block with Gronwall and the Brownian maximum bound gives
+\[
+ \sup_{j\ge0}\E\sup_{j\le t\le j+1}|Z(t)|^2<\infty.
+ \tag{8}\label{unit}
+\]
+Thus the probability of leaving the tube before \(t_\epsilon+M\) is \(O(\epsilon^2(1+t_\epsilon+M))\) for fixed \(M\): \(x_h\) stays at least \(\delta\) away from the tube boundary, and a union bound using \eqref{unit} applies. Original and extended solutions coincide up to a tube exit.
+
+Drive a stationary rate-two OU \(U_0(t)\) by the same Brownian increments on \(t\ge0\), adding an independent stationary initial Gaussian. The difference satisfies the pathwise integral equation associated to
+\[
+ (Z-U_0)'=-2(Z-U_0)+[3(1-x_h^2)]Z+R_\epsilon,\qquad
+ |R_\epsilon|\le C\epsilon |Z|^2 .
+ \tag{9}\label{track}
+\]
+The remainder bound follows from the bounded second derivative of \(\widetilde b\). Since \(1-x_h^2=O_h(e^{-2t})\), variation of constants and \eqref{unit} give \(\E|Z(t)-U_0(t)|\le C_h((1+t)e^{-2t}+\epsilon)\). Applying the same integral equation on \([t_\epsilon-M,t_\epsilon+M]\) bounds the expected supremum of the difference there by a quantity tending to zero for each fixed \(M\). The deterministic term satisfies \((x_h(t_\epsilon+u)-1)/\epsilon\to-(c_h/2)e^{-2u}\) uniformly on compact \(u\) intervals. By stationarity and the vanishing tube error, the original fresh path therefore satisfies
+\[
+ \frac{X(t_\epsilon+u)-1}{\epsilon}
+       \ \Longrightarrow\  U(u)-(c_h/2)e^{-2u}
+ \quad\text{on each compact time window in }u,
+ \tag{10}\label{process}
+\]
+where the convergence is in the continuous-path topology and \(U\) has the stationary OU law.
+
+\paragraph{Passage from the full entrance window.}
+A compact-window path limit alone does not control earlier first hits. From \eqref{det} we have \(1-x_h(t)\ge c e^{-2t}\) for \(t\ge0\), with \(c>0\) depending only on \(h\). Before \(t_\epsilon-M\), a hit of \(1+k\epsilon\) on a unit block ending \(j\) units before that time requires a scaled tracking error at least \(c e^{2(M+j)}+k\). For sufficiently large fixed \(M\), summing \eqref{unit} over the backwards blocks bounds the probability of such an early hit, apart from the vanishing tube error, by \(O(e^{-4M})\). Blocks shorter than one obey the same bound. A negative-boundary hit before \(t_\epsilon+M\) is impossible on the tracking tube. These estimates justify discarding early times and the opposite side on any fixed centered window.
+
+The limiting process in \eqref{process} starts below the boundary as \(u\to-\infty\) and crosses it almost surely at some finite \(u\). For example a deterministic shift \(d_h=\tfrac12\log(c_h/2)\) turns its law into that of \(U(u-d_h)-e^{-2(u-d_h)}\), whose Brownian representation is given below. The latter has a finite real first hit. At any finite first hit it immediately takes values strictly above the level by the strong Markov property and Brownian small-time oscillation (its drift is locally bounded). Values at fixed window endpoints have continuous Gaussian laws, so the compact-window passage mapping is almost surely continuous. Equivalently, the maximum on such a compact interval has no atom at the hit level: if the first equality is in its interior, an immediate crossing follows; equality at either fixed endpoint is a null event. Applying \eqref{process} to these maxima, using the early bound and then letting \(M\to\infty\), proves convergence of the fresh centered hitting time to \(d_h+\tau_k\). The probability that the first hit is at the negative boundary tends to zero by the tube estimate on fixed windows and tightness of the centered hitting time.
+
+Combine the exactly independent reflected post-hit segment with \eqref{prelim}. The two deterministic shifts \(-\tfrac12\log c_h+d_h\) cancel to \(-\tfrac12\log 2\), proving \eqref{joint} and independence of \(A\) from the stable fluctuation in the limit. As \(A\) is a continuous normal variable, \(\Pp(A>0)=\Phi(\sqrt2\,\xi)\).
+
+\paragraph{Brownian representation and the centered threshold.}
+A stationary rate-two OU can be written in law on the full line as \(U(u)=e^{-2u}B_{e^{4u}/4}\), for a Brownian motion \(B\) started at zero. Thus
+\[
+ \tau_k\ \stackrel{\mathrm{law}}=\ \tfrac14\log(4H_k),\qquad
+ H_k=\inf\{v>0:\ B_v\ge1+2k\sqrt v\}.
+ \tag{11}\label{BM}
+\]
+This is a classical square-root-boundary problem~\cite{Breiman,Denisov}; see specifically Novikov~\cite[Thm.~1]{Novikov} for moments and Uchiyama~\cite[Thm.~1.2]{Uchiyama} for the survival asymptotic. The time \(H_k\) is positive by Brownian continuity at zero and finite by the iterated-logarithm law at infinity. At \(k=0\), the reflection principle gives \(H_0\stackrel{\mathrm{law}}=1/(G')^2\), so \(\tau_0-\tfrac12\log2\stackrel{\mathrm{law}}=-\tfrac12\log|G'|\), proving \eqref{closed}.
+
+\section{Which stage sets the late deadline tail?}
+The next limit is taken \emph{after} \(\epsilon\downarrow0\) in \eqref{joint}. Put \(R_\xi=-\log|A|\), \(J_k=\tau_k-\tfrac12\log2\), and
+\[
+ \lambda(k)=\lambda_1\!\left(-\tfrac12\partial_y^2+2y^2-1;\
+                (-\infty,k),\ \mathrm{Dirichlet\ at}\ k\right),
+ \qquad b_\xi=\frac{2}{\sqrt\pi}e^{-\xi^2}.
+ \tag{12}\label{lambda}
+\]
+This eigenvalue is positive; equivalently it is the lowest positive parameter for which \(D_{\lambda/2}(-2k)=0\), where \(D_\nu\) is the decaying parabolic cylinder solution at positive infinity. There is a unique \(k_*>0\) with \(\lambda(k_*)=1\).
+
+\begin{theorem}[Late tail of the limiting delay]\label{th:tail}
+For each \(k\) there is a constant \(a_k>0\) such that \(\Pp(J_k>t)\sim a_k e^{-\lambda(k)t}\). The survival of \(D_k=R_\xi+J_k\) is
+\[
+ \Pp(D_k>t)\sim
+ \begin{cases}
+  a_k\,\E[e^{\lambda(k)R_\xi}]\,e^{-\lambda(k)t},&k>k_*,\\
+  a_{k_*}b_\xi\,t e^{-t},&k=k_*,\\
+  b_\xi\,\E[e^{J_k}]\,e^{-t},&k<k_*.
+ \end{cases}
+ \tag{13}\label{tails}
+\]
+Moreover for any sequence \(k_t\to k_*\) with \((\lambda(k_t)-1)t\to z\in\mathbb R\), the limiting-law family obeys
+\[
+ \Pp(D_{k_t}>t)\sim a_{k_*}b_\xi\,t e^{-t}\,\frac{1-e^{-z}}{z}
+ \quad (t\to\infty),
+ \tag{14}\label{window}
+\]
+with the quotient interpreted as \(1\) at \(z=0\).
+\end{theorem}
+
+\paragraph{Stable rate and its prefactor.}
+The classical square-root-boundary tail also follows from a killed OU semigroup~\cite{Uchiyama,APP,Denisov}. For clarity, use \(Y(u)=U(u)-e^{-2u}\), which itself solves the homogeneous OU equation. Its stationary reversible reference is \(\pi(dy)=\sqrt{2/\pi}\,e^{-2y^2}dy\); \(Y(0)\) instead has mean \(-1\) and the same variance. Let \(\rho_k\) be the density relative to \(\pi\) of the subprobability \(Y(0)\) on the event \(\tau_k>0\). Then \(0\le\rho_k(y)\le e^{-4y-2}\), so \(\rho_k\in L^2(\pi)\). It has positive mass even for negative \(k\): choose \(M>2k^2+1\), so the linear path \(-Mv\) lies at least \(1/2\) below \(1+2k\sqrt v\); a Brownian tube of radius \(1/4\) about that line on \([0,1/4]\) has positive probability.
+
+On \((-\infty,k)\) the killed generator is \(\mathcal L_k=\tfrac12\partial_y^2-2y\partial_y\). Multiplication by the square root of the Gaussian weight conjugates \(-\mathcal L_k\) to the operator in \eqref{lambda}; its confining quadratic potential gives compact resolvent and a simple positive ground state. In particular the lowest eigenvalue is positive: the Dirichlet form in the original coordinate is \(\tfrac12\int|\varphi'|^2\,d\pi\) and its only possible zero-energy functions are constants, excluded by the finite Dirichlet endpoint. Let \(\varphi_k\) be the normalized positive first eigenfunction in \(L^2(\pi)\). For \(t\ge0\),
+\[
+ \Pp(\tau_k>t)
+ =\langle\rho_k,e^{t\mathcal L_k}1\rangle_\pi
+ =\langle\rho_k,\varphi_k\rangle_\pi\langle\varphi_k,1\rangle_\pi
+          e^{-\lambda(k)t}+O(e^{-\lambda_2(k)t}),
+ \tag{15}\label{stable}
+\]
+where \(\lambda_2(k)>\lambda(k)\) is the second killed eigenvalue. Both first-state factors are positive. Replacing \(t\) by \(t+\tfrac12\log2\) defines \(a_k\) for \(J_k\).
+
+For the stated parabolic cylinder characterization, the substitution \(u=-2y\) gives the oscillator equation \(-D''+u^2 D/4=(\lambda+1)D/2\), and the decay and endpoint conditions select the indicated root. Equivalently, \(\lambda(0)=2\) follows from the positive killed eigenfunction \(-y\) on \(y<0\). Domain monotonicity is strict, since equality would extend a smaller-domain ground state by zero to a ground state vanishing in part of the larger interval. Continuity follows by translating to a fixed half-line and comparing the potentials \(2(y+k)^2-1\) as quadratic forms. As \(k\to+\infty\) a cutoff of the full-line Gaussian ground state gives \(\lambda(k)\to0\); these facts yield \(k_*\).
+
+\paragraph{Independence gives the tail crossover.}
+The normal density of \(A\) is continuous at zero, with value \(e^{-\xi^2}/\sqrt\pi\). Therefore \(R_\xi\) has tail asymptotic \(b_\xi e^{-t}\) and density \(p_R(t)\sim b_\xi e^{-t}\), with \(p_R(t)\le C_\xi e^{-t}\) for all real \(t\). If \(\lambda(k)<1\), condition on \(R_\xi\), use the stable tail and the integrable bound \(C e^{\lambda(k)R_\xi}\) after dividing by \(e^{-\lambda(k)t}\). If \(\lambda(k)>1\), instead condition on \(J_k\), using integrability of \(e^{J_k}\). This gives the two unequal-rate cases in \eqref{tails}.
+
+To justify the equal-rate and nearby cases, the stable expansion \eqref{stable} is uniform for \(k\) near \(k_*\), with a remainder \(O(e^{-(1+\eta)t})\) for some \(\eta>0\). In fact the translated confining operators have continuous first two eigenvalues and continuous normalized positive ground states, by quadratic-form comparison on a fixed half-line and compactness of the confining form embedding. When the eigenfunctions are translated back, this is strong continuity in \(L^2(\pi)\) after extension by zero. The densities \(\rho_k\) are continuous in \(L^2(\pi)\) as well: the survivor subprobabilities are nested in \(k\), dominated by the same square-integrable Gaussian density ratio, and their mass is continuous. For the latter, \(\sup_{u\le0}Y(u)\) is attained almost surely, since \(Y(u)\to-\infty\) at early times by \eqref{BM}. It has no atoms because a first touch prior to zero immediately crosses, and equality at zero has probability zero. The positive leading coefficient \(a_k\) is therefore continuous, and the uniform gap at the crossing gives the asserted remainder.
+
+Now use \(\Pp(D_k>t)=\int p_R(u)\Pp(J_k>t-u)\,du\). If \((\lambda(k_t)-1)t\) is bounded, the two pieces \(u<M\) and \(u>t-M\) contribute \(O_M(e^{-t})\): on the first piece use the uniform stable tail bound and the truncated moment of \(R_\xi\), on the second the normal-amplitude tail. On \(M\le u\le t-M\), the density and survival can be replaced by their leading terms with uniformly vanishing relative error as \(M\to\infty\). The leading integral divided by \(a_{k_t}b_\xi e^{-t}\) is \(\int_M^{t-M}e^{-(\lambda(k_t)-1)(t-u)}du\), which divided by \(t\) tends to \(\int_0^1 e^{-zv}dv=(1-e^{-z})/z\). This proves \eqref{window}; at \(z=0\) and \(k_t=k_*\) it gives the middle line of \eqref{tails}.
+
+\paragraph{Interpretation and limits.}
+In physical time the leading delay is \((3/(2a))\log(1/\epsilon)\); of this, \((1/a)\log(1/\epsilon)\) comes from departing the repelling balance and \((1/(2a))\log(1/\epsilon)\) from approaching the stable voltage. These are two ranges of a single modeled trajectory, not two physical circuit stages. Equations \eqref{tails}--\eqref{window} concern the family of limiting centered laws; they are not a uniform tail estimate for the original diffusion at deadlines diverging with \(1/\epsilon\), nor a fixed-noise survival-rate or mean-time-between-failures specification. Clock waveform, multiple circuit states, colored and signal-dependent noise, supply clipping, downstream logic and parameter extraction are outside the model. A first voltage crossing is not an indefinitely maintained or discretely sampled logic decision.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begingroup\raggedright\small
+\begin{thebibliography}{12}
+\bibitem{Razavi}
+B. Razavi, \emph{The design of a comparator [The Analog Mind]}, IEEE Solid-State Circuits Mag. 12(4) (2020), 8--14.
+\href{https://doi.org/10.1109/MSSC.2020.3021865}{doi:10.1109/MSSC.2020.3021865}.
+\bibitem{Figueiredo}
+P. M. Figueiredo, \emph{Comparator metastability in the presence of noise}, IEEE Trans. Circuits Syst. I 60 (2013), 1286--1299.
+\href{https://doi.org/10.1109/TCSI.2012.2221195}{doi:10.1109/TCSI.2012.2221195}.
+\bibitem{Bakhtin08}
+Y. Bakhtin, \emph{Exit asymptotics for small diffusion about an unstable equilibrium}, Stochastic Process. Appl. 118 (2008), 839--851.
+\href{https://doi.org/10.1016/j.spa.2007.06.003}{doi:10.1016/j.spa.2007.06.003}.
+\bibitem{Bakhtin12}
+Y. Bakhtin, \emph{Decision making times in mean-field dynamic Ising model}, Ann. Henri Poincar\'e 13 (2012), 1291--1303.
+\href{https://doi.org/10.1007/s00023-011-0148-6}{doi:10.1007/s00023-011-0148-6}.
+\bibitem{BPG}
+Y. Bakhtin and Z. Pajor-Gyulai, \emph{Tails of exit times from unstable equilibria on the line}, J. Appl. Probab. 57 (2020), 477--496.
+\href{https://doi.org/10.1017/jpr.2020.16}{doi:10.1017/jpr.2020.16}.
+\bibitem{BJ}
+G. Barrera and M. Jara, \emph{Abrupt convergence for stochastic small perturbations of one dimensional dynamical systems}, J. Stat. Phys. 163 (2016), 113--138.
+\href{https://doi.org/10.1007/s10955-016-1468-1}{doi:10.1007/s10955-016-1468-1}.
+\bibitem{Breiman}
+L. Breiman, \emph{First exit times from a square root boundary}, Proc. Fifth Berkeley Symp. Math. Statist. Probab., Vol. II, Part 2 (1967), 9--16.
+\href{https://projecteuclid.org/ebooks/berkeley-symposium-on-mathematical-statistics-and-probability/Proceedings-of-the-Fifth-Berkeley-Symposium-on-Mathematical-Statistics-and/chapter/First-exit-times-from-a-square-root-boundary/bsmsp/1200513456.pdf}{Primary text}.
+\bibitem{Novikov}
+A. A. Novikov, \emph{On stopping times for a Wiener process}, Theory Probab. Appl. 16 (1971), 449--456.
+\href{https://doi.org/10.1137/1116049}{doi:10.1137/1116049}.
+\bibitem{Uchiyama}
+K. Uchiyama, \emph{Brownian first exit from and sojourn over one sided moving boundary and application}, Z. Wahrscheinlichkeitstheorie verw. Gebiete 54 (1980), 75--116.
+\href{https://doi.org/10.1007/BF00535355}{doi:10.1007/BF00535355}.
+\bibitem{APP}
+L. Alili, P. Patie, and J. L. Pedersen, \emph{Representations of the first hitting time density of an Ornstein--Uhlenbeck process}, Stoch. Models 21 (2005), 967--980.
+\href{https://doi.org/10.1080/15326340500294702}{doi:10.1080/15326340500294702}.
+\bibitem{Denisov}
+D. Denisov, G. Hinrichs, A. I. Sakhanenko, and V. I. Wachtel, \emph{Crossing an asymptotically square-root boundary by the Brownian motion}, Proc. Steklov Inst. Math. 316 (2022), 105--120.
+\href{https://doi.org/10.1134/S0081543822010096}{doi:10.1134/S0081543822010096}.
+\bibitem{BLS}
+N. Blassel, T. Leli\`evre, and G. Stoltz, \emph{Quantitative low-temperature spectral asymptotics for reversible diffusions in temperature-dependent domains}, J. Math. Pures Appl. 216 (2026), 103996.
+\href{https://doi.org/10.1016/j.matpur.2026.103996}{doi:10.1016/j.matpur.2026.103996}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

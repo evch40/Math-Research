@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Stress ripple and mode resolution in a periodically driven interconnect},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,d}
+\title{\vspace{-1.2em}Stress ripple and mode resolution\\in a periodically driven interconnect}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle\vspace{-1.5em}
+\begin{abstract}
+We quantify periodic stress ripple and the number of low spatial modes needed to resolve it in the isothermal, pre-void Korhonen model of a blocked interconnect. Equal pulse spacing and equal pulse durations simultaneously minimize endpoint and space--time stress variance at fixed duty and pulse count. The minima scale as \(m^{-1}\) and \(m^{-3/2}\), respectively, for \(m\) pulses in a fixed envelope, with explicit coefficients. We determine the joint limit when the retained number \(M\) of odd Neumann modes is comparable to \(\sqrt m\). Uniformly over all admissible pulse timings, relative variance underestimation has sharp orders \(\min(1,\sqrt m/M)\) at the endpoint and \(\min(1,(\sqrt m/M)^3)\) in space--time. These are results about physical-mode truncation and mean-square ripple, not peak stress, void nucleation, or general reduced-order models.
+\end{abstract}
+
+\section{Model and variance observables}
+Consider a uniform metal line, \(0<x<L\), with atomic blocking at both ends. Blocking refers to atomic flux, not electrical current. In the linear isothermal pre-void Korhonen model the hydrostatic stress satisfies a diffusion equation, and a spatially constant current density drives its boundary gradients~\cite{kor}. Let the periodic load be \(j(t)=j_{\rm lo}+(j_{\rm hi}-j_{\rm lo})u(t)\), with envelope period \(T>0\), binary \(u\), and \(T^{-1}\int_0^T u=p\in(0,1)\). Write \(\mathcal U_m\) for those inputs whose on set is a union of at most \(m\ge1\) intervals on the time circle. The Fourier frequencies are \(\omega_n=n\omega_0\), \(\omega_0=2\pi/T\), and Fourier coefficients use the \(1/T\) integral normalization.
+
+Subtract the steady periodic solution's time mean at each point. The resulting ripple \(\sigma\) satisfies
+\begin{equation}\label{eq:pde}
+ \sigma_t=\kappa\sigma_{xx},\qquad
+ \sigma_x(0,t)=\sigma_x(L,t)=q\,[u(t)-p],\qquad
+ L^{-1}\int_0^L \sigma(x,t)\dd x=0 .
+\end{equation}
+Here \(\kappa>0\) is the stress diffusivity in \(\mathrm{m}^2/\mathrm{s}\), and \(q\ne0\) is the signed change of stress-gradient forcing between the two current levels, in \(\mathrm{Pa}/\mathrm m\). Both derivatives in \eqref{eq:pde} use the same coordinate direction. In the convention with atomic flux proportional to \(-(\sigma_x+\beta j)\) one has \(q=-\beta(j_{\rm hi}-j_{\rm lo})\), \(\beta=e\rho_{\rm el}Z^*/\Omega_{\rm at}\), using electrical resistivity \(\rho_{\rm el}\), signed effective charge number \(Z^*\) and atomic volume \(\Omega_{\rm at}\). The sign of \(q\) is immaterial to the squared observables. The spatial mean is conserved. Before subtraction, the time-mean stress is a static linear profile whose slope is set by the mean current regardless of pulse splitting. Only its temporal fluctuations are compared here.
+
+We measure the squared ripple in \(\mathrm{Pa}^2\) by
+\[
+ E_{\partial}(u)=\frac1T\int_0^T|\sigma(L,t)|^2\dd t,\qquad
+ E_{\rm vol}(u)=\frac1{LT}\int_0^T\!\int_0^L|\sigma(x,t)|^2\dd x\dd t .
+\]
+The other endpoint has the same squared ripple. Use \(E_{\partial,M}\), \(E_{{\rm vol},M}\) for the analogous quantities when retaining only the first \(M\) odd Neumann modes of \eqref{eq:pde}; \(M=\infty\) means the full solution.
+
+\paragraph{Prior work.}
+Korhonen et al.~\cite{kor} derive the confined-line stress equation. Sukharev et al.~\cite[Eq.~(6), Fig.~6, and Eq.~(8)]{sht} already give the odd-mode convolution for varying current, discuss high-frequency fluctuations around averaged driving, and study effective DC by equal nucleation time. Huang et al.~\cite{hskt} give analytical responses to arbitrary piecewise constant and periodic unipolar/bipolar pulses, also allowing time-varying temperature. Tao et al.~\cite{tao} review measured time-varying-current electromigration lifetime and high-frequency average-current rules. Issa et al.~\cite[Sects.~3--4]{issa} propagate ensemble stress variance from stochastic current models on discretized interconnect networks. Our variance is a deterministic average over the repeated waveform. Najm~\cite{najm} develops distributed RC equivalents and applies circuit reduction, and Axelou et al.~\cite{axelou} use low-rank balanced truncation for discretized interconnect networks. Fortuna and Garraffa~\cite[Sect.~3, Eq.~(15)]{fg} truncate exactly the same scaled transmissive Warburg transfer as our scalar endpoint response and give its absolute \(O(M^{-1})\) tail bound. We study instead relative variance under increasing pulse count, including the spatial observable. We do not bound arbitrary circuit reductions.
+
+On the mathematical side, Giuliani, Lebowitz and Lieb~\cite[Thm.~1 and Sect.~3]{gll} already prove simple periodicity for a Neumann-extended interval with sums of exponential interactions, fixed mean and a jump penalty; their fixed-jump argument gives equal alternating lengths for each exponential kernel. The scalar periodic principle is closely related: cutting a periodic resolvent at a stationary point gives Neumann conditions at both ends. We use a direct dual bound on the circle to control length imbalance. The main additional results are the simultaneous physical variance benchmarks and their sharp modal-resolution laws.
+
+\section{Transfer functions and an equal-pulse optimum}
+Let \(a=\kappa\pi^2/L^2\) and \(\lambda_j=a(2j-1)^2\), \(j\ge1\). The normalized spatial basis \(\sqrt2\cos(\ell\pi x/L)\), orthonormal for \(L^{-1}\dd x\), gives a mode forcing proportional to \(\sqrt2[(-1)^\ell-1]\) by integrating the diffusion equation against the basis and using the boundary gradients. Thus all even modes vanish in the periodic solution, and the odd coefficients satisfy
+\[
+ \dot v_j=-\lambda_j v_j-\frac{2\sqrt2\kappa q}{L}(u-p).
+\]
+Their periodic solutions, obtained by an exponentially weighted integral of the periodic forcing, are unique. The modal series for \(\sigma\) converges uniformly, since its terms are bounded by a fixed multiple of \(1/\lambda_j\); it supplies the weak periodic solution even for step waveforms. Projection and Parseval now give
+\begin{align}
+ b&=\frac{4\kappa q}{L},\qquad d=\frac{8\kappa^2q^2}{L^2},\qquad
+ H_M(\omega)=b\sum_{j\le M}(\lambda_j+\ii\omega)^{-1},
+ \qquad W_M(\omega)=d\sum_{j\le M}(\lambda_j^2+\omega^2)^{-1},\label{eq:mult}\\
+ E_{\partial,M}(u)&=\sum_{n\ne0}|\widehat u_n|^2|H_M(\omega_n)|^2,\qquad
+ E_{{\rm vol},M}(u)=\sum_{n\ne0}|\widehat u_n|^2 W_M(\omega_n).\label{eq:parseval}
+\end{align}
+Endpoint modes add coherently before squaring; only the volume norm eliminates cross terms by spatial orthogonality.
+
+\begin{theorem}\label{thm:opt}
+For each \(M\in\{1,2,\ldots,\infty\}\), both variances in \eqref{eq:parseval} are uniquely minimized on \(\mathcal U_m\), up to time translation and equality almost everywhere, by the same input \(u_m\): \(m\) identical periods of length \(T/m\), each with \(pT/m\) on and \((1-p)T/m\) off.
+\end{theorem}
+
+\begin{proof}
+First minimize the single-resolvent functional
+\[
+ \mathcal Q_\lambda(u)=\int_0^T u(-\partial_t^2+\lambda^2)^{-1}u\dd t,\qquad\lambda>0.
+\]
+The inverse is periodic. Its quadratic form equals the supremum over periodic \(H^1\) functions \(v\) of
+\(\int_0^T(2uv-|v'|^2-\lambda^2 v^2)\dd t\), by completing the square in the energy norm. For any candidate input, let the alternating on and off lengths be \(a_i\) and \(b_i\), padding with zero lengths up to \(m\). In each positive-length interval of constant input take the test \(v\) solving the resolvent equation there with the same endpoint value \(c\). On an interval of length \(\ell\) and value \(u_0\), its contribution is
+\[
+ \frac{u_0^2\ell}{\lambda^2}
+      -2\lambda(c-u_0/\lambda^2)^2\tanh(\lambda\ell/2).
+\]
+Indeed, subtract \(u_0/\lambda^2\), solve the homogeneous equation by the centered hyperbolic cosine, and evaluate the homogeneous energy as its boundary term. These tests glue continuously to a periodic \(H^1\) function. Set \(X=\sum_i\tanh(\lambda a_i/2)\), \(Y=\sum_i\tanh(\lambda b_i/2)\). Optimizing the common \(c\) gives
+\begin{equation}\label{eq:dual}
+ \mathcal Q_\lambda(u)\ge \frac{pT}{\lambda^2}
+                  -\frac{2}{\lambda^3}\frac{XY}{X+Y}.
+\end{equation}
+At the equal pattern, the maximizing \(c=\lambda^{-2}X/(X+Y)\) makes the glued derivatives agree, since
+\((\lambda^{-2}-c)\tanh(\lambda pT/(2m))
+ =c\tanh(\lambda(1-p)T/(2m))\);
+therefore the test is the actual periodic resolvent and \eqref{eq:dual} is equality.
+
+The harmonic-mean expression \(XY/(X+Y)\) increases strictly in both positive arguments. Concavity of \(\tanh\) on \([0,\infty)\) bounds each of \(X,Y\) by its equal-length value, with equality only for equal lengths within each class, including the zero-padding convention. This proves the unique minimizer for each \(\lambda\). More explicitly if \(X_*,Y_*\) are the equal-length values, the deficit is bounded below by \(2/\lambda^3\) times
+\(X_*Y_* /(X_*+Y_*)-XY/(X+Y)\). For fixed \(\lambda,p,T,m\) this controls \(\sum_i[(a_i-pT/m)^2+(b_i-(1-p)T/m)^2]\) with a positive constant: each \(\tanh\) tangent defect has a positive lower quadratic ratio on the compact length range, and the displayed fraction has positive partial derivatives on the realized compact rectangle away from \(X=0\) and \(Y=0\).
+
+The zero Fourier mode in \(T^{-1}\mathcal Q_\lambda\) is \(p^2/\lambda^2\), fixed by the duty. The remaining multiplier is \((\lambda^2+\omega^2)^{-1}\), so any positive mixture of these multipliers is minimized by the same pattern. This gives the assertion for \(W_M\). For the coherent endpoint, expand squared modulus using
+\begin{equation}\label{eq:pair}
+ \operatorname{Re}\frac{1}{(\lambda+\ii\omega)(\mu-\ii\omega)}
+ =\frac{\lambda}{\lambda+\mu}\frac{1}{\lambda^2+\omega^2}
+  +\frac{\mu}{\lambda+\mu}\frac{1}{\mu^2+\omega^2}.
+\end{equation}
+All coefficients are positive. This proves the endpoint result for finite \(M\), and the limit \(M\to\infty\) follows by positive summation. Strictness persists because the gap for every added term is nonnegative and the first mode already has a strictly positive gap for a nonequal input.
+\end{proof}
+
+\section{Sharp ripple and the joint modal limit}
+Write \(c_\ell=\sin^2(\pi p\ell)/(\pi^2\ell^2)\) for \(\ell\ge1\). The nonzero Fourier magnitudes squared of \(u_m\) are \(c_\ell\) at \(n=\pm m\ell\) only (some of these \(c_\ell\) can vanish). We use a superscript \(*\) for variances at \(u_m\), hence for their minima. Define the positive constants
+\begin{align}
+ C_\partial &=\frac{2q^2\kappa}{\omega_0}\sum_{\ell\ge1}\frac{c_\ell}{\ell},
+ & C_{\rm vol}&=\frac{2\sqrt2\,q^2\kappa^{3/2}}{L\omega_0^{3/2}}
+                       \sum_{\ell\ge1}\frac{c_\ell}{\ell^{3/2}},\label{eq:coeff}\\
+ F_\partial(v)&=\frac{4}{\pi^2}\left|\int_0^v\frac{\dd z}{z^2+\ii}\right|^2,
+ & F_{\rm vol}(v)&=\frac{2\sqrt2}{\pi}\int_0^v\frac{\dd z}{1+z^4}
+                       \qquad (0\le v\le\infty).\label{eq:F}
+\end{align}
+Both \(F\)'s increase strictly from zero to one, since the endpoint integrand has positive real and negative imaginary parts for \(z>0\).
+
+\begin{theorem}\label{thm:scale}
+For the full solution,
+\[
+ E_\partial^*\sim C_\partial m^{-1},\qquad E_{\rm vol}^*\sim C_{\rm vol}m^{-3/2}.
+\]
+If \(M/\sqrt m\to r\in[0,\infty]\), the limits of retained-to-full minimum variance ratios are
+\begin{align}
+ \frac{E_{\partial,M}^*}{E_\partial^*}
+ &\longrightarrow
+ \frac{\sum_{\ell\ge1}c_\ell\ell^{-1}F_\partial(2r\sqrt{a/(\ell\omega_0)})}
+      {\sum_{\ell\ge1}c_\ell\ell^{-1}},\label{eq:crossE}\\
+ \frac{E_{{\rm vol},M}^*}{E_{\rm vol}^*}
+ &\longrightarrow
+ \frac{\sum_{\ell\ge1}c_\ell\ell^{-3/2}F_{\rm vol}(2r\sqrt{a/(\ell\omega_0)})}
+      {\sum_{\ell\ge1}c_\ell\ell^{-3/2}}.\label{eq:crossV}
+\end{align}
+When \(1\le M=o(\sqrt m)\), the leading truncated minima themselves are
+\begin{equation}\label{eq:small}
+ E_{\partial,M}^*\sim \frac{b^2 M^2}{m^2}\frac{T^2p^2(1-p)^2}{12},
+ \qquad
+ E_{{\rm vol},M}^*\sim \frac{d M}{m^2}\frac{T^2p^2(1-p)^2}{12}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For \(\omega>0\) put \(z_j=(2j-1)\sqrt{a/\omega}\). Their mesh is \(2\sqrt{a/\omega}\), so from \eqref{eq:mult}, if \(\omega\to\infty\) and \(2M\sqrt{a/\omega}\to v\),
+\[
+ \sqrt\omega\,H_M(\omega)\longrightarrow\frac{b}{2\sqrt a}
+               \int_0^v\frac{\dd z}{z^2+\ii},\qquad
+ \omega^{3/2}W_M(\omega)\longrightarrow\frac{d}{2\sqrt a}
+               \int_0^v\frac{\dd z}{1+z^4}.
+\]
+Riemann convergence at \(v=\infty\) follows also from the uniform tails of these sums: the integrand magnitudes decay at least as \(z^{-2}\) and \(z^{-4}\). Uniform upper bounds \(|H_M(\omega)|\lesssim\omega^{-1/2}\) and \(W_M(\omega)\lesssim\omega^{-3/2}\) for \(\omega\ge\omega_0\) follow by splitting the sums at \(j\) of order \(\sqrt\omega\) and hold for every \(M\). The full integrals are \((\pi/2)e^{-\ii\pi/4}\) and \(\pi/(2\sqrt2)\). Substitution yields
+\[
+ |H_\infty(\omega)|^2\sim q^2\kappa/\omega,\qquad
+ W_\infty(\omega)\sim \sqrt2\,q^2\kappa^{3/2}/(L\omega^{3/2}).
+\]
+Equivalently the endpoint transfer is \(q\,\tanh((L/2)\sqrt{\ii\omega/\kappa})/\sqrt{\ii\omega/\kappa}\), from solving the spatial harmonic problem. The usual harmonic diffusion boundary layers~\cite[Eqs.~(8), (10)]{malen} supply the extra \(\omega^{-1/2}\) in the volume variance. The zero-frequency values, for comparison, are \(H_\infty(0)=qL/2\) and \(W_\infty(0)=q^2L^2/12\).
+
+Insert \(\omega=m\ell\omega_0\) and the coefficients of \(u_m\) in \eqref{eq:parseval}. Dominated convergence over \(\ell\) gives \eqref{eq:coeff} and the two crossover limits, since \(c_\ell=O(\ell^{-2})\). If \(M=o(\sqrt m)\), then \(\lambda_M/(m\ell\omega_0)\to0\) uniformly for \(\ell\ge1\). Each denominator gives \(H_M\sim bM/(\ii m\ell\omega_0)\) and \(W_M\sim dM/(m\ell\omega_0)^2\) uniformly in relative error. The identity
+\(2\sum_{\ell\ge1}c_\ell/(\ell\omega_0)^2=T^2p^2(1-p)^2/12\)
+follows by taking the mean-square centered periodic primitive of one on/off cell: its two linear pieces have the same range of length \(Tp(1-p)\), and its value under uniform time has the uniform law on that range. This proves \eqref{eq:small}.
+\end{proof}
+
+\section{Uniform mode-count requirement}
+Every truncation underestimates each variance: the volume summands are positive, and at a given \(\omega>0\) the endpoint sums after extracting \(b\) have all terms in the same quadrant. For \(m,M\ge1\) define
+\[
+ \mathcal R_\partial(m,M)=\sup_{u\in\mathcal U_m}
+             \left(1-\frac{E_{\partial,M}(u)}{E_\partial(u)}\right),\qquad
+ \mathcal R_{\rm vol}(m,M)=\sup_{u\in\mathcal U_m}
+             \left(1-\frac{E_{{\rm vol},M}(u)}{E_{\rm vol}(u)}\right).
+\]
+The denominators are positive since \(p\in(0,1)\) and \(q\ne0\).
+
+\begin{theorem}\label{thm:uniform}
+For large \(m\), uniformly in \(M\ge1\), with constants depending only on the fixed physical parameters and duty,
+\begin{equation}\label{eq:uniform}
+ \mathcal R_\partial(m,M)\asymp \min\{1,\sqrt m/M\},\qquad
+ \mathcal R_{\rm vol}(m,M)\asymp \min\{1,(\sqrt m/M)^3\}.
+\end{equation}
+Thus \(M/\sqrt m\to\infty\) is necessary and sufficient for vanishing relative error uniformly over the allowed pulse timings. Within this truncation method, the respective mode counts for sufficiently small fixed or vanishing relative tolerance \(\epsilon\) are of orders \(\sqrt m/\epsilon\) and \(\sqrt m/\epsilon^{1/3}\).
+\end{theorem}
+
+\begin{proof}
+From the mode sums, \(|H_\infty-H_M|\lesssim M^{-1}\) and \(0\le W_\infty-W_M\lesssim M^{-3}\) uniformly in \(\omega\), since the tails of \(\lambda_j^{-1}\) and \(\lambda_j^{-2}\) have these orders. Consequently the endpoint loss is bounded by
+\[
+ E_\partial(u)-E_{\partial,M}(u)
+ \lesssim \frac1M\sum_{n\ne0}|\widehat u_n|^2 |H_\infty(\omega_n)|
+ \le \frac{C}{M}\sqrt{p(1-p)}\sqrt{E_\partial(u)} .
+\]
+The last inequality is Cauchy--Schwarz using the fixed binary-input variance. The volume loss is at most \(C M^{-3}p(1-p)\). Divide by the two optimal lower bounds from Theorems~\ref{thm:opt}--\ref{thm:scale}; upper bounds by one are automatic.
+
+For matching lower bounds, use \(u_m\) and keep just the first nonzero possible harmonic \(m\omega_0\): its weight \(c_1\) is positive. Suppose \(M\ge\lceil\sqrt m\rceil\). At that harmonic the real part of \(H_M/b\) is bounded below by \(c m^{-1/2}\), by summing terms with \(j\) between fixed positive multiples of \(\sqrt m\) below \(M\). The real part of \((H_\infty-H_M)/b\) is at least \(c/M\), since for \(j>M\), \(\lambda_j\) is comparable to or greater than \(m\omega_0\) with a fixed comparison constant. Quadrant positivity bounds the squared endpoint loss below by a positive constant times the product \(m^{-1/2}/M\). Similarly the volume tail is bounded below by \(c M^{-3}\), retaining only \(j>M\) at the same harmonic. After division by the exact orders of the full minima, these give the lower bounds in \eqref{eq:uniform}. Smaller \(M\) follows by monotonicity from \(M=\lceil\sqrt m\rceil\).
+\end{proof}
+
+\paragraph{Quantitative timing rigidity.}
+A dimensionless measure of unequal spacing is
+\[
+ J_m=\frac1m\sum_{i=1}^m
+ \left[
+ h\!\left(\frac{m a_i}{T}-p\right)+
+ h\!\left(\frac{m b_i}{T}-(1-p)\right)\right],
+ \qquad h(s)=\min(s^2,|s|),
+\]
+where the lengths are padded with zeros as above. For all large \(m\),
+\begin{equation}\label{eq:rigidity}
+ E_\partial(u)-E_\partial^*\ge c m^{-1} J_m,\qquad
+ E_{\rm vol}(u)-E_{\rm vol}^*\ge c m^{-3/2} J_m .
+\end{equation}
+To see this, take resolvent scales \(\lambda\) in any fixed positive band proportional to \(m\). The tangent defect of \(v\mapsto\tanh(\lambda T v/(2m))\) at \(v=p\) and at \(v=1-p\) is bounded below by a positive multiple of \(h\) of the deviation, uniformly for \(v\ge0\). The bound comes from local strict concavity, positivity of the tangent defect on the complementary compact range, and the linear tangent growth at infinity. Therefore \((X_*-X)+(Y_*-Y)\gtrsim mJ_m\) in \eqref{eq:dual}. On the first half of the segment from \((X_*,Y_*)\) to \((X,Y)\), both coordinates are between fixed multiples of \(m\); the partial derivatives of \(XY/(X+Y)\) are then bounded below. With \(\lambda\asymp m\), this yields resolvent gap at least \(c m^{-2}J_m\). There are order \(\sqrt m\) odd spatial modes in that scale band. The volume sums their positive gaps, and the endpoint sums order \(m\) cross pairs in that band, each with weights bounded below in \eqref{eq:pair}. This proves \eqref{eq:rigidity} and in particular implies \(J_m\to0\) for relative near-optimality as \(m\to\infty\).
+
+\paragraph{Limits of interpretation.}
+All orders concern variances; RMS amplitudes are their square roots. The time-mean stress and current-level contrast are held fixed. Rapid switching, abrupt edges and the continuum model are idealizations; actual finite rise time, Joule heating, thermal migration, void formation, startup behavior and critical peak stress are excluded. A finite Neumann stress projection does not satisfy the original imposed gradient pointwise at an end. The mode counts are not a lower bound on other approximations, such as fitted RC or balanced state-space reductions.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{10}
+\small\setlength{\itemsep}{3pt}\raggedright
+\bibitem{kor} M. A. Korhonen, P. B{\o}rgesen, K. N. Tu, and C.-Y. Li, Stress evolution due to electromigration in confined metal lines, \emph{J. Appl. Phys.} 73 (1993), 3790--3799. \href{https://doi.org/10.1063/1.354073}{doi:10.1063/1.354073}.
+\bibitem{sht} V. Sukharev, X. Huang, and S. X.-D. Tan, Electromigration induced stress evolution under alternate current and pulse current loads, \emph{J. Appl. Phys.} 118 (2015), 034504. \href{https://doi.org/10.1063/1.4926794}{doi:10.1063/1.4926794}.
+\bibitem{hskt} X. Huang, V. Sukharev, T. Kim, and S. X.-D. Tan, Dynamic electromigration modeling for transient stress evolution and recovery under time-dependent current and temperature stressing, \emph{Integration} 58 (2017), 518--527. \href{https://doi.org/10.1016/j.vlsi.2016.10.007}{doi:10.1016/j.vlsi.2016.10.007}.
+\bibitem{tao} J. Tao, B. K. Liew, J. F. Chen, N. W. Cheung, and C.-M. Hu, Electromigration under time-varying current stress, \emph{Microelectron. Reliab.} 38 (1998), 295--308. \href{https://doi.org/10.1016/S0026-2714(97)00057-7}{doi:10.1016/S0026-2714(97)00057-7}.
+\bibitem{issa} A. Issa, V. Sukharev, and F. N. Najm, Electromigration checking using a stochastic effective current model, \emph{Proc. IEEE/ACM ICCAD} (2020), 8 pp. \href{https://doi.org/10.1145/3400302.3415635}{doi:10.1145/3400302.3415635}.
+\bibitem{najm} F. N. Najm, Equivalent circuits for electromigration, \emph{Microelectron. Reliab.} 123 (2021), 114200. \href{https://doi.org/10.1016/j.microrel.2021.114200}{doi:10.1016/j.microrel.2021.114200}.
+\bibitem{axelou} O. Axelou, G. Floros, N. Evmorfopoulos, and G. Stamoulis, Fast electromigration stress analysis using low-rank balanced truncation for general interconnect and power grid structures, \emph{Integration} 89 (2023), 197--206. \href{https://doi.org/10.1016/j.vlsi.2022.12.005}{doi:10.1016/j.vlsi.2022.12.005}.
+\bibitem{fg} L. Fortuna and G. Garraffa, Characteristic value techniques to approximate Warburg diffusion devices, \emph{Energies} 18 (2025), 3408. \href{https://doi.org/10.3390/en18133408}{doi:10.3390/en18133408}.
+\bibitem{malen} J. A. Malen et al., Optical measurement of thermal conductivity using fiber aligned frequency domain thermoreflectance, \emph{J. Heat Transfer} 133 (2011), 081601. \href{https://doi.org/10.1115/1.4003545}{doi:10.1115/1.4003545}.
+\bibitem{gll} A. Giuliani, J. L. Lebowitz, and E. H. Lieb, Modulated phases of a one-dimensional sharp interface model in a magnetic field, \emph{Phys. Rev. B} 80 (2009), 134420. \href{https://doi.org/10.1103/PhysRevB.80.134420}{doi:10.1103/PhysRevB.80.134420}.
+\end{thebibliography}
+\end{document}
+

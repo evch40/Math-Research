@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp oversampling at the quarter-grid jitter threshold},pdfauthor={Evyavan Choudhary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{\vspace{-1.1em}Sharp oversampling at the\\quarter-grid jitter threshold}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle\vspace{-2em}
+\begin{abstract}
+We quantify the least stable recovery of \(d\) consecutive Fourier modes from \(m\) periodic samples, each displaced by at most one quarter of a nominal sampling interval. At the quarter-grid threshold the worst inverse gain is of order \(1+\log[m/(m-d+1)]\). Thus a fixed oversampling fraction gives bounded gain, but a vanishing fraction need not. We also obtain a matching joint law when the jitter bound approaches one quarter from below. The upper bound localizes signed cardinal interpolation using the spare polynomial degrees; the lower bound uses one step in the jitter pattern and a logarithmic-scale test of the Fourier Gram matrix.
+\end{abstract}
+
+\section{Statement and context}
+Let \(1\le d\le m\) be integers, \(0\le\alpha\le 1/4\), and
+\[
+ z_j=\exp(2\pi i(j+s_j)/m),\quad |s_j|\le\alpha,\quad 0\le j<m,\qquad
+ F_{m,d}=m^{-1/2}[z_j^k]_{0\le j<m,\,0\le k<d}.
+\]
+The powers can start at any integer without changing the singular values. Put \(r=m-d\), \(\ell=1+\log(m/(r+1))\), and \(\eta=1/4-\alpha\).
+
+\begin{theorem}\label{main}
+There are absolute constants \(c,C>0\) such that
+\[
+ \frac{c}{\eta+\ell^{-1}}
+ \ \le\ \sup_{|s_j|\le\alpha}\sigma_{\min}(F_{m,d})^{-1}\
+ \le\ \frac{C}{\eta+\ell^{-1}} .
+ \tag{1}
+\]
+The lower bound holds for the step pattern \(s_j=-\alpha\) on \(0\le j<\lfloor m/2\rfloor\) and \(s_j=+\alpha\) on the remaining indices.
+\end{theorem}
+
+In (1) the power of the gain is one, not two. Squared norm or Gram comparisons square this amplification. In particular the square matrix at \(\alpha=1/4\) has worst gain of order \(1+\log m\), whereas at \(d=1\) it is exactly 1. If \(r=o(m)\) and \(r\ge1\), the critical growth is controlled by the logarithm of the inverse redundant fraction, rather than just by the sample count. The distance to the jitter threshold and the redundant fraction can vary together.
+
+\paragraph{Prior results.}
+Austin and Trefethen \cite{AT} studied interpolation on perturbed equispaced grids. Marzo and Seip \cite[Theorem~1.1 and Section~4]{MS} use a two-block perturbation to show that square stability is not uniform at the threshold. Austin's thesis \cite[Conjecture~3.10]{AThesis} discussed possible logarithmic growth there, while formally conjecturing boundedness through one quarter. The subsequent published conjecture in \cite[p.~2119]{AT} separates the endpoint from its proposed supercritical bound. Yu and Townsend \cite[Theorem~2.1 and Section~6.2]{YT} give the square discrete Kadec bound below one quarter and uniform bounds under fixed-ratio oversampling. Chen, Lin and Zhang \cite[Theorems~1.4--1.5]{CLZ} give a critical square \(O(\log m)\) inverse bound and prove lower bounds using a two-block shift. We use their square upper estimate; the step family itself is not new. Stepaniants \cite{GS} proves the sharp sup-norm interpolation estimate and removes the logarithmic loss from the square Euclidean bound for fixed \(\alpha>1/4\), explicitly without a critical endpoint result. The result here is the sharp joint oversampling and jitter-margin law, including a matching logarithmic lower bound at the critical square endpoint.
+
+\section{Known square estimates and their localization}
+For the square matrix \(F_{m,m}\) the following two estimates will be used:
+\[
+ \norm{F_{m,m}^{-1}}_2\le C(1+\log m)\quad(\alpha\le1/4),\qquad
+ \norm{F_{m,m}^{-1}}_2\le C/\eta\quad(\eta>0).
+ \tag{2}
+\]
+The first is \cite[Theorem~1.4]{CLZ} in our normalized convention; distinct adjacent nodes are at least half a grid step apart, and if strict displacement is required let the parameter \(L\downarrow1/4\) in that bound. The second is the Kadec estimate \(\sigma_{\min}\ge\cos(\pi\alpha)-\sin(\pi\alpha)\) \cite{Kadec,YT}; see \cite[Lemma~2.2]{CLZ} for this quantitative continuous form. For an all-parity derivation, extend \(j+s_j\) periodically by translations of length \(m\) to a perturbation of all integers and apply continuous Kadec on \([0,2\pi]\). In the synthesis inequality take coefficients for each translate class to be the Fourier series coefficients of \(h_j(mt)\), where \(h_j\) is \(2\pi\)-periodic. Split \(t=y+2\pi b/m\), \(0\le y<2\pi/m\), \(0\le b<m\). The resulting integrand is the squared norm of the unnormalized transposed square matrix applied to \((e^{i(j+s_j)y}h_j(my))_j\), and the coefficient norm is the integral of the squared norm of \((h_j(my))_j\), in the normalized \(y\)-measure. Taking \(h_j(my)=e^{-i(j+s_j)y}c_j\) on the fundamental interval gives the finite bound after dividing the matrix by \(\sqrt m\); periodic extension and \(L^2\) approximation suffice. Restricting columns then gives the same lower singular bound for the rectangle.
+
+Write \(\zeta_a=\exp(2\pi\mathrm{i}a/m)\) for the uniform grid. The square cardinal matrix \(E_m\) maps values at \(z_j\) to values at \(\zeta_a\) for polynomials of degree at most \(m-1\). With \(P_m(z)=\prod_j(z-z_j)\), its entries are
+\[
+ (E_m)_{aj}=\frac{P_m(\zeta_a)}{(\zeta_a-z_j)P_m'(z_j)},
+ \tag{3}
+\]
+interpreted by continuity. Its norm equals the inverse norm in (2), by unitary discrete Fourier evaluation at the uniform grid.
+
+\begin{lemma}\label{local}
+For every circular interval \(I\) of \(R\) consecutive indices,
+\(\norm{(E_m)_{I,I}}_2\le C(1+\log R)\).
+The same bound applies to any submatrix whose two index sets lie in \(I\).
+\end{lemma}
+\begin{proof}
+For \(R\ge m/32\) use (2), so assume \(R<m/32\). Unwrap \(I\) and add \(R\) index sites to each end to obtain \(J\). Embed the shifts on \(J\) into an auxiliary circular grid of odd length \(q=16R+1\), with all other shifts zero, keeping the local indices in a common unwrapped order. Let \(K_b(t)=(\pi/b)\cot(\pi t/b)\), and \(w^{(b)}_a=\exp[-\sum_{j\ne a}s_j K_b(a-j)]\) in either period \(b=m,q\). Taylor expansion of the log sine in the products in (3) gives uniformly
+\[
+ |P_b(\zeta_a)|\asymp |s_a|w^{(b)}_a,\qquad
+ |P_b'(z_a)|\asymp b\,w^{(b)}_a .
+ \tag{4}
+\]
+For the first formula omit the factor \(j=a\), whose value is \(2|\sin(\pi s_a/b)|\); the undisplaced product of the remaining factors is \(b\). For the second the offsets are \(s_a-s_j\), and the term \(s_a\sum_{j\ne a}K_b(a-j)\) cancels by symmetry. Both Taylor errors are bounded by \(C\sum_{t\ge1}t^{-2}\) since the shifts change nonzero circular distances by at most \(1/2\).
+
+On \(I\), the local contributions \(j\in J\) to the two log weights differ by \(O(1)\): \(K_m(a-j)-K_q(a-j)=O(|a-j|/q^2)\) there, by the Taylor expansion of the cotangent with \(m\ge q\) and \(|a-j|\le2R\). The far contribution \(j\notin J\) in period \(m\) differs from its value at any one point of \(I\) by \(O(1)\). In fact the derivative of the cotangent kernel is bounded by \(C/\operatorname{dist}_m(a,j)^2\); all such indices remain at distance at least \(R\) along \(I\), so summing this derivative bound and multiplying by the length of \(I\) gives \(O(1)\). Thus \(w^{(m)}_a/w^{(q)}_a\) is between absolute multiples of a common positive scalar for every \(a\in I\).
+
+Rows with \(s_a=0\) are literal coordinate rows and have combined norm at most 1. For the other rows the exact ratio of the cardinal formulas (3) in the two periods consists of row and column diagonal factors and the chord ratio. By (4) the diagonal factors have product of norms \(O(q/m)\); the common scalar cancels. After removing separable phases the chord ratio is
+\[
+ \frac{m}{q}\,
+ \frac{\operatorname{sinc}(\pi(a-j-s_j)/q)}
+      {\operatorname{sinc}(\pi(a-j-s_j)/m)},\qquad
+ \operatorname{sinc}(u)=\frac{\sin u}{u}.
+\]
+This last normalized ratio is a bounded Schur multiplier on the local submatrix. Indeed \(F(v)=\operatorname{sinc}(\pi R v/q)/\operatorname{sinc}(\pi R v/m)\) is uniformly analytic and bounded on \(|v|\le2\). Write \(v=(a-a_*)/R-(j+s_j-a_*)/R\) with \(a_*\) the center of the core. The sum of the two coordinate suprema is at most 1. Expanding the Taylor series and then each power by the binomial theorem gives a sum of separable row--column multipliers, with summed norms uniformly bounded by Cauchy's coefficient estimate. Here a separable multiplier \(u_av_j\) has norm at most \(\max|u_a|\max|v_j|\), since it acts by diagonal factors. This proves the lemma from the square norm of \(E_q\) in (2). The argument preserves the signs and phases of the cardinal matrix.
+\end{proof}
+
+\section{Using the spare degrees}
+Set \(k=\lfloor r/2\rfloor\), \(M=k+1\). For each uniform site \(\zeta_a\) let
+\[
+ W_a(z)=\left[\frac1M\sum_{\nu=0}^{M-1}(z/\zeta_a)^\nu\right]^2 .
+\]
+If \(p\) has degree at most \(d-1\), then \(pW_a\) has degree at most \(m-1\) and its value at \(\zeta_a\) equals \(p(\zeta_a)\). Thus the exact reconstruction from the perturbed samples of \(p\) to the uniform samples is given, on admissible data, by \(R_{aj}=(E_m)_{aj}W_a(z_j)\). We prove its norm is \(O(1+\log(m/M))\). Discrete Parseval at the uniform sites then proves the logarithmic upper part of (1). The other part follows from the subcritical bound in (2), since \(\min(\eta^{-1},\ell)\le 2/(\eta+\ell^{-1})\).
+
+Partition nominal sample and target sites into \(M\) equal angular bins, each with at most \(\lceil m/M\rceil\) indices. For any bin pair indexed by \(u,v\), let \(D\) be their circular bin distance. By Lemma~\ref{local} the corresponding \(E_m\) block has norm at most \(C[1+\log((1+D)\lceil m/M\rceil)]\), since both bins fit in one arc of that many indices up to a constant. On every block the Schur multiplier by \(W_a(z_j)\) has norm at most 1, from the expansion as a convex combination of phase multipliers.
+
+For \(D\ge5\) this multiplier norm improves to \(C(1+D)^{-2}\). Write \(z_j/\zeta_a=\rho B_j A_a\), where \(\rho\) is the unit ratio of bin center phases, \(A_a\) and \(B_j\) are unit phases from deviations relative to their respective bin centers. Then \(|1-\rho|\ge4D/M\), and the Schur multiplier norm of \(A_aB_j-1\) is at most \(\max|A_a-1|+\max|B_j-1|\le5\pi/(2M)\), using the bin deviation and \(|s_j|\le1/4\). The multiplier by \((1-\rho A_a B_j)^{-2}\) is bounded by \(C|1-\rho|^{-2}\) by factoring out \(1-\rho\) and expanding the remaining inverse square in a norm-convergent series. The multiplier by \((1-(z_j/\zeta_a)^M)^2\) has norm at most 4, by its three-term expansion. The geometric-sum formula for \(W_a(z_j)\) gives the claimed decay after dividing by \(M^2\). The block norms of \(R\) now have uniformly bounded row and column sums of order
+\[
+ C\sum_{D\ge0}\frac{1+\log((1+D)\lceil m/M\rceil)}{(1+D)^2}
+       \le C[1+\log(m/M)] .
+\]
+Apply the scalar row--column norm bound to the matrix of block norms, using the Euclidean norms of input and output blocks. This also covers \(M=1\). Finally \(M\asymp r+1\), so the upper proof is complete.
+
+\section{A matching step pattern}
+Let \(b_0=\lfloor m/2\rfloor\) and choose the shifts of Theorem~\ref{main}. For the Gram matrix of the resulting \(F_{m,d}\), conjugate by the unitary diagonal with entries \(e^{\pi\mathrm{i}h/m}\), \(0\le h<d\). For the frequency difference \(h\ne0\), \(|h|<m\), the resulting off-diagonal coefficient is
+\[
+ G_h=\frac{\sin(2\pi\alpha h/m)}{m\sin(\pi h/m)}
+             \big[1-\exp(2\pi\mathrm{i}h b_0/m)\big].
+ \tag{5}
+\]
+Indeed the sum over the full nominal grid is zero and the remaining sum over the first \(b_0\) points is geometric; the removed phase is \(e^{-\pi\mathrm{i}h/m}\). The diagonal entries are 1.
+
+The claim in this section is \(\sigma_{\min}\le C(\eta+\ell^{-1})\). For bounded \(\ell\) or for \(\eta\) bounded away from zero this follows from the unit column norms. Otherwise take integer cutoffs
+\[
+ A=\lceil(r+1)\ell^4\rceil,\qquad B=\lfloor m/\ell^4\rfloor,\qquad
+ S=\log(B/A)\ge c\ell
+\]
+for sufficiently large \(\ell\); the inequality follows from \(\ell-1=\log(m/(r+1))\). Consider the left indices \(2a\) and right indices \(d-1-2a-j_0\), \(A\le a<B\), with \(j_0\in\{0,1\}\) the parity of \(r\). They are legal and disjoint for large \(\ell\) since \(r+1=m e^{1-\ell}\) and \(B/m\le \ell^{-4}\). Each diagonal block differs from the identity by norm at most \(CB/m\), since its nonzero frequency differences have size at most \(2B\) and (5) gives magnitude \(C/m\).
+
+For a cross term use the positive frequency difference \(h=m-s\), where \(s=r+1+j_0+2(a+a')\) is odd, and put \(\gamma=(r+1+j_0)/2\). If \(m\) is even the last bracket in (5) equals 2; if \(m\) is odd its real part equals \(1+\cos(\pi s/m)\). In both cases \(\sin(2\pi\alpha h/m)=\cos(2\pi\eta+2\pi\alpha s/m)\). Using \(s/m=O(\ell^{-4})\) and \(\sin(\pi s/m)\le\pi s/m\) yields
+\[
+ \operatorname{Re} G_{m-s}\ge
+   \frac{1-C(\eta^2+\ell^{-8})}{\pi(a+a'+\gamma)} .
+ \tag{6}
+\]
+We have restricted \(\eta\) to a sufficiently small fixed constant so the prefactor is positive. The phase congruence in (6) treats both parities of \(m,d\) and includes \(r=0\).
+
+To test this shifted Hilbert block, put \(f(x)=x^{-1/2}\sin(\pi\log(x/A)/S)\) on \([A,B]\) and zero outside, and set \(v_a=\int_a^{a+1}f(x)\,dx\). The coefficients are nonnegative. Cauchy--Schwarz gives \(\sum_a v_a^2\le\int f^2\). On the two cells \(x\in[a,a+1]\) and \(y\in[a',a'+1]\),
+\[
+ \frac{1}{a+a'+\gamma}\ge \frac{1-\gamma/(2A)}{x+y}.
+\]
+Therefore
+\[
+ \frac{\sum_{a,a'} v_av_{a'}/(a+a'+\gamma)}{\sum_a v_a^2}
+ \ \ge\ [1-O(\ell^{-4})]\,
+       \frac{\displaystyle\int_A^B\!\!\int_A^B f(x)f(y)/(x+y)\,dx\,dy}
+            {\displaystyle\int_A^B f(x)^2\,dx}
+ \ \ge\ \pi-C\ell^{-2}.
+ \tag{7}
+\]
+For the last step set \(x=e^u,y=e^v\); the numerator becomes the convolution quadratic form of \(g(u)=e^{u/2}f(e^u)\) with the kernel \(H(t)=(2\cosh(t/2))^{-1}\). Its mass is \(\pi\) (substitute \(e^{t/2}\)), and its second moment is finite. The deficit from \(\pi\norm g_2^2\) is \(\tfrac12\int H(t)\norm{g(\cdot-t)-g}^2_2\,dt\), at most \(C\norm{g'}_2^2\). The sine, extended by zero, is in \(H^1\) with \(\norm{g'}_2^2/\norm g_2^2=\pi^2/S^2\). Truncated Hilbert matrices have a classical logarithmic norm deficit \cite{WW}; the test here applies directly with a shift \(\gamma\) that can grow with the matrix size.
+
+Test the phased Gram matrix on \((v,-v)\) in the two selected edge blocks, zero on other columns. Combining (6)--(7) with the diagonal block bound gives its Rayleigh quotient at most \(C(\eta^2+\ell^{-2})\). Its square root proves the claimed singular-value upper bound and completes Theorem~\ref{main}.
+
+\section{Sample error and repeated clock offsets}
+For a waveform of period \(mT_s\), the model takes samples at known times \((j+s_j)T_s\), where \(T_s\) is the nominal aggregate sample pitch. A perturbation at most one quarter means \(|s_j|T_s\le T_s/4\). Coefficient Euclidean norm equals waveform RMS over the period and normalized sample Euclidean norm equals sample RMS. With deterministic additive sample error of RMS at most \(\varepsilon\), the best worst-case reconstruction error is exactly \(\varepsilon/\sigma_{\min}\) for this known schedule and unrestricted coefficient vectors. The upper bound is least squares; the lower uses two opposite least-visible coefficient vectors producing the same noisy data. For an odd centered harmonic band the same sharp gain holds for real waveforms by decomposing a complex extremizer into real and imaginary waveforms and adding their squared energies.
+
+A fixed number of interleaved converters with repeated static skew is a different class of schedules; see \cite{XS} for the periodic-skew setting and \cite[Section~4]{ST} for Vandermonde systems in periodically nonuniform sampling. If \(m=K M_0\) and \(s_{qK+a}=s_a\) repeats every \(K\) sites, a unitary length-\(M_0\) Fourier transform over \(q\) decomposes the normalized sampling matrix into independent blocks for the harmonic indices modulo \(M_0\). In a residue class \(h\), write the frequency as \(h+M_0 b\). The row factor from \(h\) has unit modulus, leaving a normalized \(K\)-sample Fourier block with consecutive indices \(b\). The largest residue class has \(\lceil d/M_0\rceil\) frequencies; by monotonicity under adjoining columns, the worst repeated-pattern gain is exactly the worst gain in (1) with dimensions \(K,\lceil d/M_0\rceil\). Thus fixed \(K\) does not suffer divergence in \(m\). The unrestricted step witness is not a model of unknown timing, stochastic aperture jitter, gain and offset mismatch, bandwidth errors, or measured ADC performance. For a centered odd band the highest retained frequency is \((d-1)/(2mT_s)\) in hertz. A narrower retained band reduces this error gain only for signals in that band; we do not bound bias from discarded content.
+
+\paragraph{Acknowledgment.} ChatGPT 6.2 Astra Ultra was used in the development of this research.
+
+\begin{thebibliography}{10}
+\bibitem{AThesis} A. P. Austin, \emph{Some New Results on and Applications of Interpolation in Numerical Computation}, D.Phil. thesis, University of Oxford, 2016. \href{https://doi.org/10.5287/ora-dqjx80ezd}{doi:10.5287/ora-dqjx80ezd}.
+\bibitem{AT} A. P. Austin and L. N. Trefethen, Trigonometric interpolation and quadrature in perturbed points, \emph{SIAM J. Numer. Anal.} 55 (2017), 2113--2122. \href{https://doi.org/10.1137/16M1107760}{doi:10.1137/16M1107760}.
+\bibitem{CLZ} L. Chen, R. Lin and H. Zhang, Smallest singular value estimates for nonuniform Fourier matrices via periodic nonuniform sampling, preprint (2026). \href{https://arxiv.org/abs/2608.21960v4}{arXiv:2608.21960v4}.
+\bibitem{Kadec} M. I. Kadec, The exact value of the Paley--Wiener constant, \emph{Soviet Math. Dokl.} 5 (1964), 559--561.
+\bibitem{MS} J. Marzo and K. Seip, The Kadets \(1/4\) theorem for polynomials, \emph{Math. Scand.} 104 (2009), 311--318. \href{https://doi.org/10.7146/math.scand.a-15100}{doi:10.7146/math.scand.a-15100}.
+\bibitem{GS} G. Stepaniants, IE-26: Sharp stability bounds for perturbed Fourier interpolation, public preprint, 12 September 2026. \href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/linear-systems-and-elimination/IE-26/solution.md}{Author proof}.
+\bibitem{WW} N. G. de Bruijn and H. S. Wilf, On Hilbert's inequality in \(n\) dimensions, \emph{Bull. Amer. Math. Soc.} 68 (1962), 70--73. \href{https://doi.org/10.1090/S0002-9904-1962-10726-5}{doi:10.1090/S0002-9904-1962-10726-5}.
+\bibitem{ST} T. Strohmer and J. Tanner, Fast reconstruction methods for bandlimited functions from periodic nonuniform sampling, \emph{SIAM J. Numer. Anal.} 44 (2006), 1073--1094. \href{https://doi.org/10.1137/040609586}{doi:10.1137/040609586}.
+\bibitem{XS} J. Xu and T. Strohmer, Efficient calibration of time-interleaved ADCs via separable nonlinear least squares, technical report, University of California, Davis. \href{https://www.math.ucdavis.edu/~strohmer/papers/2006/adc.pdf}{Author copy}.
+\bibitem{YT} A. Yu and A. Townsend, On the stability of unevenly spaced samples for interpolation and quadrature, \emph{BIT Numer. Math.} 63 (2023), 23. \href{https://doi.org/10.1007/s10543-023-00965-z}{doi:10.1007/s10543-023-00965-z}.
+\end{thebibliography}
+\end{document}
+

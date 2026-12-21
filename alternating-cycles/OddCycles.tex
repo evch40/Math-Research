@@ -4,6 +4,7 @@
 \usetikzlibrary{arrows.meta}
 \usepackage[hidelinks]{hyperref}
 \usepackage{orcidlink}
+\usepackage{textcomp}
 \hypersetup{pdftitle={When Does Sperner Capacity Exceed Two?},pdfauthor={Evyavan Choudhary},
  pdfkeywords={Sperner capacity, zero-error information theory, digraphs, graph homomorphisms}}
 \newtheorem{theorem}{Theorem}
@@ -37,7 +38,7 @@ An \emph{ordered code} is a list of words in which every earlier word points to 
 \begin{equation}\label{cap}
  \Sp(D)=\sup_{d\ge1}\tr(D^{\vee d})^{1/d}.
 \end{equation}
-Lexicographically ordered products of codes multiply their sizes, so Fekete's lemma applied to the logarithms gives the same value with a limit.
+Lexicographically ordered products of codes multiply their sizes, so Fekete\textquotesingle{}s lemma applied to the logarithms gives the same value with a limit.
 
 The convention requiring arcs in both directions between every pair of words~\cite{Alon} gives the same capacity. Indeed, concatenate $k$ members of an ordered code of size $M$, numbering its rows from $0$ to $M-1$. Some fixed sum of row indices occurs at least $M^k/(k(M-1)+1)$ times. Two different index tuples of that sum have opposite strict inequalities in two positions. The corresponding concatenations therefore point to each other. Taking $(kd)$th roots and letting $k$ tend to infinity proves one inequality. The reverse follows by ordering any such bidirectional code arbitrarily.
 
@@ -72,7 +73,7 @@ Here $1$ is the defect and $D_1$ is a transitive triangle. Figure~\ref{pent} ill
 \caption{An ordered code for $D_2$. Read the shaded word first, then the four boxed words from left to right. Each boxed word contains a $1$ or a $4$, so $00$ points to it. The bottom row records even letters as ones.}\label{pent}
 \end{figure}
 
-Bohman and Holzman~\cite{BH} proved a strict gain for every undirected odd cycle in the OR convention, equivalently for the Shannon capacity of its complement. That result allows either direction in each distinguishing coordinate. For a fixed orientation, K\"orner, Pilotto, and \mbox{Simonyi}~\cite{KPS} showed that every nonalternating orientation has capacity two. They discussed the gains at lengths five and seven and the obstruction to extending their construction to nine. In 2024, Csonka and \mbox{Simonyi}~\cite{CS} asked whether the capacity of $D_r$, their generalized Mycielskian $M_r(T_2)$, can exceed two for $r\ge4$.
+Bohman and Holzman~\cite{BH} proved a strict gain for every undirected odd cycle in the OR convention, equivalently for the Shannon capacity of its complement. That result allows either direction in each distinguishing coordinate. For a fixed orientation, Korner, Pilotto, and \mbox{Simonyi}~\cite{KPS} showed that every nonalternating orientation has capacity two. They discussed the gains at lengths five and seven and the obstruction to extending their construction to nine. In 2024, Csonka and \mbox{Simonyi}~\cite{CS} asked whether the capacity of $D_r$, their generalized Mycielskian $M_r(T_2)$, can exceed two for $r\ge4$.
 
 \begin{theorem}\label{decision}
 For a digraph $D$ the following conditions are equivalent.
@@ -85,7 +86,7 @@ For a digraph $D$ the following conditions are equivalent.
 Given adjacency lists, one can return either such a cycle or a coloring of directed local count at most two in $O(|V|+|E|)$ time. In the latter case the capacity is two if there is an arc and one otherwise.
 \end{theorem}
 
-The new result is the capacity characterization in Theorem~\ref{decision}. Simonyi and Tardos~\cite[Prop.~14 and its proof]{ST} established the equivalence of conditions 2--4. The directed local coloring bound of~\cite{KPS} gives $1\Rightarrow4$. We prove the missing implication $3\Rightarrow1$ by constructing an ordered code larger than the binary count on every $D_r$. The map in condition 3 then carries this code into $D$.
+The new result is the capacity characterization in Theorem~\ref{decision}. Simonyi and Tardos~\cite[Prop.~14 and its proof]{ST} established the equivalence of conditions 2-4. The directed local coloring bound of~\cite{KPS} gives $1\Rightarrow4$. We prove the missing implication $3\Rightarrow1$ by constructing an ordered code larger than the binary count on every $D_r$. The map in condition 3 then carries this code into $D$.
 
 \begin{theorem}\label{main}
 Set $d_1=1$, $d_2=2$, $d_3=6$, and $d_r=8\cdot3^{r-4}$ for $r\ge4$. Then
@@ -143,7 +144,7 @@ The graph $B$ has $2|V|$ vertices and $|E|$ edges. Compute its components, scan 
 \caption{Extracting a simple cycle from a path of copies. The dashed curve identifies two copies of $u$ and is not an edge. The heavy subpath projects to the transitive triangle $q\to u\to b$, $q\to b$. No shortest-path search over all conflicting arcs is needed.}\label{copies}
 \end{figure}
 
-For instance, Fig.~\ref{copies} illustrates why a simple path in the bipartite graph need not project to a simple path in $D$. The test assumes the arc directions are given. Choosing the directions is a different problem. By Theorem~\ref{decision} and Alm\'asi and \mbox{Simonyi}~\cite[Th.~15]{AS}, a circular complete graph $K_{p/q}$ with $p/q\ge2$ admits an orientation of capacity at most two exactly when $p/q\le3$.
+For instance, Fig.~\ref{copies} illustrates why a simple path in the bipartite graph need not project to a simple path in $D$. The test assumes the arc directions are given. Choosing the directions is a different problem. By Theorem~\ref{decision} and Almasi and \mbox{Simonyi}~\cite[Th.~15]{AS}, a circular complete graph $K_{p/q}$ with $p/q\ge2$ admits an orientation of capacity at most two exactly when $p/q\le3$.
 
 \section{Codes on alternating cycles}\label{codes}
 The positive letters $1,\ldots,2r$ of $D_r$ induce a path. On this path $a\to b$ holds exactly when $a$ is odd and $|a-b|=1$. The \emph{mask} of a positive word records a zero for each odd letter and a one for each even letter. Two words with the same mask cannot point to each other. An ordered code on this path thus has at most $2^d$ words of length $d$.
@@ -244,7 +245,7 @@ The cases $r\le3$ follow from Section~\ref{codes} by prepending the zero word. F
 3771 3873 3583 4533 1752 3872 3685 4635\\
 1364 2314 2127 4247 1466 2416 2728 2826.
 \end{center}
-For each of the $\binom{16}{2}=120$ earlier--later pairs there is a coordinate with odd earlier letter and absolute difference one, by inspection. Each row either begins with $1$ or $4$, or has a $1$ or $8$ among its last three letters.
+For each of the $\binom{16}{2}=120$ earlier-later pairs there is a coordinate with odd earlier letter and absolute difference one, by inspection. Each row either begins with $1$ or $4$, or has a $1$ or $8$ among its last three letters.
 
 Replace each row $axyz$ by the sixteen words $wxyz$ in the order of $w\in S_a$. Within each group the table supplies the forward arcs. Between groups, an arc in the last three coordinates survives unchanged, and a first-coordinate arc expands to all pairs of replacements. The marking property holds in the five-letter block or in the unchanged suffix. We have $16\cdot16=2^8$ ordered, marked words of length eight. Prepending $0^8$ gives $257$ words. The decimal inequality follows by raising both sides to the eighth power.
 
@@ -260,25 +261,25 @@ Thus the alternating orientation uniquely maximizes Sperner capacity among orien
 Two questions remain open in general. What is the shortest block length that beats the binary count? Does the alternating orientation attain the undirected capacity in the OR convention, as suggested in~\cite{KPS}?
 
 \section*{Acknowledgment}
-The author declares that OpenAI's GPT-6.3 Astra assisted with constructions, proofs and Lean formalization (Sections II--V) and Codex drafted the abstract and Sections I--V, including the cycle-extraction proof, and generated the figures and Python checker.
+The author declares that OpenAI\textquotesingle{}s GPT-6.3 Astra assisted with constructions, proofs and Lean formalization (Sections II-V), and that OpenAI\textquotesingle{}s Codex assisted in drafting the abstract and Sections I-V.
 
 
 \begin{thebibliography}{9}
 \bibitem{CS}
-B. Csonka and G. Simonyi, ``Shannon capacity, Lov\'asz theta number and the Mycielski construction,'' \emph{IEEE Trans. Inf. Theory}, vol. 70, no. 11, pp. 7632--7646, Nov. 2024, doi: \href{https://doi.org/10.1109/TIT.2024.3394775}{10.1109/TIT.2024.3394775}. See also \href{https://arxiv.org/abs/2312.09224}{arXiv:2312.09224}, Sec.~4.2.
+B. Csonka and G. Simonyi, {\fontencoding{T1}\selectfont\textquotedbl}Shannon capacity, Lovasz theta number and the Mycielski construction,{\fontencoding{T1}\selectfont\textquotedbl} \emph{IEEE Trans. Inf. Theory}, vol. 70, no. 11, pp. 7632-7646, Nov. 2024, doi: \href{https://doi.org/10.1109/TIT.2024.3394775}{10.1109/TIT.2024.3394775}. See also \href{https://arxiv.org/abs/2312.09224}{arXiv:2312.09224}, Sec.~4.2.
 \bibitem{Alon}
-N. Alon, ``On the capacity of digraphs,'' \emph{Eur. J. Combin.}, vol. 19, no. 1, pp. 1--5, 1998, doi: \href{https://doi.org/10.1006/eujc.1997.0148}{10.1006/eujc.1997.0148}.
+N. Alon, {\fontencoding{T1}\selectfont\textquotedbl}On the capacity of digraphs,{\fontencoding{T1}\selectfont\textquotedbl} \emph{Eur. J. Combin.}, vol. 19, no. 1, pp. 1-5, 1998, doi: \href{https://doi.org/10.1006/eujc.1997.0148}{10.1006/eujc.1997.0148}.
 \bibitem{BH}
-T. Bohman and R. Holzman, ``A nontrivial lower bound on the Shannon capacities of the complements of odd cycles,'' \emph{IEEE Trans. Inf. Theory}, vol. 49, no. 3, pp. 721--722, Mar. 2003, doi: \href{https://doi.org/10.1109/TIT.2002.808128}{10.1109/TIT.2002.808128}.
+T. Bohman and R. Holzman, {\fontencoding{T1}\selectfont\textquotedbl}A nontrivial lower bound on the Shannon capacities of the complements of odd cycles,{\fontencoding{T1}\selectfont\textquotedbl} \emph{IEEE Trans. Inf. Theory}, vol. 49, no. 3, pp. 721-722, Mar. 2003, doi: \href{https://doi.org/10.1109/TIT.2002.808128}{10.1109/TIT.2002.808128}.
 \bibitem{KPS}
-J. K\"orner, C. Pilotto, and G. Simonyi, ``Local chromatic number and Sperner capacity,'' \emph{J. Combin. Theory Ser. B}, vol. 95, no. 1, pp. 101--117, Sep. 2005, doi: \href{https://doi.org/10.1016/j.jctb.2005.03.006}{10.1016/j.jctb.2005.03.006}.
+J. Korner, C. Pilotto, and G. Simonyi, {\fontencoding{T1}\selectfont\textquotedbl}Local chromatic number and Sperner capacity,{\fontencoding{T1}\selectfont\textquotedbl} \emph{J. Combin. Theory Ser. B}, vol. 95, no. 1, pp. 101-117, Sep. 2005, doi: \href{https://doi.org/10.1016/j.jctb.2005.03.006}{10.1016/j.jctb.2005.03.006}.
 \bibitem{ST}
-G. Simonyi and G. Tardos, ``On directed local chromatic number, shift graphs, and Borsuk-like graphs,'' \emph{J. Graph Theory}, vol. 66, no. 1, pp. 65--82, 2011, doi: \href{https://doi.org/10.1002/jgt.20494}{10.1002/jgt.20494}. Proposition numbering follows \href{https://arxiv.org/abs/0906.2897}{arXiv:0906.2897}.
+G. Simonyi and G. Tardos, {\fontencoding{T1}\selectfont\textquotedbl}On directed local chromatic number, shift graphs, and Borsuk-like graphs,{\fontencoding{T1}\selectfont\textquotedbl} \emph{J. Graph Theory}, vol. 66, no. 1, pp. 65-82, 2011, doi: \href{https://doi.org/10.1002/jgt.20494}{10.1002/jgt.20494}. Proposition numbering follows \href{https://arxiv.org/abs/0906.2897}{arXiv:0906.2897}.
 \bibitem{N}
-E. Choudhary, ``The alternating nine-cycle has Sperner capacity greater than two,'' research note, 2026. [Online]. Available:\newline{\fontsize{7.8}{9}\selectfont\href{https://github.com/evch40/Math-Research/blob/ac226b45f7b5d50ee3893842206aefd73bd291cc/sperner-nine/SpernerNine.pdf}{https://github.com/evch40/Math-Research/blob/ac226b45f7b5d50ee3893842206aefd73bd291cc/sperner-nine/SpernerNine.pdf}}.
+E. Choudhary, {\fontencoding{T1}\selectfont\textquotedbl}The alternating nine-cycle has Sperner capacity greater than two,{\fontencoding{T1}\selectfont\textquotedbl} research note, 2026. [Online]. Available:\newline{\fontsize{7.8}{9}\selectfont\href{https://github.com/evch40/Math-Research/blob/ac226b45f7b5d50ee3893842206aefd73bd291cc/sperner-nine/SpernerNine.pdf}{https://github.com/evch40/Math-Research/blob/ac226b45f7b5d50ee3893842206aefd73bd291cc/sperner-nine/SpernerNine.pdf}}.
 \bibitem{AS}
-N. Alm\'asi and G. Simonyi, ``Alternating odd cycles and orientations of Kneser-like graphs,'' 2025, \href{https://arxiv.org/abs/2508.18487}{arXiv:2508.18487}.
+N. Almasi and G. Simonyi, {\fontencoding{T1}\selectfont\textquotedbl}Alternating odd cycles and orientations of Kneser-like graphs,{\fontencoding{T1}\selectfont\textquotedbl} 2025, \href{https://arxiv.org/abs/2508.18487}{arXiv:2508.18487}.
 \bibitem{code}
-E. Choudhary, ``Alternating odd cycles and Sperner capacity,'' Lean and Python sources, 2026. [Online]. Available:\newline{\fontsize{7.8}{9}\selectfont\href{https://github.com/evch40/Math-Research/tree/a581e05208995e93067d4c1e10fc3e210412a282/alternating-cycles}{https://github.com/evch40/Math-Research/tree/a581e05208995e93067d4c1e10fc3e210412a282/alternating-cycles}}.
+E. Choudhary, {\fontencoding{T1}\selectfont\textquotedbl}Alternating odd cycles and Sperner capacity,{\fontencoding{T1}\selectfont\textquotedbl} Lean and Python sources, 2026. [Online]. Available:\newline{\fontsize{7.8}{9}\selectfont\href{https://github.com/evch40/Math-Research/tree/a581e05208995e93067d4c1e10fc3e210412a282/alternating-cycles}{https://github.com/evch40/Math-Research/tree/a581e05208995e93067d4c1e10fc3e210412a282/alternating-cycles}}.
 \end{thebibliography}
 \end{document}

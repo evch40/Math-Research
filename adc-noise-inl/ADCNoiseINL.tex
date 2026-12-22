@@ -1,0 +1,127 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\INL}{INL}
+\DeclareMathOperator{\kl}{kl}
+\title{Adaptive Acquisition Limits for Gaussian-Noise-Only\\ ADC Linearity Tests}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gaussian code histograms can estimate analog-to-digital converter transition levels without precisely known DC stimuli. We prove a worst-case acquisition bound even if the tester adaptively varies the stimulus command and the known Gaussian variance. A monotone voltage warp transports the converter thresholds and unknown stimulus means together; the information remaining in each conversion is at most quadratic in the warp slope. For a 16-bit endpoint integral nonlinearity test, distinguishing 1.8 from 2.2 least significant bits with at most \(5\%\) error in each case requires at least \(17{,}780{,}668{,}320\) conversions in the model. This bound persists when each unshifted stimulus mean is independently certified to within 0.20 least significant bits of its command. A separate comparison quantifies what a stronger voltage calibration can buy. All counts and times are model results, not hardware measurements.
+\end{abstract}
+\section{Experiment and endpoint linearity}
+Let \(K=2^b\) be the number of codes and \(N=K-2\). A monotone converter has \(K-1\) transition voltages \(\theta_0<\cdots<\theta_N\), and code function \(Q_\theta\) with a fixed convention at a transition. Define the endpoint line and integral nonlinearity:
+\[
+ \ell_j=(1-j/N)\theta_0+(j/N)\theta_N,\qquad
+ \INL(\theta)=\max_{0\le j\le N}\frac{|\theta_j-\ell_j|}{\Delta},
+ \quad \Delta=\frac{\theta_N-\theta_0}{N}.
+\]
+The two hypotheses have the same first and last transitions, set to \(0\) and \(L=N\Delta\). Thus both share the same ruler, even if endpoints are given to the tester.
+
+In each conversion a policy chooses a DC command \(a\), a known Gaussian standard deviation \(\sigma\geq0\), and, in the extension with calibrated shifts, a known additive voltage \(v\). Its code is
+\[
+ Y=Q_\theta(X),\qquad X=\mu(a)+v+\sigma Z .
+\]
+The unknown DC source law \(\mu\) is fixed and increasing, and the calibrated shift is applied \emph{after} this source. Conditional on the past and current action, \(Z\) is fresh standard Gaussian. The policy does not observe the realized analog noise or delivered voltage. It may choose actions and stopping time using prior codes and independent randomization. The headline result has \(v=0\). The two hypotheses can use different source laws, each consistent with the same calibration information. This is a worst-case statement over admissible converter--source pairs, not an assertion that a fixed physical source changes on exchanging converters.
+\section{An adaptive information bound}
+\begin{theorem}
+\label{thm:warp}
+Let \(h(x)=x+g(x)\), where \(g\) is Lipschitz with constant \(0<d<1\).
+Compare a baseline pair \((\theta^0,\mu_0)\) with \(\theta^1_j=h(\theta_j^0)\) and \(\mu_1=h\circ\mu_0\). Suppose every action with \(\sigma>0\) satisfies \(|v|/\sigma\leq r\), and \(\sigma=0\) actions have \(v=0\). A policy with probability of error at most \(0<\alpha<1/2\) under each hypothesis satisfies
+\[
+ \mathbb E_0[\tau]\ge
+ \frac{\kl(1-\alpha\Vert\alpha)}{\kappa(d,r)},\quad
+ \kappa(d,r)=\frac{d^2}{2}\left(\frac{1}{1-d}+1+r^2\right),
+\]
+where \(\kl(1-\alpha\Vert\alpha)=(1-2\alpha)\log[(1-\alpha)/\alpha]\).
+For a fixed integer conversion cap, the same lower bound rounds up to the next integer.
+\end{theorem}
+\begin{proof}
+The map \(h\) is an increasing bi-Lipschitz bijection, and \(Q_{\theta^0}(x)=Q_{\theta^1}(h(x))\). For one action write \(\mu=\mu_0(a)\), \(P=\mathcal N(\mu+v,\sigma^2)\), and \(Q=\mathcal N(h(\mu)+v,\sigma^2)\). If \(\sigma>0\), apply data processing to the common code function \(Q_{\theta^1}\). A change of variables in the Gaussian densities gives
+\[
+ D(h_\# P\Vert Q)=\mathbb E_P[g'(X)-\log(1+g'(X))]
+ +\frac{\mathbb E_P[(g(X)-g(\mu))^2]}{2\sigma^2}.
+\]
+Indeed the density ratio contributes the Jacobian term \(-\log(1+g'(X))\), and the mixed Gaussian term has expectation \(\mathbb E_P[(X-\mu-v)(g(X)-g(\mu))]/\sigma^2=\mathbb E_P[g'(X)]\) by Gaussian integration by parts. The Lipschitz assumption justifies these identities with the almost-everywhere derivative, including piecewise-linear \(g\). For \(|s|\le d\),
+\[
+ s-\log(1+s)\le -d-\log(1-d)\le \frac{d^2}{2(1-d)}.
+\]
+Also \(|g(X)-g(\mu)|\le d|X-\mu|\) and \(\mathbb E_P[(X-\mu)^2]=\sigma^2+v^2\). These inequalities give \(\kappa(d,r)\). When \(v=\sigma=0\), the codes are identical. For \(v=0\), even logging the sign of the dither is covered: the warp preserves the side of \(X\) relative to its mean, so joint code and sign admit the same data-processing bound.
+
+Expose the common independent policy seed in the transcript. Given the same history, the action and stopping kernels are identical under the hypotheses. The relative entropy chain rule therefore bounds divergence of the transcript stopped or truncated at \(n\) by \(\kappa(d,r)\mathbb E_0[\min(\tau,n)]\). An absorbing symbol can be appended after a stop. Taking the increasing limit of transcript sigma-algebras bounds divergence by \(\kappa(d,r)\mathbb E_0[\tau]\). Finally, the decision itself has divergence at least \(\kl(1-\alpha\Vert\alpha)\) by binary data processing, since baseline-acceptance probabilities are at least \(1-\alpha\) and at most \(\alpha\), respectively.
+\end{proof}
+\section{A 16-bit separated pair with calibrated side information}
+For the even \(N\) in the numerical example, let \(T\) be the piecewise-linear tent with zeros at \(0,L\) and unit apex at \(L/2\). Set
+\[
+ \theta_j^0=j\Delta+1.8\Delta T(j\Delta).
+\]
+Let \(g\) be a tent of height \(0.4\Delta\) with zeros at \(0,L\), apex at \(\theta^0_{N/2}=L/2+1.8\Delta\), and value zero outside \([0,L]\). Then \(h=\mathrm{id}+g\) fixes both endpoints, \(\INL(\theta^0)=1.8\), and \(\INL(\theta^1)=2.2\). The maximum \(2.2\) is attained at the shared apex index, and no deviation exceeds it. All thresholds remain strictly increasing. Transition voltages are continuous quantities and need not be on the ideal code grid. The Lipschitz constant is
+\[
+ d_0=\frac{0.4}{N/2-1.8}.
+\]
+The same construction works when one independently calibrated interior DC mean is fixed. Use the longer gap \([A,B]\) between that mean and endpoint anchors; its length \(w\) is at least \(L/2\). Choose a grid index \(j_*\) such that \(j_*\Delta+1.8\Delta\) is within \(\Delta/2\) of the gap midpoint. Place the first tent apex at \(j_*\Delta\), and the second tent apex at \(\theta^0_{j_*}\) with support \([A,B]\). For the 16-bit grid these choices leave ample room for positive transition spacings. The warp fixes all the anchors and the same 1.8-versus-2.2 separation holds. In this case
+\[
+ d\leq\frac{0.8\Delta}{w-\Delta}\leq d_1=\frac{0.8}{N/2-1}.
+\]
+Additional fixed anchors can shorten the largest gap; eliminating this lower-bound construction is not a sufficiency result for a faster general test.
+
+To impose a certified \(\pm0.20\)-LSB DC source envelope at \emph{every} nominal command, let \(f=(\mathrm{id}+h)/2\) and use \(\mu_0(a)=f^{-1}(a)\), \(\mu_1(a)=h(f^{-1}(a))\). Both maps are increasing and fix the exact anchors. Deviations from \(a\) are opposite and at most \(\|g\|_\infty/2=0.20\Delta\). This calibration concerns the unshifted mean, not the realized voltage in any conversion.
+
+The TI ADS8860 datasheet specifies 16 bits, one million conversions per second, and maximum \(\pm2\)-LSB \emph{endpoint} INL, explicitly not best-fit INL \cite[Sec.~7.5, note~3]{ti}. With \(N=65{,}534\), \(r=0\), and \(\alpha=0.05\), Theorem~\ref{thm:warp} gives fixed caps of at least \(17{,}780{,}668{,}320\) and \(4{,}445{,}357{,}017\) conversions without and with one exact interior mean, respectively. At rated cadence these correspond to 4.9391 and 1.2348 acquisition hours under the independent-conversion model. They do not assert that the physical ADS8860 has either constructed grid or that its production test uses this experiment. For the no-interior pair, a fixed budget of \(10^7\) conversions requires an allowed calibrated shift-to-noise ratio \(r\ge59.6167\) (rounded), necessary not sufficient. A uniform shift ratio cap of approximately \(2.8068\) or lower leaves an hour-scale lower bound at 1 MSPS for that pair. An independently known nonzero shift at arbitrarily small noise is not covered by a finite \(r\).
+\section{Matching order and a calibrated-voltage comparison}
+\paragraph{Gaussian histogram.}
+Assume an unknown fixed mean \(\mu\in[0,L]\) and independently calibrated \(\sigma=L\). Estimate \(p_j=\Pr(X<\theta_j)\) from cumulative code counts and project estimates onto \([\Phi(-1),\Phi(1)]\), where \(\Phi\) is the standard normal CDF. Use \(L\Phi^{-1}(\widehat p_j)\) and subtract its endpoint line. The unknown additive mean cancels. Uniform CDF error \(\epsilon\) gives at most \(2L\epsilon/\varphi(1)\) error in estimated endpoint residuals, where \(\varphi\) is the standard normal density. The Dvoretzky--Kiefer--Wolfowitz inequality bounds the probability of exceeding \(\epsilon\) by \(2e^{-2n\epsilon^2}\). This gives \(O((L/\Delta)^2\log(1/\alpha))\) conversions for fixed sub-LSB accuracy, matching lower-bound order, not constant. An ideal memoryless clamp at fixed voltages outside all transitions preserves every code event exactly. Rejection and redraw, post-clamp noise, and clamp recovery are different observation models. Full-span Gaussian stimulus calibration at sampling is a substantive bench requirement, not verified by the datasheet.
+
+\paragraph{Independently calibrated voltage.}
+Consider instead a source for which delivered DC level and endpoint ruler \emph{jointly} certify placement within \(0.10\Delta\) of the intended test voltage, with independent centered Gaussian noise of standard deviation \(0.5\Delta\). Compare \(\INL\le 1.8\) with \(\INL\ge 2.2\) by testing the appropriate code crossing at each \(\ell_j+2\Delta\) and \(\ell_j-2\Delta\). A correct one-sided comparison has probability at least \(\Phi(0.2)\): the nominal \(0.2\Delta\) margin loses at most \(0.10\Delta\) to placement error. All comparisons satisfy this margin under a passing device; under a failing device at least one detects failure with this margin. Outward comparisons within two ideal intervals of the corresponding endpoint can be omitted because ordered transitions lie between exact endpoints. Remaining nominal levels are interior. At level \(\ell_0+m\Delta\), one code sample serves both the upper test at index \(m-2\) and lower test at \(m+2\) whenever retained.
+
+Let \(R\) be the least odd integer at least
+\[
+ \frac{\log(2(N-1)/\alpha)}{2(\Phi(0.2)-1/2)^2}.
+\]
+Hoeffding's inequality and a union bound give error at most \(\alpha\) in each case. Pooling two tests does not require the tests themselves to be independent. For 16 bits this uses \(R=1177\) conversions at at most \(65{,}533\) settings: \(77{,}132{,}341\) conversions, or 77.13 acquisition-only seconds at 1 MSPS. It uses \emph{strictly stronger voltage information} than the noise-only hypotheses. A \(0.10\)-LSB placement budget is about \(7.63\,\mu\mathrm V\) at nominal 5 V full scale. Neither a component specification nor the ADS8860's typical \(0.5\)-LSB transition-noise entry \cite[Sec.~7.5]{ti} independently establishes the combined voltage budget or assumed fresh Gaussian law. Source settling, reference verification and thermal retests are not counted.
+\section{Relation to earlier tests}
+Di Nisio and coauthors already formulate the Gaussian histogram experiment with unknown per-setting means, and even unknown variances, using a joint likelihood \cite[Sec.~V-C, Eq.~(13)]{din}. Earlier Gaussian histogram work derives confidence intervals, optimizes noise power, and reports bench results \cite{martins99,martins00}. Truncation and on-chip Gaussian generation have also been studied \cite{bjor,evans}. The contribution here is the adaptive minimax acquisition bound and calibrated side-information comparison, not a new histogram estimator or noise generator.
+
+Rapid alternatives use additional information: Jin and coauthors use related shifted stimuli \cite{jin}; Fu and coauthors exploit structured stimulus and segmented-converter information \cite{fu}. The reported 16-bit experiment of Jin and coauthors uses a 33-LSB offset and reports 52 seconds of acquisition, with comparison differing by less than one LSB. It does not obey the noise-only premise or establish the tighter \(0.2\)-LSB decision guard here. The lower bound is not a bound for a calibrated deterministic ramp, individually measured dither amplitudes, arbitrary colored noise, or a dynamic converter. Its design implication is to budget independently verified stimulus information rather than variance adaptation alone for robust high-resolution endpoint-INL testing.
+\section*{Acknowledgment}
+OpenAI's GPT-6.2 Astra Ultra was used in the development of this research.
+\clearpage
+\appendix
+\section{Reproducible numerical calculations}
+The following uses only the Python 3 standard library.
+\begin{verbatim}
+from math import ceil, erf, log, sqrt
+K, alpha = 2**16, .05
+N = K - 2
+B = (1 - 2*alpha)*log((1 - alpha)/alpha)
+def kappa(d, r=0):
+    return d*d/2*(1 + 1/(1-d) + r*r)
+d0, d1 = .4/(N/2 - 1.8), .8/(N/2 - 1)
+n0, n1 = (ceil(B/kappa(d)) for d in (d0, d1))
+r_10m = sqrt(2*B/(10**7*d0*d0) - 1 - 1/(1-d0))
+r_1h = sqrt(2*B/(3600*10**6*d0*d0) - 1 - 1/(1-d0))
+margin = erf(.2/sqrt(2))/2
+R = ceil(log(2*(N-1)/alpha)/(2*margin**2))
+R += (R % 2 == 0)
+S = R*(N-1)
+assert (n0, n1, R, S) == (17780668320, 4445357017, 1177, 77132341)
+print(n0, n1, n0/3.6e9, n1/3.6e9)
+print(r_10m, r_1h, R, S, S/1e6, n0/S)
+\end{verbatim}
+\begin{thebibliography}{9}
+\bibitem{ti} Texas Instruments, \emph{ADS8860}, datasheet SBAS569B, Rev.~B. \url{https://www.ti.com/lit/ds/symlink/ads8860.pdf}
+\bibitem{din} A. Di Nisio et al., Improved static testing of A/D converters for DC measurements, \emph{IEEE Transactions on Instrumentation and Measurement}, 58(2), 356--364, 2009. \href{https://doi.org/10.1109/TIM.2008.928878}{doi:10.1109/TIM.2008.928878}.
+\bibitem{martins99} R.~C. Martins and A.~M. da Cruz Serra, \emph{IEEE Transactions on Instrumentation and Measurement}, 1999. \href{https://doi.org/10.1109/19.769631}{doi:10.1109/19.769631}.
+\bibitem{martins00} R.~C. Martins and A.~C. Serra, \emph{Measurement}, 2000. \href{https://doi.org/10.1016/S0263-2241(99)00075-5}{doi:10.1016/S0263-2241(99)00075-5}.
+\bibitem{bjor} N. Bj\"orsell and P. H\"andel, \emph{Measurement}, 2007. \href{https://doi.org/10.1016/j.measurement.2006.05.005}{doi:10.1016/j.measurement.2006.05.005}.
+\bibitem{evans} G. Evans, J. Goes, and N. Paulino, On-chip built-in self-test of video-rate ADCs using Gaussian noise, ISCAS, 2005. \href{https://researchportal.ulisboa.pt/en/publications/on-chip-built-in-self-test-of-video-rate-adcs-using-gaussian-nois/}{University of Lisbon publication record}.
+\bibitem{jin} L. Jin et al., \emph{IEEE Transactions on Instrumentation and Measurement}, 2005. \href{https://doi.org/10.1109/TIM.2005.847240}{doi:10.1109/TIM.2005.847240}.
+\bibitem{fu} J. Fu et al., \emph{IEICE Electronics Express}, 2024. \href{https://doi.org/10.1587/elex.21.20240491}{doi:10.1587/elex.21.20240491}.
+\end{thebibliography}
+\end{document}
+

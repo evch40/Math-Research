@@ -24,15 +24,15 @@
 
 
 \begin{abstract}
-A finite-energy pure state of one optical mode is Gaussian if and only if every quadrature density is strictly positive. We relate the winding of the rotated wave function at large outcomes to the stellar rank. The winding gives the finite rank exactly. Infinite rank forces nodes arbitrarily far into both tails. We determine all transverse crossing counts for widely separated roots and show that even rank two admits eight crossings. A finite-bin homodyne test distinguishes a non-Gaussian pure state from Gaussian mixtures of bounded mean energy.
+A pure state of a single optical mode with finite mean photon number is Gaussian if and only if every quadrature density is strictly positive. At sufficiently large quadrature outcomes, the winding number of the rotated wave function equals the stellar rank when the rank is finite. Infinite rank forces nodes arbitrarily far into both tails. For widely separated roots we determine all transverse crossing counts and show that ranks two and four both admit eight crossings. We derive a finite-bin homodyne test against Gaussian mixtures of bounded mean energy.
 \end{abstract}
 \maketitle
 
-Applying a cubic phase to the vacuum leaves its position distribution unchanged. Can a non-Gaussian pure state retain a strictly positive density at every phase of a homodyne measurement \cite{Weedbrook}? We show that every such state of a single mode with finite mean photon number has a node in some quadrature.
+A cubic phase transforms the vacuum into a non-Gaussian state without changing its position distribution. Varying the local oscillator phase in homodyne detection gives access to the full family of quadrature distributions \cite{Weedbrook}. We show that at least one of these distributions has a node for every non-Gaussian pure state of a single mode with finite mean photon number.
 
 For pure states, non-Gaussianity is equivalent to Wigner negativity \cite{Hudson} and to the presence of zeros in the Bargmann transform \cite{Bargmann,Star}. A quadrature node requires exact cancellation of the Wigner function along a line. Wassner \textit{et al.} conjectured that such a node always exists under the above assumptions \cite{W}. Cerf \textit{et al.} proved existence in several finite-rank cases and conjectured exactly $2r$ crossings per rotation for widely separated roots at stellar rank $r$ \cite{C}.
 
-We prove the first conjecture and disprove the second. At fixed outcome the rotating wave function traces a loop whose winding can change with outcome only at a node. Following the roots instead reveals how one root can cross the real axis six times while another crosses twice.
+We prove the existence conjecture and disprove the proposed crossing count. At fixed position the complex amplitude traces a closed loop as the phase varies. The winding number of this loop can change with position only at a node. In contrast, a single moving root can cross the real axis six times in one rotation.
 
 \textit{Quadrature nodes and stellar rank.---}We set $\hbar=1$ and use $Q=x$, $P=-\ii\pa_x$ and the number operator $N=(Q^2+P^2-1)/2$ on $L^2(\R)$. The energy variable throughout is the mean photon number $\langle N\rangle_f$, with vacuum energy subtracted. Write $U_\theta=\exp(-\ii\theta N)$. For a unit vector $f$ the density of $Q_\theta=U_\theta^\dagger Q U_\theta=Q\cos\theta+P\sin\theta$ is
 \begin{equation}
@@ -130,7 +130,7 @@ For a reduced state $g$ of rank $r$, Eq.~(\ref{disk}) is a polynomial in $z$ of 
 Equation~(\ref{aff}) transfers the existence statement to $f$. To transfer the winding, continuously turn on each Gaussian transformation from the identity. The translations and the factors $s_\theta$ remain uniformly bounded along the compact path. Hence all real zeros remain in a common bounded interval of $x$. Outside it the loops deform continuously without crossing zero, since the polynomial-Gaussian states vary continuously in the form norm. Their winding remains $r$. This completes the proof of Theorem~\ref{wind}.
 
 
-\textit{Winding and crossing counts.---}At finite rank the winding in either tail gives $r$ exactly. Does counting nodes also determine $r$? We follow the complex roots of the polynomial multiplying the Gaussian envelope, which we call position roots.
+\textit{Winding and crossing counts.---}The winding number determines the finite stellar rank. To establish what can be inferred from a count of nodes, we follow the complex zeros of the polynomial multiplying the Gaussian envelope. We call these zeros position roots.
 A position root $\lambda(\theta)$ crosses the real axis transversely at $\theta_0$ if $\im\lambda(\theta_0)=0$ and $\im\lambda'(\theta_0)\ne0$. For an isolated contact we define its order as the order of vanishing of $\im\lambda$.
 We measure separation in units set by the Gaussian envelope. For a factor $\exp(-a x^2/2+b x)$, completing the square in its modulus gives the reduced coordinate
 \[
@@ -161,10 +161,10 @@ Indeed each term in $\HH_w x^n$ acquires the same phase $e^{-\ii n\theta}$ after
 
 \begin{figure}[!t]
 \includegraphics[width=\columnwidth]{crossings.pdf}
-\caption{\label{fig}Eight crossings at rank two. For $L=2$, $\im\lambda_+$ (top) vanishes twice and $\im\lambda_-$ (bottom, scaled by $10^3$) six times. Open circles mark $0$ and $\pi$, filled circles the extra crossings in Eq.~(\ref{extra}). We exclude $2\pi$.}
+\caption{\label{fig}Eight real crossings at stellar rank two for $L=2$. (a)~$\im\lambda_+$ vanishes twice. (b)~$\im\lambda_-$ vanishes six times (ordinate scaled by $10^3$). Open circles mark $\theta=0,\pi$. Diamonds mark the four additional crossings in Eq.~(\ref{extra}). The count excludes $2\pi$.}
 \end{figure}
 
-The failure of the $2r$ conjecture already occurs in a superposition of the first three number states. For $L>1$ take
+A superposition of the first three number states suffices to violate the proposed $2r$ count. For $L>1$ let
 \begin{equation}
  P(x)=(x-A)^2-L^2,\quad A=L-\frac1{4L}.
  \label{ranktwo}
@@ -216,7 +216,7 @@ The leading term is real. The third harmonic therefore controls the sign of $\im
 
 In general, all but at most one root contribute two crossings each at large separation. The remaining root can contribute $4r-2$. The End Matter proves sharpness. Whether each labeled root must eventually cross at arbitrary separation remains open here.
 
-\textit{Finite resolution.---}A point has zero probability even in the vacuum. At a node, continuity implies that a bin of width $2h$ centered there has probability $o(h)$. For Gaussian mixtures \cite{Filip,Genoni,W} with mean photon number at most $E$, the lower bound is linear in $h$. Set $T=2E+1$. With independent zero-mean Gaussian noise of variance $v$ in input units, the mixture probability per unit bin width in $[-R,R]$ is at least
+\textit{Finite resolution.---}Homodyne detection resolves a node through the dependence of the bin probability on its width. At a node, continuity implies that a bin of width $2h$ centered there has probability $o(h)$. For Gaussian mixtures \cite{Filip,Genoni,W} with mean photon number at most $E$, the lower bound is linear in $h$. Set $T=2E+1$. With independent zero-mean Gaussian noise of variance $v$ in input units, the mixture probability per unit bin width in $[-R,R]$ is at least
 \begin{equation}
  b_{R,v}(T)=\frac{e^{-(T^2-1)/2-2RT^{3/2}-2R^2T}}{\sqrt{2\pi(T+v)}} .
 \end{equation}
@@ -229,9 +229,9 @@ For a bin centered at the origin, averaging the component densities at $x$ and $
 \end{equation}
 where $Z$ is the readout noise. For one photon the ideal density is $2x^2e^{-x^2}/\sqrt\pi$. Dropping the exponential before convolution gives an upper bound $4h(h^2/3+v)/\sqrt\pi$ on the bin probability.
 
-For $E=1$, $h=0.05$, and $v=0.0005$ (pure-loss efficiency $1000/1001$ after rescaling), the bin probability exceeds $0.000415$ for the mixtures and is below $0.000151$ for one photon. Rejecting the mixture hypothesis for at most 25 hits in $100\,000$ independent trials bounds the false-positive and miss probabilities by $0.405\%$ and $0.670\%$, respectively \cite{SM}.
+For $E=1$, $h=0.05$, and $v=0.0005$ (pure-loss efficiency $1000/1001$ after rescaling), the bin probability exceeds $0.000415$ for every allowed mixture and is below $0.000151$ for one photon. For $100\,000$ independent trials, we reject the mixture hypothesis if at most 25 outcomes fall in the bin. The false-positive and miss probabilities are then bounded by $0.405\%$ and $0.670\%$, respectively \cite{SM}.
 
-\textit{Conclusion.---}The vacuum and its cubic-phase transform have identical position densities. A quadrature node distinguishes them at another phase. Counting crossings alone cannot determine stellar rank. Both ranks two and four admit eight crossings. The experimental challenge is to locate a node with a resolvable probability gap for an unknown state.
+\textit{Conclusion.---}For finite-energy pure states of a single mode, the existence of a quadrature node characterizes non-Gaussianity. The phase winding distinguishes stellar ranks that the crossing count alone cannot resolve. For an unknown state, locating a node with a measurable probability gap remains an experimental challenge.
 
 \textit{Methods.---}OpenAI's ChatGPT 6.3 Astra assisted with proofs and the Lean formalization of the finite Hermite result. OpenAI's Codex assisted with the homodyne bounds, rank-two calculation, verification and plotting scripts. The plot evaluates Eq.~(\ref{branches}) directly.
 

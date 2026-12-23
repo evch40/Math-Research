@@ -27,11 +27,11 @@ python verification/check.py
 python verification/figure.py
 ```
 
-The second command regenerates [crossings.pdf](crossings.pdf) directly from Eq. (33). It checks the four interior extra angles against the minus root. The first command checks the quadratic identities, the polynomial construction through degree 12, the completed square and convexity derivatives in Lemma 2, the normalized state in Eq. (32), and rational enclosures for the one-photon example. It exits with an error on a failed assertion.
+The second command regenerates [crossings.pdf](crossings.pdf) directly from Eq. (33). It checks the four interior extra angles against the minus root. The first command checks the quadratic identities, the polynomial construction through degree 12, the completed square and convexity derivatives in Lemma 2, the normalized state in Eq. (32), and rational enclosures for the one-photon example. It also checks the energy factor T = 2E + 1 in Corollary 3 against the manuscript source and a piecewise linear state that violates the earlier square-root tolerance. It exits with an error on a failed assertion.
 
 ## What the checks establish
 
-- The separate Lean theorem establishes the finite Hermite zero statement. See the [original instructions](../real-zeros/README.md) for the pinned toolchain. This revision inspected the theorem statement without rerunning Lean.
+- The separate Lean theorem establishes the finite Hermite zero statement. See the [original instructions](../real-zeros/README.md) for the pinned toolchain. The proof was replayed with Lean 4.36.0 and the pinned Mathlib sources. All six axiom reports listed only propext, Classical.choice and Quot.sound.
 - The general winding theorem, the analytic estimates, and the sharp count at arbitrary fixed rank rely on the paper proofs. Finite symbolic tests cannot establish the general case.
 - The example is a plot of explicit functions. There are no experimental data. The detector model assumes independent, calibrated Gaussian noise and independent trials. No experimental efficiency or sample-size advantage is claimed.
 - Existence of a real node for each non-Gaussian state does not imply that every individually labeled complex root reaches the real axis at arbitrary separation.

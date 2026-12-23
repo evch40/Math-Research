@@ -100,3 +100,45 @@ zero((D**2+(-s.sqrt(2)*A)**2+1/s.Integer(2))-(D**2+2*A*A+r(1,2)))
 eta=r(1000,1001)
 zero((1-eta)/(2*eta)-v)
 print('Normalized Hermite input, rotated polynomial and detector conversion passed.')
+
+# Corollary 3. Two disjoint triangular amplitudes with a node at zero.
+# T=400, R=1, v=Delta=0, b=b_{1,0}(400) in (0,1), h=b/60.
+# The unit tent on [-2,0] carries the remaining probability. The narrow
+# tent on [0,2h] has peak sqrt(192h). Use exact arithmetic even for tiny h.
+def check_tolerance():
+    from pathlib import Path
+    h = s.Symbol('h', positive=True)
+    T, b = 400, 60*h
+    def integral(parts, fn):
+        return sum(s.integrate(fn(f), (x, lo, hi)) for lo, hi, f in parts)
+    left = [(-2,-1,x+2), (-1,0,-x)]
+    right = [(0,h,x/h), (h,2*h,2-x/h)]
+    norm = lambda f: f**2
+    kinetic = lambda f: s.diff(f,x)**2
+    mass = 192*h*integral(right,norm)
+    zero(mass-128*h**2)
+    assert mass.subs(h,s.Rational(1,60)) < 1
+    scale2 = (1-mass)/integral(left,norm)
+    zero(scale2*integral(left,norm)+mass-1)
+    zero(scale2*integral(left,kinetic)+192*h*integral(right,kinetic)
+         -(3*(1-mass)+384))
+    # The entire support lies in [-2,2], so <Q^2> <= 4.
+    assert 3+384+4 < T
+    # Allowed bin center h/2, interval [-h/2,3h/2]. Right tent alone
+    # violates the claimed cap at the old limit but fails the new premise.
+    inside = [right[0], (h,3*h/2,2-x/h)]
+    prob = 192*h*integral(inside,norm)
+    zero(prob-120*h**2)
+    assert prob > 3*b*h/2
+    zero(s.sqrt(T)*3*h/2-b/2)
+    assert T*3*h/2 > b/2
+    # Check the actual manuscript, so reverting the constant fails the test.
+    tex = (Path(__file__).resolve().parents[1]/'RealZerosPRA.tex').read_text()
+    section = tex.split(r'\label{tol}')[1].split(r'\label{menu}')[0]
+    compact = ''.join(section.split())
+    for term in (r'T(3h/2+\sqrt{2v/\pi})&\leb/2', r'\leT|x-x_0|',
+                 r'T(|x-x_0|+\mathbbE|Z|)', r'\leT(3h/2+\sqrt{2v/\pi})',
+                 r'b_{R,0}(T)/(3T)'):
+        assert term in compact, 'Check Corollary 3 energy factor: '+term
+    print('Corollary 3: exact tent counterexample and corrected energy factors passed.')
+check_tolerance()

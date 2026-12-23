@@ -73,7 +73,7 @@ Suppose $\psi_\theta(x)$ has a jointly continuous representative, as it does whe
 \end{enumerate}
 \end{theorem}
 
-The first and third statements involve only probability densities. The winding number also depends on the phase of the amplitude and is not obtained by counting minima in a homodyne histogram.
+The existence and location of nodes depend only on the quadrature densities. The winding number also depends on the phase of the amplitude and is not obtained by counting minima in a homodyne histogram.
 
 \subsection{Analytic continuation in the rotation parameter}
 For any vector $g=\sum g_nh_n$ in the oscillator form domain,
@@ -185,26 +185,31 @@ Thus $g'>0$ and $(g')^2\ge t^2+6Rt^{3/2}\ge g''$. Hence $b_{R,v}$ decreases and 
 \end{demonstration}
 
 \subsection{Tolerances for a bin centered near a node}
-Let $p_f(x_0|\theta_0)=0$ for a pure state of mean photon number at most $E$. Use a bin $I=[y-h,y+h]\subset[-R,R]$ with $h>0$ and $|y-x_0|\le h/2$. Write $b=b_{R,v}(T)$, $K=\sqrt T$, and let $\Delta$ be the phase error reduced to $[-\pi,\pi]$.
+Let $p_f(x_0|\theta_0)=0$ for a pure state of mean photon number at most $E$. Use a bin $I=[y-h,y+h]\subset[-R,R]$ with $h>0$ and $|y-x_0|\le h/2$. Write $b=b_{R,v}(T)$ and let $\Delta$ be the phase error reduced to $[-\pi,\pi]$.
 
 \begin{corollary}\label{tol}
 The probability of the bin for the target is at most $3bh/2$, compared with at least $2bh$ for every state in $\mathcal G_E$, provided
 \begin{align}
- K(3h/2+\sqrt{2v/\pi})&\le b/2,\nonumber\\
+ T(3h/2+\sqrt{2v/\pi})&\le b/2,\nonumber\\
  |\Delta|&\le b^2h^2/(8E).
  \label{noise}
 \end{align}
 \end{corollary}
 \begin{demonstration}
-By Eq.~(\ref{energy}), $\|\psi_{\theta_0}'\|_2\le K$. Integrating the derivative from $x_0$ to $x$ and using Cauchy--Schwarz gives
+Equation~(\ref{energy}) gives $\|\psi_{\theta_0}'\|_2^2\le T$. Since $\psi_{\theta_0}(x_0)=0$, the fundamental theorem of calculus and Cauchy--Schwarz give
 \begin{equation}
- p_f(x|\theta_0)\le K|x-x_0|.
+\begin{aligned}
+ p_f(x|\theta_0)
+ &=\left|\int_{x_0}^{x}\psi_{\theta_0}'(s)\,\dd s\right|^2\\
+ &\le |x-x_0|\,\|\psi_{\theta_0}'\|_2^2
+ \le T|x-x_0|.
+\end{aligned}
 \end{equation}
 For $x\in I$ the noisy density is therefore bounded by
 \begin{align}
  \mathbb E_Z p_f(x-Z|\theta_0)
- &\le K(|x-x_0|+\mathbb E|Z|)\nonumber\\
- &\le K(3h/2+\sqrt{2v/\pi}).
+ &\le T(|x-x_0|+\mathbb E|Z|)\nonumber\\
+ &\le T(3h/2+\sqrt{2v/\pi}).
 \end{align}
 The first condition in Eq.~(\ref{noise}) bounds the integrated probability by $bh$. For a phase error $\Delta$,
 \begin{align}
@@ -219,7 +224,7 @@ where $1-\cos u\le |u|$. For unit vectors $f_1,f_2$, the change in bin probabili
 The noisy bin is also a measurement effect, so phase error adds at most $bh/2$.
 \end{demonstration}
 
-For $v=0$, choose $R>|x_0|$ and $y=x_0$. Any $0<h<\min\{R-|x_0|,b_{R,0}(T)/(3K)\}$ satisfies the first inequality strictly. Continuity then allows some positive noise variance. The tolerances are sufficient conditions and can be conservative.
+For $v=0$, choose $R>|x_0|$ and $y=x_0$. Any $0<h<\min\{R-|x_0|,b_{R,0}(T)/(3T)\}$ satisfies the first inequality strictly. Continuity then allows some positive noise variance. The tolerances are sufficient conditions and can be conservative.
 
 \begin{corollary}\label{menu}
 Fix $\delta>0$. For ideal detection, a finite set of phases and bins detects every pure state of mean photon number at most $E$ whose $L^2$ distance from the set of normalized pure Gaussians is at least $\delta$. If this family is nonempty, the violations of Eq.~(\ref{prob}) have a common positive margin.

@@ -1,16 +1,16 @@
 Dear Editors of Physical Review Letters,
 
-A single zero in a quadrature distribution can certify that light is non-Gaussian. I prove that every finite-energy non-Gaussian pure state of a single mode has this signature. I also disprove a conjecture about how often it appears.
+Please consider my manuscript “Real zeros of rotated wave functions characterize non-Gaussian pure states” for publication in Physical Review Letters.
 
-Consider a vacuum state to which a cubic phase has been applied. Its position distribution remains exactly that of the vacuum. How can a homodyne measurement expose the difference? In “Real zeros of rotated wave functions characterize non-Gaussian pure states,” I show that at a suitable detector setting the probability density must vanish at a point where the vacuum density is strictly positive. This resolves the conjecture of Wassner et al. in full generality for finite mean energy, including states of infinite stellar rank.
+For pure states of light, Hudson’s theorem relates non-Gaussianity to negative values of the Wigner function. A quadrature measurement integrates the Wigner function along a line. Hudson’s theorem leaves open whether the positive and negative contributions must cancel exactly along some line. I prove that such a line always exists for a non-Gaussian pure state of a single mode with finite mean photon number. Equivalently, at least one quadrature probability density vanishes at a real outcome.
 
-Can counting these crossings determine the stellar rank, a measure of non-Gaussian complexity? In “Complex zeros of the wavefunction,” accepted by Physical Review Letters, Cerf et al. conjectured that sufficiently separated roots of a state of stellar rank r cross the real axis exactly 2r times in total over one full rotation. I disprove this conjecture. A rank-two state can produce eight crossings instead of four, however far apart the roots are initially. I classify all possible transverse crossing counts in this regime and show how the winding of the wave function’s phase at large quadrature outcomes recovers the finite rank exactly.
+Earlier proofs established the existence of a zero for several classes of states of finite stellar rank. I resolve the conjecture of Wassner et al. without any restriction on rank. For infinite stellar rank, I further show that varying the quadrature angle produces zeros arbitrarily far into both tails.
 
-For experimentalists, the crucial point is that a detector need never resolve an exact zero. I show how the probability measured in a single finite interval can rule out every mixture of Gaussian states subject to a given mean-energy bound. This gives readers in quantum optics and quantum information a way to certify a quantum resource from a small part of a single distribution.
+In “Complex zeros of the wavefunction,” accepted by Physical Review Letters, Cerf et al. conjectured that widely separated roots of a wave function of stellar rank r cross the real axis a total of 2r times per rotation. I disprove this conjecture and classify all possible transverse crossing counts in this regime. Even at arbitrarily large initial separation, states of rank two and rank four can both produce eight crossings. The winding number of the rotated wave function at sufficiently large quadrature outcomes determines the finite rank exactly.
 
-I posted an earlier proof on December 16, 2026, in my GitHub repository (https://github.com/evch40/Math-Research/commit/0b99dfd1199f574864b108a95438f633517e1b77).
+The quadrature criterion gives a way to certify quantum non-Gaussianity even when the purity of the state is unknown. I derive a lower bound on the probability of a specified interval of homodyne outcomes that holds for every Gaussian mixture subject to a common energy constraint. For a state with a quadrature zero, the probability falls below this bound in a sufficiently narrow interval centered on the zero. This makes certification possible at finite resolution without reconstructing the quantum state.
 
-Thank you for considering my Letter.
+I posted an earlier proof in my GitHub repository on December 16, 2026 (https://github.com/evch40/Math-Research/commit/0b99dfd1199f574864b108a95438f633517e1b77).
 
 Sincerely,
 Evyavan Choudhary

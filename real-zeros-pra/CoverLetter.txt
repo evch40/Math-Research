@@ -1,0 +1,17 @@
+Dear Editors of Physical Review A,
+
+Please consider “Real zeros of rotated wave functions and the stellar rank of a single bosonic mode” as a regular article in Physical Review A.
+
+A homodyne detector measures a real quadrature, while the zeros used to classify a pure optical state generally lie in a complex plane. This paper proves that every non-Gaussian pure state of one mode with finite mean photon number has a real node in some quadrature. The result answers the existence question raised by Wassner and colleagues in arXiv:2507.23005. The proof continues the phase rotation into a disk and connects its winding at large outcomes to the Bargmann transform. It covers infinite stellar rank without requiring the wave function to extend analytically in position.
+
+The paper also addresses the proposal by Cerf and colleagues that a full turn gives exactly twice the stellar rank in real zeros when the initial roots are far apart. A rank-two example has eight transverse crossings at arbitrarily large separation. The general theorem gives the sharp range of counts at each fixed rank. This distinction matters for interpreting quadrature data as a measure of non-Gaussianity.
+
+For quantum-optics readers, the manuscript translates the existence result into a finite-bin probability test against Gaussian mixtures under an average energy bound. It gives sufficient tolerances for phase and readout noise and bounds the two sampling errors. These are theoretical results.
+
+An earlier version of the mathematical proof is available in the public Math-Research repository at commit 0b99dfd1199f574864b108a95438f633517e1b77. The manuscript identifies the supplementary calculations and discloses the use of AI tools.
+
+Thank you for considering this work.
+
+Sincerely,
+Evyavan Choudhary
+Georgia Institute of Technology

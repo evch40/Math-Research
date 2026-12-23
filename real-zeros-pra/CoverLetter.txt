@@ -1,16 +1,16 @@
 Dear Editors of Physical Review A,
 
-Please consider “Real zeros of rotated wave functions characterize non-Gaussian pure states” as a regular article in Physical Review A.
+Please consider my manuscript “Real zeros of rotated wave functions characterize non-Gaussian pure states” as a Regular Article in Physical Review A. The manuscript proves an existence conjecture of Wassner et al. and disproves a counting conjecture of Cerf et al. Together, these results establish what the zeros of a quadrature distribution can reveal about a single optical mode.
 
-A homodyne detector measures a real quadrature, while the zeros used to classify a pure optical state generally lie in a complex plane. This paper proves that every non-Gaussian pure state of one mode with finite mean photon number has a real node in some quadrature. The result answers the existence question raised by Wassner and colleagues in arXiv:2507.23005. The proof analytically continues the rotation parameter into the unit disk and relates the winding of the complex amplitude at large quadrature outcomes to the Bargmann transform. It covers infinite stellar rank without requiring the wave function to extend analytically in position.
+Wassner et al. (arXiv:2507.23005v3, Discussion) conjectured that every non-Gaussian pure state of finite mean energy has a zero in some quadrature distribution. Theorem 1 proves this for a single mode, including states of infinite stellar rank. The proof continues the rotation parameter into the complex unit disk. This avoids assuming analyticity in position and connects the winding of the quadrature amplitude to the zeros of the Bargmann transform.
 
-Cerf and colleagues conjectured that well-separated roots produce exactly twice as many real crossings in a full rotation as the stellar rank of the state. A rank-two example has eight transverse crossings at arbitrarily large separation. The general theorem gives the sharp range of counts at each fixed rank. This distinction matters for interpreting quadrature data as a measure of non-Gaussianity.
+Cerf et al. (arXiv:2507.23468v2, p. 6) conjectured that sufficiently well-separated position zeros give exactly 2r real crossings in a full rotation at stellar rank r. A rank-two state in the manuscript has eight transverse crossings instead of four, even at arbitrarily large separation. Theorem 5 determines every possible transverse count at each fixed rank in this regime. In particular, ranks two and four can both give eight crossings, so the count alone cannot identify the rank.
 
-The manuscript derives an explicit lower bound on the probability of a homodyne bin for Gaussian mixtures with a bound on the mean photon number. A one-photon example illustrates the tradeoff between readout noise, bin width, and sample size. The analysis is theoretical.
+For readers working on homodyne detection, the practical question is how to use a node when a detector records a finite interval. The manuscript derives a lower bound on bin probabilities for Gaussian mixtures of bounded mean energy and gives explicit noise and sampling guarantees for a single-photon example.
 
-An earlier version of the mathematical proof is available in the public Math-Research repository at commit 0b99dfd1199f574864b108a95438f633517e1b77. The manuscript identifies the supplementary calculations and discloses the use of AI tools.
+An earlier proof was posted on December 16, 2026, at https://github.com/evch40/Math-Research/tree/0b99dfd1199f574864b108a95438f633517e1b77/real-zeros. The current manuscript and verification scripts are publicly available at https://github.com/evch40/Math-Research/tree/pra-real-zeros/real-zeros-pra.
 
-Thank you for considering this work.
+Thank you for considering this manuscript.
 
 Sincerely,
 Evyavan Choudhary

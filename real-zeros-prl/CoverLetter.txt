@@ -1,0 +1,17 @@
+Dear Editors of Physical Review Letters,
+
+Please consider my Letter “Real zeros of rotated wave functions characterize non-Gaussian pure states.” It proves the quadrature-zero conjecture of Wassner et al. and disproves the proposed crossing count of Cerf et al. The two answers draw a distinction of direct relevance to optical measurements. A node can certify non-Gaussianity, yet even a complete count of crossings can fail to reveal the stellar rank.
+
+Wassner et al. (arXiv:2507.23005v3, Discussion) asked whether every finite-energy non-Gaussian pure state admits a quadrature node. I prove this for a single mode without a photon-number cutoff. The key step is to continue the rotation phase into a complex disk. At large real outcomes a rescaled part of that disk recovers the Bargmann transform. This connects a real homodyne outcome to a phase-space classification even for states of infinite stellar rank.
+
+In the preprint of “Complex zeros of the wavefunction,” accepted for publication in Physical Review Letters (doi:10.1103/rt16-kkds), Cerf et al. conjectured exactly 2r real crossings for sufficiently separated roots at rank r (arXiv:2507.23468v2, p. 6). I exhibit eight transverse crossings at rank two, even at arbitrarily large separation, and determine all possible transverse counts in this regime.
+
+For readers interested in experimental tests, the Letter converts a density zero into a finite-bin probability gap against Gaussian mixtures of bounded mean energy. A one-photon example gives an explicit decision rule with both error probabilities below 0.7% under the stated detector and sampling assumptions.
+
+I posted an earlier proof on December 16, 2026, in my own public GitHub repository, evch40/Math-Research. The original is preserved at https://github.com/evch40/Math-Research/tree/0b99dfd1199f574864b108a95438f633517e1b77/real-zeros. The longer draft on my pra-real-zeros branch describes the same research. The Letter and verification scripts are at https://github.com/evch40/Math-Research/tree/prl-real-zeros/real-zeros-prl.
+
+Thank you for considering my work.
+
+Sincerely,
+Evyavan Choudhary
+Georgia Institute of Technology

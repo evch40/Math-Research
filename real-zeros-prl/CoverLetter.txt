@@ -1,16 +1,16 @@
 Dear Editors of Physical Review Letters,
 
-Please consider my Letter “Real zeros of rotated wave functions characterize non-Gaussian pure states.” I prove the quadrature-zero conjecture of Wassner et al. and disprove the crossing-count conjecture of Cerf et al.
+A single zero in a quadrature distribution can certify that light is non-Gaussian. I prove that every finite-energy non-Gaussian pure state of a single mode has this signature. I also disprove a conjecture about how often it appears.
 
-The physical question is whether changing the phase of a homodyne detector must reveal a node in the distribution of a non-Gaussian pure state. The answer is yes for every single-mode state of this kind with finite mean photon number, as conjectured in arXiv:2507.23005v3. The proof continues the rotation phase into the complex plane and applies even at infinite stellar rank.
+Consider a vacuum state to which a cubic phase has been applied. Its position distribution remains exactly that of the vacuum. How can a homodyne measurement expose the difference? In “Real zeros of rotated wave functions characterize non-Gaussian pure states,” I show that at a suitable detector setting the probability density must vanish at a point where the vacuum density is strictly positive. This resolves the conjecture of Wassner et al. in full generality for finite mean energy, including states of infinite stellar rank.
 
-The result also exposes a limit of node counting. In the preprint of “Complex zeros of the wavefunction,” accepted by Physical Review Letters (doi:10.1103/rt16-kkds), Cerf et al. conjectured exactly 2r real crossings for widely separated roots at stellar rank r (arXiv:2507.23468v2, p. 6). I determine all possible transverse counts in this regime. Even at arbitrarily large separation, ranks two and four can both produce eight crossings. The phase winding of the amplitude distinguishes them.
+Can counting these crossings determine the stellar rank, a measure of non-Gaussian complexity? In “Complex zeros of the wavefunction,” accepted by Physical Review Letters, Cerf et al. conjectured that sufficiently separated roots of a state of stellar rank r cross the real axis exactly 2r times in total over one full rotation. I disprove this conjecture. A rank-two state can produce eight crossings instead of four, however far apart the roots are initially. I classify all possible transverse crossing counts in this regime and show how the winding of the wave function’s phase at large quadrature outcomes recovers the finite rank exactly.
 
-The Letter connects this distinction between amplitude and probability to an experimentally relevant test. A finite interval around a node suffices to exclude Gaussian mixtures with a given mean-energy bound. For a single photon, I give a decision rule with both error probabilities below 0.7% under the stated low-noise model.
+For experimentalists, the crucial point is that a detector need never resolve an exact zero. I show how the probability measured in a single finite interval can rule out every mixture of Gaussian states subject to a given mean-energy bound. This gives readers in quantum optics and quantum information a way to certify a quantum resource from a small part of a single distribution.
 
-I posted an earlier proof on December 16, 2026, in my own public GitHub repository, evch40/Math-Research. The original is preserved at https://github.com/evch40/Math-Research/tree/0b99dfd1199f574864b108a95438f633517e1b77/real-zeros. The longer draft on my pra-real-zeros branch describes the same research. The Letter and verification scripts are at https://github.com/evch40/Math-Research/tree/prl-real-zeros/real-zeros-prl.
+I posted an earlier proof on December 16, 2026, in my GitHub repository (https://github.com/evch40/Math-Research/commit/0b99dfd1199f574864b108a95438f633517e1b77).
 
-Thank you for considering my work.
+Thank you for considering my Letter.
 
 Sincerely,
 Evyavan Choudhary

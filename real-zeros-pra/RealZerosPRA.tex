@@ -368,13 +368,13 @@ The distinction between winding and real crossings limits what can be inferred f
 For homodyne detection, the node identifies a phase and a bin in which a pure state can be distinguished from energy-bounded Gaussian mixtures. The required bin can be narrow, especially for a node in the tail of a distribution. A useful next question is how to choose the phase and bin to maximize the probability gap at a given detector efficiency. The compactness argument for a finite family of tests gives no efficient procedure for making that choice.
 
 \section*{Methods}
-The results follow from the analytic arguments in the text and appendices. Figure~\ref{fig} evaluates Eq.~(\ref{branches}) directly. The accompanying code checks the single-photon estimates, the crossing equations, and the polynomial identities in Appendix~\ref{sharp} through degree 12. ChatGPT 6.3 Astra assisted with mathematical development. Codex assisted with the homodyne bounds, the rank-two calculation, and the computational checks.
+The results follow from the analytic arguments in the text and appendices. Figure~\ref{fig} evaluates Eq.~(\ref{branches}) directly. The accompanying code checks the single-photon estimates, the crossing equations, and the polynomial identities in Appendix~\ref{sharp} through degree 12. ChatGPT 6.3 Astra assisted with proofs and the Lean formalization of the finite Hermite result. Codex assisted with the homodyne bounds, rank-two calculation, and verification and plotting scripts.
 
 \section*{Data availability}
 All expressions used to obtain the numerical bounds and Fig.~\ref{fig} are given in this article. The plotting and verification scripts are available in the \href{https://github.com/evch40/Math-Research/tree/pra-real-zeros/real-zeros-pra/verification}{accompanying repository}.
 
-\section*{AI use disclosure}
-At the author's direction, OpenAI ChatGPT 6.3 Astra assisted with the proofs and formalization. OpenAI Codex (GPT-6) assisted with the literature review, derivations, manuscript revision, and code for verification and plotting. Checks include a Lean formalization of the finite Hermite zero statement, symbolic tests of polynomial identities, and direct evaluation of the two root trajectories. The infinite-rank result and the general crossing count rely on the analytic proofs.
+\section*{AI Use Disclosure}
+The author used OpenAI's ChatGPT 6.3 Astra and Codex (GPT-6) as described in Methods. Codex also assisted with the literature review and revisions to the manuscript and cover letter. The author directed this work and takes full responsibility for the manuscript.
 
 
 \appendix

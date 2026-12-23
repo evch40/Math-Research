@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Rr}{R_{\mathrm{route}}}
+\newcommand{\Rc}{R_{\mathrm{code}}}
+\title{Repairing a low-rank transfer defect in finite undirected multiple-unicast networks}
+\author{Evyavan Choudhary\\Georgia Institute of Technology}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+On 7,100 vertices we obtain a coding-to-routing ratio at least $127245/97747>1.30$ for 25,449 demands; on 1,641 vertices the corresponding bound is $4120/3431>1.20$ for 3,296 demands. The graphs are simple and have shared unit link capacities. Both codes combine a projective local evaluation circuit with a paid two-pass repair of its transfer defect, of rank 72 and ten respectively. A first pass measures independent discrepancies. Selected coordinates are reassigned from payload to corrections, and a second pass repeats only those previously transmitted values that can change. All measurements, corrections and repeated sends have physical lanes. A second ordering in the smaller projective plane gives a 1,675-vertex witness with ratio at least $15505/13566$. The graphs, field-transfer identities, two-pass schedules and routing bounds admit deterministic finite certificates. These are finite size--gain comparisons, not a determination of the asymptotic coding advantage.
+\end{abstract}
+\section{Statement and model}
+A physical link transmits at most one field symbol per tick in total across both directions. A fixed schedule gives every send a direction and a time independent of the payload. A message at time $t$ can depend only on source symbols at its vertex and on symbols received by that time; traversing one link takes one tick. Storage and field operations at a vertex are uncharged. Traffic consists of independent messages on specified ordered pairs; distinct pairs may use a common physical endpoint. No other vertex initially knows a message. We write $\Rc$ for the supremum of achievable equal rates (in field symbols per pair per tick) and $\Rr$ for the largest equal rate of an undirected fractional multicommodity flow with the same shared link capacities. Routing is not restricted to paths, directions or delays used by the code.
+\begin{theorem}\label{thm:main}
+There is a connected simple network with $1641$ vertices, $14017$ unit links, and $3296$ demands such that
+\[
+ \Rc\ge1,\qquad \Rr\le\frac{13724}{16480}=\frac{3431}{4120}.
+\]
+For every positive integer $h$, a specified code delivers $h$ symbols per session in at most $h+393$ ticks. In particular, at $h=577879$ its finite delivered rate exceeds $1.20\,\Rr$. A second simple network with $1675$ vertices, $13893$ unit links, and $3101$ demands satisfies $\Rc\ge1$ and $\Rr\le13566/15505$, with finite rate at least $h/(h+172)$. A third connected simple graph with $7100$ vertices, $99620$ unit links and $25449$ demands satisfies $\Rc\ge1$, $\Rr\le97747/127245$, with finite rate at least $h/(h+908)$ over $\F_{49}$.
+\end{theorem}
+Braverman and He~\cite{BH} constructed a $157/147$ example on 182 sites using projective incidence, local polynomial evaluations and an order realizing an exact transfer. Zhang, Li and Li~\cite{ZLL} gave a binary subcubic construction with distinct leaf terminals and an amplified family; those terminal and degree restrictions are not features of Theorem~\ref{thm:main}. A subsequent research draft~\cite{draft} reports a larger finite factor $1.4041$ on a different scale. The point here is to produce a moderately sized, auditable instance from an \emph{inexact} one-pass transfer, not to claim the first separation or a record over all graphs. The analysis below separates the conditions that require exact finite computation from the steps that follow mathematically from those conditions.
+\section{Repairing a causal transfer}
+Start with an ordered linear circuit on physical edges, each used at most once in one execution. It has $k$ scalar input ports at sources and $k$ corresponding output ports at sinks. Write $T$ for its $k\times k$ transfer, $E=T-I$, and $g_e$ for the row vector giving the value on physical send $e$ as a functional of the inputs. Matrix subscripts denote row and column restrictions, and a colon denotes all indices.
+\begin{lemma}\label{lem:repair}
+Suppose $E$ has rank $r$, and disjoint sets $Q,P$ of $r$ output and $r$ input indices give an invertible matrix $M=E_{Q,P}$. Let $L$ consist of the physical inputs to the gates in the full predecessor closure of the $Q$ output gates. On the original network plus at most $3r$ hub lanes and one extra lane for each $e\in L$ with $(g_e)_P\ne0$, there is a causal two-pass protocol delivering all $k-r$ nonpivot inputs to their intended sinks. Here a hub lane means one paid scalar transmission between a terminal site and a new vertex; coincident endpoint sites do not remove multiplicities.
+\end{lemma}
+\begin{proof}
+Take $x^0$ with the $P$ entries zero and all nonpivot entries equal to the independent payload. Run the circuit on the predecessor closure only, storing each received value at its receiving vertex. The hub collects $(Tx^0)_Q$ from the designated sinks and $x^0_Q$ from the corresponding sources. It solves $z=-M^{-1}(Ex^0)_Q$ and sends one component to each pivot site. Let $x'$ agree with $x^0$ off $P$ and with $z$ on $P$. The pivot columns span the image of $E$; restriction to rows $Q$ is injective on that image. Therefore $(Ex')_Q=0$ implies $Ex'=0$.
+
+Now evaluate the full ordered circuit on $x'$. On a previously computed wire $e$ the difference between the true and trial symbols is $(g_e)_Pz$. If $(g_e)_P=0$, the receiver already has the true value; if not, retransmit on the extra lane. Wires not used in the trial transmit just once. Induction along the order shows every gate receives its true arguments. The delivered vector is $Tx'=x'$. All trial transmissions finish before correction and all corrections are available before the second pass begins. In particular no early pivot depends on a later send in the same pass.
+\end{proof}
+\section{Constructing the two base circuits}
+Work in $K=\F_5[\theta]/(\theta^2-2)$. Represent $a+b\theta$ by the integer $a+5b$ for $0\le a,b<5$. The $651$ projective points are triples normalized so that the first nonzero coordinate is one; order them as $(0,0,1)$, $(0,1,t)$, $(1,s,t)$ with field digits increasing. A second copy of the list gives line normals. A flag is a point--line pair with zero dot product. There are $651\cdot26=16926$ flags. Distinct points lie on a unique line, so the incidence graph has no cycle of length four.
+
+For reproducibility, the order of the vertices is part of the certificate, not an existence assumption. Iterate the following transformation on normalized column vectors, starting at $(0,0,1)^\mathsf{T}$, normalizing after each step:
+\[
+ \begin{pmatrix}2&11&6\\22&11&15\\12&23&24\end{pmatrix}.
+\]
+The checker verifies that the first 651 points are distinct and that the next is the first. Take the 21 classes of orbit positions modulo 21. For each class use the 31 associated line normals incident with six points of that class. The resulting blocks partition the sites. Within each block label points by orbit order, and line normals by their sorted incidence lists as specified in the implementation. Three fixed 62-label permutations in the source give internal orders for the five central blocks. The first certificate orders each outer block by its labels. The stronger certificate instead uses the third permutation for earlier outer blocks and its reverse for later ones, without changing the five central blocks. Concatenating the blocks gives the vertex order $\pi$.
+
+Orient the flags from earlier to later. At vertex $v$ put $b_v=13-\operatorname{indeg}(v)$. Construct an auxiliary bipartite flow network between the sites with positive and negative $b_v$, using only flags going from a positive site to a later negative site. Give each such flag capacity one and each site its supply or demand $|b_v|$. The saturated flag arcs of the integral maximum flow chosen by the checker form a set $B$. Its flags designate the provisional unicast sessions, early endpoint as source and late endpoint as receiver. Let $S$ and $D$ initially contain $B$. At each positive site mark further outgoing flags in $S$ up to a total quota $b_v$; at each negative site mark further incoming flags in $D$ up to $-b_v$. Ties are resolved by the specified deterministic permutation, including its draws when a nonzero imbalance has zero remaining quota. For these instances $S\cap D=B$. Pin $C=S\setminus D$ to zero at both ends, ignore $J=D\setminus S$, and install as physical wires exactly $U=E_{\rm flags}\setminus(S\cup D)$. In particular the two ends of a $B$-flag cannot exchange information over that flag.
+
+At a site let $u,w$ be the first two neighboring projective representatives in their fixed order. These are independent vectors in the two-dimensional incident plane. Express every neighbor as $a u+b w$; use $(a,b)$ as local coordinates on the point side and $(a^5,b^5)$ on the line side. The local linear code consists of evaluations of a homogeneous binary form of degree 12, with 13 coefficients. Distinct incident directions give distinct projective coordinates, so any 13 evaluations determine the form: a nonzero form of degree 12 cannot vanish at 13 different projective directions. Each gate receives exactly 13 known evaluations: a zero for each $C$-flag, a source symbol for each outgoing $B$-flag, and the symbol received on each incoming $U$-wire. It interpolates and evaluates at its outgoing $U$-wires and incoming $B$-flags. Gates follow $\pi$; the latter evaluations constitute the corresponding tentative sink outputs. The checker verifies the 13-port condition at every site and computes the complete linear transfer over $K$.
+
+\section{Two exact certificates}
+For the stronger instance the common positive quota is $\sum_{b_v>0} b_v=3459$. Counts are $|B|=3306$, $|C|=|J|=153$ and $|U|=13314$. Number the coordinates by the lexicographic order of $B$ starting at zero. In the ordered lists below, $P$ selects unknown corrections and $Q$ selects observations:
+\begin{align*}
+P&=(298,173,363,364,836,1155,873,338,1278,1482),\\
+Q&=(30,31,187,792,1950,3150,3203,2421,3201,3202).
+\end{align*}
+The checker forms $E_{:,P}$, inverts $E_{Q,P}$, and, using batches of standard basis vectors, tests
+\[
+ E=E_{:,P}(E_{Q,P})^{-1}E_{Q,:}
+\]
+entry by entry. This proves the required rank is exactly ten, not merely a numerical estimate. There are 708 pilot sites and 5605 pilot wires, of which exactly 335 have a nonzero coefficient on $P$. A separate basis execution computes the pilot values, applies the hub correction, and performs the full second pass, asserting equality with the receiver's cached values whenever the second physical transmission is omitted. It tests the actual recovered outputs, not merely their ranks. Lemma~\ref{lem:repair} therefore leaves 3296 independent payload coordinates. The 30 hub lanes have 27 distinct other endpoints: sites 5 and 628 each send two measurements; site 74 receives two corrections. Label co-location does not turn these into broadcasts.
+
+For the other ordering, $(|B|,|C|,|J|,|U|)=(3111,348,348,13119)$. The same two tests use
+\begin{align*}
+P&=(2086,2213,1289,1989,2838,2821,2667,347,108,2650),\\
+Q&=(177,2293,2468,1321,1858,2957,2940,1796,3008,1921).
+\end{align*}
+Here 714 pilot sites receive over 5497 pilot wires, including 372 requiring a second send. All 30 hub lanes have distinct other endpoints. The number of independent payloads is $3111-10=3101$. For both GF(25) circuits, the tests cover the full raw transfer ($3306\times3306$ and $3111\times3111$, respectively) and the full corrected payload identity ($3296\times3296$ and $3101\times3101$).
+\section{A larger finite plane with a rank certificate}
+The exhaustive square transfer test can be avoided for a larger instance. Let $s$ be an odd prime power, $q=s^2$, $t=(q-1)/2$, and use full, normalized point--line flags of $\mathrm{PG}(2,q)$, with twist $z\mapsto z^s$ at lines. The following bound is a direct adaptation of the standard-monomial method of Braverman and He~\cite[Appendix B]{BH}. Write $z^{[d]}$ for coordinatewise powers and $\binom{n}{2}=0$ for $n<2$.
+\begin{lemma}
+The space of flag vectors satisfying every local degree-$t$ evaluation code has dimension at least
+\[
+ K=\binom{t+2}{2}^{\!2}-2\binom{t+1}{2}\binom{t-s+2}{2}+\binom{t-s+1}{2}^{\!2}.
+\]
+For a quota marking as above, $\operatorname{rank}(T-I)\le |B|+|C|-K$.
+\end{lemma}
+\begin{proof}
+Evaluate biforms $h(X,Y)$ of degree $(t,t)$ at $(x^{[s]},\ell)$ on incident points and lines. At a point the line pencil gives the untwisted evaluation; at a line the point pencil gives the twisted one. Keep monomials not divisible by $X_0Y_0^s$ or $X_1^sY_1$; inclusion--exclusion gives the displayed count.
+
+If a combination $h$ of the retained monomials vanishes on all flags, let $f(Z)=h(Z\times Z^{[q]},Z^{[s]})$. On a rational plane $a\cdot Z=0$ the cross product is proportional to $a$, and $Z^{[s]}$ lies on the line $(a^{[s]})^\perp$. The form $h(a,Y)$ vanishes on its $q+1$ rational projective directions (take $x=a^{[s]}$); by its degree $t$ it vanishes on the whole line. Thus the $q^2+q+1$ distinct rational plane equations divide $f$, but $\deg f=t(q+1+s)<q^2+q+1$, so $f=0$. For the substitution of $X^\alpha Y^\beta$, the first two exponents of the lexicographic leading term are $q(\alpha_1+\alpha_2)+s\beta_0$ and $q\alpha_0+\alpha_2+s\beta_1$. Equality for two monomials forces first $\Delta\beta_0=s\Delta\alpha_0$, then $\Delta\alpha_1=s\Delta\beta_1$. The former is zero by the first exclusion; the latter is zero by the second. The degree sums determine the remaining exponents. Hence the leading terms are distinct and $h=0$, proving independence.
+
+Pinning $C$ reduces dimension by at most $|C|$. If a remaining word also vanishes on $B$, induction along the order shows every known local evaluation zero. Thus every homogeneous local form vanishes identically, including its ignored $J$ entries, and the whole word is zero. The restrictions of the remaining words to $B$ lie in the fixed space of $T$. Rank--nullity proves the second assertion.
+\end{proof}
+For $s=7$ take $\F_{49}=\F_7[\theta]/(\theta^2-3)$, digit $a+7b$ for $a+b\theta$, and $t=24$. There are 2451 points and 2451 lines. The reproducible orbit order uses the matrix
+\[
+\begin{pmatrix}27&40&23\\14&41&24\\45&32&33\end{pmatrix}
+\]
+and 43 paired Baer subplanes of 57 points and 57 lines each. The four internal permutation lists, matching algorithm, deterministic tie rules, 72 pivot indices and 72 sensor indices are given literally in the companion checker. As before, interpolate at each site from its 25 known ports. Of 122550 flags, $|B|=25521$, $|C|=|J|=985$ and $|U|=95059$. The previous lemma gives $K=325^2-2\cdot300\cdot171+153^2=26434$ and $\operatorname{rank}(E)\le25521+985-26434=72$. The selected minor $E_{Q,P}$ is exactly invertible over $\F_{49}$, hence this upper bound is attained. The rank certificate proves the required factorization over the field without requiring a dense $25521\times25521$ verification. Independently, a tiled calculation with separately implemented local interpolation checked all $25449\times25449$ entries of the \emph{corrected survivor transfer} by replaying every payload basis input. These are different checks on different matrices.
+
+The $2670$ pilot sites receive over $39410$ wires. Exactly $2148$ of these wires depend on the pivots and the remaining $37262$ need no additional transmission. The hub's $216$ scalar transmissions reach $167$ distinct neighboring sites: 128 have one lane, 29 have two, and ten have three. Merging repeated links at integer capacities uses $4903$ vertices. Subdividing the $2148$ extra replay lanes and 49 extra hub lanes produces $7100$ vertices and $95059+2\cdot2148+216+49=99620$ simple unit links. Using the same pricing as in the smaller examples gives total cost $95059+2148+216(5/2)=97747$. Each of the $25449$ demands has price-distance five, independently checked by shortest paths and bounded below by the same no-four-cycle and hub arguments. Lemma~\ref{lem:repair} and the pipeline construction therefore give ratio at least $127245/97747$. The per-link stage calculation gives a conservative tail of $908$ ticks on the subdivided graph, including pilot, physical hub transmissions and replay.
+
+\section{Physical lanes, routing and deadlines}
+Install the $|U|$ original lanes, one additional lane for each changed pilot wire, and dedicated hub lanes. For the two GF(25) examples there are 30 hub lanes. With coincident links merged at the sum of their capacities, each uses $1303$ sites. For a simple unit graph, retain one original link of each parallel class and replace each other lane by a private path of two unit links through a new degree-two relay. In the stronger instance there are 335 replay subdivisions and three hub subdivisions, giving $1303+335+3=1641$ vertices and $13314+2\cdot335+33=14017$ links. In the other instance the corresponding counts are $1303+372=1675$ vertices and $13119+2\cdot372+30=13893$ links.
+
+Assign price one to every original or replay lane, and price $5/2$ to each hub lane. Split a subdivided lane's price equally between its links. All three graphs are connected, as also tested in the certificates. A path between the endpoints of an omitted incidence, avoiding the hub, has priced length at least five: suppress degree-two subdivisions, discard loops from the projected walk, and note that a one-edge route would be the deleted incidence itself, while a three-edge route would close a four-cycle in the plane. Parity rules out shorter even paths. A simple path using the hub pays at least $5/2$ entering and $5/2$ leaving. The code verifies that each demand has distance \emph{exactly} five, although the lower bound suffices.
+
+If paths carry fractional rates subject to undirected capacities $c_e$, for any nonnegative price vector $\ell$ an equal per-pair rate $R$ requires
+\[
+ R \sum_i d_\ell(s_i,t_i)\;\le\;\sum_e c_e\ell_e.
+\]
+Indeed each unit of flow pays at least its demand distance and no edge can carry more than its capacity. For the GF(25) instances, the routing bounds have numerators $13314+335+30(5/2)=13724$ and $13119+372+30(5/2)=13566$; denominators are $5\cdot3296=16480$ and $5\cdot3101=15505$, respectively. The paid hub and replay routes are available to the routing competitor, including in reverse.
+
+The two-pass code uses every physical lane at most once per generation. For a finite schedule, assign each pilot gate its longest predecessor time on the original one-hop physical DAG. After the last selected trial output is ready, allow two ticks for collection and two for distribution in the stronger example; one tick each suffices for the other. Starting at this barrier, evaluate the true pass in order. A nonpilot input traverses its original lane in one tick; a changed pilot input traverses its private path in two; an unchanged pilot input is already cached. The certificate computes the maximum of these dependency times, obtaining 393 and 172 for the two GF(25) instances and 908 for GF(49), allowing two ticks for each hub direction for the latter. These are upper bounds, not a minimum-depth claim. A lane used at offset $d$ in one generation is used at time $j+d$ by generation $j$; consecutive generations therefore have no collision even on a half-duplex link. Local buffers need keep only the bounded number of generations in flight. With $h$ generations the completion bounds are $h+393$, $h+172$, and $h+908$ ticks respectively. These bounds and the price inequalities prove Theorem~\ref{thm:main}.
+
+\section{Reproduction and scope}
+The companion files in the \href{https://github.com/evch40/Math-Research/tree/f130b6f9ff99ecf0aebc6aa24fc7f96c54edd2e1/undirected-network-coding}{research repository} are executable certificates requiring Python~3 and NumPy, with assertions enabled; the GF(49) checker additionally pins SciPy~1.17.0. The files \texttt{pg25\_twenty.py}, \texttt{pg25\_checker.py} and \texttt{pg49\_checker.py} correspond to the three instances. They build the graphs and finite-field lookup tables from small integer data. Matrix products use field-valued multiplication followed by field addition, not floating-point rank estimation. Exact shortest paths are checked after scaling the stronger example's edge prices by four. The SHA-256 digests identify the files; they do not certify the mathematics. For the two GF(25) checkers in the order above, they are\par
+{\footnotesize\ttfamily fd74cfd9429c3b9126275191f574134c122c2d05c44867985af0fb698cdb4137}\par
+{\footnotesize\ttfamily acf0775a1d5230187009ad693507bc9d68ef31652eb72655e82045307955cf2f}.\par
+The GF(49) checker has digest\par
+{\footnotesize\ttfamily 0ff08070ac4e05b6f3d412df7834c06e0adfff11f10989831d2655919b5d1965}.\par
+The proof combines explicit finite computations with the analytic rank certificate for the larger instance. It does not infer correctness from sampled messages or from a fitted throughput curve.
+
+The normalizations matter. In particular $\F_{25}$ symbols have $\log_2(25)$ bits of entropy, not five full binary payload bits. Naively storing each as an unpacked five-bit symbol does not preserve the stated bit-normalized ratio against a router using all 32 words. Fixed-length radix packing approaches the field-symbol normalization at sufficient block length, with extra batching latency. The result concerns specified traffic, not all permutations on a chip; it does not bound the optimal coding rate from above, identify the optimal routing rate exactly, or demonstrate an increase in measured hardware throughput. Computation, storage, physical layout and error recovery would need separate budgets for an implementation.
+
+\paragraph{Acknowledgment.} OpenAI's GPT-6.2 Astra Ultra was used in the development of this research.
+\enlargethispage{\baselineskip}\vspace{-5pt}
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{BH} M. Braverman and Z. He, The Multiple Unicast Conjecture is False, 2026. \href{https://arxiv.org/abs/2610.10108}{arXiv:2610.10108}.
+\bibitem{ZLL} X. Zhang, B. Li and Z. Li, Network Coding Can Beat Routing in Undirected Multiple-Unicast Networks, 2026. \href{https://arxiv.org/abs/2610.09367}{arXiv:2610.09367v2}.
+\bibitem{draft} \texttt{breadslightlystale}, Network v0.1 $\cdot$ Near-logarithmic coding advantage with binary messages, research draft for independent review, December 2026. \href{https://github.com/breadslightlystale/network-coding-gap/releases/tag/v0.1}{Versioned release}.
+\end{thebibliography}
+\endgroup
+\end{document}

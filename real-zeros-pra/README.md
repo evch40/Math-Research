@@ -1,4 +1,4 @@
-# Real zeros of rotated wave functions and the stellar rank of a single bosonic mode
+# Real zeros of rotated wave functions characterize non-Gaussian pure states
 
 Evyavan Choudhary · Georgia Institute of Technology
 

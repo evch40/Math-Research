@@ -1,6 +1,6 @@
 Dear Editors of Physical Review A,
 
-Please consider “Real zeros of rotated wave functions and the stellar rank of a single bosonic mode” as a regular article in Physical Review A.
+Please consider “Real zeros of rotated wave functions characterize non-Gaussian pure states” as a regular article in Physical Review A.
 
 A homodyne detector measures a real quadrature, while the zeros used to classify a pure optical state generally lie in a complex plane. This paper proves that every non-Gaussian pure state of one mode with finite mean photon number has a real node in some quadrature. The result answers the existence question raised by Wassner and colleagues in arXiv:2507.23005. The proof analytically continues the rotation parameter into the unit disk and relates the winding of the complex amplitude at large quadrature outcomes to the Bargmann transform. It covers infinite stellar rank without requiring the wave function to extend analytically in position.
 

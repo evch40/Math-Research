@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newtheorem{theorem}{Theorem}
+\title{Sampling phase at the Nyquist boundary:\\a continuum of exponents for one biased tone}
+\author{Evyavan Choudhary\\Georgia Institute of Technology, Atlanta, Georgia 30332, USA}\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}\maketitle
+This companion to \emph{When the reconstruction filter changes the exponent} \cite{comp} uses the same period $P=2$, mean, amplitude, sample counts, time-mean error $E_N$, fixed filter and normalization. We vary only the physical phase of the tone relative to the sampling grid:
+\[
+ x_\phi(s)=\mu+A\cos(2\pi s+\phi),\qquad
+ \mu=\tfrac12+\sum_{j\ge1}q_j^{-1},\quad A=\tfrac18+\sum_{j\ge1}q_j^{-1/2},\quad
+ q_j=2^{2^{j^2+10}} .
+\]
+This phase is not the reset of the modulator. For every fixed $N$ and $\phi$, translation of the reset leaves the time-mean error unchanged because $\mu$ is irrational. In contrast, a waveform phase changes relative phases of sampling aliases already in the exact finite-$N$ line coefficients.
+
+\begin{theorem}\label{th}
+Fix a positive integer clock step $L$ and consider $N\in L\Z$. For stages $j$ define the partial sum $A_j$, even integer $r_j=q_jA_j$, $\eta_j=q_j/\sqrt{q_{j+1}}$, and
+\[
+ w_j=\big\| Lr_j\phi/\pi\big\|,\quad
+ u=\liminf_j\frac{-\log w_j}{\log(1/\eta_j)},\qquad
+ v=\max\{3/2,\min(2,u)\},
+\]
+where $\|\cdot\|$ denotes distance to the nearest integer and $-\log0=+\infty$. For every physical phase $\phi$ and every reset the following classification holds.
+\begin{enumerate}
+\item If $\widehat g$ is nonzero at any nonzero integer physical frequency, the lower logarithmic slope $\liminf_{L\mid N,\,N\to\infty}(-\log E_N)/\log N$ equals $8/3$.
+\item If $\widehat g$ vanishes at every such frequency, the slope equals $3-1/(2v)$. Every slope between $8/3$ and $11/4$ occurs on a dense set of phases. All phases except a set of Hausdorff dimension zero have slope $8/3$. In particular the full-measure assertion does not hold at all phases: every dyadic rational $\phi/\pi$ has slope $11/4$.
+\end{enumerate}
+\end{theorem}
+The distinction survives synchronization: the sample count per period is an integer for every rate in this theorem. No assertion about drifting or random clocks is implicit.
+
+\section*{Alias estimates with phase}
+We use the energy identity, uniform selective bound, oscillatory integral estimates, and stage partition proved in \cite{comp}; all four are unchanged by translating the continuous waveform. More explicitly the exact absolute value of the state-harmonic line for $m\mu=n+\varepsilon$ ($n\in\Z$), $\kappa=k+N\varepsilon$, is
+\[
+ \left|\sum_{l\in\Z}(-1)^l \exp(ilN\phi) J_{k+lN}(Z)\right|,\qquad
+ Z=\pi m A/\sin(\pi/N).
+\]
+The factor follows by translating the angle in the Jacobi--Anger expansion \cite[Sec.~10.12]{dlmf}: the common $\exp(ik\phi)$ has unit modulus. A reset, by contrast, multiplies the entire state harmonic by a single unit complex number. This is an exact statement at a fixed $N$, not an equidistribution-in-rate argument.
+
+The companion paper's partition of the large positive integers $m$ has two cases. On the first, $\|m(\mu\pm A)\|\gtrsim m^{-5/2}$ and its summed contribution to $N^2E_N$ is $O(N^{-1}\log N)$, as are the regular terms and tail $m>N$. On the second, $m=bq_j$ with $b$ a positive integer, $Q=q_{j+1}$, and
+\[
+ r=m A_j=br_j\in2\Z,\quad
+ \delta=m(A-A_j)\asymp b\eta_j=o(1),\qquad
+ \varepsilon=m(\mu-\mu_j)>0,\quad \varepsilon\asymp\delta^2/m .
+\]
+For bounded $k$, the aliases other than $l=\pm r$ have total absolute value $O(\sqrt{m/N})$ when $m\le N$. For the two remaining terms write $s=rN$, $t=rN\phi$. Up to common sign their sum is
+\[
+ e^{it}J_{s+k}(Z)+(-1)^k e^{-it}J_{s-k}(Z).
+\]
+In particular at odd $k$ its modulus is bounded by $C[(mN)^{-1/2}+|\sin t|\,|J_{s+k}(Z)|]$, because $J_{s+k}-J_{s-k}$ telescopes into finitely many adjacent-order derivative terms $O(Z^{-1/2})$. Uniformly for fixed bounded $k$,
+\begin{equation}\label{det}
+ |J_{s+k}(Z)|^2\lesssim N^{-1}m^{-1/2}\delta^{-1/2}.
+\end{equation}
+If $N\delta\gg Z^{1/3}$ the interior saddle estimate in \cite{comp} proves this using $Z-(s+k)=N\delta+O(1+m/N)$; otherwise the unconditional $O(Z^{-1/3})$ amplitude suffices. The same bounds hold at negative $m$ by conjugation.
+
+\section*{Bounds valid at every clock step}
+Suppose first no nonzero even dimensionless integer $k$ passes, i.e. $\widehat g(k/2)=0$ there. The unconditional turning cap always gives $N^2E_N=O(N^{-2/3})$. If $u>3/2$, choose $3/2<a<\min(u,2)$, with $a<2$ arbitrarily close to two if $u\ge2$. Eventually $w_j\le\eta_j^a$. On $N=Ln$, the divisibility $r=br_j$ gives
+\[
+ |\sin(rN\phi)|\le\min(1,\pi n b w_j)\le\min(1,CN\delta^a)
+\]
+since $b\ge1$, $a>1$. The finitely many exceptional stages contain finitely many $m$. If $N\varepsilon\ge1/4$, the detuned cap already bounds the normalized energy contribution by $O(m^{-5/2}N^{-3/4})$ plus its regular part. For $N\varepsilon<1/4$, all even $k$ (including zero) satisfy $|\kappa G(\kappa)|=O(N\varepsilon)=O(N\delta^a)$ for $G(\kappa)=\widehat g(\kappa/2)$. For odd $k$ use \eqref{det} and the sine factor instead. In either case the exceptional energy coefficient is bounded by
+\[
+ C m^{-5/2}N^{-1}\delta^{-1/2}\min(1,C'N\delta^a)^2
+ \lesssim m^{-5/2}N^{-1+1/(2a)} .
+\]
+Summing and sending $a\uparrow\min(u,2)$ proves the stated lower bound on the logarithmic slope. At $u\le3/2$ it follows from the unconditional cap.
+
+\section*{Lower subsequences}
+We henceforth take $m=q_j$, so $\delta\sim\eta_j$, $\varepsilon\asymp\delta^2/m$ and $\log m=o(\log(1/\delta))$. Write $\alpha=\arccos(r/(mA))$, $C=mA(\sin\alpha-\alpha\cos\alpha)\asymp\delta^{3/2}/\sqrt m$. In any interval of rates where $NC\to\infty$, the separated-saddle formula in \cite{comp} extends at bounded order shift $k$ to
+\[
+ J_{rN\pm k}(Z)=
+ \sqrt{2/(\pi mAN\sin\alpha)}\,[\cos(NC-\pi/4)+o(1)] .
+\]
+In the rescaled saddle integral the extra factor is $\exp(\mp iks)$, evaluated at the two saddles $s=\pm\alpha$, and tends uniformly to one since $\alpha\to0$; its bounded derivatives do not affect the error. Perturbing $Z$ from $mAN$ costs $O((m/N)(mN)^{-1/2})$. The other aliases are negligible relative to the displayed scale by $m^{3/4}\delta^{1/4}=o(1)$. At odd $k=1$ the significant pair's magnitude on this scale is therefore $2|\sin(rN\phi)\cos(NC-\pi/4)|+o(1)$. This line has nonzero gain uniformly when $N\varepsilon\to0$ by continuity at the mandatory passband edge.
+
+If $3/2<u<2$, select a subsequence of $j$ with $w_j=\delta^{u+o(1)}$ and choose $N=Ln$ with $n w_j\in[1/4,1/3]$. Throughout this range $N\varepsilon\to0$ and $|\sin(rN\phi)|$ stays bounded below. Since $C/w_j\to\infty$ but $LC\to0$, the interval contains an $N$ with $|\cos(NC-\pi/4)|\ge1/2$. For this $N$, the single line yields
+\begin{equation}\label{lower}
+ N^2 E_N\gtrsim N^{-1}m^{-5/2}\delta^{-1/2}
+ =N^{-1+1/(2u)-o(1)} .
+\end{equation}
+
+If $u\le3/2$, choose $3/2<\beta<2$. Along a subsequence $w_j\ge\delta^{\beta-\xi}$ for a fixed $\xi>0$. On $N=Ln$ in $[\delta^{-\beta},2\delta^{-\beta}]$, we have $N\varepsilon\to0$, $NC\to\infty$ and $LC\to0$. The fraction with $|\cos(NC-\pi/4)|<c$ is at most $O(c)+o(1)$ for small fixed $c>0$: the phase interval crosses many periods with mesh tending to zero, so the normalized count is a Riemann sum on each period with vanishing end errors. On the same block of $M\asymp \delta^{-\beta}/L$ consecutive $n$, the mean of $\sin^2(rLn\phi)$ is $1/2+O((M w_j)^{-1})=1/2+o(1)$ by the finite geometric sum. A positive fraction therefore has sine magnitude $\ge1/2$. Taking $c$ sufficiently small gives an $N$ with both factors bounded below, without assuming statistical independence. The lower bound in \eqref{lower} now has $\beta$ in place of $u$; send $\beta\downarrow3/2$. This includes the transition $u=3/2$.
+
+For every $\phi$ (in particular $u\ge2$) one also has slope at most $11/4$. Choose $N=Ln$ with $N\varepsilon\in[1/8,1/6]$ and $NC$ arbitrarily close to zero modulo $2\pi$, possible because $C/\varepsilon\to\infty$ and $LC\to0$. Both $N$ and $2N$ then have their stationary cosines bounded away from zero. Since $\max(|\cos t|,|\cos 2t|)\ge1/2$ for real $t$, at one of these rates the even central pair on $k=0$ has modulus comparable to $(mAN\sin\alpha)^{-1/2}$. Both associated central frequencies are bounded away from DC and inside the unit passband. The same lower bound \eqref{lower} with exponent $2$ in place of $u$ follows; this includes $u=2$.
+
+Finally, if any nonzero even integer $k$ passes, use $N$ nearest to $1/\delta$ in $L\Z$. The two orders $rN\pm k$ lie within $O_k(1)$ of $Z$ and each equals $(c_0+o(1))Z^{-1/3}$ with $c_0>0$ as in \cite{comp}. The same holds at the odd mandatory-passband edge $k=1$. The even pair thus contributes $2c_0\cos(rN\phi)$ on the $Z^{-1/3}$ scale, the odd pair $2ic_0\sin(rN\phi)$; at least one modulus stays bounded below. Here $\kappa=k+o(1)$ and similarly for $1$. Combined with the unconditional cap this gives exactly $8/3$ for every $\phi$.
+
+\section*{Size and realization of the exceptional phases}
+Write $\theta=L\phi/\pi$. If $u>3/2$ then eventually $\|r_j\theta\|\le\eta_j^{3/2}$. On a bounded interval of $\theta$ this is a union of $O(r_j)$ intervals of length $O(\eta_j^{3/2}/r_j)$. For every $s>0$ their total $s$-power length tends to zero since $\log(1/\eta_j)/\log r_j\to\infty$. Intersecting over all $j$ after a fixed stage, then taking the countable union of starting stages, proves Hausdorff dimension zero. Dyadic rational $\phi/\pi$ satisfy $w_j=0$ eventually by the increasing powers of two in each $r_j$.
+
+Conversely, for any $a\in(3/2,2]$ impose at all sufficiently late stages
+\[
+ \tfrac12\eta_j^a\le\|r_j\theta\|\le\eta_j^a .
+\]
+Each nonwrapping component interval has length $\asymp\eta_j^a/r_j$, whereas the next grid spacing is $1/r_{j+1}$. Their ratio is $\asymp q_j^{a-1}q_{j+1}^{1-a/2}\to\infty$ (also at $a=2$). In any prescribed open interval choose a sufficiently late first component; each subsequent component contains at least two closed next-stage components. Nested choice yields uncountably many $\theta$ there with $u=a$. The $8/3$ phases have full measure, hence are also dense. This proves Theorem~\ref{th}. In particular, a dimension-zero exceptional set can change the exact exponent even though neither the sinusoid's amplitude nor its horizontal critical values have changed.
+\paragraph{Acknowledgment.} OpenAI ChatGPT assisted in deriving, checking, and preparing this research draft.
+\begin{thebibliography}{2}
+\bibitem{comp} E. Choudhary, \emph{When the reconstruction filter changes the exponent: an exactly solvable case at the Nyquist boundary}, companion research supplement, included in the same package.
+\bibitem{dlmf} F.~W.~J. Olver and L.~C. Maximon, Bessel functions, \emph{NIST Digital Library of Mathematical Functions}, Ch.~10, \href{https://dlmf.nist.gov/10.12}{Sec.~10.12}.
+\end{thebibliography}\end{document}

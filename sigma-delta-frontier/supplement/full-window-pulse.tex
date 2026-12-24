@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\e}{\mathrm e}
+\newcommand{\BV}{\mathrm{BV}}
+\title{A full fixed-window energy law for an expanding reconstruction kernel}
+\author{Evyavan Choudhary\\Georgia Institute of Technology, Atlanta, Georgia 30332, USA}
+\date{}
+\begin{document}\maketitle
+This companion to the local pulse estimate~\cite{local} controls the reconstruction away from the turning points as well. It identifies a leading term for the original observation interval, rather than for a test statistic. The estimates concern the bilateral steady reconstruction with the prescribed zero state, not causal startup.
+
+\paragraph{Setting.}
+Take $p=2r$, $d=p+1$, $r\ge1$, $P\ge4r$ an integer, and
+\[
+ x(s)=\tfrac12+\eta(1-\cos(2\pi s))^r,\qquad
+ \mu=\int_0^1x,\qquad X(t)=1+x(t/P).
+\]
+Here $\eta>0$ is irrational and small enough that $x<1$. Let $N=P\lambda$, $\lambda$ a positive integer, and $S_0=0$, $S_n-S_{n-1}=x(n/N)$ for all $n\in\mathbb Z$. Set $B(s)=\{s\}-1/2$ (half-open convention) and $\Delta v_n=\{S_n\}-\{S_{n-1}\}$. Use a real Schwartz kernel $g_\lambda(t)=\Omega\phi(\Omega t)$ with $\widehat\phi=1$ on $[-1/2,1/2]$ and $\operatorname{supp}\widehat\phi\subset[-1,1]$, in cycles per unit time. The actual Chen--Tellambura reconstruction residual~\cite{ct} is
+\[
+ E_\lambda(t)=\lambda^{-1}\sum_n\Delta v_n\,g_\lambda(t-n/\lambda).
+\]
+Write $\gamma=\eta(2\pi^2)^r/d$, $\e(z)=\exp(2\pi iz)$ and
+\[
+ F(z)=-\frac{2\Gamma(1/d)\cos(\pi/(2d))}{d(2\pi\gamma)^{1/d}}
+ \sum_{m\in2\mathbb Z\setminus\{0\}}\frac{\e(mz)}{2\pi i m|m|^{1/d}} .
+\]
+
+\begin{theorem}
+Suppose $\Omega\to\infty$ and $\Omega=o(N^{1/d})$. Fix a positive-length closed bounded interval $I=[L,H]$. Define $J_k=\|\phi'\|_2^2$ for $L<kP<H$, $J_k=\int_0^\infty|\phi'|^2$ for $kP=L$, $J_k=\int_{-\infty}^0|\phi'|^2$ for $kP=H$, and $J_k=0$ otherwise. Then
+\begin{equation}\label{eq:result}
+ \frac{N^{2+2/d}}{\Omega^3}\int_I|E_\lambda(t)|^2\,dt
+ =P^4\sum_{k\in\mathbb Z} J_k|F(kN\mu)|^2+o(1).
+\end{equation}
+The remainder is additive even as the displayed main term approaches zero.
+\end{theorem}
+
+For example, if $T>P$ is fixed, the normalized time-averaged MSE on $[-T,T]$ has a bounded continuous, nonconstant phase profile given by~\eqref{eq:result} divided by $2T$. Its lower limit is zero and its upper limit strictly positive, and its empirical distribution (along all integer sample rates) is the pushforward of uniform measure on the circle by that profile. Indeed $F$ is continuous, odd and nonzero, $\mu$ is irrational, and $P\lambda\mu$ is equidistributed. The endpoint weights in this assertion do not require $\phi$ even. For an ordinary biased sinusoid and $\Omega=\lambda^{\epsilon/8}$, the sharp energy envelope is $\lambda^{-8/3+3\epsilon/8}$ for $0<\epsilon<8/3$. This is a uniform upper bound with a matching positive-density lower bound, not a two-sided lower bound at every rate. In particular it is incompatible with $O(\lambda^{-3+\epsilon})$ for fixed $0<\epsilon<8/15$.
+
+\begin{proof}
+Use $b=(P\Omega)^{-1}$, $y=t/P$, and the scaled state sum
+\[
+ W_N(y)=N^{1/d-1}\sum_n B(S_n)\phi'((y-n/N)/b).
+\]
+By discrete summation by parts and a cellwise Taylor bound~\cite{local},
+\begin{equation}\label{eq:taylor}
+ \widetilde E_N(t):=N^{1+1/d}\Omega^{-2}E_\lambda(t)
+ =P^2 W_N(t/P)+O(N^{-1+1/d})
+\end{equation}
+uniformly in $t$: before scaling the total remainder is at most $\lambda^{-2}\|g_\lambda''\|_1=\lambda^{-2}\Omega^2\|\phi''\|_1$. Since $b\gg N^{-1/d}$, the error also tends to zero in $L^2(I,dt/b)$.
+
+\paragraph{A moving interval away from critical points.}
+Let $\mathcal C=\mathbb Z\cup(\mathbb Z+1/2)$. A half-open bin $J$ of length $b$, centered at $c$ with $\kappa=\operatorname{dist}(c,\mathcal C)\ge2b$, satisfies $|x'|\asymp v:=|x'(c)|$ throughout. Indeed $x'$ has known finite-order zeros of orders $p-1$ and $1$ at the respective sites, so its ratio across this bin is bounded uniformly; the remaining compact arcs are regular. Moreover $c_0\kappa^{d-2}\le v\le C_0$. Put $M=\lfloor N^{1/d}\rfloor$, let $U$ be bounded with bounded variation and supported in $J$ (one-sided jumps included), and set $D(U)=\sup|U|+\operatorname{Var}(U)$. For $1\le |m|\le2M$ we claim
+\begin{equation}\label{eq:arc}
+ \left|N^{-1}\sum_n U(n/N)\e(m S_n)\right|
+ \ \le C D(U)\left[b\sqrt{|m|v/N}+(N|m|v)^{-1/2}\right].
+\end{equation}
+To see this, work first with an arbitrary subinterval of $J$, where the increments $m x$ are monotone and meet at most $C(1+|m|bv)$ cells centered on integers. In each, count the part within distance $\sigma=c_1\sqrt{|m|v/N}$ of its integer by $C(1/N+\sigma/(|m|v))$ in normalized units, using the lower derivative bound. On the complementary runs the successive phase differences are monotone and at least $\sigma$ from the integers. The elementary first-difference bound is $C/(N\sigma)$: summing by parts with $(\e(\Delta)-1)^{-1}$ gives it directly from its variation on the half-cell. For large $N$, $\sigma<1/8$ and $1/N\le C(N|m|v)^{-1/2}$. Possible end samples or shifting increments by one index cost at most a constant per cell before normalization: equivalently discard one endpoint and use the internal differences. Multiplying by the cell count proves~\eqref{eq:arc} for unweighted subintervals. Partial summation proves it for $U$.
+
+The pointwise sawtooth approximation in~\cite{local} uses the squared Fej\'er kernel of degree $2M-2$; its retained $m$-coefficients are $O(|m|^{-1})$ with zero DC. Its error, including exact ties, is at most $C M^{-1}(1+H_M(z)+H_M(z+1/(2M)))$, where $H_M$ is the Fej\'er kernel with Fourier coefficients bounded by one. Thus the constant part of the error against $|U|$ costs $C D(U)(b+1/N)/M$. For its nonconstant terms use~\eqref{eq:arc} with $|U|$ and coefficient $O(M^{-1})$; for the polynomial use~\eqref{eq:arc} with $U$ and coefficients $O(|m|^{-1})$. Since $\sum_{m=1}^{2M}m^{-3/2}=O(1)$, this yields
+\begin{equation}\label{eq:point}
+ \left|N^{1/d-1}\sum_n U(n/N) B(S_n)\right|
+ \le C D(U)\big[b+N^{1/d-1/2}\kappa^{-(d-2)/2}\big].
+\end{equation}
+Here the regular summand uses $N^{1/d}\sqrt{M/N}\le C$ for every $d\ge3$; $b\gg1/N$. On any bin, including a turning point, we also have the coarser uniform bound $C D(U)$: use the full-period BV estimate of~\cite{local}, splitting into at most two periods. This assertion is uniform in the bin location because translation of one period only adds a constant to the sawtooth argument.
+
+\paragraph{Tail control in the energy norm.}
+Decompose the kernel into its pieces on the disjoint intervals $[\ell-1/2,\ell+1/2)$ of its scalar argument. This decomposes $W_N(y)=\sum_{\ell\in\mathbb Z}W_{N,\ell}(y)$ into weights on bins centered at $c=y-\ell b$. They satisfy $D(U)\le C_h(1+|\ell|)^{-h}=:d_\ell$ for arbitrarily large fixed $h$ since $\phi'$ is Schwartz. All estimates below are uniform in $\ell$, including translations of $I/P$, which have the same bounded length and meet a uniformly bounded number of sites of $\mathcal C$. On the subset where $\kappa\ge2b$, squaring~\eqref{eq:point}, integrating in $y$ and dividing by $b$ bounds the squared norm by $C d_\ell^2 e_N$, where
+\[
+ e_N=
+ \begin{cases}
+ b+N^{2/d-1} b^{-(d-2)},&d>3,\\
+ b+N^{-1/3}b^{-1}\log(2/b),&d=3 .
+ \end{cases}
+\]
+Indeed the singular integral in $\kappa$ is bounded by a constant times $\int_{2b}^{1}\rho^{-(d-2)}d\rho$ over each period. For $d>3$, $e_N\to0$ under the stated hypothesis. For $d=3$ it tends to zero if $\Omega\log(2+\Omega)=o(N^{1/3})$; the next argument removes that auxiliary logarithm. On its complement, total measure $O_I(b)$ and the uniform bin bound give $C_I d_\ell^2$ for the squared norm. Consequently each component is $O_I(d_\ell)$ in $L^2(I/P,dy/b)$ whenever $e_N$ is bounded; for $d=3$ the refinement below supplies this uniform bound throughout the claimed regime.
+
+Let $A>4$. On $Y_A=\{y\in I/P:\operatorname{dist}(y,\mathcal C)>Ab\}$, bins with $|\ell|\le A/2$ all have $\kappa\ge2b$. By the triangle inequality in the same $L^2$ space,
+\[
+ \|W_N\|_{L^2(Y_A,dy/b)}
+ \le C_I\sqrt{e_N}\sum_{\ell}d_\ell+C_I\sum_{|\ell|>A/2}d_\ell .
+\]
+Thus, whenever $e_N\to0$, this norm tends to zero upon letting first $N\to\infty$ then $A\to\infty$. In particular this step neither assumes independence of the bins nor replaces physical-time energy by a state average.
+
+\paragraph{Eliminating the borderline logarithm for $d=3$.}
+When $d=3$, both extrema are quadratic; near either one $c_*$ with $\xi=x(c_*)$, $|x(s)-\xi|\asymp|s-c_*|^2$, with fixed sign, and $|x'(s)|\asymp |s-c_*|$. Instead of summing absolute Fourier-mode bounds pointwise before integration, integrate each moving-bin harmonic first. Write $\alpha_N=N^{-1/3}/b=o(1)$. We claim its scaled norm on $\{\kappa\ge2b\}$ satisfies, for $1\le m\le2M$,
+\[
+ \left\|N^{-2/3}\sum_n U_y(n/N)\e(mS_n)\right\|_{L^2(dy/b)}
+ \le C d_\ell\left[
+ N^{-1/6}\sqrt{mb}
+ +\sqrt{\alpha_N}\,m^{-1/2}\sqrt{\log(2m)}
+ +\alpha_N^2/m \right],
+\]
+where $U_y$ denotes the moving bin weight, and the domain is also restricted to the fixed observation interval in $y$. The same estimate holds for $|U_y|$. The term $b\sqrt{mv/N}$ from~\eqref{eq:arc} gives the first summand directly. For the other term, away from fixed neighborhoods of the extrema the inverse slope $1/v$ is bounded. Near an extremum with $m\kappa^2\ge c_1$ for a sufficiently small fixed $c_1>0$, its integral is at most $C\log(2m)$ since $\kappa\gtrsim m^{-1/2}$. If $m\kappa^2<c_1$, let $\delta=\|m\xi\|$ and $s_*=\sqrt{\delta/m}$. Centers with $\kappa$ within fixed comparison factors of $s_*$ cost only $O(1)$ in the integral $\int d\kappa/\kappa$ (none if $\delta=0$). These cases give the middle summand. On the remaining centers \emph{every} increment of the bin has distance $\gtrsim m\kappa^2$ from the integers: its displacement from $m\xi$ is between positive constant multiples of $m\kappa^2$ in absolute value, since all distances to $c_*$ on the bin are comparable to $\kappa$. Choose the comparison factors so that this displacement is either at most $\delta/2$ or at least $2\delta$. Choose $c_1$ sufficiently small that an integer other than the closest one cannot intervene in the second case; the first follows also by the triangle inequality for distance to integers. The monotone first-difference bound now costs $O(d_\ell/(Nm\kappa^2))$, even if $\delta=0$. Its scaled norm gives the last term, since $\int_{2b}^1\kappa^{-4}\,d\kappa=O(b^{-3})$. The finitely many regular arcs, extrema and interval endpoints change only constants. This proves the claim, uniformly in the bin translation and including arbitrary proximity to a rational critical value.
+
+Use the triangle inequality in $L^2$ for the sawtooth polynomial and its positive error majorant as above; their nonzero weights are bounded by $C/m$ (also $M^{-1}\le2/m$ here). The sums $\sum_{m\le2M}m^{-1/2}=O(\sqrt M)$ and $\sum_{m\ge1}m^{-3/2}\sqrt{\log(2m)}<\infty$ show that the norm on $\{\kappa\ge2b\}$ is $O(d_\ell[\sqrt b+\sqrt{\alpha_N}+\alpha_N^2])$. The zero-mode contribution is $O(d_\ell\sqrt b)$ by node counting. This goes to zero whenever $\Omega=o(N^{1/3})$, without the logarithmic condition. Replace $\sqrt{e_N}$ by this vanishing bound in the tail argument.
+
+\paragraph{The remaining finitely many neighborhoods.}
+For fixed $A$, uniformly for $|u|\le A$ at each integer site,
+\[
+ \widetilde E_N(kP+u/\Omega)=P^2\phi'(u)F(kN\mu)+o(1).
+\]
+This is the local pulse limit~\cite{local}: translation from $P$ to $kP$ replaces $S_{N+j}=N\mu+S_j$ by $S_{kN+j}=kN\mu+S_j$, and the weighted-state estimate there is uniform in the initial phase. At any half-integer site the local limit is instead zero. For clarity, locally truncate the kernel to a multiple of $b$ as in~\cite{local}. For each fixed $m\ne0$, $m x(1/2)$ is irrational since $x(1/2)=1/2+2^r\eta$, so all the increments there eventually avoid the integers by a positive $m$-dependent distance. The normalized harmonic sum before multiplication by $N^{1/d}$ is $O_m(1/N)$, irrespective of the site's position relative to the grid. The tail of the sawtooth approximant is uniform: on a radius $a=O(b)$ the same inverse-density cell argument at this quadratic extremum gives
+\[
+ C D(U)\left[a^{3/2}\sqrt{|m|/N}+(|m|N)^{-1/3}\right]
+ \le C D(U)\left[a^{3/2}\sqrt{|m|/N}+(|m|N)^{-1/d}\right].
+\]
+This bound is independent of the distance of $m x(1/2)$ to the nearest integer: isolate the at most one closest cell when that distance is below $1/4$ and use its quadratic inverse-length estimate there. As in~\cite{local}, for fixed truncation size $A'$ and for modes $|m|>K$ the scaled remainder is at most $O((A'b)+(A'b)^{3/2}+K^{-1/d}+o(1))$. The omitted Schwartz tails are arbitrarily small using the full-block bound, uniformly on the compact $u$ range. Send $N$, then $K$, then $A'$ to infinity to get the asserted zero profile.
+
+Square these compact-uniform profiles and integrate with $\Omega\,dt=du$. The compact neighborhoods are disjoint for sufficiently large $N$; intersection with $I$ keeps either the full neighborhood or its appropriate side at an endpoint. Equation~\eqref{eq:taylor} and the proved tail estimate show that no contribution of the same order is missed outside the neighborhoods. Letting $A\to\infty$ yields exactly~\eqref{eq:result}, including the one-sided endpoint weights.
+\end{proof}
+\paragraph{Acknowledgment.} OpenAI ChatGPT assisted in developing and checking this research draft.
+\begin{thebibliography}{9}
+\bibitem{local} E.~Choudhary, \emph{A local pulse limit for expanding reconstruction bandwidth}, companion research note, available with this source (\texttt{local-pulse.tex}).
+\bibitem{ct} W.~Chen and C.~Tellambura, Time average MSE analysis for the first order sigma-delta modulator with the inputs of bandlimited signals, \emph{Proc. IEEE ICASSP}, vol.~IV, pp.~465--468, 2005, \href{https://doi.org/10.1109/ICASSP.2005.1416046}{doi:10.1109/ICASSP.2005.1416046}.
+\end{thebibliography}
+\end{document}

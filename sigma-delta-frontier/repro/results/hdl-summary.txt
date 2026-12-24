@@ -1,0 +1,23 @@
+Yosys 0.72; revision fef57373c; generic pre-ABC netlist; W=8.
++----------Local Count, excluding submodules.
+        | 
+      128 wires
+      396 wire bits
+       28 public wires
+      163 public wire bits
+       10 ports
+       41 port bits
+      242 cells
+       86   $_AND_
+       17   $_DFFE_PP_
+       17   $_MUX_
+       24   $_NOT_
+       35   $_OR_
+       11   $_SDFFE_PP0P_
+        1   $_SDFF_PP0_
+       50   $_XOR_
+        1   $scopeinfo
+
+W=6 core assertions; Yosys SAT output lines:
+Solving problem with 1150 variables and 3183 clauses..
+SAT proof finished - no model found: SUCCESS!

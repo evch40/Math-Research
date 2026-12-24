@@ -1,0 +1,113 @@
+% Include in an article with amsmath,amssymb,amsthm and a theorem environment.
+\section{Finite static offset codes: swing, state, and reconstruction}
+\label{sec:finite-static-codes}
+We use unsigned input coordinates $x_n=(1+f(n/\lambda))/2$ but measure signed output error. Let $g$ be the same fixed reconstruction filter, let $\lambda\ge2$, and write
+$R_\lambda u(t)=\lambda^{-1}\sum_nu_n g(t-n/\lambda)$.
+A code $D$ is drawn once at startup, independently of the deterministic payload; every permitted code satisfies $0<x_n+D<1$ for every $n$. A reset phase $Z\in[0,1)$ sets $v_0=Z$. With $S_0=0$, $S_n-S_{n-1}=x_n$, the bilateral state obeys $v_n=\{Z+S_n+nD\}$.
+Subtract the \emph{applied} signed offset $2D$ from the bitstream before reconstruction. Equivalently subtract $2D$ from the reconstructed signal when $R_\lambda{\bf 1}=1$. The error relative to the \emph{unquantized filtered} payload is
+\begin{equation}\label{eng:stencil}
+ F(t)=\sum_{n\in\mathbb Z} c_n(t)B(Z+S_n+nD),\qquad
+ c_n(t)=\tfrac2\lambda\left[g(t-n/\lambda)-g(t-(n+1)/\lambda)\right],
+ \quad B(u)=\{u\}-\tfrac12 .
+\end{equation}
+This follows by first differences and $\sum_n c_n=0$. The reference equals the physical input only under its exact sampling identity. No input periodicity is assumed.
+
+\begin{theorem}[Finite startup seeds]\label{eng:seeds}
+Let $J=2^b$ and take $D$ uniformly on $K$ allowed points of a translated $1/J$-grid, distinct modulo one. Independently, take $Z$ uniformly on a translate of the full $H$-point circular grid. For every deterministic payload meeting headroom and each physical time,
+\begin{equation}\label{eng:risk}
+ \mathbb E_{D,Z}|F(t)|^2 \le C_g\min\left\{\lambda^{-2},\
+  (J/K)\lambda^{-3}(1+\lambda/J)+\lambda^{-2}/H\right\}.
+\end{equation}
+Alternatively, if $Z$ is any fixed phase and $J\asymp\lambda$, then
+$\mathbb E_D |F(t)|^2\le C_g (J/K)\lambda^{-3}\log^2(2\lambda)$,
+with constants also depending on the comparability constants. Both bounds hold for the expected mean square on each finite observation interval of the bilateral reconstruction. The logarithmic loss of the one-seed upper bound is not claimed necessary.
+\end{theorem}
+
+\begin{proof}
+Write $c_n=c_n(t)$. By the fundamental theorem of calculus and Schwartz decay, uniformly in $t$,
+\begin{equation}\label{eng:fold}
+ \sum_n|c_n|\le C_g/\lambda,\qquad
+ \sup_n \sum_{j\in\mathbb Z}|c_{n+jL}|\le C_g\lambda^{-2}(1+\lambda/L)
+ \quad(L=1,2,\ldots).
+\end{equation}
+Indeed $|c_n|\le C\lambda^{-2}(1+|n-\lambda t|/\lambda)^{-2}$; the lattice sum is bounded by its nearest term and two monotone integral tails. The deterministic bound follows from $|B|\le1/2$.
+
+First take $Z$ to be Haar uniform. Parseval in $Z$, with $B$-coefficients $-1/(2\pi i m)$ for $m\ne0$, leaves a weighted sum of squared exponential polynomials in $D$. Each $K$-code average is at most $J/K$ times its full-grid average by positivity. Evaluation on inadmissible offsets here is only a finite algebraic bound, not an invocation of the physical device outside headroom. Complete-grid averaging at $m$ retains just pairs with equal indices modulo $L=J/\gcd(m,J)$. Its magnitude is bounded by
+$\sum_{r\bmod L}(\sum_{n\equiv r\bmod L}|c_n|)^2
+\le C_g\lambda^{-3}(1+\lambda/L)$ by \eqref{eng:fold}.
+All passages are justified by absolute summability in $n$ and $L^2$ Fourier convergence. For dyadic $J$,
+$\sum_{m\ge1}\gcd(m,J)m^{-2}
+=\zeta(2)\sum_{d\mid J}\varphi(d)d^{-2}\le 2\zeta(2)$,
+where $\varphi$ is Euler's totient. This proves the first stochastic term. For any two real shifts $u,v$, the circle variation of $B(z+u)B(z+v)$ is at most two. The translated $H$-point grid therefore has quadrature error at most $2/H$, also when a grid node is at a jump (use the sum of the oscillations on its $H$ cells). The covariance error costs at most $2(\sum_n|c_n|)^2/H$ independently of $D$, proving \eqref{eng:risk}.
+
+For fixed $Z$, work first on the full offset grid $D=D_0+a/J$, $a\bmod J$. For any shift $u$, the discrete Fourier coefficients of $k\mapsto B(u+k/J)$ on $\mathbb Z/J\mathbb Z$ have DC modulus at most $1/(2J)$ and moduli
+$[2J|\sin(\pi m/J)|]^{-1}$ for $1\le m<J$. This follows from the first difference: a cyclic clock ramp has increment $1/J$ except for one wrap of size $1/J-1$, including ties under the half-open convention. In the $n$th term of \eqref{eng:stencil}, use this transform with $u=Z+S_n+nD_0$ and evaluate it at $k=na$. The phase of each coefficient may depend arbitrarily on $n$; its modulus does not. The same complete-grid index folding and \eqref{eng:fold} give the $L^2(a)$ norm of the $m$th contribution at most
+\[
+ C_g [2J|\sin(\pi m/J)|]^{-1}\lambda^{-3/2}
+       (1+\lambda\gcd(m,J)/J)^{1/2}.
+\]
+The DC norm is at most $C_g/(J\lambda)$. For $J\asymp\lambda$, apply the $L^2$ triangle inequality over $m$, reflect onto $m\le J/2$ and write $m=2^v l$, $l$ odd. Then
+$\sum_{m\le J/2}\sqrt{\gcd(m,J)}/m\le \sum_{v\ge0}2^{-v/2}\sum_{l\le J}1/l=O(\log(2J))$.
+Squaring and restricting to the permitted codes proves the alternative. Integrate the pointwise bound over the finite observation interval by Tonelli.
+\end{proof}
+
+A bounded continuous density on a static offset interval with \emph{no} randomized reset also gives a cubic bound by the separate shifted-sawtooth correlation and translated gcd-sum argument. That argument concerns a continuous law; it is not a justification for replacing a finite codebook by an integral. Conversely \eqref{eng:risk} does not say that any single seed is uniformly good at all times.
+
+\begin{theorem}[Architecture-specific minimax tradeoff]\label{eng:tradeoff}
+Fix a permitted unsigned swing $0<W\le1/4$. Restrict the offset codebook to $[-1/8,1/8]$, span at most $W$, at most $K$ points, with a payload-independent law selected at each $\lambda$. Allow an arbitrary startup reset law, including dependence on the code; upper bounds use a uniform independent mesh with $H\ge\lambda$. In the ideal model with this matched filter, the best worst-payload expected long-time mean square is, up to fixed constants,
+\begin{equation}\label{eng:minimax}
+ \lambda^{-2}\max\left\{\tfrac1K,\frac1{1+\lambda W}\right\}.
+\end{equation}
+Here mean square may be defined by the $\limsup$ of the \emph{expected} mean square over expanding intervals so no a priori ergodicity is required. The same comparison holds for the best worst-payload, worst-time pointwise expected square. Payloads include all nominal constants in $[3/8,3/4]$ that retain headroom. No necessity of $H\asymp\lambda$ is asserted.
+\end{theorem}
+
+\begin{proof}
+For the upper bound take the least dyadic $J\ge K/W$, and choose $K$ consecutive centered codes with spacing $1/J$ (a translated grid allows exact centering). Their span is at most $W$, $J<2K/W$ and \eqref{eng:risk} applies. Combining with its deterministic bound yields \eqref{eng:minimax}.
+
+For the lower bound cover the offset support by at most $1+C\lambda W$ intervals of length at most $1/(16\lambda)$. Its heaviest interval has mass at least $(1+C\lambda W)^{-1}$ and its heaviest atom has mass at least $1/K$. Select the better, using interval center $D_*$ in the convex hull of the selected codes (midpoint of their extremes). Choose the constant payload $x=1/2-D_*+1/(8\lambda)$, which retains headroom for every code. For all selected offsets the same payload yields
+$\nu=2\lambda(x+D-1/2)\in[3/16,5/16]$, inside the passband away from DC. For irrational slope $u=x+D$, the signed state $2B(Z+nu)$ has a second-harmonic Fourier--Bohr coefficient of modulus $1/(2\pi)$ by irrational rotation and the Fourier coefficients of $B$. For $u=p/q$ reduced, $2u\notin\mathbb Z$, and the circular DFT of the signed saw at harmonic two has modulus
+$[q|\sin(2\pi/q)|]^{-1}\ge1/(2\pi)$ independently of phase. Indeed multiplication by $p$ permutes the residues and the sampled saw is a shifted uniform ramp plus a constant. This discrete harmonic appears at physical frequency $\nu$ under sampling and reconstruction: unfolding the translated kernels multiplies it by $\widehat g(\nu)$, and first differencing by $1-\exp(-2\pi i\nu/\lambda)$. The resulting modulus is at least $c_g/\lambda$. One physical coefficient bounds long-time MSE from below by its squared modulus by Cauchy--Schwarz against this exponential on each expanding time interval. For irrational slopes the coefficient limit follows by equidistribution of the saw sampled along the rotation; Schwartz tails justify unfolding after truncation. The rational case is periodic. Fatou gives the asserted lower bound after averaging over potentially dependent resets and offsets. A worst-time expected square is at least any interval average of the expected square. The offset law is chosen before the adversarial payload, which may depend on $\lambda$: this is not a counterexample with one fixed payload at every rate.
+\end{proof}
+
+\paragraph{Implementation and boundary conditions.}
+The cubic uniform guarantee at fixed positive swing thus requires at least order $\lambda$ offset codes and is attained in this model with a comparable phase grid. Pulsing an offset every sample is a different converter. Missing negative-time samples at a physical reset, abrupt end-of-record clipping, and unmatched decoder subtraction are not covered. Partial summation for a hard one-sided sum has an endpoint term of order $\lambda^{-1}g(t-1/\lambda)$ times the initial state, which generally cannot be neglected near the record edge. A guarded steady-state trace or a separate taper/endpoint bound must be specified. With a residual unremoved signed DC difference $2\Delta$, the ideal asymptotic mean square increases by $4\Delta^2$ (the shaped error has zero time mean); pointwise finite-window cross terms need not vanish. The digital carry-step model and its stated finite-width formal regression verify only the fixed-point update and subtraction under their declared code bounds. They do not certify analog DAC linearity, clock jitter, settling, or silicon performance.
+
+
+\subsection{A matched comparison with independent per-sample subtractive offsets}
+\label{eng:iid}
+Fix $0<w\le1/8$ and allow offsets only in $[-w/2,w/2]$, restricting deterministic payloads to preserve headroom for the entire interval. Give both architectures independent Haar startup phase, the same first-order loop, fixed reconstruction filter and knowledge of every applied offset for \emph{sample-by-sample} subtraction. Laws may depend on $(\lambda,w)$ but not the payload. Write $\mathcal R$ for the supremum over admissible payloads and times of expected squared filtered error, in signed units. For all $\lambda\ge4$,
+\begin{equation}\label{eng:iid-comparison}
+ \inf_{\text{static law}}\mathcal R\ \asymp_g\
+ \frac{\lambda^{-2}}{1+\lambda w},
+ \qquad
+ \inf_{\text{iid law}}\mathcal R\ \asymp_g\
+ \frac{\lambda^{-2}}{1+\lambda w^2}.
+\end{equation}
+Here static means one draw held throughout; iid means independent draws with a single common law at all sample times. The same orders hold with the $\limsup$ time-average of expected squared error in place of the supremum over time. For example $w=\lambda^{-1/2}$, when at most $1/8$, gives orders $\lambda^{-5/2}$ and $\lambda^{-2}$, respectively. This is not a comparison with correlated dynamic offsets, nonlinear decoding or all dither architectures.
+
+\begin{proof}
+The static upper bound follows by the finite-code construction of Theorem~\ref{eng:tradeoff} with $W=w$ and $K\ge 1+\lambda w$, now allowing the independent Haar reset. Its heavy-interval lower argument applies also to any continuously distributed static offset (no heaviest atom is needed).
+
+For iid $D_n$, let $U_0=0$, $U_n-U_{n-1}=D_n$ for both time directions and put $\phi(m)=\mathbb E\exp(2\pi i mD_n)$. In \eqref{eng:stencil} replace $nD$ by $U_n$. For $n>j$, the covariance of the two corresponding $B$ terms is
+\[
+ \sum_{m\ne0}\frac{\exp(2\pi i m(S_n-S_j))\,\phi(m)^{\,n-j}}
+                         {4\pi^2m^2}.
+\]
+Indeed Haar integration removes cross harmonics and independence computes the remaining characteristic function. With $D_n$ uniform on the allowed interval, $\phi(m)=\sin(\pi m w)/(\pi m w)$ and $1-|\phi(m)|\ge c\min(1,m^2w^2)$ by the expansion at zero and the strict global side-lobe bound. Thus absolute row and column sums of the covariance are at most $C\sum_{m\ge1}m^{-2}(1+(mw)^{-2})\le Cw^{-2}$. Schur's bound and $\sum_n|c_n(t)|^2\le4\lambda^{-3}\|g'\|_2^2$ (Cauchy--Schwarz on disjoint grid cells) give the iid upper bound after combining with the deterministic cap.
+
+The use of the lagged characteristic function in dithered state spectra has precedents in Chou and Gray~\cite[Eq.~(34), Thms.~1--4]{chougray}; the matched-swing minimax comparison is the assertion here.
+
+For any iid law, under a constant payload $x$ the Haar-start discrete state is stationary. Its $m$th phase harmonic has correlation $r^{|h|}\exp(2\pi i h[mx+\arg\phi(m)/(2\pi)])$, $r=|\phi(m)|$ for $\phi(m)\ne0$. Its unit-mass spectral measure on the unit torus is consequently a translate of
+\[
+ P_r(\omega)\,d\omega=\frac{1-r^2}{1-2r\cos(2\pi\omega)+r^2}\,d\omega
+\]
+if $r<1$, or a translated point mass if $r=1$. This follows by geometric series; distinct harmonics add with nonnegative spectral measures after integrating $Z$. For $m=2$, $r\ge\operatorname{Re}\phi(2)\ge\cos(2\pi w)>0$ and $1-r\le Cw^2$. The principal argument lies in $[-2\pi w,2\pi w]$. With $\nu_0=1/4$, take $x=1/2+(\nu_0/\lambda-\arg\phi(2)/(2\pi))/2$. This nominal input retains strict headroom under all allowed shifts and centers the second digital harmonic at $\nu_0/\lambda$ modulo one.
+
+If $\sigma$ is the spectral measure of the stationary centered unsigned state, averaging the reconstructed squared error over one sampling period gives
+\[
+ 4\int_{\mathbb T}|1-\exp(-2\pi i\omega)|^2
+   \sum_{k\in\mathbb Z}|\widehat g(\lambda(\omega+k))|^2\,d\sigma(\omega).
+\]
+For an input spectral increment $\exp(2\pi i n\omega)$ the normalized shifted-kernel sum has aliases at $\lambda(\omega+k)$ with amplitudes $\widehat g(\lambda(\omega+k))$, by Poisson summation. Their cross terms vanish on averaging over a sampling period, and the factor four and the first difference come from the signed state. The finite measure and compact bandwidth justify integration; the resulting period average is the long-time expected square as well. Retain just the $m=2$ component of $\sigma$, of mass $1/(16\pi^2)$. On $|\omega-\nu_0/\lambda|\le1/(16\lambda)$ the filter gain is one and the squared difference multiplier is $\gtrsim\lambda^{-2}$. For $r<1$ the centered mass of this interval is at least $c\min(1,1/[\lambda(1-r)])$: integrate over its central portion of radius $\min(1/(16\lambda),1-r)$ where $P_r\gtrsim1/(1-r)$. When $r=1$ the entire atom is retained. This proves the second lower bound of \eqref{eng:iid-comparison}; a worst time dominates its sampling-period average.
+\end{proof}
+

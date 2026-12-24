@@ -4,6 +4,10 @@ This directory studies the long-time squared reconstruction error of an ideal, f
 
 The independent variable in a rate statement is the sampling density, not record duration. Near-cubic denotes an upper bound with a logarithmic factor, not a fitted exponent and not a guarantee for an unsynchronized clock, arbitrary fixed-point implementation or physical converter. No claim of patent priority is made for offset insertion or subtraction.
 
+## Manuscript and reproduction
+
+[Read the 17-page research draft (PDF)](manuscript/manuscript.pdf) · [LaTeX source](manuscript/manuscript.tex) · [build instructions](manuscript/BUILD.md). The source was compiled twice independently to the same PDF bytes under IEEEtran v1.8b. The branch is a research workspace, not an external submission. Primary full-text gaps are listed in [the source comparison](prior-art.md); historical priority and publication acceptance are not certified. The [static-code tolerance note](supplement/calibration-tolerance.pdf) and [one-sided startup discussion](repro/causal_startup.md) give details beyond the main manuscript.
+
 ## Provenance
 
 Base: [032eca7caad59467660a7a4d3441eebd9f495c14](https://github.com/evch40/Math-Research/commit/032eca7caad59467660a7a4d3441eebd9f495c14). Original Git tree: `periodic-sigma-delta`, `d2b94af6151688457f227a121a6bd18621a7627f`. The original files are `PeriodicSigmaDelta.tex` (blob `e39fc18ebcadc8087cdb9cf7e2fdf04b4c295a60`) and `PeriodicSigmaDelta.pdf` (blob `4343401cff7c3563043a9ea24fadff30937ce1f6`). The originals are unmodified.
@@ -21,4 +25,4 @@ These are research notes with mathematical checks; they do not constitute an ind
 
 ## Experiments, code and independent checks
 
-[Reproduction and prerequisites](repro/README.md) cover certified feedback-bit decisions, finite records, independent spectral and lag reconstructions, state/clock sensitivity, nonidealities, matched dither controls, and uncalibrated behavioral circuit and digital logic models. [Verification](verification/README.md) gives an independent implementation and its recorded results. The [finite-offset swing--storage proof](repro/static_seed_tradeoff.md) and [matched static versus iid comparison](iid-comparison.md) state different performance claims from the fixed-input theorem. Raw measurements in this directory are numerical inputs and **simulation outputs**, not silicon measurements.
+[Reproduction and prerequisites](repro/README.md) cover certified feedback-bit decisions, finite records, independent spectral and lag reconstructions, state/clock sensitivity, nonidealities, matched dither controls, and uncalibrated behavioral circuit and digital logic models. [Verification](verification/README.md) gives an independent implementation and its recorded results. The [finite-offset swing--storage proof](repro/static_seed_tradeoff.md) and [matched static versus iid comparison](iid-comparison.md) state different performance claims from the fixed-input theorem. Raw data here are numerical inputs and **simulation outputs**, not silicon measurements.

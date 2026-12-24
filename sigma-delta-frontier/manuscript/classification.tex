@@ -1,0 +1,210 @@
+\section{The slow exponent of a periodic trigonometric polynomial}
+\label{sec:classification}
+We retain the normalized waveform and the time-mean energy of
+Section~\ref{sd:sec:model}. Thus $\alpha=N\mu$ and $|\kappa|$ is bounded by a fixed constant $B$ on the filter support (by $P/2$ on the mandatory passband). Write \(D=L\) for its trigonometric
+degree, \(e(s)=\exp(2\pi i s)\), and
+\(\|v\|=\operatorname{dist}(v,\mathbb Z)\). For each
+\(c\in\mathcal C=\{x'=0\}\), put \(p_c=\operatorname{ord}_c(x-x(c))\),
+\(d_c=p_c+1,\ \xi_c=x(c)\). Horizontal inflections are included.
+For irrational \(v\), define \(T(v)=\limsup_{m\to\infty}
+(-\log\|mv\|)/\log m\), and assign \(T(v)=\infty\) to rational \(v\).
+Put \(G_d(T)=\min\{1,2(T+d)/(dT+1)\}\), with \(G_d(\infty)=2/d\).
+
+\begin{theorem}[Guard-band classification]\label{thm:guard-class}
+If \(\mu\notin\mathbb Q\) and \(P\ge4D\), then
+\begin{equation}\label{eq:guard-slope}
+ \liminf_{N\to\infty}\frac{-\log E_N}{\log N}
+  =2+\min_{c\in\mathcal C}G_{d_c}(T(\xi_c)).
+\end{equation}
+When the right-hand side equals three, the logarithmic slope converges
+to three. If \(P\) is an integer, the same conclusions hold with
+\(N\) restricted to multiples of \(P\). All admissible initial states
+give the same error.
+\end{theorem}
+The support restriction here is \(D/P\le1/4\), not just \(D/P\le1/2\).
+The extra passband lines will separate different stationary points;
+their contributions at a single frequency need not be in phase.
+The theorem does not assert a two-sided cubic bound at the transition,
+or a sharp fast subsequential exponent in the subcubic regime.
+
+\subsection{A shell estimate for localization}
+The selective upper bound \eqref{sd:eq:sharpup} will control the upper
+estimate. For the lower estimate we need a version local in the
+sample index, to suppress contributions at unwanted points. Assume
+\(m>0\), since negative harmonics follow by conjugation.
+Near \(c\), abbreviate \(p=p_c\), \(d=p+1\) and take a small
+one-sided shell at distance \(t\le |s-c|\le2t\). There
+\(|x'(s)|\asymp t^{p-1}\). For \(t\ge C/N\) and consecutive grid
+points in that shell, the phase increments
+\(m x((j+1)/N)-\kappa/N\) are monotone and change by quantities
+comparable in absolute value to \(\Lambda=m t^{p-1}/N\).
+Any subrun of \(L\) consecutive increments meets
+\(O(1+L\Lambda)\) nearest-integer cells. If \(\Lambda<1/16\), use
+\(\eta=\sqrt{\Lambda}\): the nodes in the \(\eta\)-strip of each
+integer number \(O(1+\eta/\Lambda)\), and first differences on the
+remaining runs cost \(O(\eta^{-1})\) per cell. The unnormalized sum
+on any subrun is consequently \(O(L\sqrt{\Lambda}+\Lambda^{-1/2})\);
+for \(\Lambda\ge1/16\) the trivial bound suffices. Endpoint cuts cost
+\(O(1)\) per run and are absorbed. Since \(L\ll Nt\), this gives
+the normalized bound
+\begin{equation}\label{eq:guard-shell}
+ C\left(\sqrt{m/N}\,t^{(p+1)/2}+
+          (mN)^{-1/2}t^{-(p-1)/2}\right).
+\end{equation}
+The same estimate holds for prefixes and hence, by partial summation,
+for a weighted sum after multiplication by the supremum plus variation
+of the weight on the shell. Regular arcs bounded away from critical
+points give \(O(\sqrt{m/N})\) by the same argument with scale one,
+after finitely many monotonicity cuts.
+
+
+
+\subsection{Summation over harmonic indices}
+Fix \(c\), put \(p=p_c,\ d=p+1,\ b=2+1/p,\ h=1-1/p\). On squaring
+Lemma~\ref{sd:lem:sharpup} we lose only a constant depending on the
+number of critical points. The regular term in \eqref{sd:eq:energy} contributes
+\(O(\log(2N)/N)\) to \(N^2E_N\); for \(|m|>N\) the trivial estimate
+contributes \(O(1/N)\). For each positive \(m\le N\) the contribution
+of the selected critical point is at most a constant times
+\begin{equation}\label{eq:guard-mins}
+ \min\{N^{-2/d}m^{-2-2/d},\ N^{-1}m^{-b}\|m\xi_c\|^{-h}\}.
+\end{equation}
+Negative \(m\) obey the same bound. If \(\xi_c\) is rational or has
+infinite type, sum the first expression.
+
+For finite \(T(\xi_c)\), let \(q<Q\) be consecutive denominators of its
+simple continued fraction. Discard finitely many initial repetitions
+of the denominator one. On \(q\le m<Q\) partition into blocks
+\([j q,(j+1)q)\cap[q,Q)\), \(j\ge1\).
+Points \(m\xi_c\bmod1\) in a block are separated by at least \(1/(2q)\):
+the preceding convergent minimizes \(\|l\xi_c\|\) over \(0<l<q\),
+and its distance exceeds \(1/(2q)\). For \(0<m<Q\) one similarly has
+\(\|m\xi_c\|\ge\|q\xi_c\|>1/(q+Q)\).
+After dropping the nearest point to zero in each block, the sum of
+the remaining \(\|m\xi_c\|^{-h}\) is \(O(q)\), since the \(i\)-th
+remaining distance is \(\gg i/q\) and \(h<1\). Thus, after summing
+over \(j\), the non-nearest terms of \eqref{eq:guard-mins} cost
+\(O(N^{-1}q^{1-b})\), summable over convergents by their Fibonacci
+growth. Applying both caps to each omitted point and summing the
+convergent powers of \(j\) bounds the remaining total for this \(q\) by
+\[
+ C\min\{N^{-2/d}q^{-2-2/d},\,N^{-1}q^{-b}Q^h\}.
+\]
+For any \(\tau>T(\xi_c)\), \(Q\ll q^\tau\), by
+\(\|q\xi_c\|<1/Q\) and the definition of \(T\). If \(\tau h-b\le0\),
+the last bound is \(O(N^{-1})\); otherwise the two powers balance at
+\(q=N^{(d-1)/(d\tau+1)}\), bounding their minimum by
+\(O(N^{-G_d(\tau)})\). There are \(O(\log(2N))\) convergents up to \(N\).
+Taking \(\tau\downarrow T(\xi_c)\) proves the lower bound on the
+liminf exponent in \eqref{eq:guard-slope}, including its boundary.
+
+\subsection{Separating the critical points}
+Let \(a=\{m\alpha\}\). If \(a\ge1/2\), use
+\(\kappa_j=a+j\); otherwise use \(\kappa_j=a-1-j\),
+\(0\le j<2D\). These lines satisfy
+\(1/2\le|\kappa_j|\le 2D\le P/2\), so their gain is one and their
+difference multipliers are \(\gg N^{-1}\). With \(h_0=\pm1\) the
+common step, a polynomial \(W(s)\) of degree at most \(2D-1\) in
+\(e(-h_0s)\) makes
+\[
+ B_W=N^{-1}\sum_{j=0}^{N-1}W(j/N)e(mS_j-\kappa_0j/N)
+\]
+a linear combination of these \emph{physical} coefficients. At least
+one has modulus at least \(|B_W|\) divided by the coefficient
+\(\ell^1\) norm of \(W\). This is an estimate of the original error,
+not a different reconstruction.
+
+To retain \(c\), choose
+\[
+ W(s)=\prod_{z\in\mathcal C\setminus\{c\}}
+        (1-e(-h_0(s-z)))^{p_z-1}.
+\]
+The degree is at most \(2D-(p_c-1)\): multiplying \(x'\) by \(e(Ds)\)
+gives an ordinary polynomial of degree \(\le2D\) in \(e(s)\), whose
+unit-circle zero multiplicities include all \(p_z-1\).
+Moreover \(|W(c)|>0\); all constants can be taken uniformly over the
+two orientations. Near each unwanted \(z\) the supremum and variation
+on a shell of radius \(t\) are \(O(t^{p_z-1})\).
+The central interval with \(t_z=(mN)^{-1/(p_z+1)}\) thus contributes
+\(O((t_z+N^{-1})t_z^{p_z-1})=O((mN)^{-1/2})\). Multiplying
+\eqref{eq:guard-shell} by \(O(t^{p_z-1})\) gives positive powers
+of \(t\) in both terms, so summing exterior shells costs
+\(O(\sqrt{m/N}+(mN)^{-1/2})\). This estimate requires no arithmetic
+hypothesis at any unwanted critical point.
+
+Suppose first that \(c\) has irrational critical value and
+\(G_d(T(\xi_c))<1\), \(d=d_c\). Choose
+\[
+ \frac{2d-1}{d-2}<\tau<T(\xi_c),\qquad
+ \frac{2(d+1)}{d-2}<\beta<\frac{d\tau+1}{d-1}.
+\]
+For infinitely many \(m\) we have \(\|m\xi_c\|\le m^{-\tau}\);
+choose \(N\) nearest to \(m^\beta\) (nearest multiple of \(P\) for
+the integral-clock restriction). For \(t_*=(mN)^{-1/d}, H=Nt_*\),
+\[
+ H\to\infty,\qquad H\|m\xi_c\|\to0,\qquad \sqrt{m/N}=o(t_*).
+\]
+Center the grid at its nearest point to \(c\) and subtract the nearest
+integer to \(m\xi_c\) per sample, which does not affect the exponential.
+Up to a constant phase the accumulated phase on \(|j-j_0|\le RH\)
+with \(y=(j-j_0)/H\) is
+\(\mathfrak a y^d+o_R(1)\), where
+\(\mathfrak a=x^{(p_c)}(c)/(d\,p_c!)\ne0\).
+Indeed \(mN t_*^d=1\), the next Taylor term costs \(O_R(t_*)\),
+and grid recentering and summing the leading power instead of
+integrating it cost \(O_R(H^{-1})\), by
+\(\sum_{i=1}^k i^{p_c}=k^{p_c+1}/(p_c+1)+O((1+|k|)^{p_c})\)
+with signed summation for negative \(k\).
+The residual linear detuning is \(O_R(H\|m\xi_c\|)\)
+and the line shift is \(O_R(Bt_*)\). By periodicity the sum may be
+cut away from this neighborhood. The local Riemann sum, divided by
+\(t_*\) after normalization by \(N\), thus has limiting modulus
+\(\left|W(c)\int_{-R}^R e(\mathfrak a y^d)\,dy\right|\).
+The integral on the real line is nonzero: putting
+\(K=2\Gamma(1/d)/(d(2\pi|\mathfrak a|)^{1/d})\), its value is
+\(K\cos(\pi/(2d))\) for odd \(d\), and
+\(K\exp(i\,\operatorname{sgn}(\mathfrak a)\pi/(2d))\) for even \(d\),
+by the Abel-damped Gamma integral. The integral tails converge by a
+first integration by parts. The shells of the retained point beyond
+\(Rt_*\) contribute \(O(\sqrt{m/N}+t_*R^{-(d-2)/2})\) by
+\eqref{eq:guard-shell}. Taking \(R\) large before \(m\to\infty\)
+shows that at least one line has \(|A|\gg t_*\). Consequently
+\[
+ E_N\gg N^{-2}m^{-2}(mN)^{-2/d}.
+\]
+Let \(\beta\) and then \(\tau\) approach their upper endpoints.
+This proves the opposite bound on the liminf in the subcubic regime,
+also for infinite \(T\) by arbitrarily large finite \(\tau\).
+For a rational critical value, keep its denominator \(m\) fixed:
+the linear detuning is now zero and the same localization gives
+\(E_N\gg N^{-2-2/d}\) for every sufficiently large \(N\).
+
+If no critical point gives a subcubic exponent, the all-rates cubic
+floor of Theorem~\ref{sd:thm:lower} proves the other inequality and
+the convergence of the logarithmic slope.
+This completes the proof of Theorem~\ref{thm:guard-class}.
+
+\begin{corollary}[Size of the subcubic set]\label{cor:guard-dimension}
+Fix the shape \(y\) and \(P\ge4D\), and let \(x=a+y\) on any nonempty
+open bounded interval \(I\) of admissible offsets. Among offsets
+with irrational mean, those for which the liminf in
+\eqref{eq:guard-slope} is strictly below three have Hausdorff dimension
+\[
+ \max_{c\in\mathcal C}\frac{2(p_c-1)}{3p_c}.
+\]
+For a sinusoid this is \(1/3\).
+\end{corollary}
+\begin{proof}
+For a critical point of order \(p\), the condition is
+\(T(a+y(c))>t_p=(2p+1)/(p-1)\). For \(t>1\) the
+Jarn\'ik--Besicovitch theorem gives dimension \(2/(1+t)\) for
+\(\|mv\|<m^{-t}\) infinitely often, locally in every nonempty
+interval \cite{jarnik1929,besicovitch1934}; see also the direct
+mass-transference proof \cite[Sec.~3.2]{beresnevichvelani2006}.
+The set \(T(v)>t_p\) is the countable union of these sets at rational
+\(t>t_p\), giving dimension \(2/(1+t_p)\). Rational values and
+the countable excluded rational means do not change the positive
+dimension. Translations preserve dimension and finite unions take
+the maximum.
+\end{proof}
+

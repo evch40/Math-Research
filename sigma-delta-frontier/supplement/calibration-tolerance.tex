@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\pdfmapfile{+symbols.map}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ord}{\operatorname{ord}}
+\DeclareMathOperator{\supp}{supp}
+\title{Worst-case calibration tolerance at badly approximable critical levels}
+\author{Mathematical proof note}\date{}
+\begin{document}\maketitle
+\paragraph{Setting.}
+Use the normalized waveform, $N=P\lambda$, energy and notation of the companion note \emph{A cubic lower bound and critical-level laws for deterministic periodic first-order sigma--delta error}. The input shape $x:\T\to(0,1)$ is a fixed real nonconstant trigonometric polynomial of degree $L$, $P\ge 2L$; the actual input at rate $N$ is $x_N=x+e_N$, where $e_N$ is a constant throughout that run and $x_N$ retains strict headroom. Every nominal critical value $\xi_i$ is badly approximable, meaning $\|h\xi_i\|_{\T}\ge b_i/h$ for all $h\ge1$ with $b_i>0$. Here $p_i=\ord_{s_i}(x-\xi_i)\ge2$, $d_i=p_i+1$ and $d=\max_i d_i$. All constants may depend on nominal shape and fixed reconstruction filter, not on the sequence of offsets. For each $N$ assume $\mu_N=\int x_N$ is irrational if the time-mean energy $E_N$ of an individual initial state is used. Without that assumption interpret $E_N$ as the energy averaged over a uniform \emph{initial state}, before conditioning on its orbit. This does not assume a varying offset within a run.
+
+\begin{theorem}[Upper tolerance bound]\label{thm:upper}
+ For all large $N$,
+ \[
+ E_N\lesssim N^{-3}\log(2N)+N^{-2-2/d}|e_N|^{1+1/d}.
+ \]
+ In particular $O(N^{-3}\log N)$ holds for any run-indexed errors satisfying
+ \[
+ |e_N|\lesssim N^{-B}(\log N)^D,\qquad B=(d-2)/(d+1),\quad D=d/(d+1).
+ \]
+\end{theorem}
+\begin{proof}
+The exact double Parseval energy formula and per-cell estimate of the companion note hold with critical arguments $\delta_m=\|m(\xi_i+e_N)\|_\T$. Their constants are uniform here: derivatives, monotonicity domains and local critical exponents are unchanged by translation; the increment shift translates the integer-cell positions but does not enlarge the number of cells beyond $O_x(m)$ on a branch. For a rational period rotation the long-time mean at each state is the mean over its finite orbit; averaging this over uniform initial state recovers integration over $[0,1)$ since each finite rotation preserves Lebesgue measure. Hence the same double Parseval identity for this state-averaged interpretation.
+
+It suffices to bound each critical contribution, since the regular cells and $m>N$ already cost $O(N^{-3}\log(2N))$. Fix $p=p_i$, $d'=p+1$, $\xi=\xi_i$, $a=1-1/p$, $b=b_i$. Apart from a fixed factor $N^{-2}$, its bound from harmonics $m\le N$ is
+ \[
+ \sum_{1\le m\le N}m^{-2}\min\{(mN)^{-2/d'},\,N^{-1}m^{-1/p}\delta_m^{-a}\}.
+ \]
+ Zero perturbation gives $O(N^{-1})$ by the second term and bad approximability. For nonzero sufficiently small $|e|=|e_N|$ set
+ $M=\min(N,\lfloor\sqrt{b/(4|e|)}\rfloor)\ge1$.
+ For $m\le M$, $\delta_m\ge b/m-m|e|\ge 3b/(4m)$, hence the sum there is bounded by $C N^{-1}\sum_m m^{-1-2/p}$.
+ Partition the remaining integers into blocks $hM<m\le(h+1)M$, $h\ge1$, the last possibly partial. Within any block the points $m(\xi+e)$ modulo one are $c/M$ separated: any positive index difference $k\le M$ satisfies $\|k(\xi+e)\|_\T\ge3b/(4k)$. An arc of length $2r$ centered at zero therefore contains at most $1+CMr$ points. Omitting one nearest point, the ordered distances satisfy $\delta_{(j+1)}\ge cj/M$, so that $\sum_{\rm others}\delta_m^{-a}\le C M^a\sum_{j\le M}j^{-a}\le C M$. Their total contribution is $\lesssim N^{-1}\sum_{h\ge1}(hM)^{-2-1/p}M\lesssim N^{-1}$. For the one excluded index per block, the first bound gives
+ \[
+ N^{-2/d'}\sum_{h\ge1}(hM)^{-2-2/d'}\lesssim N^{-2/d'} M^{-2-2/d'}.
+ \]
+ When $M=N$ there are no blocks; otherwise this is $O(N^{-2/d'}|e|^{1+1/d'})$. For $|e|$ bounded below, one may instead use just the first term for every index: this gives the same latter bound with changed constant. Multiply by $N^{-2}$ and sum over the finitely many sites. Since $|e|$ is bounded by headroom and $d'\le d$, the largest order dominates up to a constant. Solving for when the perturbation term is $O(N^{-3}\log N)$ gives the claim.
+\end{proof}
+
+\begin{theorem}[Sharpness of both powers against arbitrary perturbation sequences]\label{thm:lower}
+For every integer $d=p+1\ge3$ there is a fixed admissible nominal input with maximal order $p$, all nominal critical values badly approximable, and the following property. Given either
+\[
+ 0\le\beta<B, \qquad\hbox{or}\qquad \beta=B,\quad \alpha>D,
+\]
+there is a sequence of admissible runwise errors with \emph{irrational actual mean at every rate}, respectively $|e_N|=O(N^{-\beta})$ or $|e_N|=O(N^{-B}(\log N)^\alpha)$, along which
+ \[
+ \limsup_{N\to\infty}\frac{E_N}{N^{-3}\log(2N)}=\infty .
+ \]
+ Thus the tolerance theorem is sharp in its power and displayed borderline logarithmic power for this worst-case, rate-dependent class. This is not a statement about a typical fixed fabrication offset and not a lower bound on physical converter resolution.
+\end{theorem}
+
+\begin{proof}
+Put $u=\sqrt{2}-1$. A nonzero rational affine image of a quadratic irrational is badly approximable: for its integral quadratic minimal polynomial $F$, at any nearby rational $a/b$ in lowest terms one has $|F(a/b)|\ge 1/b^2$ and the mean value theorem bounds $|F(a/b)|\le C|a/b-\xi|$. Rationals outside a fixed neighborhood are harmless.
+
+For even $p=2r$ set
+ \[
+ x(s)=u+(u+1/10)\big[(1-\cos(2\pi s))/2\big]^r .
+ \]
+ Its only critical sites are the minimum $u$ of order $p$ and the maximum $2u+1/10$ of order two. For odd $p\ge3$ let $b=1/10$, $c=u-2/5$, and
+ \[
+ x(s)=u+b\sin^p(2\pi s)+c\sin^{p+1}(2\pi s).
+ \]
+ The stationary sites at $\sin(2\pi s)=0$ both take value $u$ and have order $p$. Since $pb>(p+1)|c|$, all other critical sites are the simple extrema at $\sin(2\pi s)=\pm1$, with values $2u-2/5\pm1/10$. Both inputs are strictly in $(0,1)$ and satisfy the required bad approximability. Take $P\ge2L$ for their actual trigonometric degrees.
+
+Let $k/m$ run over convergents of $u$ with odd denominators $m\to\infty$; infinitely many are odd since consecutive denominators are coprime. Put $e=k/m-u$, so $|e|\le m^{-2}$. The sites at $u$ are exactly resonant with harmonic $m$ after perturbation. The other critical sites are uniformly nonresonant for this same harmonic. In the even case their distance to an integer is $\|m(u+1/10)\|_\T\ge1/10-1/m$. In the odd case it is $\|m(u-3/10)\|_\T$ or $\|m(u-1/2)\|_\T$, again $\ge1/10-1/m$ for odd $m$. In the even case the perturbed mean is $k/m+(u+1/10)c_r$, $c_r=2^{-2r}{2r\choose r}>0$; in the odd case it is $k/m+c\,c_{(p+1)/2}$, using the same rational sine-power average. These means and the unperturbed means are irrational. Strict headroom holds for all sufficiently large $m$.
+
+We verify the needed growing-$m$ line estimate, not merely apply a fixed-harmonic asymptotic. Take any sequence $N\to\infty$ with $m\to\infty$, and $N/m^{(d+2)/(d-2)}\to\infty$. Then $m/N\to0$. On each monotone side attached to an exactly resonant site $s$, isolate the nearest integer cell $|m(x(t)-u)-\kappa/N|\le1/2$, for bounded physical frequency parameter $\kappa\in mN\mu_N+\Z$. These cells contain a symmetric local interval $|j-Ns|\le MH$ for each fixed $M>0$ and large $N$, where $H=N^{1-1/d}m^{-1/d}$. Set $X_N(t)=\int_0^t(x+e)$ and $v_N=u+e$. The composite trapezoid expansion with its phase multiplied by $m$ has uniform error $O(m/N)=o(1)$. On this interval subtract the integer $(m v_N)j=kj$ from the phase. Taylor expansion, after separating the constant phase
+ \[
+ mN(X_N(s)-s v_N)+m(x(s)-x(0))/2-\kappa s,
+ \]
+ gives $\gamma_s((j-Ns)/H)^d+o_M(1)$, where $\gamma_s=x^{(p)}(s)/(p!d)$ is nonzero and independent of $m,N$. Indeed errors are $O_M((mN)^{-1/d}+m/N+1/H)$: the Taylor remainder in $mNX_N$ is of order $(mN)^{-1/d}$ and the trapezoid endpoint term varies by $O_M(1/H)$. Riemann sums give the core integral, with step $1/H\to0$. On each remaining half-cell outside $MH$, the phase increments, modulo the central alias, are monotone and have magnitude between $c M^p/H$ and $1/2$; the frequency tilt is bounded by $O(1/N)=o(1/H)$. First differencing bounds those tails by $O(H/M^p)$ before normalization. Thus each resonant site gives, after division by $N$, $(mN)^{-1/d}$ times its constant phase times the nonzero integral $\int_\R \e(\gamma_s y^d)\,dy$, up to $o((mN)^{-1/d})$, uniformly in all bounded $\kappa$. Use a cut away from all fixed critical sites and periodicity of the summand on the $N$-grid.
+
+For completeness, the other cells cannot overwhelm this asymptotic. The companion note's regular-cell argument gives $O(\sqrt{m/N})$ for cells at distance at least $1/4$ from each critical endpoint in normalized increment coordinates. For a nonresonant endpoint its one possibly closer cell is bounded by $C N^{-1/2}m^{-1/(2p_i)}$ by its uniformly positive distance from \emph{every} integer and the optimized core bound. Both are $O(\sqrt{m/N})=o((mN)^{-1/d})$ by the assumed growth of $N$; all fixed regular intervals obey the same bound. Only the aforementioned one or two exactly resonant site contributions remain.
+
+For even $p$ there is one such site; for odd $p$ there are two. Let their number be $K$. In the single-site case $L\ge1$, and in the two-site case $L\ge2$, so $K\le L$. For every fractional part $\theta=\{mN\mu_N\}$ choose the $K$ contiguous indices $h=-K,\ldots,-1$ if $\theta\le1/2$, and $h=0,\ldots,K-1$ otherwise. Then $\kappa=\theta+h$ have $1/2\le|\kappa|\le K\le P/2$. The resulting Fourier matrix in the sites is a fixed nonsingular Vandermonde up to diagonal unit phases, also when $\theta$ varies. The vector of oscillatory coefficients has fixed strictly positive norm. Consequently the $m$th state harmonic alone contributes
+ \[
+ E_N \gtrsim N^{-2}m^{-2}(mN)^{-2/d}.
+ \]
+ This holds independently of the initial state and without tuning the reconstruction multiplier.
+
+For $0<\beta<B$ choose $2(d+1)/(d-2)<A<2/\beta$, and take $N$ the nearest integer to $m^A$ on the convergent subsequence, $e_N=e$ there and zero elsewhere. For $\beta=0$ omit the upper restriction on $A$. The chosen growth meets the line-estimate hypothesis, $m^{-2}=O(N^{-\beta})$, and
+ $N^{1-2/d}m^{-2-2/d}/\log N\to\infty$.
+For the logarithmic borderline use $N$ the nearest integer to $m^{2(d+1)/(d-2)}(\log m)^\gamma$, with
+ $d/(d-2)<\gamma<\alpha(d+1)/(d-2)$. Then $m^{-2}=O(N^{-B}(\log N)^\alpha)$ while the same lower-bound ratio is at least a positive multiple of $(\log m)^{\gamma(1-2/d)-1}\to\infty$. The integer sequences are eventually strictly increasing. This proves both statements.
+\end{proof}
+
+\paragraph{What subtraction must know.}
+The above bounds are measured against the actual analog waveform, or after digitally subtracting its \emph{actual known} static offset to recover the desired waveform. If the applied offset differs from the digitally removed offset by a normalized residual $\rho_N$, the signed residual is $2\rho_N$; the MSE against the desired original waveform is \emph{exactly} $E_N+4\rho_N^2$. Indeed the ideal shaped error has zero time mean. One can see this without irrationality: its samples are first differences of a bounded state, whose interval sums are uniformly bounded, and the Schwartz reconstruction has unit DC gain. More explicitly, integrating the continuous reconstruction over $[-T,T]$, summing by parts over all grid indices, and using $\int_{-T}^T[g(t-n/\lambda)-g(t-(n+1)/\lambda)]\,dt$ as a difference of two absolutely integrable translated boundary strips gives a bound independent of $T$ at each fixed $\lambda$. Dividing by $2T$ proves the assertion. To retain an $O(N^{-3}\log N)$ MSE budget after subtraction the residual must satisfy $|\rho_N|=O(N^{-3/2}\sqrt{\log N})$. The line-suppression tolerance and absolute DC calibration of the delivered reconstruction are different constraints.
+\end{document}
+

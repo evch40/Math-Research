@@ -1,0 +1,193 @@
+% Standalone sections; needs amsmath, amssymb, amsthm or equivalent, theorem.
+% Reference keys correspond to manuscript-bibitems.tex. Include model first.
+\section{Which cubic statement fails?}\label{lit:scope}
+There are two distinct averages in the classical constant-input result:
+time at fixed input, then input amplitude. Daubechies and DeVore
+separate the latter from the fixed-input conjecture in
+\cite[Sec.~2.3, Eqs.~(14)--(15)]{dd}. The DC spectral calculation of
+Gray~\cite{graydc} and the sinusoidal analysis of
+Gray, Chou, and Wong~\cite{graytone} established that line spectra must
+be considered; see also Gray's analytic treatment~\cite{gray90}.
+We do not claim novelty for those lines or a new universally valid
+additive-noise model. In particular, the interpretation of
+\cite{graydc,graytone} as an additional amplitude average in
+\cite[p.~IV-466]{ct} is not an individual-input uniformity assertion.
+Thao's investigations of centroid behavior under time-varying stimuli
+and of stationary-input spectral formalism~\cite{thao02,thao07}
+are further reasons not to identify the mere observation of slow
+convergence with a new rate theorem.
+
+\paragraph{Comparison to the published periodic assertion.}
+Chen and Tellambura~\cite[Cor.~1]{ct} assert a time-mean bound
+$C_{\epsilon,x}\lambda^{-3+\epsilon}$ for every sufficiently small
+$\epsilon>0$ and every fixed periodic input in their amplitude and
+bandwidth class. Consider a positive integer $P\ge4$ and fix an
+irrational $0<\eta<1/8$. In signed coordinates use
+$f(t)=2\eta(1-\cos(2\pi t/P))$. Their input
+$X(t)=(3+f(t))/2$ has angular Fourier support in $[-\pi,\pi]$ and
+range in $[3/2,7/4)$. Under their floor quantizer, the exact affine
+transformations are
+\[
+ Q_n=(3+q_n)/2,\qquad U_n=(1+u_n)/2.
+\]
+Indeed $U_n=\{U_{n-1}+X(n/\lambda)\}$; equality at the quantization
+threshold selects $Q_n=2$. Take $u_0=-1$, so that their cumulative
+sum begins at the required $U_0=0$, with the same extension to
+negative indices. The identity reconstruction for constants then gives
+$X-\widetilde X=(f-\widetilde f)/2$. Neither state nor output is
+assumed to repeat after one signal period. The simple equally spaced
+zeros of $X''$ also satisfy the uniform separation and local and
+complementary derivative conditions in their Theorem~2.
+
+For clarity, the lower bound in this example uses only a single
+mandatory-passband line. In unsigned coordinates
+$x(s)=1/2+\eta(1-\cos(2\pi s))$, with mean $\mu=1/2+\eta$.
+At harmonic $m=2$ the only site with $2x(s)\in\mathbb Z$ on the circle
+is $s=0$, a quadratic contact. Taking
+$\kappa=1+\{2N\mu\}\in[1,2)$, the fixed-harmonic expansion yields
+$|A_2(\kappa)|\asymp N^{-1/3}$, with no competing site.
+Here $N=P\lambda$ and $|1-\exp(-2\pi i\kappa/N)|\asymp N^{-1}$.
+Thus the signed time-mean square is at least $cN^{-8/3}$ along every
+large integer $\lambda$. The physical frequency $\kappa/P$ lies in
+$[-1/2,1/2]$, so its gain is one even for the \emph{rate-dependent}
+filters used in the proof of~\cite{ct}. This point does not transfer
+any fixed-kernel upper estimate to varying kernels. More explicitly,
+at each fixed rate the bounded-bandwidth filter admits the same
+two Parseval steps as in \eqref{sd:eq:energy}; keeping just this line
+does not invoke a kernel-uniform limit. Taking the prescribed
+$T\to\infty$ first and dividing the MSE by four to match $X$ still
+contradicts the corollary for $0<\epsilon<1/3$. The separate
+finite-window Theorem~1 in~\cite{ct} allows constants and thresholds
+depending on $T$ and is \emph{not} refuted by this inference alone.
+
+\paragraph{A related printed proof.}
+The conference paper \cite{ct} omits detailed estimates for its
+rounded sums, so no specific unprinted inference is attributed to it.
+The longer author manuscript \cite[Cor.~3]{ch} prints a summation
+immediately before (3.13) and again before (3.17). If
+$S_k\le 2nT+Dk^{-\gamma}$ with $\gamma=1/(r_T+2)>0$, termwise
+estimation gives
+\[
+ \sum_{k=1}^K {\sqrt{S_k}\over k}
+ \le \sqrt{2nT}\sum_{k=1}^K {1\over k}
+ +\sqrt D\sum_{k=1}^K k^{-1-\gamma/2}.
+\]
+The second partial sum is at least one and converges to a positive
+constant; $O(K^{-\gamma/2})$ controls its \emph{tail}, not this partial
+sum. Thus the printed estimate does not follow by the indicated
+truncation. This diagnosis neither requires the two proofs to be
+identical nor precludes a different finite-window theorem.
+
+\paragraph{What the metric statements add.}
+G\"unt\"urk's estimate at $x'(t)\ne0$ concerns pointwise amplitude and
+has a local, derivative-dependent constant; his estimate for almost
+every \emph{constant} input with a fixed filter is
+$O_x(\lambda^{-2}(\log\lambda)^{2+\epsilon})$ in amplitude
+\cite[Th.~1 and Eq.~(32)]{gun}. Theorems~8.1--8.2 of
+\cite{gt} relate Diophantine type and projected tile coefficients to
+pure-point noise at \emph{constant} inputs and give dense exceptional
+irrationals under coefficient hypotheses. Thus arithmetic exceptional
+inputs are not a new phenomenon. Here the arithmetic data are the
+\emph{several critical levels of one nonconstant waveform}, with their
+different orders of contact, under a synchronized clock. The
+all-rates bound does not make independently favorable selections at
+different rates. Where the guard-band classification applies, the
+conversion from its irrationality threshold to Hausdorff dimension
+uses the classical Jarn\'ik--Besicovitch theorem~\cite{besicovitch1934};
+the new content is identification of that threshold from a converter
+error exponent, not the dimension theorem itself. The dimension statement also holds without a guard band by the subsequence and dimension-removal argument in Theorem~\ref{sd:thm:full-metric}; this does not provide the unguarded pointwise classification for every exceptional input.
+
+\section{One static offset with a fixed initial state}\label{lit:static}
+We now change the experiment. The input is deterministic; a single
+offset is drawn and retained, the observation time is arbitrary and
+there is no synchronized-clock assumption. Use the unsigned alphabet.
+For $g$ real and Schwartz and $\lambda\ge1$ set
+$R_\lambda s(t)=\lambda^{-1}\sum_{j\in\mathbb Z}s_jg(t-j/\lambda)$.
+Let $I$ be an interval of length at most one such that $0<y_j+a<1$
+for each $j$ and $a\in I$, where $(y_j)_{j\in\mathbb Z}$ is an
+arbitrary deterministic payload. Write $Y_0=0$ and
+$Y_j-Y_{j-1}=y_j$. At offset $a$ define
+$v_j=\{z+Y_j+ja\}$, $q_j=y_j+a-v_j+v_{j-1}\in\{0,1\}$;
+$z\in[0,1)$ is a fixed reset. Subtract the known offset before
+filtering (equivalently subtract its exact filtered response).
+\begin{theorem}\label{lit:onebias}
+If $A$ has Lebesgue density $w$ supported in $I$, then
+\[
+ \sup_{z,t}\mathbb E_A\,|R_\lambda y(t)-R_\lambda(q-A)(t)|^2
+ \le C_g\|w\|_\infty\lambda^{-3}.
+\]
+The bound also holds for any normalized finite-window integral of
+the expected squared residual. The unquantized filtrate equals the
+true continuous signal only under its sampling/reconstruction
+hypotheses. The signed residual is twice the unsigned residual.
+\end{theorem}
+\begin{proof}
+With $B(s)=\{s\}-1/2,\ c_j=z+Y_j$ put
+\[
+ d_j=\lambda^{-1}(g(t-j/\lambda)-g(t-(j+1)/\lambda)),\quad
+ F(t,a)=\sum_j d_j B(ja+c_j).
+\]
+Summation by parts and $\sum_j d_j=0$ identify $F$ with the residual
+for $a\in I$. Elsewhere it is merely an auxiliary periodic function,
+so $\mathbb E|F(t,A)|^2\le\|w\|_\infty\int_0^1 |F(t,a)|^2\,da$.
+For $jk\ne0$ let $h=\gcd(|j|,|k|)$. Fourier orthogonality gives
+\[
+ \left|\int_0^1 B(ja+c_j)B(ka+c_k)\,da\right|
+ \le {h^2\over 12|jk|}.
+\]
+Indeed the coefficients of $B$ at $n\ne0$ are $-1/(2\pi i n)$;
+the matching pairs have indices $(k/h)n,(j/h)n$ with $n\ne0$.
+Take absolute values and use $\sum_{n\ne0}n^{-2}=\pi^2/3$.
+The zero-index term has magnitude at most $1/2$ and is orthogonal to
+all nonconstant terms.
+
+In any block $J$ of $L$ consecutive integers, the sum of
+$h^2/|jk|$ over nonzero $j,k\in J$ is $O(L)$ uniformly in location.
+If $\min_{j\in J}|j|<L$, one has $|j|\le2L$. For positive indices
+bounded by $X$ write $j=ha,k=hb$; ignoring the coprimality restriction
+gives a sum at most
+\[
+ X\sum_{a,b\ge1}{1\over ab\max(a,b)}
+ \le 2X\sum_{a\ge1}{1+\log a\over a^2}.
+\]
+Multiplicity of either sign costs at most four. Otherwise
+$|jk|\ge L^2$ and the diagonal contributes $L$. For off-diagonal
+pairs $h\mid j-k$ so $h<L$ and $h^2\le\sum_{d\mid j,k;\,d<L}d^2$.
+For each $d<L$ there are at most $(L/d+1)^2$ divisible pairs;
+the off-diagonal cost is at most $4L$. Thus the norm of the error sum
+over $J$ in $L^2(da)$ is at most $C\sqrt L\max_{j\in J}|d_j|$.
+
+Set $L=\lceil\lambda\rceil$, and partition $\mathbb Z$ into blocks
+beginning at $\lfloor\lambda t\rfloor+\ell L$.
+Schwartz decay of $g'$ and $1\le L/\lambda\le2$ give
+$\max_{j\in J_\ell}|d_j|\le C_g\lambda^{-2}(1+|\ell|)^{-2}$.
+Minkowski's inequality over $\ell$ and squaring prove the result;
+Tonelli gives the finite-window restatement.
+\end{proof}
+The common-phase correlation and the unshifted gcd sum are already
+in \cite[Lemmas~4.1--4.2]{glv}. There Theorem~4.1 fixes an initial
+state and integrates over an unknown constant input, obtaining
+MSE at most $(40/3)N^{-3}$ for a particular triangular decoder
+using $N=2M$ samples. Arbitrary cumulative phases, bounds on
+\emph{translated} windows, and a known feasible offset rather than
+a random unknown payload are what the present extension requires.
+There is no claim on $\mathbb E_A\sup_t$, on each fixed offset,
+or on a reset with unavailable negative samples. Abrupt truncation
+can introduce boundary taps not covered by the bilateral estimate.
+
+\paragraph{Engineering antecedents.}
+Deliberately shifting DC and subtracting a known shift is not a new
+architecture: \cite{offsetpatent} describes both insertion and
+digital compensation. Claim~18 of \cite{adcpatent} uses an ADC
+offset and high-pass removal; this is not equivalent to retaining a
+true signal DC component while subtracting only a known added DC.
+Filtered error-feedback design for a prescribed noise spectrum was
+already studied by Gerzon and Craven~\cite{gerzon}. Chou and Gray's
+dithered spectra~\cite{chougray} and Galton's asymptotic statistics
+with an independent random component~\cite{galton} are genuine
+comparators, not examples of a general independent-white-error law.
+A single startup scalar of specified support is neither fresh dither
+nor a change of the noise-transfer filter. Any swing, seed-count or
+MSE comparison here is restricted to the stated encoder, decoder,
+admissible payload class and placement/correlation of the dither.
+

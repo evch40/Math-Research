@@ -1,0 +1,62 @@
+\documentclass[11pt,journal,onecolumn]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfmapfile
+  \pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+ps2pk35.map}\pdfmapfile{+symbols.map}\pdfmapfile{+euler.map}
+\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\allowdisplaybreaks
+\title{Critical Values and Static Offset Control in First-Order Sigma--Delta Quantization}
+\author{Evyavan Choudhary\\Georgia Institute of Technology, Atlanta, Georgia 30332, USA}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An ideal first-order one-bit sigma--delta modulator can have markedly different reconstruction errors for waveforms differing only in their constant offset. We determine the lower limiting logarithmic decay exponent of the long-time mean-square error for nonconstant periodic trigonometric inputs with irrational normalized mean, an integer number of samples per period and a guard band. It depends on the orders of the stationary points and the rational approximation of the corresponding input values. Almost every fixed offset yields exponent three, whereas for a sinusoid the offsets with a slower subsequence form a set of Hausdorff dimension one third, including under full passband occupancy. These are fixed-waveform statements, not ensemble predictions. For arbitrary admissible deterministic sample sequences we obtain a separate pointwise guarantee for bilateral steady-state reconstruction by drawing one known offset at startup and subtracting it at reconstruction. With a second, finite startup phase seed we characterize the worst-input tradeoff between allowed offset swing, code count and squared error. In a joint limit of decreasing swing and increasing sampling density, a once-drawn offset improves on the worst-input order for independent subtractive input dither applied at every sample, with matched uniform reset; this is a joint-limit statement, not a strict ordering at every fixed swing. Certified bitstream simulations, independent reconstructions and finite-register logic tests distinguish the ideal guarantees from finite-record and calibration effects.
+\end{abstract}
+\begin{IEEEkeywords}
+Quantization, oversampling, stationary phase, dither, Diophantine approximation.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Sampling a smooth signal more frequently reduces the error of first-order sigma--delta quantization, but the reduction need not be captured by a white-noise model. A small change in signal bias can move a slowly decaying state harmonic into or out of the reconstruction band. A change in the observation length, without a change in the signal, can also change the observed error if the feedback state takes many signal periods to explore its orbit. A quantitative description must specify the input, the observable and the order of limits.
+
+The starting manuscript~\cite{baseline} exhibited rational-valued flat extrema giving noncubic rates and distinguished per-input error from averaging over a range of offsets. Those examples and the challenge to the published periodic near-cubic bound~\cite{ct} are not new claims of the present extension. Our problem is to predict the exponent for an input not already in that family, and to compare static and independently renewed offsets under a common headroom constraint. Earlier spectral formulas for sinusoidal and dithered inputs~\cite{graytone,chougray} and deterministic modulation sidebands in continuous-time loop models~\cite{medina2024} should be distinguished from a critical-level asymptotic for this discrete loop. Arithmetic bounds for constant inputs~\cite{gt} are a separate and closer mathematical antecedent. The static finite-window argument also extends a correlation estimate for a constant signal~\cite{glv}, rather than introducing static offset injection or quantizer spectral analysis.
+
+We consider two different experiments. In the first, fix the entire input and reset, take the long-time limit at a fixed sampling rate, then increase the rate at synchronized sample counts. In the second, fix an arbitrary deterministic input and a time of observation, and average over the known offset chosen at startup. The static continuous-law bound permits a fixed reset; the sharp finite-code guarantee additionally budgets a random startup phase. A deterministic guarantee for almost every single offset in the first experiment is not an expectation in the second. Conversely a pointwise-in-time expectation in the second experiment does not guarantee the performance of one specified seed.
+
+For a nonconstant trigonometric polynomial of degree $L$ in normalized period coordinates, let $p_c$ be the order of contact at a stationary point $c$ and let $T_c$ be the approximation exponent of its value: $\|m x(c)\|$ is smaller than $m^{-t}$ infinitely often for $t<T_c$, where $\|\cdot\|$ denotes distance to the nearest integer. Rational values are assigned infinite type. With $d_c=p_c+1$, the slow decay exponent is
+\[
+ 2+\min\!\left(1,\min_c\frac{2(T_c+d_c)}{d_c T_c+1}\right).
+\]
+This classification is proved when the physical signal occupies at most half of the unit-gain passband in the frequency normalization below and its mean is irrational. The extra bandwidth permits separation of simultaneous near-stationary aliases; it is not required for the universal cubic lower bound. An extremum with irrational value can still dominate an exceptional subsequence. A single-tone input typically has cubic logarithmic slope, but neither this fact nor the displayed formula asserts a uniform cubic constant.
+
+All time-local statements refer to a steady bilateral filter, or to a guarded measurement with separately bounded edge error. For the second experiment, the relevant parameters are the sampling density $\lambda$, permitted normalized bias span $w$, and number $K$ of available static codes. With a suitable reset the best worst-input risk, within this architecture, is of order
+\[
+ \lambda^{-2}\max\{K^{-1},(1+\lambda w)^{-1}\}.
+\]
+A matching converse uses a constant payload selected separately at each sampling density. It is not a single fixed waveform with a bad asymptote. An independent per-sample input-dither comparison uses the same headroom, true target, decoder and calibration assumption. None of the results asserts that a static offset improves every waveform; the numerical comparison includes a multitone input for which it does not.
+
+\input{model}
+\input{classification}
+\input{full-band-dimension}
+\input{prior-and-continuous}
+\input{engineering}
+\input{observation}
+\input{experiments}
+\input{discussion}
+
+\section*{Acknowledgment}
+OpenAI ChatGPT (GPT-6.2 Astra, Ultra reasoning configuration) was used to draft every section. Its assistance included the mathematical formulations and proofs in the periodic, classification, finite-code and finite-observation sections, the literature crosswalk, and the code, simulations, figures and verification checks for the numerical section. The original project also acknowledged ChatGPT assistance. This draft is prepared for the named author's review; it does not represent that the author personally performed or verified the computations. No physical measurements are reported.
+
+\begin{thebibliography}{99}
+\input{bibliography}
+\input{dimension-bibliography}
+\end{thebibliography}
+\end{document}

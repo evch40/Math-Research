@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\pdfmapfile{+symbols.map}\fi
+\title{Fixed observation windows in deterministic first-order\\sigma--delta modulation}
+\author{Evyavan Choudhary\\Georgia Institute of Technology, Atlanta, Georgia 30332, USA}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+A fixed window can exhibit subcubic mean-square reconstruction error even when the first-order modulator starts from a prescribed zero state. For a nonconstant trigonometric waveform with a flat minimum of order $d-1\ge4$, we prove a lower bound of order $\lambda^{-2-2/d}$ on a positive-density subsequence of synchronized sampling rates. This contradicts the finite-window rate asserted in Chen and Tellambura's Theorem~1 for its specified expanding reconstruction kernel. We separately give a compact-window limit formula for each fixed admissible kernel; it exhibits cancellation and reinforcement as the sampling rate changes. Neither conclusion interchanges the large-window and high-rate limits.
+\end{abstract}
+\section{Fixed input, reset and window}
+Chen and Tellambura~\cite[Thm.~1, pp.~IV-466--467]{ct} consider inputs with angular frequencies in $[-\pi,\pi]$, floor quantization with output levels $1,2$, and the bilateral cumulative sum initialized at zero. Their finite-window bound allows both the constant and onset of its asymptotic rate to depend on the window. The following construction keeps that window fixed.
+Write \(e(t)=\exp(2\pi i t)\), and normalize phase to \(\mathbb T=\mathbb R/\mathbb Z\). Let \(r\ge2,\ d=2r+1,\ P\ge4r\) an integer and choose irrational \(\eta>0\) sufficiently small that \(x(s)=1/2+\eta(1-\cos 2\pi s)^r\) lies strictly inside \((0,1)\). Chen and Tellambura's physical input is \(X(t)=1+x(t/P)\), so values lie in \([1,2]\), with the correct angular bandlimit. Observe integer \(\lambda\to\infty,\ N=P\lambda,\ \mu=\int_0^1x=1/2+\eta 2^{-r}{2r\choose r}\) irrational. Put \(S_0=0,\ S_j-S_{j-1}=x(j/N)\) for all integers. Chen and Tellambura's initialized unsigned state is exactly \(v_j=\{S_j\}\) even though its input is \(1+x\), since the accumulated integer cancels under the fractional part. Its unscaled sample error is \(v_j-v_{j-1}\); there is \textbf{no factor 2} for the error used throughout this note.
+
+Let \(\phi\) be any fixed Schwartz reconstruction kernel with \(\widehat\phi=1\) on \([-1/2,1/2]\) and $\operatorname{supp}\widehat\phi\subset[-1,1]$ (frequency in cycles per unit time). Consider exactly their expanding family \(g_\lambda(t)=\Omega_\lambda\phi(\Omega_\lambda t)\), \(\Omega_\lambda=\lambda^{\epsilon/8}\), with \(0<\epsilon<1-2/d\). For sufficiently large \(\lambda\) this is admissible. Define \(E_\lambda(t)=\lambda^{-1}\sum_j(v_j-v_{j-1})g_\lambda(t-j/\lambda)\), the reconstruction error in their normalization by their sampling identity. For \textbf{each fixed} \(T>P\) we claim that for a positive-density subsequence of integer \(\lambda\), \[
+ \frac1{2T}\int_{-T}^{T}|E_\lambda(t)|^2dt \ \ge c_{x,\phi,T}\lambda^{-2-2/d}.
+\] Thus their finite-window \(O_{x,T,\epsilon}(\lambda^{-3+\epsilon})\) conclusion cannot hold for this family under its stated assumptions. This does not assert the same for every arbitrary admissible rate-dependent multiplier. The input, test, reset, observation center, window and \(\epsilon\) are all fixed independently of the subsequence.
+
+\section{Trace near the second recurrence of the flat point}\label{trace-near-the-second-recurrence-of-the-flat-point}
+
+Take a sufficiently narrow open arc \((-b,b)\subset(-1/2,1/2)\) about 0. Let \(W\) be real \(C_c^\infty(-b,b)\). Let \(B(u)=\{u\}-1/2\) including the half-open tie convention. With \(\gamma=\eta(2\pi^2)^r/d>0\) set \(C_d=2\Gamma(1/d)\cos(\pi/(2d))/(d(2\pi\gamma)^{1/d})\). We show, uniformly in all \(z\in\mathbb T\), \[
+ \begin{aligned}N^{1/d}\frac1N\sum_{j\in\mathbb Z}W(j/N)B(z+S_j)
+   &= W(0)\,\mathcal F(z)+o(1),\\
+ \mathcal F(z)&=-C_d\!\!\sum_{m\in2\mathbb Z\setminus\{0\}}
+        \frac{e(mz)}{2\pi i\,m |m|^{1/d}} .\end{aligned}\tag{F1}
+\] The series is uniformly absolutely convergent, continuous, real and not identically zero: its \(m=2\) Fourier coefficient is nonzero. In particular the proof is insensitive to the signs of all the other harmonics. An explicit good phase is \(z=1/8\), where the positive-frequency sine series alternates over odd indices and has a nonzero sum.
+
+Define \(A_{m,N}(W)=N^{-1}\sum_jW(j/N)e(mS_j)\). For each fixed \(m\ne0\), \[
+ N^{1/d}A_{m,N}(W)\longrightarrow
+ \begin{cases} C_d |m|^{-1/d}W(0), &m\ \mathrm{even},\\
+ 0,&m\ \mathrm{odd}.\end{cases}                                                 \tag{F2}
+\] Indeed the compact support meets only the critical point at zero. For each fixed \(m\), other solutions \(mx(s)\in\mathbb Z\) in the support are transversal and cost \(O_m(N^{-1/2})\) by a first-difference strip of width \(N^{-1/2}\). Away from all these sites the increments are uniformly separated from integers and piecewise monotone, costing \(O_m(N^{-1})\) by summation by parts. A weight costs at most its fixed supremum plus variation by partial summation. At zero the even harmonics have an integer increment \(m/2\). On \(|j|\le M N^{1-1/d}\), \(mS_j-(m/2)j=m\gamma(j/N^{1-1/d})^d+o_{m,M}(1)\) by the Taylor expansion of \(x\) and signed power summation. The normalized local Riemann sum tends to the truncated oscillatory integral times \(W(0)\). Its complementary half-neighborhood tails after division by \(N^{1-1/d}\) are \(O_m(M^{1-d})\), since their monotone increment distances exceed \(c_m M^{d-1}/N^{1-1/d}\). Let \(M\to\infty\); the integral of the odd-degree phase is the real constant in (F2). For odd \(m\), zero is nonresonant.
+
+The uniform bound for \(1\le m\le N\), also for the weight \(|W|\), is \[
+ |A_{\pm m,N}(W)|\le C_W\{\sqrt{m/N}+(mN)^{-1/d}\}.                            \tag{F3}
+\] Here is a proof independent of the nonsynchronized cutoff from the global formula. The local branch coordinate \(y=mx(s)\) has inverse density at most \(C m^{-1/p}|y-w|^{-a}\), \(p=d-1,\ a=1-1/p,\ w=m/2\). Split near each side of zero into integer-centered cells of width one. In a cell indexed by \(k\) with \(h=|k-w|\ge1/4\), discard \(|y-k|\le\sigma=cN^{-1/2}m^{1/(2p)}h^{a/2}\le\min(1/8,h/2)\) (for \(m\le c'N\); otherwise the claimed estimate is trivial). This costs \(C m^{-1/p}h^{-a}\sigma+C/N\). The two remaining monotone runs cost \(C/(N\sigma)\) by the first-difference bound. On a run of monotone increments $\delta_j\in[k+\sigma,k+1-\sigma]$, telescope the forward differences of the exponential after division by $e(\delta_j)-1$; its reciprocal has endpoint magnitudes and variation $O(1/\sigma)$, controlling the sum before division by $N$. Summing over \(O(m)\) levels costs \(C\sqrt{m/N}\), since \(\sum_{h\ge1/4,\ h\lesssim m}h^{-a/2}\lesssim m^{1-a/2}\). There is at most one cell \(h<1/4\). Discard a central strip of half-width \(\sigma_0=c m^{1/d}N^{-(d-1)/d}\): its inverse length is \(O((\sigma_0/m)^{1/p})\), tails cost \(C/(N\sigma_0)\), giving \(C(mN)^{-1/d}\). Endpoint rounding costs \(O(m/N)\). All estimates hold unchanged for any partial branch or subinterval, so a weight of bounded total variation multiplies the bound by its supremum plus total variation. This proves (F3), including nonsmoothness of \(|W|\) at zeros of \(W\).
+
+\section{Uniform sawtooth truncation with the correct tie behavior}\label{uniform-sawtooth-truncation-with-the-correct-tie-behavior}
+
+For integer \(M\ge2\) let \(F_M(u)=M^{-1}|\sum_{j=0}^{M-1}e(ju)|^2\) be the Fejér kernel and let \(J_M=F_M^2/\int_0^1 F_M^2\). Then \(J_M\ge0\) has mass one, degree \(2M-2\), and \[
+ J_M(u)\lesssim M(1+M\|u\|_\mathbb T)^{-4}.
+\] Indeed \(F_M(u)\lesssim M(1+M\|u\|)^{-2}\) by the geometric sum, and \(\int F_M^2\asymp M\) by Fourier Parseval. Put \(B_M=B*J_M\). The pointwise difference including the discontinuity satisfies \[
+ |B-B_M|(u)\lesssim M^{-1}+(1+M\|u\|)^{-3}
+ \lesssim M^{-1}\big[1+F_M(u)+F_M(u+1/(2M))\big].                             \tag{F4}
+\] For the first bound, the sawtooth is linear and Lipschitz when a displacement is shorter than its distance to the jump. Convolution of the corresponding local bound costs the first absolute moment \(O(M^{-1})\); displacements longer than \(\|u\|\) have mass \(O((1+M\|u\|)^{-3})\). This remains true at the tie. For the second inequality, \(\sin^2(\pi Mu)+\sin^2(\pi M(u+1/(2M)))=1\), and both sine denominators in the Fejér formula are \(\le C(\|u\|+1/M)\) in absolute value. Thus \(F_M(u)+F_M(u+1/(2M))\gtrsim M/(1+M\|u\|)^2\), by continuity also where the formula has a removable zero.
+
+Every Fourier coefficient of \(F_M\) has modulus at most one. Applying (F3) with \(|W|\) to the majorant in (F4) shows that replacing \(B\) by \(B_M\) in its weighted normalized average costs, uniformly in \(z\), \[
+ O_W\big(M^{-1}+\sqrt{M/N}+N^{-1/d}M^{-1/d}\big).
+\] The coefficient of \(B_M\) at nonzero \(m\) is \(-\widehat J_M(m)/(2\pi i m)\); its zero coefficient vanishes, \(|\widehat J_M|\le1\), and \(\widehat J_M(m)\to1\) for each fixed \(m\) by the approximate identity bound. Thus the weighted Fourier terms \(K<|m|\le2M-2\) of \(B_M\) cost \[
+ O_W\big(\sqrt{M/N}+N^{-1/d}K^{-1/d}\big).
+\] Choose \(M=\lfloor N^\rho\rfloor\) for \(1/d<\rho<1-2/d\); this is possible precisely when \(d>3\). Scale by \(N^{1/d}\), pass to the limit for fixed \(|m|\le K\) using (F2), and let \(K\to\infty\). This proves (F1), without interchanging a conditional sawtooth expansion with the varying-grid empirical average.
+
+\section{3. Transfer to Chen and Tellambura's actual reconstruction and time window}\label{transfer-to-chen-and-tellamburas-actual-reconstruction-and-time-window}
+
+Choose a real \(\psi\in C_c^\infty(-T,T)\) supported in \(t=P+P(-b,b)\), with \(\psi'(P)\ne0\), possible for any fixed \(T>P\) by shrinking the support inside the interval. Let \(K_\lambda(t)=\int \psi(u) g_\lambda(u-t)\,du\). For all \(A\), \(\| (K_\lambda-\psi)'\|_{L^1}=O_{A,\phi,\psi}(\Omega_\lambda^{-A})\). To see this, the Fourier transform of the difference is \(\widehat\psi(\nu)[\widehat\phi(-\nu/\Omega_\lambda)-1]\), zero for \(|\nu|\le\Omega_\lambda/2\). Up to two derivatives of \((2\pi i\nu)\widehat\psi(\nu)[\widehat\phi(-\nu/\Omega_\lambda)-1]\) have \(L^1_\nu\) norms \(O_A(\Omega_\lambda^{-A})\), by Schwartz decay and smooth boundedness of the multiplier/derivatives. Fourier inversion and two integrations by parts give the claimed \(L^1_t\) bound.
+
+By absolute convergence followed by summation by parts, \[
+ \int \psi E_\lambda=\lambda^{-1}\sum_n B(S_n)
+       [K_\lambda(n/\lambda)-K_\lambda((n+1)/\lambda)] .
+\] Replacing \(K_\lambda\) by \(\psi\) costs \(O_A(\lambda^{-1}\Omega_\lambda^{-A})\), since the integrated derivative over the disjoint grid intervals controls the total variation sum. Taylor expansion costs \(O(\lambda^{-2})\) after the external factor: there are \(O_\psi(\lambda)\) possibly nonzero terms, each with a second-order remainder \(O_\psi(\lambda^{-2})\) before that factor. Let \(W(s)=\psi'(P+Ps)\). Discrete periodicity gives \(S_{N+j}=N\mu+S_j\) exactly. Consequently (F1) gives \[
+ \int\psi E_\lambda
+ =-\frac{N^{1-1/d}}{\lambda^2}W(0)\mathcal F(N\mu)
+   +o(\lambda^{-1-1/d}).
+\] Here \(A\) is chosen sufficiently large for the fixed \(\epsilon\); there is no uniform claim as \(\epsilon\downarrow0\). Since \(N=P\lambda\) and \(P\mu\) is irrational, the phases \(N\mu\) visit an open arc on which \(|\mathcal F|\) is bounded away from zero on a positive-density set of integral \(\lambda\). More precisely, choose a closed subarc with nonempty interior and boundary of zero Haar measure. Cauchy--Schwarz against the fixed \(\psi\) gives the asserted lower bound on \([-T,T]\). A \(T\)-dependent constant does not repair an exponent disagreement along an unbounded subsequence at that \textbf{same} \(T\).
+
+\textbf{Where the new phase comes from.} At the initialization-centered flat point \(t=0\) one has \(z=0\) and \(\mathcal F(0)=0\); pretending the harmonic phases add there gives the wrong proof. A single fixed window containing \(t=P\) instead sees \(z=N\mu\), and synchronized oversampling itself supplies an infinite sequence of good phases. There is no initial-state average, random reset, growing time window, or selection of a new test for each \(\lambda\).
+
+\section{Fixed multiplier: a finite-record phase law, including cancellation}\label{fixed-multiplier-a-finite-record-phase-law-including-cancellation}
+
+Fix any real Schwartz \(g\) with compactly supported transform and unit passband; keep it independent of \(\lambda\). This section makes no uniform inference over all varying filters. In the same unsigned normalization define the actual residual \(E_{\lambda,g}=\lambda^{-1}\sum_n(v_n-v_{n-1})g(t-n/\lambda)\). Given any compact real interval \(I\) of positive length, put \[
+ \mathcal L(t,\theta)=P^2\sum_{k\in\mathbb Z}g'(t-kP)\mathcal F(k\theta),\qquad
+ \mathcal H_I(\theta)=|I|^{-1}\int_I|\mathcal L(t,\theta)|^2dt .
+\] Then, along all synchronized integral \(\lambda\) with \(N=P\lambda\), \[
+ \begin{gathered}\sup_{t\in I}\left|N^{1+1/d}E_{\lambda,g}(t)-\mathcal L(t,N\mu)\right|\to0,\\
+ \frac{N^{2+2/d}}{|I|}\int_I|E_{\lambda,g}(t)|^2dt=\mathcal H_I(N\mu)+o(1).\end{gathered}
+\] The normalized fixed-window energy thus has liminf zero and strictly positive limsup (indeed limit set the compact interval \(\mathcal H_I(\mathbb T)\)); the empirical law is \((\mathcal H_I)_\#\) uniform circle measure. This contrasts with the uniform-in-rate lower bound on the infinite-time energy for the same waveform. It does not contradict time-averaged convergence at any individually fixed rate.
+
+Proof: cut each unit cell at the same regular point, say use \(k+[-1/4,3/4)\). The proof of (F1) applies on the entire block, uniformly in its phase. Its other critical point \(k+1/2\) has order two for \(x-x(k+1/2)\), independent of \(r\). Its additional unconditional contribution to (F3) is \(C(mN)^{-1/3}\le C(mN)^{-1/d}\); every other noncritical arc is \(O(\sqrt{m/N})\). In (F2) this other point contributes \(o(N^{-1/d})\) for fixed \(m\) since \(d>3\). Endpoints of the regular cut incur at most boundedly many samples or first-difference terms, and the proof on grid subintervals never requires the weight to be continuous across the cut. The proof also gives uniformly for the scaled whole-block state trace a bound \(C(\|W\|_\infty+\operatorname{Var}(W))\) for all large \(N\): use (F4) and the full \(\sum_{1\le m\le2M}m^{-1}\) weighted (F3) bound, whose exceptional term sums absolutely. Therefore for any Schwartz \(W\) the summable restrictions to the translated unit cells give \[
+ N^{1/d}N^{-1}\sum_{n\in\mathbb Z}W(n/N)B(S_n)
+    =\sum_{k\in\mathbb Z} W(k)\mathcal F(kN\mu)+o(1).
+\] Precisely, first discard the large-\(|k|\) tails by the uniform block bound and summability of block supremum-plus-variation, then apply (F1) for the finitely many remaining fixed weights. This convergence is uniform over compact families of Schwartz functions; use the same block bound and a finite net in the norm equal to the sum of the block supremum-plus-variations. In particular it applies uniformly to \(W_t(s)=g'(t-Ps)\), \(t\in I\). Discrete summation by parts followed by Taylor expansion gives \(E_{\lambda,g}(t)=\lambda^{-2}\sum_n B(S_n)g'(t-n/\lambda)+O_{g,I}(\lambda^{-2})\), since the absolute sum of cell Taylor remainders is \(O(\lambda^{-1})\) before the external factor (or integrate \(|g''|\) over disjoint cells). As \(N/\lambda=P\), these facts establish the trace and energy limits.
+
+To prove nondegeneracy, the series for \(\mathcal L\) is uniformly convergent on compact \(t\)-intervals. Its Fourier coefficient in \(\theta\) at index two equals \(P^2\widehat{\mathcal F}(2)[g'(t-P)-g'(t+P)]\). Indeed \(\mathcal F\) is odd and supported in nonzero even Fourier indices; only \(k=\pm1\) can contribute to the second harmonic. The bracket does not vanish identically on any real interval: \(g'\) is entire by compact Fourier support; otherwise it would be \(2P\)-periodic and decaying, hence zero, impossible for this passband. It follows by continuity that \(\mathcal H_I>0\) somewhere. At \(\theta=0\), all terms vanish because \(\mathcal F(0)=0\). Irrational rotation of \(P\mu\) now gives all the claimed limit-set and empirical statements. In particular this also refutes an all-rates near-cubic finite-window bound with any single such fixed filter under the specified fixed initialization.
+
+\paragraph{Acknowledgment.} OpenAI ChatGPT assisted in the derivation, independent mathematical review and preparation of this research draft. No physical measurements are reported.
+\begin{thebibliography}{1}
+\bibitem{ct} W.~Chen and C.~Tellambura, Time average MSE analysis for the first order sigma-delta modulator with the inputs of bandlimited signals, \emph{Proc. IEEE ICASSP}, vol.~IV, pp.~465--468, 2005, \href{https://doi.org/10.1109/ICASSP.2005.1416046}{doi:10.1109/ICASSP.2005.1416046}.
+\end{thebibliography}
+\end{document}

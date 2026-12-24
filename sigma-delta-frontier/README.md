@@ -26,3 +26,9 @@ These are research notes with mathematical checks; they do not constitute an ind
 ## Experiments, code and independent checks
 
 [Reproduction and prerequisites](repro/README.md) cover certified feedback-bit decisions, finite records, independent spectral and lag reconstructions, state/clock sensitivity, nonidealities, matched dither controls, and uncalibrated behavioral circuit and digital logic models. [Verification](verification/README.md) gives an independent implementation and its recorded results. The [finite-offset swing--storage proof](repro/static_seed_tradeoff.md) and [matched static versus iid comparison](iid-comparison.md) state different performance claims from the fixed-input theorem. Raw data here are numerical inputs and **simulation outputs**, not silicon measurements.
+
+## Fixed-window addendum
+
+[Fixed observation windows (PDF)](supplement/fixed-window.pdf) · [LaTeX source](supplement/fixed-window.tex) · [scalar projection check](supplement/fixed_window_numeric.py) · [recorded output](supplement/fixed_window_projection.csv). This separate result concerns the finite observation interval in Chen and Tellambura’s Theorem 1, not a change in the order of limits in the main manuscript. For a single smooth input with a sufficiently flat minimum and zero initial state, a fixed window longer than one input period has subcubic mean-square error along a positive-density sequence of sampling rates for the expanding filter family used in their proof. For any one fixed admissible filter, a separate trace formula gives vanishing normalized liminf and positive normalized limsup on any nonempty fixed interval. The numerical script checks a *scalar state projection*, not converter MSE or physical performance.
+
+[Independent build receipt for the main manuscript](verification/BUILD-VERIFICATION.md).

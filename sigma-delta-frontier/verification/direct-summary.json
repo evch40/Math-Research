@@ -1,0 +1,9 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "mpmath": "1.3.0",
+  "rows": 208,
+  "bit_digest_matches": 208,
+  "max_rel_repro": 8.962581696341385e-14,
+  "max_rel_quadrature": 0.0014979295048222195
+}

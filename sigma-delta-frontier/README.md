@@ -18,3 +18,7 @@ This research note is a working technical result, not a submitted manuscript or 
 * [One static bias](one-static-bias.md): a time-local guarantee for a bounded-density ensemble, with arbitrary fixed reset and no per-sample dither. This result has different quantifiers from the deterministic bounds.
 
 These are research notes with mathematical checks; they do not constitute an independent external peer review or a complete converter validation.
+
+## Experiments, code and independent checks
+
+[Reproduction and prerequisites](repro/README.md) cover certified feedback-bit decisions, finite records, independent spectral and lag reconstructions, state/clock sensitivity, nonidealities, matched dither controls, and uncalibrated behavioral circuit and digital logic models. [Verification](verification/README.md) gives an independent implementation and its recorded results. The [finite-offset swing--storage proof](repro/static_seed_tradeoff.md) and [matched static versus iid comparison](iid-comparison.md) state different performance claims from the fixed-input theorem. Raw measurements in this directory are numerical inputs and **simulation outputs**, not silicon measurements.

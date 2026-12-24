@@ -1,0 +1,317 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog -formal static_frontend.v prove_step.v; prep -flatten -top prove_step; chformal -lower; sat -verify -prove-asserts' --
+
+1. Executing Verilog-2005 frontend: static_frontend.v
+Parsing formal Verilog input from `static_frontend.v' to AST representation.
+Generating RTLIL representation for module `\static_step'.
+Generating RTLIL representation for module `\static_frontend'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: prove_step.v
+Parsing formal Verilog input from `prove_step.v' to AST representation.
+Generating RTLIL representation for module `\prove_step'.
+Successfully finished Verilog frontend.
+
+3. Executing PREP pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \prove_step
+Used module:     \static_step
+Parameter 1 (\W) = 6
+
+3.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\static_step'.
+Parameter 1 (\W) = 6
+Generating RTLIL representation for module `$paramod\static_step\W=s32'00000000000000000000000000000110'.
+
+3.1.3. Analyzing design hierarchy..
+Top module:  \prove_step
+Used module:     $paramod\static_step\W=s32'00000000000000000000000000000110
+
+3.1.4. Analyzing design hierarchy..
+Top module:  \prove_step
+Used module:     $paramod\static_step\W=s32'00000000000000000000000000000110
+Removing unused module `\static_frontend'.
+Removing unused module `\static_step'.
+Removed 2 unused modules.
+Module prove_step directly or indirectly contains formal properties -> setting "keep" attribute.
+Mapping positional arguments of cell prove_step.st ($paramod\static_step\W=s32'00000000000000000000000000000110).
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 1 assignment to connection.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\prove_step.$prove_step.v:8$proc$19'.
+     1/5: $prove_step.v:14$assert$44_EN
+     2/5: $prove_step.v:14$assert$42_EN
+     3/5: $prove_step.v:14$assert$40_EN
+     4/5: $prove_step.v:12$assert$34_EN
+     5/5: $prove_step.v:11$assert$29_EN
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\prove_step.$prove_step.v:8$proc$19'.
+Removing empty process `prove_step.$prove_step.v:8$proc$19'.
+Cleaned up 2 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\static_step\W=s32'00000000000000000000000000000110.
+<suppressed ~2 debug messages>
+Optimizing module prove_step.
+<suppressed ~5 debug messages>
+
+3.3. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\static_step\W=s32'00000000000000000000000000000110...
+Checking module prove_step...
+Found and reported 0 problems.
+
+3.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\static_step\W=s32'00000000000000000000000000000110.
+<suppressed ~1 debug messages>
+
+3.5. Executing FUTURE pass.
+
+3.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module prove_step.
+
+3.7. Executing CHECK pass (checking for obvious problems).
+Checking module prove_step...
+Found and reported 0 problems.
+
+3.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \prove_step..
+Removed 1 unused cells and 21 unused wires.
+<suppressed ~2 debug messages>
+
+3.9. Executing OPT pass (performing simple optimizations).
+
+3.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module prove_step.
+
+3.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\prove_step'.
+Computing hashes of 41 cells of `\prove_step'.
+Finding duplicate cells in `\prove_step'.
+Removed a total of 0 cells.
+
+3.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \prove_step..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+3.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \prove_step.
+Performed a total of 0 changes.
+
+3.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\prove_step'.
+Computing hashes of 41 cells of `\prove_step'.
+Finding duplicate cells in `\prove_step'.
+Computing hashes of 37 cells of `\prove_step'.
+Finding duplicate cells in `\prove_step'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+3.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \prove_step..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+3.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module prove_step.
+
+3.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \prove_step..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12 debug messages>
+
+3.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \prove_step.
+Performed a total of 0 changes.
+
+3.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\prove_step'.
+Computing hashes of 37 cells of `\prove_step'.
+Finding duplicate cells in `\prove_step'.
+Removed a total of 0 cells.
+
+3.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \prove_step..
+
+3.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module prove_step.
+
+3.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+3.10. Executing WREDUCE pass (reducing word size of cells).
+Converting cell prove_step.$prove_step.v:7$add$18 ($add) from unsigned to signed.
+Removed top 6 bits (of 13) from port A of cell prove_step.$prove_step.v:7$add$18 ($add).
+Removed top 6 bits (of 13) from port B of cell prove_step.$prove_step.v:7$add$18 ($add).
+Removed top 5 bits (of 13) from port Y of cell prove_step.$prove_step.v:7$add$18 ($add).
+Removed top 5 bits (of 13) from port A of cell prove_step.$prove_step.v:9$ge$21 ($ge).
+Removed top 31 bits (of 32) from port B of cell prove_step.$prove_step.v:9$ge$21 ($ge).
+Removed top 5 bits (of 13) from port A of cell prove_step.$prove_step.v:9$lt$22 ($lt).
+Removed top 24 bits (of 32) from port B of cell prove_step.$prove_step.v:9$lt$22 ($lt).
+Removed top 27 bits (of 32) from port B of cell prove_step.$prove_step.v:10$ge$25 ($ge).
+Removed top 26 bits (of 32) from port B of cell prove_step.$prove_step.v:10$le$27 ($le).
+Removed top 6 bits (of 13) from port A of cell prove_step.$prove_step.v:11$add$30 ($add).
+Removed top 5 bits (of 13) from port B of cell prove_step.$prove_step.v:11$add$30 ($add).
+Removed top 23 bits (of 32) from port Y of cell prove_step.$prove_step.v:11$add$30 ($add).
+Removed top 25 bits (of 32) from mux cell prove_step.$prove_step.v:11$ternary$31 ($mux).
+Removed top 6 bits (of 13) from port A of cell prove_step.$prove_step.v:11$add$32 ($add).
+Removed top 24 bits (of 32) from port B of cell prove_step.$prove_step.v:11$add$32 ($add).
+Converting cell prove_step.$prove_step.v:11$add$32 ($add) from signed to unsigned.
+Removed top 23 bits (of 32) from port Y of cell prove_step.$prove_step.v:11$add$32 ($add).
+Removed top 1 bits (of 7) from port A of cell prove_step.$prove_step.v:11$add$32 ($add).
+Removed top 1 bits (of 8) from port B of cell prove_step.$prove_step.v:11$add$32 ($add).
+Removed top 1 bits (of 9) from port Y of cell prove_step.$prove_step.v:11$add$32 ($add).
+Removed top 23 bits (of 32) from port A of cell prove_step.$prove_step.v:11$eq$33 ($eq).
+Removed top 23 bits (of 32) from port B of cell prove_step.$prove_step.v:11$eq$33 ($eq).
+Removed top 5 bits (of 13) from port A of cell prove_step.$prove_step.v:12$add$36 ($add).
+Removed top 24 bits (of 32) from port B of cell prove_step.$prove_step.v:12$add$36 ($add).
+Removed top 23 bits (of 32) from port Y of cell prove_step.$prove_step.v:12$add$36 ($add).
+Removed top 23 bits (of 32) from port A of cell prove_step.$prove_step.v:12$eq$38 ($eq).
+Removed top 24 bits (of 32) from port B of cell prove_step.$flatten\st.$static_frontend.v:21$sub$56 ($sub).
+Removed top 1 bits (of 7) from port A of cell prove_step.$flatten\st.$static_frontend.v:17$add$50 ($add).
+Removed top 1 bits (of 7) from port B of cell prove_step.$flatten\st.$static_frontend.v:17$add$50 ($add).
+Removed top 31 bits (of 32) from port B of cell prove_step.$flatten\st.$static_frontend.v:16$ge$47 ($ge).
+Converting cell prove_step.$flatten\st.$static_frontend.v:15$add$46 ($add) from unsigned to signed.
+Removed top 1 bits (of 8) from port A of cell prove_step.$flatten\st.$static_frontend.v:15$add$46 ($add).
+Removed top 1 bits (of 8) from port B of cell prove_step.$flatten\st.$static_frontend.v:15$add$46 ($add).
+Removed top 24 bits (of 32) from mux cell prove_step.$flatten\st.$static_frontend.v:21$ternary$57 ($mux).
+Removed top 24 bits (of 32) from port Y of cell prove_step.$flatten\st.$static_frontend.v:21$sub$56 ($sub).
+Removed top 24 bits (of 32) from port A of cell prove_step.$flatten\st.$static_frontend.v:21$sub$56 ($sub).
+Removed top 24 bits (of 32) from wire prove_step.$flatten\st.$static_frontend.v:21$sub$56_Y.
+Removed top 24 bits (of 32) from wire prove_step.$prove_step.v:11$add$32_Y.
+Removed top 25 bits (of 32) from wire prove_step.$prove_step.v:11$ternary$31_Y.
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \prove_step..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+3.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.13. Executing OPT pass (performing simple optimizations).
+
+3.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module prove_step.
+
+3.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\prove_step'.
+Computing hashes of 37 cells of `\prove_step'.
+Finding duplicate cells in `\prove_step'.
+Computing hashes of 36 cells of `\prove_step'.
+Finding duplicate cells in `\prove_step'.
+Computing hashes of 34 cells of `\prove_step'.
+Finding duplicate cells in `\prove_step'.
+Computing hashes of 33 cells of `\prove_step'.
+Finding duplicate cells in `\prove_step'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+3.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \prove_step..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+3.13.4. Finished fast OPT passes.
+
+3.14. Executing SORT pass.
+
+3.15. Printing statistics.
+
+=== prove_step ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       44 wires
+      385 wire bits
+       24 public wires
+      179 public wire bits
+        3 ports
+       19 port bits
+       33 cells
+        5   $add
+        6   $check
+        4   $eq
+        2   $ge
+        1   $le
+        4   $logic_and
+        2   $logic_not
+        1   $lt
+        6   $mux
+        1   $scopeinfo
+        1   $sub
+
+3.16. Executing CHECK pass (checking for obvious problems).
+Checking module prove_step...
+Found and reported 0 problems.
+
+4. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 45 cells to SAT database.
+Import proof for assert: $prove_step.v:11$eq$33_Y when $procmux$64_Y.
+Import proof for assert: $prove_step.v:12$eq$38_Y when $procmux$64_Y.
+Import proof for assert: $prove_step.v:14$eq$41_Y when $procmux$58_Y.
+Import proof for assert: $prove_step.v:14$logic_not$43_Y when $procmux$58_Y.
+Import proof for assert: $prove_step.v:14$eq$45_Y when $procmux$58_Y.
+Import proof for assert: $prove_step.v:9$eq$24_Y when 1'1.
+
+Solving problem with 1150 variables and 3183 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: d1b688612f, time: 0.05s, user: 0.06s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 17% 3x read_verilog (0 sec), 14% 1x sat (0 sec), ...

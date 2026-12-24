@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\title{Deterministic cycling of held offsets for constant inputs in first-order sigma--delta conversion}
+\author{Evyavan Choudhary\\Georgia Institute of Technology, Atlanta, Georgia 30332, USA}\date{}
+\begin{document}\maketitle
+A finite-state controller can replace a randomized bias for \emph{constant} unknown inputs without a random reset. In the ideal corrected linear reconstruction model, its error averaged over even one complete controller cycle has the same worst-input order as the optimal random static-offset construction. A growing-dwell variant reproduces the static ensemble mean exactly in the infinite-time limit. The finite-cycle result uses neither that limit nor equidistribution of the state.
+
+\paragraph{Model.} For normalized payload $x$, let $D_n$ be a known offset injected at the summing input, $q_n=\lfloor v_{n-1}+x+D_n\rfloor$, $v_n=\{v_{n-1}+x+D_n\}$. Require $0\le x+D_n\le1$ and $v_n\in[0,1)$, so $q_n\in\{0,1\}$. Correct the signed output by subtracting the actual $2D_n$ \emph{before} a fixed Schwartz interpolation filter $\lambda^{-1}g(t-n/\lambda)$. Relative to the unquantized filtered input the residual, up to sign, is
+\[
+ E(t)=\sum_n c_n(t)B(v_n),\quad B(z)=\{z\}-1/2,\quad
+ c_n(t)=\tfrac2\lambda[g(t-n/\lambda)-g(t-(n+1)/\lambda)].
+\]
+Take a bilateral run at density $\lambda\ge2$; every initial phase is allowed and the tie convention is as displayed. With compact frequency support and gain one near zero a constant is reconstructed exactly at all sufficiently large rates. No random variable is used unless explicitly introduced.
+
+\begin{theorem}\label{th:cycle}
+Let $L=\lceil\lambda\rceil$, let $J$ be a power of two, and take $K$ distinct offsets from a translated $1/J$ grid in an interval of length less than one. Periodically traverse any permutation of these $K$ offsets, holding each for $L$ successive samples. For every fixed admissible $x$, every initial state, and every real $a$,
+\begin{equation}\label{eq:cycle}
+ \frac{\lambda}{KL}\int_a^{a+KL/\lambda}|E(t)|^2dt
+ \le C_g\min\!\left\{\lambda^{-2},\;\frac JK\lambda^{-3}(1+\lambda/J)\right\}.
+\end{equation}
+With prescribed normalized swing $0\le w\le1/8$ and maximum code count $K_0\ge1$, take the least dyadic $J\ge L$, and $K=\min(K_0,1+\lfloor Jw\rfloor)$ consecutive centered codes. The right side is $O_g(\lambda^{-2}\max\{1/K_0,1/(1+\lambda w)\})$. The full period is at most $C\lambda\min(K_0,1+\lambda w)$ samples. The bound holds simultaneously for all constant payloads and all cycle windows, but does not bound their instantaneous peaks.
+\end{theorem}
+
+\begin{lemma}[Shifted grid and maximal rotation sums]\label{lem:grid}
+For integer $L\ge1$, write $F_L(c)=\sup_{z,\,0\le k\le L}|\sum_{n=0}^{k-1}B(z+nc)|$ and $\|y\|=\operatorname{dist}(y,\mathbb Z)$. For every real $x$ and dyadic $J\ge1$,
+\[
+ \frac1J\sum_{j=0}^{J-1}F_L(x+j/J)^2\le C(L+L^2/J).
+\]
+Up to absolute constants this is sharp in the worst translation: at $x=0$, each $0\le j/J\le1/(8L)$ gives $F_L(j/J)\ge 3L/8$ by taking $z=0$, $k=L$.
+\end{lemma}
+\begin{proof}
+Reduce $c$ modulo one. Use its ordinary continued-fraction convergents $p_i/q_i$, with the finite expansion for a rational and initial denominator one. Each block of $q_i$ terms has sum bounded by an absolute constant uniformly in its starting phase. Indeed, compare against the $q_i$-point grid of $p_i/q_i$: arguments move by at most $1/q_i$ since $|c-p_i/q_i|\le1/(q_i q_{i+1})$ before the terminal fraction. The total Lipschitz error off the saw jump is at most one, at most three points are within $1/q_i$ of the jump, and the comparison grid sum equals $B(q_i z)$ for its starting phase $z$. The terminal rational block is an exact grid; integer $c$ is included.
+
+Greedily decompose any $k\le L$ into denominator blocks, largest first. Multiplicity at $q_i$ is at most $L/q_i$ and, except for the terminal rational, at most $q_{i+1}/q_i\le1/(q_i\|q_ic\|)$. The last inequality follows from the convergent error bound and $\|q_ic\|\le |q_ic-p_i|$. Read $1/0=\infty$; retain only the larger index if denominator one is duplicated. Thus
+\[
+ F_L(c)\le C\sum_{i:q_i\le L} q_i^{-1}\min(L,\|q_ic\|^{-1}).
+\]
+For $Q=2^s$ there are at most a constant number of convergents per $Q\le q_i<2Q$ since $q_{i+2}\ge2q_i$. Cauchy--Schwarz within a bin bounds its squared contribution by a constant times the sum over all denominators $Q\le q<2Q$ of $q^{-2}\min(L,\|qc\|^{-1})^2$. For $c=x+j/J$ the points $qc$ are a translated $1/T$ grid, each repeated equally, with $T=J/\gcd(q,J)$. By comparing the two decreasing tails to an integral, its mean of $\min(L^2,\|\cdot\|^{-2})$ is $O(L+L^2/T)$, uniformly in the translation. The closest grid point costs at most $L^2/T$; the integral on the circle is $O(L)$.
+
+For dyadic $J$, $\sum_{Q\le q<2Q}\gcd(q,J)\le C Q\log(2Q)$: use $\gcd(q,J)\le\sum_{2^s\mid q}2^s$ and count multiples up to $2Q$. Hence the bin has squared norm in the uniform $j$ average at most $C[L+(L^2/J)\log(2Q)]/Q$. Minkowski over dyadic $Q\le L$ finishes since $\sum_{s\ge0}(1+s)^{1/2}2^{-s/2}<\infty$. This is a uniform discrete quadrature statement, not replacement of a discontinuous supremum by its Lebesgue integral.
+\end{proof}
+
+\paragraph{Why specify a dyadic denominator?} Uniformity over unrestricted grid lengths would be false. At $L=J$, $x=0$ the slope $j/J$ has some reduced denominator $q\mid J$. Its full $J$-block sum from phase zero is $-J/(2q)$, repeated at the $\varphi(q)$ fractions of that denominator. Consequently the squared average in Lemma~\ref{lem:grid} is at least $(J/4)\sum_{q\mid J}\varphi(q)/q^2$. For square-free $J$ that latter sum factors as $\prod_{p\mid J}(1+(p-1)/p^2)$ and grows unboundedly along primorials. This is not a necessity argument for a particular binary controller.
+
+\begin{proof}[Proof of Theorem~\ref{th:cycle}]
+Partition the state indices into blocks $\{jL+1,\ldots,(j+1)L\}$; in block $j$, the state has phase $z_j+n(x+D_j)$ in local integer coordinate $n$, and $z_j$ may be different for every block. At $t=(jL+u)/\lambda$, $0\le u<L$, consider the contribution from source block $j+\ell$. By summation by parts within that block it is at most
+\[
+ C_{g,H}\,\lambda^{-2}(1+|\ell|)^{-H}F_L(x+D_{j+\ell})
+\]
+in absolute value for any fixed $H>1$. Indeed the endpoint $|c|$ on that block is bounded by the displayed stencil factor using $g'$, and the sum of $|c_{n+1}-c_n|$ by the same factor using $g''$, the block length $L\le\lambda+1$ and Schwartz tails. The starting phase is absorbed in the supremum in $F_L$. For each $u$ the integers $j$ whose times lie in $[a,a+KL/\lambda)$ are precisely $K$ consecutive integers. For every $\ell$ their source offsets traverse the whole code book once. Lemma~\ref{lem:grid}, positivity and the full-grid extension give an upper bound $(J/K)C(L+L^2/J)$ on the mean of $F_L^2$ over these $j$. Take the $\ell^2$ norm in $j$ with probability normalization, then sum the norms over $\ell$ by Minkowski. Square and average $u$ over $[0,L)$. The alternative trivial bound is $|E(t)|\le\|g'\|_1/\lambda$. This proof uses no distributional assumption on the phases at block boundaries.
+\end{proof}
+
+\paragraph{One random held code, if desired.} The same maximal lemma proves the right side of \eqref{eq:cycle} for $\mathbb E_D\sup_{t\in\mathbb R}|E(t)|^2$ with one code uniform on the fixed book and held forever, relative to a constant admissible input. Indeed every source block has that same slope, so the pointwise envelope is $C_g\lambda^{-2} F_L(x+D)$, uniformly over time and phase. Even an offset-dependent reset is allowed. This is a DC-only result, not a maximal inequality for arbitrary time-dependent payloads.
+
+\paragraph{An exact ensemble-mean identity, with unbounded dwell.} Denote by $M_\lambda(c)$ the long-time error of a constant effective input $c$. At rational $c=p/q$ (reduced), writing $z=(s+\alpha)/q$, $s\in\mathbb Z$, $0\le\alpha<1$, gives the state $((s+np)\bmod q+\alpha)/q$. The constant contribution of $\alpha$ vanishes upon differencing, and changing $s$ only cyclically translates the word. Hence $M_\lambda(c)$ exists and is independent of the phase, including at ties. At irrational $c$, truncate the Schwartz stencil to a fixed finite set of lags about each output sample cell. The cell-integrated squared result is a bounded Riemann-integrable function of phase; orbit averages converge uniformly in initial phase to its integral (interval discrepancy for a fixed irrational rotation). Removing the truncation is uniform by decay, giving the same conclusion. At rational $c$ finite block averages also converge uniformly in phase, by boundedness, $q$-periodicity and equal full-period averages. Consequently if epoch $e=1,2,\ldots$ traverses all $K$ codes, holding each for $e$ samples, the resulting forward-time mean equals exactly $K^{-1}\sum_j M_\lambda(x+D_j)$, for every phase and $x$. To see this, first fix a stencil truncation radius $R$ in samples. At most $2R+2$ cells per block meet a switch or an edge; their fraction vanishes. In each long interior block the constant-slope averaging convergence is uniform in its incoming phase for the fixed list of $K$ slopes. The unfinished final epoch costs $O(Ke)$ out of $\Theta(Ke^2)$ elapsed samples. Remove $R$ last. Bounded arbitrary prehistory contributes zero to this time mean. No uniform settling time or finite-state implementation of this increasing-dwell schedule is implied.
+
+\paragraph{Precedents and limits.} Continued-fraction denominator blocks are a classical rotation-discrepancy method. G\"unt\"urk, ``Number theoretical error estimates in a quantization scheme for bandlimited signals,'' \emph{DIMACS Series}, vol.~64, 2004, pp.~81--94, Sec.~3, distinguishes supremum and averaging over real DC rotation numbers for a particular triangular decoder. G\"unt\"urk, Lagarias and Vaishampayan, ``On the robustness of single-loop sigma-delta modulation,'' \emph{IEEE Trans. Inform. Theory}, vol.~47, 2001, pp.~1735--1744, treat a uniform unknown input with triangular reconstruction. Periodic dither and DC-range design also have engineering precedents: M.~de Jong, G.~C.~M.~Meijer and A.~H.~M.~van Roermund, ``Dithering of first-order sigma-delta modulators,'' ESSCIRC 1994, pp.~92--95, used periodic pseudonoise at the input with a matched comb filter. No priority for periodic input offsets themselves is asserted. Here the shifted discrete-grid maximal inequality supplies an implementable cycle; the bound is uniform over the unknown DC, and the average is in physical time over one cycle, not a prior on DC. This does not assert priority for the discrepancy inequality. Known deterministic periodic offsets can be canceled by arbitrary varying inputs; no universal AC-input guarantee follows. No quantized integrator, uncorrected DAC mismatch, hard causal filter startup or analog nonideality is modeled. The controller requires only a finite integer counter and fixed code map, not a finite-state analog integrator.
+\paragraph{Acknowledgment.} OpenAI ChatGPT assisted throughout in the proof development and verification of this research draft.
+\end{document}

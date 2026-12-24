@@ -9,3 +9,12 @@ The independent variable in a rate statement is the sampling density, not record
 Base: [032eca7caad59467660a7a4d3441eebd9f495c14](https://github.com/evch40/Math-Research/commit/032eca7caad59467660a7a4d3441eebd9f495c14). Original Git tree: `periodic-sigma-delta`, `d2b94af6151688457f227a121a6bd18621a7627f`. The original files are `PeriodicSigmaDelta.tex` (blob `e39fc18ebcadc8087cdb9cf7e2fdf04b4c295a60`) and `PeriodicSigmaDelta.pdf` (blob `4343401cff7c3563043a9ea24fadff30937ce1f6`). The originals are unmodified.
 
 This research note is a working technical result, not a submitted manuscript or a claim of hardware validation. AI assistance was used for derivation, independent mathematical checking and preparation.
+
+## Proof notes
+
+* [Fixed-harmonic laws (PDF)](fixed-harmonic-laws.pdf) · [LaTeX source](fixed-harmonic-laws.tex): cubic lower bound, including at the passband edge; phase interference and the scaled limsup; exact generic logarithmic slope.
+* [Single-tone exponent](single-tone.md) and [guard-band classification](guard-band-classification.md): the slow logarithmic exponent for irrational-mean synchronized inputs. An irrational amplitude or mean does not by itself imply cubic decay.
+* [Reset averaging and resolution](reset-and-resolution.md): rational means, finite record discrepancy, and a sufficient deterministic bias precision. A bias-setting tolerance is not an accuracy specification for DC subtraction.
+* [One static bias](one-static-bias.md): a time-local guarantee for a bounded-density ensemble, with arbitrary fixed reset and no per-sample dither. This result has different quantifiers from the deterministic bounds.
+
+These are research notes with mathematical checks; they do not constitute an independent external peer review or a complete converter validation.

@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\pdfmapfile{+symbols.map}\fi
+\newtheorem{theorem}{Theorem}
+\newcommand{\e}{\mathrm e}
+\title{A local pulse limit for expanding reconstruction bandwidth}
+\author{Evyavan Choudhary\\Georgia Institute of Technology, Atlanta, Georgia 30332, USA}
+\date{}
+\begin{document}\maketitle
+This note refines the fixed-window estimates for the same examples by resolving the time scale of the reconstruction kernel. It does not assert a matching global upper bound over a fixed window.
+
+Let $r\ge1$, $p=2r$, $d=p+1$, and $P\ge4r$ an integer. In normalized coordinates set $x(s)=1/2+\eta(1-\cos(2\pi s))^r$ for fixed irrational $\eta>0$ sufficiently small for strict headroom. The physical input in the normalization of Chen and Tellambura~\cite{ct} is $X(t)=1+x(t/P)$, the reset is zero, and the sample errors are $\Delta v_n$ for $v_n=\{S_n\}$, $S_0=0$, $\Delta S_n=x(n/N)$, $N=P\lambda$. Write $\mu=\int_0^1 x$.
+Let $g_\lambda(t)=\Omega_\lambda\phi(\Omega_\lambda t)$, with fixed real Schwartz $\phi$, $\widehat\phi=1$ on $[-1/2,1/2]$ and $\operatorname{supp}\widehat\phi\subset[-1,1]$, measured in cycles per unit time. Suppose $\Omega_\lambda\to\infty$ and $\Omega_\lambda=o(N^{1/d})$ as $\lambda$ increases through the integers. In particular the reconstruction is eventually admissible. With $\e(z)=\exp(2\pi iz)$ and $\gamma=\eta(2\pi^2)^r/d$ define
+\[
+ C_d=\frac{2\Gamma(1/d)\cos(\pi/(2d))}{d(2\pi\gamma)^{1/d}},\qquad
+ F(z)=-C_d\!\!\sum_{m\in2\mathbb Z\setminus\{0\}}\frac{\e(mz)}{2\pi i m|m|^{1/d}} .
+\]
+\begin{theorem}
+For $E_\lambda(t)=\lambda^{-1}\sum_n\Delta v_n\, g_\lambda(t-n/\lambda)$ and every fixed $A_0<\infty$,
+\[
+ \sup_{|u|\le A_0}\left|
+ \frac{N^{1+1/d}}{\Omega_\lambda^2}E_\lambda(P+u/\Omega_\lambda)
+       -P^2\phi'(u)F(N\mu)\right|\longrightarrow0.
+\]
+In consequence,
+\[
+ \frac{N^{2+2/d}}{\Omega_\lambda^3}
+ \int_{P-A_0/\Omega_\lambda}^{P+A_0/\Omega_\lambda}|E_\lambda(t)|^2\,dt
+  =P^4 |F(N\mu)|^2 \int_{-A_0}^{A_0}|\phi'(u)|^2\,du+o(1).
+\]
+Choose $A_0>0$ with a positive last integral. For each fixed $T>P$, the mean-square error over $[-T,T]$ is at least $c\lambda^{-2-2/d}\Omega_\lambda^3$ on a positive-density subsequence. Thus for $d=3$ and the kernel choice $\Omega_\lambda=\lambda^{\epsilon/8}$ of~\cite{ct}, the lower bound is $c\lambda^{-8/3+3\epsilon/8}$ (for fixed $0<\epsilon<8/3$); it conflicts with their finite-window near-cubic estimate whenever $0<\epsilon<8/15$. These are asymptotics for a local pulse of the actual reconstruction, not an alternative decoder or a time average with growing observation length.
+\end{theorem}
+\begin{proof}
+We give the weighted-state estimates explicitly to account for changing probe width. Write $B(z)=\{z\}-1/2$ and $A_m(U)=N^{-1}\sum_j U(j/N)\e(mS_j)$. Treat weights on arbitrary subintervals as zero outside their support. Let $\lVert U\rVert_{\rm BV}=\sup|U|+\operatorname{Var}(U)$ on each considered block, including endpoint jumps as needed. On a half-neighborhood about zero and support radius $a\le a_0$, one has, for $1\le |m|\le 2N^{1/d}+2$,
+\begin{equation}\label{eq:loc}
+ |A_m(U)|\ \lesssim\ \lVert U\rVert_{\rm BV}\,[a^{d/2}\sqrt{|m|/N}+(|m|N)^{-1/d}].
+\end{equation}
+To verify this, take $m>0$ and set $y=m x(s)$, $w=m/2$, $\alpha=1-1/p$. On either side of zero the inverse length density is $\lesssim m^{-1/p}|y-w|^{-\alpha}$. The integer-centered unit cells which occur have $h=|k-w|\lesssim1+ma^p$. For $h\ge1/4$ split off the core of half-width $cN^{-1/2}m^{1/(2p)}h^{\alpha/2}$; it is at most $\min(h/2,1/8)$ for the displayed range of $m$ and small fixed $c$. Count core grid points by its inverse length plus $1/N$ and use the monotone first-difference bound on the two remaining runs, $O(1/(N\sigma))$ for an increment gap $\sigma$. Both principal terms together cost $\lesssim N^{-1/2}m^{-1/(2p)}h^{-\alpha/2}$. Summing those powers to $1+ma^p$ gives $O(N^{-1/2}m^{-1/(2p)}+a^{(p+1)/2}\sqrt{m/N})$. The first term is at most $(mN)^{-1/d}$ when $1\le m\le N$, because at the worst end $m=N$ the ratio is $N^{-(p-1)^2/[2p(p+1)]}$. The $(1+ma^p)/N$ endpoint cost is absorbed by the same two terms. For the at most one $h<1/4$ use the core width $c m^{1/d}N^{-p/d}$: the inverse length is $O((\sigma/m)^{1/p})$, and both it and the first-difference tail are $O((mN)^{-1/d})$. Subinterval versions followed by partial summation handle the weight. A one-sample shift when assigning increments to their grid cell costs only endpoints or replaces $a$ by $a+1/N$, without affecting the bound up to constants. This proves~\eqref{eq:loc} uniformly in $a$ and the weight. On a full period block the same proof gives~\eqref{eq:loc} with $a^{d/2}$ replaced by $1$: the other extremum has order two and costs at most $(mN)^{-1/3}\le (mN)^{-1/d}$ in its endpoint cell; regular monotone arcs cost $O(\sqrt{m/N})$.
+
+Set $M=\lfloor N^{1/d}\rfloor$. We recall the elementary sawtooth truncation used in the fixed-window analysis. For $H_M(t)=M^{-1}|\sum_{j=0}^{M-1}\e(jt)|^2$ and $J_M=H_M^2/\int H_M^2$, the polynomial $B_M=B*J_M$ has Fourier coefficients $-\widehat J_M(m)/(2\pi i m)$ for $0<|m|\le2M-2$, zero DC coefficient, $|\widehat J_M|\le1$, and $\widehat J_M(m)\to1$ at fixed $m$. Pointwise at all arguments, including ties,
+\[
+ |B-B_M|(z)\lesssim M^{-1}(1+H_M(z)+H_M(z+1/(2M))).
+\]
+Indeed $J_M(z)\lesssim M(1+M\|z\|)^{-4}$; its first absolute moment bounds the linear displacement on the same sawtooth branch, and its tail bounds the cost of any branch crossing. The shifted and unshifted Fej\'er numerators have squared sines summing to one, yielding the stated envelope. Thus on a single period, even for $d=3$, summing the full-block bound on $A_m$ gives
+\begin{equation}\label{eq:block}
+ N^{1/d}\left|N^{-1}\sum_{j\ {\rm in\ block}}U(j/N)B(z+S_j)\right|
+ \lesssim \lVert U\rVert_{\rm BV}
+\end{equation}
+uniformly in $z$, $N$ and the block index: the smoothing error before scaling is $O(\|U\|_{\rm BV}[M^{-1}+\sqrt{M/N}+N^{-1/d}M^{-1/d}])$, applying the harmonic bound with $|U|$. The polynomial costs $O(\|U\|_{\rm BV}[\sqrt{M/N}+N^{-1/d}])$ after summing $m^{-1}|A_m(U)|$. All costs are $O(N^{-1/d})$ times the BV norm since $d\ge3$. Translation of the block changes only phase on account of $S_{j+kN}=S_j+kN\mu$.
+
+Put $b=1/(P\Omega_\lambda)$, $U_{b,u}(s)=\phi'(u-s/b)$, and initially restrict it to $|s|\le A b$ for fixed $A>0$. Its supremum and total variation are uniformly bounded, independently of $b,u,A$. In the preceding smoothing calculation the zero term costs $O((Ab+1/N)/M)$ instead of $O(1/M)$, by node counting. Also the regular terms acquire the factor $(Ab)^{d/2}$ by~\eqref{eq:loc}. The remaining high modes $K<|m|\le2M$ in the polynomial cost
+\[
+ O\big((Ab)^{d/2}\sqrt{M/N}+N^{-1/d}K^{-1/d}\big).
+\]
+Hence on the scale $N^{1/d}$ only an $O(K^{-1/d})$ error survives as $N\to\infty$, even for $d=3$. All bounds are uniform in $|u|\le A_0$ and $z$.
+
+For each fixed even $m\ne0$, divide the grid about zero by $H=N^{1-1/d}$. On $|j|\le RH$ remove the integer $(m/2)j$; the phase is $m\gamma (j/H)^d+o_R(1)$ by Taylor expansion and signed power summation. Because $N^{-1/d}=o(b)$, the restriction does not cut this core and $U_{b,u}(j/N)=\phi'(u)+o_R(1)$ uniformly on the stated $u$-interval. The remaining part of the shrinking support has monotone increment distance at least $c_m R^{d-1}/H$ on each side, and eventually at most $1/2$, so its sum divided by $H$ costs $O_m(R^{1-d})$ by first differences and uniform bounded variation. The full symmetric oscillatory integral is $C_d |m|^{-1/d}$ by the Gamma integral. For any fixed odd $m$, all increments in the shrinking support eventually stay away from integers, giving $O_m(N^{-1})$. Taking finite modes first and then $K\to\infty$ identifies the normalized truncated average as $\phi'(u)F(z)+o(1)$ uniformly. For the excluded region $|s|>A b$, the sum of its block supremum-plus-variation norms tends to zero as $A\to\infty$, uniformly for large $N$ and $|u|\le A_0$. Indeed on each unit block its supremum is bounded by the mean integral of its absolute value plus its variation. Summing gives a multiple of
+\[
+ b\int_{|y|\ge A-A_0}|\phi'(y)|\,dy+
+ \int_{|y|\ge A-A_0}|\phi''(y)|\,dy+
+ \sup_{|y|\ge A-A_0}|\phi'(y)| .
+\]
+The last term covers the two truncation jumps. Use~\eqref{eq:block}, and then send $A\to\infty$. This proves the uniform weighted-state limit on the full line.
+
+Finally, discrete summation by parts and Taylor expansion at the actual kernel give, uniformly on the observation interval,
+\[
+ E_\lambda(t)=\frac{\Omega_\lambda^2}{\lambda^2}
+ \sum_n B(S_n)\phi'(\Omega_\lambda(t-n/\lambda))
+     +O(\lambda^{-2}\Omega_\lambda^2\|\phi''\|_1).
+\]
+For the remainder, bound the sum of cell Taylor errors by $\lambda^{-1}\|g_\lambda''\|_1$ before the external factor $1/\lambda$. At $t=P+u/\Omega_\lambda$ change $n=N+j$; the preceding weighted-state limit applies with $z=N\mu$. Normalization gives $P^2$ since $N/\lambda=P$. The scaled Taylor error is $O(N^{-1+1/d})$. Squaring the compact-uniform limit and changing variables from $t$ to $u$ proves the integral formula. The continuous real function $F$ has nonzero Fourier coefficient at index two, hence is bounded away from zero on some closed arc with interior; the orbit $P\lambda\mu$ visits this arc on positive density. This gives the final lower bound without any prior claim about the reconstruction outside the shrinking subinterval.
+\end{proof}
+\paragraph{A variable smooth test.} Independently of the local pulse limit, the elementary fixed-test argument can use $\psi_b(t)=(t-P)\chi((t-P)/(Pb))$, $b=N^{-\delta}$, $0<\delta<\min(1/d,\epsilon/8)$. With $w=Pb$ and $f(y)=y\chi(y)$ one has $\psi_b=w f((t-P)/w)$, $\|\psi_b\|_2^2=w^3\|f\|_2^2$, and $\|\psi_b''\|_1=\|f''\|_1$. The derivative $L^1$ norm of $\psi_b*\check g_\lambda-\psi_b$ is $w\|(f*\check\phi_{\Omega_\lambda w}-f)'\|_1=O_A(w(\Omega_\lambda w)^{-A})$ because the Fourier difference vanishes for $|\nu|\le\Omega_\lambda w/2$. Any requisite power follows by taking $A$ large at fixed $\delta,\epsilon$. The uniform truncated-arc state argument just proved applies to $W_b(s)=f'(s/b)$, with $W_b(0)=1$ if $\chi=1$ near zero. Cauchy--Schwarz then yields the weaker lower bound $c\lambda^{-2-2/d+3\delta}$ on the original fixed observation window for the same favorable phases. This variant lets the probe vary, not the observation interval or the input waveform.
+\paragraph{Acknowledgment.} OpenAI ChatGPT assisted in the development and mathematical checking of this research draft. No measured hardware properties are asserted.
+\begin{thebibliography}{1}
+\bibitem{ct} W.~Chen and C.~Tellambura, Time average MSE analysis for the first order sigma-delta modulator with the inputs of bandlimited signals, \emph{Proc. IEEE ICASSP}, vol.~IV, pp.~465--468, 2005, \href{https://doi.org/10.1109/ICASSP.2005.1416046}{doi:10.1109/ICASSP.2005.1416046}.
+\end{thebibliography}
+\end{document}
+

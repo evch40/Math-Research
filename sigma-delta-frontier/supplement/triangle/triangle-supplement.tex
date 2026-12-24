@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,url}
+\usepackage[margin=1in]{geometry}
+\title{A maximal mean-square estimate for a triangular decoder}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent This proof note concerns the deterministic single-loop encoder with
+an unknown constant level, not an arbitrary time-varying payload. Write
+$B(t)=\{t\}-1/2$, where $\{t\}=t-\lfloor t\rfloor$, set
+$q_j=x-u_j+u_{j-1}$, and take $\lesssim$ and $\asymp$ to mean
+bounds up to absolute positive constants.
+\input{manuscript-triangle}
+\paragraph{The translated gcd estimate used above.}
+Over uniform $x$, for $jk\ne0$ the absolute correlation of $B(jx),B(kx)$
+is at most $\gcd(|j|,|k|)^2/(12|jk|)$ by matching Fourier coefficients
+$-1/(2\pi i m)$; $j=0$ contributes a bounded constant orthogonal to
+the other terms. In any length-$H$ interval of indices the sum
+of these dimensionless gcd ratios is $O(H)$. If the interval comes
+within $H$ of zero, take absolute values with multiplicity at most two
+and write $j=da,k=db$. The sum for $1\le j,k\le2H$ is at most
+$2H\sum_{a,b\ge1}(ab\max(a,b))^{-1}=O(H)$.
+Otherwise the diagonal contributes $H$, and off-diagonal common divisors
+satisfy $d<H$ because they divide $j-k$. Summing the upper bound
+$\sum_{d<H:d\mid j,k}d^2$ for the squared gcd over the interval costs
+at most $\sum_{d<H}d^2(H/d+1)^2/H^2=O(H)$ after division by $|jk|\ge H^2$.
+This is the translated version of the common-phase/unshifted
+gcd estimates used in \cite[Lemmas 4.1--4.2]{glv}. The second
+argument in the main text also proves the smaller supremum-of-integral
+upper bound on its own.
+\paragraph{Interpretation.}
+The centered triangular decoder in \cite[Th.~4.1]{glv} estimates an
+unknown uniformly drawn DC value from $2M$ samples with a fixed
+initial condition. It is not itself an upper bound uniform in every
+translated bilateral output center. A distributional limit theorem for
+the maximum of partial sawtooth sums (e.g., \cite{borda}) need not
+give a sharp second moment of this translated triangular difference.
+We make no claim about the first appearance of the underlying rotation
+or discrepancy estimates or whether the 2004 question remained open.
+\begin{thebibliography}{9}
+\bibitem{dimacs04} C. S. G\"unt\"urk, Number theoretical error estimates in a quantization scheme for bandlimited signals, in \emph{Unusual Applications of Number Theory}, DIMACS Ser. Discrete Math. Theoret. Comput. Sci., vol. 64, Amer. Math. Soc., 2004, pp. 81--94. \url{https://cims.nyu.edu/~gunturk/dimacs_unusual_app.pdf}.
+\bibitem{glv} C. S. G\"unt\"urk, J. C. Lagarias and V. A. Vaishampayan, On the robustness of single-loop sigma-delta modulation, \emph{IEEE Trans. Inf. Theory} 47 (2001), 1735--1744.
+\bibitem{borda} B. Borda, Limit laws of maximal Birkhoff sums for circle rotations via quantum modular forms, \emph{Int. Math. Res. Not.} 2023 (2023), 19340--19389, doi:10.1093/imrn/rnad107.
+\end{thebibliography}
+\end{document}

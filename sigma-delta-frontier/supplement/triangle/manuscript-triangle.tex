@@ -1,0 +1,42 @@
+\paragraph{A triangular-decoder question.}
+G\"unt\"urk~\cite[Sec.~3, immediately after Eq.~(3.11)]{dimacs04}
+asks whether a DC-input ensemble has cubic error uniformly over its
+integer output center. For integer $L\ge1$, take the bilateral
+unsigned DC loop $u_j=\{jx\}$, $u_0=0$, $0<x<1$, triangle
+$h_L(k)=L^{-1}(1-|k|/L)_+$, and $e_{L,x}(n)=x-(q*h_L)(n)$.
+Its $2L$ nonzero difference taps have magnitude $L^{-2}$.
+The translated-window gcd bound therefore gives
+$\sup_n\int_0^1|e_{L,x}(n)|^2\,dx\lesssim L^{-3}$.
+For $0<x<1/(2L)$ the only one in the open support of $h_L$ at $n=0$
+is $q_0=1$, so $|e_{L,x}(0)|=|x-1/L|\ge1/(2L)$.
+This gives the matching lower bound, with the
+\emph{supremum of the integral} as in that question.
+
+The \emph{integral of the supremum} in
+\cite[Eq.~(3.9)]{dimacs04} has the same order, sharpening the
+logarithmic loss in its Eq.~(3.10). For irrational $x$, write $p_i/q_i$
+for its continued-fraction convergents and $a_{i+1}$ for the next
+digit. Uniformly in $z$, a $q_i$-term sum of $B(z+jx)$ is $O(1)$:
+replace $x$ by $p_i/q_i$. Each of the $q_i$ grid points moves by
+at most $1/q_i$; at most three cross the jump, and the sum on the
+equally spaced grid is $B(q_i z)$. Greedily decompose a block of
+length at most $L$ into denominator blocks in decreasing order.
+Each $q_i$ occurs at most $\min(a_{i+1},L/q_i)$ times, since the
+remainder before using $q_i$ is less than
+$q_{i+1}=a_{i+1}q_i+q_{i-1}$. Any such block sum is thus bounded
+uniformly in phase by $C\sum_{q_i\le L}\min(a_{i+1},L/q_i)$.
+Each dyadic bin $Q\le q_i<2Q$ contains $O(1)$ convergents for a
+given $x$ by $q_{i+2}\ge2q_i$. Where $p/q$ is a convergent,
+$a_{i+1}\le(q^2|x-p/q|)^{-1}$. Square the bin (bounded
+multiplicity), integrate over $x$, and sum over at most $q+1$
+fractions for each $q$. Since
+\[
+ \int_{\mathbb R}\min\{L/q,(q^2|s|)^{-1}\}^2\,ds=4L/q^3,
+\]
+the bin's squared norm is $O(L/Q)$. Minkowski's inequality over
+dyadic $Q\le L$ bounds the full norm by $O(\sqrt L)$. The triangle
+error is $L^{-2}$ times a difference of two length-$L$ block sums,
+so $\int_0^1\sup_n|e_{L,x}(n)|^2\,dx\asymp L^{-3}$.
+Arbitrary payload phases do not share this single-rotation argument.
+% \bibitem{dimacs04} C. S. G\"unt\"urk, Number theoretical error estimates in a quantization scheme for bandlimited signals, in \emph{Unusual Applications of Number Theory}, DIMACS Ser. Discrete Math. Theoret. Comput. Sci., vol. 64, Amer. Math. Soc., 2004, pp. 81--94. \url{https://cims.nyu.edu/~gunturk/dimacs_unusual_app.pdf}
+

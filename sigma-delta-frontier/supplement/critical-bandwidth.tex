@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\e}{\mathrm e}
+\title{At the critical reconstruction bandwidth the turning-point pulse never vanishes}
+\author{Evyavan Choudhary\\Georgia Institute of Technology, Atlanta, Georgia 30332, USA}
+\date{}
+\begin{document}\maketitle
+The subcritical bandwidth law~\cite{local,global} has zero lower limit along integer sample rates, owing to coherent cancellation at certain state phases. The present note shows that this cancellation no longer suppresses the leading energy at the critical bandwidth. It provides a boundary to extrapolation of that theory; no nonlinear decoder is used.
+
+Use the bilateral model of~\cite{local,global}: $p=2r$, $d=2r+1$, $r\ge1$, $P\ge4r$ an integer,
+\[
+ x(s)=\tfrac12+\eta(1-\cos(2\pi s))^r,\quad
+ \mu=\int_0^1 x,\quad X(t)=1+x(t/P),\quad N=P\lambda,\quad
+ \gamma=\eta(2\pi^2)^r/d.
+\]
+The constant $\eta>0$ is irrational with $x<1$. Let $S_0=0$ and $S_j-S_{j-1}=x(j/N)$, $B(s)=\{s\}-1/2$. The actual reconstruction residual is $E_\lambda(t)=\lambda^{-1}\sum_n (B(S_n)-B(S_{n-1}))g_\lambda(t-n/\lambda)$, where $g_\lambda(t)=\Omega\phi(\Omega t)$, $\phi$ is real Schwartz, $\widehat\phi=1$ on $[-1/2,1/2]$ and zero off $[-1,1]$ (cycles per unit time). Rates $\lambda$ are positive integers. The physical input normalization is that of Chen and Tellambura~\cite{ct}.
+
+\begin{theorem}
+Assume $\Omega/N^{1/d}\to a\in(0,\infty)$, and put
+\[
+ G_a(z,u)=\tfrac12\int_{\mathbb R}B(2z+2\gamma v^d)\phi'(u-aPv)\,dv,\qquad
+ \widetilde E_N(t)=N^{1+1/d}\Omega^{-2}E_\lambda(t).
+\]
+For each fixed integer $k$ and compact real $u$-interval,
+\[
+ \widetilde E_N(kP+u/\Omega)=P^2 G_a(kN\mu,u)+o(1)
+\]
+uniformly on that interval. For every $z$, $G_a(z,\cdot)$ is not identically zero on any open interval. If $I=[L,H]$ has positive length, then
+\begin{equation}\label{eq:energy}
+ \frac{N^{2+2/d}}{\Omega^3}\int_I |E_\lambda(t)|^2\,dt
+ =P^4\!\!\sum_{L\le kP\le H}
+   \int_{J_k}|G_a(kN\mu,u)|^2\,du+o(1),
+\end{equation}
+where $J_k=\mathbb R$ for an interior minimum, $[0,\infty)$ at $kP=L$, and $(-\infty,0]$ at $kP=H$. In particular, if $I$ contains a minimum, its integrated or time-averaged error is $\Theta_I(N^{-2+1/d})$ along \emph{all} sufficiently large rates in this regime.
+\end{theorem}
+The common-phase sum in~\eqref{eq:energy} is not a sum of independent random energies. In particular, at $k=0$ the leading energy is positive even though the initial state is exactly zero.
+
+\begin{proof}
+Write $H_N=N^{1-1/d}$, $a_N=\Omega/N^{1/d}$, and $b=1/(P\Omega)$. Discrete summation by parts and Taylor's formula give~\cite{local,global}
+\[
+ \widetilde E_N(t)=P^2 W_N(t/P)+O(N^{-1+1/d}),\quad
+ W_N(y)=H_N^{-1}\sum_n B(S_n)\phi'((y-n/N)/b).
+\]
+The remainder vanishes even in $L^2(I,\Omega\,dt)$. At $t=kP+u/\Omega$, change $n=kN+j$ and write $z=kN\mu$. Grid arguments are $u-Pa_N j/H_N$. For fixed $R$ the signed Taylor sum of the increments gives
+\[
+ S_j=j/2+\gamma(j/H_N)^d+o_R(1)\qquad (|j|\le R H_N).
+\]
+This is uniform on the stated grid: the local expansion of $x(s)-1/2$ is $d\gamma s^{d-1}+O(s^{d+1})$, and replacing its polynomial sum by the integral costs $O_R(N^{-1+1/d})$ in the phase. On each parity the $j/H_N$ grid has spacing $2/H_N$. On $[-R,R]$ there are only boundedly many polynomial branch jumps, uniformly in $z$. The total preimage length within distance $\delta$ of their levels is $O_R(\delta^{1/d})$: the monotone odd-power map has a globally $1/d$-H\"older inverse, and only $O_R(1)$ integer levels are in range. The corresponding grid count after normalization is $O_R(\delta^{1/d}+1/H_N)$. Thus the uniform small phase error does not affect the Riemann limit, also for ties at the reset. The unperturbed integrands have uniformly bounded variation on the compact interval, and $a_N\to a$. Averaging the two parity limits gives the displayed $G_a$ by $(B(w)+B(w+1/2))/2=B(2w)/2$. The absolute grid and integral tails for $|j|>R H_N$, $|v|>R$ are both arbitrarily small by Schwartz decay, uniformly in $z$ and compact $u$, since $a_N$ is bounded away from zero. This proves the local limit. The same compact-preimage bound gives joint continuity of $G_a$ in $(z,u)$.
+
+\paragraph{No phase is silent.}
+Write $\e(w)=\exp(2\pi iw)$ and
+\[
+ I_m(w)=\int_{\mathbb R}\e(m\gamma v^d-wv)\,dv,\qquad
+ H_z(w)=-\sum_{n\ne0}\frac{\e(2nz)}{4\pi i n} I_{2n}(w).
+\]
+The first integral and its first derivative are oscillatory improper integrals, converging uniformly on compact $w$ sets by integration by parts on both tails (boundary sizes $O(R^{1-d})$ and $O(R^{2-d})$ for each fixed $m\ne0$). Scaling $v$ by $|m|^{-1/d}$ then gives uniform compact bounds $O(|m|^{-1/d})$ and $O(|m|^{-2/d})$, respectively. Consequently both series $H_z,H'_z$ are uniformly convergent there, also in $z$. In the Fourier convention in physical $u$,
+\[
+ \widehat {G_a(z,\cdot)}(\nu)=(2\pi i\nu)\widehat\phi(\nu)\,H_z(Pa\nu).
+\]
+One justification is to replace $B$ by its bounded Fej\'er sums, take the Fourier transform of each finite sum against a Schwartz test function, and pass to the limit. For each $v$ except countably many ties the Fej\'er sum converges; the resulting Schwartz test in $v$ supplies domination. The oscillatory tails give the displayed coefficient transforms on compact frequencies, and the series converges uniformly on the support of $\widehat\phi$. In particular this Fourier transform and its first derivative are bounded uniformly in $z$, with compact support. Thus $G_a$ is entire in $u$ and $|G_a(z,u)|\le C/(1+|u|)$ uniformly in $z$.
+
+By the odd-degree Gamma integral and its derivative integral at zero,
+\[
+ I_m(0)=C_d|m|^{-1/d},\qquad
+ I'_m(0)=D_d\,\operatorname{sgn}(m)|m|^{-2/d}
+\]
+where $C_d=2\Gamma(1/d)\cos(\pi/(2d))/(d(2\pi\gamma)^{1/d})>0$ and
+$D_d=4\pi\Gamma(2/d)\sin(\pi/d)/(d(2\pi\gamma)^{2/d})>0$.
+Hence $H_z(0)$ is a nonzero constant multiple of
+$\sum_{n>0}n^{-(1+1/d)}\sin(4\pi n z)$. For $s>1$ its sine series at angle $\theta$ equals
+\[
+ \frac{\sin\theta}{\Gamma(s)}
+ \int_0^\infty \frac{t^{s-1}e^{-t}}{1-2e^{-t}\cos\theta+e^{-2t}}\,dt
+ \quad (\theta\notin\pi\mathbb Z),
+\]
+by the Laplace representation of $n^{-s}$ and the geometric sum. It therefore vanishes exactly when $z\in\frac14\mathbb Z$. At those phases $H'_z(0)$ is a nonzero imaginary constant times
+$\sum_{n>0}n^{-(1+2/d)}\cos(4\pi n z)$, which is either the positive zeta series or its strictly negative alternating counterpart. Since $\widehat\phi=1$ near zero, the transform of $G_a$ is nonzero in each case, hence its analytic inverse is not identically zero on any open $u$-interval. For any fixed compact interval of positive length the squared norm consequently has a positive minimum over $z$ by joint continuity and compactness.
+
+\paragraph{Whole-window transfer.}
+We recall the moving-bin bounds in~\cite{global}, recording precisely why they give small tails at this critical scale. Use normalized time $y=t/P$, critical set $\mathcal C=\mathbb Z\cup(\mathbb Z+1/2)$, and decompose $\phi'$ into unit bins centered at $\ell\in\mathbb Z$ in its argument. Each moving weight $U_y$ is supported on a width-$b$ bin of sample positions centered at $y-\ell b$, with $\sup|U_y|+\operatorname{Var}(U_y)\le d_\ell=C_h(1+|\ell|)^{-h}$ for any fixed large $h$. The corresponding scaled state on the bin is $O(d_\ell)$ at all $y$. If $\kappa=\operatorname{dist}(y-\ell b,\mathcal C)\ge2b$, the sharper bound is
+\[
+ O(d_\ell [b+N^{1/d-1/2}\kappa^{-(d-2)/2}]).
+\]
+These inequalities do not require $N^{-1/d}=o(b)$, only $b\gg1/N$; they follow by the integer-cell and squared-Fej\'er estimates with cutoff $M=\lfloor N^{1/d}\rfloor$. For $d>3$, the squared norm in $L^2(dy/b)$ on $\kappa>Ab$ is at most
+\[
+ C_I d_\ell^2[b+N^{2/d-1}b^{-(d-2)} A^{-(d-3)}]
+ = O_I(d_\ell^2[b+A^{-(d-3)}]).
+\]
+The norm on the entire observation interval is $O_I(d_\ell)$ using also the turning-bin bound on $\kappa\le2b$.
+
+For $d=3$ write $\alpha_N=N^{-1/3}/b\asymp1$. The no-logarithm argument in~\cite{global} shows that the normalized moving harmonic of order $m>0$ on $\kappa\ge2b$, including with $|U_y|$, has $L^2(dy/b)$ norm at most
+\[
+ C_I d_\ell \left[N^{-1/6}\sqrt{mb}
+ +\sqrt{\alpha_N}\,m^{-1/2}\sqrt{\log(2m)}+\alpha_N^2/m\right].
+\]
+This gives the same uniform $O_I(d_\ell)$ whole-bin norm since the polynomial and nonzero majorant coefficients cost $O(1/m)$ for $m\le2M$; the majorant constant costs $O(d_\ell\sqrt b)$. Discarding all nonzero modes $m>K$ in both polynomial and error majorant costs, in that norm on $\kappa\ge2b$, at most $C_I d_\ell(\sqrt b+\sum_{m>K}m^{-3/2}\sqrt{\log(2m)}+K^{-1})$. To make the exterior small it remains to treat each fixed harmonic near $\kappa>Ab$. There are only finitely many sites on each period at which $mx(s)$ is an integer, and those outside $\mathcal C$ are simple. On any closed set away from $\mathcal C$ and away from their intervals of radius $\delta$, first differences yield an unscaled normalized bound $O_{m,\delta}(d_\ell/N)$ for large $N$. Within these intervals, where $|x'|$ is bounded below, the integer-cell bound $O_m(d_\ell N^{-1/2})$ gives $L^2(dy/b)$ norm at most $C_m d_\ell\sqrt{\delta}$ after scaling by $N^{1/3}$. Here the bounds apply to moving bin centers by enlarging each excluded interval by $b$ if needed. In a small neighborhood of each critical site $c$ fixed in advance, if $m x(c)$ is noninteger, the same first-difference argument applies throughout; otherwise the distance of $m x$ to the integers on the bin is $\gtrsim_m\kappa^2$. Monotonicity on each side gives $O_m(d_\ell/(N\kappa^2))$ before scaling. Its $L^2(dy/b)$ norm on $\kappa>Ab$ costs at most $C_m d_\ell A^{-3/2}$, because $\int_{Ab}^1s^{-4}ds=O((Ab)^{-3})$ and $\alpha_N\asymp1$. The available neighborhoods and constants here may depend on the \emph{fixed} $m$. Thus at fixed $K$ one can first send $N\to\infty$, then $\delta\downarrow0$ and $A\to\infty$, before finally taking $K\to\infty$. The scaled exterior norm tends to zero in this iterated sense.
+
+In both dimensions of contact, restrict now to $\operatorname{dist}(y,\mathcal C)>2Ab$. Bins with $|\ell|\le A$ satisfy $\kappa>Ab$ and the preceding estimates apply with summable $d_\ell$, independent of $\ell$. The others have entire-interval norm bounded by $C_I\sum_{|\ell|>A}d_\ell\to0$. Hence outside these neighborhoods the full scaled energy becomes arbitrarily small as $A\to\infty$. At sites $k+1/2$ the compact-$u$ local limit is zero as in~\cite{global}: all fixed modes are nonresonant since $x(1/2)$ is irrational; the quadratic turning-bin bound and the squared-Fej\'er majorant control the high modes uniformly as the bin radius shrinks. This argument uses only $b\to0$ and the choice $M=N^{1/d}$ here, not strict subcriticality. At integer sites use the previously proved $G_a$ limit. Squaring, noting $\Omega\,dt=du$ and taking the one-sided neighborhoods at endpoints of $I$, yields~\eqref{eq:energy}; the $O((1+|u|)^{-1})$ bound justifies passage to the full $G_a$ integral uniformly over phases. The nonvanishing argument supplies the asserted lower bound; finiteness of the sum supplies the upper bound.
+\end{proof}
+\paragraph{Acknowledgment.} OpenAI ChatGPT assisted in developing and checking this research draft.
+\begin{thebibliography}{9}
+\bibitem{local} E.~Choudhary, \emph{A local pulse limit for expanding reconstruction bandwidth}, companion research note, \texttt{local-pulse.tex}.
+\bibitem{global} E.~Choudhary, \emph{A full fixed-window energy law for an expanding reconstruction kernel}, companion research note, \texttt{full-window-pulse.tex}.
+\bibitem{ct} W.~Chen and C.~Tellambura, Time average MSE analysis for the first order sigma-delta modulator with the inputs of bandlimited signals, \emph{Proc. IEEE ICASSP}, vol.~IV, pp.~465--468, 2005, \href{https://doi.org/10.1109/ICASSP.2005.1416046}{doi:10.1109/ICASSP.2005.1416046}.
+\end{thebibliography}
+\end{document}

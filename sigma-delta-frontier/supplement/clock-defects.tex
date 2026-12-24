@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}\title{Correlated clocks, fractional registration, and a quantitative detuning limit}
+\author{Evyavan Choudhary\\Georgia Institute of Technology, Atlanta, Georgia 30332, USA}\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}\maketitle
+The noncoherent rank-two formula for deterministic first-order sigma--delta modulation has a limit even along clocks with exact arithmetic dependencies. This note gives a bound on the discrepancy at each such clock in terms of the integers specifying that dependency. The bound is uniform in the sampling phase and the initial integrator state.
+
+\paragraph{Setting.} Let $x(s)=\mu+\sum_{0<|j|\le D} a_j\exp(2\pi ijs)$ be nonconstant and real, strictly inside $(0,1)$, with irrational mean $\mu$. Write $P\ge2D$, $R=P\lambda$, and assume $R>D$ is in the admissible reconstruction range. The real Schwartz kernel $g$ is fixed, with compactly supported transform equal to one on $[-1/2,1/2]$. For physical signed input $2x(t/P)-1$, write $E(R;p)$ for the signed long-time reconstruction MSE of the standard first-order loop, where $p$ records both registration and reset. Denote by $\mathcal H(R)$ the line energy computed with Haar probability on \emph{the whole two-torus}, even at exceptional clocks whose actual state orbit is not dense there. We recall its direct definition in the proof. At rank-two clocks, where $1,\mu,1/R$ are rationally independent, $E(R;p)=\mathcal H(R)$ by equidistribution. No finite observation length is being prescribed here.
+\begin{theorem}\label{aim}
+At a dependent clock let $(a,b)\ne(0,0)$ generate the lattice
+\[
+ \Lambda_R=\{(a',b')\in\Z^2:a'\mu+b'/R\in\Z\}.
+\]
+Choose the generator up to sign; its coordinates need not be relatively prime. Define $M_R=\max(|a|,|b|/R)$ at dependent clocks and $M_R=+\infty$ at rank two. For every sufficiently large $R$, uniformly in $p$,
+\[
+ |E(R;p)-\mathcal H(R)|\le C R^{-2}\min(1,M_R^{-1}).
+\]
+The same holds with a constant uniform on each compact clock interval strictly above $D$ in the admissible range. The function $\mathcal H$ is continuous there. For each fixed admissible $R_0>D$,
+\[
+ \lim_{\substack{R\to R_0\\R\ne R_0}}\ \sup_p
+    |E(R;p)-\mathcal H(R_0)|=0 ,
+\]
+through \emph{all} real clocks, not just the rank-two ones.
+
+Using the uniform cubic floor $\mathcal H(R)\ge c_x R^{-3}$ of the companion rank-two analysis, one has $E(R;p)/\mathcal H(R)\to1$ along every sequence $R\to\infty$ with $M_R/R\to\infty$, uniformly in $p$. For rational clocks $R=A/B$ in lowest terms, $M_R=B$: the condition $B/R\to\infty$ is sufficient. No necessity is asserted.
+\end{theorem}
+
+\section*{Orbit means for all clocks}
+Write $e(s)=\exp(2\pi i s)$, $B_0(z)=\{z\}-1/2$, and define
+\[
+ F_R(s)=\sum_{0<|j|\le D}\frac{a_j\,e(js)}{2iR\sin(\pi j/R)},\quad
+ V_R(z,s)=B_0(z+R F_R(s+1/(2R))),\quad
+ T_R(z,s)=(z+\mu,s+1/R).
+\]
+The difference of the effective primitive at successive samples is exactly the nonconstant part of $x$. Thus the centered quantizer state at $n$ equals $V_R(T_R^n p)$ after a constant choice in the first coordinate of $p$. Adjusting $p$ encodes both registration and arbitrary initial state. Put $t=(n+u)/\lambda$ with $0\le u\le1$. The actual reconstructed residual at $t$ is the value at $w=T_R^n p$ of
+\[
+ A_R(w,u)=\frac{2}{\lambda}\sum_{l\in\Z}
+ [V_R(T_R^l w)-V_R(T_R^{l-1}w)]g((u-l)/\lambda).
+\]
+On compact clock intervals the sum converges uniformly by Schwartz tails. If $\nu_{R,p}$ is Haar probability on the orbit coset of $p$, then
+\[
+ E(R;p)=\int_0^1\int_{\T^2}|A_R(w,u)|^2\,d\nu_{R,p}(w)\,du.
+\]
+Indeed on the full torus the jump graph of $V_R$ has measure zero. At a rational $1/R$ the coset is a finite union of horizontal circles since $\mu$ is irrational; on each one there is just one jump point. With irrational $1/R$ but nontrivial dependency the coset is a finite union of rational-slope circles with nonconstant $s$ coordinate. On each, the analytic restriction of the sawtooth argument is not constant on any open arc: that would force $F_R$ to be affine on an interval, impossible for this nonconstant periodic trigonometric primitive. Hence the jump set has one-dimensional Haar measure zero. These coset descriptions follow from the character criterion: a character of index $k$ averages to zero under orbit translation unless $k\in\Lambda_R$; two independent relations would make both $\mu$ and $1/R$ rational. The probability characterized by these averages is full Haar on the corresponding closed coset, also if the generator has a common divisor. Finite sums and products of the indicated samples are therefore Riemann integrable on each coset. Uniformly convergent truncation and dominated convergence in $u$ extend orbit equidistribution to the stated physical-time identity, including any exact ties.
+
+Define $\mathcal H(R)$ by the same double integral with full Haar probability $dw$. At rank-two clocks it is exactly the physical energy; on all clocks it equals the noncoherent Fourier line sum obtainable from torus Parseval. Its continuity follows directly: as $R\to R_0>D$ the translated $V_R(T_R^l w)$ converge for almost every full-Haar $w$, away from a countable union of the limiting jump graphs. The finite interpolation weights are continuous and the tails uniform on a compact neighborhood. Apply bounded convergence in $(w,u)$.
+
+\section*{An explicit transport between the two measures}
+Let $k=(a,b)$ generate $\Lambda_R$ at a dependent clock, and write $\chi_k(w)=k\cdot w$ modulo one. If $W$ has law $\nu_{R,p}$, $U$ is independent uniform on $[-1/2,1/2]$, and a real vector $d$ satisfies $k\cdot d=1$, then
+\[
+                     W'=W+Ud\pmod{\Z^2}
+\]
+has full torus Haar law. In fact for each integer test character of index $h$, the $W$ expectation vanishes unless $h=nk$. If $n\ne0$, averaging $e(nU)$ vanishes instead; all nonconstant characters consequently integrate to zero. This also proves the transport for a disconnected orbit coset, without incorrectly dividing $k$ by a common factor.
+
+Use $d=(1/a,0)$ or $(0,1/b)$, choosing the cheaper allowable direction and omitting a zero denominator. If $|a|\ge|b|/R$, choose the first: the change of the pre-sawtooth argument is at most $1/(2|a|)$. Otherwise choose the second: the change is $O(R/|b|)$, since $\|F_R'\|_\infty$ is bounded uniformly for all sufficiently large $R$ and locally above $D$. The same bound holds at each $T_R^lW$ because the translations commute. If $M_R^{-1}$ is small, a branch crossing must locate the argument at $W'$ within $C/M_R$ of an integer. Its fractional part is uniform: the first coordinate of $W'$ is uniform independently of the second. Off that event the difference of the two states is at most $C/M_R$; on it use the trivial bound one. Thus uniformly in every integer $l$,
+\[
+ \mathbb E|V_R(T_R^l W)-V_R(T_R^l W')|
+     \lesssim\min(1,1/M_R).
+\]
+After summation by parts the coefficient on $V_R(T_R^l w)$ in $A_R$ is $(2/\lambda)[g((u-l)/\lambda)-g((u-l-1)/\lambda)]$. The sum of its absolute values is at most $2\|g'\|_1/\lambda$ because the underlying grid intervals partition the line. Consequently $\|A_R\|_\infty\lesssim R^{-1}$ and
+\[
+ \mathbb E|A_R(W,u)-A_R(W',u)|\lesssim R^{-1}\min(1,1/M_R).
+\]
+Take the difference of squared absolute values, use the uniform supremum bound and integrate over $u$. This proves the quantitative estimate.
+
+For $R\to R_0$ with $R\ne R_0$, $M_R\to\infty$. Otherwise infinitely many such clocks in a compact interval would have the same bounded nonzero relation $(a,b)$. Necessarily $b\ne0$ because $\mu$ is irrational; $a\mu+b/R$ can be an integer at only finitely many clocks in a compact interval. Thus the quantitative bound and continuity prove the punctured limit. At rational $A/B$, irrational $\mu$ gives lattice generator $(0,A)$ as stated. The relative-error conclusion follows on division by the all-rate cubic lower bound on the full-torus energy. This floor is established for the same fixed filter and input in the accompanying rank-two analysis; its proof uses one regular rational input level and nonzero physical lines, independent of the rank of the actual clock.
+
+\paragraph{Interpretation.} At an exactly integer clock the noncoherent energy equals the actual energy averaged over a single uniform fractional-sample registration. A single fixed registration can differ. Small detuning and long-time averaging are therefore not equivalent to taking a short tie-free record and perturbing its sampling rate. The theorem gives a high-rate sufficient condition on relation coefficients, not a universal engineering jitter tolerance.
+\paragraph{Acknowledgment.} OpenAI ChatGPT assisted in the derivation and preparation of this research draft.
+\end{document}

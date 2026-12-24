@@ -1,0 +1,88 @@
+\subsection{Exceptional-set spectrum at full bandwidth}
+\label{sd:sec:full-metric}
+The guard \(P\ge4D\) in Theorem~\ref{thm:guard-class} serves to make
+spatial localization available at \emph{every} sample count. For
+sets of offsets, one can instead steer the phase of the block sum
+by choosing a subsequence of synchronized rates. This recovers the
+dimension spectrum under the original signal bandwidth \(P\ge2D\).
+
+\begin{theorem}\label{sd:thm:full-metric}
+Fix a nonconstant real trigonometric polynomial \(y\) of degree \(D\),
+\(P\ge2D\), and a nonempty bounded open interval \(I\) on which
+\(x=a+y\) is admissible. Put \(d_*=\max_{c\in\mathcal C}(p_c+1)\),
+\(\mu_a=a+\int_0^1 y(s)\,ds\), and
+\(L(a)=\liminf_{N\to\infty}(-\log E_N(a))/\log N\) for irrational
+\(\mu_a\). For \(2/d_*<u\le1\),
+\begin{equation}\label{sd:eq:full-dimension}
+ \dim_{\rm H}\{a\in I:\mu_a\notin\mathbb Q,\ L(a)<2+u\}
+ =\frac{2(d_*u-2)}{(d_*-1)(u+2)} .
+\end{equation}
+The strict sublevel set is empty for \(u\le2/d_*\).
+The same dimension holds along integral \(\lambda\) when \(P\) is an
+integer.
+\end{theorem}
+\begin{proof}
+The upper estimate preceding \eqref{eq:guard-slope} requires no guard.
+If \(L(a)<2+u\), there must be a critical point with \(d=d_c>2/u\)
+and \(T(a+y(c))>t_d(u)\), where
+\[
+ t_d(u)=\frac{2d-u}{du-2}.
+\]
+In particular the stated empty regime follows without arithmetic
+assumptions. The dimensional upper bound is the maximum over eligible
+\(d\) of \(2/(1+t_d(u))\) by Jarn\'ik--Besicovitch. Elementary
+simplification gives the displayed expression at \(d=d_*\), since
+\((du-2)/(d-1)\) increases with \(d\) for \(u\le1\).
+
+For the lower bound, select a critical point \(c\) attaining \(d_*\),
+write \(d=d_*\), and fix \(\tau>t_d(u)\). Select
+\(\tau<\sigma<(d\tau+1)/(d-1)\). The set
+\(X=\{a\in I:T(a+y(c))>\tau\}\) has dimension \(2/(1+\tau)\).
+The set \(\{a:T(\mu_a)\ge\sigma\}\) has dimension at most
+\(2/(1+\sigma)\): apply the same dimension theorem at exponents just
+below \(\sigma\). Subtracting this strictly smaller-dimensional set,
+and the countably many rational values of \(a+y(c)\) and rational
+means, leaves a set of dimension \(2/(1+\tau)\). No independence
+between the two translated values is assumed.
+
+For each remaining \(a\), there exist arbitrarily large \(m\) with
+\(\|m(a+y(c))\|\le m^{-\tau}\). Choose
+\[
+ \max\left\{\sigma,\frac{2+2/d}{u-2/d}\right\}
+       <\beta<\frac{d\tau+1}{d-1}.
+\]
+This is possible by the choice of \(\tau\); in particular
+\(\beta>2(d+1)/(d-2)\). Since \(T(\mu_a)<\sigma\), one has
+\(m^\beta\|m\mu_a\|\to\infty\).
+For all sufficiently large such \(m\) there is an integer
+\(N\in[m^\beta,2m^\beta]\) with fractional part
+\(\{mN\mu_a\}\in[1/4,3/4]\).
+Indeed the circle rotation has signed step of magnitude
+\(s=\|m\mu_a\|\in(0,1/2]\); a run avoiding the closed half-circle
+can last only \(O(1/s)\) steps since one step cannot jump over it.
+For integer \(P\) and \(N=P n\), use the step \(\|mP\mu_a\|\):
+the elementary inequalities
+\(\|mP\mu_a\|\le P\|m\mu_a\|\) and the type bound at denominator
+\(mP\) imply \(T(P\mu_a)=T(\mu_a)\).
+
+Now take the \(2D\) consecutive dimensionless frequencies
+\(\kappa=\{mN\mu_a\}+j,\ -D\le j\le D-1\).
+All satisfy \(1/4\le|\kappa|\le D-1/4<P/2\).
+Hence the localization polynomial
+in the proof of Theorem~\ref{thm:guard-class} fits within these
+passband lines, with uniform difference multipliers. The same
+stationary-core calculation gives
+\(E_N(a)\gg N^{-2}m^{-2}(mN)^{-2/d}\) along this sequence:
+\(H= N(mN)^{-1/d}\) tends to infinity, \(H\|m(a+y(c))\|\to0\),
+and \(\sqrt{m/N}=o((mN)^{-1/d})\). Therefore
+\[
+ L(a)\le 2+\frac2d+\frac{2+2/d}{\beta}<2+u.
+\]
+The sublevel set has dimension at least \(2/(1+\tau)\); let
+\(\tau\downarrow t_d(u)\). This proves \eqref{sd:eq:full-dimension}.
+\end{proof}
+This dimension formula does not assert a complete individual
+classification when \(2D\le P<4D\). In particular it makes no claim
+of independence between near-resonant contributions at distinct
+critical points when the mean itself has exceptionally high type.
+

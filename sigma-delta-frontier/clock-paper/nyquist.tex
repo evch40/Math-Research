@@ -1,0 +1,98 @@
+\section{A fixed waveform with a filter-dependent exponent}
+For this section let \(P=2\), \(N=2\lambda\) be integral and \(G(\kappa)=\widehat g(\kappa/2)\). Retain the signed residual and time average of Section~\ref{sd:sec:model}.
+\begin{theorem}\label{th:main}
+Let $b_j=2^{j^2+10}$, $q_j=2^{b_j}$, $j\ge1$, and put
+\[
+ \mu=\tfrac12+\sum_{j\ge1}q_j^{-1},\quad A=\tfrac18+\sum_{j\ge1}q_j^{-1/2},
+ \quad x(s)=\mu+A\cos(2\pi s).
+\]
+This input lies strictly in $(0,1)$ and its physical signed bandwidth is exactly $1/2$. Its mean and both critical values are irrational. Both critical values $\xi=\mu\pm A$ have $\limsup_{m\to\infty}(-\log\|m\xi\|)/\log m=\infty$. For every admissible fixed $g$, independently of $v_0$,
+\[
+ \liminf_{N\to\infty}\frac{-\log E_N}{\log N}
+ =\begin{cases}
+ 8/3,&\widehat g(h)\ne0\text{ for some }h\in\Z\setminus\{0\},\\
+ 11/4,&\widehat g(h)=0\text{ for every }h\in\Z\setminus\{0\}.
+ \end{cases}
+\]
+The same holds along multiples of any fixed positive integer, including integral physical oversampling $\lambda$.
+\end{theorem}
+Both cases are possible: take $G$ equal to one on $[-1,1]$ and zero for $|\kappa|\ge3/2$, or equal to one on $[-2,2]$ and taper it farther out. Only the filter changes. The theorem does not estimate an upper logarithmic slope or assert a uniform matching lower bound at every $N$.
+\subsection{Energy identity and uniform estimate}
+Put $S_0=0$, $S_j-S_{j-1}=x(j/N)$, and $A_m(\kappa)=N^{-1}\sum_{j=0}^{N-1}\e(mS_j-\kappa j/N)$. For irrational $\mu$, since $S_{j+N}=S_j+N\mu$,
+\begin{equation}\label{eq:energy}
+ E_N=\sum_{m\ne0}\frac1{\pi^2m^2}
+ \sum_{\kappa\in mN\mu+\Z}|G(\kappa)|^2|1-\e(-\kappa/N)|^2|A_m(\kappa)|^2 .
+\end{equation}
+Advancing one period rotates $v_0$ by $N\mu$. The error squared integrated over one period is Riemann integrable as a function of the initial state (Schwartz-tail truncation reduces it uniformly to functions with finitely many jumps). Equidistribution gives its state average at every initial state. The $m$th state Fourier coefficient of $\{v_0+S_j\}$ is $-\e(mS_j)/(2\pi i m)$ for $m\ne0$. Differencing kills the zero mode. Unfolding the reconstructed state harmonic across periods gives lines $\kappa/P$ with coefficients proportional to $G(\kappa)(1-\e(-\kappa/N))A_m(\kappa)$. Parseval in state and in time gives \eqref{eq:energy}.
+
+For bounded $|\kappa|$ and $1\le m\le N$ we shall use
+\begin{equation}\label{eq:cap}
+ |A_m(\kappa)|\lesssim\sqrt{m/N}+
+ \sum_{\xi=\mu\pm A}\min\{(mN)^{-1/3},N^{-1/2}m^{-1/4}\|m\xi\|^{-1/4}\}.
+\end{equation}
+Here and below constants may depend on the input and fixed filter. For completeness, the discrete phase increments are $mx((j+1)/N)-\kappa/N$. On each monotone side near an extremum, inverse density in the coordinate $y=mx(s)-\kappa/N$ is $O(m^{-1/2}|y-w|^{-1/2})$, $w=m\xi-\kappa/N$. Split into nearest-integer cells centered at $\ell$. If $h=|\ell-w|\ge1/4$, remove a strip $|y-\ell|\le\eta=cN^{-1/2}m^{1/4}h^{1/4}$. For $m\le c'N$ choose constants so $\eta<\min(h/2,1/8)$; larger $m$ are trivial. The strip's normalized length including grid rounding is $O(m^{-1/2}h^{-1/2}\eta+1/N)$; complementary monotone sums cost $O(1/(N\eta))$, by summing by parts against $(\e(y)-1)^{-1}$, whose magnitude plus variation on $[\eta,1-\eta]$ is $O(1/\eta)$. Summing over $h\lesssim m$ gives $O(\sqrt{m/N})$. On regular arcs the inverse density is $O(1/m)$ and $\eta=c\sqrt{m/N}$ gives the same sum. For the one possible cell $h<1/4$, choose $\eta\asymp m^{1/3}N^{-2/3}$: the strip length $O((\eta/m)^{1/2})$ proves the first cap. When $\|m\xi\|$ exceeds a sufficiently large multiple of this scale, $h\ge\|m\xi\|/2$ and the earlier choice of $\eta$ and calculation apply. Below this scale the first cap suffices for both estimates.
+\subsection{Arithmetic schedule and exact alias cancellation}
+Let $\mu_j,A_j$ denote partial sums through $j$. The integers $q_j\mu_j$ and $q_jA_j$ are odd and even, respectively. Both partial critical values therefore have reduced denominator $q_j$. Their tails have absolute value asymptotic to $q_{j+1}^{-1/2}$, whereas $\mu-\mu_j\sim q_{j+1}^{-1}$. These nonzero distances, smaller than every fixed power of $q_j^{-1}$, prove the irrationality and type statements. Write $U_j=\sqrt{q_{j+1}}/(10q_j)$. For every sufficiently large $m$, choose $j$ with $U_{j-1}<m\le U_j$. If $q_j\nmid m$ then
+\begin{equation}\label{eq:non}
+ \|m(\mu\pm A)\|\ge (2q_j)^{-1}\gtrsim m^{-5/2},
+\end{equation}
+since the partial-sum error is below $1/(2q_j)$ and $m>q_j^{1/2}/(10q_{j-1})$ with $\log q_{j-1}=o(\log q_j)$. If $q_j\mid m$, set $Q=q_{j+1}$,
+\begin{gather}\label{eq:lock}
+ \varepsilon=m(\mu-\mu_j)\asymp m/Q,\quad \delta=m(A-A_j)\asymp m/\sqrt Q=o(1),\\
+ n=m\mu_j\in\Z,\quad r=mA_j\in2\Z,\quad
+ \varepsilon\asymp\delta^2/m,\quad \|m(\mu\pm A)\|\asymp\delta. \notag
+\end{gather}
+Direct summation of the sampled cosine gives
+\[
+ S_j=\mu j+\frac A2\left[\frac{\sin(2\pi(j+1/2)/N)}{\sin(\pi/N)}-1\right].
+\]
+For $m\mu=n+\varepsilon$ and $\kappa=k+N\varepsilon$, $k\in\Z$, expand $\exp(iZ\sin v)=\sum_t J_t(Z)\exp(itv)$ and apply finite geometric summation. The half-grid shift supplies $(-1)^l$ after the constraint $t=k+lN$, apart from a common phase. Hence
+\begin{equation}\label{eq:alias}
+ |A_m(k+N\varepsilon)|=\left|\sum_{l\in\Z}(-1)^l J_{k+lN}(Z)\right|,\qquad
+ Z=\frac{\pi m A}{\sin(\pi/N)}=mAN+O(m/N).
+\end{equation}
+This uses the Jacobi--Anger identity \cite[Sec.~10.12]{dlmf}. The sum is absolutely convergent for fixed $m,N$ by repeated integration by parts on the Fourier coefficient.
+\begin{lemma}\label{lem:alias}
+If $m\le N$ tends to infinity as in \eqref{eq:lock}, then for bounded integer $k$ the terms $l\ne\pm r$ in \eqref{eq:alias} have total absolute value $O(\sqrt{m/N})$. For odd $k$ the same bound holds for the entire sum. For $k=0$ the omitted pair is $2J_{rN}(Z)$.
+\end{lemma}
+\begin{proof}
+For integral $t$ the Bessel representation and reflection identity are \cite[Secs.~10.4,10.9]{dlmf}
+\[J_t(Z)=(2\pi)^{-1}\int_{-\pi}^{\pi}\exp(i[Z\sin v-tv])\,dv,\qquad J_{-t}(Z)=(-1)^tJ_t(Z).\] In the interior range $0\le t\le Z-cN$ put $D=Z-t$, $a=\arccos(t/Z)$. On $[a/2,3a/2]$ and its reflection the second derivative has magnitude $\gtrsim Z\sin a$; outside these neighborhoods a fixed number of monotone intervals have first derivative of magnitude $\gtrsim D$. The first- and second-derivative integral bounds give $|J_t(Z)|\lesssim (Z\sin a)^{-1/2}+D^{-1}\lesssim(ZD)^{-1/4}$, since $D\gtrsim N$, $Z\lesssim N^2$, and $Z\sin a\asymp\sqrt{ZD}$. These oscillatory integral estimates are the usual van der Corput bounds \cite[Ch.~VIII]{stein}. All $t=|k+lN|$, $l\ne\pm r$, are at least $cN$ from $Z$, by \eqref{eq:lock} and \eqref{eq:alias}. On the interior part, summing at spacing $N$ gives $O((mN^2)^{-1/4}\sum_{1\le h\lesssim m}h^{-1/4})=O(\sqrt{m/N})$. For $Z+cN\le t\le2Z$, first derivative bounds give $O((t-Z)^{-1})$, total $O(\log(2m)/N)$. For $t>2Z$, one periodic integration by parts gives $O(Z/t^2)$, total $O(1/N)$.
+
+For odd $k$ the remaining orders $rN+k$ and $-rN+k$ yield, up to sign, $J_{rN+|k|}-J_{rN-|k|}$, since $r$ is even. By the adjacent-order recurrence \cite[Eq.~10.6.1]{dlmf}, this is a sum of $|k|$ terms of the form $-2J'_t(Z)$. Uniformly in integer $t$, $|J'_t(Z)|\lesssim Z^{-1/2}$: differentiate the integral; on a dyadic shell of distance $h$ from $0$ or $\pi$ (on either half circle) the amplitude $\sin v$ has supremum plus variation $O(h)$. The second derivative estimate gives $O(\sqrt{h/Z})$, summable down to zero. At $k=0$ the two orders add instead of subtracting.
+\end{proof}
+
+\subsection{All rates when no nonzero even line passes}
+Suppose $G(k)=0$ for every nonzero even integer $k$. The $m>N$ part of $N^2E_N$ costs $O(N^{-1})$ by the trivial bound, finite support and $\sum_{m>N}m^{-2}\lesssim N^{-1}$. Negative $m$ give conjugates. For $m\le N$, the regular part of \eqref{eq:cap} costs $O(N^{-1}/m)$ per $m$. A critical contribution with the detuned cap costs at most
+\begin{equation}\label{eq:det}
+ C N^{-1}m^{-5/2}\|m\xi\|^{-1/2}|\kappa G(\kappa)|^2.
+\end{equation}
+There are finitely many supported lines per harmonic, uniformly. Finitely many small $m$ cost $O(N^{-1})$ as the two critical distances are nonzero. For \eqref{eq:non} the detuned terms sum to $O(N^{-1}\sum m^{-5/4})$. For \eqref{eq:lock} with $N\varepsilon\ge1/4$, $\delta\gtrsim N^{-1/2}$, yielding $O(m^{-5/2}N^{-3/4})$ per harmonic. For $N\varepsilon<1/4$, each supported $k$ is bounded. By Lemma~\ref{lem:alias} odd $k$ cost $O(N^{-1}/m)$. On even $k$ (including zero) the product $\kappa G(\kappa)$ vanishes at $k$ and is Lipschitz, so \eqref{eq:det} is bounded by
+\[
+ C N^{-1}m^{-5/2}\delta^{-1/2}\min(1,C'N\delta^2)^2
+ \lesssim N^{-3/4}m^{-5/2}.
+\]
+Indeed $y^{-1/2}\min(1,C'y^2)^2$ is bounded for $y=\sqrt N\delta>0$. Summing proves $N^2E_N=O(N^{-3/4})$.
+\subsection{Subsequences attaining the slopes}
+For the matching lower bound take $m=q_j$, $Q=q_{j+1}$, and $N\varepsilon\in[1/4,1/3]$. This $m$ belongs to its divisible range; $\delta\sim m/\sqrt Q$, $\varepsilon\sim m/Q$. For the central line $\kappa=N\varepsilon$, both the multiplier and $N|1-\e(-\kappa/N)|$ are bounded below. Its relevant Bessel pair is $2J_{rN}(Z)$. Replacing $Z$ by $Z_0=mAN$ costs $O((m/N)(mN)^{-1/2})$ by the derivative bound in Lemma~\ref{lem:alias}. Set $a=\arccos(r/(mA))\asymp\sqrt{\delta/m}$. The needed two-stationary-point asymptotic is
+\begin{equation}\label{eq:sad}
+ J_{rN}(Z_0)=\sqrt{\frac{2}{\pi Z_0\sin a}}\,
+ \{\cos(N[mA\sin a-ra]-\pi/4)+o(1)\}.
+\end{equation}
+Here $a$ is not fixed; a fixed-angle Debye formula alone \cite[Sec.~10.19]{dlmf} would not justify this step. Substitute $v=ay$ near the stationary points $\pm a$. The scaled phase $(\sin(ay)-ay\cos a)/a^3$ converges in every $C^k$ on compact sets to $y/2-y^3/6$. Its stationary points are exactly $\pm1$ near these two sites, and its second derivatives there are $\mp\sin(a)/a$. The stationary phase formula \cite[Ch.~VIII]{stein}, uniform by the parameter-dependent Morse change of variable near each point, gives \eqref{eq:sad} because $Z_0a^3\asymp N\delta^{3/2}/\sqrt m\asymp Q^{1/4}\to\infty$. Away from small fixed $y$-neighborhoods of $\pm1$, the first-derivative cost $O((Z_0a^2)^{-1})$ is negligible compared to $(Z_0\sin a)^{-1/2}$. The phase step $C=mA(\sin a-a\cos a)>0$ tends to zero while $C/\varepsilon\asymp Q^{1/4}\to\infty$. We may choose $N$ in the prescribed interval with absolute cosine at least $1/2$, also on any fixed-step sublattice. The remaining aliases are negligible because $\sqrt{m/N}\,(Z_0\sin a)^{1/2}=O(m^{3/4}\delta^{1/4})=o(1)$. Keeping this one line in \eqref{eq:energy},
+\[
+ N^2E_N\gtrsim m^{-2}(Z_0\sin a)^{-1}
+ \asymp N^{-1}m^{-5/2}\delta^{-1/2}=N^{-3/4-o(1)}
+\]
+as $\log m=o(\log Q)$. This proves the $11/4$ claim.
+
+Finally, if $G(k)\ne0$ at some nonzero even integer $k$, take $m=q_j$ again but $N$ nearest to $1/\delta$ (or to it within the sublattice). Then $N\varepsilon\to0$, so line $\kappa=k+N\varepsilon$ has gain bounded below and $|\kappa|$ stays away from zero. The significant pair in \eqref{eq:alias} consists of $J_{rN+k}(Z)+J_{rN-k}(Z)$ with common sign. For either order $t=rN\pm k$, $Z-t=O_k(1)$. Thus
+\[
+ J_t(Z)=(c+o(1))Z^{-1/3},\qquad
+ c=(2\pi)^{-1}\int_{\R}\exp(-iu^3/6)\,du>0.
+\]
+Indeed substitute $v=Z^{-1/3}u$ on $|u|\le R$; the residual linear term is $O_k(RZ^{-1/3})$ and the phase converges to $-u^3/6$. Each outside half-arc has monotone derivative of magnitude $\gtrsim R^2Z^{1/3}$ for large $Z$, so the scaled tail is $O(R^{-2})$. The cubic integral is positive by the damped Gamma integral. The other aliases cost $O(\sqrt{m/N})=o(Z^{-1/3})$ as $\log m=o(\log N)$. Hence $N^2E_N\gtrsim m^{-2}(mN)^{-2/3}=N^{-2/3-o(1)}$. Conversely, the unconditional cap \eqref{eq:cap} in \eqref{eq:energy} gives $N^2E_N\lesssim N^{-2/3}$ at every rate. This completes Theorem~\ref{th:main}.
+\paragraph{A deterministic clock-registration contrast.}
+For a trigger displaced by exactly one third of a sample interval at every rate (known to the decoder), each alias \(l\) in \eqref{eq:alias} acquires factor \(\e(l/3)\) apart from a common phase. For \(m=q_j\), \(r=q_jA_j\equiv 2+j\pmod 3\): all \(q_j\) and \(q_\ell^{1/2}\) are one modulo three and \(8^{-1}=2\pmod3\). Along infinitely many \(j\) we thus have \(|\sin(2\pi r/3)|=\sqrt3/2\). With \(N\) nearest \(1/\delta\) the \(k=1\) pair, previously canceled, now has leading modulus \(2cZ^{-1/3}|\sin(2\pi r/3)|\), by the turning asymptotic just established; the absolute sum of all other aliases is \(o(Z^{-1/3})\). The line approaches \(\kappa=1\) and has nonvanishing gain. Together with the universal turning upper this gives exponent \(8/3\) for the same narrow filter whose zero-registration exponent is \(11/4\). This fixed fractional trigger is not a change in the integrator reset, nor a fixed physical time delay independent of the sample interval.
+\subsection{A finite cancellation check}
+The accompanying script compares absolute discrete line coefficients computed by summing the sampled input with independently evaluated Bessel sums. The 35 deterministic checks use finite surrogate parameters $m=16$, $r=2$, $\delta=2^{-h}$ ($3\le h\le9$), $\varepsilon=\delta^2/m$, and sample counts up to $1{,}106{,}032$. The largest absolute difference was $5.85\times10^{-13}$ in this run. At $N=1{,}106{,}032$, $\delta=1/512$, the magnitude of the central Bessel pair was $0.0051030752$, versus $0.0051031172$ from \eqref{eq:sad}; the odd $k=1$ pair had magnitude $5.37\times10^{-7}$. These are checks of identities and cancellation, not slope fits or a realization of the single infinite construction at those sample counts. Selection for the separated-saddle check deliberately seeks a noncanceling phase.

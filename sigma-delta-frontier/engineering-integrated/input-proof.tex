@@ -1,0 +1,43 @@
+\begin{proof}
+\emph{Static upper.} Write $D_n=a$ throughout. Positivity bounds the integral of $|F_a|^2$ against the width-$w$ uniform density by $w^{-1}\int_0^1|F_a|^2\,da$. Here extending the phase function to the entire mathematical circle does not apply a physically inadmissible code. For $i,j\ne0$ the common Fourier modes of $B(ia+b_i)$ and $B(ja+b_j)$ give
+\[
+ \left|\int_0^1 B(ia+b_i)B(ja+b_j)\,da\right|
+ \le {\gcd(|i|,|j|)^2\over12|ij|}.
+\]
+The shifts $b_i=Z+S_i$ may be arbitrary. For an interval of $L$ consecutive indices the sum of the right-side gcd ratios without $1/12$ is $O(L)$, uniformly in the interval location. Near zero this follows by writing $i=da,j=db$ and summing $CL/(ab\max(a,b))$; absolute indices have multiplicity at most two. Otherwise $|ij|\ge L^2$ and each nondiagonal common divisor $d<L$ divides at most $(1+L/d)^2$ pairs, so summing $d^2(1+L/d)^2/L^2$ costs $O(L)$. The zero-index term is bounded separately. Apply this estimate to blocks of length $\lceil\lambda\rceil$ centered around $\lambda t$ and sum their $L^2(da)$ norms using~\eqref{eq:weights}. The result is $O_g(\lambda^{-3}/w)$ in squared error. The deterministic cap $O_g(\lambda^{-2})$ covers small $w$, including zero.
+
+\emph{Where to look for a worst constant.} Write $\ell=w+\lambda^{-1}$, $\beta_m=-1/(2\pi i m)$ and, for $S_n=nx$, define
+\[
+ G_2(x)=\beta_2\sum_j c_j(t)e\bigl(2[Z+jx+A_j]\bigr).
+\]
+As a function of $\theta=2x-1$, Parseval gives total energy $|\beta_2|^2\|c\|_2^2$ on one circle. The integral weighted by $4\sin^2(\pi\theta)$ is the squared first difference of the modulated coefficient sequence. As $|e(2A_j)-e(2A_{j-1})|\le2\pi w$, it is at most $C_g(w^2+\lambda^{-2})$ times the unweighted energy. At least half of the energy is therefore within circle distance $\min(1/2,C_g\ell)$ of zero. No stationarity or reset average was used.
+
+Take a smooth density $\chi$ of the unknown level $x$, supported in $[1/8,7/8]$, of height at least $c_g/\ell$ on that central arc in $x$-coordinates and at most $C_g/\ell$ everywhere. For narrow $\ell$ dilate a bump about $1/2$; for wide $\ell$ use a fixed bump positive throughout $[1/4,3/4]$. Its integer Fourier coefficients obey $|\widehat\chi(k)|\le C_{g,p}(1+\ell|k|)^{-p}$. The squared norm of $G_2$ jointly in $\chi$ and the law of $(D,Z)$ is thus comparable to $\lambda^{-3}/\ell$. We must show it cannot be canceled by the other reset harmonics when $Z$ is not random.
+
+\emph{Isolating the second harmonic without random reset.} Truncate $B$ at $1\le|m|\le M=\lceil C_*\lambda\ell\rceil$. At index $n\ne0$ the $L^2(\chi)$ error is at most $C_g M^{-1/2}(1+(|n|\ell)^{-1})^{1/2}$ uniformly in the translate: cover the support image by unit intervals and apply full-period Parseval. The symmetric saw partial sums are uniformly bounded, including at a tie, so the $n=0$ term costs $O_g(\lambda^{-2})$ in norm. Since
+\[
+ \sum_{n\ne0}(1+|t-n/\lambda|)^{-2}|n|^{-1/2}\lesssim\sqrt\lambda ,
+\]
+Minkowski's inequality bounds the remainder norm by $C_g(\lambda^{-1}/\sqrt M+\lambda^{-2})$. First choose $C_*$ large and then $\lambda$ large: this is at most $\|G_2\|/4$.
+
+The absolute cross inner product of $G_2$ with the other retained modes is bounded by a constant times
+\[
+ \sum_{\substack{0<|m|\le M\\m\ne2}}\frac1{|m|}
+ \sum_{n,j}|c_n c_j|(1+\ell|mn-2j|)^{-p}.
+\]
+Within $|n-\lambda t|,|j-\lambda t|\le\lambda t/10$ the separation is $\gtrsim(1+|m|)\lambda t$, costing at most $C_g\lambda^{-2}(\lambda\ell t)^{-p}$ for $t\ge4$. Outside this core, partition both axes into $\lceil\lambda\rceil$-index bins. In any bin pair there are at most $1+2\lceil\lambda\rceil/|m|\lesssim_{C_*}\lambda/|m|$ solutions to $mn-2j=d$ for each integer $d$; here $M\lesssim_{C_*}\lambda$. Sum the Fourier decay over $d$, costing $O(1/\ell)$. At least one bin on a remote pair is a physical distance $\gtrsim t$ from the stencil center for sufficiently large $t$. Summing the rapidly decaying suprema from~\eqref{eq:weights} and then $|m|^{-2}$ bounds this part by $C_{g,C_*,p}\lambda^{-3}t^{-p}/\ell$. Taking $T_g$ large makes both contributions together at most $\|G_2\|^2/4$.
+
+Hence $|\langle F_D,G_2\rangle|\ge\|G_2\|^2/2$ and $\E_\chi\E|F_D(t)|^2\gtrsim\lambda^{-3}/\ell$. The same $\chi$ works at every $t\ge T_g$; integrate over $\pi$ before selecting a constant. On expanding time windows boundedness and reverse Fatou select a constant along a subsequence. The argument uses a prior to certify that a deterministic bad input exists, not an analog bias injected into the unknown signal.
+\end{proof}
+
+\subsection{Why independent redraws have a different scale}
+Restrict the input injection to iid draws and give it an independent continuous uniform reset. The worst-input worst-time risk and the worst-input long-time risk are both of order
+\begin{equation}
+ r_{\rm iid}(\lambda,w)=\lambda^{-2}/(1+\lambda w^2).
+ \label{eq:iid}
+\end{equation}
+For the upper bound take uniform draws. Averaging the saw Fourier series in $Z$ eliminates cross-harmonic terms. For $n>k$ the $m$th normalized-state covariance has factor $e(m(S_n-S_k))\phi(m)^{n-k}/(4\pi^2m^2)$, where $\phi(m)=\sinc(mw)$, $\sinc(y)=\sin(\pi y)/(\pi y)$. Since $1-|\phi(m)|\gtrsim\min(1,m^2w^2)$, the absolute covariance row sums are $O(w^{-2})$. Schur's test with~\eqref{eq:weights} and the deterministic cap gives~\eqref{eq:iid} as an upper bound.
+
+Conversely, any iid law in the allowed width has $r=|\E e(2D)|\ge\cos(2\pi w)$, hence $1-r\lesssim w^2$. Choose constant $x$ so that the phase of $e(2x)\E e(2D)$ is $2\pi\nu_0/\lambda$ modulo $2\pi$, with $\nu_0=1/4$; the near-half choice has headroom. The second harmonic has a unit-circle Poisson density $(1-r^2)/|1-re(s)|^2$ centered there, or a point mass if $r=1$. In the passband integrate over $|\nu-\nu_0|\le c\min(1,\lambda(1-r))$. Density is $\gtrsim(1-r)^{-1}$, differencing gain squared is $\gtrsim\lambda^{-2}$, and frequency measure is $d\nu/\lambda$. This gives the lower order in~\eqref{eq:iid} for the time-averaged error, hence also for worst observation time. Unlike Theorem~\ref{th:input}, this last argument does not by itself give an arbitrary-reset lower for every prescribed point readout.
+
+For instance, if $w=\lambda^{-1/2}$, one static bias has worst-input MSE of order $\lambda^{-5/2}$ whereas a fresh independent draw has order $\lambda^{-2}$. At fixed nonzero $w$ both input policies have cubic order; their constants and the behavior on a particular waveform can still differ appreciably.

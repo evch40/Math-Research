@@ -78,3 +78,6 @@ The [engineering article](insertion-paper/manuscript.pdf) distinguishes an input
 
 
 **Integrated engineering manuscript:** [Input placement, comparator headroom and two-rail control (10 pages)](engineering-integrated/manuscript.pdf) · [self-contained source and data archive](engineering-integrated/source-and-reproduction.zip). This is the combined edition of the seven-page insertion study and two-page binary-control evidence; both earlier snapshots remain available. The combined edition reports the unfavorable configurations, the distinction between an absolute threshold range and permissible threshold steps, and how rare startup events affect repeat counts.
+
+
+[Centered leaky-integrator test: finite interval certificate, raw bit controls, and a losing input](centered-leakage/README.md). This is a calibrated DC experiment, not a recommendation to introduce loss in arbitrary analog converters.

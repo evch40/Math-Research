@@ -1,0 +1,5 @@
+rate,payload,rule,startup,exact_bits_match,direct_pair_integral,reported_core_integral,relative_error
+32,half_dc,binary_rotor,6,True,6.74483212007436e-06,6.744832120074329e-06,4.6629367034256575e-15
+100,multitone,binary_held,23,True,6.729602059914424e-07,6.72960205991434e-07,1.2656542480726785e-14
+320,half_dc,binary_rotor,71,True,3.20354037278111e-07,3.2035403727811e-07,3.1086244689504383e-15
+640,biased_tone,binary_fixed_half,99,True,2.275818217267622e-08,2.275818217267545e-08,3.375077994860476e-14

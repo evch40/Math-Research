@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}\usepackage[margin=1in]{geometry}
+\newcommand{\e}{\mathrm e}\newcommand{\E}{\mathbb E}\newcommand{\T}{\mathbb T}\newcommand{\Z}{\mathbb Z}\newcommand{\Prb}{\mathbb P}\newtheorem{thm}{Theorem}
+\title{Double-exponential tails for the limiting distribution of an ordinary synchronized tone}
+\author{Evyavan Choudhary\\Georgia Institute of Technology, Atlanta, Georgia 30332, USA}\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}\maketitle
+The distribution here is over sampling clocks after taking an infinite time average at each clock. It is not a noise law for an individual converter run, nor a bound on the clock at which a rare event can first be seen. Correlations across state harmonics are retained exactly.
+
+\paragraph{Model.} Fix $0<A<1/2$, $x(s)=b+A\cos(2\pi s)$, $A<b<1-A$, physical period $P\ge2$, smooth compactly supported $\widehat g$ equal to one on $[-1/2,1/2]$, with real inverse transform. Use signed first-order greedy modulo-one quantization, samples at $(n+\xi)/N$ in normalized period units and reconstruction at their true timestamps, with $N=P\lambda_N$ integral and the reset arbitrary. Put $S_N=\lambda_N^3 E_N$, where $E_N$ is long-time filtered signed mean-square error. All logarithms are natural; $\e(t)=\exp(2\pi it)$.
+
+\begin{thm}\label{thm}For each prescribed fractional-sample trigger $\xi$, for Lebesgue-almost every admissible $b$, the empirical probability measures of $S_N$ converge weakly to a probability law of finite mean. If $U(H)$ is its mass on $(H,\infty)$, then for some $C>c>0$ and all sufficiently large $H$,
+\[
+                 \exp[-\exp(CH)]\le U(H)\le\exp[-\exp(cH)].
+\]
+At continuity points of the limiting law, $U(H)$ is the limiting natural frequency of $S_N>H$. No continuity of its distribution is required in the tail bounds. We give explicit one-sided coefficient estimates below, not an asserted limit for $H^{-1}\log\log(1/U(H))$.
+\end{thm}
+
+\paragraph{Exact distributional coordinates.} Let $v_\pm=b\pm A$ and $\mathcal R=(v_-,v_+)\cap\mathbb Q$. Write $s_r=\arccos((r-b)/A)/(2\pi)\in(0,1/2)$, $w_r=|x'(s_r)|^{-1/2}$ and $a_r=\int_0^{s_r}(x-r)$. On the product torus take independent Haar coordinates $T$ and $(Y_r)_{r\in\mathcal R}$. For $m\ge1$, $\mathcal H_m=\{h\in\Z:h/m\in\mathcal R\}$, $\rho=\xi+1/2$, and $\kappa\in mT+\Z$, define
+\begin{align*}
+ D_m(\kappa)&=m^{-1/2}\!\sum_{h\in\mathcal H_m}\!w_{h/m}\e(\rho h)\big[\e(mY_{h/m}-1/8-\kappa s_{h/m})\\[-2pt]
+ &\hspace{44mm}+\e(mT-mY_{h/m}+1/8-\kappa(1-s_{h/m}))\big],\\
+ X_m&=\frac{8}{P^3m^2}\sum_{\kappa\in mT+\Z}\kappa^2|\widehat g(\kappa/P)|^2|D_m(\kappa)|^2,\qquad X=\sum_{m\ge1}X_m .
+\end{align*}
+The same $Y_r$ must be used wherever the \emph{same reduced rational} $r$ occurs; independent arrays for all pairs $(m,h)$ would be incorrect. Every row sum in $\kappa$ has a uniformly bounded number of nonzero terms. Finite sums of the $X_m$ are continuous on their finite torus: when $mT$ passes a cut the $\kappa$ labels merely shift.
+
+Here are the links to the physical energy. For fixed $m$ and bounded passed $\kappa\in mNb+\Z$, the synchronized row coefficient satisfies
+\[
+       \sqrt N A_{N,m}(\kappa)=u_{N,m,\kappa}\,D_m(\kappa)\big|_{T=Nb,\;Y_r=Na_r}+o_m(1),\quad |u_{N,m,\kappa}|=1.
+\]
+Indeed the level $x=r$ has two regular stationary sites, $s_r,1-s_r$, with actions $a_r,b-r-a_r$ and curvature signs $-,+$. The midpoint registration factor depends on the level only as $\e(\rho h)$; $Nr m=Nh$ is integral. The fixed-harmonic two-saddle expansion and signed energy identity are given in \cite{clock,exc}. The pair of conjugate state harmonics contributes $2/(\pi^2P^3m^2)$ times $N^2|1-\e(-\kappa/N)|^2|\widehat g(\kappa/P)|^2|\sqrt N A_{N,m}|^2$ per row in the limit, whence the prefactor above. Rational extrema and rational means are removed throughout.
+
+For any finite collection of distinct active $r$, the numbers $1,b,(a_r)_r$ are rationally independent outside a countable set of biases common to all collections. In fact $a'_r=s_r$ and $a''_r=(2\pi\sqrt{A^2-(r-b)^2})^{-1}$. On the common open interval of definition the second derivative for the largest $r$ is uniquely singular at that interval's left endpoint. Differentiation, removal of its coefficient, and analytic continuation to the new common interval give independence modulo affine functions by induction. A nontrivial analytic relation therefore has only isolated zeros on its interval. Countable union over rational data proves the statement. Character orthogonality then shows the integer-clock vectors $(Nb,(Na_r)_r)$ are equidistributed on every such finite torus. The product Haar model is therefore exact for every fixed number of modes in the limit, for any fixed $\xi$.
+
+For the physical infinite-mode identification we explicitly invoke the a.e.-bias integer-clock Ces\`aro theorem \cite{ces}: for each separately fixed $\xi$ and almost every $b$, the means of $S_N$ tend to
+\[
+  C(b)=8 I_g\sum_{m\ge1}m^{-3}\!\sum_{h\in\mathcal H_m}2 w_{h/m}^2,
+  \qquad I_g=\int_{\mathbb R}\nu^2|\widehat g(\nu)|^2d\nu .
+\]
+This is also $\sum_m\E X_m$: condition on $T$, use $\E\e(jY_r)=0$ for $j\ne0$ (including $j=2m$ for the cross term within a reflected pair), then integrate the periodized weight over uniform $mT$. Its integral is $P^3I_g$. Finiteness also follows from the estimates below. Nonnegative physical mode powers imply the limiting mean of the discarded physical tail, at each finite cutoff, is $\sum_{m>M}\E X_m$. Lipschitz bounded test functions now give weak convergence of $S_N$ to $X$ by truncation. No uniform-in-trigger integer-clock Ces\`aro theorem is used: the random variables $X$ can be constructed simultaneously for every fixed $\xi$ on one full-measure set of $b$, but the stated connection to empirical measures has the quantifiers of Theorem~\ref{thm}.
+
+\paragraph{Endpoint estimates.} For any fixed $\varepsilon>0$, outside a null set, $\delta_m=\min_{\pm}\|mv_\pm\|\ge c_{b,\varepsilon} m^{-1-\varepsilon}$ for all $m$. This follows by summing the lengths of exceptional sets on an interval; finitely many initial $m$ cost only a constant. Take a countable sequence $\varepsilon\downarrow0$. Near either endpoint $v$, $w_r\ll_A|r-v|^{-1/4}$. Comparing equally spaced levels with an integral, handling the single nearest endpoint level separately, gives, for $j=1,2$,
+\[
+   \sum_{h\in\mathcal H_m}w_{h/m}^j\le C_A \big(m+(m/\delta_m)^{j/4}\big).
+\]
+Consequently $\sum_h w_{h/m}^2\ll_{b,\varepsilon}m^{1+\varepsilon/2}$. Also $m^{-1}\sum_h w_{h/m}$ converges to $\int_{v_-}^{v_+}w_r\,dr$: the nearest normalized contribution is $O(m^{-1/2+\varepsilon/4})$, and all other terms in an endpoint strip of width $a$ cost $O(a^{3/4})$. The same convergence holds after multiplication by any fixed smooth phase in $s_r$, interpreted by deleting and then restoring the endpoint strips.
+
+\paragraph{Upper tail without independence across harmonics.} Conditional on $T$, the $h$ summands of $D_m$ are independent and mean zero, each bounded by $2w_{h/m}/\sqrt m$. If independent real centered variables are bounded by $d_h$ in absolute value, convexity bounds their product moment generating function at $t$ by $\prod_h\cosh(td_h)\le\exp(t^2\sum_h d_h^2/2)$. Apply exponential Markov to both signs of the real and imaginary parts, and integrate the resulting Gaussian tail. Uniformly in $T,\kappa,\xi$ and $p\ge1$ this gives $\|D_m\|_{2p\mid T}\ll\sqrt{p/m}\,(\sum_h w_{h/m}^2)^{1/2}$. Minkowski's inequality first over the rows and then over $m$, with no joint-mode independence, gives
+\[
+ \|X_{>M}\|_p\ll_{b,\varepsilon} p\sum_{m>M}m^{-2+\varepsilon/2}
+       \ll_{b,\varepsilon} p M^{-1+\varepsilon/2}\qquad(0<\varepsilon<1).
+\]
+Put
+\[
+ B=\frac8{P^3}\max_{t\in\T}\sum_{k\in\Z}(k+t)^2|\widehat g((k+t)/P)|^2\,
+                  \bigg(\int_0^1\sqrt{|x'(s)|}\,ds\bigg)^2 .
+\]
+The deterministic triangle bound $|D_m|\le (2/\sqrt m)\sum_h w_{h/m}$ and the Riemann limit give $X_{\le M}\le(B+o(1))\log M$ uniformly over the torus and trigger. Here $2\int w_r\,dr=\int_0^1\sqrt{|x'|}$. Fix $0<\eta<1$, let $M=\lfloor\exp((1-\eta)H/B)\rfloor$; the low part leaves a gap at least $\eta H/2$ for large $H$. Markov with $p$ a sufficiently small constant times $\eta H M^{1-\varepsilon/2}$ gives $U(H)\le\exp(-c_{b,\varepsilon,\eta}H M^{1-\varepsilon/2})$. Letting $\varepsilon,\eta\downarrow0$ proves
+\[
+        \liminf_{H\to\infty}\frac{\log\log(1/U(H))}{H}\ge\frac1B>0 .
+\]
+This explicit elementary coefficient is not claimed optimal.
+
+\paragraph{Lower tail from a simultaneous action box.} Consider the configuration $T=0$, $Y_r=-\rho r\pmod1$ for every rational $r$. For integral $k$, $D_m(k)/\sqrt m$ then tends to $F_k$, where
+\begin{align*}
+ F_k={}&\int_0^{1/2}\sqrt{|x'(s)|}\,\e(-1/8-ks)\,ds\\[-2pt]
+ &+\mathbf 1_{\{2\rho\in\Z\}}\int_{1/2}^1\sqrt{|x'(s)|}\,\e(1/8-ks)\,ds.
+\end{align*}
+For the first branch this is Riemann convergence above and $dr=|x'|ds$ in absolute value. The reflected branch acquires $\e(2\rho h)$ and has ordinary Riemann convergence when this factor is one. Otherwise its normalized sum tends to zero, by bounded geometric sums and summation by parts on a fixed interior level interval; restore the endpoint strips with the preceding absolute estimates. This convergence holds along \emph{all} $m$, not only the good integers of a density argument. Set
+\[
+ \Gamma_\xi=\frac8{P^3}\sum_{k\in\Z} k^2|\widehat g(k/P)|^2|F_k|^2 .
+\]
+It is positive. For $k=1$ the first integral has the form $\e(-1/8)(-i c_A)$, $c_A>0$, since the weight is symmetric about $1/4$ and $\sin(2\pi s)>0$ on the first branch. If both integrals occur their sum is twice its nonzero real part. Moreover $\widehat g(1/P)=1$. Thus $X_{\le M}=(\Gamma_\xi+o(1))\log M$ at the prescribed configuration.
+
+To thicken this point, fix $0<\delta<1/4$ and require $\|T\|<\delta/M$ and $\|Y_r+\rho r\|<\delta/M$ for all distinct rationals arising at $m\le M$. Represent each row as $k+mT$ using the small representative of $T$. Phase errors for every summand are $O(\delta)$ and the weight perturbation of the fixed smooth compactly supported $\kappa^2|\widehat g(\kappa/P)|^2$ is $O(\delta)$. Since $\sum_h w_{h/m}\ll_b m$, the row error is $O_b(\delta\sqrt m)$ and $X_m$ changes by $O_b(\delta/m)$. Finitely many possible rows just outside the old support are included in that estimate. The box therefore gives $X\ge X_{\le M}\ge(\Gamma_\xi-O_b(\delta)-o(1))\log M$. The number of restricted independent coordinates is at most $1+\sum_{m\le M}|\mathcal H_m|\ll M^2$. Its Haar probability is at least $(2\delta/M)^{C M^2}$. For $0<\eta<\Gamma_\xi$ take $\delta$ sufficiently small, then $M=\lceil\exp(H/(\Gamma_\xi-\eta))\rceil$, obtaining strict exceedance for all sufficiently large $H$. Hence
+\[
+     \limsup_{H\to\infty}\frac{\log\log(1/U(H))}{H}\le\frac2{\Gamma_\xi}<\infty.
+\]
+Together these estimates prove the theorem. They neither force the two coefficients to agree nor supply an effective time-to-excursion for physical clocks. A different bounded-differences argument related to the maximum of the finite-mode function can sharpen the elementary upper-tail coefficient; it is not required here.
+
+\paragraph{Acknowledgment.} OpenAI ChatGPT assisted in developing and checking this research draft.
+\begin{thebibliography}{9}
+\bibitem{clock} E.~Choudhary, \emph{Clock coherence and critical values in first-order sigma--delta quantization}, companion manuscript, synchronized signed energy identity and regular stationary expansion.
+\bibitem{exc} E.~Choudhary, \emph{Cubic normalization can be unbounded for an ordinary, typically biased sinusoid}, companion proof note, synchronized tone row and rational action independence.
+\bibitem{ces} E.~Choudhary, \emph{Almost-every-bias convergence for the full integer-rate Ces\`aro sequence}, companion quantitative proof note. Its finite-mean theorem is the input used to identify the physical infinite-mode law.
+\end{thebibliography}
+\end{document}

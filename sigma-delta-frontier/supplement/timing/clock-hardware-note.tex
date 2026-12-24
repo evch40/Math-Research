@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}\pdfmapfile{+lm.map}
+\newtheorem{proposition}{Proposition}
+\title{Finite trigger registers for periodic first-order sigma--delta sampling\\
+\large Engineering supplement: timing budgets, bounded distortion and reproducible checks}
+\author{Draft research supplement for Evyavan Choudhary's review}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+This supplement separates the precision of a trigger timer from the number of
+random bits used to index its available phases. We give two practical mathematical
+comparisons: a time-quadrature bound for synchronous uniform registers, and a
+rate-interleaved choice of prime register size for the slow-exponent experiment.
+We implement a stratified integer-tick table and a synchronous enable/timestamp
+scheduler. The error data and logic checks are synthetic; no analog timing or
+converter measurements are reported.
+\end{abstract}
+\section{Registered triggers and a controlled timing error}
+Fix a normalized nonconstant degree-$D$ trigonometric input $x:\mathbb T\to(0,1)$ with
+irrational mean $\mu$, physical period $P\ge2D$, signed physical waveform
+$f(t)=2x(t/P)-1$, and fixed real Schwartz interpolation filter $g$ with compact
+frequency support and unit gain on $[-1/2,1/2]$. An integer $N=P\lambda>D$
+specifies the number of samples per signal period. $E(\xi)$ is the
+bilateral long-time postfilter MSE with all sample times at $(n+\xi)/\lambda$
+and with those actual times used in the decoder; $\bar E$ denotes its circular
+mean in $\xi$. The integrator obeys
+$v_n=\{v_{n-1}+x((n+\xi)/N)\}$. The main manuscript proves a cubic
+floor $\bar E\gtrsim_x\lambda^{-3}$ and classifies its slow exponent.
+We do not require any independence among the clock edges: $\xi$ is held
+throughout a run.
+
+\begin{proposition}
+For every common phase origin $b$ and integer $H\ge1$,
+\[
+ \left|H^{-1}\sum_{j=0}^{H-1}E(b+j/H)-\bar E\right|
+ \le C_{x,g,P}\lambda^{-2}H^{-2}.
+\]
+If actual taps deviate by at most $\eta$ sample cells from these nominal
+positions, their mean correctly labeled energy is at most
+$C(1+H\eta)(\bar E+C_{x,g,P}\lambda^{-2}/H^2)$.
+\end{proposition}
+\begin{proof}
+Translate the signal and target together so the sampling lattice is fixed.
+Write $S_i-S_{i-1}=x((i+\xi)/N)$ on the entire integer line. The
+sample-differenced filter coefficients
+$c_i(t)=2[g(t-i/\lambda)-g(t-(i+1)/\lambda)]/\lambda$ satisfy
+$\sum_i|c_i(t)|\lesssim_g\lambda^{-1}$ uniformly for $\lambda\ge1$.
+Complete blocks of length $N$ sum exactly to $N\mu$ independently
+of $\xi$. Irrational block rotation averages the repeated filter response
+over uniform initial phase and one waveform period. Integrating the product
+of two shifted centered sawteeth over that phase gives
+$B_2(\{S_i-S_j\})/2$, where $B_2(u)=u^2-u+1/6$. Thus $E$ is the
+period average of the double sum of these covariances weighted by $c_i c_j$.
+
+In $U=S_i-S_j$ remove complete $N$-blocks, absorbing them in a constant.
+The remaining at most $N-1$ terms give $|U'|\le\|x'\|_\infty$ and
+$|U''|\le\|x''\|_\infty/N$. Unless constant, $U$ has $O_D(1)$
+monotonic pieces on $0\le\xi\le1$ (its trigonometric variable is
+$\xi/N$). Its range length is bounded, so only $O_{x,D}(1)$ integer
+crossings occur. $B_2(\{U\})$ is continuous, and integration of its
+piecewise second derivative, adding the bounded first derivative jumps at
+crossings, gives bounded first-derivative variation. The absolute coefficient
+sum yields $\operatorname{Lip}(E)+\operatorname{Var}(E')\lesssim\lambda^{-2}$
+on the circle, including the endpoint derivative jump.
+
+On the interval of length $h=1/H$ centered at a given node the linear term
+integrates to zero; the difference between the integral and $hE$ at its
+center is bounded by $Ch^2$ times the local variation of $E'$. The exact
+nodes give disjoint intervals up to endpoints. For distorted nodes the
+multiplicity is $O(1+H\eta)$; apply nonnegativity to the sum of the
+integrals and bounded overlap to the sum of the variations.
+\end{proof}
+In particular $H/\sqrt\lambda\to\infty$ gives relative agreement with
+$\bar E$ for every fixed valid waveform. At merely $H\asymp\sqrt\lambda$,
+distortions of a fixed fraction of one tap preserve a cubic \emph{upper
+order} wherever $\bar E=O(\lambda^{-3})$. Neither number is claimed
+necessary; the coherent-class estimate in the main manuscript gives
+$H\gtrsim\log N$ for cubic order at almost every fixed bias.
+
+A common timestamp error $\delta t$ on one acquisition adds exactly
+$P^{-1}\int_0^P|f(t+\delta t)-f(t)|^2\,dt$ to its long-time MSE:
+the shifted shaped noise has its original energy, and the noise cross term
+against the deterministic periodic waveform difference vanishes by the
+same independent uniform state-phase average. This is neither a result
+about within-record nonuniform jitter nor an identity for a fixed finite
+window. Treating all control phases as zero is not the stipulated decoder.
+
+\section{Symbol count versus timing precision}
+The finite-prime corollary of the accompanying theory uses a uniform prime
+$K\in[L_0,2L_0]$, $L_0=\lceil\log(2+N)\log\log(3+N)\rceil$,
+then a uniform $K$-tap trigger. At a fixed rate an unchanged integer-tick
+master that must represent every such fraction requires a subdivision count
+divisible by their product. For $N=1024$, primes 17, 19 and 23 give 7429,
+not a master ratio of order the code-identifier length. A non-dyadic
+unbiased draw can be generated by rejection before arming, with no fixed
+worst-case number of fair bits; a dyadic uniform index takes exactly the
+stated bit count. An adjustable PLL or independent delay interpolator
+changes the architecture and needs its own settling and calibration evidence.
+
+\paragraph{Derandomizing only the prime choice across rates.}
+For $2^d\le N<2^{d+1}$ set $L_d=\lceil d\log(d+2)\rceil$. Cycle
+$K(N)$ deterministically through all primes in $[L_d,2L_d]$ as $N$
+advances in this shell. At a single rate choose one uniformly weighted
+$K(N)$-tap grid (or sweep it). The same slow exponent holds over \emph{all}
+integer rates, without drawing a prime. Indeed, in the main corollary's
+witness interval $m^\beta\le N\le2m^\beta$ the finitely many bad
+prime-divisor conditions concern fixed nonzero $h-h_*$, each $O_x(m)$,
+independent of $N$. Their failed fraction in the intersecting prime shells is
+$O_x(\log(2+m)/L_d)=o(1)$. One of at most two shell portions contains a
+consecutive interval of length $\gtrsim m^\beta$, exceeding its complete
+prime cycle. Choose a rate carrying a good prime there. The stationary-row
+and interference bounds in the main result are uniform throughout that
+witness interval. The upper bound holds for every rate; the cubic and
+rational critical cases follow from the corresponding $K\to\infty$ floor.
+This is not a pointwise identity with a prime mixture, an assertion along
+arbitrarily chosen sparse rates, or a fixed master frequency across rates.
+
+\paragraph{Stratified alternative.}
+For rational $R=N/Q$ in lowest terms, write $u=N\tau$ for one orbit cell.
+The companion construction chooses one dyadic firing code $a_j/L$ inside
+each of $K$ equal strata, then tests the nonzero Fourier characters up
+to $M=\lfloor\sqrt R/Q\rfloor$. Independent design choices exist with
+small simultaneous coherence at $K\gtrsim_D\log R$, $L\ge\max(K,4M)$
+(and $L\ge4\sqrt R/Q$ if using the unrounded bound). The role of small
+coherence is conditioning the Gram matrix of at most $2D$ competing critical
+alias labels, not all modes simultaneously. One per enlarged stratum bounds
+the squared regular-mode interpolation by $C(1+m/(QK))$ times its coefficient
+energy via the squared-polynomial derivative bound. Our benchmark explicitly
+certifies the finite design; the separate theory gives its transfer to the
+limiting classification. Because one orbit cell is $1/Q$ of one sample,
+implementing these codes literally requires a $QL f_s$ integer master,
+not $L f_s$, unless $Q=1$ or another timing design is used.
+\input{manuscript-clock-hardware}
+\paragraph{Disclosure.} Computational and proof-development assistance:
+OpenAI ChatGPT, including separate internal mathematical checks. No claim
+of independent laboratory review or human hardware validation is made.
+\end{document}

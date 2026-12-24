@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\e}{\mathrm e}
+\newtheorem{theorem}{Theorem}\title{Full-band mixed-rank rates for sinusoids and Morse waveforms}\author{Evyavan Choudhary\\Georgia Institute of Technology, Atlanta, Georgia 30332, USA}\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}\maketitle
+In the external-integer-reference family of the companion paper \cite{locked}, the usual guard-band condition can be removed for \emph{every} sinusoid. For higher-degree fixed Morse shapes the only possible obstructions lie in an explicitly testable \emph{finite} set of offsets. This is a pointwise statement even at the very well approximable offsets, rather than just the already-known cubic almost-everywhere conclusion.
+
+Let $x_b(s)=b+f(s)\in(0,1)$ where $f$ is a nonconstant real trigonometric polynomial of degree $D$ with only nondegenerate critical points $c_i$, $1\le i\le K\le2D$. Set $v_i=b+f(c_i)+J$, where $J\ge1$ is any fixed integer. As before $\mu_b=\int x_b$ is irrational and $R=Q/(\mu_b+J)$ for integers $Q\to\infty$. Let $G_3(t)=\min\{1,2(t+3)/(3t+1)\}$, $G_3(\infty)=2/3$, with $T$ denoting the usual exponent of integer approximation and $T=\infty$ on rational inputs.
+\begin{theorem}\label{th}
+Assume $P\ge2D$. If $f$ is a sinusoid of degree one, then at all admissible $b$ with irrational mean, uniformly with respect to the clock registration and reset,
+\[
+ \liminf_{Q\to\infty}\frac{-\log E(R)}{\log R}
+      =2+\min_i G_3(T(x_b(c_i))).
+\]
+For a general fixed Morse shape the same statement holds outside a finite set of admissible biases depending only on the shape and $J$. The finite set described below is only a possible obstruction, not a list of proved failures. The conclusions are unchanged on positive fixed multiples of the integer $Q$.
+\end{theorem}
+\paragraph{The finite test.} For each nonempty subset $S$ of the critical nodes define the complex matrix
+\[
+ V_S=(\exp(-2\pi ikc_i))_{k\in\{-D,\ldots,-1,1,\ldots,D\},\,i\in S}.
+\]
+If it has full column rank, mark no bias. Otherwise its kernel has dimension exactly one since adding its missing row $k=0$ gives a matrix with $2D+1$ consecutive rows and distinct nodes, hence full column rank. Let $w$ generate that kernel. Mark a bias only if, for all $i\in S$, the strictly positive numbers
+\begin{equation}\label{weights}
+             v_i^{4/3}|f''(c_i)|^{-1/3}
+\end{equation}
+are proportional to $|w_i|$ with a common positive factor. Zero coordinates of $w$ preclude this condition. If every node in $S$ is on the same level $f(c_i)=v$, the level polynomial $f-v$ has at least $2|S|$ zeros counted with multiplicity, so $|S|\le D$. The positive rows $k=1,\ldots,D$ are consecutive and already injective. Thus a rank-deficient $S$ has two distinct levels. For such a pair $i,j$ the ratio of the expressions in \eqref{weights} is strictly monotone in $b$ on the admissible interval since $f(c_i)\ne f(c_j)$ and $v_i,v_j>0$. Their proportionality to the fixed kernel-coordinate ratio occurs at most once. Marking over the finitely many $S$ gives at most finitely many candidates.
+
+\paragraph{Why the test works.} The upper bound on the energy and its cubic floor use no guard, by \cite{locked}. It remains to witness any subcubic exponent. Consider first the case where no extremum is rational and a site $i_0$ has type $t_*>5$ governing the conjectured slope (the maximum type for Morse shapes). For $h\to\infty$ define
+\[
+ t_i(h)=\frac{-\log\|h/v_i\|}{\log h}.
+\]
+Rational inversion and integer translation preserve type. Take a sequence along which $t_{i_0}(h)\to t_*$, then pass to a subsequence so that every $t_i(h)$ converges to $t_i^\circ\in[0,\infty]$. Choose $\beta>8$ arbitrarily near, but below, $(3t_*+1)/2$, or arbitrarily large if $t_*=\infty$; exclude the finitely many numbers $(3t_i^\circ+1)/2$ when finite. Choose $Q$ nearest $(\mu_b+J)h^\beta$, including within a prescribed fixed-step sublattice if desired.
+ 
+For the one carrier $h$, at most the terms $m_i=\operatorname{round}(h/v_i)$ near $c_i$ can turn. Other indices and all regular pieces collectively cost $O((hR)^{-1/2})$ in each bounded physical line, by the reciprocal-shell bound in \cite{locked}. The characteristic spatial width at $c_i$ is $(m_iR)^{-1/3}$, and the rescaled linear detuning is comparable to
+\[
+                    R^{2/3}h^{-1/3}\|h/v_i\|.
+\]
+Because $\beta$ avoids the listed endpoints this either tends to zero or tends to infinity for each $i$. In the latter case the detuned cap bounds that site's term by $o(h^{-1}(hR)^{-1/3})$. In the former case the centered cubic oscillatory integral is nonzero, real, and independent of the sign of $f''$ in modulus. The set $S$ of these sites includes $i_0$. For a base integer $\ell_0$ nearest $hR$ and each bounded integer $k$, its contribution to $c_{\ell_0+k}$ is
+\[
+ h^{-1}(hR)^{-1/3}
+   \sum_{i\in S} a_i(h,R,\theta)\exp(-2\pi i k c_i)
+       +o(h^{-1}(hR)^{-1/3}),
+\]
+with $|a_i(h,R,\theta)|=(C+o(1))v_i^{4/3}|f''(c_i)|^{-1/3}$, a universal $C>0$. Indeed the sawtooth coefficient has modulus $1/(2\pi m_i)$ and the cubic core modulus is a common constant times $(m_iR |f''(c_i)|)^{-1/3}$. The bounded order shift changes the local phase by $-k c_i+o(1)$. The $o(1)$ is uniform over the phases; no averaged cancellation assumption is made. The $O((hR)^{-1/2})$ terms are negligible on this scale since $\beta>8$. When one or both critical values are rational, choose $h$ fixed with the target reciprocal denominator dividing $h$; then the centered sites are precisely those where $m_i=h/v_i$ is an integer. The same modulus formula holds exactly to leading order, and noncentered terms are $O_h(R^{-1/2})$. In this rational case arbitrary large $Q$ are permitted.
+
+If $\ell_0-hR$ remains separated from zero, $2D$ consecutive allowed rows on $|\kappa|\le D$ are bounded away from DC and give an injective Vandermonde. Near zero use all nonzero shifts in $[-D,D]$; by continuity the fixed multiplier is bounded below there, even at the two passband boundaries. Off the finite marked bias set, the image under $V_S$ of the compact torus of vectors with moduli \eqref{weights} stays a positive distance from zero. Hence at least one of these non-DC line coefficients has the desired order uniformly over phases, for all sufficiently large members of the chosen subsequence. This proves the lower energy subsequence, and $\beta$ approaching the endpoint gives Theorem~\ref{th}. If $S$ changes along other sequences it does not matter: there are finitely many possible sets and the preceding proof already provides the required witnesses.
+ 
+For a degree-one sinusoid, its two extrema are antipodal, with equal $|f''|$ and distinct positive $v_i$. On the two nonzero rows $k=\pm1$, a null vector of the two columns must have equal coordinate moduli. The two values \eqref{weights} are never equal. Singleton sets have full rank. Hence no admissible bias is marked, proving the first assertion. The asymmetry comes from the different \emph{state harmonic indices} at a common carrier, not from changing the physical waveform phase, filter passband or integrator reset.
+\paragraph{Algebraic shapes: no exclusions.} If the trigonometric Fourier coefficients of the fixed Morse shape $f$ are algebraic, the formula holds at \emph{all} admissible biases of irrational mean. To see this, each $\exp(2\pi i c_i)$ is a nonzero algebraic root of the polynomial obtained by multiplying $f'/(2\pi i)$ by the $D$th power of the circle variable. Thus $f(c_i)$ and $f''(c_i)/(4\pi^2)$ are algebraic. A one-dimensional kernel of the algebraic matrix $V_S$ has an algebraic spanning vector; absolute values and their ratios are real algebraic. Raising a matched pair's modulus equation to the positive rational power $3/4$ and absorbing algebraic curvature ratios gives $b+f(c_i)+J=A(b+f(c_j)+J)$ with $A>0$ algebraic. Since these levels are distinct, $A\ne1$, proving each possibly marked $b$ algebraic. At such a $b$ all critical values are algebraic. If all are irrational, Roth's theorem \cite{roth} gives $T=1$ at each, so the cubic floor and the cap upper bound from \cite{locked} suffice. If some critical value is rational, fix a compatible carrier $h$ for this target. Along infinitely many $Q$ (including on any fixed-step sublattice), $\{hQ/(\mu_b+J)\}\in[1/4,3/4]$ by irrationality of $\mu_b$. Use the $2D$ consecutive rows bounded away from zero in the passband to separate \emph{all} exactly centered sites; noncentered terms have smaller order since $h$ is fixed. No modulus matching is relevant with these consecutive rows. Thus a rational extremum always supplies the predicted liminf, even at a marked bias. This argument does not imply an all-rate two-sided bound in the rational case with several competing sites.
+\paragraph{Acknowledgment.} OpenAI ChatGPT assisted in deriving and reviewing this companion research draft.
+\begin{thebibliography}{1}\bibitem{locked} E. Choudhary, \emph{A fixed arithmetic dependency between the sampling clock and mean: the external-integer-reference family}, companion proof, \texttt{mean-locked-clock.tex}.
+\bibitem{roth} K.~F. Roth, Rational approximations to algebraic numbers, \emph{Mathematika} \textbf{2} (1955), 1--20. doi:10.1112/S0025579300000644.
+\end{thebibliography}\end{document}
+

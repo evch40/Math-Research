@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}\newcommand{\e}{\mathrm e}
+\title{A log-log lower excursion of synchronized cubic energy at a half-sample trigger}
+\author{Evyavan Choudhary\\Georgia Institute of Technology, Atlanta, Georgia 30332, USA}\date{}
+\begin{document}\maketitle
+A fixed half-sample registration suffices for every nonconstant trigonometric waveform, not just a tone. We give a lower bound at an unbounded sequence of sampling rates, not a feasible excursion time, an all-rate lower bound of this size, or a sharp upper growth law.
+
+\paragraph{Model.} Fix a real trigonometric polynomial $x$ of degree $D\ge1$, $0<x<1$, normalized period one, irrational mean $\mu$ and physical period $P\ge2D$. At integer $N=P\lambda_N$, take the ordinary first-order greedy modulo-one state and the signed signal $2x(t/P)-1$. Sample $x((n+1/2)/N)$ and reconstruct with the actual timestamps. Take the bilateral long-time signed mean-square error $E_N$ at each rate with a fixed real Schwartz kernel $g$ whose compact Fourier transform (cycles per unit time) is one on $[-1/2,1/2]$. State harmonics are orthogonal for irrational $\mu$ independently of reset~\cite{clock}. Write $S_N=\lambda_N^3E_N$, $\e(v)=e^{2\pi iv}$,
+\[
+ f(s)=\sqrt{|x'(s)|}\,\e(\operatorname{sgn}(x'(s))/8),\qquad
+ f_\ell=\int_0^1 f(s)\e(-\ell s)\,ds .
+\]
+Let $Q$ be the least common multiple of denominators of the rational critical values $x(c)$, $x'(c)=0$, with $Q=1$ if there are none.
+\begin{theorem}
+For every $0<|\ell|\le D$ and fixed integer step $L\ge1$,
+\begin{equation}\label{eq:result}
+ \limsup_{L\mid N,\,N\to\infty}\frac{S_N}{\log\log N}
+ \ \ge\ \frac{4\ell^2}{Q P^3}|f_\ell|^2 .
+\end{equation}
+At least one such coefficient is nonzero. For every finite threshold the set of rates exceeding it has positive lower density relative to this sublattice, with the density allowed to depend on the threshold.
+\end{theorem}
+\begin{proof}
+Choose a small $\eta>0$. Take positive integers $m\equiv1\bmod Q$ with $\|mx(c)\|\ge\eta$ at all critical sites, where $\|\cdot\|$ denotes distance to an integer. For rational levels this inequality is automatic on the progression for sufficiently small $\eta$, since each lies strictly between zero and one. For each irrational level, Weyl equidistribution along the progression discards at most a relative proportion $2\eta$ in the limit. Thus the good set $\mathcal G_\eta$ has lower natural density at least $Q^{-1}(1-2J\eta)$ for the fixed finite number $J$ of sites. Partial summation gives the same lower bound on the lower limit of $(\log M)^{-1}\sum_{m\in\mathcal G_\eta,\,m\le M}1/m$.
+
+For $m\in\mathcal G_\eta$ let $s_i\in[0,1)$ range over the simple roots $x(s_i)=h_i/m$ with integral $h_i$. Set $B_i=m\int_0^{s_i}x(s)\,ds-h_i s_i$. At the aligned phases the spatial root sum is
+\[
+ W_m=\sum_i(m|x'(s_i)|)^{-1/2}\e(\operatorname{sgn}(x'(s_i))/8-\ell s_i).
+\]
+Then $W_m/\sqrt m\to f_\ell$ as $m\to\infty$ through the good set. Indeed it is a Riemann sum, of mesh $1/m$, in the horizontal level $v=h/m$. On each regular inverse branch its integrand is $|x'(s(v))|^{-1/2}\e(\operatorname{sgn}(x')/8-\ell s(v))$. Substitution $dv=|x'|\,ds$ gives $f_\ell$ as the integral over all branches. At a critical value of order $p$ its singularity from each affected branch is bounded by $C|v-x(c)|^{-\alpha}$, $\alpha=(p-1)/(2p)<1$. For grid points within horizontal distance $a$, the nearest is separated by $\eta/m$ and the others have spacing $1/m$. Their normalized total magnitude is $O_\eta(m^{\alpha-1}+a^{1-\alpha})$, uniformly. Exclude such strips about finitely many values, use ordinary compact Riemann convergence, and then let $a\downarrow0$. Regular wrap cuts of the parameter circle cause no difficulty.
+
+\paragraph{Quantitative phase alignment.}
+Use the physical row $\kappa=\ell+\langle mN\mu\rangle$ (centered fractional part), so its frequency is $\kappa/P$. For $m\le M$ good and $N\ge M^{100}$, the synchronous coefficient admits the following expansion up to a common unit factor; the remainder is uniform for bounded $\kappa$:
+\begin{equation}\label{eq:row}
+ \sqrt N A_m(\kappa)=
+ \sum_i(m|x'(s_i)|)^{-1/2}
+  \e(NB_i+\operatorname{sgn}(x'(s_i))/8-\kappa s_i)
+ +O_{x,g,\eta}(M^6N^{-1/10}).
+\end{equation}
+To see the half-trigger phase, let $F' = x-\mu$ and let $F_N$ be the centered midpoint primitive of the clock expansion~\cite{clock}. The integral at spatial order $k=N(h-m\mu)+\kappa$ has phase $mN F_N(s)-ks$, up to the common state phase. Its evaluation offset $(\xi+1/2)/N$ contributes $\e(k(\xi+1/2)/N)$ with $\xi=1/2$. The dependence on $h$ is $\e(h)=1$; all other factors here are common to that row. Thus no independent phase has been assigned to different aliases.
+
+For completeness, $\|F_N-F\|_\infty=O_x(N^{-2})$ by the finite-spectrum multiplier $(\pi j/N)/\sin(\pi j/N)$. The $|h|>C_x M$ tail of the periodic integral is $O_x(1/N)$ before scaling, by integration by parts ($O_x(m/(Nh^2))$ per order). For each of $O_x(M)$ remaining $h$, replacing $F_N$ by $F$ costs $O(M/N)$. Separate the bounded amplitude $\e(-\kappa s)$. Good critical distances give $|x'(s_i)|\gtrsim_{x,\eta} M^{-5}$ conservatively, by local order of contact and horizontal separation $\eta/m$; roots for fixed $h$ are separated by $\gtrsim M^{-5}$ by bounded $x''$. Recut each circle integral a fixed distance from its at most $2D$ roots, restoring the original lifts after the calculation: shifting by one gives the unit factor $\e(N(m\mu-h)-\kappa)=1$. On cores of radius $r=N^{-2/5}\ll M^{-5}$ the quadratic expansion costs $O(M N^{3/2}r^4+\sqrt N r^2)$ after scaling. The Gaussian tails cost $O(M^5/(\sqrt N r))$. Off the cores, $|x-h/m|\gtrsim M^{-5}r$ by the critical separation at extrema and Taylor at core boundaries, so monotone first derivatives give the same bound. The complete Gaussian contributes magnitude $(m|x'|)^{-1/2}$ and phase $\e(\operatorname{sgn}(x')/8)$. Summing the fixed number of roots and $O(M)$ levels gives~\eqref{eq:row} (the argument is the uniform saddle calculation of~\cite{cesaro}). The aligned row has total absolute coefficient sum $O(M^{7/2})$ even with these crude derivative bounds.
+
+There are $O_x(M^2)$ actions $B_i$ for all good $m\le M$, as $O_x(m)$ roots occur per $m$. Apply the elementary simultaneous box principle to these actions and $\mu$, multiplied by the smallest multiple $L_M$ of $L$ above $M^{100}$. With accuracy $M^{-10}$ in every coordinate, there is $N=L_M n$ such that
+\[
+ M^{100}\le N\le L_M\lceil M^{10}\rceil^{C_x M^2},
+ \qquad \|NB_i\|\le M^{-10},\quad \|N\mu\|\le M^{-10}.
+\]
+Indeed partition the finite-dimensional torus into the corresponding equal boxes and difference two of the first one more than the box count of successive multiples. No independence or quantitative discrepancy of the actions is assumed. Consequently $|\kappa-\ell|\le M^{-9}$, uniformly over the selected $m$. Formula~\eqref{eq:row} has modulus $|W_m|+o(1)$ on these rows, uniformly (absolute errors $O(M^{7/2}M^{-9}+M^6N^{-1/10})$). The filter gain tends to one, including when $\ell/P$ is precisely the passband edge, by continuity.
+
+In the signed spectral identity~\cite{clock}, the pair of modes $\pm m$ with the one chosen row and its conjugate contributes
+\[
+ \frac{2}{\pi^2P^3 m^2}\,
+ |\widehat g(\kappa/P)|^2\,N^2|1-\e(-\kappa/N)|^2\,
+    |\sqrt N A_m(\kappa)|^2
+\]
+to $S_N$. Here $N^2|1-\e(-\kappa/N)|^2\to4\pi^2\ell^2$ uniformly. For any fixed $\epsilon>0$, all sufficiently large good $m$ have $|W_m|/\sqrt m\ge |f_\ell|-\epsilon$. Sum the nonnegative contributions through $M$. Since $\log\log N\le(2+o(1))\log M$, the lower density computation yields~\eqref{eq:result} on sending $\epsilon,\eta\downarrow0$. There is no upper bound here for $\log\log N$–normalized energy. For positive-density exceedances, choose a \emph{finite} set of good harmonics with aligned sum above the desired threshold by a strict margin. The orbit of their actions and $\mu$ has positive relative frequency in every neighborhood of zero in its compact subgroup (also after restriction to multiples of $L$). Continuity of the finite sums and the fixed-$m$ large-$N$ expansion give positive lower density of exceedances. This argument makes no density claim uniform as the threshold increases.
+
+Finally, $x'$ has no constant Fourier component and has degree at most $D$. If all $f_\ell$ with $0<|\ell|\le D$ vanished, then $\int_0^1 f(s)x'(s)\,ds=0$. Its imaginary part is in fact $2^{-1/2}\int_0^1|x'|^{3/2}\,ds>0$. This completes the proof.
+\end{proof}
+\paragraph{An auditable coefficient.}
+For $x(s)=b+A\cos(2\pi s)$ and $\ell=1$, the half-periodic even-curvature part contributes zero and
+\[
+ f_1=-\sqrt{\pi A}\int_0^1|\sin(2\pi s)|^{3/2}ds
+     =-\sqrt A\,\frac{\Gamma(5/4)}{\Gamma(7/4)} .
+\]
+Take $A=1/8,\ b=\sqrt2/3,\ P=2$. Both critical values are irrational, so $Q=1$. Equation~\eqref{eq:result} has right side $0.0607899893\ldots$; the simpler strict lower bound $\pi/64>3/64$ follows already from $|\sin|^{3/2}\ge\sin^2$. The companion finite root-sum calculation evaluates the target expression without claiming to realize its clock. For each $m$ with both critical distances $\ge1/16$, take $s_h=\arccos((h/m-b)/A)/(2\pi)$ and use the exact paired summand $2\cos(2\pi(s_h+1/8))/\sqrt{|x'(s_h)|}$ in $m^{-1}\sum_h$. Of $8192$ harmonics, $6399$ pass this cutoff; their aligned chosen-line target power is $0.91618$ in cubic units. These are floating-point diagnostics of the coefficient and positive sums, not a finite-rate validation or a precision claim about any hardware.
+\paragraph{Acknowledgment.} OpenAI ChatGPT assisted in developing and checking this research draft.
+\begin{thebibliography}{9}
+\bibitem{clock} E.~Choudhary, \emph{Clock coherence and critical values in first-order sigma--delta quantization}, companion research draft, synchronized energy identity and midpoint primitive.
+\bibitem{cesaro} E.~Choudhary, \emph{Almost-every-bias convergence for the full integer-rate Ces\`aro sequence}, companion proof note.
+\end{thebibliography}
+\end{document}

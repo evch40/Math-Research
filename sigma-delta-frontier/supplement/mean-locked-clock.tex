@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\T}{\mathbb T}\newcommand{\e}{\mathrm e}\newtheorem{theorem}{Theorem}
+\title{A fixed arithmetic dependency between the sampling clock and mean:\\the external-integer-reference family}
+\author{Evyavan Choudhary\\Georgia Institute of Technology, Atlanta, Georgia 30332, USA}\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}\maketitle
+This note complements the synchronized and rationally independent classifications for a nonconstant real trigonometric waveform $x(s)\in(0,1)$ of degree $D$, physically $2x(t/P)-1$ with $P\ge2D$. The continuous-time first-order reconstruction, fixed real Schwartz kernel, unit physical passband, compact Fourier support and bilateral long-time mean-square $E$ are as in \cite{main}. The mean $\mu=\int_0^1x$ is irrational. We address a degenerate rank-one torus rotation which is neither synchronous nor close to full Haar in its relation coefficients. Choose a fixed integer $J\ge1$, and let
+\[
+                         R=R_Q=Q/(\mu+J),\qquad Q\in\mathbb N .
+\]
+Here $R=P\lambda$ is the number of samples per period and is irrational, yet $\mu-Q/R=-J$. The integer $J$ specifies a family of physical sampling frequencies, not an additive voltage or a change of quantizer. Denote by $p_c$ the order of the zero of $x-x(c)$ at a critical point $c$, $d_c=p_c+1$, and $T_c$ the integer approximation exponent of $x(c)$ (infinite for rational values).
+\begin{theorem}\label{m}
+For $P\ge4D$,
+\[
+ \liminf_{Q\to\infty}\frac{-\log E(R_Q)}{\log R_Q}
+ =2+\min_c \min\left\{1,\frac{2(T_c+d_c)}{d_cT_c+1}\right\},
+\]
+using $2/d_c$ at $T_c=\infty$. The bounds establishing this statement are uniform in the waveform registration and reset, which need not be held fixed as $Q$ varies. Without a guard, the right side is still a lower bound on the negative logarithmic slope, and a uniform cubic energy floor holds. For almost every admissible fixed bias of a fixed shape, $c_xR^{-3}\le E(R)\le C_x R^{-3}\log(2R)$ without the guard, with the clocks chosen from that waveform's mean. In particular there is a true cubic logarithmic limit in this metric statement. One rational extremum and one irrational extremum of a pure sinusoid give $E(R)\asymp R^{-8/3}$ at every sufficiently large $Q$, even at $P=2$.
+\end{theorem}
+The theorem is unchanged along positive multiples of any fixed integer step in $Q$. No conclusion for every sequence of correlated clocks is asserted. In particular these are not two quantitatively independent rotation frequencies.
+
+\section*{One-dimensional line coefficients}
+Write $\e(t)=\exp(2\pi it)$, $B(z)=\{z\}-1/2$, and use the periodic primitive from \cite{main},
+\[
+ F_R(s)=\sum_{0<|j|\le D}a_j\e(js)/(2iR\sin(\pi j/R)),\qquad
+ x_R=\mu+F_R',\qquad y=x+J,\quad y_R=x_R+J.
+\]
+After an origin shift in $s$, the state is sampled along $s=n/R+\tau$ from $V(s)=B(\theta+Qs+RF_R(s))$. The parameter $\theta$ absorbs the integration constant, registration and reset. This follows from the exact primitive and $n\mu\equiv Qn/R\pmod1$. Its lifted argument increases strictly for all large $R$, because its derivative is $R y_R(s)>0$. It has degree $Q$ around the circle, so $V$ has exactly $Q$ jumps and total variation at most $2Q$. The orbit in $s$ is equidistributed at every start; the finitely many ties do not affect time averages.
+
+For $c_\ell=\int_0^1 V(s)\e(-\ell s)\,ds$ and $G(\kappa)=\widehat g(\kappa/P)$, the exact energy is
+\[
+ E(R)=4\sum_{\ell,h\in\Z}|c_\ell|^2|1-\e(-\kappa/R)|^2|G(\kappa)|^2,
+ \qquad \kappa=\ell-hR.
+\]
+Different $(\ell,h)$ give distinct physical lines since $R$ is irrational. This follows by the orbit mean, time Fourier expansion, differencing and interpolation as for the rank-two identity; registration phase $\e(\ell\tau)$ disappears after squaring, while the parameter $\theta$ inside $c_\ell$ remains. For $|\kappa|\le K$ and a fixed $h$, there are $O_K(1)$ eligible $\ell$. For $|h|>R$ and large $R$, $|\ell|\asymp |h|R$, whence $|c_\ell|\lesssim Q/|\ell|\lesssim1/|h|$ by bounded variation. This whole range contributes $O(R^{-1})$ to $R^2E$. Equivalently, differentiating the sawtooth distribution gives $2\pi i\ell c_\ell=-\sum_j \e(-\ell s_j)$ for $|\ell|>D$, where $s_j$ are the $Q$ distinct downward jumps.
+
+For each remaining $(\ell,h)$,
+\[
+ c_\ell=-\sum_{m\ne0}\frac{\e(m\theta)}{2\pi i m}\,
+       \int_0^1\e(mR F_R(s)-(\ell-mQ)s)\,ds .
+\]
+Use bounded Fej\'er approximants to the sawtooth and dominated convergence on $s$ to justify the identity at every $\theta$; absolute convergence of the resulting coefficient series follows from the nonstationary tail below. The derivative of the phase inside $\e$ is $R[m y_R(s)-h]-\kappa$. In particular double collisions have been resolved into a \emph{single} fixed integer $h$ but a coherent sum over the state index $m$.
+
+\section*{An estimate with the roles of the integers exchanged}
+Sign reflection handles $h<0$. At $h=0$ all $m$ are nonstationary: monotone first-derivative bounds on a fixed number of arcs give total $O(R^{-1})$ for each $c_\ell$. More generally at $1\le h\le R$ terms with $m$ outside $c h\le m\le C h$ (including negative $m$) cost in total $O(\log(2h)/(Rh))$, by first derivatives uniformly $\gtrsim R(|h|+|m|)$ and the weight $1/|m|$. Choose $c,C$ using the positive lower and upper bounds of $y_R$. Constant smooth weights or a fixed trigonometric polynomial obey the same nonstationary bounds. All pointwise arguments below also hold with such a weight.
+
+For $m\asymp h$ the regular portions of each integral cost $O((hR)^{-1/2})$. Near a critical point of order $p$, value $v=y(c)$, write $d=p+1$. The local bound is
+\[
+ \lesssim \min\{(mR)^{-1/d},\,R^{-1/2}m^{-1/(2p)}
+             |h-mv|^{-(p-1)/(2p)}\}.                                      \tag{1}
+\]
+We recall why the rank-two continuous-integral estimate from \cite{main} applies even though the terms are being added coherently here. In $s=c+t$, for $j=0,1$,
+$|x_R^{(j)}-x^{(j)}|\lesssim R^{-2}(|t|+R^{-1})^{\max(p-j-2,0)}$, by expansion of the analytic even finite-spectrum multiplier $(\pi k/R)/\sin(\pi k/R)$. Beyond $C/R$ the phase second derivative has magnitude $\asymp mR|t|^{p-1}$. Dyadic shell bounds sum to the first cap by stopping at $t_*=(mR)^{-1/d}$. If $\Delta=|h-mv|\gg m t_*^p$, replace the cutoff by a small constant times $(\Delta/m)^{1/p}$; inside use finitely many monotone first-derivative bounds $O((R\Delta)^{-1})$, outside use the shell bounds to get the second cap. If $\Delta$ is smaller the first cap implies both. These arguments are uniform for $m\lesssim R$ and fixed $|\kappa|\le K$.
+
+For one critical point exclude the integer $m$ nearest $h/v$. On the other $m\asymp h$, the values $|h-mv|$ are bounded below by a fixed positive constant and have bounded multiplicity in unit shells. Summing the second cap times $m^{-1}$ gives
+\[
+ O\left(R^{-1/2}h^{-1-1/(2p)}
+       \sum_{n\lesssim h}(1+n)^{-(p-1)/(2p)}\right)=O((hR)^{-1/2}).
+\]
+For the nearest index, $|h-mv|=v\|h/v\|$. If that index is outside the comparable range no extra term is needed. Squaring the bound on the sum of contributions, with only finitely many critical points, now gives
+\[
+ R^2E(R)\lesssim R^{-1}\log(2R)+
+ \sum_{c}\sum_{h\le R}h^{-2}
+ \min\{(hR)^{-2/d_c},\,R^{-1}h^{-1/p_c}\|h/y(c)\|^{-1+1/p_c}\}.             \tag{2}
+\]
+The $h=0$ terms are harmless. The roles of the indices are the reverse of those in synchronized sampling: the relevant irrational numbers here are the \emph{reciprocals of the critical values shifted by the integer reference}.
+
+For any nonzero $v$ the type of $1/v$ equals that of $v$; for an irrational value, invert its rational approximants, whose numerator and denominator are comparable on compact neighborhoods of $v$. Integer translation also preserves type. The capped continued-fraction summation of \cite{main}, applied to $1/y(c)$ and the integer variable $h$, gives exactly the stated lower bound on the logarithmic exponent. Explicitly for consecutive convergent denominators $q<Q'$ separate $q\le h<Q'$ into length-$q$ blocks. Dropping the one nearest fractional part per block leaves a sum of inverse powers $\ll q$ because the other points are $1/(2q)$-separated and the exponent is below one. The omitted group summed in block index costs
+\[
+ C q^{-2}\min\{(Rq)^{-2/d},R^{-1}q^{-1/p}(Q')^{1-1/p}\}.
+\]
+Use $Q'\ll q^\tau$ for each $\tau>T$ and balance at $q=R^{(d-1)/(d\tau+1)}$; for rational or infinite type sum the turning cap. The metric cubic upper follows from summability of $\sum h^{-2-1/p}\|h/y(c)\|^{-1+1/p}$ almost everywhere in the input bias: map that bias smoothly to $1/y(c)$ with derivative bounded away from zero on each bounded admissible interval, then apply Tonelli.
+\section*{A fixed carrier giving the all-rate floor}
+The interval of reciprocals $[1/\max y,1/\min y]$ is a nondegenerate closed subset of $(0,1)$. Let $h_0$ be the least denominator of any rational in it. Exactly one integer $m_0$ satisfies $m_0/h_0$ in this interval: two consecutive numerators $m,m+1$ would enclose $m/(h_0-1)$ strictly between them, since $1\le m<h_0-1$. Nonconsecutive ones enclose consecutive ones. Thus for this fixed $h_0$ the integrals $m\ne m_0$ are nonstationary, jointly $O(R^{-1})$ after summation with $1/m$ weights. This estimate is uniform in reset, registration, and $\kappa$ on fixed support.
+
+The finitely many sites $s_i$ with $x(s_i)=h_0/m_0-J$ have maximum contact order $p_*$. The single $m_0$ integral contributes order $R^{-1/(p_*+1)}$ from the sites of that highest order. More precisely, for $\ell_0$ nearest $h_0R$ and bounded integer $k$, the vector of line coefficients at $\ell_0+k$ has this scale times a sum $\sum_i b_i(R)\e(-k s_i)+o(1)$, with fixed positive lower and upper bounds on $|b_i(R)|$ (only top-order sites are included). This follows by Taylor expansion on the scale $(m_0R)^{-1/(p_*+1)}$, with tails by first-derivative estimates or the second-derivative shell estimate. For simple crossings apply ordinary nondegenerate stationary phase; the endpoint perturbation from $x_R-x$ is $O(R^{-2})$ and gives $o(1)$ at fixed $m_0$ in the scaled phase. For higher orders the same effective-waveform bound following (1) gives $O((Rt_*)^{-2})$ on bounded scaled intervals. The reset only contributes the same unit $\e(m_0\theta)$ to these coefficients. The oscillatory monomial integral is nonzero for either parity of the order by the Gamma integral.
+ 
+For $P\ge2D$, $2D$ consecutive nonzero pass lines suffice away from DC alignment. Near alignment take the $2D$ nonzero index shifts in $[-D,D]$; continuity gives a positive lower filter gain even at the two edges. Their evaluation matrix $\e(-k s_i)$ has full column rank: an annihilating vector for all nonzero moments up to $D$ would annihilate the zero moment too upon testing $x-(h_0/m_0-J)$, a polynomial vanishing on all the sites with nonzero constant coefficient $\mu-(h_0/m_0-J)$. The consecutive Vandermonde is injective. The matrices away from such alignment have consecutive rows and are injective directly. Thus uniformly some passed line bounded away from DC has modulus $\gtrsim R^{-1/(p_*+1)}$ even after the $O(R^{-1})$ nonstationary tail. In particular $E(R)\gtrsim R^{-3}$.
+
+\section*{Subcubic lower witnesses under a guard}
+At a target $c$ put $v=y(c)$, $p=p_c$, $d=p+1$. First take an irrational target with $G_d(T_c)<1$, where $G_d(T)=\min(1,2(T+d)/(dT+1))$. Choose
+\[
+ \frac{2d-1}{d-2}<\tau<T_c,\qquad
+ \frac{2(d+1)}{d-2}<\beta<\frac{d\tau+1}{d-1}.
+\]
+For a sequence $h\to\infty$, $\|h/v\|\le h^{-\tau}$. Let $m_*$ be its nearest integer, and choose $Q$ nearest $(\mu+J)h^\beta$ (or nearest in the fixed sublattice). Then $R\asymp h^\beta$, $m_*\asymp h$, $|h-m_*v|\lesssim h^{-\tau}$. To isolate the target use the polynomial
+\[
+ W(s)=\prod_{z\ne c:\,x'(z)=0}\big(1-\e(\pm(s-z))\big)^{p_z-1}.
+\]
+It has one-sided degree at most $2D-1$ from the root count of $x'$. For each fixed $h$, choose up to $2D$ successive dimensionless physical lines $\kappa=\ell-hR$ on the positive or negative side with $1/2\le|\kappa|\le2D$. These lines pass with unit gain and uniform nonzero differencing factor if $P\ge4D$. Choosing the sign in $W$ realizes its insertion in the Fourier coefficient of $V$ via this linear combination of actual passed lines. The bounded coefficient norm is independent of $h,Q,\theta$; $W(c)\ne0$.
+
+For every unwanted critical site $z$ and every $m\asymp h$, the central core on scale $t_z=(mR)^{-1/(p_z+1)}$ costs $O(t_z^{p_z})=O((mR)^{-1/2})$ after weighting. The shell integrals are bounded by $C(mR)^{-1/2}t^{(p_z-1)/2}$ from the second-derivative test and the weight's vanishing order. Summing shells and then the $1/m$-weighted comparable $m$ gives $O((hR)^{-1/2})$. Regular positions and all $m\ne m_*$ at the target have this same combined bound by (1) and the distance-shell argument preceding (2).
+
+At the remaining pair $(m_*,c)$ put $t_*=(m_* R)^{-1/d}$. On that spatial scale the detuning costs $O(R t_* |h-m_*v|)=o(1)$ and the bounded line shift $O(t_*)$. The primitive error from replacing $x_R$ by $x$ is $O((Rt_*)^{-2})$ on each fixed scaled interval just as after (1). The limiting coefficient is a unit phase times $W(c)t_*$ times a nonzero monomial integral, with coefficient depending only on the first nonzero derivative of $x-x(c)$. On $|s-c|\ge M t_*$ within that arc the shells cost $O(t_* M^{-(p-1)/2})$; take $M$ large first. Including the sawtooth weight, the target contributes modulus $\gtrsim h^{-1}(hR)^{-1/d}$. The total remainder is negligible since
+\[
+ (hR)^{-1/2}=o(h^{-1}(hR)^{-1/d})
+\]
+under the stated choice of $\beta$ (indeed $\beta>(d+2)/(d-2)$ suffices for this comparison). At least one line consequently gives $E(R)\gtrsim R^{-2}h^{-2}(hR)^{-2/d}$. Let $\beta$ then $\tau$ approach their upper endpoints. For infinite type let $\tau\to\infty$. For rational $v$ keep its compatible $m_*,h$ fixed with $m_*v=h$. At the other critical sites the same weighting gives $O(R^{-1/2})$ and at the target $m\ne m_*$ are separated. Thus the lower bound $R^{-2-2/d}$ holds at every sufficiently large clock. Combining with the cubic floor proves Theorem~\ref{m}.
+
+In the sinusoid special case with exactly one rational critical value, at its fixed pair $(h,m_*)$ the other critical value cannot satisfy $m\,y(c')=h$ for any integer $m$. All its finitely many potentially relevant terms are therefore $O(R^{-1/2})$ or smaller even \emph{without} inserting $W$. The rational site is a single quadratic extremum; one passed line staying away from DC suffices. This gives the two-sided $R^{-8/3}$ statement at $P\ge2$, and the same one-site reasoning also works at $J=0$ since $x$ stays strictly positive.
+\paragraph{Scope.} The upper derivation works also at $J=0$. The minimal denominator argument works there if the closed reciprocal interval contains at most one integer: if its least denominator is one this is exactly uniqueness, otherwise it is contained in a single unit cell and integer translation recovers the earlier argument. With an arbitrary $J=0$ waveform whose reciprocal range contains several integers we have not proved the all-rate cubic floor by this method. No assumption about the unread portions of historical spectral sources or claim of priority is required for this constructive analysis.
+\paragraph{Acknowledgment.} OpenAI ChatGPT assisted in deriving and checking this research draft.
+\begin{thebibliography}{1}\bibitem{main} E. Choudhary, \emph{Clock coherence and critical values in first-order sigma--delta quantization}, companion research manuscript, sections on stationary integrals, rank-two sampling and arithmetic caps.
+\end{thebibliography}\end{document}
+

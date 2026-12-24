@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm e}
+\title{Comparator-only threshold modulation cannot supply the gain of input-offset injection}
+\author{Evyavan Choudhary\\Georgia Institute of Technology, Atlanta, Georgia 30332, USA}\date{}
+\begin{document}\maketitle
+It matters where the offset is applied. At a comparator with unchanged feedback, the equivalent additive input is the \emph{difference} of the threshold schedule; its cumulative phase is confined to an interval. This gives a coherent obstruction at constant payloads without assuming a stationary threshold schedule. We treat the ideal model only; no transistor, adaptive-threshold, or alternative-decoder claim is made.
+
+\paragraph{Model and headroom.}
+Let $(t_n)$ be an open-loop deterministic or jointly random normalized threshold schedule in one interval $[c-w/2,c+w/2]$, $w<1/2$, fixed independently of the payload. Use
+\[
+ q_n=\lfloor u_{n-1}+x_n+t_n\rfloor,\qquad
+ u_n=u_{n-1}+x_n-q_n,\qquad v_n=u_n+t_n .
+\]
+Then $v_n=\{v_{n-1}+x_n+\Delta t_n\}$, and $x_n-q_n=\Delta v_n-\Delta t_n$. Thus raw output has signed residual $2\Delta v_n-2\Delta t_n$; subtracting the \emph{actual} $\Delta t_n$ from the normalized reconstructed bits gives signed residual $2\Delta v_n$. A one-bit comparator requires $0\le x_n+\Delta t_n\le1$ and an admissible initial state. In steady state the invariant $0\le v_n<1$ suffices. For a literal first sample one may take $u_0=Z-c$, $0\le Z<1$, with $x_1+t_1-c$ strictly in $(0,1)$, or initialize $v_0$ in its wrapped range. An arbitrary large common threshold center with an uncentered raw state must not be presumed a one-bit startup. Stimuli below have strict common headroom for all sufficiently large $\lambda$ at fixed $w$.
+
+Use actual uniform timestamps $n/\lambda$ and signed residual reconstruction by the fixed real Schwartz kernel $\lambda^{-1}g(t-n/\lambda)$, with smooth compact transform equal to one on $[-1/2,1/2]$ in cycles per unit time. Constants are then reconstructed exactly for all sufficiently large $\lambda$. For a constant $x$, apart from an immaterial initial term, $v_n=\{Z+nx+t_n\}$ with an effective phase $Z$ which may absorb an interval center or a reset shift. Write $B(s)=\{s\}-1/2$ and $\e(s)=\exp(2\pi is)$. Both versions of the error are $O_{g,w}(\lambda^{-1})$ in amplitude in the bilateral model, by applying summation by parts to the bounded centered state and using $\lambda^{-1}\sum_n|g(t-n/\lambda)-g(t-(n+1)/\lambda)|\le\lambda^{-1}\|g'\|_1$.
+
+\begin{theorem}\label{thm:main}
+Let $\delta=1-2w>0$, $K=\lceil2/\delta\rceil$, and let $x=1/2+\nu/(2\lambda)$ with $1/(8K)<\nu\le1/(4K)$. For either readout and circular Haar $Z$ independent of the threshold schedule, the lower limit of the expected mean-square error on $[0,T]$, as $T\to\infty$, is at least $c\,\delta^3\lambda^{-2}$ at each sufficiently large $\lambda$, for an absolute $c>0$. For \emph{arbitrary jointly distributed} reset and open-loop schedule, the same lower bound holds, pathwise almost surely and in lower limit of expected mean square, for almost every such $\nu$ at each fixed $\lambda$. The exceptional $\nu$ can depend on the schedule law. This gives worst-constant-payload mean-square order $\Theta_{g,w}(\lambda^{-2})$; it is not a rate law for every single fixed payload as $\lambda$ varies.
+\end{theorem}
+\begin{lemma}[Moments on a proper arc]\label{lem:arc}
+If a probability measure $\sigma$ on the unit circle is supported in an arc of length $1-\delta$ and $K=\lceil2/\delta\rceil$, then $\sum_{k=1}^K|\widehat\sigma(k)|^2\ge 1/(32K)$.
+\end{lemma}
+\begin{proof}
+Rotate the middle of the missing arc to angle zero. Put $\alpha=\pi/(K+1)$, $a_j=\sqrt{2/(K+1)}\sin((j+1)\alpha)$ and $A(\theta)=\sum_{j=0}^{K-1}a_j\e(j\theta)$. Then $\|A\|_2=1$ and $\|A\|_\infty\le\sqrt K$. The real degree-$K$ polynomial $p=(\cos(2\pi\theta)-\cos(\pi\delta))|A|^2$ is nonpositive on the support. The three-term sine recurrence gives $\widehat p(0)=d=\cos\alpha-\cos(\pi\delta)>0$, and the product $(\cos(2\pi\theta)-\cos\alpha)A$ has just two endpoint monomials of coefficient $a_0/2=a_{K-1}/2$. Hence
+\[
+ \|p\|_2\le a_0+d\sqrt K\le(1+\pi/\sqrt2)d\sqrt K .
+\]
+Here $a_0\le\pi\sqrt2 K^{-3/2}$ and, since $\alpha\le\pi\delta/2$, $d\ge2\sin^2(\pi\delta/4)\ge\delta^2/2\ge2/K^2$. Now $d\le|\sum_{k\ne0}\widehat p(k)\widehat\sigma(-k)|\le\|p\|_2(2\sum_{k=1}^K|\widehat\sigma(k)|^2)^{1/2}$. This proves the stated conservative constant.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $M$ observations, set $\beta_{k,M}=M^{-1}\sum_{n=1}^M\e(2k t_n)$. The doubled threshold phases occupy an arc of length $2w$, so Lemma~\ref{lem:arc} gives $\sum_{k\le K}|\beta_{k,M}|^2\ge1/(32K)$ on each realization and at every $M$. Under independent Haar reset, signed state mode $2k$ has coefficient $-1/(2\pi ik)$, multiplied by $\e(2kZ)\e(2knx)\e(2kt_n)$. The raw additive nuisance $-2\Delta t_n$ lies in reset mode zero. Discard all but reset modes $\pm2k$ in Haar Parseval. The physical demodulation of the reconstructed positive mode at $k\nu$ on $[0,M/\lambda]$, after omitting its saw coefficient and common phase, is
+\[
+ \widehat g(k\nu)(1-\e(-k\nu/\lambda))\beta_{k,M}+O_{\lambda,g}(M^{-1}).
+\]
+Indeed the integral of each shifted kernel against the conjugate carrier over the full real line supplies its Fourier gain and grid phase. Replacing the interval by full-line kernels for $1\le n\le M$, and discarding the other grid nodes, costs $O_{\lambda,g}(1)$ in the unnormalized integral by Schwartz end tails, uniformly in unit-modulus sequences. Discrete differencing also costs at most a bounded end term before normalization. Time Cauchy--Schwarz applied in each reset mode thus bounds the lower time-mean square below by the lower limit of
+\begin{equation}\label{eq:mom}
+ \sum_{k=1}^K\frac{|1-\e(-k\nu/\lambda)|^2}{2\pi^2 k^2}|\beta_{k,M}|^2.
+\end{equation}
+All gains are one, and $|1-\e(-k\nu/\lambda)|\ge4k\nu/\lambda$ for the stated range and sufficiently large $\lambda$. The result follows from $\nu>1/(8K)$, $K\le3/\delta$ and the moment lemma. Replacing $M/\lambda$ by arbitrary $T\to\infty$ is harmless for bounded outputs at fixed $\lambda$.
+
+For arbitrary reset there is a separate constant-input argument. Fix first one realization of the entire schedule and reset. For any bounded sequence $a_n$ and any fixed nonzero integer $d$, for almost every $x$ one has $M^{-1}\sum_{n\le M}a_n\e(dnx)\to0$: its squared $L^2([0,1],dx)$ norm is $\le\|a\|_\infty^2/M$ by character orthogonality, Borel--Cantelli on $M=j^2$ gives almost sure convergence there, and the bounded increments fill the square gaps. Intersect this property for the countable weights and integers below. Applying it to $a_n=\e(rt_n)$ and $d=r\ne0$ gives equidistribution of $Z+nx+t_n$ for almost every $x$ by the Weyl criterion. In particular $B$ may be approximated in temporal mean absolute error by its bounded Fej\'er polynomials, since the error is Riemann integrable and its circle $L^1$ norm tends to zero. For the demodulation at $2kx$ all polynomial harmonics $r\ne2k$ vanish by the same weighted estimate with $a_n=\e(rt_n)$ and $d=r-2k$. The raw term with $a_n=\Delta t_n$, $d=-2k$, vanishes as well. Consequently
+\[
+ M^{-1}\sum_{n\le M}B(Z+nx+t_n)\e(-2knx)
+ =-\frac{\e(2kZ)}{4\pi i k}\beta_{k,M}+o(1).
+\]
+The error goes to zero even when $\beta_{k,M}$ does not converge, by taking a fixed polynomial first and then increasing its degree. Demodulating the \emph{total} continuous error at the distinct physical frequencies $\pm k\nu$ now yields the same coefficients as above, by summation by parts and the same end estimate. These finitely many normalized test exponentials have a Gram matrix tending to the identity on expanding time intervals, so the total mean square is bounded below by the sum of their squared projections up to $o(1)$; this replaces reset Parseval without assuming stationarity. Therefore~\eqref{eq:mom} again proves the pathwise lower limit for almost every $x$ in the prescribed band, equivalently almost every $\nu$. Fubini in $x$ and the joint law of reset and schedule, followed by Fatou for nonnegative mean-square losses, proves the asserted almost-sure and expected versions. The proof would fail if the schedule adapted to the unknown $x$.
+\end{proof}
+
+\paragraph{Single-carrier and pointwise form for narrow swing.}
+If $w<1/4$, choose any fixed $0<\nu_0<1/2$ and the constant $x=1/2+\nu_0/(2\lambda)$. Then $|\beta_{1,M}|\ge\cos(2\pi w)$ by projecting the unit phases onto the arc midpoint. With independent Haar reset the expected MSE lower limit is at least $|1-\e(-\nu_0/\lambda)|^2\cos^2(2\pi w)/(2\pi^2)$. A uniform-in-$t$ lower also holds when $2\sin(\pi w)\|g'\|_1<2\pi\nu_0$: the reconstructed single-mode carrier at any time differs from that for the constant midpoint schedule by at most $2\sin(\pi w)\|g'\|_1/\lambda$ before its saw coefficient. The midpoint schedule has constant amplitude $|1-\e(-\nu_0/\lambda)|$ for sufficiently large $\lambda$ by exact interpolation. This pointwise-in-time statement uses Haar reset and bilateral history. The measure-in-payload argument above is instead a long-time assertion.
+
+\paragraph{Limits of the identification.}
+This obstruction is for \emph{threshold-only} changes with unchanged integrator input and feedback; a true additive input offset may accumulate an unbounded phase walk and need not have these preserved carriers. No loophole or bound on comparators with modified feedback, endogenous feedback-dependent schedules, nonlinear demodulation, or arbitrary throughput loss is asserted. With $w=1/2$ the doubled arc can fill the circle, and arbitrary jumps also remove strict common headroom about $x=1/2$. The power $\delta^3$ above is a sufficient uniform constant, not a claimed sharp dependence on swing.
+\paragraph{Acknowledgment.} OpenAI ChatGPT assisted in developing and checking this research draft.
+\end{document}

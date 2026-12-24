@@ -1,0 +1,79 @@
+% Include using booktabs, amsmath and graphicx. Standalone paper and proofs are separate.
+\section{Clock-enable architecture and synthetic timing checks}
+A held trigger code moves an entire acquisition, not the integrator reset or
+individual sample edges. For an integer clock with $N=P\lambda$, the
+controller supplies one registered sample enable every $L$ master ticks with
+the chosen offset $a_j/L$ of a sample interval. A simultaneous registered
+master-tick timestamp is valid on each consuming edge. The decoder uses the
+actual origin; the fixed one-tick setup latency is included. No clock is gated.
+This control does not actuate an unrelated analog sampler. A clock source,
+time-reference calibration, acquisition aperture, startup guard and hardware
+timing closure are outside the digital model.
+
+A dyadic stratified table uses $K=2^k$ equal-probability labels and $L=2^b$
+master ticks per sample. One tap in stratum $j$ is encoded by $j$ followed
+by its stored $b-k$ residual bits. The once-per-capture selector needs $k$
+fair bits or a deterministic repeated sweep; neither an independently
+jittered edge stream nor averaging the reconstructed waveforms represents
+this experiment. Table~\ref{tab:clockhw} distinguishes finite checks at
+moderate rates from large tables whose Fourier geometry alone is certified.
+
+\begin{table}[ht]\centering\small
+\caption{Two nontrivial timing tables, $Q=1$, one sinusoid. Maximum over
+$1\le r\le\lfloor\sqrt N\rfloor$ of the normalized Fourier magnitude.
+The usual equally spaced $K$ indices have maximum exactly one in both rows.
+The second row meets $1/32$; the first uses the weaker degree-one Gram
+criterion. Neither row is a high-rate converter simulation.}\label{tab:clockhw}
+\begin{tabular}{rrrrrr}\toprule
+$N$ & labels $K$ & ticks $L$ & startup bits & residual ROM bits & upper certificate\\\midrule
+$2^{20}$&128&4096&7&640&0.235158\\
+$2^{30}$&16384&131072&14&49152&0.026327\\\bottomrule
+\end{tabular}
+\end{table}
+
+Integer fixed-point Fourier butterflies enclose every tested bin, beginning
+with an interval-enclosed primitive root. An unknown but fixed per-label
+placement error of at most $1/(256L)$ sample intervals adds at most
+$2\pi\lfloor\sqrt N\rfloor/(256L)\le0.00614$ to either coherence
+bound. This is not an aperture-jitter specification. The 128-entry ROM and
+registered controller map under technology-independent synthesis to 74
+flip-flops and 307 combinational primitives, excluding one hierarchy marker.
+No standard-cell area, frequency, power or physical measurements follow.
+A separate 38-step bounded SAT comparison checks the dyadic and programmable
+divider/stamp controllers for arbitrary synchronous controls at small widths,
+including stalls between acquisitions, invalid programmable codes and
+five-bit timestamp wrap.
+
+For energy checks we used $P=2$, $A=\sqrt2/16$,
+$x(t/P)=\mu+A\cos(2\pi t/P)$, the smooth unit-gain-through-$1/2$ filter
+with stopband from $3/4$, and both $\mu=1/2+A$ and $1/2+A+\sqrt2/128$.
+One hundred twenty configurations give the squared loss averaged over
+stated label probabilities, with known times, fixed per-label distortions
+and two alternate stamp assignments. The lag covariance uses direct finite
+tap sums; the continuum uses piecewise analytic Bernoulli antiderivatives.
+The 64-unit lag limit and 512-unit inverse-transform period are numerical
+cutoffs. At $N=256$ for the quadratic-irrational minimum with a fixed
+$1/256$-tick sinusoidal warp, the continuum reference is $1.5530\,10^{-7}$.
+Relative deviations for eight regular, eight stratified, 64 regular, and the
+57 distinct labels from the exact mixed-prime rule are respectively
+$+0.121\%,-0.225\%,-0.0013\%,+0.0242\%$. These are trades between
+available clock choices, not evidence for monotonic or universal improvement.
+Retaining each nominal calibrated code but ignoring its small warp adds only
+about $1.1\,10^{-7}$ \emph{times} that reference. By contrast, ignoring
+the entire deliberate fractional trigger while retaining the common start
+adds $20.23$ times the reference to the eight-stratum result. The sinusoidal
+surcharge for common timestamp error $\delta t$ is exactly
+$8A^2\sin^2(\pi\delta t/P)$ after long-time averaging, not generally in a
+fixed finite record.
+
+Thirty-six guarded direct tap records (32 distinct) in an independent
+lower-rate check have certified decision sequences: all 9,529,344 generated
+decisions including repeats match an interval-rounded fixed-point reference
+for the specified true samples. This does not certify the FFT readout,
+truncation or clock behavior in hardware.
+\begin{figure}[ht]\centering
+\includegraphics[width=.97\linewidth]{figures/clock-book.pdf}
+\caption{Left: matched postfilter energy at five finite rates, moderate
+nonuniform table versus regular and prime grids, all with one common small
+held error curve. Right: separate table geometry check. Neither panel
+represents measured ADC data.}\end{figure}

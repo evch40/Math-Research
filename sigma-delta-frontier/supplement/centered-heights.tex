@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}\usepackage[hidelinks]{hyperref}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newtheorem{theorem}{Theorem}\newtheorem{corollary}{Corollary}
+\title{Removing the synchronized guard band simultaneously at every DC offset}
+\author{Evyavan Choudhary\\Georgia Institute of Technology, Atlanta, Georgia 30332, USA}\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}\maketitle
+A fixed smooth input at the Nyquist boundary can violate the guarded arithmetic formula: a specially chosen infinitely approximable sinusoidal amplitude, mean, and narrow filter do so. Here we give an opposing result with a uniform choice of shape. Every bias of every algebraic-coefficient trigonometric shape obeys the full-band formula, subject to the usual headroom and irrational-mean assumptions. More generally, after one generic choice of analog gain on any fixed shape, the formula holds at \emph{all} DC offsets at once. This is not the quantifier order of a statement for almost every pair of gain and offset.
+
+\paragraph{Conventions.} Use the deterministic first-order one-bit model in \cite{main}: normalized input $x=b+f$ with real nonconstant trig polynomial $f$ of degree $D$, period $P\ge2D$, $0<x<1$, and irrational mean $\mu=b+\int_0^1 f$. The real fixed Schwartz reconstruction kernel has compactly supported Fourier transform equal to one on $[-1/2,1/2]$. First take the bilateral long-time signed MSE $E_N$ at the synchronized clock $N=P\lambda\in\mathbb N$, and then its high-rate lower logarithmic slope over $N\in L\Z$ for any fixed positive integer $L$. At a critical point $c$ put $p=p_c=\operatorname{ord}_c(f-f(c))\ge2$, $d=p+1$, $\xi=x(c)$, and
+\[
+ \psi_c=f(c)-\int_0^1f,\quad t_p=(2p+1)/(p-1),\quad
+ G_d(t)=\min(1,2(t+d)/(dt+1)).
+\]
+For an irrational $z$, $T(z)=\limsup_m[-\log\|mz\|]/\log m$, with integer distance $\|\cdot\|$; assign rational inputs type infinity inside $G_d$, and use $G_d(\infty)=2/d$.
+
+\begin{theorem}\label{cert}
+Suppose that at every critical point $c$, its centered level $\psi_c$ is either rational or satisfies $T(\psi_c)\le t_{p_c}$. Then for every admissible $b$ of irrational mean, and independently of its initial state,
+\[
+      \liminf_{\substack{N\to\infty\\ L\mid N}}\frac{-\log E_N}{\log N}
+      =2+\min_c G_{p_c+1}(T(x(c))).
+\]
+No guard in addition to $P\ge2D$ is required. For an individual waveform it suffices, when the right side is below three, that at one minimizing site either its critical value is rational, its centered level is rational, or its centered level has strictly smaller approximation type than its critical value. If the right-hand side is three the formula already follows from the full-band upper estimate and cubic floor.
+\end{theorem}
+
+\begin{proof}
+We recall the two unconditional ingredients from \cite{main}. The full-band energy upper bound, from the capped harmonic sums and continued fractions at the critical values, gives the lower bound on the negative logarithmic slope at every input. The fixed-denominator cubic floor holds at every sufficiently large $N$ for irrational mean and $P\ge2D$. These suffice in the cubic case. In the subcubic case fix a minimizing point $c$ with $\xi=x(c)$, $d=p+1$, $T(\xi)>t_p$. We use the conditional lower estimate implicit in the guarded proof: it is enough to find a near-turn sequence of $m,N$ such that
+\begin{gather}
+ \{mN\mu\}\in[1/4,3/4],\quad t_*=(mN)^{-1/d},\quad
+ H=Nt_*,\quad H\|m\xi\|\to0,\quad\sqrt{m/N}=o(t_*).                 \tag{1}
+\end{gather}
+The fractional-position condition gives $2D$ consecutive accepted lines $\kappa=\{mN\mu\}+k$, $-D\le k\le D-1$, with $|\kappa|\in[1/4,D-1/4]$. No extra bandwidth need be presumed. The one-sided polynomial of degree at most $2D-1$ with factors $(1-\exp(\pm2\pi i(s-z)))^{p_z-1}$ at other critical points can thus be implemented by a linear combination of the actual lines. The stationary core at $c$ contributes a nonzero multiple of $t_*$; outside it the detuned sites, regular terms and weighted lower-order cores are negligible under (1), by the original discrete shell and stationary-phase proof. Consequently $E_N\gtrsim N^{-2}m^{-2}(mN)^{-2/d}$. All constants are for the given fixed waveform, not uniform over biases.
+
+For a rational $\xi$ keep its denominator $m$ fixed. The irrational rotation with step $Lm\mu$ visits the middle half-circle infinitely often on $N\in L\Z$, giving (1) and the target power. For irrational $\xi$ choose $m\to\infty$ with $\delta=\|m\xi\|$ and $-\log\delta/\log m\to T(\xi)$, allowing $+\infty$. Put
+\[
+ B_m=\frac{m^{1/(d-1)}\delta^{-d/(d-1)}}{\log(2/\delta)} .
+\]
+For every $N\in[B_m,2B_m]$, $H\delta\asymp[\log(2/\delta)]^{-(d-1)/d}\to0$, and $B_m\delta\to\infty$. If $T(\xi)<\infty$, $\log N/\log m\to (1+dT(\xi))/(d-1)$, strictly above $2(d+1)/(d-2)$, hence $\sqrt{m/N}=o(t_*)$. If $T(\xi)=\infty$, $\log N/\log m\to\infty$, implying the same relation. The rate window adapts to the \emph{actual} approximation quality; a predetermined polynomial window can be too short when $\delta$ is extremely small.
+
+It remains to steer $mN\mu$ in this window. It suffices that $B_m\|Lm\mu\|\to\infty$. Indeed the signed step of the rotation has size $s=\|Lm\mu\|\in(0,1/2]$; a run missing the closed middle half-circle lasts at most $O(1/s)$ steps. The interval has $\asymp B_m/L$ allowed successive multiples. Since $\mu=\xi-\psi_c$, a rational $\psi_c$ of fixed denominator either gives $\|Lm\psi_c\|$ bounded below by a positive constant or gives $\|Lm\psi_c\|=0$. In the former case $\|Lm\mu\|\gtrsim1$ on the corresponding subsequence, and in the latter $\|Lm\mu\|=L\delta$ eventually. Thus steering always works for a rational centered level, \emph{including} the zero centered level. If $\psi_c$ is irrational with $T(\psi_c)<T(\xi)$, fix $s_0$ strictly between these two types. Eventually $\|Lm\psi_c\|\ge(Lm)^{-s_0}$, whereas $L\delta=o(m^{-s_0})$. The triangle inequality gives $\|Lm\mu\|\gtrsim m^{-s_0}$. Because $\log B_m/\log m$ tends to a value strictly above $T(\xi)$ when finite, or to infinity otherwise, steering again works. Finally
+\[
+ \lim\left(\frac2d+\frac{(2+2/d)\log m}{\log N}\right)
+    =\frac{2(T(\xi)+d)}{dT(\xi)+1}
+\]
+with the usual infinite-type interpretation. This gives the promised opposite bound on the slope. Under the global sufficient condition in the statement, every subcubic minimizing site has type strictly above its centered threshold unless its centered height is rational, so the cases exhaust all inputs.
+\end{proof}
+
+\begin{corollary}\label{alg}
+If $f$ has algebraic Fourier coefficients then the formula holds at every admissible $b$ of irrational mean. In particular any single tone of rational or algebraic amplitude has the full-band formula at every such bias, regardless of its fixed physical sampling phase.
+\end{corollary}
+\begin{proof}
+Each $\exp(2\pi i c)$ is an algebraic root of the ordinary polynomial obtained from $f'/(2\pi i)$ by multiplying by the $D$th power of the circle variable. Thus $f(c)$, the Fourier mean, and every $\psi_c$ are algebraic. By Roth's theorem \cite{roth} an irrational algebraic number has type one (the opposite inequality is Dirichlet's theorem). Since $t_p>2$, this is sufficient. For a single tone the centered levels are plus and minus the amplitude; the phase of its algebraic amplitude need not yield algebraic Fourier coefficients for the direct centered-level argument to apply.
+\end{proof}
+
+\begin{corollary}\label{metric}
+Fix any nonconstant trigonometric shape $f$. On any bounded interval of positive gains $a$, there is a set of Hausdorff dimension at most
+\[
+ \max_{c:\,\psi_c\ne0}\frac{2(p_c-1)}{3p_c}
+\]
+outside which the individual formula holds for \emph{every} admissible bias $b$ with irrational mean in $x=b+af$. In particular this holds simultaneously at every offset for almost every one-time gain. For a sinusoid the possible exceptional gains have dimension at most $1/3$. This is an upper bound on gains where the conclusion could fail, not an assertion of sharpness.
+\end{corollary}
+\begin{proof}
+Multiplication by a positive gain leaves the critical sites and orders unchanged and replaces the centered levels by $a\psi_c$. Sites with $\psi_c=0$ are automatically covered. For every other site the classical Jarn\'ik--Besicovitch theorem gives local Hausdorff dimension $2/(1+t_p)$ for irrational $a$ in the sense that $T(a\psi_c)>t_p$; more precisely $a$ ranges over the preimage of the irrational exceptional set under a fixed nonzero real dilation. The formula follows by taking the countable union of limsup rational-approximation sets at exponents decreasing to $t_p$ \cite{jb}. Taking the finite union over sites gives the stated bound, since $2/(1+t_p)=2(p-1)/(3p)$. Rational $a\psi_c$ are covered directly, not excluded.
+\end{proof}
+\paragraph{Scope.} This rules out the unguarded failure mechanism at all offsets of many physically simple shapes; it does not certify performance at finite records, two-sided cubic constants, or a uniform-in-bias onset rate. No independent choice of convenient offsets at different sample counts occurs.
+\paragraph{Acknowledgment.} OpenAI ChatGPT assisted in deriving and checking this research draft.
+\begin{thebibliography}{3}
+\bibitem{main} E.~Choudhary, \emph{Clock coherence and critical values in first-order sigma--delta quantization}, companion research manuscript; guarded classification, all-band cubic floor and exceptional-dimension argument.
+\bibitem{roth} K.~F. Roth, Rational approximations to algebraic numbers, \emph{Mathematika} \textbf{2} (1955), 1--20, \href{https://doi.org/10.1112/S0025579300000644}{doi:10.1112/S0025579300000644}.
+\bibitem{jb} V. Jarn\'ik, Diophantische Approximationen und Hausdorffsches Mass, \emph{Mat. Sb.} \textbf{36} (1929), 371--382; A.~S. Besicovitch, Sets of fractional dimensions (IV): On rational approximation to real numbers, \emph{J. London Math. Soc.} \textbf{9} (1934), 126--131.
+\end{thebibliography}\end{document}

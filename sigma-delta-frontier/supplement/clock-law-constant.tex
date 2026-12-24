@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}
+\newcommand{\e}{\mathrm e}\newcommand{\T}{\mathbb T}\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}\newcommand{\Prb}{\mathbb P}\newtheorem{thm}{Theorem}\newtheorem{lem}{Lemma}
+\title{A unique tail coefficient for the synchronized sinusoid clock law}
+\author{Evyavan Choudhary\\Georgia Institute of Technology, Atlanta, Georgia 30332, USA}\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}\maketitle
+For an ordinary tone at a typical bias, a product-torus representation gives a double-exponential limiting occupation tail over integer clock rates. We show that there is a \emph{single coefficient} in its iterated logarithm. This is a variational result, not a closed-form value or a finite-record bound. Reduced rational levels shared by different state harmonics remain coupled throughout.
+
+\paragraph{Setting.} Use the ideal signed steady-state first-order model of \cite{tails}, with $x(s)=b+A\cos(2\pi s)$, fixed $0<A<1/2$, $A<b<1-A$, physical period $P\ge2$, $N=P\lambda_N$ an integer, and fixed fractional-sample trigger $\xi$. The real reconstruction kernel has smooth compactly supported $\widehat g=1$ on $[-1/2,1/2]$. Put $v_\pm=b\pm A$, $\rho=\xi+1/2$, $\omega=2\rho\pmod1$, $W(\kappa)=\kappa^2|\widehat g(\kappa/P)|^2$, $\e(t)=\exp(2\pi it)$. At $r\in(v_-,v_+)$ set $s(r)=\arccos((r-b)/A)/(2\pi)$ and $w(r)=|x'(s(r))|^{-1/2}$. The good-bias hypotheses used below are the finite action independence and physical full-mode mean theorem of \cite{tails} (the latter for a separately fixed trigger), and the following full-measure endpoint conditions:
+\[
+ \min_\pm\|m v_\pm\|\gg_{b,\epsilon}m^{-1-\epsilon}\quad(\epsilon>0),\qquad
+ \sum_{q\ge1}q^{-3/2}\sum_\pm\|qv_\pm\|^{-1/2}<\infty .
+\]
+They follow respectively by summable exceptional lengths and integration of the nonnegative series over $b$. We may always choose a single full-measure set for these endpoint bounds.
+
+\paragraph{Law and finite maximum.} Let $T$ and the coordinates $Z_r$, indexed by reduced rational numbers $r=n/q\in(v_-,v_+)$, be independent and uniform on $\T=\mathbb R/\Z$. Here $Z_r=q Y_r+\rho n$ in the notation of \cite{tails}; integer multiplication followed by translation preserves Haar and does not alter joint independence. For $m\in\N$, $h/m=r=n/q$ in lowest terms, write $d=m/q$ (so $h=dn$). Define
+\begin{align*}
+ B_{m,\kappa}={}&\frac1m\sum_{h:\,v_-<h/m<v_+}w(r)\big\{\e(d Z_r-1/8-\kappa s(r))\\[-2pt]
+     &\hspace{39mm}+\e(mT-d Z_r+d\omega n+1/8-\kappa(1-s(r)))\big\},\\
+ X_m={}&\frac{8}{P^3m}\sum_{\kappa\in mT+\Z}W(\kappa)|B_{m,\kappa}|^2,\qquad X=\sum_m X_m,\qquad
+ V_M=\max_{T,Z}\sum_{m\le M}X_m .
+\end{align*}
+Only finitely many rows and coordinates enter each $V_M$. Their sums are continuous, with row relabeling across representative cuts. The true clock energies $\lambda_N^3E_N$ have limiting distribution $X$ as in \cite{tails}, for each prescribed $\xi$ and a.e.~$b$.
+
+\begin{thm}\label{main}The limit $\Lambda=\lim_{M\to\infty}V_M/\log M$ exists and $0<\Lambda<\infty$. With $U(H)=\Prb(X>H)$,
+\[
+            \lim_{H\to\infty}\frac{\log\log(1/U(H))}{H}=\frac{2}{\Lambda}.
+\]
+The value has the form $\Lambda=A\,L(P,g;s)$, where $s$ is the reduced denominator of $\omega\in\T$ if rational, and $s=\infty$ otherwise. Thus it is independent of the typical bias, all irrational triggers share one value in this parametrization, and $L(P,g;s)\to L(P,g;\infty)$ as $s\to\infty$. No difference between any two of the trigger classes is asserted. The conclusion about the physical limiting measure is pointwise in the prescribed trigger with an a.e.-bias exceptional set, not simultaneous empirical convergence in every trigger.
+\end{thm}
+
+\paragraph{Step 1: removing ends and unusable arithmetic labels.} All estimates of oscillation in this step are uniform in the artificial phases $(T,Z)$ and in $\rho$. From \cite{tails}, $m^{-1}\sum_h w(h/m)$ is bounded and converges to the corresponding integral. Replace $w$ by $w_\eta(r)=w(r)\chi_\eta((r-b)/A)$, where $0\le\chi_\eta\le1$ is smooth, vanishes near $\pm1$ and equals one on $[-1+\eta,1-\eta]$. Extend $s$ by clipped arccosine outside the active interval and $w_\eta$ by zero. The supremum over phases of the normalized amplitude error is at most $2m^{-1}\sum_h(w-w_\eta)(h/m)$. Its $m\to\infty$ limsup tends to zero with $\eta\downarrow0$: nearest endpoints cost $O_{b,\epsilon}(m^{-1/2+\epsilon/4})$ and the rest of the horizontal strips cost $O_{b,A}(\eta^{3/4})$. By $|z^2-y^2|$ for real moduli and the uniform amplitude bound, the resulting error in $V_M/\log M$ has limsup tending to zero. Work henceforth with the bounded continuous weight and all integer rows $1\le h\le m$ (zero weights are harmless). Constants are now permitted to depend on the cutoff.
+
+Fix $K\ge2$. Call an integer smooth if its prime factors are $\le K$ and rough if it is coprime to $D_K=\prod_{p\le K}p$. Write $m=a u$ uniquely with $a$ smooth and $u$ rough. Delete labels $h$ sharing any prime $p>K$ with $m$. For fixed $m$ there are at most $m\sum_{p\mid m,\,p>K}p^{-1}$ such labels, since $1\le h\le m$. Each changes $B$ by $O(1/m)$, and each entire amplitude stays bounded. The error in the sum of the mode powers, uniformly over all phases, is at most
+\[
+ C\sum_{m\le M}\frac1m\sum_{p\mid m,\,p>K}\frac1p
+       \le C(1+\log M)\sum_{p>K}p^{-2}.
+\]
+Discard also $m$ whose smooth part exceeds $J$. The harmonic cost divided by $1+\log M$ is at most $C\sum_{a>J,\,a\text{ smooth}}a^{-1}$, tending to zero as $J\to\infty$ for fixed $K$, since $\prod_{p\le K}(1-p^{-1})^{-1}<\infty$. The order of approximations is: fix the endpoint cutoff, then take $K$ large, then $J$ large for that $K$. There is no assertion of uniform summability of smooth numbers as $K$ varies.
+
+\paragraph{Step 2: independent rough cores.} In each surviving $m=au$ write $d=(h,a)$, $q_0=a/d$ and $n=h/d$. Then $(n,q_0)=1$, $(n,u)=1$, and the full reduced denominator of the level is $q_0u$. Its rough part uniquely identifies $u$. In the surviving modes, one action is thus used only among multiples \emph{within that same rough core}. Within a core the labels $(q_0,n)$ with $(q_0,n)=1$ are distinct even if we omit $(n,u)=1$, since $n/q_0$ then determines its own reduced numerator and denominator. Restore the omitted numerators with $(n,u)>1$ as new, dummy actions for each $(u,q_0,n)$, shared among all smooth multipliers in that core but not across different cores. These additional summands are exactly of the deleted prime-sharing kind, and the same total error bound applies to their maximized energy: the old variables extend to the enlarged product, or the dummy variables can be forgotten, with the bound uniform both ways. This step is \emph{not} an assertion that the original duplicate levels were independent.
+
+Write $\mathcal A=\{a\le J:a\text{ smooth}\}$, so every divisor of an $a\in\mathcal A$ belongs to $\mathcal A$. With bounded weights, all modes have maximum power $O(1/m)$. Completing all the blocks with $u\le M$ to include every $a\in\mathcal A$ adds at most $O_J(1)$ to the sum: an incomplete block has $u>M/J$ and $\sum_{M/J<u\le M}u^{-1}=O_J(1)$. Conditional on the common $T$, the resulting maximum is
+\begin{equation}\label{maxb}
+       \max_{T\in\T}\sum_{u\le M,\, (u,D_K)=1}\frac{F_u(uT)}u .
+\end{equation}
+Here $F_u(t)$ is the maximum over the one-core angles $z_{q_0,n}\in\T$ of
+\[
+ \frac8{P^3}\sum_{a\in\mathcal A}\frac1a\sum_{\kappa\in at+\Z}
+       W(\kappa)\left|\sum_{q_0\mid a}\frac{q_0}a\int H_{a,q_0}(t,\kappa,r,v,z)\,d\gamma_{u,q_0}\right|^2 .
+\]
+This is just the preceding mode expression rescaled by $u$, with finite measures and functions
+\begin{align*}
+ \gamma_{u,q_0}&=(q_0u)^{-1}\!\sum_{1\le n\le q_0u,\,(n,q_0)=1}
+ \delta_{(n/(q_0u),\,\omega n,\,z_{q_0,n})},\qquad d=a/q_0,\\
+ H_{a,q_0}&=w_\eta(r)\big[\e(dz-1/8-\kappa s(r))+
+              \e(at-dz+dv+1/8-\kappa(1-s(r)))\big].
+\end{align*}
+All terms in this objective are bounded continuous functions of the finite measures and of $t$; at a cut in $t$, periodization relabels the finitely many nonzero terms. In particular the family of objectives for fixed cutoffs has a common modulus of continuity in $t$.
+
+\paragraph{Step 3: continuum optimization in one core.} Delete the $z$ coordinate in $\gamma_{u,q_0}$. The resulting base measures converge weakly, as $u\to\infty$, to $dr\,\nu_{q_0,\omega}(dv)$, where $dr$ is Lebesgue measure on $[0,1]$ and $\nu$ has mass $\varphi(q_0)/q_0$. To see this, split into the finitely many residue classes of $n$ modulo $q_0$ prime to $q_0$. Along each progression the tags $\omega n$ are uniformly distributed on the coset of the closed group generated by $q_0\omega$. Restricting to a fixed positive-length subinterval in the $r$ coordinate does not change these limits (geometric sums for every character); this yields the product law. If $\omega$ is irrational, $\nu$ is the stated mass times Haar. If $\omega=\ell/s$ in lowest terms, $\nu$ is that mass times the uniform probability measure on the grid $j/s$ with $(j,(s,q_0))=1$. This follows alternatively by considering all residues modulo $\operatorname{lcm}(s,q_0)$, whose projection on each eligible residue modulo $s$ has the same cardinality; multiplication by $\ell$ preserves eligibility.
+
+Let $F(t)$ be the same finite objective maximized over \emph{all} positive measures $\gamma_{q_0}$ with the specified marginal $dr\,\nu_{q_0,\omega}$. Compactness gives maxima. Then $F_u\to F$ uniformly on $\T$. For the upper bound any convergent subsequence of optimizers has further weak limits of all the measures, whose marginals are the specified limits. For the reverse bound, partition the base rectangle $[0,1]\times\T$ and the angle circle into finitely many small cells, choosing base boundaries with zero limiting marginal mass. In each base cell distribute the available grid points among angle cells according to the proportions of the desired measure there; rounding the finitely many counts changes mass by $O(1/u)$ per cell, in addition to the discrepancy of the empirical base mass. Empty limiting cells have vanishing total mass. Taking representatives in the angle cells approximates all the displayed continuous tests; then let the cell sizes shrink. Distinct $q_0$ grids allow simultaneous independent assignments. Pointwise convergence together with the common modulus of continuity gives uniform convergence, and $F$ itself is continuous. Thus replacing $F_u$ by $F$ in \eqref{maxb} costs $o(\log M)$, uniformly in the maximized $T$.
+
+\paragraph{Step 4: maximizing a common trigger coordinate does not destroy the limit.}
+\begin{lem}If $D$ is a fixed square-free integer and $F$ is continuous on $\T$, then
+\[
+ \lim_{M\to\infty}\max_{T\in\T}\frac1{\log M}
+           \sum_{u\le M,(u,D)=1}\frac{F(uT)}u
+ =\sup_{t\in\T}\lim_{M\to\infty}\frac1{\log M}
+           \sum_{u\le M,(u,D)=1}\frac{F(ut)}u .
+\]
+Every limit on the right exists. The supremum includes irrational $t$ (giving $\varphi(D)D^{-1}\int F$) and the ordinary orbit averages with the roughness condition at rational $t$.
+\end{lem}
+\begin{proof}By uniform approximation it suffices to use a real trigonometric polynomial. Inclusion--exclusion over $d\mid D$ reduces each Fourier coefficient to $\sum_{d\mid D}\mu(d)d^{-1}\sum_{n\le M/d}\e(knd T)/n$, with the usual M\"obius function. Uniformly in $x$, the latter harmonic exponential sum at $x$ equals $\log\min(M/d,1/\|x\|)+O(1)$ for $M/d\ge2$, with bounded imaginary part and the infinite reciprocal convention. For $n\le\min(M/d,1/\|x\|)$ replacing the exponential by one costs $O(1)$, and the remaining sum is bounded by summation by parts and the geometric sum. For $T$ fixed this already proves the asserted limits.
+
+Along any subsequence of maximizers, pass to $T_M\to t$. If $t$ is irrational all nonconstant characters vanish after normalization. For rational $t$, choose a further subsequence along which $\alpha=\lim\log\min(M,1/\|T_M-t\|)/\log M$ exists. For $k\ne0$, the term with $d\mid D$ vanishes unless $kdt\in\Z$, in which case its normalized limit is $\alpha$, the same number for every fixed resonant $kd$. The constant-character terms always have their full fixed-$t$ limits. Consequently any such maximizing limit is a convex combination of the fixed rational-$t$ mean and the Haar mean. Both are bounded above by the right hand side. The reverse inequality follows by holding $T$ fixed. Approximation by real trigonometric polynomials is uniform on both sides since the normalized sum of the positive harmonic weights is bounded.\end{proof}
+
+\paragraph{Step 5: taking the cutoffs away.} Apply the lemma with $D=D_K$. For each fixed triple of cutoffs the normalized model maximum has a limit. The difference from the true $V_M/\log M$ has arbitrarily small limsup absolute value by choosing successively the endpoint cutoff, $K$, and $J$ as above. Its upper and lower limits therefore agree. The aligned lower sum and the deterministic upper bound in \cite{tails} give $0<\Gamma_\xi\le\Lambda\le B<\infty$.
+
+For fixed cutoffs the only $\rho$ dependence is in the tag measures in Step 3, hence only through the denominator class $s$. As $s\to\infty$ those measures tend to their irrational counterparts: for each fixed $q_0$ the coprime condition is periodic modulo a divisor of $q_0$, so eligible subgrids of mesh at most $q_0/s$ are uniform in the limit. The finite-measure maxima then converge uniformly in $t$. The upper bound is compactness as before; the lower bound can be obtained by putting, on every small base cell, the old proportions of mass in the chosen angle cells conditional on the new base marginal, followed by a limit in cell diameter. The last lemma's supremum is Lipschitz in the supremum norm of $F$. All earlier approximation errors after normalization were independent of $\omega$, so continuity at infinite denominator survives their removal.
+
+Independence of $b$ and the amplitude factor can be seen already at fixed cutoffs. Since the measure marginal in $r$ is $dr$ independently of $v$, only its restriction to $v_-<r<v_+$ contributes; arbitrary admissible restrictions over this part always extend by adding any conditional angle law elsewhere. On $r=b+A y$, $|y|<1$, we have $dr=A\,dy$, $s(r)=\arccos(y)/(2\pi)$ and $w_\eta(r)=\chi_\eta(y)(2\pi A)^{-1/2}(1-y^2)^{-1/4}$. Thus each integral defining an amplitude scales as $\sqrt A$, with exactly the same normalized set of attainable integrals for all admissible $b,A$ after this change of variables in every free measure. The finite-cutoff maximum is proportional to $A$ and independent of $b$. The successive approximation can be made simultaneously for any two fixed inputs satisfying the endpoint conditions (take the more restrictive cutoffs). It follows that the limiting $\Lambda/A$ has the advertised universality.
+
+\paragraph{Passage from maximum to probability.} For clarity we record the quantitative comparison of \cite{maxima} that turns existence of the maximum slope into Theorem~\ref{main}. With constants allowed to depend on $b,A,P,g$, for large $M$ it gives
+\[
+ \Prb(X>V_M+1)\le \exp[-cM^2/\log M],\qquad
+ \Prb(X>V_M-1)\ge \exp[-CM^2\log M].
+\]
+Indeed condition on $T$. Changing just the action of the reduced level $r=n/q$ changes the high tail $\sum_{m>M}X_m$ by at most $C w(r)\sum_{q\mid m,\,m>M}m^{-2}$, since every $B_{m,\kappa}$ is uniformly bounded. Squared over all independent actions, these bounds sum to $O_b(\log M/M^2)$: use $\sum_n w(n/q)^2\ll q+\sqrt q\sum_\pm\|qv_\pm\|^{-1/2}$ and the stated summability of the second term after division by $q^2$. The divisor sum is $O(1/(Mq))$ for $q\le M$ and $O(1/q^2)$ otherwise. Independent-coordinate bounded differences give the displayed exponential bound, first for finite truncations and then by monotone limits; the conditional mean of the high tail is $o(1)$ uniformly in $T$ by the row-orthogonality estimate of \cite{tails}. For the second bound take a product box of radius $M^{-C'}$ about any finite maximizing configuration. There are $O(M^2)$ restricted coordinates. In such a box row phases change by $O(M^{1-C'})$, as do the nonconstant smooth weights; the sums of absolute amplitudes are uniformly bounded. Relabel the rows across a representative cut. For sufficiently large $C'$ the low powers then change by less than one, proving the strict-threshold lower bound (use a margin of $1/2$). These arguments never impose independence across different uses of a reduced fraction.
+
+Since $V_M=(\Lambda+o(1))\log M$, evaluating the upper bound with $M=\lfloor\exp(H/(\Lambda+\epsilon))\rfloor$ and the lower bound with $M=\lceil\exp(H/(\Lambda-\epsilon))\rceil$ and sending $\epsilon\downarrow0$ yields the stated coefficient $2/\Lambda$. This coefficient describes extremely rare limiting events, not the speed of equidistribution of any finite clock vector.
+
+\paragraph{Acknowledgment.} OpenAI ChatGPT assisted in developing and checking this research draft.
+\begin{thebibliography}{9}
+\bibitem{tails} E.~Choudhary, \emph{Double-exponential tails for the limiting distribution of an ordinary synchronized tone}, companion paper. Contains the physical row expansion, clock-law identification and elementary upper/lower tail bounds; it explicitly invokes the a.e.-bias integer-clock Ces\`aro theorem for the infinite-mode physical identification.
+\bibitem{maxima} E.~Choudhary, companion finite-maximum / bounded-differences comparison for the synchronized sinusoid occupation law. The estimates used here are recalled in the last paragraph. The general bounded-differences inequality follows by revealing independent coordinates one at a time and applying the conditional exponential-moment bound to the resulting martingale.
+\end{thebibliography}
+\end{document}

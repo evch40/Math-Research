@@ -7,7 +7,7 @@ Let \(x(s)=\mu+\sum_{0<|j|\le D}a_j e(js)\) be real, nonconstant, \(0<x<1\), wit
 \]
 Use \(2/d_c\) for an infinite exponent in the inner minimum. At a.e. fixed input bias the energy satisfies \textbf{two-sided cubic bounds} \(c_xR^{-3}\le E(R)\le C_xR^{-3}\) at every sufficiently large rank-two rate. A sufficient individual upper hypothesis is that, at every \(c\), \(\sum_{m\ge1}m^{-2-1/p_c}\|m x(c)\|^{-(1-1/p_c)}\) converges. This includes \(T_c<(2p_c+1)/(p_c-1)\) for each \(c\). Unlike in the synchronized statement, no guard band beyond the original bandlimit is necessary for the per-waveform classification.\end{theorem}
 
-\textbf{Exact Fourier coefficients and the effective waveform.} Apart from a constant, the cumulative input up to sample \(n\) equals \(n\mu+R F_R((n+1/2)/R)\), where the periodic real primitive \(F_R\) is defined by
+\textbf{Exact Fourier coefficients and the effective waveform.} We start from the first-order specialization of Thao's torus change of variables~\cite[Eqs.~(16)--(20)]{thao07}. His discrete-time line measure~\cite[Eq.~(31)]{thao07} gives the squared Fourier coefficients of the wrapped state at the two rotation frequencies; the sinusoidal Bessel weights appear immediately after that equation. We include the normalization to identify the physical filter weights and the estimates needed as $R$ varies. Apart from a constant, the cumulative input up to sample \(n\) equals \(n\mu+R F_R((n+1/2)/R)\), where the periodic real primitive \(F_R\) is defined by
 \[
  F_R(s)=\sum_{0<|j|\le D}\frac{a_j}{2iR\sin(\pi j/R)}e(js),\qquad
  x_R(s):=\mu+F_R'(s)=\mu+\sum_{0<|j|\le D}

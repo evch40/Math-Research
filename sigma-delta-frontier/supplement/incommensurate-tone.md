@@ -1,5 +1,7 @@
 # A fixed sinusoid at incommensurate uniform clocks
 
+**Spectral antecedent.** N. T. Thao, [ICASSP 2007](https://doi.org/10.1109/ICASSP.2007.367128), Eq. (4), Eqs. (16)–(20), Theorem 5.4 and Eq. (31), already treats a constant plus a periodic bandlimited input, uses precisely the rank-two independence condition here, and derives the discrete-time spectrum (including squared Bessel coefficients for a tone). The high-rate estimates below concern the filtered physical reconstruction, not discovery of the line representation.
+
 This note concerns an ideal first-order one-bit modulator, not an asynchronous event-driven ADC or random sampling. The sample times are exactly equally spaced. Their frequency is not locked to the signal period. Long-time mean squared error is taken **before** the high-rate limit.
 
 Let the normalized input be \(x(t)=\mu+A\cos(2\pi t/P+\phi)\), \(0<\mu-A<\mu+A<1\), \(A>0\), \(P\ge2\). Write \(R=P\lambda\) for the (real) sample count per period. In this note

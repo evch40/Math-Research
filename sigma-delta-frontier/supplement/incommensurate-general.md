@@ -1,5 +1,7 @@
 # Rank-two uniform sampling of a general trigonometric waveform
 
+**Spectral antecedent.** N. T. Thao, [ICASSP 2007](https://doi.org/10.1109/ICASSP.2007.367128), Eq. (4), Eqs. (16)–(20), Theorem 5.4 and Eq. (31), already treats a constant plus a periodic bandlimited input, uses precisely the rank-two independence condition here, and derives the discrete-time spectrum (including squared Bessel coefficients for a tone). The high-rate estimates below concern the filtered physical reconstruction, not discovery of the line representation.
+
 This extends the [incommensurate sinusoid calculation](incommensurate-tone.md). Uniform sampling is not random. Let \(x(s)=\mu+\sum_{0<|j|\le D}a_j e(js)\) be real, nonconstant, \(0<x<1\), with fundamental variable \(s=t/P\) and \(P\ge2D\). Keep the filter, reset, mean-square convention and set \(\mathcal R_\mu\) of rank-two clocks from that note. For each critical point \(c\), let \(p_c\ge2\) be the order of the zero of \(x-x(c)\), \(d_c=p_c+1\), and \(T_c=T(x(c))\) its integer-approximation exponent. Write \(e(s)=\exp(2\pi i s)\).
 
 **Claim.** The slow exponent on the entire rank-two set (long-time limit first) is

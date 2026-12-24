@@ -1,11 +1,22 @@
-# Independent clean-build record
+# Clock manuscript v2: independent rebuild and attribution check (2026-12-24)
 
-The one-column clock-coherence manuscript was rebuilt offline in a separate empty source directory with a fresh TeX format/font cache. Inputs were the eleven distributed TeX files (manuscript, model, classification, full-band-dimension, rank-two, registration, finite-registration, clock-drift, nyquist, prior, references), the two figure PDFs, the reproducible build helper, base TeX/fonts, and the unmodified IEEEtran 1.8b archive. No reference PDF or prior auxiliary file was used as a build input.
+**Rebuild.** Started from the eleven TeX sources and two figure PDFs listed in the original build receipt, without auxiliary files or a prebuilt format; saved the reference PDF outside the build directory. The offline script verified the IEEEtran archive/class, built a fresh pdfLaTeX format and ran three passes with shell escape disabled. Both the PDF and its layout-preserving text matched byte-for-byte.
 
-Both binary comparison of the final PDF and comparison of the layout-text extraction passed. Output: 20 pages, 433,178 bytes. SHA-256, verified independently:
+| Artifact | SHA-256 |
+|---|---|
+| Root TeX source | `469617332fd31ffec2d063a1eca59a4b1831de519539b016934026c69d637829` |
+| Rebuilt PDF (20 pages, 434,075 bytes) | `17c987364f90d6f531606b8a3c9ac25d1a9228b842e61a97f1e366955fdc9592` |
+| `pdftotext -layout` output | `2203056c593b6d53b0d103ed1ca7f976f081e9306946930af10626766221f8b3` |
 
-* manuscript.tex: 07c5655754d9535459a75f6be2910c53882e73234c073bf88f09b42304216248
-* manuscript.pdf: 515f56b2119fa65af303f9074a923d332af3dbfa60c2252527b7a0e34f7fd0ae
-* pdftotext -layout output: 5c4fa71bc611849382c22760e021f91b72fd6d41e6dd0a321004c01c8f7c1d24
+```sh
+cd "$CLEAN_SOURCE_ONLY_DIRECTORY"
+IEEETRAN_ZIP="$IEEE_ARCHIVE" TEX_LOCAL_CACHE="$NEW_FORMAT_CACHE" bash "$BUILD_SCRIPT" manuscript.tex
+cmp manuscript.pdf "$REFERENCE_PDF"
+pdftotext -layout manuscript.pdf copy.txt
+pdftotext -layout "$REFERENCE_PDF" expected.txt
+cmp copy.txt expected.txt
+```
 
-A rebuild establishes correspondence between these supplied sources and the PDF, not theorems or physical converter performance. The independent numerical checks and their limitations are reported separately.
+**Primary-source attribution.** Independently checked the four-page author-posted version of N. T. Thao, [ICASSP 2007, III-1481–1484](https://doi.org/10.1109/ICASSP.2007.367128). Equation (4) describes a constant plus a periodically sampled bandlimited waveform. Theorem 5.4, Eq. (23), gives ergodicity exactly when the clock increment, constant input component and one are rationally independent. Under that condition, Eq. (31) gives the complete first-order pure-point spectrum of the quantizer error; the unnumbered worked sinusoid immediately following it gives squared Bessel weights. Eq. (32) is the separate higher-order autocorrelation. V2 attributes these antecedents explicitly and distinguishes them from high-rate distortion after physical reconstruction. This check concerns this source and these statements, not a general certification of priority.
+
+The numerical readbacks and figure reproducibility are reported in the v1 receipt; the v2 rebuild does not represent additional instrument data or an independent hardware experiment.

@@ -16,6 +16,7 @@ OPENBLAS_NUM_THREADS=1 python3 clock_drift_check.py > clock_drift_check.csv
 python3 nyquist_alias_check.py > nyquist_alias_check.csv
 python3 phase_check.py > phase_check.csv
 OPENBLAS_NUM_THREADS=1 python3 independent_clock.py
+OPENBLAS_NUM_THREADS=1 python3 independent_drift.py
 python3 clock_figure.py
 ~~~
 

@@ -40,7 +40,7 @@ lake env lean -DwarningAsError=true Kneser.lean
 
 ## Consequences and scope
 
-The minimum directed local chromatic number of $\mathrm{KG}(2k+2,k)$ is three, and every orientation contains an alternating odd cycle. Combining this with the [Sperner capacity criterion](../alternating-cycles/OddCycles.pdf) shows that every such orientation has nonlogarithmic Sperner capacity greater than two.
+The minimum directed local chromatic number of $\mathrm{KG}(2k+2,k)$ is three, and every orientation contains an alternating odd cycle. Combining this with the [Sperner capacity criterion](../alternating-cycles/) shows that every such orientation has nonlogarithmic Sperner capacity greater than two.
 
 The [formal corollaries](Bridge/) combine the two projects. For every $k\ge1$, all orientations of $\mathrm{KG}(n,k)$ have capacity strictly greater than two exactly when $n\ge2k+2$. The formal capacity here is the supremum of positive-length roots of ordered code sizes. The cycle extraction produces a subgraph with distinct vertices, not only a homomorphic image.
 

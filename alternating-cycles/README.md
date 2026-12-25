@@ -1,37 +1,48 @@
-# When Does Sperner Capacity Exceed Two?
+# Alternating odd cycles and Sperner capacity
 
-**Evyavan Choudhary**  
-Georgia Institute of Technology
+Evyavan Choudhary · Georgia Institute of Technology
 
-[Paper (PDF)](OddCycles.pdf) · [LaTeX source](OddCycles.tex) · [Lean proof for all lengths](Lean/EightPositive.lean) · [Finite-digraph decision theorem in Lean](Lean/Decision.lean)
+A finite nonempty loopless digraph has nonlogarithmic Sperner capacity greater than two exactly when it contains an alternating odd cycle. For an alternating cycle all vertices except one are sources or sinks. The exceptional vertex has one incoming and one outgoing arc.
 
-## IEEE review files
+[Original nine-cycle construction](../sperner-nine/) · [Lean proofs](Lean/) · [Finite certificates](certificates.json) · [Python checker](verify.py)
 
-[Cover letter (PDF)](CoverLetter.pdf) · [Letter source](CoverLetter.tex) · [Supplement.zip](Supplement.zip) · [Independent checks](verify.py)
+## Research record
 
-The supplementary archive contains the Python checker, the matching manuscript source, all ten Lean modules, the pinned configuration, a reproduction guide and file checksums. For IEEE review, attach `Supplement.zip` as supplementary material at the same time as the manuscript. Extract it before running the checks in its `README.txt`.
+- December 15, 2026 — [First nine-cycle construction](https://github.com/evch40/Math-Research/commit/4c919d44d069b3d5fe5b31e2106e73c3d9b34d1f).
+- December 16, 2026 — [Fourteen-coordinate witness](https://github.com/evch40/Math-Research/commit/ac226b45f7b5d50ee3893842206aefd73bd291cc) and [strict gain for every alternating odd cycle](https://github.com/evch40/Math-Research/commit/9d58068efa4346758b099dd375af517f009802a3).
+- December 16, 2026 — [General digraph criterion and eight-coordinate witness](https://github.com/evch40/Math-Research/commit/4a9a46675aa11664c70d72f7f03a3dfb5b46d7f1).
 
-The single-column review manuscript includes both vector figures, three tables and the bibliography in one source file. Compile each source twice with pdfLaTeX using IEEEtran, TikZ and orcidlink.
+## Characterization and algorithm
 
-The cover letter records the GitHub preprint, the earlier nine-cycle note, and the two review declarations requested in the [journal instructions](https://www.itsoc.org/it-trans/author-info). These files are prepared for submission. No acceptance or publication is implied.
+An arc-preserving map from an alternating odd cycle into the digraph, the presence of such a cycle as a subgraph, and a directed local chromatic number greater than two are equivalent by [Simonyi and Tardos, Proposition 14](https://arxiv.org/pdf/0906.2897#page=11). The upper-bound direction for capacity follows from [Körner, Pilotto and Simonyi](https://doi.org/10.1016/j.jctb.2005.03.006). The construction below gives the other direction by beating the binary count on every alternating odd cycle. Among orientations of an odd cycle, the alternating orientation uniquely maximizes capacity up to isomorphism.
 
-Run `python3 verify.py` in this directory with Python 3.9 or newer. It reads the printed data directly from `OddCycles.tex`, checks the 1,248 table pairs and 120 mixed pairs, reconstructs all 257 words, tests their 32,896 forward pairs, and verifies the decimal bound by integer arithmetic. It also checks both kinds of output of the linear-time algorithm against direct cycle enumeration on all 1,052,741 labeled loopless digraphs of orders one through five. These finite checks supplement the proofs.
+Connect vertices that have a common predecessor. An arc with both ends in the same connected component certifies strict gain. A bipartite graph with separate source and target copies returns either a simple alternating odd cycle or a coloring with directed local count at most two. In the coloring case capacity is two if an arc exists and one otherwise. For a given orientation the test takes linear time in the adjacency-list size. Listing the resulting code can take much longer.
 
-## What this settles
+## Finite lengths
 
-A finite nonempty loopless digraph has nonlogarithmic Sperner capacity **greater than two if and only if it contains an alternating odd cycle**. To decide this, connect every pair of vertices with a common predecessor, then test if some original arc has both ends in one connected component. Connecting each out-neighborhood by a star is sufficient. Section II uses a bipartite graph with separate source and target copies to return either a simple alternating odd cycle or a certifying coloring. The test takes linear time for a given orientation. This is not an algorithm to find an orientation of a given undirected graph.
+An ordered code requires a forward arc in at least one coordinate for each earlier and later word. For an alternating cycle of length $2r+1$, the following lengths $d$ admit $2^d+1$ words, giving capacity at least $(2^d+1)^{1/d}$.
 
-The new capacity implication follows from an ordered code on every alternating odd cycle. The graph-theoretic equivalence with directed local chromatic number greater than two is due to [Simonyi and Tardos, Proposition 14](https://arxiv.org/pdf/0906.2897#page=11); the reverse capacity implication also follows from [Körner, Pilotto and Simonyi](https://doi.org/10.1016/j.jctb.2005.03.006). The paper gives direct proofs.
+| Cycle length | Construction length | Bounds on the first length beating the binary count |
+|---|---:|---|
+| 3 | 1 | 1 |
+| 5 | 2 | 2 |
+| 7 | 4 | 4 |
+| 9 | 8 | 4 through 8 |
+| 11 | 21 | 5 through 21 |
+| $2r+1$ for $r>5$ | $21\cdot 3^{r-5}$ | Lower bounds below |
 
-For the cycle of length $2r+1$, the paper gives lengths $1,2,4,8$ at $r=1,2,3,4$ and $21\cdot3^{r-5}$ for $r\ge5$. In particular, the alternating nine-cycle has a transitive clique of 257 words in eight coordinates, giving capacity at least $257^{1/8}>2.000974897633077$. The first three lengths are minimal. The first gain length is between 4 and 8 for the nine-cycle and between 5 and 21 for the eleven-cycle.
+The nine-cycle construction yields $257^{1/8}>2.000974897633077$. For the eleven-cycle, the 32 seed words use paths on 4, 8, 10, 10 and 10 vertices. Expanding the first two positions to 15 and three coordinates and retaining the others gives $2^{21}$ words before prepending zero. Extending to a larger cycle requires width at least three under the equal-size substitution rules that preserve arcs and endpoint marks. Triples attain this bound.
 
-## Finite block lengths
+Two restrictions on shorter constructions are useful.
 
-Section III proves width three is necessary for an equal-size substitution preserving every arc and endpoint mark. This restriction applies only to that substitution method. Section IV gives an eleven-cycle construction from a list of 32 words on paths with 4, 8, 10, 10 and 10 vertices. Expand the first position to 15 coordinates, the second to three, and leave the last three alone. This yields $2^{21}+1$ words after prepending the zero word. Section V gives a rank bound for arbitrary digraphs, a pair-counting bound for cycles and a proof of optimality for the seven-cycle length.
+- In any ordered code of $2^d+1$ words on a digraph, the letters of some coordinate induce a subgraph containing an alternating odd cycle. Otherwise the tensor product of rank-two bounds would have rank at most $2^d$ despite a triangular submatrix of larger rank.
+- For an alternating cycle of length $n\ge5$ and first gain length $d$, put $M=2^d+1$ and $t=M-n$. Then $t\ge0$ and $\binom{M}{2}\le d(n+2t+\lfloor t^2/4\rfloor)$. The equality analysis for the seven-cycle excludes length three.
 
-The checker tests the 120 seven-cycle pairs and 496 eleven-cycle seed pairs, verifies the component substitutions, and checks all 2,097,152 positive words for distinct masks and endpoint marks. Pairwise order follows from the verified local lists. It independently rules out the three-graph partition required for nine words on the seven-cycle in three coordinates. The search used Z3. Checking the printed lists requires only Python.
+## Reproduce the finite checks
 
-The alternative elementary proof below establishes the same strict inequality with a different length recurrence.
+Run `python3 verify.py` here with Python 3.9 or newer. The checker reads [certificates.json](certificates.json) using only the standard library. Each string is a word. In the eleven-cycle seed, X denotes 10. The four path groups are stored consecutively in blocks of 16.
+
+The checks cover 1,248 path-list pairs, 120 mixed pairs, 32,896 forward pairs for the nine-cycle, 120 seven-cycle pairs and 496 eleven-cycle seed pairs. The checker verifies substitutions, masks and endpoint marks for the eleven-cycle construction and excludes the partition needed for nine words on the seven-cycle in three coordinates. It compares the algorithm against cycle enumeration on all 1,052,741 labeled loopless digraphs of orders one through five.
 
 ## Elementary construction
 
@@ -89,7 +100,7 @@ Every expanded word is marked: an old 1 supplies the marked singleton $A_1$, and
 
 If an ordered code has $M$ words of length $d$, concatenate $k$ blocks and group the resulting words by the sum of their indices in the list, starting at 0. One class has at least $M^k/(k(M-1)+1)$ words. Distinct index vectors in it differ in both directions, so their concatenations point to one another. Taking $(kd)$-th roots and passing to the limit proves the lower bound also with the symmetric-clique convention for Sperner capacity.
 
-The proof is constructive and uses no enumeration or solver. The lengths $1,2,6,42,1806,\dots$ are sufficient, not claimed optimal. The [earlier nine-cycle construction](../sperner-nine/) used 14 coordinates. The paper above now gives eight. This argument concerns oriented cycles and does not determine the shortest code beating the binary count for undirected cycle complements.
+The proof is constructive and uses no enumeration or solver. The lengths $1,2,6,42,1806,\dots$ are sufficient, not claimed optimal. The [earlier nine-cycle construction](../sperner-nine/) used 14 coordinates. The shorter construction uses eight. This argument concerns oriented cycles and does not determine the shortest code beating the binary count for undirected cycle complements.
 
 ## Lean verification
 
@@ -100,14 +111,14 @@ The [Lean proof](Lean/Capacity.lean) verifies the theorem for every $r\ge1$, fro
 3. [Substitute.lean](Lean/Substitute.lean) checks the products, induction and prepended zero word. The theorem `OddCycle.all_odd` gives the claimed finite code.
 4. [Capacity.lean](Lean/Capacity.lean) proves the alphabet bound and then `OddCycle.capacity_lower` and `OddCycle.capacity_gt_two` for the real supremum over all positive lengths.
 
-For convenience the formalization puts the distinguished coordinate first and orders the ordinary boxes accordingly. Instead of counting the masks individually, it tracks the sum of $t^k$ over words with $k$ even letters. The invariant is $(1+t)^d$; substitution replaces $t$ by $(1+t)^{d+1}-1$. Setting $t=1$ gives the required count. The equivalence with the symmetric-clique convention and the comparison with nonalternating orientations are separate paper arguments.
+For convenience the formalization puts the distinguished coordinate first and orders the ordinary boxes accordingly. Instead of counting the masks individually, it tracks the sum of $t^k$ over words with $k$ even letters. The invariant is $(1+t)^d$; substitution replaces $t$ by $(1+t)^{d+1}-1$. Setting $t=1$ gives the required count. The equivalence with the symmetric-clique convention and the comparison with nonalternating orientations are separate mathematical arguments outside Lean.
 
 The Lean modules verify the earlier sufficient lengths, including $8\cdot3^{r-4}$ for $r\ge4$. The four-coordinate seven-cycle list, improved bound from the eleven-cycle onward, width theorem and finite-length converses are outside this formalization.
 
 The extended proof has two parts.
 
 - [FourKit](Lean/FourKit.lean) and [FourGrowth](Lean/FourGrowth.lean) formalize the substitution of width three. [Ten](Lean/Ten.lean) checks the four five-letter lists. [EightPositive](Lean/EightPositive.lean) verifies the ordered mixed seed, all larger lengths, and the real inequality for 257 words in eight uses.
-- [Digraph](Lean/Digraph.lean) formalizes the component obstruction, homomorphism and binary upper bound for arbitrary finite loopless digraphs. [Decision](Lean/Decision.lean) proves the real capacity equivalences with the component obstruction and the homomorphism condition. The simple-cycle extraction, directed local color interpretation and linear-time implementation are paper arguments.
+- [Digraph](Lean/Digraph.lean) formalizes the component obstruction, homomorphism and binary upper bound for arbitrary finite loopless digraphs. [Decision](Lean/Decision.lean) proves the real capacity equivalences with the component obstruction and the homomorphism condition. The simple-cycle extraction, directed local color interpretation and linear-time implementation are outside Lean.
 
 With Lean 4.36.0 and the pinned Mathlib revision, run from the [Lean directory](Lean/):
 
@@ -122,4 +133,4 @@ done
 
 The first three modules use only the Lean standard library. Independent strict replays of all ten modules reported only the standard Lean axioms. No external solver is used.
 
-See the manuscript acknowledgment for the roles of GPT-6.3 Astra and Codex.
+OpenAI’s GPT-6.3 Astra assisted with mathematical development and formal verification. Codex assisted with documentation, figures and the standalone certificate format.

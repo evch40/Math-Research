@@ -131,7 +131,7 @@ The Kneser graph $\mathrm{KG}(n,k)$ maps into some symmetric shift graph exactly
 
 A finite nonempty loopless digraph has nonlogarithmic Sperner capacity greater than two exactly when it contains an alternating odd cycle. For a given digraph the decision takes linear time. The result answers [Csonka and Simonyi, §4.2](https://www.renyi.hu/~simonyi/shanlovmycsubm.pdf#page=25) for every odd length. A construction using $8\cdot3^{r-4}$ coordinates works for all cycle lengths $2r+1\ge9$. At nine this gives 257 words in eight uses and capacity $>2.000974897633077$.
 
-[Paper (PDF)](alternating-cycles/OddCycles.pdf) · [Elementary construction](alternating-cycles/README.md) · [Lean: real capacity threshold](alternating-cycles/Lean/Decision.lean) · [Lean: quantitative lower bounds](alternating-cycles/Lean/EightPositive.lean)
+[Findings and construction](alternating-cycles/) · [Finite checker](alternating-cycles/verify.py) · [Original nine-cycle result](sperner-nine/) · [Lean: real capacity threshold](alternating-cycles/Lean/Decision.lean) · [Lean: quantitative lower bounds](alternating-cycles/Lean/EightPositive.lean)
 
 ## [Earlier construction for the alternating nine-cycle](sperner-nine/)
 

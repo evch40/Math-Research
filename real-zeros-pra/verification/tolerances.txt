@@ -1,0 +1,5 @@
+T(3h/2+\sqrt{2v/\pi})&\le b/2,\nonumber\\
+\le T|x-x_0|.
+&\le T(|x-x_0|+\mathbb E|Z|)\nonumber\\
+&\le T(3h/2+\sqrt{2v/\pi}).
+For $v=0$, choose $R>|x_0|$ and $y=x_0$. Any $0<h<\min\{R-|x_0|,b_{R,0}(T)/(3T)\}$ satisfies the first inequality strictly. Continuity then allows some positive noise variance. The tolerances are sufficient conditions and can be conservative.

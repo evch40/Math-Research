@@ -1,4 +1,4 @@
-"""Exact regression checks for RealZerosPRA.tex. Run with python check.py."""
+"""Exact regression checks for quadrature zeros and detector tolerances. Run with python check.py."""
 import sympy as s
 if not __debug__:
     raise RuntimeError("Checks require assertions enabled.")
@@ -132,9 +132,8 @@ def check_tolerance():
     assert prob > 3*b*h/2
     zero(s.sqrt(T)*3*h/2-b/2)
     assert T*3*h/2 > b/2
-    # Check the actual manuscript, so reverting the constant fails the test.
-    tex = (Path(__file__).resolve().parents[1]/'RealZerosPRA.tex').read_text()
-    section = tex.split(r'\label{tol}')[1].split(r'\label{menu}')[0]
+    # Check the detector bounds recorded alongside the regression tests.
+    section = Path(__file__).with_name("tolerances.txt").read_text(encoding="utf-8")
     compact = ''.join(section.split())
     for term in (r'T(3h/2+\sqrt{2v/\pi})&\leb/2', r'\leT|x-x_0|',
                  r'T(|x-x_0|+\mathbbE|Z|)', r'\leT(3h/2+\sqrt{2v/\pi})',

@@ -1,6 +1,6 @@
 # Two fixed rails: technical supplement and reproducible experiments
 
-**Read paper.pdf** (standalone IEEEtran-format engineering note) or integrate manuscript-binary.tex plus two-rail-evidence.pdf into the signed insertion-point manuscript; the wrapper contains its two citation keys. The primary scientific source here is a behavioral model, not an analog macro, a bench measurement, PVT evidence or an independently fabricated chip. No venue submission or IP clearance is represented.
+[Verification code, hardware descriptions and data](verification.zip) · [Model](binary-input-rails.md) · [Calibration](q-grid-and-calibration.md)
 
 ## Results and interpretation
 
@@ -15,7 +15,7 @@
 
 ## Reproduce, without network access during execution
 
-Use Python 3.12, NumPy 2.3.5, mpmath 1.3.0 and Matplotlib 3.10.8. Obtain dependencies using your normal local environment before running if necessary. All scripts write relative paths; copy this directory to a new working directory first if you want to preserve the release. Set OPENBLAS_NUM_THREADS=1, PYTHONDONTWRITEBYTECODE=1 and a writable MPLCONFIGDIR. From that copy:
+Extract the verification archive and run the commands in its root. Use Python 3.12, NumPy 2.3.5, mpmath 1.3.0 and Matplotlib 3.10.8. Obtain dependencies using your normal local environment before running if necessary. All scripts write relative paths; copy this directory to a new working directory first if you want to preserve the release. Set OPENBLAS_NUM_THREADS=1, PYTHONDONTWRITEBYTECODE=1 and a writable MPLCONFIGDIR. From that copy:
 
     python3 -B probe.py
     python3 -B summarize.py
@@ -34,5 +34,3 @@ Use Python 3.12, NumPy 2.3.5, mpmath 1.3.0 and Matplotlib 3.10.8. Obtain depende
 The default main survey produces evidence/two_rail_records.csv (30,720 results), summary.csv (240), sample_trace.csv (1,536 literal decision steps), exact-orbit/Haar-crossing results two_rail_exact.csv (49). sharp-evidence/ contains 4,608 short-guard results; guard-evidence/ contains 384 longer-guard confirmations. rail_error_records.csv contains 6,144 result rows (two correction modes share the same bitstream by design). quantized_waveform_audit.csv and integrator_audit.csv record numerical checks. CSV rows contain gate state/hash only where the respective experiment computes them. A completed whole-period record is not a new independent statistical replicate of an identical orbit.
 
 rare_start.py exhaustively groups startup triples (slope, generator phase, converter reset) by time translation along exact rational superperiods and computes every passed spectral line. It writes rare_orbit_classes.csv and rare_summary.csv. The 512-rate case is the most expensive. rare_audit.py independently reconstructs raw bits and direct spectral errors for *every seed* at rates 16,32,64, without grouping or first-differenced state spectra. Both the measured fixed cutoff 0.05 λ^-2 and the narrower sufficient mathematical carrier event are recorded; the two are not equivalent. Seeds in ordinary nonexhaustive simulations are seeded PCG64 for reproducibility, not entropy source validation.
-
-For plain TeX Live with IEEEtran 1.8b: pdflatex -no-shell-escape paper.tex (three passes). The included offline helper is an alternative for certain Debian TeX installations: point IEEETRAN_ZIP at the original CTAN class archive and TEX_LOCAL_CACHE at a writable directory, then bash build-ieee-offline.sh paper.tex; it verifies the class and downloads nothing. A different font or Python build can change hashes; reproduce numerical comparisons and text separately. All CSV fields describing q, H, filter, correction and record conditioning must remain attached in comparisons. Primary literature is cited and not redistributed.

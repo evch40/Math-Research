@@ -1,8 +1,8 @@
-"""Check the printed certificates and the two-copy graph algorithm. Python 3.9+."""
+"""Check the finite certificates and the two-copy graph algorithm. Python 3.9+."""
 from itertools import combinations, permutations, product
 from math import prod
 from pathlib import Path
-import re
+import json
 
 if not __debug__:
     raise RuntimeError("Run without -O so that checks are enabled.")
@@ -13,9 +13,8 @@ def hit(x, y):
 
 
 def check_codes():
-    tex = Path(__file__).with_name("OddCycles.tex").read_text(encoding="utf-8")
-    table = tex.split(r"\label{lists}")[1].split(r"\end{table}")[0]
-    words = [tuple(map(int, w)) for w in re.findall(r"\b[1-8]{5}\b", table)]
+    data = json.loads(Path(__file__).with_name("certificates.json").read_text(encoding="utf-8"))
+    words = [tuple(map(int, w)) for w in data["path8"]]
     assert len(words) == 64
     rows = {i+1: words[16*i:16*i+16] for i in range(4)}
     for group in rows.values():
@@ -23,8 +22,7 @@ def check_codes():
     for a, b in [(1, 2), (3, 2), (3, 4)]:
         assert all(hit(x, y) for x, y in product(rows[a], rows[b]))
     assert all(1 in w or 8 in w for w in rows[1]+rows[4])
-    seed = tex.split(r"\begin{proof}[Proof of Theorem~\ref{main} for")[1].split(r"\end{center}")[0]
-    mixed = [tuple(map(int, w)) for w in re.findall(r"\b[1-8]{4}\b", seed)]
+    mixed = [tuple(map(int, w)) for w in data["mixed"]]
     assert len(mixed) == 16 and all(1 <= x[0] <= 4 for x in mixed)
     assert all(hit(x, y) for x, y in combinations(mixed, 2))
     code = [(0,)*8] + [w+x[1:] for x in mixed for w in rows[x[0]]]
@@ -37,12 +35,10 @@ def check_codes():
     print("Table: 1248 pairs. Mixed list: 120 pairs. Nine-cycle: 32896 pairs.")
 
 
-    seven = tex.split(r"\subsection{A four-coordinate list")[1].split(r"\end{center}")[0]
-    small = [tuple(map(int, w)) for w in re.findall(r"\b[1-6]{4}\b", seven)]
+    small = [tuple(map(int, w)) for w in data["seven"]]
     check_seed(small, (3,)*4)
-    block = tex.split(r"\label{eleven}")[1].split(r"\end{table}")[0]
-    seed5 = [tuple(int(c) if c != 'X' else 10 for c in w)
-             for w in re.findall(r"\b[1-9X]{5}\b", block)]
+    seed5 = [tuple(10 if c == "X" else int(c) for c in w)
+             for w in data["eleven"]]
     check_seed(seed5, (2, 4, 5, 5, 5))
     check_seed(mixed, (2, 4, 4, 4))
     check_substitution(rows, 2, 4, 5)
